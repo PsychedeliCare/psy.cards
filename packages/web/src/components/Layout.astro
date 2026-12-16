@@ -100,8 +100,6 @@ const i18nPayload = JSON.stringify({
     <script src="../scripts/pwa.ts"></script>
     <script>
       import { initSmilesDrawer } from "../scripts/smiles-drawer.ts";
-      import { initTimingCharts } from "../scripts/timing-chart.ts";
-      import { initHolographicCards } from "../scripts/holographic-cards.ts";
       import { initSubstanceCards } from "../scripts/substance-card.ts";
       import { initBodyDock } from "../scripts/body-dock.ts";
       import { initLocalInfo } from "../scripts/local-info.ts";
@@ -110,9 +108,6 @@ const i18nPayload = JSON.stringify({
       initLocalInfo();
       initSubstanceCards();
       initSmilesDrawer();
-      initTimingCharts();
-      const disposeHolograms = initHolographicCards();
-      if (import.meta.hot) import.meta.hot.dispose(disposeHolograms);
     </script>
   </body>
 </html>

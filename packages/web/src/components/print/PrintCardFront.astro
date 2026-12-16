@@ -1,10 +1,13 @@
 ---
+import { Icon } from "@twodft/astro-icon/components";
 import { getPrintCardData } from "../../lib/print-card";
-import { qrCodeSvg } from "../../lib/qr-code";
-import { toTitleCase } from "../../lib/text";
+import { buildEffectCurve } from "../../lib/effect-curve";
+import { getRouteLabel, type DoseChart } from "../../lib/dose-chart";
+import { estimateTextEm, spreadLabels } from "../../lib/label-layout";
 import type { Locale } from "../../i18n/locales";
 import { getUiMessages } from "../../i18n/load-locale";
-import { t } from "../../i18n/ui";
+import { t, tFormat } from "../../i18n/ui";
+import DoseChartPrint from "./DoseChartPrint.astro";
 import PrintMolecule from "./PrintMolecule.astro";
 
 interface Props {
@@ -23,7 +26,57 @@ const {
 
 const ui = getUiMessages(locale);
 const data = getPrintCardData(substanceKey, locale, siteOrigin);
-const qrSvg = await qrCodeSvg(data.cardUrl, 96);
+const { card } = data;
+const c = card.content;
+const primary = card.primary?.chartable
+  ? (card.primary as DoseChart)
+  : undefined;
+const curve = buildEffectCurve(card.timing);
+const spacing = c.spacing;
+const pattern = card.spacing.pattern ? [...card.spacing.pattern] : [];
+const spanUnit = card.spacing.unit
+  ? t(locale, ui, `card.units.${card.spacing.unit}`)
+  : "";
+const effects = c.effects ?? [];
+const margin = card.margin;
+const marginText = margin
+  ? tFormat(
+      locale,
+      ui,
+      margin.atLeast ? "card.marginAtLeast" : "card.marginLabel",
+      { ratio: String(margin.ratio) }
+    )
+  : t(locale, ui, "card.marginUnknown");
+
+const phaseLabel = {
+  onset: t(locale, ui, "card.phaseOnset"),
+  peak: t(locale, ui, "card.phasePeak"),
+  comedown: t(locale, ui, "card.phaseComedown"),
+  after: t(locale, ui, "card.phaseAfter"),
+};
+const round = (n: number) => Math.round(n * 100) / 100;
+const phaseLabels = curve
+  ? spreadLabels(
+      curve.phases.map((phase) => ({
+        pos: (phase.start + phase.end) / 2,
+        width: ((estimateTextEm(phaseLabel[phase.phase], 0.75) + 0.25) / 34) * 100,
+        priority: phase.phase === "peak" ? 3 : phase.phase === "after" ? 2 : 1,
+      })),
+      (0.5 / 34) * 100
+    )
+  : [];
+
+const timingParts = [
+  card.timing.onset &&
+    `${t(locale, ui, "card.onset")} ${card.timing.onset.value} ${card.timing.onset.unit === "minutes" ? "min" : "h"}`,
+  card.timing.duration &&
+    `${t(locale, ui, "card.duration")} ${card.timing.duration.value} ${card.timing.duration.unit === "minutes" ? "min" : "h"}`,
+  card.timing.after &&
+    `${t(locale, ui, "card.afterEffects")} ${card.timing.after.value} ${card.timing.after.unit === "minutes" ? "min" : "h"}`,
+].filter((item): item is string => Boolean(item));
+const timingSummary = timingParts
+  .map((item) => item.replaceAll(" ", "\u00a0"))
+  .join(" · ");
 ---
 
 <article
@@ -31,76 +84,162 @@ const qrSvg = await qrCodeSvg(data.cardUrl, 96);
   data-print-side="front"
   data-substance-key={substanceKey}
 >
-  <div class="print-face-accent category-surface" aria-hidden="true"></div>
+  <div class="print-face-accent" aria-hidden="true"></div>
   <PrintMolecule substanceKey={substanceKey} />
 
   <div class="print-face-body">
-    <header>
-      <p class="print-kicker">psy.cards</p>
-      <h1 class="print-title">{data.displayName}</h1>
-      {
-        data.categories.length > 0 && (
-          <ul class="print-tags">
-            {data.categories.map((category) => (
-              <li>{category}</li>
-            ))}
-          </ul>
-        )
-      }
+    <header class="print-header">
+      <h1
+        class:list={[
+          "print-title",
+          { "print-title--long": data.displayName.length > 11 },
+        ]}
+      >
+        {data.displayName}
+      </h1>
+      {(data.groupLabel || data.aliases.length > 0) && (
+        <p class="print-meta">
+          {data.groupLabel && (
+            <span class="print-group-pill">{data.groupLabel}</span>
+          )}
+          {data.aliases.length > 0 && (
+            <span class="print-aliases">{data.aliases.join(" · ")}</span>
+          )}
+        </p>
+      )}
     </header>
 
-    {data.summary && <p class="print-summary">{data.summary}</p>}
-
-    {
-      data.effects.length > 0 && (
-        <section>
-          <h2 class="print-section-title">
-            {t(locale, ui, "substanceCard.effects")}
-          </h2>
-          <ul class="print-effects">
-            {data.effects.map((effect) => (
-              <li>{toTitleCase(effect)}</li>
-            ))}
-          </ul>
-        </section>
-      )
-    }
-
-    {
-      (data.warning || data.avoid) && (
-        <section class="print-safety">
-          <h2 class="print-section-title">
-            {t(locale, ui, "substanceCard.safety")}
-          </h2>
-          {
-            data.warning && (
-              <p class="print-safety-item print-safety-item--warning">
-                <strong>{t(locale, ui, "substanceCard.warning")}</strong>
-                {data.warning}
-              </p>
-            )
-          }
-          {
-            data.avoid && (
-              <p class="print-safety-item">
-                <strong>{t(locale, ui, "substanceCard.avoidCombining")}</strong>
-                {data.avoid}
-              </p>
-            )
-          }
-        </section>
-      )
-    }
-
-    <footer class="print-face-footer">
-      <div class="print-brand">
-        <p class="print-brand-name">
-          <img src="/favicon.png" alt="" width="14" height="14" aria-hidden="true" />
-          psy.cards
-        </p>
-        <p class="print-brand-url">{data.cardUrl.replace(/^https?:\/\//, "")}</p>
+    <section class="print-block print-block--dose">
+      <div class="print-block__head">
+        <h2 class="print-section-title">
+          {t(locale, ui, "card.dose")}
+          {card.referenceName && primary && (
+            <span class="print-ref">{card.referenceName}</span>
+          )}
+        </h2>
+        {card.primary && (
+          <span class="print-route">
+            {getRouteLabel(card.primary.route)}
+            {primary && <span class="print-route__unit">{primary.unit}</span>}
+          </span>
+        )}
       </div>
-      <div class="print-qr" set:html={qrSvg} aria-hidden="true" />
+
+      {primary ? (
+        <DoseChartPrint chart={primary} locale={locale} />
+      ) : card.primary ? (
+        <dl class="print-dose-list">
+          {(
+            card.primary as { rows: { level: string; amount: string }[] }
+          ).rows.map((row) => (
+            <div>
+              <dt>{row.level}</dt>
+              <dd>{row.amount}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : null}
+
+      {c.dose && <p class="print-copy">{c.dose}</p>}
+
+      <p class:list={["print-margin", { "is-danger": card.marginDanger }]}>
+        {marginText}
+        {!margin && c.marginNote && <span> · {c.marginNote}</span>}
+      </p>
+    </section>
+
+    {(spacing || effects.length > 0) && (
+      <div class="print-row-2">
+        {spacing && (
+          <section class="print-block print-block--spacing">
+            <h2 class="print-section-title">{t(locale, ui, "card.spacing")}</h2>
+            <p class="print-spacing__value">
+              <strong>{spacing.value}</strong>
+              <span>{spacing.label}</span>
+            </p>
+            {pattern.length > 0 && (
+              <p class="print-spacing__pattern" aria-hidden="true">
+                <span class="print-spacing__cells">
+                  {pattern.map((cell) => (
+                    <span
+                      class:list={[
+                        "print-spacing__cell",
+                        { "is-use": cell === "x" },
+                      ]}
+                    />
+                  ))}
+                </span>
+                <span class="print-spacing__span">
+                  {tFormat(locale, ui, "card.spacingSpan", {
+                    count: String(pattern.length),
+                    unit: spanUnit,
+                  })}
+                </span>
+              </p>
+            )}
+          </section>
+        )}
+
+        {effects.length > 0 && (
+          <section class="print-block print-block--effects">
+            <h2 class="print-section-title">
+              {t(locale, ui, "substanceCard.effects")}
+            </h2>
+            <ul class="print-effects">
+              {effects.map((effect) => (
+                <li>
+                  <Icon name={`ph:${effect.icon}`} aria-hidden="true" />
+                  <span>{effect.label}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </div>
+    )}
+
+    {curve && (
+      <section class="print-block print-block--curve">
+        <h2 class="print-section-title">
+          {t(locale, ui, "card.effectsOverTime")}
+        </h2>
+        <div class="print-curve">
+          <div class="print-curve__bars" aria-hidden="true">
+            {curve.bars.map((bar) => (
+              <span
+                class={`print-curve__bar is-${bar.phase}`}
+                style={`--h: ${round(bar.height)}`}
+              />
+            ))}
+          </div>
+          <div class="print-curve__labels" aria-hidden="true">
+            {phaseLabels.map(({ index, x }) => (
+              <span
+                class={`print-curve__phase is-${curve.phases[index]!.phase}`}
+                style={`--x: ${round(x)}%`}
+              >
+                {phaseLabel[curve.phases[index]!.phase]}
+              </span>
+            ))}
+          </div>
+          {timingSummary && <p class="print-curve__summary">{timingSummary}</p>}
+        </div>
+      </section>
+    )}
+
+    {c.prepare && (
+      <section class="print-block print-block--prepare">
+        <h2 class="print-section-title">{t(locale, ui, "card.prepare")}</h2>
+        <p class="print-copy">{c.prepare}</p>
+      </section>
+    )}
+
+    <footer class="print-face-footer print-face-footer--front">
+      <span class="print-brand-name">
+        <img src="/favicon.png" alt="" width="14" height="14" aria-hidden="true" />
+        {t(locale, ui, "card.brand")}
+      </span>
+      <span class="print-brand-url">{data.shortUrl}</span>
     </footer>
   </div>
 

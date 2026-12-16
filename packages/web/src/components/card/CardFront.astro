@@ -6,7 +6,6 @@ import { buildEffectCurve } from "../../lib/effect-curve";
 import MoleculeFigure from "../MoleculeFigure.astro";
 import { getRouteIcon, getRouteLabel, type DoseChart } from "../../lib/dose-chart";
 import type { CardData } from "../../data/harm-reduction";
-import { keyToSlug } from "../../data/slug";
 import type { Locale } from "../../i18n/locales";
 import { getUiMessages } from "../../i18n/load-locale";
 import { t, tFormat } from "../../i18n/ui";
@@ -19,9 +18,19 @@ interface Props {
   groupLabel?: string;
   aliases: string[];
   hasStructure: boolean;
+  pwEffectCount?: number;
 }
 
-const { data, locale, uid, displayName, groupLabel, aliases, hasStructure } = Astro.props;
+const {
+  data,
+  locale,
+  uid,
+  displayName,
+  groupLabel,
+  aliases,
+  hasStructure,
+  pwEffectCount = 0,
+} = Astro.props;
 const ui = getUiMessages(locale);
 const c = data.content;
 const primary = data.primary?.chartable ? (data.primary as DoseChart) : undefined;
@@ -41,13 +50,18 @@ const margin = data.margin;
 const marginText = margin
   ? tFormat(locale, ui, margin.atLeast ? "card.marginAtLeast" : "card.marginLabel", { ratio: String(margin.ratio) })
   : t(locale, ui, "card.marginUnknown");
+
+const aboutPopover = `${uid}-pop-about`;
 const routesPopover = `${uid}-pop-routes`;
+const marginPopover = `${uid}-pop-margin`;
+const spacingPopover = `${uid}-pop-spacing`;
+const effectsPopover = `${uid}-pop-effects`;
+
 const spacing = c.spacing;
 const pattern = data.spacing.pattern ? [...data.spacing.pattern] : [];
 const spanUnit = data.spacing.unit ? t(locale, ui, `card.units.${data.spacing.unit}`) : "";
-const marginPopover = `${uid}-pop-margin`;
-const spacingPopover = `${uid}-pop-spacing`;
 const routeName = (route: string) => getRouteLabel(route);
+const hasDoseDetails = Boolean(data.primary || otherRoutes.length > 0 || data.doseNote);
 
 // Bento on a 12-column grid: tiles pair up 7/5 (wide content | compact
 // content) and take the whole row when their partner is missing.
@@ -56,23 +70,30 @@ const pairPersonal = showSideTile && Boolean(spacing);
 const pairCurve = Boolean(curve) && effects.length > 0;
 ---
 
-<section class="psy-face psy-face--front" id={`${uid}-front`} aria-labelledby={`${uid}-title`} data-hologram-host>
-  <span class="psy-foil" aria-hidden="true"></span>
-  {hasStructure && (
-    <canvas
-      class="substance-hologram"
-      data-molecule-mask={`/assets/molecules/${keyToSlug(data.key)}.png`}
-      aria-hidden="true"
-    />
-  )}
-  <MoleculeFigure substanceKey={data.key} />
+<section class="psy-face psy-face--front" id={`${uid}-front`} aria-labelledby={`${uid}-title`}>
+  {hasStructure && <MoleculeFigure substanceKey={data.key} />}
 
-  <header class="psy-head">
-    <h2 class:list={["psy-head__title", { "psy-head__title--long": displayName.length > 11 }]} id={`${uid}-title`}>{displayName}</h2>
+  <header class="psy-head psy-head--tap">
+    <div class="psy-head__top">
+      <h2 class:list={["psy-head__title", { "psy-head__title--long": displayName.length > 11 }]} id={`${uid}-title`}>{displayName}</h2>
+      <button
+        type="button"
+        class="psy-info-btn psy-head__info psy-tap"
+        popovertarget={aboutPopover}
+        aria-label={tFormat(locale, ui, "card.details", { name: displayName })}
+      >
+        <Icon name="ph:info-bold" aria-hidden="true" />
+      </button>
+    </div>
     {(groupLabel || aliases.length > 0) && (
       <p class="psy-head__meta">
         {groupLabel && <span class="psy-head__group category-surface cell-text">{groupLabel}</span>}
-        {aliases.length > 0 && <span class="psy-head__aliases">{aliases.slice(0, 4).join(" · ")}</span>}
+        {aliases.length > 0 && (
+          <span class="psy-head__aliases">
+            {aliases.slice(0, 4).join(" · ")}
+            {aliases.length > 4 && ` +${aliases.length - 4}`}
+          </span>
+        )}
       </p>
     )}
   </header>
@@ -96,7 +117,7 @@ const pairCurve = Boolean(curve) && effects.length > 0;
             {primary && <span class="psy-route__unit" data-dose-unit>{primary.unit}</span>}
           </span>
         )}
-        {otherRoutes.length > 0 && (
+        {otherRoutes.length > 0 ? (
           <button
             type="button"
             class="psy-chip-btn"
@@ -105,6 +126,15 @@ const pairCurve = Boolean(curve) && effects.length > 0;
           >
             {tFormat(locale, ui, "card.otherRoutesCount", { count: String(otherRoutes.length) })}
             <Icon name="ph:caret-down-bold" aria-hidden="true" />
+          </button>
+        ) : hasDoseDetails && (
+          <button
+            type="button"
+            class="psy-info-btn"
+            popovertarget={routesPopover}
+            aria-label={t(locale, ui, "doseChart.title")}
+          >
+            <Icon name="ph:info-bold" aria-hidden="true" />
           </button>
         )}
       </div>
@@ -217,11 +247,27 @@ const pairCurve = Boolean(curve) && effects.length > 0;
     )}
 
     {effects.length > 0 && (
-      <section class:list={["psy-tile psy-tile--effects", span(pairCurve, false)]} aria-labelledby={`${uid}-effects`}>
-        <h3 id={`${uid}-effects`}>
-          <Icon name="ph:sparkle-fill" aria-hidden="true" />
-          {t(locale, ui, "substanceCard.effects")}
-        </h3>
+      <section
+        class:list={["psy-tile psy-tile--effects", { "psy-tile--tap": pwEffectCount > 0 }, span(pairCurve, false)]}
+        aria-labelledby={`${uid}-effects`}
+      >
+        <div class="psy-tile__head">
+          <h3 id={`${uid}-effects`}>
+            <Icon name="ph:sparkle-fill" aria-hidden="true" />
+            {t(locale, ui, "substanceCard.effects")}
+          </h3>
+          {pwEffectCount > 0 && (
+            <button
+              type="button"
+              class="psy-chip-btn psy-tap"
+              popovertarget={effectsPopover}
+              aria-label={`${t(locale, ui, "substanceCard.pwEffects")} (${pwEffectCount})`}
+            >
+              +{pwEffectCount}
+              <Icon name="ph:caret-right-bold" aria-hidden="true" />
+            </button>
+          )}
+        </div>
         <ul class="psy-effects">
           {effects.map((effect) => (
             <li><Icon name={`ph:${effect.icon}`} aria-hidden="true" />{effect.label}</li>
@@ -245,14 +291,16 @@ const pairCurve = Boolean(curve) && effects.length > 0;
   </div>
 
   <footer class="psy-foot">
-    <span class="psy-foot__brand">
+    <button type="button" class="psy-foot__sources" popovertarget={aboutPopover}>
       <img src="/favicon.png" alt="" width="14" height="14" />
-      {t(locale, ui, "card.brand")}
-    </span>
+      <span>{t(locale, ui, "card.brand")}</span>
+      <span class="psy-foot__sep" aria-hidden="true">·</span>
+      <span>{t(locale, ui, "card.sources")}</span>
+      <Icon name="ph:caret-right-bold" aria-hidden="true" />
+    </button>
     <label class="psy-flip" for={`${uid}-side-back`}>
       {t(locale, ui, "card.flipToSafety")}
       <Icon name="ph:arrows-clockwise-bold" aria-hidden="true" />
     </label>
   </footer>
-  <span class="psy-curl" aria-hidden="true"></span>
 </section>

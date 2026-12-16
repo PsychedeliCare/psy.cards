@@ -114,6 +114,32 @@
   display: none;
 }
 
+.modal-panel:has(.combo-card) {
+  --combo-w: min(27.5rem, calc(100vw - 24px), calc((100dvh - 32px) * 105 / 148));
+  width: var(--combo-w);
+  height: calc(var(--combo-w) * 148 / 105);
+  max-height: calc(100dvh - 24px);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-panel:has(.combo-card) .modal-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-panel:has(.combo-card) .combo-card {
+  flex: 1 1 auto;
+  min-height: 100%;
+  box-sizing: border-box;
+  border-top: 0;
+  padding: 18px 18px 16px;
+  gap: 12px;
+}
+
 .modal-panel:has(.psy-deck) .modal-close {
   margin-top: max(12px, env(safe-area-inset-top, 0px));
   color: var(--color-fg);
@@ -124,17 +150,11 @@
 }
 
 .modal-content > .substance-card {
-  padding: 64px clamp(12px, 3vw, 28px) clamp(16px, 3vw, 28px);
+  padding: clamp(16px, 2.5vh, 28px) clamp(12px, 2.5vw, 24px) clamp(16px, 2.5vh, 24px);
 }
 
 .modal-content .psy-deck {
-  --deck-offset: 14rem;
-}
-
-.modal-content .psy-details {
-  border-color: color-mix(in oklab, var(--color-fg) 12%, transparent);
-  background-color: color-mix(in oklab, var(--color-ink-2) 78%, transparent);
-  box-shadow: 0 30px 80px -30px rgb(0 0 0 / 0.6);
+  --deck-offset: 4.5rem;
 }
 
 @media (max-width: 480px) {
@@ -431,7 +451,7 @@ html[data-color-scheme="light"] .card-contribute-link img {
   border-radius: 22px;
 }
 
-.psy-details > .psy-details__title {
+  .psy-details > .psy-details__title {
   margin: 0;
   font-size: clamp(20px, 2.4vw, 26px);
   font-weight: 750;
@@ -439,6 +459,50 @@ html[data-color-scheme="light"] .card-contribute-link img {
   letter-spacing: -0.02em;
   text-transform: none;
   text-wrap: balance;
+}
+
+.psy-details-fold {
+  border: 1px solid var(--card-rule);
+  border-radius: 14px;
+  background: var(--card-well);
+}
+
+.psy-details-fold__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-fg);
+  cursor: pointer;
+  list-style: none;
+}
+
+.psy-details-fold__summary::-webkit-details-marker {
+  display: none;
+}
+
+.psy-details-fold__chevron {
+  width: 14px;
+  height: 14px;
+  color: var(--color-fg-mute);
+  transition: transform 160ms ease;
+}
+
+.psy-details-fold[open] .psy-details-fold__chevron {
+  transform: rotate(180deg);
+}
+
+.psy-details-fold__body {
+  padding: 0 14px 14px;
+}
+
+.psy-details-fold__body .doses-head h3 {
+  display: none;
 }
 
 .card-sources ul {
@@ -1650,7 +1714,7 @@ html[data-color-scheme="light"] .combo-card .status-tooltip {
   gap: 8px 14px;
   padding-top: 10px;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
-  margin-top: 2px;
+  margin-top: auto;
 }
 
 .combo-card .action-link {

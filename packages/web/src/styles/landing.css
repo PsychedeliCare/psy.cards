@@ -229,21 +229,21 @@ html[data-color-scheme="light"] .landing-tab:not([class*="group-"]):focus-visibl
 }
 
 .browse-card .psy-deck {
-  --deck-offset: 9rem;
-  padding-top: 4px;
+  --deck-offset: 5.5rem;
+  padding-top: 2px;
 }
 
 @media (min-width: 821px) {
   .browse-page {
-    max-width: 1400px;
-    padding-inline: clamp(12px, 3vw, 48px);
+    max-width: 1440px;
+    padding-inline: clamp(12px, 2.5vw, 36px);
   }
 
   .browse-layout {
     display: grid;
-    grid-template-columns: minmax(300px, 0.9fr) minmax(0, 1.1fr);
+    grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.15fr);
     align-items: start;
-    gap: clamp(24px, 4vw, 64px);
+    gap: clamp(16px, 2.5vw, 36px);
   }
 
   .browse-explorer {

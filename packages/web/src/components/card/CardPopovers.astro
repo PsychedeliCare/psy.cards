@@ -1,14 +1,20 @@
 ---
 /**
- * Popovers opened from the card (other routes, toxicity comparison, spacing,
- * dependence rating, local help and law). They live outside the 3D card:
- * Chromium does not paint top-layer content whose ancestor sits in a
- * backface-hidden 3D context. Their ids carry `-pop-` so they never collide
- * with the tile headings' ids (`popovertarget` would find the heading).
+ * Detail modals opened from areas of the card. Each modal renders as an A6
+ * card matching the substance card's exact aspect ratio (105 × 148) and
+ * category accent, and morphs open/closed from its trigger tile via
+ * scripts/substance-card.ts.
+ *
+ * They live outside `.psy-card` so Chromium paints them cleanly in the top
+ * layer without backface-hidden 3D interference. Their ids carry `-pop-` so
+ * they never collide with tile heading ids.
  */
 import { Icon } from "@twodft/astro-icon/components";
 import DoseScale from "./DoseScale.astro";
 import MarginChart from "./MarginChart.astro";
+import SubstanceComboTable from "../SubstanceComboTable.astro";
+import SmilesCitation from "../SmilesCitation.astro";
+import CardContribute from "../CardContribute.astro";
 import { getRouteIcon, getRouteLabel } from "../../lib/dose-chart";
 import type { CardData } from "../../data/harm-reduction";
 import type { Locale } from "../../i18n/locales";
@@ -20,9 +26,29 @@ interface Props {
   locale: Locale;
   uid: string;
   displayName: string;
+  groupLabel?: string;
+  aliases: string[];
+  summary?: string;
+  showClassFallback: boolean;
+  links?: { experiences?: string; pihkal?: string; tihkal?: string };
+  pwEffectEntries: Array<[string, string]>;
+  hasStructure: boolean;
 }
 
-const { data, locale, uid, displayName } = Astro.props;
+const {
+  data,
+  locale,
+  uid,
+  displayName,
+  groupLabel,
+  aliases,
+  summary,
+  showClassFallback,
+  links,
+  pwEffectEntries,
+  hasStructure,
+} = Astro.props;
+
 const ui = getUiMessages(locale);
 const level = Math.min(5, Math.max(1, data.dependence.level));
 const spacing = data.content.spacing;
@@ -36,121 +62,457 @@ const dependenceSource =
         drug: data.dependence.nuttDrug ?? displayName,
       })
     : t(locale, ui, "card.editorial");
+
+const allRoutes = [
+  ...(data.primary ? [data.primary] : []),
+  ...data.otherRoutes,
+];
+const hasDoseDetails = allRoutes.length > 0 || Boolean(data.doseNote);
+const hasExternalLinks = Boolean(links?.experiences || links?.pihkal || links?.tihkal);
+const curatedEffects = data.content.effects ?? [];
 ---
 
-{data.otherRoutes.length > 0 && (
-  <div class="psy-popover" id={`${uid}-pop-routes`} popover>
-    <div class="psy-popover__head">
-      <h3>{displayName} · {t(locale, ui, "card.otherRoutes")}</h3>
+<!-- About, overview, aliases, links & sources -->
+<div class="psy-popover" id={`${uid}-pop-about`} popover="manual">
+  <header class="psy-popover__head">
+    <div class="psy-popover__titles">
+      <p class="psy-popover__kicker">
+        {displayName}{groupLabel ? ` · ${groupLabel}` : ""}
+      </p>
+      <h3>{tFormat(locale, ui, "card.details", { name: displayName })}</h3>
+    </div>
+    <button type="button" class="psy-popover__close" popovertarget={`${uid}-pop-about`} popovertargetaction="hide" aria-label={closeLabel}>
+      <Icon name="ph:x-bold" aria-hidden="true" />
+    </button>
+  </header>
+
+  <div class="psy-popover__body">
+    {summary && (
+      <section class="psy-popover__tile">
+        <p class="psy-popover__lead">{summary}</p>
+        {showClassFallback && (
+          <p class="psy-popover__note">{t(locale, ui, "substanceCard.classFallback")}</p>
+        )}
+      </section>
+    )}
+
+    {aliases.length > 0 && (
+      <section class="psy-popover__tile">
+        <h4 class="psy-popover__subhead">{t(locale, ui, "substanceCard.alsoKnownAs")}</h4>
+        <ul class="psy-popover__pills">
+          {aliases.map((alias) => <li>{alias}</li>)}
+        </ul>
+      </section>
+    )}
+
+    {hasExternalLinks && links && (
+      <section class="psy-popover__tile">
+        <h4 class="psy-popover__subhead">{t(locale, ui, "substanceCard.more")}</h4>
+        <ul class="psy-popover__links">
+          {links.experiences && (
+            <li>
+              <a href={links.experiences} target="_blank" rel="noreferrer noopener">
+                {t(locale, ui, "substanceCard.tripReports")}
+                <Icon name="ph:arrow-up-right-bold" aria-hidden="true" />
+              </a>
+            </li>
+          )}
+          {links.pihkal && (
+            <li>
+              <a href={links.pihkal} target="_blank" rel="noreferrer noopener">
+                PiHKAL
+                <Icon name="ph:arrow-up-right-bold" aria-hidden="true" />
+              </a>
+            </li>
+          )}
+          {links.tihkal && (
+            <li>
+              <a href={links.tihkal} target="_blank" rel="noreferrer noopener">
+                TiHKAL
+                <Icon name="ph:arrow-up-right-bold" aria-hidden="true" />
+              </a>
+            </li>
+          )}
+        </ul>
+      </section>
+    )}
+
+    <section class="psy-popover__tile">
+      <h4 class="psy-popover__subhead">{t(locale, ui, "card.sources")}</h4>
+      <ul class="psy-popover__sources">
+        {data.sources.map((source) => (
+          <li>
+            {source.url ? (
+              <a href={source.url} target="_blank" rel="noreferrer noopener">{source.title}</a>
+            ) : (
+              source.title
+            )}
+            <span class="card-sources__meta"> — {source.author}{source.publication ? `, ${source.publication}` : ""}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <div class="psy-popover__meta-foot">
+      {hasStructure && <SmilesCitation locale={locale} />}
+      <CardContribute locale={locale} />
+    </div>
+  </div>
+
+  <footer class="psy-popover__foot">
+    <span class="psy-foot__brand">
+      <img src="/favicon.png" alt="" width="14" height="14" />
+      {t(locale, ui, "card.brand")}
+    </span>
+    <span class="psy-popover__foot-meta">{displayName}</span>
+  </footer>
+</div>
+
+<!-- Doses & all routes -->
+{hasDoseDetails && (
+  <div class="psy-popover" id={`${uid}-pop-routes`} popover="manual">
+    <header class="psy-popover__head">
+      <div class="psy-popover__titles">
+        <p class="psy-popover__kicker">{displayName}</p>
+        <h3>{data.otherRoutes.length > 0 ? t(locale, ui, "card.otherRoutes") : t(locale, ui, "doseChart.title")}</h3>
+      </div>
       <button type="button" class="psy-popover__close" popovertarget={`${uid}-pop-routes`} popovertargetaction="hide" aria-label={closeLabel}>
         <Icon name="ph:x-bold" aria-hidden="true" />
       </button>
+    </header>
+
+    <div class="psy-popover__body">
+      {allRoutes.map((chart, index) => (
+        <section class="psy-popover__route">
+          <p class="psy-route">
+            <Icon name={`ph:${getRouteIcon(chart.route)}`} aria-hidden="true" />
+            {getRouteLabel(chart.route)}
+            {chart.chartable && <span class="psy-route__unit">{chart.unit}</span>}
+            {index === 0 && data.referenceName && (
+              <span class="psy-ref">{data.referenceName}</span>
+            )}
+          </p>
+          {chart.chartable ? (
+            <>
+              <DoseScale chart={chart} locale={locale} widthEm={20.2} />
+              <dl class="psy-popover__dose-grid">
+                {chart.segments.map((segment) => (
+                  <div>
+                    <dt style={`--c: ${segment.color}`}>{segment.label}</dt>
+                    <dd>{segment.amount}</dd>
+                  </div>
+                ))}
+              </dl>
+            </>
+          ) : (
+            <dl class="psy-dose-list">
+              {chart.rows.map((row) => <div><dt>{row.level}</dt><dd>{row.amount}</dd></div>)}
+            </dl>
+          )}
+        </section>
+      ))}
+      {data.doseNote && (
+        <section class="psy-popover__tile">
+          <p class="psy-popover__note">{data.doseNote}</p>
+        </section>
+      )}
     </div>
-    {data.otherRoutes.map((chart) => (
-      <section class="psy-popover__route">
-        <p class="psy-route">
-          <Icon name={`ph:${getRouteIcon(chart.route)}`} aria-hidden="true" />
-          {getRouteLabel(chart.route)}
-          {chart.chartable && <span class="psy-route__unit">{chart.unit}</span>}
-        </p>
-        {chart.chartable ? (
-          <DoseScale chart={chart} locale={locale} widthEm={20.6} />
-        ) : (
-          <dl class="psy-dose-list">
-            {chart.rows.map((row) => <div><dt>{row.level}</dt><dd>{row.amount}</dd></div>)}
-          </dl>
-        )}
-      </section>
-    ))}
-    {data.doseNote && <p class="psy-popover__note">{data.doseNote}</p>}
+
+    <footer class="psy-popover__foot">
+      <span class="psy-foot__brand">
+        <img src="/favicon.png" alt="" width="14" height="14" />
+        {t(locale, ui, "card.brand")}
+      </span>
+      <span class="psy-popover__foot-meta">{t(locale, ui, "card.dose")}</span>
+    </footer>
   </div>
 )}
 
-<div class="psy-popover psy-popover--wide" id={`${uid}-pop-margin`} popover>
-  <div class="psy-popover__head">
-    <h3>{t(locale, ui, "card.marginChartTitle")}</h3>
+<!-- Acute toxicity margin comparison -->
+<div class="psy-popover" id={`${uid}-pop-margin`} popover="manual">
+  <header class="psy-popover__head">
+    <div class="psy-popover__titles">
+      <p class="psy-popover__kicker">{displayName}</p>
+      <h3>{t(locale, ui, "card.marginChartTitle")}</h3>
+    </div>
     <button type="button" class="psy-popover__close" popovertarget={`${uid}-pop-margin`} popovertargetaction="hide" aria-label={closeLabel}>
       <Icon name="ph:x-bold" aria-hidden="true" />
     </button>
+  </header>
+
+  <div class="psy-popover__body">
+    <section class="psy-popover__tile">
+      <MarginChart rows={data.gable} current={data.key} locale={locale} />
+    </section>
+    <section class="psy-popover__tile">
+      <p class="psy-popover__note">{t(locale, ui, "card.marginChartNote")}</p>
+      <p class="psy-popover__note">{t(locale, ui, "card.marginCaveat")}</p>
+    </section>
   </div>
-  <MarginChart rows={data.gable} current={data.key} locale={locale} />
-  <p class="psy-popover__note">{t(locale, ui, "card.marginChartNote")}</p>
-  <p class="psy-popover__note">{t(locale, ui, "card.marginCaveat")}</p>
+
+  <footer class="psy-popover__foot">
+    <span class="psy-foot__brand">
+      <img src="/favicon.png" alt="" width="14" height="14" />
+      {t(locale, ui, "card.brand")}
+    </span>
+    <span class="psy-popover__foot-meta">Gable (2004)</span>
+  </footer>
 </div>
 
-<div class="psy-popover" id={`${uid}-pop-dependence`} popover>
-  <div class="psy-popover__head">
-    <h3>{t(locale, ui, "card.dependence")}: {t(locale, ui, `card.dependenceLevels.${level}`)}</h3>
-    <button type="button" class="psy-popover__close" popovertarget={`${uid}-pop-dependence`} popovertargetaction="hide" aria-label={closeLabel}>
-      <Icon name="ph:x-bold" aria-hidden="true" />
-    </button>
-  </div>
-  <div class="psy-meter psy-meter--wide" data-level={level} aria-hidden="true">
-    {[1, 2, 3, 4, 5].map((step) => <span class:list={["psy-meter__step", { "is-on": step <= level }]} />)}
-  </div>
-  {data.content.dependence && <p>{data.content.dependence}</p>}
-  <p class="psy-popover__note">{dependenceSource}</p>
-</div>
-
+<!-- Spacing & tolerance -->
 {spacing && (
-  <div class="psy-popover" id={`${uid}-pop-spacing`} popover>
-    <div class="psy-popover__head">
-      <h3>{displayName} · {t(locale, ui, "card.spacing")}</h3>
+  <div class="psy-popover" id={`${uid}-pop-spacing`} popover="manual">
+    <header class="psy-popover__head">
+      <div class="psy-popover__titles">
+        <p class="psy-popover__kicker">{displayName}</p>
+        <h3>{t(locale, ui, "card.spacing")}</h3>
+      </div>
       <button type="button" class="psy-popover__close" popovertarget={`${uid}-pop-spacing`} popovertargetaction="hide" aria-label={closeLabel}>
         <Icon name="ph:x-bold" aria-hidden="true" />
       </button>
+    </header>
+
+    <div class="psy-popover__body">
+      <section class="psy-popover__tile">
+        <p class="psy-spacing__value">
+          <strong>{spacing.value}</strong>
+          <span>{spacing.label}</span>
+        </p>
+        {pattern.length > 0 && (
+          <p class="psy-spacing__pattern" aria-hidden="true">
+            <span class="psy-spacing__cells">
+              {pattern.map((cell) => <span class:list={["psy-spacing__cell", { "is-use": cell === "x" }]} />)}
+            </span>
+            <span class="psy-spacing__span">{tFormat(locale, ui, "card.spacingSpan", { count: String(pattern.length), unit: spanUnit })}</span>
+          </p>
+        )}
+      </section>
+
+      <section class="psy-popover__tile">
+        <p class="psy-popover__lead">{spacing.text}</p>
+      </section>
+
+      {data.content.prepare && (
+        <section class="psy-popover__tile">
+          <h4 class="psy-popover__subhead">{t(locale, ui, "card.prepare")}</h4>
+          <p>{data.content.prepare}</p>
+        </section>
+      )}
     </div>
-    <p class="psy-spacing__value">
-      <strong>{spacing.value}</strong>
-      <span>{spacing.label}</span>
-    </p>
-    {pattern.length > 0 && (
-      <p class="psy-spacing__pattern" aria-hidden="true">
-        <span class="psy-spacing__cells">
-          {pattern.map((cell) => <span class:list={["psy-spacing__cell", { "is-use": cell === "x" }]} />)}
-        </span>
-        <span class="psy-spacing__span">{tFormat(locale, ui, "card.spacingSpan", { count: String(pattern.length), unit: spanUnit })}</span>
-      </p>
-    )}
-    <p>{spacing.text}</p>
+
+    <footer class="psy-popover__foot">
+      <span class="psy-foot__brand">
+        <img src="/favicon.png" alt="" width="14" height="14" />
+        {t(locale, ui, "card.brand")}
+      </span>
+      <span class="psy-popover__foot-meta">{t(locale, ui, "card.spacing")}</span>
+    </footer>
   </div>
 )}
 
-<div class="psy-popover psy-popover--wide" id={`${uid}-pop-help`} popover data-local-help-popover>
-  <div class="psy-popover__head">
-    <h3 data-local-help-title>{t(locale, ui, "card.help")}</h3>
+<!-- Extended effects (PsychonautWiki) -->
+{pwEffectEntries.length > 0 && (
+  <div class="psy-popover" id={`${uid}-pop-effects`} popover="manual">
+    <header class="psy-popover__head">
+      <div class="psy-popover__titles">
+        <p class="psy-popover__kicker">{displayName}</p>
+        <h3>{t(locale, ui, "substanceCard.effects")}</h3>
+      </div>
+      <button type="button" class="psy-popover__close" popovertarget={`${uid}-pop-effects`} popovertargetaction="hide" aria-label={closeLabel}>
+        <Icon name="ph:x-bold" aria-hidden="true" />
+      </button>
+    </header>
+
+    <div class="psy-popover__body">
+      {curatedEffects.length > 0 && (
+        <section class="psy-popover__tile">
+          <ul class="psy-effects psy-effects--popover">
+            {curatedEffects.map((effect) => (
+              <li><Icon name={`ph:${effect.icon}`} aria-hidden="true" />{effect.label}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section class="psy-popover__tile">
+        <div class="psy-popover__pw-head">
+          <img
+            src="/assets/psychonautwiki-logo.png"
+            alt="PsychonautWiki"
+            width="68"
+            height="19"
+            decoding="async"
+          />
+          <span>{t(locale, ui, "substanceCard.pwEffects")} ({pwEffectEntries.length})</span>
+        </div>
+        <ul class="psy-popover__pills psy-popover__pills--links">
+          {pwEffectEntries.map(([label, href]) => (
+            <li>
+              <a href={href} target="_blank" rel="noreferrer noopener">{label}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+
+    <footer class="psy-popover__foot">
+      <span class="psy-foot__brand">
+        <img src="/favicon.png" alt="" width="14" height="14" />
+        {t(locale, ui, "card.brand")}
+      </span>
+      <span class="psy-popover__foot-meta">PsychonautWiki</span>
+    </footer>
+  </div>
+)}
+
+<!-- All combinations (24 pairs grouped by risk) -->
+<div class="psy-popover" id={`${uid}-pop-combos`} popover="manual">
+  <header class="psy-popover__head">
+    <div class="psy-popover__titles">
+      <p class="psy-popover__kicker">{displayName}</p>
+      <h3>{t(locale, ui, "substanceCard.combos")}</h3>
+    </div>
+    <button type="button" class="psy-popover__close" popovertarget={`${uid}-pop-combos`} popovertargetaction="hide" aria-label={closeLabel}>
+      <Icon name="ph:x-bold" aria-hidden="true" />
+    </button>
+  </header>
+
+  <div class="psy-popover__body psy-popover__body--combos">
+    <SubstanceComboTable substanceKey={data.key} locale={locale} />
+  </div>
+
+  <footer class="psy-popover__foot">
+    <span class="psy-foot__brand">
+      <img src="/favicon.png" alt="" width="14" height="14" />
+      {t(locale, ui, "card.brand")}
+    </span>
+    <span class="psy-popover__foot-meta">TripSit</span>
+  </footer>
+</div>
+
+<!-- Dependence rating -->
+<div class="psy-popover" id={`${uid}-pop-dependence`} popover="manual">
+  <header class="psy-popover__head">
+    <div class="psy-popover__titles">
+      <p class="psy-popover__kicker">{displayName}</p>
+      <h3>{t(locale, ui, "card.dependence")}: {t(locale, ui, `card.dependenceLevels.${level}`)}</h3>
+    </div>
+    <button type="button" class="psy-popover__close" popovertarget={`${uid}-pop-dependence`} popovertargetaction="hide" aria-label={closeLabel}>
+      <Icon name="ph:x-bold" aria-hidden="true" />
+    </button>
+  </header>
+
+  <div class="psy-popover__body">
+    <section class="psy-popover__tile">
+      <div class="psy-meter psy-meter--wide" data-level={level} aria-hidden="true">
+        {[1, 2, 3, 4, 5].map((step) => <span class:list={["psy-meter__step", { "is-on": step <= level }]} />)}
+      </div>
+      {data.content.dependence && <p class="psy-popover__lead">{data.content.dependence}</p>}
+    </section>
+
+    <section class="psy-popover__tile">
+      <p class="psy-popover__note">{dependenceSource}</p>
+    </section>
+  </div>
+
+  <footer class="psy-popover__foot">
+    <span class="psy-foot__brand">
+      <img src="/favicon.png" alt="" width="14" height="14" />
+      {t(locale, ui, "card.brand")}
+    </span>
+    <span class="psy-popover__foot-meta">{t(locale, ui, "card.dependence")}</span>
+  </footer>
+</div>
+
+<!-- Local help & support -->
+<div class="psy-popover" id={`${uid}-pop-help`} popover="manual" data-local-help-popover>
+  <header class="psy-popover__head">
+    <div class="psy-popover__titles">
+      <p class="psy-popover__kicker">{displayName}</p>
+      <h3 data-local-help-title>{t(locale, ui, "card.help")}</h3>
+    </div>
     <button type="button" class="psy-popover__close" popovertarget={`${uid}-pop-help`} popovertargetaction="hide" aria-label={closeLabel}>
       <Icon name="ph:x-bold" aria-hidden="true" />
     </button>
+  </header>
+
+  <div class="psy-popover__body">
+    <ul class="psy-help" data-local-help-list></ul>
   </div>
-  <ul class="psy-help" data-local-help-list></ul>
+
+  <footer class="psy-popover__foot">
+    <span class="psy-foot__brand">
+      <img src="/favicon.png" alt="" width="14" height="14" />
+      {t(locale, ui, "card.brand")}
+    </span>
+    <span class="psy-popover__foot-meta">{t(locale, ui, "card.help")}</span>
+  </footer>
 </div>
 
-<div class="psy-popover" id={`${uid}-pop-calling`} popover data-local-calling-popover>
-  <div class="psy-popover__head">
-    <h3>{t(locale, ui, "card.policeQuestion")}</h3>
+<!-- Will police come? -->
+<div class="psy-popover" id={`${uid}-pop-calling`} popover="manual" data-local-calling-popover>
+  <header class="psy-popover__head">
+    <div class="psy-popover__titles">
+      <p class="psy-popover__kicker">{displayName}</p>
+      <h3>{t(locale, ui, "card.policeQuestion")}</h3>
+    </div>
     <button type="button" class="psy-popover__close" popovertarget={`${uid}-pop-calling`} popovertargetaction="hide" aria-label={closeLabel}>
       <Icon name="ph:x-bold" aria-hidden="true" />
     </button>
+  </header>
+
+  <div class="psy-popover__body">
+    <section class="psy-popover__tile">
+      <p class="psy-popover__lead" data-local-calling-text></p>
+    </section>
+    <section class="psy-popover__tile">
+      <p class="psy-popover__note">{t(locale, ui, "card.legalDisclaimer")}</p>
+    </section>
   </div>
-  <p data-local-calling-text></p>
-  <p class="psy-popover__note">{t(locale, ui, "card.legalDisclaimer")}</p>
+
+  <footer class="psy-popover__foot">
+    <span class="psy-foot__brand">
+      <img src="/favicon.png" alt="" width="14" height="14" />
+      {t(locale, ui, "card.brand")}
+    </span>
+    <span class="psy-popover__foot-meta">{t(locale, ui, "card.emergency")}</span>
+  </footer>
 </div>
 
-<div class="psy-popover psy-popover--wide" id={`${uid}-pop-legal`} popover data-local-legal-popover>
-  <div class="psy-popover__head">
-    <h3 data-local-legal-title>{t(locale, ui, "card.legal")}</h3>
+<!-- Legal status details -->
+<div class="psy-popover" id={`${uid}-pop-legal`} popover="manual" data-local-legal-popover>
+  <header class="psy-popover__head">
+    <div class="psy-popover__titles">
+      <p class="psy-popover__kicker">{displayName}</p>
+      <h3 data-local-legal-title>{t(locale, ui, "card.legal")}</h3>
+    </div>
     <button type="button" class="psy-popover__close" popovertarget={`${uid}-pop-legal`} popovertargetaction="hide" aria-label={closeLabel}>
       <Icon name="ph:x-bold" aria-hidden="true" />
     </button>
+  </header>
+
+  <div class="psy-popover__body">
+    <section class="psy-popover__tile">
+      <p class="psy-legal psy-legal--popover">
+        <span class="psy-legal__status" data-local-status></span>
+        <span class="psy-legal__note" data-local-note></span>
+      </p>
+      <p data-local-summary></p>
+      <p data-local-drug-checking></p>
+    </section>
+
+    <section class="psy-popover__tile">
+      <h4 class="psy-popover__subhead">{t(locale, ui, "card.legalSources")}</h4>
+      <ul class="psy-popover__sources" data-local-sources></ul>
+      <p class="psy-popover__note">{t(locale, ui, "card.legalDisclaimer")} <span data-local-asof></span></p>
+    </section>
   </div>
-  <p class="psy-legal psy-legal--popover">
-    <span class="psy-legal__status" data-local-status></span>
-    <span class="psy-legal__note" data-local-note></span>
-  </p>
-  <p data-local-summary></p>
-  <p data-local-drug-checking></p>
-  <h4 class="psy-popover__subhead">{t(locale, ui, "card.legalSources")}</h4>
-  <ul class="psy-popover__sources" data-local-sources></ul>
-  <p class="psy-popover__note">{t(locale, ui, "card.legalDisclaimer")} <span data-local-asof></span></p>
+
+  <footer class="psy-popover__foot">
+    <span class="psy-foot__brand">
+      <img src="/favicon.png" alt="" width="14" height="14" />
+      {t(locale, ui, "card.brand")}
+    </span>
+    <span class="psy-popover__foot-meta">{t(locale, ui, "card.legal")}</span>
+  </footer>
 </div>

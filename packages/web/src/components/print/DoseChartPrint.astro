@@ -1,73 +1,126 @@
 ---
+/**
+ * Compact, collision-free print dose scale: coloured range bars on a baseline
+ * with non-overlapping level labels above and numeric boundary ticks below.
+ * No duplicate table underneath — every range reads straight off the scale.
+ */
 import type { DoseChart } from "../../lib/dose-chart";
-import { formatDoseTick, getRouteLabel } from "../../lib/dose-chart";
+import { formatDoseTick } from "../../lib/dose-chart";
+import { estimateTextEm, spreadLabels } from "../../lib/label-layout";
+import type { Locale } from "../../i18n/locales";
+import { getUiMessages } from "../../i18n/load-locale";
+import { t } from "../../i18n/ui";
 
 interface Props {
   chart: DoseChart;
+  locale?: Locale;
 }
 
-const { chart } = Astro.props;
+const { chart, locale = "en" } = Astro.props;
+const ui = getUiMessages(locale);
+
+// 94 mm printable width ÷ 6.5 pt (~2.29 mm) ≈ 41 em; reserve margins.
+const WIDTH_EM = 34;
+const FONT_EM = 0.85;
+const pct = (em: number) => (em / WIDTH_EM) * 100;
+const round = (n: number) => Math.round(n * 100) / 100;
+
+function levelLabel(level: string): string {
+  const value = t(locale, ui, `doseChart.${level}`);
+  return value === `doseChart.${level}` ? level : value;
+}
+
+const segments = chart.segments;
+const labels = segments.map((segment) => levelLabel(segment.level));
+const labelPlacement = spreadLabels(
+  segments.map((segment, index) => ({
+    pos: segment.isPoint ? segment.left : segment.center,
+    width: pct(estimateTextEm(labels[index]!, FONT_EM) + 0.3),
+    priority:
+      segment.level === "common" ? 3 : segment.level === "threshold" ? 0 : 1,
+  })),
+  pct(0.55)
+);
+
+type Tick = { value: number; text: string; pos: number; priority: number };
+const tickMap = new Map<number, Tick>();
+segments.forEach((segment, index) => {
+  const priority = segment.level === "common" ? 3 : index === 0 ? 2 : 1;
+  const add = (value: number, open = false) => {
+    const pos = (value / chart.scaleMax) * 100;
+    const existing = tickMap.get(value);
+    const text = `${formatDoseTick(value)}${open ? "+" : ""}`;
+    if (!existing || existing.priority < priority) {
+      tickMap.set(value, { value, text, pos, priority });
+    }
+  };
+  add(segment.start);
+  if (segment.openEnd) {
+    const last = tickMap.get(segment.start)!;
+    last.text = `${formatDoseTick(segment.start)}+`;
+  } else if (!segment.isPoint) {
+    add(segment.end);
+  }
+});
+const ticks = [...tickMap.values()].sort((a, b) => a.value - b.value);
+const tickPlacement = spreadLabels(
+  ticks.map((tick) => ({
+    pos: tick.pos,
+    width: pct(estimateTextEm(tick.text, FONT_EM) + 0.25),
+    priority: tick.priority,
+  })),
+  pct(0.6)
+);
 ---
 
-<div class="print-dose">
-  <div class="print-dose-route">
-    <span>{getRouteLabel(chart.route)}</span>
-    <span>{chart.unit}</span>
+<div
+  class="print-dose"
+  role="img"
+  aria-label={segments
+    .map((segment, index) => `${labels[index]}: ${segment.amount}`)
+    .join(", ")}
+>
+  <div class="print-dose__labels" aria-hidden="true">
+    {
+      labelPlacement.map(({ index, x }) => (
+        <span
+          class="print-dose__label"
+          style={`--x: ${round(x)}%; --c: ${segments[index]!.color}`}
+        >
+          {labels[index]}
+        </span>
+      ))
+    }
   </div>
 
-  <div class="print-dose-plot" aria-hidden="true">
-    <span class="print-dose-line"></span>
-    <div class="print-dose-segments">
-      {
-        chart.segments.map((segment) => (
-          <div
-            class="print-dose-segment"
-            style={`--left: ${segment.left}%; --width: ${segment.width}%; --bar-color: ${segment.color}`}
-          >
-            <span class="print-dose-cat">{segment.label}</span>
-            {segment.isPoint ? (
-              <span class="print-dose-point"></span>
-            ) : (
-              <span
-                class:list={[
-                  "print-dose-bar",
-                  { "print-dose-bar-open": segment.openEnd },
-                ]}
-              ></span>
-            )}
-            {segment.showStart && (
-              <span class="print-dose-bound">
-                {formatDoseTick(segment.start)}
-              </span>
-            )}
-            {segment.showEnd && (
-              <span class="print-dose-bound print-dose-bound-end">
-                {formatDoseTick(segment.end)}
-                {segment.openEnd && "+"}
-              </span>
-            )}
-          </div>
-        ))
-      }
-    </div>
+  <div class="print-dose__track" aria-hidden="true">
+    {
+      segments.map((segment) =>
+        segment.isPoint ? (
+          <span
+            class="print-dose__point"
+            style={`--l: ${round(segment.left)}%; --c: ${segment.color}`}
+          />
+        ) : (
+          <span
+            class:list={[
+              "print-dose__bar",
+              { "print-dose__bar--open": segment.openEnd },
+            ]}
+            style={`--l: ${round(segment.left)}%; --w: ${round(segment.width)}%; --c: ${segment.color}`}
+          />
+        )
+      )
+    }
   </div>
 
-  <table class="print-dose-table">
-    <tbody>
-      {
-        chart.segments.map((segment) => (
-          <tr>
-            <th scope="row">
-              <span
-                class="print-dose-dot"
-                style={`--bar-color: ${segment.color}`}
-              ></span>
-              {segment.label}
-            </th>
-            <td>{segment.amount}</td>
-          </tr>
-        ))
-      }
-    </tbody>
-  </table>
+  <div class="print-dose__ticks" aria-hidden="true">
+    {
+      tickPlacement.map(({ index, x }) => (
+        <span class="print-dose__tick" style={`--x: ${round(x)}%`}>
+          {ticks[index]!.text}
+        </span>
+      ))
+    }
+  </div>
 </div>

@@ -20,12 +20,12 @@
 
 .psy-deck {
   container: psy-deck / inline-size;
-  --deck-gap: clamp(14px, 2.2cqi, 28px);
-  --deck-offset: 10.5rem;
+  --deck-gap: clamp(12px, 1.8cqi, 22px);
+  --deck-offset: 6.5rem;
   position: relative;
   display: grid;
   justify-items: center;
-  gap: 12px;
+  gap: 10px;
   min-width: 0;
 }
 
@@ -90,23 +90,19 @@
 
 
 .psy-card {
-  /* Hover tilt (set by JS on the element under the pointer). */
-  transform: perspective(calc(var(--card-w) * 4)) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
   /* A6 by default (print parity). Phones get a taller "phone card" below so
      text never drops under ~10.5px; everything else is in em of 1/--card-em. */
   --card-em: 28.5;
   --card-ratio: calc(148 / 105);
   --card-max-h-w: max(17rem, calc((100dvh - var(--deck-offset)) / var(--card-ratio)));
   --card-w: min(100cqi, 30rem, var(--card-max-h-w));
-  --face: color-mix(in oklab, var(--color-ink-2) 94%, var(--hue, #888) 6%);
-  --face-edge: color-mix(in oklab, var(--color-fg) 13%, transparent);
-  /* Near-opaque tiles: text never sits on the hologram or molecule. */
-  --tile: color-mix(in oklab, color-mix(in oklab, var(--color-fg) 7%, var(--face)) 94%, transparent);
+  --face: color-mix(in oklab, var(--color-ink-2) 95%, var(--hue, #888) 5%);
+  --face-edge: color-mix(in oklab, var(--color-fg) 14%, transparent);
+  --tile: color-mix(in oklab, var(--color-fg) 5.5%, var(--face));
   --tile-edge: color-mix(in oklab, var(--color-fg) 10%, transparent);
   --ink-soft: color-mix(in oklab, var(--color-fg) 92%, transparent);
-  --card-mute: color-mix(in oklab, var(--color-fg) 72%, transparent);
-  --flip-ms: 720ms;
+  --card-mute: color-mix(in oklab, var(--color-fg) 76%, transparent);
+  --flip-ms: 620ms;
   width: var(--card-w);
   font-size: max(10px, calc(var(--card-w) / var(--card-em)));
   perspective: calc(var(--card-w) * 3.6);
@@ -150,7 +146,7 @@
   gap: 0.5em;
   min-width: 0;
   min-height: calc(var(--card-w) * var(--card-ratio));
-  padding: 1.05em 0.95em 0.7em;
+  padding: 0.9em 0.85em 0.62em;
   border: 1px solid var(--face-edge);
   border-radius: var(--face-radius);
   overflow: clip;
@@ -168,7 +164,7 @@
   transition: visibility 0s linear 0s;
 }
 
-.psy-face > :not(.molecule-figure, .substance-hologram, .psy-foil, .psy-curl, [popover]) {
+.psy-face > :not(.molecule-figure, [popover]) {
   position: relative;
   z-index: 1;
 }
@@ -176,23 +172,19 @@
 .psy-face--front {
   background:
     var(--face-band),
-    radial-gradient(110% 62% at 100% 0%, color-mix(in oklab, var(--hue, #888) 20%, transparent), transparent 62%),
-    radial-gradient(80% 50% at 0% 100%, color-mix(in oklab, var(--hue, #888) 8%, transparent), transparent 70%),
+    radial-gradient(95% 48% at 100% 0%, color-mix(in oklab, var(--hue, #888) 12%, transparent), transparent 62%),
     var(--face);
 }
 
 .psy-face--back {
+  --face: color-mix(in oklab, #0c0c0e 96%, var(--hue, #888) 4%);
+  --tile: color-mix(in oklab, var(--color-fg) 6%, var(--face));
   transform: rotateY(180deg);
   visibility: hidden;
   transition-delay: var(--flip-ms);
   background:
     var(--face-band),
-    radial-gradient(90% 55% at 0% 0%, color-mix(in oklab, var(--hue, #888) 13%, transparent), transparent 62%),
-    repeating-linear-gradient(
-      135deg,
-      color-mix(in oklab, var(--color-fg) 2.2%, transparent) 0 1px,
-      transparent 1px 0.7em
-    ),
+    radial-gradient(85% 45% at 0% 0%, color-mix(in oklab, var(--hue, #888) 8%, transparent), transparent 60%),
     var(--face);
 }
 
@@ -244,239 +236,48 @@
   }
 }
 
-/* ---------- Tilt, foil & corner curl ---------- */
-
-.psy-card[data-tilting] {
-  transition-duration: 0.12s;
-}
-
-/* Holographic foil on both sides, laminated over the whole face: a fine
-   rainbow grating that slides with the pointer, an etched texture and a
-   glare. Colour-dodge leaves light text white and only tints dark areas, so
-   the copy stays readable; it is quiet at rest and blooms on hover/flip. */
-.psy-foil {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: var(--foil-rest, 0.055);
-  mix-blend-mode: color-dodge;
-  background:
-    radial-gradient(
-      farthest-corner circle at var(--glare-x, 82%) var(--glare-y, 10%),
-      hsl(0 0% 100% / 0.8) 0%,
-      hsl(0 0% 100% / 0.1) 20%,
-      transparent 42%
-    ),
-    repeating-linear-gradient(-45deg, hsl(0 0% 100% / 0.1) 0 1px, transparent 1px 0.38em),
-    repeating-linear-gradient(
-      115deg,
-      hsl(352 95% 64%) 0%,
-      hsl(32 95% 60%) 0.6%,
-      hsl(62 95% 58%) 1.2%,
-      hsl(140 80% 56%) 1.8%,
-      hsl(190 95% 60%) 2.4%,
-      hsl(240 90% 68%) 3%,
-      hsl(290 90% 66%) 3.6%,
-      hsl(352 95% 64%) 4.2%
-    );
-  background-size: 100% 100%, 100% 100%, 160% 160%;
-  background-position: center, center, var(--glare-x, 82%) var(--glare-y, 10%);
-  /* Vivid where the light falls, a faint sheen elsewhere. */
-  -webkit-mask-image: radial-gradient(
-    farthest-corner circle at var(--glare-x, 82%) var(--glare-y, 10%),
-    #000 0%,
-    rgb(0 0 0 / 0.45) 28%,
-    rgb(0 0 0 / 0.08) 70%
-  );
-  mask-image: radial-gradient(
-    farthest-corner circle at var(--glare-x, 82%) var(--glare-y, 10%),
-    #000 0%,
-    rgb(0 0 0 / 0.45) 28%,
-    rgb(0 0 0 / 0.08) 70%
-  );
-  transition: opacity 0.45s ease;
-}
-
-.psy-card[data-tilting] .psy-foil,
-.psy-face[data-tilting] .psy-foil {
-  opacity: 0.15;
-}
-
-/* A flip (or a corner tap) charges the foil: a bright sweep that settles. */
-.psy-card[data-holo-burst] .psy-foil,
-.psy-face[data-holo-burst] .psy-foil {
-  -webkit-mask-image: none;
-  mask-image: none;
-  animation: psy-holo-burst 1.4s cubic-bezier(0.22, 0.8, 0.2, 1);
-}
-
-@keyframes psy-holo-burst {
-  0% {
-    opacity: 0.1;
-    background-position: center, center, 0% 0%;
-  }
-  20% {
-    opacity: 0.6;
-  }
-  100% {
-    opacity: 0.07;
-    background-position: center, center, 100% 100%;
-  }
-}
-
-/* The reverse is darker, with a monochrome silver foil. */
-.psy-face--back {
-  --face: color-mix(in oklab, #08080a 95%, var(--hue, #888) 5%);
-  --foil-rest: 0.04;
-  --tile: color-mix(in oklab, color-mix(in oklab, var(--color-fg) 8%, var(--face)) 94%, transparent);
-}
-
-.psy-face--back .psy-foil {
-  background:
-    radial-gradient(
-      farthest-corner circle at var(--glare-x, 82%) var(--glare-y, 10%),
-      hsl(0 0% 100% / 0.85) 0%,
-      hsl(0 0% 100% / 0.12) 20%,
-      transparent 42%
-    ),
-    repeating-linear-gradient(-45deg, hsl(0 0% 100% / 0.06) 0 1px, transparent 1px 0.38em),
-    repeating-linear-gradient(
-      115deg,
-      hsl(220 8% 74%) 0%,
-      hsl(220 6% 56%) 1.2%,
-      hsl(210 12% 86%) 2.4%,
-      hsl(220 6% 52%) 3.6%,
-      hsl(220 8% 74%) 4.8%
-    );
-  background-size: 100% 100%, 100% 100%, 160% 160%;
-  background-position: center, center, var(--glare-x, 82%) var(--glare-y, 10%);
-}
-
-.psy-face--back .psy-curl::after {
-  background:
-    linear-gradient(315deg, hsl(0 0% 100% / 0.4) 0%, transparent 50%),
-    linear-gradient(135deg, hsl(220 6% 40%) 0%, hsl(220 6% 22%) 100%);
-}
-
-.psy-face--back[data-corner] .psy-curl::after {
-  background:
-    linear-gradient(315deg, hsl(0 0% 100% / 0.6) 0%, transparent 45%),
-    linear-gradient(135deg, hsl(220 8% 86%) 0%, hsl(220 6% 52%) 55%, hsl(220 8% 74%) 100%);
-}
-
-/* Corners are flip hotspots; a folded corner hints at them. */
-.psy-face[data-corner] {
-  cursor: pointer;
-}
-
-.psy-curl {
-  --curl: 1.3em;
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  z-index: 3;
-  width: var(--curl);
-  height: var(--curl);
-  pointer-events: none;
-  filter: drop-shadow(-0.12em -0.12em 0.22em rgb(0 0 0 / 0.5));
-  transition: width 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), height 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-/* The corner beyond the fold, then the folded flap lying on the card. */
-.psy-curl::before,
-.psy-curl::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-
-.psy-curl::before {
-  background: color-mix(in oklab, var(--color-ink) 88%, transparent);
-  clip-path: polygon(100% 0, 100% 100%, 0 100%);
-}
-
-.psy-curl::after {
-  /* The flap shows the card's reverse: its colour, with a foil glint
-     along the fold. */
-  background:
-    linear-gradient(315deg, hsl(0 0% 100% / 0.45) 0%, hsl(0 0% 100% / 0.08) 30%, transparent 55%),
-    linear-gradient(
-      135deg,
-      color-mix(in oklab, var(--hue, #888) 30%, var(--color-ink-3)) 0%,
-      color-mix(in oklab, var(--hue, #888) 55%, var(--color-ink-3)) 100%
-    );
-  clip-path: polygon(0 0, 100% 0, 0 100%);
-}
-
-.psy-face[data-corner] .psy-curl::after {
-  background:
-    linear-gradient(315deg, hsl(0 0% 100% / 0.55) 0%, transparent 45%),
-    linear-gradient(
-      135deg,
-      hsl(190 90% 68%) 0%,
-      hsl(280 80% 72%) 40%,
-      color-mix(in oklab, var(--hue, #888) 70%, white) 100%
-    );
-}
-
-.psy-face[data-corner] .psy-curl {
-  --curl: 2.6em;
-}
-
-.psy-face[data-corner="bl"] .psy-curl {
-  right: auto;
-  left: 0;
-  transform: scaleX(-1);
-}
-
-.psy-face[data-corner="tr"] .psy-curl {
-  top: 0;
-  bottom: auto;
-  transform: scaleY(-1);
-}
-
-.psy-face[data-corner="tl"] .psy-curl {
-  top: 0;
-  right: auto;
-  bottom: auto;
-  left: 0;
-  transform: scale(-1, -1);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .psy-card,
-  .psy-face {
-    --tilt-x: 0deg;
-    --tilt-y: 0deg;
-  }
-
-  .psy-card[data-holo-burst] .psy-foil,
-  .psy-face[data-holo-burst] .psy-foil {
-    animation: none;
-  }
-}
-
 /* ---------- Header ---------- */
 
 .psy-head {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.32em;
+  gap: 0.28em;
   min-width: 0;
-  margin-top: 0.1em;
+  margin-top: 0.05em;
+}
+
+.psy-head--tap {
+  margin: -0.2em -0.35em 0;
+  padding: 0.2em 0.35em;
+  border-radius: 0.65em;
+  transition: background-color 140ms ease;
+}
+
+.psy-head--tap:has(.psy-tap:hover) {
+  background: color-mix(in oklab, var(--color-fg) 4.5%, transparent);
+}
+
+.psy-head__top {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  width: 100%;
+  min-width: 0;
 }
 
 .psy-head__title {
   margin: 0;
-  padding-right: 4em;
-  font-size: 2.2em;
+  font-size: 2.15em;
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.04em;
   text-wrap: balance;
+}
+
+.psy-head__info {
+  margin-left: auto;
 }
 
 .psy-head__title--long {
@@ -538,25 +339,11 @@
 
 /* ---------- Molecule artwork (front, top right) ---------- */
 
-.psy-face .substance-hologram {
-  inset: 0 0 auto auto;
-  width: 13.5em;
-  height: 13.5em;
-  /* Rounded on its own: a WebGPU canvas is composited, and Safari does not
-     clip composited children to the face's corners. */
-  border-top-right-radius: calc(var(--face-radius) - 1px);
-}
-
 .psy-face .molecule-figure {
-  --molecule-frame-size: 10.5em;
-  top: 8px;
-  right: 8px;
-  opacity: 0.2;
-}
-
-/* The reverse carries the same seal, quieter, beneath the frosted tiles. */
-.psy-face--back .molecule-figure {
-  opacity: 0.12;
+  --molecule-frame-size: 9.5em;
+  top: 6px;
+  right: 6px;
+  opacity: 0.14;
 }
 
 /* ---------- Bento ---------- */
@@ -580,12 +367,11 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.3em;
+  gap: 0.28em;
   min-width: 0;
-  padding: 0.52em 0.66em 0.58em;
+  padding: 0.46em 0.6em 0.5em;
   border: 1px solid var(--tile-edge);
   border-radius: 0.8em;
-  /* No backdrop blur: blur inside the tilted 3D card flickers. */
   background: var(--tile);
 }
 
@@ -1092,7 +878,7 @@
 }
 
 .psy-curve__bar.is-peak {
-  box-shadow: 0 0 0.45em color-mix(in oklab, var(--hue, var(--color-fg)) 45%, transparent);
+  background: var(--hue, var(--color-fg));
 }
 
 .psy-curve__bar.is-comedown {
@@ -1148,10 +934,28 @@
   color: var(--color-caution);
 }
 
-.psy-caution a {
+.psy-caution a,
+.psy-caution__more {
   color: var(--ink-soft);
   text-decoration: none;
   border-bottom: 1px dotted color-mix(in oklab, var(--color-fg) 35%, transparent);
+}
+
+.psy-caution__more {
+  padding: 0;
+  border-top: 0;
+  border-left: 0;
+  border-right: 0;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.psy-avoid__more {
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
 }
 
 /* ---------- Footer / flip ---------- */
@@ -1162,20 +966,49 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.6em;
-  min-height: 2.1em;
+  min-height: 1.45em;
 }
 
-.psy-foot__brand {
+.psy-foot__brand,
+.psy-foot__sources {
   display: inline-flex;
   align-items: center;
-  gap: 0.4em;
+  gap: 0.38em;
   color: var(--color-fg-mute);
   font-size: 0.64em;
   font-weight: 750;
   letter-spacing: 0.02em;
 }
 
-.psy-foot__brand img {
+.psy-foot__sources {
+  padding: 0.22em 0.55em 0.22em 0.3em;
+  margin-left: -0.3em;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
+  transition: color 140ms ease, background-color 140ms ease;
+}
+
+.psy-foot__sources:hover,
+.psy-foot__sources:focus-visible {
+  color: var(--color-fg);
+  background: color-mix(in oklab, var(--color-fg) 7%, transparent);
+}
+
+.psy-foot__sources svg {
+  width: 0.95em;
+  height: 0.95em;
+  opacity: 0.65;
+}
+
+.psy-foot__sep {
+  opacity: 0.45;
+}
+
+.psy-foot__brand img,
+.psy-foot__sources img {
   width: 1.3em;
   height: 1.3em;
   border-radius: 0.3em;
@@ -1208,13 +1041,14 @@
   transform: translateY(-1px);
 }
 
-.psy-flip--icon {
-  flex: none;
-  min-height: 2.4em;
-  padding: 0 0.8em 0 0.7em;
+.psy-flip--back {
   color: var(--color-fg);
   background: color-mix(in oklab, var(--color-fg) 10%, transparent);
   box-shadow: none;
+}
+
+.psy-flip--back:hover {
+  background: color-mix(in oklab, var(--color-fg) 16%, transparent);
 }
 
 /* ---------- Spacing & dependence ---------- */
@@ -1269,7 +1103,6 @@
 
 .psy-spacing__cell.is-use {
   background: var(--hue, var(--color-fg));
-  box-shadow: 0 0 0.5em color-mix(in oklab, var(--hue, var(--color-fg)) 70%, transparent);
 }
 
 .psy-spacing__span {
@@ -1342,9 +1175,41 @@
   letter-spacing: -0.01em;
 }
 
-/* ---------- Back: legal · help · dependence ----------
-   Local tiles share the last row: legal and dependence pair up 7/5, or
-   three abreast once there are local services to list. */
+/* ---------- Back: legal · dependence · help ----------
+   Legal (7) and dependence (5) always fill one 12-column row cleanly.
+   When local services exist, help sits right below as a compact horizontal
+   strip so the back stays inside the exact A6 height budget with zero gaps. */
+
+.psy-bento--back {
+  gap: 0.3em;
+}
+
+.psy-bento--back .psy-tile {
+  gap: 0.24em;
+  padding: 0.42em 0.6em 0.46em;
+}
+
+.psy-bento--back .psy-risks {
+  gap: 0.26em;
+}
+
+.psy-bento--back .psy-risks p {
+  font-size: 0.67em;
+  line-height: 1.24;
+}
+
+.psy-bento--back .psy-emergency__actions {
+  font-size: 0.67em;
+  line-height: 1.25;
+}
+
+.psy-bento--back .psy-dependence__text {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
 
 .psy-tile--legal,
 .psy-tile--help,
@@ -1354,53 +1219,25 @@
 
 .psy-tile--legal { grid-column: span 7; }
 .psy-tile--dependence { grid-column: span 5; }
-.psy-tile--help { grid-column: span 12; }
-
-.psy-bento--back:has(.psy-tile--help:not([hidden])) :is(.psy-tile--legal, .psy-tile--help, .psy-tile--dependence) {
-  grid-column: span 4;
+.psy-tile--help {
+  grid-column: span 12;
+  padding-block: 0.36em;
 }
 
-.psy-tile--legal .psy-tile__head,
-.psy-tile--help .psy-tile__head {
-  flex-wrap: wrap;
-  row-gap: 0.3em;
+.psy-tile--legal .psy-tile__head {
+  flex-wrap: nowrap;
+  gap: 0.35em;
 }
 
-/* Narrow tiles keep the headline figure; the prose is in the popover and
-   the whole tile opens it. */
-@container (max-width: 10.5em) {
-  .psy-dependence__text,
-  .psy-help-names .psy-help__where {
-    display: none;
-  }
-
-  .psy-tile h3 {
-    letter-spacing: 0.05em;
-  }
-
-  .psy-tile--dependence .psy-info-btn {
-    width: 0;
-    min-height: 0;
-    padding: 0;
-    border: 0;
-    background: none;
-  }
-
-  .psy-tile--dependence .psy-info-btn svg {
-    display: none;
-  }
-
-  .psy-tile--dependence .psy-meter__label::after {
-    content: " ›";
-    color: var(--color-fg-mute);
-    font-weight: 700;
-  }
+.psy-help-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22em;
+  min-width: 0;
 }
 
-@container (max-width: 6.5em) {
-  .psy-tile h3 svg {
-    display: none;
-  }
+.psy-help-row h3 {
+  flex: none;
 }
 
 /* ---------- Back: risks, combos, emergency ---------- */
@@ -1624,19 +1461,21 @@
 .psy-help-names {
   display: flex;
   flex: 1;
-  flex-direction: column;
-  gap: 0.22em;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.16em 0.65em;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .psy-help-names__item {
-  display: flex;
+  display: inline-flex;
   align-items: baseline;
-  gap: 0.4em;
+  gap: 0.3em;
   min-width: 0;
-  font-size: 0.7em;
+  max-width: 100%;
+  font-size: 0.66em;
   font-weight: 750;
   line-height: 1.25;
   white-space: nowrap;
@@ -1660,25 +1499,7 @@
 
 .psy-help-names__more {
   display: flex;
-  margin-top: auto;
-}
-
-/* With the row to itself, names run on one line and end with the link. */
-@container (min-width: 16em) {
-  .psy-help-names {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.25em 0.9em;
-  }
-
-  .psy-help-names__item {
-    max-width: 100%;
-  }
-
-  .psy-help-names__more {
-    margin: 0 0 0 auto;
-  }
+  margin-left: auto;
 }
 
 .psy-help {
@@ -1816,10 +1637,10 @@
   display: -webkit-box;
   overflow: hidden;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
   color: var(--card-mute);
-  font-size: 0.95em;
+  font-size: 0.92em;
 }
 
 .psy-legal[hidden],
@@ -1876,116 +1697,391 @@
 }
 
 .psy-legal--popover {
-  font-size: 0.9em;
-  margin-bottom: 0.6em;
+  font-size: 0.88em;
+  margin-bottom: 0.35em;
 }
 
 .psy-popover__subhead {
-  margin: 0.9em 0 0.3em;
-  color: var(--color-fg-mute);
-  font-size: 0.72em;
+  margin: 0;
+  color: var(--card-mute, var(--color-fg-mute));
+  font-size: 0.68em;
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
 }
 
 .psy-popover__sources {
   display: grid;
-  gap: 0.3em;
+  gap: 0.35em;
   margin: 0;
-  padding-left: 1.1em;
-  font-size: 0.84em;
+  padding-left: 1.15em;
+  font-size: 0.8em;
+  line-height: 1.4;
 }
 
 .psy-popover__sources a {
   color: var(--color-fg);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--color-fg) 28%, transparent);
+  text-underline-offset: 2px;
 }
 
-/* ---------- Popovers (other routes, comparison, ratings) ---------- */
+/* ---------- Detail modals (A6 cards with matching 105 × 148 ratio) ---------- */
 
 .psy-popover {
-  /* Top-layer content: sized for the viewport, not the card. */
-  font-size: min(15px, calc((100vw - 32px) / 25));
-  width: min(25em, calc(100vw - 32px));
-  max-height: min(84dvh, 44em);
+  --pop-w: min(27.5rem, calc(100vw - 24px), calc((100dvh - 32px) * 105 / 148));
+  --pop-h: calc(var(--pop-w) * 148 / 105);
+  --face: color-mix(in oklab, var(--color-ink-2) 95%, var(--hue, #888) 5%);
+  --tile: color-mix(in oklab, var(--color-fg) 5.5%, var(--face));
+  --tile-edge: color-mix(in oklab, var(--color-fg) 10%, transparent);
+  --ink-soft: color-mix(in oklab, var(--color-fg) 90%, transparent);
+  --card-mute: color-mix(in oklab, var(--color-fg) 74%, transparent);
+  --face-band: linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--hue, #888), black 10%),
+      var(--hue, #888) 40%,
+      color-mix(in oklab, var(--hue, #888), white 18%)
+    )
+    top / 100% 0.3em no-repeat border-box;
+  font-size: max(12.5px, calc(var(--pop-w) / 26.5));
+  width: var(--pop-w);
+  height: var(--pop-h);
+  max-height: calc(100dvh - 24px);
   margin: auto;
-  padding: 1em 1.1em 1.15em;
-  overflow: auto;
+  padding: 0.95em 0.9em 0.65em;
+  overflow: hidden;
   color: var(--color-fg);
-  background: var(--color-ink-2);
-  border: 1px solid color-mix(in oklab, var(--color-fg) 14%, transparent);
-  border-radius: 1.1em;
-  box-shadow: 0 2em 4em -1em rgb(0 0 0 / 0.65);
+  background:
+    var(--face-band),
+    radial-gradient(95% 42% at 100% 0%, color-mix(in oklab, var(--hue, #888) 12%, transparent), transparent 62%),
+    var(--face);
+  border: 1px solid color-mix(in oklab, var(--color-fg) 15%, transparent);
+  border-radius: 1.3em;
+  box-shadow:
+    0 0.1em 0 color-mix(in oklab, var(--color-fg) 6%, transparent) inset,
+    0 2.2em 4.5em -1.2em rgb(0 0 0 / 0.72),
+    0 0.5em 1.2em -0.3em rgb(0 0 0 / 0.45);
   overscroll-behavior: contain;
-}
-
-.psy-popover--wide {
-  width: min(30em, calc(100vw - 32px));
+  transform-origin: center center;
 }
 
 .psy-popover::backdrop {
-  background: rgb(0 0 0 / 0.5);
-  -webkit-backdrop-filter: blur(3px);
-  backdrop-filter: blur(3px);
+  background: rgb(0 0 0 / 0.56);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: opacity 220ms ease;
+}
+
+.psy-popover[data-closing]::backdrop {
+  opacity: 0;
 }
 
 .psy-popover:popover-open {
   display: flex;
   flex-direction: column;
-  gap: 0.9em;
+  gap: 0.55em;
 }
 
 .psy-popover__head {
   display: flex;
-  align-items: center;
+  flex: none;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 0.75em;
+  gap: 0.65em;
+  padding-bottom: 0.4em;
+  border-bottom: 1px solid color-mix(in oklab, var(--color-fg) 9%, transparent);
+}
+
+.psy-popover__titles {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12em;
+  min-width: 0;
+}
+
+.psy-popover__kicker {
+  margin: 0;
+  color: var(--hue, var(--color-fg-mute));
+  font-size: 0.65em !important;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  line-height: 1.2 !important;
+  text-transform: uppercase;
 }
 
 .psy-popover__head h3 {
   margin: 0;
-  font-size: 1em;
+  font-size: 1.15em;
   font-weight: 800;
-  letter-spacing: -0.01em;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.psy-popover__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.5em;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 0.15em;
+  scrollbar-width: thin;
+}
+
+.psy-popover__tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4em;
+  padding: 0.62em 0.72em;
+  border: 1px solid var(--tile-edge);
+  border-radius: 0.8em;
+  background: var(--tile);
+}
+
+.psy-popover__lead {
+  color: var(--color-fg);
+  font-size: 0.84em !important;
+  line-height: 1.48 !important;
+  text-wrap: pretty;
 }
 
 .psy-popover p {
   margin: 0;
-  font-size: 0.88em;
-  line-height: 1.5;
+  font-size: 0.82em;
+  line-height: 1.45;
+  color: var(--ink-soft);
 }
 
 .psy-popover__close {
   display: grid;
   flex: none;
   place-items: center;
-  width: 2.2em;
-  height: 2.2em;
-  border: 0;
+  width: 2.1em;
+  height: 2.1em;
+  border: 1px solid var(--tile-edge);
   border-radius: 50%;
   color: var(--color-fg-mute);
-  background: color-mix(in oklab, var(--color-fg) 8%, transparent);
+  background: color-mix(in oklab, var(--color-fg) 7%, transparent);
   cursor: pointer;
+  transition: color 140ms ease, background-color 140ms ease;
 }
 
 .psy-popover__close:hover {
   color: var(--color-fg);
+  background: color-mix(in oklab, var(--color-fg) 14%, transparent);
 }
 
 .psy-popover__route {
   display: flex;
   flex-direction: column;
   gap: 0.45em;
-  padding: 0.7em 0.8em;
+  padding: 0.62em 0.72em;
+  border: 1px solid var(--tile-edge);
   border-radius: 0.8em;
-  background: color-mix(in oklab, var(--color-fg) 5%, transparent);
-  --face: var(--color-ink-2);
-  --ink-soft: color-mix(in oklab, var(--color-fg) 84%, transparent);
+  background: var(--tile);
+}
+
+.psy-popover__dose-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(5.2em, 1fr));
+  gap: 0.25em 0.55em;
+  margin: 0.1em 0 0;
+  padding-top: 0.4em;
+  border-top: 1px dashed var(--tile-edge);
+}
+
+.psy-popover__dose-grid div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.05em;
+}
+
+.psy-popover__dose-grid dt {
+  color: var(--c, var(--color-fg-mute));
+  font-size: 0.64em;
+  font-weight: 800;
+  text-transform: lowercase;
+}
+
+.psy-popover__dose-grid dd {
+  margin: 0;
+  color: var(--color-fg);
+  font-size: 0.72em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.psy-popover__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.psy-popover__pills li {
+  padding: 0.22em 0.55em;
+  border: 1px solid var(--tile-edge);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--color-fg) 4%, transparent);
+  color: var(--ink-soft);
+  font-size: 0.74em;
+  line-height: 1.25;
+}
+
+.psy-popover__pills--links li {
+  padding: 0;
+}
+
+.psy-popover__pills--links a {
+  display: block;
+  padding: 0.22em 0.55em;
+  color: inherit;
+  text-decoration: none;
+}
+
+.psy-popover__pills--links a:hover {
+  color: var(--color-fg);
+}
+
+.psy-popover__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.psy-popover__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  padding: 0.3em 0.65em;
+  border: 1px solid var(--tile-edge);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--color-fg) 6%, transparent);
+  color: var(--color-fg);
+  font-size: 0.76em;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.psy-popover__links a:hover {
+  background: color-mix(in oklab, var(--color-fg) 12%, transparent);
+}
+
+.psy-popover__links svg {
+  width: 0.95em;
+  height: 0.95em;
+  opacity: 0.7;
+}
+
+.psy-popover__pw-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5em;
+  font-size: 0.72em;
+  font-weight: 700;
+  color: var(--card-mute);
+}
+
+.psy-popover__pw-head img {
+  height: 1.35em;
+  width: auto;
+  object-fit: contain;
+}
+
+.psy-effects--popover {
+  grid-template-columns: 1fr 1fr;
+}
+
+.psy-popover__body--combos .substance-combos h3 {
+  display: none;
+}
+
+.psy-popover__body--combos .substance-combos-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4em;
+  margin: 0;
+}
+
+.psy-popover__body--combos .substance-combos-list > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25em;
+  padding: 0.52em 0.65em;
+  border: 1px solid var(--tile-edge);
+  border-radius: 0.75em;
+  background: var(--tile);
+}
+
+.psy-popover__body--combos .substance-combos-list dt {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  color: var(--color-fg);
+  font-size: 0.72em;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.psy-popover__body--combos .substance-combos-risk-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 0.4em;
+  background: var(--hue);
+  color: var(--hue-ink);
+}
+
+.psy-popover__body--combos .substance-combos-list dd {
+  margin: 0;
+  font-size: 0.78em;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.psy-popover__meta-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  margin-top: auto;
+  padding-top: 0.2em;
+}
+
+.psy-popover__meta-foot .card-contribute {
+  grid-template-columns: 1fr;
+  gap: 0.45em;
+  padding-top: 0.55em;
+}
+
+.psy-popover__foot {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5em;
+  padding-top: 0.4em;
+  border-top: 1px solid color-mix(in oklab, var(--color-fg) 9%, transparent);
+}
+
+.psy-popover__foot-meta {
+  color: var(--color-fg-mute);
+  font-size: 0.64em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .psy-popover__note {
   color: var(--color-fg-mute);
-  font-size: 0.8em !important;
+  font-size: 0.76em !important;
 }
 
 .psy-gable {
@@ -2085,13 +2181,9 @@
     .psy-deck:has(.psy-deck__radio[value="back"]:checked) .psy-card__inner {
       grid-template-columns: 1fr 1fr;
       column-gap: var(--deck-gap);
-      /* Each side keeps its own height instead of stretching to the other. */
-      align-items: start;
+      align-items: stretch;
       transform: none;
       transition: none;
-      /* Nothing flips here. In a shared 3D context the half of a tilted side
-         under the pointer sinks behind this element's plane, which then takes
-         the pointer: hover drops, the side springs back and clicks miss. */
       transform-style: flat;
     }
 
@@ -2100,36 +2192,23 @@
       grid-area: auto;
       position: relative;
       inset: auto;
-      /* Each side tilts on its own when both are shown. */
-      transform: perspective(calc(var(--card-w) * 4)) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+      transform: none;
       visibility: visible;
-      transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-
-    .psy-face[data-tilting] {
-      transition-duration: 0.12s;
-    }
-
-    .psy-curl {
-      --curl: 0em;
+      transition: none;
     }
   }
 }
 
 /* ---------- Light scheme ---------- */
 
-html[data-color-scheme="light"] .psy-card {
+html[data-color-scheme="light"] .psy-card,
+html[data-color-scheme="light"] .psy-popover {
   --face: color-mix(in oklab, #ffffff 94%, var(--hue, #888) 6%);
   --tile: color-mix(in oklab, color-mix(in oklab, var(--color-fg) 4%, var(--face)) 94%, transparent);
 }
 
-.psy-popover {
-  --face: var(--color-ink-2);
-  --ink-soft: color-mix(in oklab, var(--color-fg) 84%, transparent);
-}
-
 .psy-popover .psy-route {
-  font-size: 0.85em;
+  font-size: 0.82em;
 }
 
 .psy-meter--wide {

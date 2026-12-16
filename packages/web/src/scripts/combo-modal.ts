@@ -746,6 +746,8 @@ function handleDelegatedClick(event: MouseEvent): void {
   if (!target) return;
 
   event.preventDefault();
+  const openPopover = anchor.closest<HTMLElement>("[popover]:popover-open");
+  if (openPopover) openPopover.hidePopover();
   void navigateToModal(target, true, anchor);
 }
 

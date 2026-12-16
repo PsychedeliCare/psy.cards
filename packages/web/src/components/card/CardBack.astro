@@ -1,8 +1,6 @@
 ---
 import { Icon } from "@twodft/astro-icon/components";
 import StatusIcon from "../Icon.astro";
-import MoleculeFigure from "../MoleculeFigure.astro";
-import { keyToSlug } from "../../data/slug";
 import type { CardData } from "../../data/harm-reduction";
 import type { Locale } from "../../i18n/locales";
 import { getUiMessages } from "../../i18n/load-locale";
@@ -13,49 +11,36 @@ interface Props {
   locale: Locale;
   uid: string;
   displayName: string;
-  hasStructure: boolean;
 }
 
-const { data, locale, uid, displayName, hasStructure } = Astro.props;
+const { data, locale, uid, displayName } = Astro.props;
 const ui = getUiMessages(locale);
 const c = data.content;
 const level = Math.min(5, Math.max(1, data.dependence.level));
 const levelLabel = t(locale, ui, `card.dependenceLevels.${level}`);
-const dependencePopover = `${uid}-pop-dependence`;
 const emergencyNumber = t(locale, ui, "card.emergencyNumber");
-// Two rows of chips at most; the full list lives in the details below.
+// Two rows of chips at most; the full 24-substance list opens in a detail card.
 const MAX_AVOID = 7;
 const shownAvoid = data.avoid.length > MAX_AVOID + 1 ? data.avoid.slice(0, MAX_AVOID) : data.avoid;
 const hiddenAvoid = data.avoid.length - shownAvoid.length;
 const MAX_CAUTION = 6;
 const shownCaution = data.caution.slice(0, data.caution.length > MAX_CAUTION + 1 ? MAX_CAUTION : undefined);
 const hiddenCaution = data.caution.length - shownCaution.length;
-const combosHeadingId = `substance-combos-${data.key.replace(/[^a-z0-9_-]+/gi, "-")}`;
+
+const aboutPopover = `${uid}-pop-about`;
+const combosPopover = `${uid}-pop-combos`;
+const dependencePopover = `${uid}-pop-dependence`;
 const legalPopover = `${uid}-pop-legal`;
 const helpPopover = `${uid}-pop-help`;
 const callingPopover = `${uid}-pop-calling`;
 ---
 
-<section class="psy-face psy-face--back" id={`${uid}-back`} aria-labelledby={`${uid}-back-title`} data-hologram-host>
-  <span class="psy-foil" aria-hidden="true"></span>
-  {hasStructure && (
-    <canvas
-      class="substance-hologram"
-      data-molecule-mask={`/assets/molecules/${keyToSlug(data.key)}.png`}
-      data-hologram-tone="silver"
-      aria-hidden="true"
-    />
-  )}
-  <MoleculeFigure substanceKey={data.key} />
+<section class="psy-face psy-face--back" id={`${uid}-back`} aria-labelledby={`${uid}-back-title`}>
   <header class="psy-head psy-head--back">
     <div>
       <p class="psy-head__kicker">{displayName}</p>
       <h2 class="psy-head__title psy-head__title--back" id={`${uid}-back-title`}>{t(locale, ui, "card.flipToSafety")}</h2>
     </div>
-    <label class="psy-flip psy-flip--icon" for={`${uid}-side-front`} title={t(locale, ui, "card.flipToDose")}>
-      <Icon name="ph:arrows-counter-clockwise-bold" aria-hidden="true" />
-      <span>{t(locale, ui, "card.faceDose")}</span>
-    </label>
   </header>
 
   <div class="psy-bento psy-bento--back">
@@ -76,11 +61,22 @@ const callingPopover = `${uid}-pop-calling`;
       </section>
     )}
 
-    <section class="psy-tile psy-tile--avoid psy-span-12" aria-labelledby={`${uid}-avoid`}>
-      <h3 id={`${uid}-avoid`}>
-        <Icon name="ph:prohibit-fill" aria-hidden="true" />
-        {t(locale, ui, "card.avoid")}
-      </h3>
+    <section class="psy-tile psy-tile--avoid psy-tile--tap psy-span-12" aria-labelledby={`${uid}-avoid`}>
+      <div class="psy-tile__head">
+        <h3 id={`${uid}-avoid`}>
+          <Icon name="ph:prohibit-fill" aria-hidden="true" />
+          {t(locale, ui, "card.avoid")}
+        </h3>
+        <button
+          type="button"
+          class="psy-chip-btn psy-tap"
+          popovertarget={combosPopover}
+          aria-label={t(locale, ui, "substanceCard.combos")}
+        >
+          {t(locale, ui, "substanceCard.combos")}
+          <Icon name="ph:caret-right-bold" aria-hidden="true" />
+        </button>
+      </div>
       <div class="psy-avoid-body">
         {data.avoid.length > 0 ? (
           <ul class="psy-avoid">
@@ -94,9 +90,9 @@ const callingPopover = `${uid}-pop-calling`;
             ))}
             {hiddenAvoid > 0 && (
               <li>
-                <a href={`#${combosHeadingId}`} class="psy-avoid__chip psy-avoid__more" data-scroll-to-combos>
+                <button type="button" class="psy-avoid__chip psy-avoid__more" popovertarget={combosPopover}>
                   {tFormat(locale, ui, "card.otherRoutesCount", { count: String(hiddenAvoid) })}
-                </a>
+                </button>
               </li>
             )}
           </ul>
@@ -110,7 +106,7 @@ const callingPopover = `${uid}-pop-calling`;
               <><a href={combo.href} data-combo={combo.slug}>{combo.label}</a>{index < shownCaution.length - 1 ? ", " : ""}</>
             ))}
             {hiddenCaution > 0 && (
-              <>{" "}<a href={`#${combosHeadingId}`} data-scroll-to-combos>+{hiddenCaution}</a></>
+              <>{" "}<button type="button" class="psy-caution__more" popovertarget={combosPopover}>+{hiddenCaution}</button></>
             )}
           </p>
         )}
@@ -171,23 +167,6 @@ const callingPopover = `${uid}-pop-calling`;
       <p class="psy-tile__text psy-tile__text--small" data-local-legal-empty>{t(locale, ui, "country.prompt")}</p>
     </section>
 
-    <section class="psy-tile psy-tile--help psy-tile--tap" aria-labelledby={`${uid}-help`} data-local-help hidden>
-      <div class="psy-tile__head">
-        <h3 id={`${uid}-help`}>
-          <Icon name="ph:hand-heart-fill" aria-hidden="true" />
-          {t(locale, ui, "card.help")}
-        </h3>
-      </div>
-      <ul class="psy-help-names" data-local-help-names>
-        <li class="psy-help-names__more">
-          <button type="button" class="psy-legal__more psy-tap" popovertarget={helpPopover}>
-            {t(locale, ui, "card.helpAll")}
-            <Icon name="ph:caret-right-bold" aria-hidden="true" />
-          </button>
-        </li>
-      </ul>
-    </section>
-
     <section class="psy-tile psy-tile--dependence psy-tile--tap" aria-labelledby={`${uid}-dependence`}>
       <div class="psy-tile__head">
         <h3 id={`${uid}-dependence`}>
@@ -204,7 +183,36 @@ const callingPopover = `${uid}-pop-calling`;
       <p class="psy-meter__label">{levelLabel}</p>
       {c.dependence && <p class="psy-tile__text psy-tile__text--small psy-dependence__text">{c.dependence}</p>}
     </section>
+
+    <section class="psy-tile psy-tile--help psy-tile--tap" aria-labelledby={`${uid}-help`} data-local-help hidden>
+      <div class="psy-help-row">
+        <h3 id={`${uid}-help`}>
+          <Icon name="ph:hand-heart-fill" aria-hidden="true" />
+          {t(locale, ui, "card.help")}
+        </h3>
+        <ul class="psy-help-names" data-local-help-names>
+          <li class="psy-help-names__more">
+            <button type="button" class="psy-legal__more psy-tap" popovertarget={helpPopover}>
+              {t(locale, ui, "card.helpAll")}
+              <Icon name="ph:caret-right-bold" aria-hidden="true" />
+            </button>
+          </li>
+        </ul>
+      </div>
+    </section>
   </div>
 
-  <span class="psy-curl" aria-hidden="true"></span>
+  <footer class="psy-foot">
+    <button type="button" class="psy-foot__sources" popovertarget={aboutPopover}>
+      <img src="/favicon.png" alt="" width="14" height="14" />
+      <span>{t(locale, ui, "card.brand")}</span>
+      <span class="psy-foot__sep" aria-hidden="true">·</span>
+      <span>{t(locale, ui, "card.sources")}</span>
+      <Icon name="ph:caret-right-bold" aria-hidden="true" />
+    </button>
+    <label class="psy-flip psy-flip--back" for={`${uid}-side-front`}>
+      <Icon name="ph:arrows-counter-clockwise-bold" aria-hidden="true" />
+      {t(locale, ui, "card.faceDose")}
+    </label>
+  </footer>
 </section>

@@ -61,7 +61,7 @@ const {
         <div class="hc__face hc__face--front">
           <slot />
           {!real && !matte && <span class="hc__foil" aria-hidden="true" />}
-          <span class="hc__glare" aria-hidden="true" />
+          {!real && <span class="hc__glare" aria-hidden="true" />}
         </div>
         {
           flip && (

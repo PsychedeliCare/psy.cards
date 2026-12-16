@@ -1057,14 +1057,11 @@ const waveCounts = EUROPE_WAVES.reduce<Array<{ countries: number; languages: num
       import { initSubstanceCards } from "../scripts/substance-card.ts";
       import { initSmilesDrawer } from "../scripts/smiles-drawer.ts";
       import { initLocalInfo } from "../scripts/local-info.ts";
-      import { initHolographicCards } from "../scripts/holographic-cards.ts";
 
       initLocalInfo();
       initSubstanceCards();
       initSmilesDrawer();
       initAboutPage();
-      const disposeHolograms = initHolographicCards();
-      if (import.meta.hot) import.meta.hot.dispose(disposeHolograms);
     </script>
   </body>
 </html>

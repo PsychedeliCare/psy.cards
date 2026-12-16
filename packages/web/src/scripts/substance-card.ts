@@ -22,7 +22,6 @@ import { getProfile, onProfileChange, type BodyProfile } from "./body-profile";
 
 const DECK = "[data-psy-deck]";
 const SWIPE_MIN_PX = 48;
-const FLIP_MS = 720;
 let initialised = false;
 
 function format(value: number, digits = 0): string {
@@ -188,200 +187,6 @@ function handleSideChange(event: Event): void {
   const angle = (angles.get(deck) ?? (radio.value === "back" ? 0 : -180)) + direction * 180;
   angles.set(deck, angle);
   deck.style.setProperty("--flip-angle", `${angle}deg`);
-  const card = deck.querySelector<HTMLElement>(".psy-card");
-  if (card) {
-    clearTilt(card);
-    burst(card);
-  }
-  // Holograms follow which side is visible: the incoming side at once, the
-  // outgoing one once the turn completes.
-  document.dispatchEvent(new CustomEvent("psy:card-flip"));
-  window.setTimeout(() => document.dispatchEvent(new CustomEvent("psy:card-flip")), FLIP_MS + 40);
-}
-
-/* ---------- Holographic burst ---------- */
-
-const burstTimers = new WeakMap<HTMLElement, number>();
-
-/** Charges the foil (CSS) and the molecule seals (WebGPU) for a moment. */
-function burst(element: HTMLElement): void {
-  if (reducedMotion.matches) return;
-  element.removeAttribute("data-holo-burst");
-  void element.offsetWidth; // restart the CSS animation
-  element.setAttribute("data-holo-burst", "");
-  window.clearTimeout(burstTimers.get(element));
-  burstTimers.set(element, window.setTimeout(() => element.removeAttribute("data-holo-burst"), 1500));
-  const hosts = element.matches("[data-hologram-host]")
-    ? [element]
-    : [...element.querySelectorAll<HTMLElement>("[data-hologram-host]")];
-  for (const host of hosts) host.dispatchEvent(new CustomEvent("psy:holo-boost"));
-}
-
-/* ---------- Hover tilt & corner hotspots ---------- */
-
-const TILT_MAX_DEG = 4;
-const CORNER_EM = 3.2;
-const INTERACTIVE = 'a, button, label, input, select, textarea, summary, [popover], [tabindex]:not([tabindex="-1"])';
-
-/** Interactive elements inside the card side keep their own behaviour. */
-function isInteractive(target: Element, face: Element): boolean {
-  const hit = target.closest(INTERACTIVE);
-  return Boolean(hit && face.contains(hit));
-}
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-let tilted: HTMLElement | null = null;
-let cornerFace: HTMLElement | null = null;
-let hoverFrame = 0;
-let lastHover: PointerEvent | null = null;
-
-function clearTilt(element: HTMLElement): void {
-  for (const name of ["--tilt-x", "--tilt-y", "--glare-x", "--glare-y"]) element.style.removeProperty(name);
-  element.removeAttribute("data-tilting");
-  if (tilted === element) tilted = null;
-}
-
-/** The whole card tilts in single-card mode; each side on its own when spread. */
-function tiltTargetFor(target: Element): HTMLElement | null {
-  const card = target.closest<HTMLElement>(".psy-card");
-  if (!card) return null;
-  const deck = card.closest<HTMLElement>(DECK);
-  return deck && isSpread(deck) ? target.closest<HTMLElement>(".psy-face") : card;
-}
-
-type Rect = { left: number; top: number; right: number; bottom: number };
-
-/**
- * Where an element sits before its own transform: its offset parent (the
- * deck, or the spread card) is never tilted. Reading the tilted box instead
- * feeds the tilt back into itself, and the edge under the pointer recedes
- * out from under it, so the card shivers between tilted and flat.
- */
-function layoutRect(element: HTMLElement): Rect {
-  const parent = element.offsetParent;
-  const origin = parent?.getBoundingClientRect() ?? { left: 0, top: 0 };
-  const left = origin.left + (parent?.clientLeft ?? 0) + element.offsetLeft;
-  const top = origin.top + (parent?.clientTop ?? 0) + element.offsetTop;
-  return { left, top, right: left + element.offsetWidth, bottom: top + element.offsetHeight };
-}
-
-function contains(rect: Rect, x: number, y: number): boolean {
-  return x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
-}
-
-function cornerAt(face: HTMLElement, rect: Rect, x: number, y: number): string | null {
-  const zone = CORNER_EM * parseFloat(getComputedStyle(face).fontSize);
-  const left = x - rect.left < zone;
-  const right = rect.right - x < zone;
-  const top = y - rect.top < zone;
-  const bottom = rect.bottom - y < zone;
-  return (left || right) && (top || bottom) ? `${top ? "t" : "b"}${left ? "l" : "r"}` : null;
-}
-
-/** The side showing in a stacked card. */
-function visibleFace(card: HTMLElement): HTMLElement | null {
-  const back = card.closest(DECK)?.querySelector<HTMLInputElement>('.psy-deck__radio[value="back"]');
-  return card.querySelector<HTMLElement>(back?.checked ? ".psy-face--back" : ".psy-face--front");
-}
-
-/** The face's layout box: its own when spread, the card's when stacked. */
-function faceRect(face: HTMLElement): Rect {
-  const deck = face.closest<HTMLElement>(DECK);
-  const card = face.closest<HTMLElement>(".psy-card");
-  return layoutRect(deck && card && !isSpread(deck) ? card : face);
-}
-
-function applyHover(): void {
-  hoverFrame = 0;
-  const event = lastHover;
-  if (!event) return;
-  const { clientX: x, clientY: y } = event;
-  const target = event.target instanceof Element && !event.target.closest("[popover]") ? event.target : null;
-
-  // Keep the side under the pointer while the pointer is inside its untilted
-  // box, even when the tilted edge has slid away from under it.
-  let element = target ? tiltTargetFor(target) : null;
-  let tiltRect = element ? layoutRect(element) : null;
-  if (!element && tilted?.isConnected && !target?.closest("[popover]")) {
-    const rect = layoutRect(tilted);
-    if (contains(rect, x, y)) {
-      element = tilted;
-      tiltRect = rect;
-    }
-  }
-
-  const face =
-    target?.closest<HTMLElement>(".psy-face") ??
-    (element?.matches(".psy-face") ? element : element ? visibleFace(element) : null);
-  if (cornerFace && cornerFace !== face) delete cornerFace.dataset.corner;
-  cornerFace = face;
-  if (face) {
-    const corner = target && isInteractive(target, face) ? null : cornerAt(face, faceRect(face), x, y);
-    if (corner) face.dataset.corner = corner;
-    else delete face.dataset.corner;
-  }
-
-  if (tilted && tilted !== element) clearTilt(tilted);
-  if (!element || !tiltRect || reducedMotion.matches) return;
-  tilted = element;
-  const width = tiltRect.right - tiltRect.left;
-  const height = tiltRect.bottom - tiltRect.top;
-  const px = Math.min(1, Math.max(0, (x - tiltRect.left) / width));
-  const py = Math.min(1, Math.max(0, (y - tiltRect.top) / height));
-  element.style.setProperty("--tilt-x", `${((0.5 - py) * 2 * TILT_MAX_DEG).toFixed(2)}deg`);
-  element.style.setProperty("--tilt-y", `${((px - 0.5) * 2 * TILT_MAX_DEG).toFixed(2)}deg`);
-  element.style.setProperty("--glare-x", `${(px * 100).toFixed(1)}%`);
-  element.style.setProperty("--glare-y", `${(py * 100).toFixed(1)}%`);
-  element.setAttribute("data-tilting", "");
-}
-
-function handleHover(event: PointerEvent): void {
-  // Touch has no hover; swipes and taps handle it.
-  if (event.pointerType === "touch") return;
-  lastHover = event;
-  if (!hoverFrame) hoverFrame = requestAnimationFrame(applyHover);
-}
-
-function clearHover(): void {
-  lastHover = null;
-  if (tilted) clearTilt(tilted);
-  if (cornerFace) delete cornerFace.dataset.corner;
-  cornerFace = null;
-}
-
-/** Spread mode has nothing to flip to: a corner tap gives the side a flick. */
-function flick(face: HTMLElement, direction: number): void {
-  burst(face);
-  if (reducedMotion.matches) return;
-  const turn = (deg: number) => `perspective(1600px) rotateY(${deg}deg)`;
-  face.animate(
-    [
-      { transform: turn(0) },
-      { transform: turn(-direction * 16), offset: 0.35 },
-      { transform: turn(direction * 6), offset: 0.7 },
-      { transform: turn(0) },
-    ],
-    { duration: 650, easing: "cubic-bezier(0.3, 0.7, 0.3, 1)" }
-  );
-}
-
-function handleCornerClick(event: MouseEvent): void {
-  if (event.defaultPrevented || event.button !== 0) return;
-  const target = event.target instanceof Element ? event.target : null;
-  const face = target?.closest<HTMLElement>(".psy-face");
-  if (!face || isInteractive(target!, face) || !(window.getSelection()?.isCollapsed ?? true)) return;
-  const corner = cornerAt(face, faceRect(face), event.clientX, event.clientY);
-  const deck = face.closest<HTMLElement>(DECK);
-  if (!corner || !deck) return;
-  event.preventDefault();
-  delete face.dataset.corner;
-  // Lifting a right corner turns the card to the left, like a page.
-  const direction = corner.endsWith("r") ? -1 : 1;
-  if (isSpread(deck)) {
-    flick(face, direction);
-    return;
-  }
-  const back = deck.querySelector<HTMLInputElement>('.psy-deck__radio[value="back"]');
-  setSide(deck, back?.checked ? "front" : "back", direction);
 }
 
 let swipe: { deck: HTMLElement; x: number; y: number; id: number; horizontal?: boolean } | null = null;
@@ -439,9 +244,212 @@ function observeDecks(root: ParentNode): void {
   root.querySelectorAll<HTMLElement>(DECK).forEach((deck) => deckObserver?.observe(deck));
 }
 
+/* ---------- Detail card modal FLIP layout animations ---------- */
+
+const popoverOrigins = new WeakMap<HTMLElement, HTMLElement>();
+const popoverAnimations = new WeakMap<HTMLElement, Animation[]>();
+const closingPopovers = new WeakSet<HTMLElement>();
+const POPOVER_OPEN_EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+const POPOVER_CLOSE_EASE = "cubic-bezier(0.4, 0, 0.2, 1)";
+
+function cancelPopoverMotion(popover: HTMLElement): void {
+  for (const anim of popoverAnimations.get(popover) ?? []) anim.cancel();
+  popoverAnimations.delete(popover);
+}
+
+function popoverFlipTransform(popover: HTMLElement, origin: HTMLElement | undefined): {
+  transform: string;
+  radius: string;
+} {
+  const toRect = popover.getBoundingClientRect();
+  const toRadius = getComputedStyle(popover).borderRadius || "20px";
+  if (!origin?.isConnected || toRect.width <= 0 || toRect.height <= 0) {
+    return { transform: "translate3d(0, 18px, 0) scale(0.92)", radius: toRadius };
+  }
+  const fromRect = origin.getBoundingClientRect();
+  if (fromRect.width <= 0 || fromRect.height <= 0) {
+    return { transform: "translate3d(0, 18px, 0) scale(0.92)", radius: toRadius };
+  }
+  const dx = fromRect.left + fromRect.width / 2 - (toRect.left + toRect.width / 2);
+  const dy = fromRect.top + fromRect.height / 2 - (toRect.top + toRect.height / 2);
+  const sx = Math.max(0.32, Math.min(1.15, fromRect.width / toRect.width));
+  const sy = Math.max(0.22, Math.min(1.15, fromRect.height / toRect.height));
+  const fromRadius = getComputedStyle(origin).borderRadius || "12px";
+  return {
+    transform: `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`,
+    radius: fromRadius,
+  };
+}
+
+function animatePopoverOpen(popover: HTMLElement): void {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  cancelPopoverMotion(popover);
+  const origin = popoverOrigins.get(popover);
+  const { transform, radius } = popoverFlipTransform(popover, origin);
+  const toRadius = getComputedStyle(popover).borderRadius || "20px";
+  const anims: Animation[] = [
+    popover.animate(
+      [
+        { transform, opacity: 0.72, borderRadius: radius },
+        { transform: "none", opacity: 1, borderRadius: toRadius },
+      ],
+      { duration: 310, easing: POPOVER_OPEN_EASE },
+    ),
+  ];
+  const body = popover.querySelector<HTMLElement>(".psy-popover__body");
+  if (body) {
+    anims.push(
+      body.animate([{ opacity: 0 }, { opacity: 1 }], {
+        duration: 180,
+        delay: 75,
+        easing: "ease-out",
+        fill: "backwards",
+      }),
+    );
+  }
+  popoverAnimations.set(popover, anims);
+}
+
+function closePopoverAnimated(popover: HTMLElement): void {
+  if (!popover.matches(":popover-open") || closingPopovers.has(popover)) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    popover.hidePopover();
+    return;
+  }
+  closingPopovers.add(popover);
+  cancelPopoverMotion(popover);
+  popover.dataset.closing = "";
+  const origin = popoverOrigins.get(popover);
+  const { transform, radius } = popoverFlipTransform(popover, origin);
+  const fromRadius = getComputedStyle(popover).borderRadius || "20px";
+  const body = popover.querySelector<HTMLElement>(".psy-popover__body");
+  const anims: Animation[] = [];
+  if (body) {
+    anims.push(
+      body.animate([{ opacity: 1 }, { opacity: 0 }], {
+        duration: 110,
+        easing: "ease-in",
+        fill: "forwards",
+      }),
+    );
+  }
+  const cardAnim = popover.animate(
+    [
+      { transform: "none", opacity: 1, borderRadius: fromRadius },
+      { transform, opacity: 0, borderRadius: radius },
+    ],
+    { duration: 220, easing: POPOVER_CLOSE_EASE, fill: "forwards" },
+  );
+  anims.push(cardAnim);
+  popoverAnimations.set(popover, anims);
+  void cardAnim.finished.catch(() => {}).finally(() => {
+    cancelPopoverMotion(popover);
+    delete popover.dataset.closing;
+    closingPopovers.delete(popover);
+    if (popover.matches(":popover-open")) popover.hidePopover();
+  });
+}
+
+function initPopoverTransitions(): void {
+  // Capture trigger tile before the browser opens the popover, and intercept
+  // explicit close buttons so closing runs the reverse FLIP transition.
+  document.addEventListener(
+    "click",
+    (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      const trigger = target?.closest<HTMLElement>("[popovertarget]");
+      if (!trigger) return;
+      const id = trigger.getAttribute("popovertarget");
+      const popover = id ? document.getElementById(id) : null;
+      if (!popover || !popover.matches(".psy-popover")) return;
+      const action = trigger.getAttribute("popovertargetaction");
+      if (action === "hide" || (action !== "show" && popover.matches(":popover-open"))) {
+        event.preventDefault();
+        closePopoverAnimated(popover);
+        return;
+      }
+      const origin =
+        trigger.closest<HTMLElement>(".psy-tile, .psy-head, .psy-foot") ?? trigger;
+      popoverOrigins.set(popover, origin);
+      // Close any other open detail card before opening this one.
+      document.querySelectorAll<HTMLElement>(".psy-popover:popover-open").forEach((other) => {
+        if (other !== popover) other.hidePopover();
+      });
+    },
+    true,
+  );
+
+  // Dismiss clicks outside an open `.psy-popover`: animate back into the
+  // source tile and absorb the click so nothing underneath triggers.
+  let suppressNextClick = false;
+  document.addEventListener(
+    "pointerdown",
+    (event) => {
+      if (event.button !== 0) return;
+      const open = document.querySelector<HTMLElement>(".psy-popover:popover-open");
+      if (!open) return;
+      const target = event.target instanceof Node ? event.target : null;
+      const rect = open.getBoundingClientRect();
+      const insideRect =
+        event.clientX >= rect.left &&
+        event.clientX <= rect.right &&
+        event.clientY >= rect.top &&
+        event.clientY <= rect.bottom;
+      if (target && open.contains(target) && (target !== open || insideRect)) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      suppressNextClick = true;
+      closePopoverAnimated(open);
+    },
+    true,
+  );
+  document.addEventListener(
+    "click",
+    (event) => {
+      if (!suppressNextClick) return;
+      suppressNextClick = false;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    },
+    true,
+  );
+
+  // Escape key closes the open `.psy-popover` with its reverse layout transition.
+  document.addEventListener(
+    "keydown",
+    (event) => {
+      if (event.key !== "Escape") return;
+      const open = document.querySelector<HTMLElement>(".psy-popover:popover-open");
+      if (!open) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      closePopoverAnimated(open);
+    },
+    true,
+  );
+
+  // `toggle` does not bubble: capture phase catches every popover open.
+  document.addEventListener(
+    "toggle",
+    (event) => {
+      const popover = event.target;
+      if (!(popover instanceof HTMLElement) || !popover.matches(".psy-popover")) return;
+      if ((event as ToggleEvent).newState === "open") {
+        animatePopoverOpen(popover);
+      } else {
+        cancelPopoverMotion(popover);
+        delete popover.dataset.closing;
+      }
+    },
+    true,
+  );
+}
+
 export function initSubstanceCards(): void {
   if (initialised) return;
   initialised = true;
+
+  initPopoverTransitions();
 
   deckObserver = new IntersectionObserver((entries) => {
     for (const entry of entries) {
@@ -471,19 +479,6 @@ export function initSubstanceCards(): void {
   }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-open"] });
 
   document.addEventListener("change", handleSideChange);
-  // "+N" combos chip: scroll to the full list without touching the URL (a
-  // hash change would re-route the modal).
-  document.addEventListener("click", (event) => {
-    const link = event.target instanceof Element ? event.target.closest("[data-scroll-to-combos]") : null;
-    const list = link?.closest(".substance-card")?.querySelector(".substance-combos");
-    if (!list) return;
-    event.preventDefault();
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    list.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-  });
-  document.addEventListener("click", handleCornerClick);
-  document.addEventListener("pointermove", handleHover, { passive: true });
-  document.addEventListener("pointerout", (event) => { if (!event.relatedTarget) clearHover(); });
   document.addEventListener("pointerdown", handlePointerDown, { passive: true });
   document.addEventListener("pointermove", handlePointerMove, { passive: true });
   document.addEventListener("pointerup", handlePointerUp);

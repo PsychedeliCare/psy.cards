@@ -112,6 +112,32 @@ function snapshotCard(origin: HTMLElement, rect: Rect): HTMLElement {
   return copy;
 }
 
+/**
+ * A clip-path cutting a deck card where the boxes around it do (column cards
+ * run behind the table), so its free-standing copy can slide out from there.
+ */
+function deckClip(card: HTMLElement, rect: Rect): string {
+  let top = rect.top;
+  let right = rect.left + rect.width;
+  let bottom = rect.top + rect.height;
+  let left = rect.left;
+  for (let box = card.parentElement; box && box !== document.body; box = box.parentElement) {
+    const { overflowX, overflowY } = getComputedStyle(box);
+    if (overflowX === "visible" && overflowY === "visible") continue;
+    const bounds = box.getBoundingClientRect();
+    if (overflowY !== "visible") {
+      top = Math.max(top, bounds.top);
+      bottom = Math.min(bottom, bounds.bottom);
+    }
+    if (overflowX !== "visible") {
+      left = Math.max(left, bounds.left);
+      right = Math.min(right, bounds.right);
+    }
+  }
+  const px = (value: number) => `${Math.max(0, value)}px`;
+  return `inset(${px(top - rect.top)} ${px(rect.left + rect.width - right)} ${px(rect.top + rect.height - bottom)} ${px(left - rect.left)})`;
+}
+
 function liftTransform(rect: Rect): string {
   const lifted = liftedRect(rect);
   const dx = lifted.left + lifted.width / 2 - (rect.left + rect.width / 2);
@@ -254,6 +280,8 @@ export function animateCardModal(
       const deckColor = getComputedStyle(pullFrom).backgroundColor;
       const faceColor = getComputedStyle(surface).backgroundColor;
       const lifted = liftedRect(sourceRect);
+      const inDeck = deckClip(pullFrom, sourceRect);
+      const outOfDeck = "inset(0px 0px 0px 0px)";
       snapshot = snapshotCard(pullFrom, sourceRect);
       root.appendChild(snapshot);
       setOriginHidden(origin, true);
@@ -266,8 +294,8 @@ export function animateCardModal(
         animations.push(
           snapshot.animate(
             [
-              { transform: "none", boxShadow: "0 2px 4px -1px rgb(0 0 0 / 0.55)" },
-              { transform: liftTransform(sourceRect), boxShadow: "0 14px 22px -8px rgb(0 0 0 / 0.7)" },
+              { transform: "none", boxShadow: "0 2px 4px -1px rgb(0 0 0 / 0.55)", clipPath: inDeck },
+              { transform: liftTransform(sourceRect), boxShadow: "0 14px 22px -8px rgb(0 0 0 / 0.7)", clipPath: outOfDeck },
             ],
             { duration: lift, easing: EASE_OPEN, fill: "forwards" },
           ),
@@ -300,9 +328,9 @@ export function animateCardModal(
           ),
           snapshot.animate(
             [
-              { opacity: 0, transform: liftTransform(sourceRect), boxShadow: "0 14px 22px -8px rgb(0 0 0 / 0.7)" },
-              { opacity: 1, transform: liftTransform(sourceRect), boxShadow: "0 14px 22px -8px rgb(0 0 0 / 0.7)", offset: 0.25 },
-              { opacity: 1, transform: "none", boxShadow: "0 2px 4px -1px rgb(0 0 0 / 0.55)" },
+              { opacity: 0, transform: liftTransform(sourceRect), boxShadow: "0 14px 22px -8px rgb(0 0 0 / 0.7)", clipPath: outOfDeck },
+              { opacity: 1, transform: liftTransform(sourceRect), boxShadow: "0 14px 22px -8px rgb(0 0 0 / 0.7)", clipPath: outOfDeck, offset: 0.25 },
+              { opacity: 1, transform: "none", boxShadow: "0 2px 4px -1px rgb(0 0 0 / 0.55)", clipPath: inDeck },
             ],
             { duration: lift, delay: morph - 40, easing: EASE_OPEN, fill: "both" },
           ),

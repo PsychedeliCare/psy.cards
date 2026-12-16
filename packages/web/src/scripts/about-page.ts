@@ -286,8 +286,7 @@ function initFlies(): { wake: () => void } {
     if (fly.flip) setStyle(fly, "flip", fly.inner, "transform", `rotateY(${((1 - easeInOut(p)) * 180 * (fly.dir || 1)).toFixed(2)}deg)`);
     if (fly.hover) return;
 
-    // The foil blooms while the card turns, then catches the light as it
-    // moves through the viewport (touch screens get the sheen this way too).
+    // Subtle sheen as the card turns, kept faint so card copy stays crisp.
     const sweep = Math.sin(Math.PI * p) ** 2;
     const place = clamp((rect.top + rect.height / 2) / vh);
     const gx = 50 + (0.5 - place) * 70 + inv * (fly.dir || 1) * 60;
@@ -295,8 +294,8 @@ function initFlies(): { wake: () => void } {
     setLight(fly, {
       "--gx": `${gx.toFixed(1)}%`,
       "--gy": `${gy.toFixed(1)}%`,
-      "--foil": (0.1 + sweep * 0.6).toFixed(2),
-      "--glare": (0.28 + sweep * 0.35).toFixed(2),
+      "--foil": (0.04 + sweep * 0.1).toFixed(2),
+      "--glare": (0.08 + sweep * 0.1).toFixed(2),
     });
   }
 
@@ -354,8 +353,9 @@ function initTilt(byHc: Map<HTMLElement, Fly>, wake: () => void): void {
       const py = clamp((event.clientY - rect.top) / rect.height);
       fly.hover = true;
       hc.toggleAttribute("data-hover", true);
-      setStyle(fly, "tilt", hc, "transform", `rotateX(${((0.5 - py) * 22).toFixed(2)}deg) rotateY(${((px - 0.5) * 26).toFixed(2)}deg)`);
-      setLight(fly, { "--gx": `${(px * 100).toFixed(1)}%`, "--gy": `${(py * 100).toFixed(1)}%`, "--foil": "0.5", "--glare": "0.6" });
+      const maxTilt = hc.classList.contains("hc--real") ? 4 : 8;
+      setStyle(fly, "tilt", hc, "transform", `rotateX(${((0.5 - py) * maxTilt).toFixed(2)}deg) rotateY(${((px - 0.5) * maxTilt * 1.2).toFixed(2)}deg)`);
+      setLight(fly, { "--gx": `${(px * 100).toFixed(1)}%`, "--gy": `${(py * 100).toFixed(1)}%`, "--foil": "0.12", "--glare": "0.16" });
     });
     fly.root.addEventListener("pointerleave", () => {
       fly.hover = false;

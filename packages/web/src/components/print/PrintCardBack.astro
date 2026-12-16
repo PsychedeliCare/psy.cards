@@ -1,10 +1,11 @@
 ---
+import { Icon } from "@twodft/astro-icon/components";
+import StatusIcon from "../Icon.astro";
 import { getPrintCardData } from "../../lib/print-card";
 import { qrCodeSvg } from "../../lib/qr-code";
 import type { Locale } from "../../i18n/locales";
 import { getUiMessages } from "../../i18n/load-locale";
-import { t } from "../../i18n/ui";
-import DoseChartPrint from "./DoseChartPrint.astro";
+import { t, tFormat } from "../../i18n/ui";
 
 interface Props {
   substanceKey: string;
@@ -22,107 +23,135 @@ const {
 
 const ui = getUiMessages(locale);
 const data = getPrintCardData(substanceKey, locale, siteOrigin);
+const { card } = data;
+const c = card.content;
 const qrSvg = await qrCodeSvg(data.cardUrl, 96);
-const { timing } = data;
-const hasTiming =
-  timing.onset || timing.duration || timing.afterEffects || timing.halfLife;
+
+const level = Math.min(5, Math.max(1, card.dependence.level));
+const levelLabel = t(locale, ui, `card.dependenceLevels.${level}`);
+const emergencyNumber = t(locale, ui, "card.emergencyNumber");
+
+const MAX_AVOID = 6;
+const shownAvoid =
+  card.avoid.length > MAX_AVOID + 1
+    ? card.avoid.slice(0, MAX_AVOID)
+    : card.avoid;
+const hiddenAvoid = card.avoid.length - shownAvoid.length;
+
+const MAX_CAUTION = 6;
+const shownCaution = card.caution.slice(
+  0,
+  card.caution.length > MAX_CAUTION + 1 ? MAX_CAUTION : undefined
+);
+const hiddenCaution = card.caution.length - shownCaution.length;
 ---
 
 <article
-  class={`print-face group-${data.group}`}
+  class={`print-face print-face--back group-${data.group}`}
   data-print-side="back"
   data-substance-key={substanceKey}
 >
-  <div class="print-face-accent category-surface" aria-hidden="true"></div>
+  <div class="print-face-accent" aria-hidden="true"></div>
 
   <div class="print-face-body">
-    <header>
+    <header class="print-header print-header--back">
       <p class="print-kicker">{data.displayName}</p>
-      <h1 class="print-title">{t(locale, ui, "substanceCard.doses")}</h1>
+      <h1 class="print-title print-title--back">
+        {t(locale, ui, "card.flipToSafety")}
+      </h1>
     </header>
 
-    {
-      data.primaryChart ? (
-        <DoseChartPrint chart={data.primaryChart} />
+    {c.risks && c.risks.length > 0 && (
+      <section class="print-block print-block--risks">
+        <h2 class="print-section-title">{t(locale, ui, "card.risks")}</h2>
+        <ul class="print-risks">
+          {c.risks.map((risk) => (
+            <li>
+              <span class="print-risks__icon" aria-hidden="true">
+                <Icon name={`ph:${risk.icon}`} />
+              </span>
+              <p>
+                <strong>{risk.title}.</strong> {risk.text}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <section class="print-block print-block--avoid">
+      <h2 class="print-section-title">{t(locale, ui, "card.avoid")}</h2>
+      {card.avoid.length > 0 ? (
+        <ul class="print-avoid">
+          {shownAvoid.map((combo) => (
+            <li class={`print-avoid__chip status-${combo.statusKey}`}>
+              <StatusIcon name={combo.icon} size="1em" />
+              <span>{combo.label}</span>
+            </li>
+          ))}
+          {hiddenAvoid > 0 && (
+            <li class="print-avoid__chip print-avoid__more">
+              {tFormat(locale, ui, "card.otherRoutesCount", {
+                count: String(hiddenAvoid),
+              })}
+            </li>
+          )}
+        </ul>
       ) : (
-        <p class="print-note">{t(locale, ui, "substanceCard.classFallback")}</p>
-      )
-    }
+        <p class="print-copy">{t(locale, ui, "card.avoidNone")}</p>
+      )}
+      {card.caution.length > 0 && (
+        <p class="print-caution">
+          <strong>{t(locale, ui, "card.caution")}:</strong>{" "}
+          {shownCaution.map((combo) => combo.label).join(", ")}
+          {hiddenCaution > 0 ? ` +${hiddenCaution}` : ""}
+        </p>
+      )}
+    </section>
 
-    {
-      hasTiming && (
-        <section>
-          <h2 class="print-section-title">
-            {t(locale, ui, "substanceCard.timing")}
+    {c.overdose && (
+      <section class="print-block print-block--emergency">
+        <div class="print-block__head">
+          <h2 class="print-section-title print-section-title--emergency">
+            {t(locale, ui, "card.emergency")}
           </h2>
-          <dl class="print-timing-grid">
-            {
-              timing.onset && (
-                <div>
-                  <dt>{t(locale, ui, "substanceCard.onset")}</dt>
-                  <dd>
-                    {timing.onset.value}
-                    {timing.onset.unit && (
-                      <span class="unit"> {timing.onset.unit}</span>
-                    )}
-                  </dd>
-                </div>
-              )
-            }
-            {
-              timing.duration && (
-                <div>
-                  <dt>{t(locale, ui, "substanceCard.duration")}</dt>
-                  <dd>
-                    {timing.duration.value}
-                    {timing.duration.unit && (
-                      <span class="unit"> {timing.duration.unit}</span>
-                    )}
-                  </dd>
-                </div>
-              )
-            }
-            {
-              timing.afterEffects && (
-                <div>
-                  <dt>{t(locale, ui, "substanceCard.afterEffects")}</dt>
-                  <dd>
-                    {timing.afterEffects.value}
-                    {timing.afterEffects.unit && (
-                      <span class="unit"> {timing.afterEffects.unit}</span>
-                    )}
-                  </dd>
-                </div>
-              )
-            }
-            {
-              timing.halfLife && (
-                <div>
-                  <dt>{t(locale, ui, "substanceCard.halfLife")}</dt>
-                  <dd>{timing.halfLife}</dd>
-                </div>
-              )
-            }
-          </dl>
-        </section>
-      )
-    }
+          <span class="print-call-badge">
+            <Icon name="ph:phone-call-fill" aria-hidden="true" />
+            {tFormat(locale, ui, "card.call", { number: emergencyNumber })}
+          </span>
+        </div>
+        <p class="print-emergency__signs">
+          <strong>{t(locale, ui, "card.signs")}:</strong>{" "}
+          {c.overdose.signs.join(" · ")}
+        </p>
+        <ol class="print-emergency__actions">
+          {c.overdose.actions.map((action) => (
+            <li>{action}</li>
+          ))}
+        </ol>
+      </section>
+    )}
 
-    {
-      data.testKits && (
-        <section>
-          <h2 class="print-section-title">
-            {t(locale, ui, "substanceCard.testKits")}
-          </h2>
-          <p class="print-note">{data.testKits}</p>
-        </section>
-      )
-    }
+    <section class="print-block print-block--dependence">
+      <div class="print-dependence__head">
+        <h2 class="print-section-title">{t(locale, ui, "card.dependence")}</h2>
+        <div class="print-meter" data-level={level} aria-hidden="true">
+          {[1, 2, 3, 4, 5].map((step) => (
+            <span
+              class:list={["print-meter__step", { "is-on": step <= level }]}
+            />
+          ))}
+        </div>
+        <span class="print-meter__label">{levelLabel}</span>
+      </div>
+      {c.dependence && <p class="print-copy print-copy--mute">{c.dependence}</p>}
+    </section>
 
-    {data.doseNote && <p class="print-note">{data.doseNote}</p>}
-
-    <footer class="print-face-footer">
-      <p class="print-disclaimer">{t(locale, ui, "print.disclaimer")}</p>
+    <footer class="print-face-footer print-face-footer--back">
+      <div class="print-footer-meta">
+        <p class="print-disclaimer">{t(locale, ui, "print.disclaimer")}</p>
+        <p class="print-brand-url">{data.shortUrl}</p>
+      </div>
       <div class="print-qr" set:html={qrSvg} aria-hidden="true" />
     </footer>
   </div>
