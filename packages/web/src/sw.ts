@@ -21,7 +21,7 @@
  */
 import { cleanupOutdatedCaches, precacheAndRoute } from "workbox-precaching";
 import { registerRoute } from "workbox-routing";
-import { CacheFirst } from "workbox-strategies";
+import { NetworkFirst } from "workbox-strategies";
 import { ExpirationPlugin } from "workbox-expiration";
 import { CacheableResponsePlugin } from "workbox-cacheable-response";
 import { clientsClaim } from "workbox-core";
@@ -34,16 +34,17 @@ cleanupOutdatedCaches();
 
 // Answers "which worker are you?" so a page left over from an older worker
 // (see the update card in src/worker.js) knows it can reload into this one.
-const WORKER_VERSION = 2;
+const WORKER_VERSION = 3;
 self.addEventListener("message", (event) => {
   if (event.data?.type === "psy:version") event.ports[0]?.postMessage(WORKER_VERSION);
 });
 
-// Workers before this one kept card fragments in "psy-cards-content", served
-// cache-first for a year; drop it so nothing from them outlives the switch.
-const LEGACY_CACHES = ["psy-cards-content"];
+const RUNTIME_CACHE = "psy-cards-content-v3";
+// Clear previous runtime caches (and flush the current one on each new deploy)
+// so card fragments and data files never stay stale across deploys.
+const STALE_CACHES = ["psy-cards-content", "psy-cards-content-v2", RUNTIME_CACHE];
 self.addEventListener("activate", (event) => {
-  event.waitUntil(Promise.all(LEGACY_CACHES.map((name) => caches.delete(name))));
+  event.waitUntil(Promise.all(STALE_CACHES.map((name) => caches.delete(name))));
 });
 
 /** A path to a page rather than a file: no extension in its last segment. */
@@ -65,16 +66,17 @@ precacheAndRoute(self.__WB_MANIFEST, {
   },
 });
 
-// Card fragments, combination data and country files that are not in the
-// precache (or were fetched before it finished) are kept once seen.
+// Card fragments, combination data and country files not served from precache:
+// prefer fresh network responses when online and fall back to cache offline.
 registerRoute(
   ({ url, request }) =>
     request.method === "GET" && /^\/(?:(?:fr|de|it)\/)?(?:card|combo-data|data)\//.test(url.pathname),
-  new CacheFirst({
-    cacheName: "psy-cards-content-v2",
+  new NetworkFirst({
+    cacheName: RUNTIME_CACHE,
+    networkTimeoutSeconds: 3,
     plugins: [
       new CacheableResponsePlugin({ statuses: [200] }),
-      new ExpirationPlugin({ maxEntries: 2000, maxAgeSeconds: 60 * 60 * 24 * 365 }),
+      new ExpirationPlugin({ maxEntries: 2000, maxAgeSeconds: 60 * 60 * 24 * 30 }),
     ],
   })
 );

@@ -66,8 +66,22 @@ function initPwaShell(): void {
     }
   );
 
+  const hadController = Boolean(navigator.serviceWorker.controller);
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (!hadController || reloaded) return;
+    reloaded = true;
+    window.location.reload();
+  });
+
   const updateServiceWorker = registerSW({
     immediate: true,
+    onRegisteredSW(_url, registration) {
+      if (!registration) return;
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") void registration.update();
+      });
+    },
     onNeedRefresh() {
       showBanner(updateBanner, shell);
     },
