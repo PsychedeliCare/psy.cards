@@ -30,6 +30,8 @@ export const PWA_GLOB_IGNORES = [
   "guides/**",
   "*/guides/**",
   "assets/guides/**",
+  // Unlisted look at our Instagram posts; its videos need a connection anyway.
+  "preview/**",
   "_astro/ChemsexGuidePage.*",
   // Combination cards are built from data bundled with the page scripts; the
   // JSON copies are a network fallback, and the "Download for offline use"

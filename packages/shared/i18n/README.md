@@ -20,6 +20,7 @@ pnpm i18n:check
 1. **Upstream (read-only)**: `drugs/translations/{locale}.json`, `disclaimer-{locale}.html`
 2. **Augmentation**: `i18n/content/{locale}/` — combo notes, status definitions, drug overlays
 3. **UI chrome**: `i18n/ui/{locale}.json`
+4. **Single pages**: `i18n/guides/<guide>/{locale}.json`, `i18n/instagram-preview/{locale}.json`
 
 Runtime merge lives in `src/i18n/load-locale.ts`. Locale-prefixed routes: `/fr/combos`, `/de/lsd`, etc. English stays at root (`/combos`).
 

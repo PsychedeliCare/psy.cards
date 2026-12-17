@@ -1,3 +1,5 @@
+import { instagramPreview } from "./instagram-preview.js";
+
 const BURNING_MOUNTAIN_HOST = "burning-mountain.psy.cards";
 const BURNING_MOUNTAIN_SHORT_HOST = "bm.psy.cards";
 const BURNING_MOUNTAIN_ROUTE = "/burning-mountain";
@@ -277,6 +279,9 @@ export default {
 				withPath(request, burningMountainAssetPath(canonicalPath))
 			);
 		}
+
+		const preview = instagramPreview(request, env);
+		if (preview) return preview;
 
 		const mainSiteBmIndex = mainSiteBurningMountainIndexPath(url.pathname);
 		if (mainSiteBmIndex) {

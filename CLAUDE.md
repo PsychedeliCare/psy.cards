@@ -13,6 +13,7 @@ packages/web/      Astro 7 static site (Cloudflare Pages + Worker)
 packages/ios/      Native SwiftUI iOS/iPadOS 26 app
 packages/android/  Native Jetpack Compose Android app
 packages/shared/   Shared JSON datasets (data/, i18n/) + datapack generator
+packages/social/   Instagram carousel videos from the guides (own lockfile, not in the workspace)
 drugs/             TripSit/drugs git submodule
 combogen/          TripSit/combogen git submodule
 ```
@@ -47,6 +48,8 @@ combogen/          TripSit/combogen git submodule
 - `packages/shared/data/legality/<CC>.json` + `organisations.json` — per-country legal status, emergency numbers and harm reduction services for the card backs (web: `/data/local/<cc>.json` via `data/local-info.ts`; apps: `DataPack/local.json`)
 - `packages/shared/i18n/` — UI strings + content overlays (en/fr/de/it)
 - Output mode is **static** (not SSR); Cloudflare Worker remaps event domains and serves `/cache/reset` and the recovery for outdated pages
+- `packages/web/src/instagram-preview.js` + `pages/preview/instagram/` — unlisted Instagram-style
+  look at the carousels; videos come from the private R2 bucket `psy-cards-social`, never from git
 - `packages/web/src/sw.ts` — service worker: network first when online, installs without downloading anything. Keep both properties; see "Deploys and offline copies" in README.md
 
 ## Native apps

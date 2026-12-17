@@ -41,6 +41,10 @@
 		"binding": "ASSETS",
 		"run_worker_first": true
 	},
+	// Instagram carousel videos for /preview/instagram, uploaded by
+	// packages/social. Private: only this Worker reads them. Environments don't
+	// inherit bindings, hence the copy under "dev".
+	"r2_buckets": [{ "binding": "CAROUSELS", "bucket_name": "psy-cards-social" }],
 	"observability": {
 		"enabled": true
 	},
@@ -50,6 +54,7 @@
 	"env": {
 		"dev": {
 			"workers_dev": false,
+			"r2_buckets": [{ "binding": "CAROUSELS", "bucket_name": "psy-cards-social" }],
 			"routes": [
 				{
 					"pattern": "dev.psy.cards",

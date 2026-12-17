@@ -1,0 +1,50 @@
+---
+/**
+ * /preview/instagram: our Instagram carousels the way people will see them.
+ * The feed, and one profile per language at /preview/instagram/de.psy.cards.
+ * Posts (/preview/instagram/de.psy.cards/p/chemsex) open on the profile's page.
+ *
+ * Unlisted like the guides: nothing links here, robots are told not to index
+ * it, and offline copies skip it. The posts come from the Worker
+ * (src/instagram-preview.js), so use `pnpm --filter @psy.cards/web
+ * preview:cloudflare` to see them locally; `astro dev` has none.
+ */
+import "../../../styles/instagram-preview.css";
+import { locales, type Locale } from "../../../i18n/locales";
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  return [
+    { params: { account: undefined }, props: { locale: undefined } },
+    ...locales.map((locale) => ({ params: { account: `${locale}.psy.cards` }, props: { locale } })),
+  ];
+}
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<!doctype html>
+<html lang={locale ?? "en"}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <title>{locale ? `${locale}.psy.cards` : "PSY.CARDS"} · Instagram preview</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/appicon.png" />
+  </head>
+  <body>
+    <div class="phone"><div class="app" id="app"></div></div>
+    <script>
+      import "../../../scripts/instagram-preview";
+    </script>
+  </body>
+</html>

@@ -176,10 +176,43 @@ const checks = [
 		status: 200,
 		bodyIncludes: ["data-card-fragment", "PSY.CARDS se met à jour"],
 	},
+	// The Instagram preview: posts open on their profile's page, videos come
+	// from the bucket in the ranges Safari asks for.
+	{ url: "https://psy.cards/preview/instagram", status: 200, assetPath: "/preview/instagram/" },
+	{ url: "https://psy.cards/preview/instagram/de.psy.cards", status: 200, assetPath: "/preview/instagram/de.psy.cards/" },
+	{ url: "https://psy.cards/preview/instagram/fr.psy.cards/p/chemsex?slide=3", status: 200, assetPath: "/preview/instagram/fr.psy.cards/" },
+	{ url: "https://psy.cards/preview/instagram/es.psy.cards", status: 200, assetPath: "/preview/instagram/es.psy.cards" },
+	{ url: "https://psy.cards/preview/instagram/posts.json", status: 200, cacheControl: "no-cache", bodyIncludes: ['"guide":"chemsex"'] },
+	{ url: "https://psy.cards/preview/instagram/media/chemsex/de/01.mp4?v=1", status: 200, cacheControl: "public, max-age=31536000, immutable", bodyIncludes: ["0123456789"] },
+	{ url: "https://psy.cards/preview/instagram/media/chemsex/de/01.mp4?v=1", headers: { range: "bytes=2-5" }, status: 206, bodyIncludes: ["2345"] },
+	{ url: "https://psy.cards/preview/instagram/media/chemsex/de/02.mp4", status: 404 },
+	{ url: "https://psy.cards/preview/instagram/media/chemsex/de/post.json", status: 404 },
 ];
+
+const bucket = new Map([
+	["chemsex/de/post.json", JSON.stringify({ guide: "chemsex", lang: "de", postedAt: "2026-12-17T12:00:00Z", slides: [] })],
+	["chemsex/de/01.mp4", "0123456789"],
+]);
+const CAROUSELS = {
+	async list() {
+		return { objects: [...bucket.keys()].map((key) => ({ key })), truncated: false };
+	},
+	async get(key, { range } = {}) {
+		const text = bucket.get(key);
+		if (!text) return null;
+		const [, from, to] = range?.get("range")?.match(/(\d+)-(\d+)/) ?? [];
+		const offset = Number(from ?? 0);
+		const length = from ? to - from + 1 : text.length;
+		return {
+			size: text.length, range: { offset, length }, httpEtag: '"1"',
+			body: text.slice(offset, offset + length), json: () => JSON.parse(text), writeHttpMetadata() {},
+		};
+	},
+};
 
 const assetPaths = [];
 const env = {
+	CAROUSELS,
 	ASSETS: {
 		fetch(request) {
 			const url = new URL(request.url);

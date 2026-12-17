@@ -17,3 +17,6 @@
   X-Robots-Tag: noindex, nofollow
 /:locale/guides/*
   X-Robots-Tag: noindex, nofollow
+# The same goes for the preview of our Instagram posts.
+/preview/*
+  X-Robots-Tag: noindex, nofollow
