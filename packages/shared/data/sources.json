@@ -355,6 +355,12 @@
           "transformation": "Web replaces named placeholders; iOS currently converts them to unnumbered %@ placeholders."
         },
         {
+          "path": "data/aliases.json: substances.[key].{names,searchOnly}",
+          "web": "Alternative names and slang on lists and cards; search terms.",
+          "ios": "Same names in aliases, listAliases and searchTerms.",
+          "transformation": "Shown before the upstream TripSit aliases, without repeats. UK street names were compared with Talk to FRANK (talktofrank.com); the selection and order are editorial."
+        },
+        {
           "path": "content/{locale}/drug-labels.json: [key]",
           "web": "Label augmentation.",
           "ios": "Label augmentation.",
@@ -387,11 +393,18 @@
       "inheritedFrom": null,
       "repositoryRevision": null,
       "sourceRevision": null,
-      "dataRevisionAt": "2026-12-17T16:13:40.000Z",
+      "dataRevisionAt": "2026-12-17T16:31:28.000Z",
       "retrievedAt": null,
       "scientificReviewedAt": null,
       "reviewStatus": "not-recorded",
       "imports": [
+        {
+          "path": "packages/shared/data/aliases.json",
+          "sha256": "c3d687df41b35cb1ac1c743c7149bec1f7414eb8083842d955a5b8a1a9698bce",
+          "lastChangedRevision": "5279e4629f59e02d155a5cc0ced5aac167f223eb",
+          "lastChangedAt": "2026-12-17T16:31:28.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/5279e4629f59e02d155a5cc0ced5aac167f223eb/packages/shared/data/aliases.json"
+        },
         {
           "path": "packages/shared/i18n/content/de/class-descriptions.json",
           "sha256": "14e2ae615bdcc75579d539d464dcd76f1e0c8fa9c7506d0fde78248789737b22",
@@ -1493,31 +1506,31 @@
         },
         {
           "path": "packages/shared/i18n/ui/de.json",
-          "sha256": "06e9a7879e3659a45a113be5b7b8d8b44df9108a17dafc58e4341f420e3fb244",
-          "lastChangedRevision": "94073bf86d7306e7c2c003baba6f8145d2d210f6",
-          "lastChangedAt": "2026-12-17T16:13:40.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/94073bf86d7306e7c2c003baba6f8145d2d210f6/packages/shared/i18n/ui/de.json"
+          "sha256": "f96416199c7df815ab2027073251b648aa7e52f194fe9d7dd3d89494632c62af",
+          "lastChangedRevision": "5279e4629f59e02d155a5cc0ced5aac167f223eb",
+          "lastChangedAt": "2026-12-17T16:31:28.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/5279e4629f59e02d155a5cc0ced5aac167f223eb/packages/shared/i18n/ui/de.json"
         },
         {
           "path": "packages/shared/i18n/ui/en.json",
-          "sha256": "a2e77fb50cee976eb3286b49043d63fddd21f2126c895af53239c0da68e0ee83",
-          "lastChangedRevision": "94073bf86d7306e7c2c003baba6f8145d2d210f6",
-          "lastChangedAt": "2026-12-17T16:13:40.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/94073bf86d7306e7c2c003baba6f8145d2d210f6/packages/shared/i18n/ui/en.json"
+          "sha256": "1fe0fff18460030c6ae9c08b70decf24c740f807a0c8fc60398d3797271b0185",
+          "lastChangedRevision": "5279e4629f59e02d155a5cc0ced5aac167f223eb",
+          "lastChangedAt": "2026-12-17T16:31:28.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/5279e4629f59e02d155a5cc0ced5aac167f223eb/packages/shared/i18n/ui/en.json"
         },
         {
           "path": "packages/shared/i18n/ui/fr.json",
-          "sha256": "d5a914636e504cd08b026338839c2e0d8bbe4889a2079525158e5866e2bb0341",
-          "lastChangedRevision": "94073bf86d7306e7c2c003baba6f8145d2d210f6",
-          "lastChangedAt": "2026-12-17T16:13:40.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/94073bf86d7306e7c2c003baba6f8145d2d210f6/packages/shared/i18n/ui/fr.json"
+          "sha256": "f8692abbf74d4d87863303442246240544780474d82afbde4970a658c6266703",
+          "lastChangedRevision": "5279e4629f59e02d155a5cc0ced5aac167f223eb",
+          "lastChangedAt": "2026-12-17T16:31:28.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/5279e4629f59e02d155a5cc0ced5aac167f223eb/packages/shared/i18n/ui/fr.json"
         },
         {
           "path": "packages/shared/i18n/ui/it.json",
-          "sha256": "4dd08d2cc95d1e581f42f52721f8facddb787b60bbdf77bb4aa72a5133b7884f",
-          "lastChangedRevision": "94073bf86d7306e7c2c003baba6f8145d2d210f6",
-          "lastChangedAt": "2026-12-17T16:13:40.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/94073bf86d7306e7c2c003baba6f8145d2d210f6/packages/shared/i18n/ui/it.json"
+          "sha256": "d720b61c7a656db870d0dbbc153308b2e8d052017f0be705ca99079fc6bc3bfe",
+          "lastChangedRevision": "5279e4629f59e02d155a5cc0ced5aac167f223eb",
+          "lastChangedAt": "2026-12-17T16:31:28.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/5279e4629f59e02d155a5cc0ced5aac167f223eb/packages/shared/i18n/ui/it.json"
         }
       ]
     },
@@ -1662,7 +1675,7 @@
       "inheritedFrom": null,
       "repositoryRevision": null,
       "sourceRevision": null,
-      "dataRevisionAt": "2026-12-17T13:55:35.000Z",
+      "dataRevisionAt": "2026-12-17T16:31:28.000Z",
       "retrievedAt": null,
       "scientificReviewedAt": null,
       "reviewStatus": "not-recorded",
@@ -1690,38 +1703,38 @@
         },
         {
           "path": "packages/shared/data/extensions/substances/amanita.json",
-          "sha256": "ff6310fc32b771a6b46c149990eda6f44a3539be5bf92a454cf0800f0d071552",
-          "lastChangedRevision": "efb38b93a405939aad23710587e3f1b9c378cc4a",
-          "lastChangedAt": "2026-12-17T13:55:35.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/efb38b93a405939aad23710587e3f1b9c378cc4a/packages/shared/data/extensions/substances/amanita.json"
+          "sha256": "dd6af2ffba1ba5aaf9ef0ac7293efe9eac438b6a95292c4c236c3c6ef5fa54b9",
+          "lastChangedRevision": "5279e4629f59e02d155a5cc0ced5aac167f223eb",
+          "lastChangedAt": "2026-12-17T16:31:28.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/5279e4629f59e02d155a5cc0ced5aac167f223eb/packages/shared/data/extensions/substances/amanita.json"
         },
         {
           "path": "packages/shared/data/extensions/substances/kratom.json",
-          "sha256": "5d2f4cd926e95e3584eaf5a555e89cdcee5868b555fc385d870adfcb9541f6e7",
-          "lastChangedRevision": "efb38b93a405939aad23710587e3f1b9c378cc4a",
-          "lastChangedAt": "2026-12-17T13:55:35.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/efb38b93a405939aad23710587e3f1b9c378cc4a/packages/shared/data/extensions/substances/kratom.json"
+          "sha256": "a0cb55333fca0f682155351b3ea98700890b5ee7f0d35d62a9c2b09559d82c84",
+          "lastChangedRevision": "5279e4629f59e02d155a5cc0ced5aac167f223eb",
+          "lastChangedAt": "2026-12-17T16:31:28.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/5279e4629f59e02d155a5cc0ced5aac167f223eb/packages/shared/data/extensions/substances/kratom.json"
         },
         {
           "path": "packages/shared/data/extensions/substances/poppers.json",
-          "sha256": "e329ef9b61ba7fddaa447c532395e151225edc50b89bc8c60dff15b1f29d30bd",
-          "lastChangedRevision": "efb38b93a405939aad23710587e3f1b9c378cc4a",
-          "lastChangedAt": "2026-12-17T13:55:35.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/efb38b93a405939aad23710587e3f1b9c378cc4a/packages/shared/data/extensions/substances/poppers.json"
+          "sha256": "d1772644ee5b29acb485d7afdbc3fae0000e1d0c52edd6d9ad085ce231199e18",
+          "lastChangedRevision": "5279e4629f59e02d155a5cc0ced5aac167f223eb",
+          "lastChangedAt": "2026-12-17T16:31:28.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/5279e4629f59e02d155a5cc0ced5aac167f223eb/packages/shared/data/extensions/substances/poppers.json"
         },
         {
           "path": "packages/shared/data/extensions/substances/synthetic-cannabinoids.json",
-          "sha256": "153f1660a694b11b5c70ced5aac2ab0840d33d5da4ca94e8b2da81103a5c1a6d",
-          "lastChangedRevision": "efb38b93a405939aad23710587e3f1b9c378cc4a",
-          "lastChangedAt": "2026-12-17T13:55:35.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/efb38b93a405939aad23710587e3f1b9c378cc4a/packages/shared/data/extensions/substances/synthetic-cannabinoids.json"
+          "sha256": "6ce4b3ad757a5c6f695f72738582dd2320ecd10baebd0088f63d852193fc63c7",
+          "lastChangedRevision": "5279e4629f59e02d155a5cc0ced5aac167f223eb",
+          "lastChangedAt": "2026-12-17T16:31:28.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/5279e4629f59e02d155a5cc0ced5aac167f223eb/packages/shared/data/extensions/substances/synthetic-cannabinoids.json"
         },
         {
           "path": "packages/shared/data/extensions/substances/x-mmc.json",
-          "sha256": "8fb8dfa5610e04c003a992bd9cc68df53d30b80d484b5daa6c4385e11c7877ea",
-          "lastChangedRevision": "efb38b93a405939aad23710587e3f1b9c378cc4a",
-          "lastChangedAt": "2026-12-17T13:55:35.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/efb38b93a405939aad23710587e3f1b9c378cc4a/packages/shared/data/extensions/substances/x-mmc.json"
+          "sha256": "0b4b73d74dd7788cd65d056071794e52a74b3014325bb40793bc199ec2bbd47f",
+          "lastChangedRevision": "5279e4629f59e02d155a5cc0ced5aac167f223eb",
+          "lastChangedAt": "2026-12-17T16:31:28.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/5279e4629f59e02d155a5cc0ced5aac167f223eb/packages/shared/data/extensions/substances/x-mmc.json"
         },
         {
           "path": "packages/shared/i18n/extensions/de/class-descriptions.json",
