@@ -1,7 +1,12 @@
 package cards.psy.app.data
 
 import android.content.res.AssetManager
+import kotlinx.serialization.builtins.MapSerializer
+import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.json.Json
+import java.text.Collator
+import java.text.Normalizer
 import java.text.NumberFormat
 import java.util.Locale
 
@@ -11,8 +16,9 @@ val SupportedLocales = listOf("en", "fr", "de", "it")
 private val json = Json { ignoreUnknownKeys = true }
 
 /**
- * One locale's data pack (substances, combos, cards, UI strings), loaded from
- * `assets/datapack/<locale>/`. Immutable: switching language loads a new one.
+ * One locale's data pack (substances, combos, cards, effects, illustrations,
+ * timezone coords, UI strings), loaded from `assets/datapack/`. Immutable:
+ * switching language loads a new one.
  */
 class DataPack(
     val locale: String,
@@ -20,21 +26,58 @@ class DataPack(
     val combosPack: CombosPack,
     val cardsPack: CardsPack,
     val meta: MetaPack,
+    val effectsPack: EffectsPack = EffectsPack(locale),
+    val illustrationsPack: EffectIllustrationsPack = EffectIllustrationsPack(),
+    val timezoneCoords: Map<String, List<Double>> = emptyMap(),
     private val strings: Map<String, String>,
 ) {
     val substances get() = substancesPack.substances
     val groups get() = substancesPack.groups
+    val visibleGroups get() = substancesPack.groups.filter { it != "antidepressant" }
     val gable get() = cardsPack.gable
     val javaLocale: Locale = Locale.forLanguageTag(locale)
+    val effectCategoryOrder: List<String>
+        get() = meta.effectCategoryOrder.ifEmpty {
+            effectsPack.categoryOrder.ifEmpty {
+                listOf("visual", "cognitive", "physical", "auditory", "tactile", "disconnective", "transpersonal", "multisensory")
+            }
+        }
 
     private val substanceByKey = substances.associateBy { it.key }
     private val substanceBySlug = substances.associateBy { it.slug }
+    private val pairLookup: Map<Pair<String, String>, ComboPair> = buildMap {
+        for (p in combosPack.pairs) {
+            put(p.a to p.b, p)
+            put(p.b to p.a, p)
+        }
+    }
     private val numberFormats = mutableMapOf<Int, NumberFormat>()
 
     fun groupLabel(key: String) = substancesPack.groupLabels[key] ?: key.replaceFirstChar { it.uppercase() }
     fun substance(key: String) = substanceByKey[key]
     fun substanceBySlug(slug: String) = substanceBySlug[slug]
+    fun substanceByKeyOrSlug(id: String) = substanceByKey[id] ?: substanceBySlug[id]
     fun card(key: String) = cardsPack.cards[key]
+    fun effect(id: String) = effectsPack.effects[id]
+
+    fun illustrationPrimitives(illustrationKey: String?, category: String): List<IllustrationPrimitive> {
+        if (!illustrationKey.isNullOrBlank()) {
+            illustrationsPack.illustrations[illustrationKey]?.let { return it }
+        }
+        val fallbackKey = illustrationsPack.categoryFallback[category]
+        return fallbackKey?.let { illustrationsPack.illustrations[it] } ?: emptyList()
+    }
+
+    /** Visible substances for landing list (excludes `antidepressant`), sorted alphabetically. */
+    fun visibleSubstances(showUnreviewed: Boolean): List<Substance> {
+        val collator = Collator.getInstance(javaLocale).apply { strength = Collator.PRIMARY }
+        return substances
+            .filter { it.group != "antidepressant" && (showUnreviewed || !it.isUnreviewed) }
+            .sortedWith { a, b -> collator.compare(a.prettyName, b.prettyName) }
+    }
+
+    val unreviewedVisibleCount: Int
+        get() = substances.count { it.group != "antidepressant" && it.isUnreviewed }
 
     /** UI string from the shared i18n JSON, with named `{placeholders}`. */
     fun t(key: String, vararg vars: Pair<String, String>): String {
@@ -56,11 +99,13 @@ class DataPack(
 
     fun interaction(a: String, b: String) = combosPack.matrix[a]?.get(b) ?: combosPack.matrix[b]?.get(a)
 
-    fun pair(a: String, b: String) = combosPack.pairs.firstOrNull {
-        (it.a == a && it.b == b) || (it.a == b && it.b == a)
+    fun pair(a: String, b: String): ComboPair? {
+        val keyA = substanceByKeyOrSlug(a)?.key ?: a
+        val keyB = substanceByKeyOrSlug(b)?.key ?: b
+        return pairLookup[keyA to keyB]
     }
 
-    fun comboGroups(key: String) = ComboGrouping.groups(key, substances, combosPack.matrix)
+    fun comboGroups(key: String) = ComboGrouping.groups(key, substances, combosPack.matrix) { a, b -> pair(a, b) }
 
     fun search(query: String): List<Substance> {
         val trimmed = query.trim().lowercase(javaLocale)
@@ -71,31 +116,253 @@ class DataPack(
     }
 
     companion object {
+        @Volatile
+        private var cached: Pair<String, DataPack>? = null
+
+        fun getCached(locale: String): DataPack? = cached?.takeIf { it.first == locale }?.second
+
         fun load(assets: AssetManager, locale: String): DataPack {
             val resolved = locale.takeIf { it in SupportedLocales } ?: "en"
-            fun read(name: String) = assets.open("datapack/$resolved/$name.json").bufferedReader().use { it.readText() }
-            return fromJson(
+            getCached(resolved)?.let { return it }
+            fun read(path: String) = assets.open(path).bufferedReader().use { it.readText() }
+            fun readOptional(path: String) = runCatching { read(path) }.getOrNull()
+            val pack = fromJson(
                 locale = resolved,
-                substances = read("substances"),
-                combos = read("combos"),
-                cards = read("cards"),
-                meta = read("meta"),
-                ui = read("ui"),
+                substances = read("datapack/$resolved/substances.json"),
+                combos = read("datapack/$resolved/combos.json"),
+                cards = read("datapack/$resolved/cards.json"),
+                meta = read("datapack/$resolved/meta.json"),
+                ui = read("datapack/$resolved/ui.json"),
+                effects = readOptional("datapack/$resolved/effects.json"),
+                illustrations = readOptional("datapack/effect-illustrations.json"),
+                timezoneCoords = readOptional("datapack/timezone-coords.json"),
             )
+            cached = resolved to pack
+            return pack
         }
 
-        fun fromJson(locale: String, substances: String, combos: String, cards: String, meta: String, ui: String) = DataPack(
+        fun fromJson(
+            locale: String,
+            substances: String,
+            combos: String,
+            cards: String,
+            meta: String,
+            ui: String,
+            effects: String? = null,
+            illustrations: String? = null,
+            timezoneCoords: String? = null,
+        ) = DataPack(
             locale = locale,
             substancesPack = json.decodeFromString(substances),
             combosPack = json.decodeFromString(combos),
             cardsPack = json.decodeFromString(cards),
             meta = json.decodeFromString(meta),
+            effectsPack = effects?.let { json.decodeFromString(it) } ?: EffectsPack(locale),
+            illustrationsPack = illustrations?.let { json.decodeFromString(it) } ?: EffectIllustrationsPack(),
+            timezoneCoords = timezoneCoords?.let {
+                json.decodeFromString(MapSerializer(String.serializer(), ListSerializer(Double.serializer())), it)
+            } ?: emptyMap(),
             strings = json.decodeFromString(ui),
         )
     }
 }
 
-data class ComboPartner(val key: String, val name: String)
+// --------------------------------------------------- Universal Search
+
+sealed interface SearchHit {
+    val destinationId: String
+    val isUnreviewed: Boolean
+    val matchedHint: String?
+
+    data class SubstanceHit(
+        val substance: Substance,
+        override val matchedHint: String? = null,
+    ) : SearchHit {
+        override val destinationId = "sub:${substance.key}"
+        override val isUnreviewed get() = substance.isUnreviewed
+    }
+
+    data class ComboHit(
+        val pair: ComboPair,
+        val a: Substance,
+        val b: Substance,
+        val matchedSlang: String? = null,
+        override val matchedHint: String? = null,
+    ) : SearchHit {
+        override val destinationId = "combo:${pair.id}"
+        override val isUnreviewed get() = pair.isUnreviewed
+    }
+}
+
+/**
+ * Universal search across all 30 substances, 435 combo pairs, and Wikipedia
+ * combo slang/intoxication names (web `search-palette.ts`).
+ */
+object UniversalSearchEngine {
+    private const val MAX_RESULTS = 12
+    private val combiningMarks = Regex("\\p{InCombiningDiacriticalMarks}+")
+
+    private fun normalize(text: String): String =
+        combiningMarks.replace(Normalizer.normalize(text, Normalizer.Form.NFD), "")
+            .lowercase(Locale.ROOT)
+            .replace(Regex("[\\s/+_-]+"), " ")
+            .trim()
+
+    fun defaultHits(pack: DataPack, showUnreviewed: Boolean): List<SearchHit> {
+        val keys = pack.meta.defaultSearchKeys.ifEmpty {
+            listOf("amphetamines", "cocaine", "caffeine", "mdma", "lsd", "mushrooms", "ketamine", "alcohol", "ghb/gbl", "benzodiazepines", "cannabis")
+        }
+        return keys.mapNotNull { pack.substance(it) }
+            .filter { showUnreviewed || !it.isUnreviewed }
+            .map { SearchHit.SubstanceHit(it) }
+    }
+
+    fun search(pack: DataPack, query: String, showUnreviewed: Boolean): List<SearchHit> {
+        val raw = query.trim()
+        if (raw.isEmpty()) return defaultHits(pack, showUnreviewed)
+        val norm = normalize(raw)
+        if (norm.isEmpty()) return defaultHits(pack, showUnreviewed)
+        val tokens = norm.split(' ').filter { it.isNotEmpty() }
+
+        data class Scored(val score: Int, val hit: SearchHit)
+
+        val candidates = mutableListOf<Scored>()
+
+        // 1. Substances
+        for (sub in pack.substances) {
+            if (!showUnreviewed && sub.isUnreviewed) continue
+            val titleNorm = normalize(sub.prettyName)
+            val labelNorm = normalize(sub.label)
+            val keyNorm = normalize(sub.key)
+            val aliasesNorm = sub.aliases.map { it to normalize(it) }
+            val termsNorm = sub.searchTerms.map { it to normalize(it) }
+
+            var best = 0
+            var hint: String? = null
+
+            when {
+                titleNorm == norm || labelNorm == norm || keyNorm == norm -> best = 1000
+                aliasesNorm.any { it.second == norm } -> {
+                    best = 950
+                    hint = aliasesNorm.first { it.second == norm }.first
+                }
+                titleNorm.startsWith(norm) || labelNorm.startsWith(norm) -> best = 860
+                aliasesNorm.any { it.second.startsWith(norm) } -> {
+                    best = 800
+                    hint = aliasesNorm.first { it.second.startsWith(norm) }.first
+                }
+                titleNorm.contains(norm) || labelNorm.contains(norm) -> best = 720
+                aliasesNorm.any { it.second.contains(norm) } -> {
+                    best = 660
+                    hint = aliasesNorm.first { it.second.contains(norm) }.first
+                }
+                termsNorm.any { it.second == norm } -> {
+                    best = 620
+                    hint = termsNorm.first { it.second == norm }.first
+                }
+                termsNorm.any { it.second.contains(norm) } -> {
+                    best = 520
+                    hint = termsNorm.first { it.second.contains(norm) }.first
+                }
+                tokens.size > 1 && tokens.all { tok ->
+                    titleNorm.contains(tok) || aliasesNorm.any { it.second.contains(tok) } || termsNorm.any { it.second.contains(tok) }
+                } -> best = 460
+            }
+            if (best > 0) {
+                val cleanHint = hint?.takeUnless { normalize(it) == titleNorm }
+                candidates += Scored(best, SearchHit.SubstanceHit(sub, cleanHint))
+            }
+        }
+
+        // 2. Combos & Wikipedia slang names
+        for (pair in pack.combosPack.pairs) {
+            if (!showUnreviewed && pair.isUnreviewed) continue
+            val subA = pack.substance(pair.a) ?: continue
+            val subB = pack.substance(pair.b) ?: continue
+            if (!showUnreviewed && (subA.isUnreviewed || subB.isUnreviewed)) continue
+
+            val pairTitle1 = normalize("${subA.prettyName} ${subB.prettyName}")
+            val pairTitle2 = normalize("${subB.prettyName} ${subA.prettyName}")
+            val pairLabel1 = normalize("${subA.label} ${subB.label}")
+            val pairLabel2 = normalize("${subB.label} ${subA.label}")
+            val slangList = pair.slang.map { it to normalize(it) }
+            val pairTerms = pair.searchTerms.map { it to normalize(it) }
+            val aKeys = listOf(normalize(subA.prettyName), normalize(subA.label), normalize(subA.key)) + subA.aliases.map(::normalize)
+            val bKeys = listOf(normalize(subB.prettyName), normalize(subB.label), normalize(subB.key)) + subB.aliases.map(::normalize)
+
+            var best = 0
+            var matchedSlang: String? = null
+            var hint: String? = null
+            val primaryNorm = pair.primarySlang?.let(::normalize)
+
+            when {
+                primaryNorm == norm -> {
+                    best = 995
+                    matchedSlang = pair.primarySlang
+                }
+                slangList.any { it.second == norm } -> {
+                    best = 970
+                    matchedSlang = slangList.first { it.second == norm }.first
+                }
+                primaryNorm?.startsWith(norm) == true -> {
+                    best = 860
+                    matchedSlang = pair.primarySlang
+                }
+                slangList.any { it.second.startsWith(norm) } -> {
+                    best = 840
+                    matchedSlang = slangList.first { it.second.startsWith(norm) }.first
+                }
+                slangList.any { it.second.contains(norm) } -> {
+                    best = 740
+                    matchedSlang = slangList.first { it.second.contains(norm) }.first
+                }
+                pairTitle1 == norm || pairTitle2 == norm || pairLabel1 == norm || pairLabel2 == norm -> {
+                    best = 920
+                    matchedSlang = pair.primarySlang
+                }
+                tokens.size >= 2 && matchesBothSubstances(tokens, aKeys, bKeys) -> {
+                    best = 780
+                    matchedSlang = pair.primarySlang
+                }
+                pairTerms.any { it.second.contains(norm) } -> {
+                    best = 500
+                    val term = pairTerms.first { it.second.contains(norm) }.first
+                    matchedSlang = pair.primarySlang
+                    hint = term
+                }
+            }
+            if (best > 0) {
+                // Promote exact-pair named combos and high-severity / common pairs when slang ties across a class.
+                if (pair.primarySlang != null) best += 8
+                if (pair.statusKey == "dangerous" || pair.statusKey == "serotoninsyndrome") best += 12
+                else if (pair.statusKey == "unsafe") best += 6
+                candidates += Scored(best, SearchHit.ComboHit(pair, subA, subB, matchedSlang, hint))
+            }
+        }
+
+        val seen = HashSet<String>()
+        return candidates
+            .sortedByDescending { it.score }
+            .map { it.hit }
+            .filter { seen.add(it.destinationId) }
+            .take(MAX_RESULTS)
+    }
+
+    private fun matchesBothSubstances(tokens: List<String>, aKeys: List<String>, bKeys: List<String>): Boolean {
+        if (tokens.size < 2) return false
+        val aMatches = tokens.indices.filter { idx -> aKeys.any { it.contains(tokens[idx]) } }
+        val bMatches = tokens.indices.filter { idx -> bKeys.any { it.contains(tokens[idx]) } }
+        if (aMatches.isEmpty() || bMatches.isEmpty()) return false
+        return aMatches.any { ai -> bMatches.any { bi -> bi != ai } }
+    }
+}
+
+data class ComboPartner(
+    val key: String,
+    val name: String,
+    val primarySlang: String? = null,
+    val isUnreviewed: Boolean = false,
+)
 
 data class ComboStatusGroup(
     val statusKey: String,
@@ -111,14 +378,26 @@ object ComboGrouping {
         "synergy", "safe", "decrease", "unknown",
     )
 
-    fun groups(key: String, substances: List<Substance>, matrix: Map<String, Map<String, ComboCell>>): List<ComboStatusGroup> {
+    fun groups(
+        key: String,
+        substances: List<Substance>,
+        matrix: Map<String, Map<String, ComboCell>>,
+        pairLookup: ((String, String) -> ComboPair?)? = null,
+    ): List<ComboStatusGroup> {
         val buckets = linkedMapOf<String, ComboStatusGroup>()
-        // Partners keep the curated table order, like the web list.
         for (other in substances) {
             if (other.key == key) continue
             val cell = matrix[key]?.get(other.key) ?: matrix[other.key]?.get(key) ?: continue
+            val pair = pairLookup?.invoke(key, other.key)
             val group = buckets[cell.statusKey] ?: ComboStatusGroup(cell.statusKey, cell.label, cell.icon, emptyList())
-            buckets[cell.statusKey] = group.copy(partners = group.partners + ComboPartner(other.key, other.label))
+            buckets[cell.statusKey] = group.copy(
+                partners = group.partners + ComboPartner(
+                    key = other.key,
+                    name = other.label,
+                    primarySlang = pair?.primarySlang,
+                    isUnreviewed = cell.isUnreviewed || other.isUnreviewed,
+                ),
+            )
         }
         return riskOrder.mapNotNull { buckets[it] }
     }

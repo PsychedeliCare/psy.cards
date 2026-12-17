@@ -32,20 +32,12 @@ class BodyProfileStore(private val prefs: SharedPreferences?) {
     var snapshot by mutableStateOf(load())
         private set
 
-    var dockCollapsed by mutableStateOf(prefs?.getBoolean(DOCK_KEY, false) ?: false)
-        private set
-
     val sex get() = snapshot.sex
     val weightKg get() = snapshot.weightKg
     val unit get() = snapshot.unit
     val remember get() = snapshot.remember
     val isEmpty get() = snapshot.sex == null && snapshot.weightKg == null
     val displayWeight get() = snapshot.weightKg?.let { toDisplay(it, snapshot.unit) }
-
-    fun collapseDock(collapsed: Boolean) {
-        dockCollapsed = collapsed
-        prefs?.edit()?.putBoolean(DOCK_KEY, collapsed)?.apply()
-    }
 
     fun setSex(sex: Sex?) = update { it.copy(sex = sex) }
 
@@ -96,7 +88,6 @@ class BodyProfileStore(private val prefs: SharedPreferences?) {
         const val KG_PER_LB = 0.45359237
         const val DEFAULT_WEIGHT_KG = 70.0
         private const val STORAGE_KEY = "psy.cards:body"
-        private const val DOCK_KEY = "psy.cards:body-dock-collapsed"
         private val json = Json { ignoreUnknownKeys = true }
 
         fun sanitize(input: BodySnapshot): BodySnapshot {

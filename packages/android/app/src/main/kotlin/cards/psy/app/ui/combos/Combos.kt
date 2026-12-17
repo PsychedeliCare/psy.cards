@@ -17,26 +17,46 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CheckboxDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -48,11 +68,13 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.PointerEventPass
@@ -60,172 +82,396 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
+import cards.psy.app.data.ComboCell
 import cards.psy.app.data.ComboColumn
 import cards.psy.app.data.ComboPair
+import cards.psy.app.data.ComboViewMode
 import cards.psy.app.data.StatusDefinition
 import cards.psy.app.ui.LocalPack
-import cards.psy.app.ui.card.PsySheet
+import cards.psy.app.ui.LocalPrefs
+import cards.psy.app.ui.card.DetailSheetFrame
+import cards.psy.app.ui.components.CardTile
+import cards.psy.app.ui.components.ContributeFooter
+import cards.psy.app.ui.components.HatchPattern
+import cards.psy.app.ui.components.MoleculeWatermark
+import cards.psy.app.ui.components.PhIcon
 import cards.psy.app.ui.components.StatusIcon
+import cards.psy.app.ui.components.UnreviewedBadge
+import cards.psy.app.ui.components.UnreviewedBanner
+import cards.psy.app.ui.components.UnreviewedBannerVariant
+import cards.psy.app.ui.components.dashedBorder
+import cards.psy.app.ui.components.linkLine
 import cards.psy.app.ui.theme.PsyColors
+import cards.psy.app.ui.theme.desaturate
+import cards.psy.app.ui.theme.formatSubstanceTitle
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
-private const val BaseCellSize = 50f
-private val RowHeaderWidth = 100.dp
-private val ColumnHeaderHeight = 50.dp
+private const val BaseCellSize = 52f
+private val RowHeaderWidth = 108.dp
+private val ColumnHeaderHeight = 52.dp
 
 /**
- * The combination matrix (web `/combos`). The substance row and column
- * headers stay pinned while the cells scroll beneath them; a cell opens the
- * pair, a header the card. Each axis is one stack of overlapping cards
- * (every card runs under the next): a tapped card lifts up as its card opens
- * and drops back into place when you come back. Pinch to zoom.
+ * The combination matrix (web `/combos`):
+ * - Opens by default in `Most common` (10 substances), persisted
+ * - Compact edge-to-edge control bar (`Most common` | `All`, Search, `+` picker, Filter sheet)
+ * - Overlapping stacked row & column headers with per-header `×` hide + `+` tail card
+ * - Desaturated/hatched/dashed styling for unreviewed cells & headers + 7th Legend item
+ * - Pinch-to-zoom (`0.6x..1.8x`) and synchronized 2D scrolling
  */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun CombosScreen(onOpenSubstance: (String) -> Unit, modifier: Modifier = Modifier) {
+fun CombosScreen(
+    onOpenSubstance: (String) -> Unit,
+    onOpenCombo: (String, String) -> Unit,
+    onOpenSearch: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val pack = LocalPack.current
-    val columns = pack.combosPack.columns
+    val prefs = LocalPrefs.current
+    val allColumns = pack.combosPack.columns
+    val visibleColumns = remember(
+        allColumns,
+        prefs.comboViewMode,
+        prefs.customComboKeys,
+        prefs.showMedication,
+        prefs.showUnreviewed,
+        prefs.hiddenComboGroups,
+    ) {
+        prefs.visibleComboColumns(allColumns)
+    }
+    val cellLookup = remember(pack, visibleColumns) {
+        buildMap<Pair<String, String>, ComboCell> {
+            for (r in visibleColumns) {
+                for (c in visibleColumns) {
+                    if (r.key != c.key) {
+                        pack.interaction(r.key, c.key)?.let { put(r.key to c.key, it) }
+                    }
+                }
+            }
+        }
+    }
+
     val haptics = LocalHapticFeedback.current
     val scope = rememberCoroutineScope()
-    var pair by remember { mutableStateOf<ComboPair?>(null) }
-    /** Header card currently lifted off its deck ("row-<key>" / "col-<key>"). */
     var pulled by rememberSaveable { mutableStateOf<String?>(null) }
     var scale by rememberSaveable { mutableFloatStateOf(1f) }
+    var showPicker by remember { mutableStateOf(false) }
+    var showFilters by remember { mutableStateOf(false) }
     val horizontal = rememberScrollState()
     val vertical = rememberScrollState()
     val cell = (BaseCellSize * scale).roundToInt().dp
 
-    // Back from the card: let the screen settle, then drop the card onto its deck.
     LaunchedEffect(Unit) {
         if (pulled != null) {
-            delay(380)
+            delay(360)
             pulled = null
             haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
         }
     }
 
-    /** Lifts the header card off its deck, then opens its card. */
     fun pull(column: ComboColumn, id: String) {
         if (pulled != null) return
         pulled = id
         haptics.performHapticFeedback(HapticFeedbackType.ContextClick)
         scope.launch {
-            delay(140)
+            delay(130)
             onOpenSubstance(column.key)
         }
     }
 
-    Box(
-        modifier
-            .fillMaxSize()
-            .background(PsyColors.ink)
-            .pointerInput(Unit) {
-                // Two fingers zoom the grid; one finger still scrolls and taps.
-                awaitEachGesture {
-                    awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
-                    do {
-                        val event = awaitPointerEvent(PointerEventPass.Initial)
-                        if (event.changes.count { it.pressed } >= 2) {
-                            val zoom = event.calculateZoom()
-                            if (zoom != 1f) scale = (scale * zoom).coerceIn(0.6f, 1.8f)
-                            event.changes.forEach { it.consume() }
+    Column(modifier.fillMaxSize().background(PsyColors.ink)) {
+        // Compact top control bar
+        CombosControlBar(
+            shownCount = visibleColumns.size,
+            totalCount = allColumns.size,
+            onOpenSearch = onOpenSearch,
+            onOpenPicker = { showPicker = true },
+            onOpenFilters = { showFilters = true },
+        )
+
+        Box(
+            Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .pointerInput(Unit) {
+                    awaitEachGesture {
+                        awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+                        do {
+                            val event = awaitPointerEvent(PointerEventPass.Initial)
+                            if (event.changes.count { it.pressed } >= 2) {
+                                val zoom = event.calculateZoom()
+                                if (zoom != 1f) scale = (scale * zoom).coerceIn(0.6f, 1.8f)
+                                event.changes.forEach { it.consume() }
+                            }
+                        } while (event.changes.any { it.pressed })
+                    }
+                },
+        ) {
+            Column(Modifier.fillMaxSize().verticalScroll(vertical).padding(top = ColumnHeaderHeight)) {
+                Row {
+                    // Row headers: pinned horizontally, scroll with cells
+                    Column(Modifier.width(RowHeaderWidth).background(PsyColors.ink)) {
+                        visibleColumns.forEachIndexed { index, row ->
+                            val id = "row-${row.key}"
+                            StackCard(
+                                column = row,
+                                axis = StackAxis.Row,
+                                slotWidth = RowHeaderWidth,
+                                slotHeight = cell,
+                                extends = index < visibleColumns.lastIndex,
+                                pulled = pulled == id,
+                                canHide = visibleColumns.size > 2,
+                                onHide = { prefs.hideComboSubstance(row.key, allColumns) },
+                                onClick = { pull(row, id) },
+                                modifier = Modifier.testTag("combo-row-${row.slug}"),
+                            ) {
+                                BasicText(
+                                    row.label,
+                                    style = TextStyle(
+                                        fontSize = 11.sp,
+                                        fontWeight = FontWeight.Black,
+                                        color = if (row.isUnreviewed) PsyColors.fg else PsyColors.ink,
+                                        lineHeight = 12.sp,
+                                    ),
+                                    maxLines = 2,
+                                    autoSize = TextAutoSize.StepBased(minFontSize = 8.5.sp, maxFontSize = 11.sp, stepSize = 0.5.sp),
+                                    modifier = Modifier.fillMaxWidth().padding(start = 8.dp, end = 20.dp),
+                                )
+                            }
                         }
-                    } while (event.changes.any { it.pressed })
+                        // "+" Add substances tail card on row axis
+                        AddAxisCard(
+                            width = RowHeaderWidth - 4.dp,
+                            height = cell,
+                            onClick = { showPicker = true },
+                            tag = "combo-add-row",
+                        )
+                    }
+                    Box(Modifier.horizontalScroll(horizontal)) {
+                        ComboGrid(visibleColumns, cellLookup, cell) { row, col ->
+                            onOpenCombo(row.key, col.key)
+                        }
+                    }
                 }
-            },
-    ) {
-        Column(Modifier.fillMaxSize().verticalScroll(vertical).padding(top = ColumnHeaderHeight)) {
-            Row {
-                // Row headers: pinned horizontally, scroll with the cells.
-                Column(Modifier.width(RowHeaderWidth).background(PsyColors.ink)) {
-                    columns.forEachIndexed { index, row ->
-                        val id = "row-${row.key}"
+
+                Legend(pack.combosPack.legend, Modifier.padding(horizontal = 16.dp).padding(top = 20.dp, bottom = 16.dp))
+                CombosFooterNote(Modifier.padding(horizontal = 16.dp).padding(bottom = 32.dp))
+            }
+
+            // Column headers: pinned vertically, scroll with cells
+            Row(Modifier.fillMaxWidth().height(ColumnHeaderHeight).background(PsyColors.ink)) {
+                // Top-left corner Search button
+                Box(
+                    Modifier
+                        .width(RowHeaderWidth)
+                        .height(ColumnHeaderHeight)
+                        .padding(start = 6.dp, end = 8.dp, top = 6.dp, bottom = 4.dp)
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(PsyColors.ink3)
+                        .border(1.dp, PsyColors.tileEdge, RoundedCornerShape(10.dp))
+                        .clickable(role = Role.Button, onClick = onOpenSearch)
+                        .testTag("combos-corner-search"),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                        PhIcon("magnifying-glass-bold", size = 14.dp, tint = PsyColors.fgMute)
+                        Text(pack.t("comboTable.search"), fontSize = 11.5.sp, fontWeight = FontWeight.Bold, color = PsyColors.fgMute, maxLines = 1)
+                    }
+                }
+                Row(Modifier.horizontalScroll(horizontal)) {
+                    visibleColumns.forEachIndexed { index, column ->
+                        val id = "col-${column.key}"
+                        val oneWord = column.label.none { it == ' ' || it == '-' || it == '/' }
                         StackCard(
-                            column = row,
-                            axis = StackAxis.Row,
-                            slotWidth = RowHeaderWidth,
-                            slotHeight = cell,
-                            extends = index < columns.lastIndex,
+                            column = column,
+                            axis = StackAxis.Column,
+                            slotWidth = cell,
+                            slotHeight = ColumnHeaderHeight,
+                            extends = index < visibleColumns.lastIndex,
                             pulled = pulled == id,
-                            onClick = { pull(row, id) },
-                            modifier = Modifier.testTag("combo-row-${row.slug}"),
+                            canHide = visibleColumns.size > 2,
+                            onHide = { prefs.hideComboSubstance(column.key, allColumns) },
+                            onClick = { pull(column, id) },
+                            modifier = Modifier.testTag("combo-col-${column.slug}"),
                         ) {
                             BasicText(
-                                row.label,
-                                style = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Black, color = PsyColors.ink, lineHeight = 12.sp),
-                                maxLines = 2,
-                                autoSize = TextAutoSize.StepBased(minFontSize = 9.sp, maxFontSize = 11.sp, stepSize = 0.5.sp),
-                                modifier = Modifier.fillMaxWidth().padding(start = 9.dp, end = 4.dp),
+                                column.label,
+                                style = TextStyle(
+                                    fontSize = 10.sp,
+                                    fontWeight = FontWeight.Black,
+                                    color = if (column.isUnreviewed) PsyColors.fg else PsyColors.ink,
+                                    lineHeight = 11.sp,
+                                    textAlign = TextAlign.Center,
+                                ),
+                                maxLines = if (oneWord) 1 else 2,
+                                autoSize = TextAutoSize.StepBased(minFontSize = if (oneWord) 6.sp else 8.sp, maxFontSize = 10.sp, stepSize = 0.5.sp),
+                                modifier = Modifier.fillMaxWidth().padding(horizontal = 3.dp),
                             )
                         }
                     }
-                }
-                Box(Modifier.horizontalScroll(horizontal)) {
-                    ComboGrid(columns, cell) { row, col -> pair = pack.pair(row.key, col.key) }
-                }
-            }
-            // Pinned horizontally so it stays readable under a wide grid.
-            Legend(pack.combosPack.legend, Modifier.padding(horizontal = 16.dp).padding(top = 20.dp, bottom = 32.dp))
-        }
-
-        // Column headers: pinned vertically, scroll with the cells.
-        Row(Modifier.fillMaxWidth().height(ColumnHeaderHeight).background(PsyColors.ink)) {
-            Spacer(Modifier.width(RowHeaderWidth))
-            Row(Modifier.horizontalScroll(horizontal)) {
-                columns.forEachIndexed { index, column ->
-                    val id = "col-${column.key}"
-                    // Single words shrink onto one line rather than breaking
-                    // mid-word; names with spaces or hyphens use two.
-                    val oneWord = column.label.none { it == ' ' || it == '-' || it == '/' }
-                    StackCard(
-                        column = column,
-                        axis = StackAxis.Column,
-                        slotWidth = cell,
-                        slotHeight = ColumnHeaderHeight,
-                        extends = index < columns.lastIndex,
-                        pulled = pulled == id,
-                        onClick = { pull(column, id) },
-                        modifier = Modifier.testTag("combo-col-${column.slug}"),
-                    ) {
-                        BasicText(
-                            column.label,
-                            style = TextStyle(fontSize = 10.sp, fontWeight = FontWeight.Black, color = PsyColors.ink, lineHeight = 11.sp, textAlign = TextAlign.Center),
-                            maxLines = if (oneWord) 1 else 2,
-                            autoSize = TextAutoSize.StepBased(minFontSize = if (oneWord) 6.sp else 8.sp, maxFontSize = 10.sp, stepSize = 0.5.sp),
-                            modifier = Modifier.fillMaxWidth().padding(horizontal = 3.dp),
-                        )
-                    }
+                    AddAxisCard(
+                        width = cell,
+                        height = ColumnHeaderHeight - ColumnHeadroom,
+                        onClick = { showPicker = true },
+                        tag = "combo-add-col",
+                        modifier = Modifier.padding(top = ColumnHeadroom),
+                    )
                 }
             }
         }
     }
-    pair?.let { ComboPairSheet(it, onOpenSubstance = { key -> pair = null; onOpenSubstance(key) }) { pair = null } }
+
+    if (showPicker) {
+        ModalBottomSheet(
+            onDismissRequest = { showPicker = false },
+            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+            containerColor = PsyColors.ink2,
+            contentColor = PsyColors.fg,
+            dragHandle = null,
+        ) {
+            ComboSubstancePickerContent(
+                allColumns = allColumns,
+                visibleKeys = visibleColumns.map { it.key }.toSet(),
+                onClose = { showPicker = false },
+            )
+        }
+    }
+
+    if (showFilters) {
+        ModalBottomSheet(
+            onDismissRequest = { showFilters = false },
+            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+            containerColor = PsyColors.ink2,
+            contentColor = PsyColors.fg,
+            dragHandle = null,
+        ) {
+            CombosFilterSheetContent(onClose = { showFilters = false })
+        }
+    }
+}
+
+@Composable
+private fun CombosControlBar(
+    shownCount: Int,
+    totalCount: Int,
+    onOpenSearch: () -> Unit,
+    onOpenPicker: () -> Unit,
+    onOpenFilters: () -> Unit,
+) {
+    val pack = LocalPack.current
+    val prefs = LocalPrefs.current
+    val activeFilterCount = (if (prefs.showMedication) 1 else 0) +
+        (if (!prefs.showUnreviewed) 1 else 0) +
+        prefs.hiddenComboGroups.size
+
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 12.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        SingleChoiceSegmentedButtonRow(Modifier.weight(1f, fill = false)) {
+            val isCommon = prefs.comboViewMode == ComboViewMode.common
+            val isAll = prefs.comboViewMode == ComboViewMode.all
+            SegmentedButton(
+                selected = isCommon,
+                onClick = { prefs.setComboModeCommon() },
+                shape = SegmentedButtonDefaults.itemShape(0, 2),
+                icon = {},
+                colors = SegmentedButtonDefaults.colors(activeContainerColor = PsyColors.fg, activeContentColor = PsyColors.ink),
+                modifier = Modifier.testTag("combos-mode-common"),
+            ) {
+                Text(pack.t("categoryNav.mostCommon"), fontSize = 12.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+            SegmentedButton(
+                selected = isAll,
+                onClick = { prefs.setComboModeAll() },
+                shape = SegmentedButtonDefaults.itemShape(1, 2),
+                icon = {},
+                colors = SegmentedButtonDefaults.colors(activeContainerColor = PsyColors.fg, activeContentColor = PsyColors.ink),
+                modifier = Modifier.testTag("combos-mode-all"),
+            ) {
+                Text(pack.t("categoryNav.all"), fontSize = 12.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+            }
+        }
+
+        Spacer(Modifier.weight(1f))
+
+        Surface(
+            onClick = onOpenPicker,
+            shape = CircleShape,
+            color = PsyColors.ink3,
+            contentColor = PsyColors.fg,
+            border = BorderStroke(1.dp, PsyColors.tileEdge),
+            modifier = Modifier.defaultMinSize(minHeight = 40.dp).testTag("combos-picker-btn"),
+        ) {
+            Row(Modifier.padding(horizontal = 10.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                PhIcon("plus-bold", size = 13.dp, tint = PsyColors.fg)
+                Text("$shownCount/$totalCount", fontSize = 12.sp, fontWeight = FontWeight.Black)
+            }
+        }
+
+        Surface(
+            onClick = onOpenFilters,
+            shape = CircleShape,
+            color = if (activeFilterCount > 0) PsyColors.safe.copy(alpha = 0.2f) else PsyColors.ink3,
+            contentColor = PsyColors.fg,
+            border = BorderStroke(1.dp, if (activeFilterCount > 0) PsyColors.safe.copy(alpha = 0.5f) else PsyColors.tileEdge),
+            modifier = Modifier.defaultMinSize(minHeight = 40.dp).testTag("combos-filters-btn").semantics {
+                contentDescription = pack.t("categoryNav.settings")
+            },
+        ) {
+            Row(Modifier.padding(horizontal = 10.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                PhIcon("sliders-horizontal-bold", size = 14.dp, tint = PsyColors.fg)
+                if (activeFilterCount > 0) {
+                    Text("$activeFilterCount", fontSize = 11.5.sp, fontWeight = FontWeight.Black)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun AddAxisCard(width: Dp, height: Dp, onClick: () -> Unit, tag: String, modifier: Modifier = Modifier) {
+    val pack = LocalPack.current
+    Box(
+        modifier
+            .size(width, height)
+            .padding(2.dp)
+            .clip(StackShape)
+            .background(PsyColors.fg.copy(alpha = 0.05f))
+            .dashedBorder(PsyColors.fg.copy(alpha = 0.25f), cornerRadius = 8.dp, strokeWidth = 1.dp, dashLength = 4.dp, gapLength = 3.dp)
+            .clickable(role = Role.Button, onClickLabel = pack.t("comboTable.addSubstances"), onClick = onClick)
+            .testTag(tag),
+        contentAlignment = Alignment.Center,
+    ) {
+        PhIcon("plus-bold", size = 15.dp, tint = PsyColors.fgMute)
+    }
 }
 
 private enum class StackAxis { Row, Column }
 
-/** Room left above column cards so they can slide up. */
 private val ColumnHeadroom = 5.dp
 private val StackShape = RoundedCornerShape(8.dp)
 
-/**
- * A substance header as one card of its axis' stack (web `ComboTable.astro`
- * `.stack`): solid category colour with ink text. The card runs under the
- * next one (rows: down, columns: right), whose shadow falls back on it;
- * `pulled` lifts it up out of the stack.
- */
 @Composable
 private fun StackCard(
     column: ComboColumn,
@@ -234,12 +480,16 @@ private fun StackCard(
     slotHeight: Dp,
     extends: Boolean,
     pulled: Boolean,
+    canHide: Boolean,
+    onHide: () -> Unit,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     label: @Composable () -> Unit,
 ) {
     val pack = LocalPack.current
-    val hue = PsyColors.group(column.group)
+    val unreviewed = column.isUnreviewed
+    val rawHue = PsyColors.group(column.group)
+    val hue = if (unreviewed) lerp(PsyColors.ink3, desaturate(rawHue, 0.36f), 0.55f) else rawHue
     val isRow = axis == StackAxis.Row
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
@@ -255,23 +505,36 @@ private fun StackCard(
     val lifted = (lift / (-7).dp).coerceIn(0f, 1f)
     val overlap = when {
         !extends -> 0.dp
-        isRow -> slotHeight * 0.5f
-        else -> slotWidth * 0.4f
+        isRow -> slotHeight * 0.45f
+        else -> slotWidth * 0.35f
     }
-    // The visible part of the card; the rest runs under the next card.
     val visibleWidth = if (isRow) slotWidth - 4.dp else slotWidth
     val visibleHeight = if (isRow) slotHeight else slotHeight - ColumnHeadroom
+    val borderMod = if (unreviewed) {
+        Modifier.dashedBorder(PsyColors.unreviewedBorder, cornerRadius = 8.dp, strokeWidth = 1.dp, dashLength = 4.dp, gapLength = 3.dp)
+    } else {
+        Modifier.border(BorderStroke(1.dp, Brush.linearGradient(0f to Color.White.copy(alpha = 0.38f), 0.5f to Color.Transparent)), StackShape)
+    }
 
     Box(
         modifier
             .size(slotWidth, slotHeight)
-            // A pulled card comes out over the one that covered it.
             .zIndex(if (pulled) 1f else 0f)
-            .semantics(mergeDescendants = true) { contentDescription = column.label },
+            .semantics(mergeDescendants = true) {
+                contentDescription = if (unreviewed) "${column.label} (${pack.t("review.badgeShort")})" else column.label
+                if (canHide) {
+                    customActions = listOf(
+                        CustomAccessibilityAction(pack.t("comboTable.hideSubstance", "label" to column.label)) {
+                            onHide()
+                            true
+                        },
+                    )
+                }
+            },
     ) {
         Box(
             Modifier
-                .offset(y = (if (isRow) 0.dp else ColumnHeadroom) + lift)
+                .offset { IntOffset(0, ((if (isRow) 0.dp else ColumnHeadroom) + lift).roundToPx()) }
                 .wrapContentSize(Alignment.TopStart, unbounded = true)
                 .requiredSize(visibleWidth + if (isRow) 0.dp else overlap, visibleHeight + if (isRow) overlap else 0.dp)
                 .dropShadow(StackShape) {
@@ -282,30 +545,52 @@ private fun StackCard(
                 }
                 .clip(StackShape)
                 .background(Brush.verticalGradient(listOf(lerp(hue, Color.White, 0.06f), hue, lerp(hue, Color.Black, 0.08f))))
-                .border(BorderStroke(1.dp, Brush.linearGradient(0f to Color.White.copy(alpha = 0.38f), 0.5f to Color.Transparent)), StackShape)
+                .then(borderMod)
                 .clickable(interactionSource = interaction, indication = null, role = Role.Button, onClickLabel = pack.t("search.substanceCard"), onClick = onClick)
                 .padding(bottom = if (isRow) overlap else 0.dp, end = if (isRow) 0.dp else overlap),
             contentAlignment = if (isRow) Alignment.CenterStart else Alignment.Center,
         ) {
             label()
-        }
-    }
-}
-
-/** The interaction cells. */
-@Composable
-private fun ComboGrid(columns: List<ComboColumn>, cell: Dp, onSelect: (ComboColumn, ComboColumn) -> Unit) {
-    Column {
-        columns.forEach { row ->
-            Row {
-                columns.forEach { column -> MatrixCell(row, column, cell) { onSelect(row, column) } }
+            if (isRow && canHide) {
+                Box(
+                    Modifier
+                        .align(Alignment.CenterEnd)
+                        .size(width = 32.dp, height = visibleHeight)
+                        .clip(RoundedCornerShape(topEnd = 8.dp, bottomEnd = 8.dp))
+                        .clickable(
+                            role = Role.Button,
+                            onClickLabel = pack.t("comboTable.hideSubstance", "label" to column.label),
+                            onClick = onHide,
+                        ),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    PhIcon("x-bold", size = 10.dp, tint = (if (unreviewed) PsyColors.fg else PsyColors.ink).copy(alpha = 0.6f))
+                }
             }
         }
     }
 }
 
 @Composable
-private fun MatrixCell(row: ComboColumn, column: ComboColumn, size: Dp, onClick: () -> Unit) {
+private fun ComboGrid(
+    columns: List<ComboColumn>,
+    lookup: Map<Pair<String, String>, ComboCell>,
+    cell: Dp,
+    onSelect: (ComboColumn, ComboColumn) -> Unit,
+) {
+    Column {
+        columns.forEach { row ->
+            Row {
+                columns.forEach { column ->
+                    MatrixCell(row, column, lookup[row.key to column.key], cell) { onSelect(row, column) }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun MatrixCell(row: ComboColumn, column: ComboColumn, cell: ComboCell?, size: Dp, onClick: () -> Unit) {
     val pack = LocalPack.current
     val shape = RoundedCornerShape(6.dp)
     val modifier = Modifier.padding(2.dp).size(size - 4.dp)
@@ -313,31 +598,267 @@ private fun MatrixCell(row: ComboColumn, column: ComboColumn, size: Dp, onClick:
         Box(modifier.background(PsyColors.ink3, shape))
         return
     }
-    val cell = pack.interaction(row.key, column.key)
     if (cell == null) {
         Box(modifier.border(1.dp, PsyColors.ink3, shape))
         return
     }
+    val unreviewed = cell.isUnreviewed || row.isUnreviewed || column.isUnreviewed
+    val rawStatus = PsyColors.status(cell.statusKey)
+    val bgColor = if (unreviewed) desaturate(rawStatus, 0.36f).copy(alpha = 0.62f) else rawStatus.copy(alpha = 0.9f)
+    val iconTint = if (unreviewed) PsyColors.fg else PsyColors.inkOnStatus(cell.statusKey)
+
     Box(
         modifier
             .clip(shape)
-            .background(PsyColors.status(cell.statusKey).copy(alpha = 0.9f))
+            .background(bgColor)
+            .then(if (unreviewed) Modifier.dashedBorder(PsyColors.unreviewedBorder, 6.dp, 1.dp, 3.dp, 2.5.dp) else Modifier)
             .clickable(onClick = onClick)
-            .semantics { contentDescription = "${row.label} + ${column.label}: ${cell.label}" },
+            .semantics {
+                contentDescription = buildString {
+                    append("${row.label} + ${column.label}: ${cell.label}")
+                    if (unreviewed) append(" (${pack.t("review.badgeShort")})")
+                }
+            },
         contentAlignment = Alignment.Center,
     ) {
-        StatusIcon(cell.icon, size = minOf(18.dp, (size - 4.dp) * 0.4f), tint = PsyColors.inkOnStatus(cell.statusKey))
+        if (unreviewed) {
+            HatchPattern(PsyColors.ink.copy(alpha = 0.25f), Modifier.matchParentSize(), spacing = 6.dp, lineWidth = 1.dp)
+        }
+        StatusIcon(cell.icon, size = minOf(18.dp, (size - 4.dp) * 0.4f), tint = iconTint)
     }
 }
 
+// -------------------------------------------------- Picker & Filter Sheets
+
+@Composable
+private fun ComboSubstancePickerContent(
+    allColumns: List<ComboColumn>,
+    visibleKeys: Set<String>,
+    onClose: () -> Unit,
+) {
+    val pack = LocalPack.current
+    val prefs = LocalPrefs.current
+    var query by rememberSaveable { mutableStateOf("") }
+    val filtered = remember(allColumns, visibleKeys, query) {
+        val q = query.trim().lowercase(pack.javaLocale)
+        allColumns
+            .filter { col ->
+                if (q.isEmpty()) true
+                else {
+                    val sub = pack.substance(col.key)
+                    col.label.lowercase(pack.javaLocale).contains(q) ||
+                        col.key.contains(q) ||
+                        (sub?.aliases?.any { it.lowercase(pack.javaLocale).contains(q) } == true)
+                }
+            }
+            // Unchecked substances sorted first (matches web combo-picker.ts)
+            .sortedWith(compareBy<ComboColumn> { it.key in visibleKeys }.thenBy { it.label.lowercase(pack.javaLocale) })
+    }
+    val allSelected = visibleKeys.size == allColumns.size
+
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = 380.dp, max = 660.dp)
+            .imePadding()
+            .navigationBarsPadding(),
+    ) {
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text(pack.t("comboTable.addSubstances"), fontSize = 18.sp, fontWeight = FontWeight.Black, color = PsyColors.fg)
+                Text("${visibleKeys.size} / ${allColumns.size}", fontSize = 12.sp, color = PsyColors.fgMute)
+            }
+            TextButton(onClick = onClose, modifier = Modifier.defaultMinSize(minHeight = 48.dp)) {
+                Text(pack.t("comboTable.pickerDone"), fontWeight = FontWeight.Bold, color = PsyColors.safe)
+            }
+        }
+
+        // Search input
+        Row(
+            Modifier
+                .padding(horizontal = 16.dp)
+                .fillMaxWidth()
+                .defaultMinSize(minHeight = 46.dp)
+                .background(PsyColors.ink3, CircleShape)
+                .border(1.dp, PsyColors.tileEdge, CircleShape)
+                .padding(horizontal = 14.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            PhIcon("magnifying-glass-bold", size = 16.dp, tint = PsyColors.fgMute)
+            Box(Modifier.weight(1f)) {
+                if (query.isEmpty()) Text(pack.t("comboTable.pickerPlaceholder"), color = PsyColors.fgMute, fontSize = 14.sp)
+                BasicTextField(
+                    value = query,
+                    onValueChange = { query = it },
+                    singleLine = true,
+                    textStyle = TextStyle(color = PsyColors.fg, fontSize = 14.sp),
+                    cursorBrush = SolidColor(PsyColors.safe),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+            if (query.isNotEmpty()) {
+                IconButton(
+                    onClick = { query = "" },
+                    modifier = Modifier.size(48.dp).semantics { contentDescription = pack.t("body.clear") },
+                ) {
+                    PhIcon("x-bold", size = 14.dp, tint = PsyColors.fgMute)
+                }
+            }
+        }
+
+        Spacer(Modifier.height(8.dp))
+        HorizontalDivider(color = PsyColors.fg.copy(alpha = 0.08f))
+
+        LazyColumn(contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)) {
+            if (query.isBlank()) {
+                item(key = "all-toggle") {
+                    Row(
+                        Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(12.dp))
+                            .clickable {
+                                if (allSelected) prefs.setComboModeCommon() else prefs.selectAllComboSubstances(allColumns)
+                            }
+                            .defaultMinSize(minHeight = 48.dp)
+                            .padding(horizontal = 8.dp, vertical = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Checkbox(
+                            checked = allSelected,
+                            onCheckedChange = null,
+                            colors = CheckboxDefaults.colors(checkedColor = PsyColors.fg, checkmarkColor = PsyColors.ink),
+                        )
+                        Text(pack.t("comboTable.pickerAll"), fontSize = 14.5.sp, fontWeight = FontWeight.Black, color = PsyColors.fg)
+                    }
+                    HorizontalDivider(color = PsyColors.fg.copy(alpha = 0.06f))
+                }
+            }
+            items(filtered, key = { it.key }) { col ->
+                val checked = col.key in visibleKeys
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(12.dp))
+                        .clickable { prefs.toggleComboSubstance(col, allColumns) }
+                        .defaultMinSize(minHeight = 48.dp)
+                        .padding(horizontal = 8.dp, vertical = 6.dp)
+                        .testTag("picker-${col.slug}"),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Checkbox(
+                        checked = checked,
+                        onCheckedChange = null,
+                        colors = CheckboxDefaults.colors(checkedColor = PsyColors.group(col.group), checkmarkColor = PsyColors.ink),
+                    )
+                    Box(Modifier.size(8.dp).background(PsyColors.group(col.group), CircleShape))
+                    Text(
+                        col.label,
+                        fontSize = 14.5.sp,
+                        fontWeight = if (checked) FontWeight.Bold else FontWeight.Medium,
+                        color = PsyColors.fg,
+                        modifier = Modifier.weight(1f, fill = false),
+                    )
+                    if (col.isUnreviewed) UnreviewedBadge()
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun CombosFilterSheetContent(onClose: () -> Unit) {
+    val pack = LocalPack.current
+    val prefs = LocalPrefs.current
+    DetailSheetFrame(
+        kicker = pack.t("landing.navCombos"),
+        title = pack.t("categoryNav.settings"),
+        onClose = onClose,
+    ) {
+        // Medication & Unreviewed toggles
+        CardTile {
+            Row(Modifier.fillMaxWidth().defaultMinSize(minHeight = 48.dp), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(pack.t("categoryNav.medication"), fontSize = 14.5.sp, fontWeight = FontWeight.Bold, color = PsyColors.fg)
+                    Text(pack.t("categoryNav.medicationTitle"), fontSize = 12.sp, color = PsyColors.fgMute)
+                }
+                Switch(
+                    checked = prefs.showMedication,
+                    onCheckedChange = { prefs.setShowMedication(it) },
+                    colors = SwitchDefaults.colors(checkedTrackColor = PsyColors.group("antidepressant")),
+                )
+            }
+            HorizontalDivider(color = PsyColors.fg.copy(alpha = 0.08f))
+            Row(Modifier.fillMaxWidth().defaultMinSize(minHeight = 48.dp), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(pack.t("categoryNav.unreviewed"), fontSize = 14.5.sp, fontWeight = FontWeight.Bold, color = PsyColors.fg)
+                    Text(pack.t("categoryNav.unreviewedTitle"), fontSize = 12.sp, color = PsyColors.fgMute)
+                }
+                Switch(
+                    checked = prefs.showUnreviewed,
+                    onCheckedChange = { prefs.setShowUnreviewed(it) },
+                    colors = SwitchDefaults.colors(checkedTrackColor = PsyColors.unreviewedAccent, checkedThumbColor = PsyColors.ink),
+                )
+            }
+        }
+
+        // 7 category eye toggles with groupSummaries
+        Text(
+            pack.t("categoryNav.ariaLabel").uppercase(),
+            fontSize = 11.5.sp,
+            fontWeight = FontWeight.Black,
+            letterSpacing = 1.sp,
+            color = PsyColors.fgMute,
+            modifier = Modifier.semantics { heading() },
+        )
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            pack.visibleGroups.forEach { group ->
+                val hidden = group in prefs.hiddenComboGroups
+                val hue = PsyColors.group(group)
+                val summaryKey = "groupSummaries.$group"
+                val summary = pack.t(summaryKey).takeIf { it != summaryKey }
+                CardTile(
+                    onClick = { prefs.toggleComboGroup(group) },
+                    onClickLabel = pack.t("categoryNav.toggleGroup", "group" to pack.groupLabel(group)),
+                    tint = if (hidden) PsyColors.fg.copy(alpha = 0.02f) else hue.copy(alpha = 0.09f),
+                    edge = if (hidden) PsyColors.tileEdge else hue.copy(alpha = 0.35f),
+                ) {
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Box(Modifier.size(10.dp).background(if (hidden) PsyColors.fgMute else hue, CircleShape))
+                        Text(
+                            pack.groupLabel(group),
+                            fontSize = 14.5.sp,
+                            fontWeight = FontWeight.Black,
+                            color = if (hidden) PsyColors.fgMute else PsyColors.fg,
+                            modifier = Modifier.weight(1f),
+                        )
+                        PhIcon(if (hidden) "eye-slash-bold" else "eye-bold", size = 18.dp, tint = if (hidden) PsyColors.fgMute else hue)
+                    }
+                    if (summary != null) {
+                        Text(summary, fontSize = 12.sp, lineHeight = 16.sp, color = PsyColors.fgMute, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    }
+                }
+            }
+        }
+    }
+}
+
+// -------------------------------------------------- Legend & Combo Card
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun Legend(legend: List<StatusDefinition>, modifier: Modifier = Modifier) {
+fun Legend(legend: List<StatusDefinition>, modifier: Modifier = Modifier) {
     val pack = LocalPack.current
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text(
             pack.t("legend.ariaLabel").uppercase(),
-            fontSize = 13.sp,
+            fontSize = 12.5.sp,
             fontWeight = FontWeight.Black,
             letterSpacing = 1.2.sp,
             color = PsyColors.fgMute,
@@ -346,7 +867,9 @@ private fun Legend(legend: List<StatusDefinition>, modifier: Modifier = Modifier
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             legend.forEach { item ->
                 Row(
-                    Modifier.background(PsyColors.status(item.statusKey).copy(alpha = 0.35f), CircleShape).padding(horizontal = 10.dp, vertical = 6.dp),
+                    Modifier
+                        .background(PsyColors.status(item.statusKey).copy(alpha = 0.35f), CircleShape)
+                        .padding(horizontal = 10.dp, vertical = 6.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(5.dp),
                 ) {
@@ -354,42 +877,21 @@ private fun Legend(legend: List<StatusDefinition>, modifier: Modifier = Modifier
                     Text(item.label, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = PsyColors.fg)
                 }
             }
-        }
-    }
-}
-
-/** A combination's risk, explanation and sources (web combo modal). */
-@Composable
-fun ComboPairSheet(pair: ComboPair, onOpenSubstance: (String) -> Unit, onDismiss: () -> Unit) {
-    val pack = LocalPack.current
-    val uri = LocalUriHandler.current
-    val color = PsyColors.status(pair.statusKey)
-    PsySheet(pack.t("landing.navCombos"), onDismiss) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            SubstanceChip(pair.a, onOpenSubstance)
-            Text("+", color = PsyColors.fgMute, fontSize = 18.sp)
-            SubstanceChip(pair.b, onOpenSubstance)
-        }
-        Row(
-            Modifier
-                .background(Brush.linearGradient(listOf(color.copy(alpha = 0.24f), color.copy(alpha = 0.08f))), RoundedCornerShape(16.dp))
-                .padding(horizontal = 14.dp, vertical = 10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            StatusIcon(pair.icon, size = 24.dp, tint = color)
-            Text(pair.label, fontSize = 22.sp, fontWeight = FontWeight.Black, color = color)
-        }
-        Text(pair.definition, fontSize = 16.sp, lineHeight = 22.sp, color = PsyColors.fg)
-        pair.note?.takeIf { it.isNotBlank() }?.let { Text(it, fontSize = 15.sp, lineHeight = 21.sp, color = PsyColors.fgMute) }
-        if (pair.sources.isNotEmpty()) {
-            Text(pack.t("comboCard.sources"), fontSize = 16.sp, fontWeight = FontWeight.Bold)
-            pair.sources.forEach { source ->
-                TextButton(onClick = { if (source.url.isNotBlank()) uri.openUri(source.url) }) {
-                    Column(Modifier.padding(vertical = 2.dp)) {
-                        Text(source.title, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = PsyColors.safe, textAlign = TextAlign.Start)
-                        Text(source.author, fontSize = 12.sp, color = PsyColors.fgMute)
-                    }
+            // 7th Legend item: Not yet peer-reviewed
+            Box(
+                Modifier
+                    .clip(CircleShape)
+                    .background(PsyColors.unreviewedBg)
+                    .dashedBorder(PsyColors.unreviewedBorder, 999.dp, 1.dp, 4.dp, 3.dp),
+            ) {
+                HatchPattern(PsyColors.unreviewedAccent.copy(alpha = 0.14f), Modifier.matchParentSize(), spacing = 6.dp)
+                Row(
+                    Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(5.dp),
+                ) {
+                    PhIcon("flask-fill", size = 13.dp, tint = PsyColors.unreviewedFg)
+                    Text(pack.t("review.legendLabel"), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = PsyColors.unreviewedFg)
                 }
             }
         }
@@ -397,16 +899,216 @@ fun ComboPairSheet(pair: ComboPair, onOpenSubstance: (String) -> Unit, onDismiss
 }
 
 @Composable
+private fun CombosFooterNote(modifier: Modifier = Modifier) {
+    val pack = LocalPack.current
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(pack.meta.disclaimer.ifBlank { pack.t("landing.disclaimer") }, fontSize = 12.sp, lineHeight = 16.sp, color = PsyColors.fgMute)
+        Text(
+            linkLine(
+                pack.t("acknowledgements.drugsWheelCredit", "link" to "").trimEnd('.', ' ') + " ",
+                pack.t("acknowledgements.drugsWheel"),
+                "https://www.thedrugswheel.com/",
+            ),
+            fontSize = 12.sp,
+            color = PsyColors.fgMute,
+        )
+    }
+}
+
+/**
+ * Upgraded Combo Card sheet (`ComboPairRoute` / web `ComboCard.astro`):
+ * Dual molecule watermark, status accent, unreviewed chips & banner, Wikipedia
+ * slang pills, definition, note, clickable sources, About A/B links, origin-aware contribute footer.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun ComboPairSheetContent(
+    pair: ComboPair,
+    onOpenSubstance: (String) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    val pack = LocalPack.current
+    val uri = LocalUriHandler.current
+    val subA = pack.substance(pair.a)
+    val subB = pack.substance(pair.b)
+    val color = PsyColors.status(pair.statusKey)
+    val effectiveColor = if (pair.isUnreviewed) desaturate(color, 0.36f) else color
+    val title = "${formatSubstanceTitle(subA?.prettyName ?: pair.a)} + ${formatSubstanceTitle(subB?.prettyName ?: pair.b)}"
+
+    DetailSheetFrame(
+        kicker = pack.t("landing.navCombos"),
+        title = title,
+        accent = effectiveColor,
+        footerMeta = pair.label,
+        onClose = onDismiss,
+    ) {
+        // Dual molecule backdrop + status hero
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(16.dp))
+                .background(Brush.linearGradient(listOf(effectiveColor.copy(alpha = 0.22f), effectiveColor.copy(alpha = 0.06f))))
+                .then(
+                    if (pair.isUnreviewed) Modifier.dashedBorder(PsyColors.unreviewedBorder, 16.dp, 1.2.dp, 5.dp, 4.dp)
+                    else Modifier.border(1.dp, effectiveColor.copy(alpha = 0.35f), RoundedCornerShape(16.dp)),
+                ),
+        ) {
+            Row(
+                Modifier.matchParentSize().padding(horizontal = 8.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                MoleculeWatermark(subA?.molecule?.assetName, Modifier.size(72.dp), alpha = 0.14f)
+                MoleculeWatermark(subB?.molecule?.assetName, Modifier.size(72.dp), alpha = 0.14f)
+            }
+            Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                    itemVerticalAlignment = Alignment.CenterVertically,
+                ) {
+                    SubstanceChip(pair.a, onOpenSubstance)
+                    Text("+", color = PsyColors.fgMute, fontSize = 18.sp, fontWeight = FontWeight.Black)
+                    SubstanceChip(pair.b, onOpenSubstance)
+                }
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    StatusIcon(pair.icon, size = 24.dp, tint = effectiveColor)
+                    Text(pair.label, fontSize = 20.sp, fontWeight = FontWeight.Black, color = effectiveColor)
+                }
+            }
+        }
+
+        if (pair.isUnreviewed) {
+            UnreviewedBanner(
+                variant = UnreviewedBannerVariant.Combo,
+                verificationStatus = pair.verificationStatus,
+                lastUpdated = pair.lastUpdated,
+            )
+        }
+
+        if (pair.slang.isNotEmpty()) {
+            CardTile {
+                Text(
+                    pack.t("substanceCard.alsoKnownAs").uppercase(),
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Black,
+                    letterSpacing = 1.sp,
+                    color = PsyColors.fgMute,
+                )
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    pair.slang.forEach { name ->
+                        Text(
+                            name,
+                            fontSize = 12.5.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = PsyColors.fg,
+                            modifier = Modifier
+                                .background(PsyColors.fg.copy(alpha = 0.08f), CircleShape)
+                                .border(1.dp, PsyColors.tileEdge, CircleShape)
+                                .padding(horizontal = 10.dp, vertical = 4.dp),
+                        )
+                    }
+                }
+            }
+        }
+
+        Text(pair.definition, fontSize = 15.sp, lineHeight = 22.sp, color = PsyColors.fg)
+
+        pair.note?.takeIf { it.isNotBlank() }?.let { note ->
+            CardTile {
+                Text(
+                    pack.t("comboCard.noteOnPair").uppercase(),
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Black,
+                    letterSpacing = 1.sp,
+                    color = PsyColors.fgMute,
+                )
+                Text(note, fontSize = 14.sp, lineHeight = 20.sp, color = PsyColors.inkSoft)
+            }
+        }
+
+        if (pair.sources.isNotEmpty()) {
+            CardTile {
+                Text(
+                    pack.t("comboCard.sources").uppercase(),
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Black,
+                    letterSpacing = 1.sp,
+                    color = PsyColors.fgMute,
+                )
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    pair.sources.forEach { source ->
+                        val hasUrl = source.url.isNotBlank()
+                        Column(
+                            Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(8.dp))
+                                .then(if (hasUrl) Modifier.clickable(role = Role.Button) { uri.openUri(source.url) } else Modifier)
+                                .padding(vertical = 2.dp),
+                        ) {
+                            Text(source.title, fontSize = 13.5.sp, fontWeight = FontWeight.SemiBold, color = if (hasUrl) PsyColors.safe else PsyColors.fg)
+                            if (source.author.isNotBlank()) Text(source.author, fontSize = 12.sp, color = PsyColors.fgMute)
+                        }
+                    }
+                }
+            }
+        }
+
+        // About A / About B quick navigation
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (subA != null) {
+                Surface(
+                    onClick = { onOpenSubstance(subA.key) },
+                    shape = CircleShape,
+                    color = PsyColors.fg.copy(alpha = 0.08f),
+                    contentColor = PsyColors.fg,
+                    border = BorderStroke(1.dp, PsyColors.tileEdge),
+                ) {
+                    Row(Modifier.defaultMinSize(minHeight = 40.dp).padding(horizontal = 14.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                        Text(pack.t("comboCard.about", "label" to subA.label), fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                        PhIcon("caret-right-bold", size = 11.dp, tint = PsyColors.fgMute)
+                    }
+                }
+            }
+            if (subB != null) {
+                Surface(
+                    onClick = { onOpenSubstance(subB.key) },
+                    shape = CircleShape,
+                    color = PsyColors.fg.copy(alpha = 0.08f),
+                    contentColor = PsyColors.fg,
+                    border = BorderStroke(1.dp, PsyColors.tileEdge),
+                ) {
+                    Row(Modifier.defaultMinSize(minHeight = 40.dp).padding(horizontal = 14.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                        Text(pack.t("comboCard.about", "label" to subB.label), fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                        PhIcon("caret-right-bold", size = 11.dp, tint = PsyColors.fgMute)
+                    }
+                }
+            }
+        }
+
+        ContributeFooter(origin = pair.origin)
+    }
+}
+
+@Composable
 private fun SubstanceChip(key: String, onOpen: (String) -> Unit) {
     val pack = LocalPack.current
     val substance = pack.substance(key)
-    val color = PsyColors.group(substance?.group ?: "")
+    val unreviewed = substance?.isUnreviewed == true
+    val rawColor = PsyColors.group(substance?.group ?: "")
+    val color = if (unreviewed) desaturate(rawColor, 0.36f) else rawColor
     Surface(
         onClick = { if (substance != null) onOpen(key) },
         shape = CircleShape,
-        color = color.copy(alpha = 0.2f),
+        color = color.copy(alpha = 0.22f),
         contentColor = PsyColors.fg,
+        modifier = if (unreviewed) Modifier.dashedBorder(PsyColors.unreviewedBorder, 999.dp, 1.dp, 4.dp, 3.dp) else Modifier,
     ) {
-        Text(substance?.prettyName ?: key, fontSize = 15.sp, fontWeight = FontWeight.Bold, modifier = Modifier.height(40.dp).padding(horizontal = 14.dp, vertical = 9.dp))
+        Text(
+            formatSubstanceTitle(substance?.prettyName ?: key),
+            fontSize = 14.sp,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.defaultMinSize(minHeight = 40.dp).padding(horizontal = 14.dp, vertical = 9.dp),
+        )
     }
 }

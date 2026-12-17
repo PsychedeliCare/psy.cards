@@ -7,13 +7,13 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.drag
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -43,14 +43,17 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
@@ -76,8 +79,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import cards.psy.app.R
 import cards.psy.app.data.DataPack
+import cards.psy.app.ui.CardDetail
 import cards.psy.app.ui.LocalPack
-import cards.psy.app.ui.substance.SubstanceCardContent
+import cards.psy.app.ui.LocalPrefs
+import cards.psy.app.ui.card.SubstanceCardDeck
 import cards.psy.app.ui.theme.PsyColors
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -90,7 +95,6 @@ import kotlin.math.roundToInt
 import kotlin.math.sin
 
 // Kotlin port of packages/web/src/lib/dial-geometry.ts — keep in sync.
-// Degrees, 0° = north, clockwise; radii in the web's −100…100 unit space.
 object Dial {
     const val HUB = 24f
     const val CATEGORY_OUTER = 50f
@@ -99,13 +103,12 @@ object Dial {
     const val SUBSTANCE_LABEL_RADIUS = 54f
     const val CATEGORY_LABEL_RADIUS = 44f
     const val CATEGORY_LABEL_INSET = 2f
-    const val LABEL_BASE = 5.8f
-    const val LABEL_MIN = 3.8f
+    const val LABEL_BASE = 5.6f
+    const val LABEL_MIN = 3.6f
     const val LABEL_MAX_WIDTH = 40f
     const val CATEGORY_LABEL_BASE = 5.2f
     const val CATEGORY_LABEL_MIN = 2.6f
     const val CATEGORY_TRACKING = 0.3f
-    /** The selection marker sits at 90° (east) at every size. */
     const val DETENT = 90f
 
     fun normalize(deg: Float): Float = ((deg % 360) + 360) % 360
@@ -119,7 +122,14 @@ object Dial {
     fun contains(angle: Float, start: Float, end: Float) = normalize(angle - start) < end - start
 }
 
-data class DialSubstance(val key: String, val label: String, val group: String, val start: Float, val end: Float) {
+data class DialSubstance(
+    val key: String,
+    val label: String,
+    val group: String,
+    val isUnreviewed: Boolean,
+    val start: Float,
+    val end: Float,
+) {
     val mid get() = (start + end) / 2
 }
 
@@ -127,20 +137,28 @@ data class DialCategory(val group: String, val label: String, val start: Float, 
     val mid get() = (start + end) / 2
 }
 
-/** Same curated set as the web `/wheel`: visible groups, at most 4 substances each. */
-fun buildDial(pack: DataPack, maxPerCategory: Int = 4): List<DialCategory> {
-    val inputs = pack.groups.mapNotNull { g -> pack.substances.filter { it.group == g }.take(maxPerCategory).takeIf { it.isNotEmpty() }?.let { g to it } }
+/** Visible groups (excludes `antidepressant`), bumped to `maxPerCategory = 5` to include extensions. */
+fun buildDial(pack: DataPack, maxPerCategory: Int = 5, showUnreviewed: Boolean = true): List<DialCategory> {
+    val inputs = pack.visibleGroups.mapNotNull { g ->
+        pack.substances
+            .filter { it.group == g && (showUnreviewed || !it.isUnreviewed) }
+            .take(maxPerCategory)
+            .takeIf { it.isNotEmpty() }
+            ?.let { g to it }
+    }
     if (inputs.isEmpty()) return emptyList()
     val step = 360f / inputs.size
     return inputs.mapIndexed { index, (group, subs) ->
         val start = -step / 2 + index * step
         val subStep = step / subs.size
         DialCategory(
-            group,
-            pack.groupLabel(group).uppercase(pack.javaLocale),
-            start,
-            start + step,
-            subs.mapIndexed { i, s -> DialSubstance(s.key, s.label, s.group, start + i * subStep, start + (i + 1) * subStep) },
+            group = group,
+            label = pack.groupLabel(group).uppercase(pack.javaLocale),
+            start = start,
+            end = start + step,
+            substances = subs.mapIndexed { i, s ->
+                DialSubstance(s.key, s.label, s.group, s.isUnreviewed, start + i * subStep, start + (i + 1) * subStep)
+            },
         )
     }
 }
@@ -160,12 +178,11 @@ private fun SubstanceDial(
     val mids = remember(substances) { substances.map { it.mid } }
     val rotation = remember { Animatable(0f) }
     var labelRotation by remember { mutableFloatStateOf(0f) }
-    /** Nothing is reported until the selection sits under the marker. */
     var seated by remember(substances) { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     val haptics = LocalHapticFeedback.current
     val measurer = rememberTextMeasurer()
-    /** The substance under the marker, always derived from the live rotation. */
+
     fun currentActive() = if (substances.isEmpty()) null else substances[Dial.activeIndex(mids, rotation.value)]
     val active = currentActive()
 
@@ -178,9 +195,11 @@ private fun SubstanceDial(
         }
     }
 
-    // Seat the current selection under the marker on first layout.
+    val currentSelectedKey by rememberUpdatedState(selectedKey)
+    val currentOnSelect by rememberUpdatedState(onSelect)
+
     LaunchedEffect(substances) {
-        val index = substances.indexOfFirst { it.key == selectedKey }.takeIf { it >= 0 } ?: 0
+        val index = substances.indexOfFirst { it.key == currentSelectedKey }.takeIf { it >= 0 } ?: 0
         if (substances.isNotEmpty()) {
             val target = Dial.rotationFor(substances[index].mid, rotation.value)
             rotation.snapTo(target)
@@ -188,20 +207,22 @@ private fun SubstanceDial(
         }
         seated = true
     }
-    // Report the substance under the marker, with a detent tick.
     LaunchedEffect(substances) {
         snapshotFlow { if (seated) currentActive()?.key else null }.collect { key ->
-            if (key != null && key != selectedKey) {
+            if (key != null && key != currentSelectedKey) {
                 haptics.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick)
-                onSelect(key)
+                currentOnSelect(key)
             }
         }
     }
-    // External selection (picker, prev/next): bring it to the marker.
     LaunchedEffect(selectedKey) {
         val target = substances.firstOrNull { it.key == selectedKey } ?: return@LaunchedEffect
         if (target.key != currentActive()?.key) snap(target.mid)
     }
+
+    val stateDesc = active?.let {
+        if (it.isUnreviewed) "${it.label} (${pack.t("review.badgeShort")})" else it.label
+    } ?: ""
 
     Box(
         Modifier
@@ -211,11 +232,13 @@ private fun SubstanceDial(
             .testTag("dial")
             .semantics {
                 contentDescription = pack.t("dial.ariaLabel")
-                stateDescription = active?.label ?: ""
+                stateDescription = stateDesc
                 setProgress { value ->
                     val index = substances.indexOfFirst { it.key == currentActive()?.key }
-                    val next = ((index + (if (value > 0) 1 else -1)) % substances.size + substances.size) % substances.size
-                    snap(substances[next].mid)
+                    if (substances.isNotEmpty()) {
+                        val next = ((index + (if (value > 0) 1 else -1)) % substances.size + substances.size) % substances.size
+                        snap(substances[next].mid)
+                    }
                     true
                 }
             }
@@ -247,7 +270,6 @@ private fun SubstanceDial(
                         last = change.position
                     }
                     if (!moved) {
-                        // Tap: hub → open; category → centre it; substance → rotate it in.
                         val r = hypot(down.position.x - center.x, down.position.y - center.y) / scale
                         val local = Dial.normalize(angleOf(down.position) - rotation.value)
                         when {
@@ -255,8 +277,7 @@ private fun SubstanceDial(
                             r < Dial.CATEGORY_OUTER -> categories.firstOrNull { Dial.contains(local, it.start, it.end) }?.let { snap(it.mid) }
                             r <= Dial.RIM + 2 -> substances.firstOrNull { Dial.contains(local, it.start, it.end) }?.let { snap(it.mid) }
                         }
-                    } else {
-                        // Fling: project the release angular velocity forward, then snap.
+                    } else if (substances.isNotEmpty()) {
                         val v = tracker.calculateVelocity()
                         val dx = last.x - center.x
                         val dy = last.y - center.y
@@ -272,7 +293,6 @@ private fun SubstanceDial(
         Canvas(Modifier.fillMaxSize().graphicsLayer { rotationZ = rotation.value }) {
             drawDial(categories, substances, labelRotation, activeKey, measurer)
         }
-        // Hub and rim are rotation invariant.
         Box(Modifier.size(diameter * (Dial.HUB * 2 / 200f)).background(PsyColors.ink, CircleShape), contentAlignment = Alignment.Center) {
             Text("PSY.CARDS", fontSize = (diameter.value * 3.4f / 200f).sp, fontWeight = FontWeight.Black, letterSpacing = (diameter.value * 0.7f / 200f).sp, color = PsyColors.fgMute)
         }
@@ -283,8 +303,8 @@ private fun SubstanceDial(
 private fun DrawScope.ringWedge(inner: Float, outer: Float, start: Float, end: Float, scale: Float): Path {
     val c = Offset(size.width / 2, size.height / 2)
     return Path().apply {
-        arcTo(androidx.compose.ui.geometry.Rect(c, outer * scale), start - 90, end - start, forceMoveTo = true)
-        arcTo(androidx.compose.ui.geometry.Rect(c, inner * scale), end - 90, -(end - start), forceMoveTo = false)
+        arcTo(Rect(c, outer * scale), start - 90, end - start, forceMoveTo = true)
+        arcTo(Rect(c, inner * scale), end - 90, -(end - start), forceMoveTo = false)
         close()
     }
 }
@@ -307,14 +327,28 @@ private fun DrawScope.drawDial(
     substances.forEach { sub ->
         val wedge = ringWedge(Dial.CATEGORY_OUTER, Dial.SUBSTANCE_OUTER, sub.start, sub.end, scale)
         val isActive = sub.key == activeKey
-        drawPath(wedge, if (isActive) lerp(PsyColors.group(sub.group), Color.White, 0.28f) else PsyColors.group(sub.group))
-        drawPath(wedge, PsyColors.ink, style = Stroke((if (isActive) 1f else 0.45f) * scale))
+        val baseHue = PsyColors.group(sub.group)
+        if (sub.isUnreviewed) {
+            val muted = lerp(PsyColors.ink3, baseHue, if (isActive) 0.52f else 0.38f)
+            drawPath(wedge, muted.copy(alpha = 0.78f))
+            drawPath(
+                wedge,
+                PsyColors.unreviewedFg.copy(alpha = if (isActive) 0.9f else 0.65f),
+                style = Stroke(
+                    width = (if (isActive) 1.1f else 0.7f) * scale,
+                    pathEffect = PathEffect.dashPathEffect(floatArrayOf(1.4f * scale, 1.2f * scale)),
+                ),
+            )
+        } else {
+            drawPath(wedge, if (isActive) lerp(baseHue, Color.White, 0.28f) else baseHue)
+            drawPath(wedge, PsyColors.ink, style = Stroke((if (isActive) 1f else 0.45f) * scale))
+        }
     }
 
-    // Substance labels: radial from r = 54, fitted to the rim, flipped on the western half.
     substances.forEach { sub ->
         val weight = if (sub.key == activeKey) FontWeight.Black else FontWeight.SemiBold
-        var style = TextStyle(fontSize = (Dial.LABEL_BASE * scale / density).sp, fontWeight = weight, color = PsyColors.ink)
+        val labelColor = if (sub.isUnreviewed) PsyColors.fg else PsyColors.ink
+        var style = TextStyle(fontSize = (Dial.LABEL_BASE * scale / density).sp, fontWeight = weight, color = labelColor)
         var layout = measurer.measure(sub.label, style)
         val maxWidth = Dial.LABEL_MAX_WIDTH * scale
         if (layout.size.width > maxWidth) {
@@ -330,7 +364,6 @@ private fun DrawScope.drawDial(
         }
     }
 
-    // Category labels: glyph by glyph along an arc at r = 44, reversed on the lower half.
     categories.forEach { cat ->
         val radius = Dial.CATEGORY_LABEL_RADIUS * scale
         val span = cat.end - cat.start - 2 * Dial.CATEGORY_LABEL_INSET
@@ -362,41 +395,59 @@ private fun DrawScope.drawDial(
 }
 
 /**
- * `/wheel`: the jog dial as a supplementary navigator, with the same
- * two-sided card as everywhere else below it (beside it on wide screens).
+ * `/wheel`: the jog dial navigator, paired with the two-sided A6 bento card
+ * (no below-card details section; all details open as modals).
  */
 @Composable
 fun WheelScreen(
     selectedKey: String?,
     onSelect: (String) -> Unit,
     onOpenSubstance: (String) -> Unit,
+    onOpenDetail: (String, CardDetail) -> Unit,
+    onSelectCombo: (String, String) -> Unit,
+    onPickCountry: () -> Unit,
+    overlayDepth: Int,
     header: @Composable () -> Unit,
     contentPadding: PaddingValues,
 ) {
     val pack = LocalPack.current
-    val categories = remember(pack) { buildDial(pack) }
-    var displayed by remember { mutableStateOf(selectedKey) }
-    LaunchedEffect(selectedKey) {
-        if (displayed == null) displayed = selectedKey else {
-            delay(180)
-            displayed = selectedKey
+    val prefs = LocalPrefs.current
+    val categories = remember(pack, prefs.showUnreviewed) { buildDial(pack, maxPerCategory = 5, showUnreviewed = prefs.showUnreviewed) }
+    val validKeys = remember(categories) { categories.flatMap { c -> c.substances.map { it.key } } }
+    val effectiveSelected = selectedKey?.takeIf { it in validKeys } ?: validKeys.firstOrNull()
+    var displayed by remember { mutableStateOf(effectiveSelected) }
+    LaunchedEffect(effectiveSelected) {
+        if (displayed == null) displayed = effectiveSelected else {
+            delay(160)
+            displayed = effectiveSelected
         }
     }
     val explorer: @Composable (Dp) -> Unit = { diameter ->
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Box(contentAlignment = Alignment.CenterEnd) {
-                SubstanceDial(categories, diameter, selectedKey, onSelect, onOpenSubstance)
+                SubstanceDial(categories, diameter, effectiveSelected, onSelect, onOpenSubstance)
                 Canvas(Modifier.offset(x = 14.dp).size(9.dp, 12.dp)) {
                     drawPath(Path().apply { moveTo(size.width, 0f); lineTo(0f, size.height / 2); lineTo(size.width, size.height); close() }, PsyColors.fg)
                 }
             }
-            Text(pack.t("dial.hint"), fontSize = 12.sp, color = PsyColors.fgMute, modifier = Modifier.padding(top = 14.dp, bottom = 18.dp))
-            SelectionControl(categories, selectedKey, onSelect)
+            Text(pack.t("dial.hint"), fontSize = 12.sp, color = PsyColors.fgMute, modifier = Modifier.padding(top = 14.dp, bottom = 16.dp))
+            SelectionControl(categories, effectiveSelected, onSelect)
         }
     }
-    val card: @Composable () -> Unit = {
+    val cardSlot: @Composable () -> Unit = {
         AnimatedContent(displayed, transitionSpec = { fadeIn() togetherWith fadeOut() }, label = "wheel-card") { key ->
-            key?.let { pack.substance(it) }?.let { SubstanceCardContent(it, onOpenSubstance) }
+            val substance = key?.let { pack.substance(it) }
+            val card = key?.let { pack.card(it) }
+            if (substance != null && card != null) {
+                SubstanceCardDeck(
+                    card = card,
+                    moleculeAsset = if (card.details.hasStructure) substance.molecule?.assetName else null,
+                    onOpenDetail = { detail -> onOpenDetail(substance.key, detail) },
+                    onSelectCombo = { partner -> onSelectCombo(substance.key, partner) },
+                    onPickCountry = onPickCountry,
+                    overlayDepth = overlayDepth,
+                )
+            }
         }
     }
 
@@ -405,11 +456,11 @@ fun WheelScreen(
         val height = maxHeight
         if (width > 900.dp) {
             Row(Modifier.fillMaxSize().padding(contentPadding)) {
-                Column(Modifier.weight(0.42f).padding(top = 16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                Column(Modifier.weight(0.42f).padding(top = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                     header()
-                    explorer(minOf(width * 0.36f, height - 260.dp, 520.dp))
+                    explorer(minOf(width * 0.36f, height - 260.dp, 500.dp))
                 }
-                Column(Modifier.weight(0.58f).verticalScroll(rememberScrollState()).padding(20.dp)) { card() }
+                Column(Modifier.weight(0.58f).verticalScroll(rememberScrollState()).padding(20.dp)) { cardSlot() }
             }
         } else {
             Column(
@@ -417,8 +468,8 @@ fun WheelScreen(
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 header()
-                explorer(minOf(width - 40.dp, 420.dp))
-                Box(Modifier.padding(top = 24.dp)) { card() }
+                explorer(minOf(width - 40.dp, 400.dp))
+                Box(Modifier.padding(top = 20.dp, bottom = 24.dp)) { cardSlot() }
             }
         }
     }
@@ -438,7 +489,7 @@ private fun SelectionControl(categories: List<DialCategory>, selectedKey: String
     Surface(
         shape = RoundedCornerShape(22.dp),
         color = lerp(PsyColors.ink2, PsyColors.group(current?.group ?: ""), 0.1f),
-        border = androidx.compose.foundation.BorderStroke(1.dp, PsyColors.fg.copy(alpha = 0.14f)),
+        border = BorderStroke(1.dp, PsyColors.fg.copy(alpha = 0.14f)),
         modifier = Modifier.widthIn(max = 480.dp).fillMaxWidth(),
     ) {
         Row(Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -447,14 +498,18 @@ private fun SelectionControl(categories: List<DialCategory>, selectedKey: String
                 Surface(onClick = { menu = true }, color = Color.Transparent, contentColor = PsyColors.fg, modifier = Modifier.semantics { contentDescription = pack.t("dial.choose") }) {
                     Column(Modifier.padding(vertical = 4.dp, horizontal = 12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(current?.let { pack.groupLabel(it.group).uppercase() } ?: "", fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.9.sp, color = PsyColors.fgMute)
-                        Text(current?.label ?: "", fontSize = 20.sp, fontWeight = FontWeight.Black)
+                        Text(current?.label ?: "", fontSize = 19.sp, fontWeight = FontWeight.Black)
                     }
                 }
                 DropdownMenu(menu, onDismissRequest = { menu = false }) {
                     categories.forEach { cat ->
                         Text(pack.groupLabel(cat.group), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = PsyColors.group(cat.group), modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp))
                         cat.substances.forEach { sub ->
-                            DropdownMenuItem(text = { Text(sub.label, fontWeight = if (sub.key == selectedKey) FontWeight.Black else FontWeight.Normal) }, onClick = { menu = false; onSelect(sub.key) })
+                            val itemText = if (sub.isUnreviewed) "${sub.label} (${pack.t("review.badgeShort")})" else sub.label
+                            DropdownMenuItem(
+                                text = { Text(itemText, fontWeight = if (sub.key == selectedKey) FontWeight.Black else FontWeight.Normal) },
+                                onClick = { menu = false; onSelect(sub.key) },
+                            )
                         }
                     }
                 }
@@ -468,7 +523,7 @@ private fun SelectionControl(categories: List<DialCategory>, selectedKey: String
 private fun StepButton(icon: Int, label: String, onClick: () -> Unit) {
     FilledTonalIconButton(
         onClick = onClick,
-        modifier = Modifier.size(46.dp).semantics { contentDescription = label },
+        modifier = Modifier.size(48.dp).semantics { contentDescription = label },
         colors = IconButtonDefaults.filledTonalIconButtonColors(containerColor = PsyColors.ink3, contentColor = PsyColors.fg),
     ) {
         Icon(painterResource(icon), null, Modifier.size(18.dp))

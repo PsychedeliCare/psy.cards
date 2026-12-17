@@ -2,38 +2,71 @@ package cards.psy.app.ui.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.text.BasicText
-import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import cards.psy.app.data.CardSource
 import cards.psy.app.generated.GeneratedIcons
+import cards.psy.app.generated.GeneratedMolecules
+import cards.psy.app.ui.LocalPack
 import cards.psy.app.ui.theme.PsyColors
 import cards.psy.app.ui.theme.TileHeadingStyle
 
@@ -54,18 +87,51 @@ fun StatusIcon(name: String, modifier: Modifier = Modifier, size: Dp = 16.dp, ti
     Icon(painterResource(id), contentDescription = null, modifier = modifier.size(size), tint = tint)
 }
 
-/** A card tile (web `.psy-tile`): soft translucent well with a hairline edge. */
+/** Dashed rounded rectangle border modifier (used for unreviewed cards, chips, badges). */
+fun Modifier.dashedBorder(
+    color: Color,
+    cornerRadius: Dp,
+    strokeWidth: Dp = 1.dp,
+    dashLength: Dp = 5.dp,
+    gapLength: Dp = 4.dp,
+): Modifier = drawWithContent {
+    drawContent()
+    val strokePx = strokeWidth.toPx()
+    val inset = strokePx / 2f
+    drawRoundRect(
+        color = color,
+        topLeft = Offset(inset, inset),
+        size = androidx.compose.ui.geometry.Size(size.width - strokePx, size.height - strokePx),
+        cornerRadius = CornerRadius(cornerRadius.toPx()),
+        style = Stroke(
+            width = strokePx,
+            pathEffect = PathEffect.dashPathEffect(floatArrayOf(dashLength.toPx(), gapLength.toPx())),
+        ),
+    )
+}
+
+/** A card tile (web `.psy-tile`): soft translucent well with a hairline edge; optionally clickable. */
 @Composable
 fun CardTile(
     modifier: Modifier = Modifier,
     tint: Color = PsyColors.tile,
     edge: Color = PsyColors.tileEdge,
+    onClick: (() -> Unit)? = null,
+    onClickLabel: String? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val shape = RoundedCornerShape(14.dp)
+    val interactive = if (onClick != null) {
+        Modifier
+            .clip(shape)
+            .clickable(role = Role.Button, onClickLabel = onClickLabel, onClick = onClick)
+    } else {
+        Modifier.clip(shape)
+    }
     Column(
         modifier = modifier
             .fillMaxWidth()
+            .then(interactive)
             .background(tint, shape)
             .border(1.dp, edge, shape)
             .padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 11.dp),
@@ -88,7 +154,7 @@ fun TileHeading(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        PhIcon(icon, size = 15.dp, tint = iconColor)
+        PhIcon(icon, size = 14.dp, tint = iconColor)
         BasicText(
             title.uppercase(),
             style = TileHeadingStyle.copy(color = textColor),
@@ -101,25 +167,130 @@ fun TileHeading(
 
 /** Small pill button inside tiles (web `.psy-chip-btn`). */
 @Composable
-fun TileChip(onClick: () -> Unit, modifier: Modifier = Modifier, content: @Composable RowScope.() -> Unit) {
+fun TileChip(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    containerColor: Color = PsyColors.fg.copy(alpha = 0.08f),
+    contentColor: Color = PsyColors.fg,
+    borderColor: Color = PsyColors.tileEdge,
+    content: @Composable RowScope.() -> Unit,
+) {
     Surface(
         onClick = onClick,
         modifier = modifier.defaultMinSize(minHeight = 32.dp),
         shape = CircleShape,
-        color = PsyColors.fg.copy(alpha = 0.08f),
-        contentColor = PsyColors.fg,
-        border = BorderStroke(1.dp, PsyColors.tileEdge),
+        color = containerColor,
+        contentColor = contentColor,
+        border = BorderStroke(1.dp, borderColor),
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+            modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            androidx.compose.runtime.CompositionLocalProvider(
-                androidx.compose.material3.LocalTextStyle provides androidx.compose.ui.text.TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Bold),
+            CompositionLocalProvider(
+                LocalTextStyle provides TextStyle(fontSize = 11.5.sp, fontWeight = FontWeight.Bold),
             ) { content() }
         }
     }
+}
+
+/** Compact dashed amber badge (`Not peer-reviewed`). */
+@Composable
+fun UnreviewedBadge(modifier: Modifier = Modifier) {
+    val pack = LocalPack.current
+    val shape = CircleShape
+    Row(
+        modifier = modifier
+            .background(PsyColors.unreviewedBg, shape)
+            .dashedBorder(PsyColors.unreviewedBorder, cornerRadius = 999.dp, strokeWidth = 1.dp, dashLength = 3.dp, gapLength = 2.5.dp)
+            .padding(horizontal = 8.dp, vertical = 3.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        PhIcon("flask-fill", size = 11.dp, tint = PsyColors.unreviewedFg)
+        Text(
+            pack.t("review.badgeShort"),
+            fontSize = 11.sp,
+            fontWeight = FontWeight.Bold,
+            color = PsyColors.unreviewedFg,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
+}
+
+enum class UnreviewedBannerVariant { Card, Compact, Combo }
+
+/** Localized notice for unreviewed extension substances and interactions (web `UnreviewedBanner.astro`). */
+@Composable
+fun UnreviewedBanner(
+    variant: UnreviewedBannerVariant,
+    modifier: Modifier = Modifier,
+    verificationStatus: String = "unreviewed",
+    lastUpdated: String? = null,
+) {
+    val pack = LocalPack.current
+    if (variant == UnreviewedBannerVariant.Compact) {
+        UnreviewedBadge(modifier)
+        return
+    }
+    val shape = RoundedCornerShape(12.dp)
+    val metaParts = buildList {
+        if (verificationStatus == "in-review") add(pack.t("review.statusInReview"))
+        lastUpdated?.takeIf { it.isNotBlank() }?.let { add(it) }
+    }
+    val bodyKey = if (variant == UnreviewedBannerVariant.Combo) "review.comboBannerBody" else "review.bannerBody"
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .background(PsyColors.unreviewedBg, shape)
+            .dashedBorder(PsyColors.unreviewedBorder, cornerRadius = 12.dp, strokeWidth = 1.dp, dashLength = 5.dp, gapLength = 4.dp)
+            .padding(horizontal = 12.dp, vertical = 9.dp)
+            .semantics(mergeDescendants = true) {},
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            PhIcon("flask-fill", size = 14.dp, tint = PsyColors.unreviewedFg)
+            Text(
+                pack.t("review.bannerTitle"),
+                fontSize = 12.sp,
+                fontWeight = FontWeight.Black,
+                color = PsyColors.unreviewedFg,
+                modifier = Modifier.weight(1f, fill = false),
+            )
+            if (metaParts.isNotEmpty()) {
+                Text(
+                    metaParts.joinToString(" · "),
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = PsyColors.unreviewedFg.copy(alpha = 0.78f),
+                )
+            }
+        }
+        Text(
+            pack.t(bodyKey),
+            fontSize = 12.sp,
+            lineHeight = 16.sp,
+            color = PsyColors.inkSoft,
+        )
+    }
+}
+
+/** Static, clean, low-opacity molecule watermark (replaces the retired hologram). */
+@Composable
+fun MoleculeWatermark(assetName: String?, modifier: Modifier = Modifier, alpha: Float = 0.14f) {
+    val res = assetName?.let { GeneratedMolecules.byAsset[it] } ?: return
+    Image(
+        painter = painterResource(res),
+        contentDescription = null,
+        contentScale = ContentScale.Fit,
+        colorFilter = ColorFilter.tint(PsyColors.fg),
+        modifier = modifier.alpha(alpha),
+    )
 }
 
 /** Diagonal hatching (web `repeating-linear-gradient(135deg, …)`). */
@@ -133,6 +304,106 @@ fun HatchPattern(color: Color, modifier: Modifier = Modifier, spacing: Dp = 8.dp
             drawLine(color, Offset(x, size.height), Offset(x + size.height, 0f), strokeWidth = lineWidth.toPx())
             x += step
         }
+    }
+}
+
+fun DrawScope.dashedLine(start: Offset, end: Offset, color: Color = PsyColors.tileEdge) {
+    drawLine(color, start, end, strokeWidth = 1.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(6f, 6f)))
+}
+
+@Composable
+fun DashedDivider(modifier: Modifier = Modifier, color: Color = PsyColors.tileEdge) {
+    Box(modifier.fillMaxWidth().height(1.dp).drawBehind { dashedLine(Offset(0f, 0f), Offset(size.width, 0f), color) })
+}
+
+/** Edge-to-edge status bar protection scrim for scrollable screens without a solid TopAppBar. */
+@Composable
+fun StatusBarProtection(modifier: Modifier = Modifier, color: Color = PsyColors.ink) {
+    val density = LocalDensity.current
+    val topPx = WindowInsets.statusBars.getTop(density)
+    if (topPx <= 0) return
+    val heightDp = with(density) { (topPx * 1.25f).toDp() }
+    Spacer(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(heightDp)
+            .background(
+                Brush.verticalGradient(
+                    listOf(color.copy(alpha = 0.94f), color.copy(alpha = 0.65f), Color.Transparent),
+                ),
+            ),
+    )
+}
+
+@Composable
+fun SourceRow(source: CardSource) {
+    val uri = LocalUriHandler.current
+    Column(Modifier.semantics(mergeDescendants = true) {}) {
+        Text(
+            source.title,
+            fontSize = 14.sp,
+            lineHeight = 19.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = if (source.url != null) PsyColors.safe else PsyColors.fg,
+            textDecoration = if (source.url != null) TextDecoration.Underline else null,
+            modifier = if (source.url != null) {
+                Modifier
+                    .defaultMinSize(minHeight = 48.dp)
+                    .clickable(role = Role.Button) { uri.openUri(source.url) }
+            } else {
+                Modifier
+            },
+        )
+        val meta = listOfNotNull(source.author.takeIf { it.isNotBlank() }, source.publication?.takeIf { it.isNotBlank() }).joinToString(", ")
+        if (meta.isNotBlank()) {
+            Text(meta, fontSize = 12.sp, lineHeight = 16.sp, color = PsyColors.fgMute)
+        }
+    }
+}
+
+/** Plain text followed by an underlined link. */
+fun linkLine(prefix: String, link: String, url: String) = buildAnnotatedString {
+    append(prefix)
+    withLink(LinkAnnotation.Url(url, TextLinkStyles(SpanStyle(textDecoration = TextDecoration.Underline, color = PsyColors.safe)))) { append(link) }
+}
+
+/** Origin-aware "Contribute on GitHub" block (web `CardContribute.astro`). */
+@Composable
+fun ContributeFooter(modifier: Modifier = Modifier, origin: String = "tripsit") {
+    val pack = LocalPack.current
+    val uri = LocalUriHandler.current
+    val isExtension = origin == "extension"
+    val repoUrl = if (isExtension) "https://github.com/psychedelicare/psy.cards" else "https://github.com/TripSit/drugs"
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Surface(
+            onClick = { uri.openUri(repoUrl) },
+            shape = CircleShape,
+            color = PsyColors.fg.copy(alpha = 0.06f),
+            contentColor = PsyColors.fg,
+            border = BorderStroke(1.dp, PsyColors.tileEdge),
+        ) {
+            Row(
+                Modifier.defaultMinSize(minHeight = 48.dp).padding(horizontal = 18.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Text(pack.t("footer.contributeOn"), fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                PhIcon("github-logo-fill", size = 18.dp)
+                Text("GitHub", fontSize = 14.sp, fontWeight = FontWeight.Bold)
+            }
+        }
+        Text(
+            pack.t(if (isExtension) "review.extensionContributeNote" else "cardContribute.communityNote"),
+            fontSize = 12.sp,
+            lineHeight = 16.sp,
+            color = PsyColors.fgMute,
+        )
+        Text(
+            linkLine(pack.t("cardContribute.chartIssuePrefix"), pack.t("cardContribute.chartIssueLink"), "https://github.com/psychedelicare/psy.cards"),
+            fontSize = 12.sp,
+            lineHeight = 16.sp,
+            color = PsyColors.fgMute,
+        )
     }
 }
 

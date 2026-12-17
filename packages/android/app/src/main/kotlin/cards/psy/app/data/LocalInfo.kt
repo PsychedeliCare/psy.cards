@@ -136,13 +136,24 @@ class LocalInfoStore(
 
     /**
      * Substance-specific services first, then general ones (not poison
-     * centres, which the emergency tile already shows).
+     * centres, which the emergency tile already shows). Within each bucket,
+     * featured services and national/online scopes rank first (web
+     * `selectOrganisations`).
      */
     fun organisations(key: String): List<Organisation> {
         val shown = current?.organisations?.filter { "poison-centre" !in it.services } ?: return emptyList()
-        val specific = shown.filter { key in it.substances }
-        val general = shown.filter { "all" in it.substances }
-        return (specific + general).distinct().take(MAX_ORGANISATIONS)
+        fun score(org: Organisation): Int {
+            val featuredBoost = if (org.featured) 4 else 0
+            val scopeBoost = when (org.scope) {
+                "national" -> 2
+                "online" -> 1
+                else -> 0
+            }
+            return featuredBoost + scopeBoost
+        }
+        val specific = shown.filter { key in it.substances }.sortedByDescending(::score)
+        val general = shown.filter { "all" in it.substances && key !in it.substances }.sortedByDescending(::score)
+        return (specific + general).distinctBy { it.id }.take(MAX_ORGANISATIONS)
     }
 
     companion object {

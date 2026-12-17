@@ -1,5 +1,11 @@
 package cards.psy.app.ui
 
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -9,144 +15,273 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.material3.NavigationDrawerItemDefaults
+import androidx.compose.material3.NavigationRailItemDefaults
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteDefaults
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateListOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.ui.NavDisplay
 import cards.psy.app.R
-import cards.psy.app.ui.card.BodyDock
+import cards.psy.app.ui.card.CardDetailSheetDispatcher
+import cards.psy.app.ui.card.CountryPickerSheetContent
+import cards.psy.app.ui.card.SubjectiveEffectSheet
+import cards.psy.app.ui.card.SubstanceCardDeck
+import cards.psy.app.ui.combos.ComboPairSheetContent
 import cards.psy.app.ui.combos.CombosScreen
+import cards.psy.app.ui.components.PhIcon
+import cards.psy.app.ui.components.StatusBarProtection
+import cards.psy.app.ui.components.UnreviewedBadge
 import cards.psy.app.ui.list.SubstanceListScreen
+import cards.psy.app.ui.search.UniversalSearchSheet
 import cards.psy.app.ui.settings.SettingsScreen
-import cards.psy.app.ui.substance.SubstanceCardContent
 import cards.psy.app.ui.theme.PsyColors
+import cards.psy.app.ui.theme.desaturate
+import cards.psy.app.ui.theme.formatSubstanceTitle
 import cards.psy.app.ui.wheel.WheelScreen
 
-sealed interface Route
-data object SubstancesRoute : Route
-data object CombosRoute : Route
-data object SettingsRoute : Route
-data class SubstanceRoute(val key: String) : Route
-
 enum class BrowseMode { list, wheel }
-
-/** One back stack per tab; switching tabs keeps each tab's history (Nav3 recipe). */
-class TopLevelBackStack(start: Route) {
-    private val stacks = linkedMapOf<Route, SnapshotStateList<Route>>(start to mutableStateListOf(start))
-    var topLevel by mutableStateOf(start)
-        private set
-    val backStack = mutableStateListOf(start)
-
-    private fun sync() {
-        backStack.clear()
-        stacks.values.forEach { backStack.addAll(it) }
-    }
-
-    fun select(route: Route) {
-        if (route == topLevel) {
-            stacks[route]?.let { stack -> while (stack.size > 1) stack.removeAt(stack.lastIndex) }
-        } else {
-            stacks.remove(route)?.let { stacks[route] = it } ?: run { stacks[route] = mutableStateListOf(route) }
-        }
-        topLevel = route
-        sync()
-    }
-
-    fun push(route: Route) {
-        stacks.getValue(topLevel).add(route)
-        sync()
-    }
-
-    fun pop() {
-        val stack = stacks.getValue(topLevel)
-        if (stack.size > 1) {
-            stack.removeAt(stack.lastIndex)
-        } else if (stacks.size > 1) {
-            stacks.remove(topLevel)
-            topLevel = stacks.keys.last()
-        }
-        sync()
-    }
-}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PsyCardsApp(
-    navigation: TopLevelBackStack,
+    navigationState: PsyNavigationState,
+    navigator: PsyNavigator,
     browseMode: BrowseMode,
     onBrowseMode: (BrowseMode) -> Unit,
     selectedKey: String?,
     onSelectedKey: (String) -> Unit,
 ) {
     val pack = LocalPack.current
-    val tabs = listOf(
-        Triple(SubstancesRoute, "landing.navList", R.drawable.ph_cards_fill),
-        Triple(CombosRoute, "landing.navCombos", R.drawable.ph_grid_nine_fill),
-        Triple(SettingsRoute, "categoryNav.settings", R.drawable.ph_gear_six_fill),
+    val overlayStrategy = remember { PsyOverlaySceneStrategy() }
+    val itemColors = NavigationSuiteDefaults.itemColors(
+        navigationBarItemColors = NavigationBarItemDefaults.colors(
+            selectedIconColor = PsyColors.ink,
+            selectedTextColor = PsyColors.fg,
+            indicatorColor = PsyColors.fg,
+            unselectedIconColor = PsyColors.fgMute,
+            unselectedTextColor = PsyColors.fgMute,
+        ),
+        navigationRailItemColors = NavigationRailItemDefaults.colors(
+            selectedIconColor = PsyColors.ink,
+            selectedTextColor = PsyColors.fg,
+            indicatorColor = PsyColors.fg,
+            unselectedIconColor = PsyColors.fgMute,
+            unselectedTextColor = PsyColors.fgMute,
+        ),
+        navigationDrawerItemColors = NavigationDrawerItemDefaults.colors(
+            selectedIconColor = PsyColors.ink,
+            selectedTextColor = PsyColors.ink,
+            selectedContainerColor = PsyColors.fg,
+            unselectedIconColor = PsyColors.fgMute,
+            unselectedTextColor = PsyColors.fgMute,
+        ),
     )
+    val suiteColors = NavigationSuiteDefaults.colors(
+        navigationBarContainerColor = PsyColors.ink2,
+        navigationBarContentColor = PsyColors.fg,
+        navigationRailContainerColor = PsyColors.ink2,
+        navigationRailContentColor = PsyColors.fg,
+        navigationDrawerContainerColor = PsyColors.ink2,
+        navigationDrawerContentColor = PsyColors.fg,
+    )
+
+    val tabs = listOf(
+        Triple<NavKey, String, Int>(SubstancesRoute, "landing.navList", R.drawable.ph_cards_fill),
+        Triple<NavKey, String, Int>(CombosRoute, "landing.navCombos", R.drawable.ph_grid_nine_fill),
+        Triple<NavKey, String, Int>(SettingsRoute, "categoryNav.settings", R.drawable.ph_gear_six_fill),
+    )
+
+    val entryProvider = entryProvider<NavKey> {
+        entry<SubstancesRoute> {
+            SubstancesHome(
+                browseMode = browseMode,
+                onBrowseMode = onBrowseMode,
+                selectedKey = selectedKey,
+                onSelectedKey = onSelectedKey,
+                overlayDepth = navigationState.overlayDepth,
+                onOpenSubstance = { key ->
+                    onSelectedKey(key)
+                    navigator.push(SubstanceRoute(key))
+                },
+                onOpenDetail = { key, detail -> navigator.push(CardDetailRoute(key, detail)) },
+                onSelectCombo = { a, b -> navigator.push(ComboPairRoute(a, b)) },
+                onPickCountry = { navigator.push(CountryPickerRoute(allowNone = false)) },
+                onOpenSearch = { navigator.push(SearchRoute) },
+            )
+        }
+        entry<SubstanceRoute> { route ->
+            SubstanceDetailScreen(
+                key = route.key,
+                initialBack = route.initialBack,
+                overlayDepth = navigationState.overlayDepth,
+                onBack = { navigator.pop() },
+                onOpenDetail = { detail -> navigator.push(CardDetailRoute(route.key, detail)) },
+                onSelectCombo = { partner -> navigator.push(ComboPairRoute(route.key, partner)) },
+                onPickCountry = { navigator.push(CountryPickerRoute(allowNone = false)) },
+            )
+        }
+        entry<CombosRoute> {
+            val safeTop = WindowInsets.statusBars.union(WindowInsets.displayCutout).asPaddingValues().calculateTopPadding()
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .windowInsetsPadding(WindowInsets.displayCutout.only(WindowInsetsSides.Horizontal))
+                    .padding(top = safeTop),
+            ) {
+                CombosScreen(
+                    onOpenSubstance = { key ->
+                        onSelectedKey(key)
+                        navigator.push(SubstanceRoute(key))
+                    },
+                    onOpenCombo = { a, b -> navigator.push(ComboPairRoute(a, b)) },
+                    onOpenSearch = { navigator.push(SearchRoute) },
+                )
+            }
+        }
+        entry<SettingsRoute> {
+            val safeTop = WindowInsets.statusBars.union(WindowInsets.displayCutout).asPaddingValues().calculateTopPadding()
+            Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.displayCutout.only(WindowInsetsSides.Horizontal))) {
+                SettingsScreen(
+                    contentPadding = PaddingValues(top = safeTop, bottom = 24.dp),
+                    onPickCountry = { navigator.push(CountryPickerRoute(allowNone = true)) },
+                )
+                StatusBarProtection()
+            }
+        }
+        entry<CardDetailRoute>(metadata = sheetEntryMetadata()) { route ->
+            val card = pack.card(route.key)
+            if (card != null) {
+                CardDetailSheetDispatcher(
+                    card = card,
+                    detail = route.detail,
+                    onClose = { navigator.pop() },
+                    onPickCountry = { navigator.push(CountryPickerRoute(allowNone = false)) },
+                    onSelectCombo = { partner -> navigator.push(ComboPairRoute(route.key, partner)) },
+                    onOpenEffect = { effectId -> navigator.push(SubjectiveEffectRoute(route.key, effectId)) },
+                )
+            }
+        }
+        entry<SubjectiveEffectRoute>(metadata = stackedEffectEntryMetadata()) { route ->
+            SubjectiveEffectSheet(
+                substanceKey = route.substanceKey,
+                effectId = route.effectId,
+                onPopToEffects = { navigator.pop() },
+                onCloseAll = { navigator.closeCardStack() },
+                onOpenSubstance = { otherKey ->
+                    onSelectedKey(otherKey)
+                    navigator.openSubstance(otherKey)
+                },
+            )
+        }
+        entry<ComboPairRoute>(metadata = sheetEntryMetadata()) { route ->
+            val pair = pack.pair(route.aKey, route.bKey)
+            if (pair != null) {
+                ComboPairSheetContent(
+                    pair = pair,
+                    onOpenSubstance = { key ->
+                        onSelectedKey(key)
+                        navigator.openSubstance(key)
+                    },
+                    onDismiss = { navigator.pop() },
+                )
+            }
+        }
+        entry<SearchRoute>(metadata = sheetEntryMetadata()) {
+            UniversalSearchSheet(
+                onOpenSubstance = { key ->
+                    onSelectedKey(key)
+                    navigator.openSubstance(key)
+                },
+                onOpenCombo = { a, b ->
+                    navigator.pop()
+                    navigator.push(ComboPairRoute(a, b))
+                },
+                onClose = { navigator.pop() },
+            )
+        }
+        entry<CountryPickerRoute>(metadata = sheetEntryMetadata()) { route ->
+            CountryPickerSheetContent(
+                onDismiss = { navigator.pop() },
+                allowNone = route.allowNone,
+            )
+        }
+    }
 
     NavigationSuiteScaffold(
         navigationSuiteItems = {
             tabs.forEach { (route, label, icon) ->
                 item(
-                    selected = navigation.topLevel == route,
-                    onClick = { navigation.select(route) },
+                    selected = navigationState.topLevelRoute == route,
+                    onClick = { navigator.selectTab(route) },
                     icon = { Icon(painterResource(icon), null, Modifier.size(22.dp)) },
                     label = { Text(pack.t(label)) },
+                    colors = itemColors,
                     modifier = Modifier.testTag("tab-${label.substringAfterLast('.')}"),
                 )
             }
         },
+        navigationSuiteColors = suiteColors,
         containerColor = PsyColors.ink,
     ) {
         NavDisplay(
-            backStack = navigation.backStack,
-            onBack = { navigation.pop() },
-            entryProvider = entryProvider {
-                entry<SubstancesRoute> {
-                    SubstancesHome(browseMode, onBrowseMode, selectedKey, onSelectedKey) { navigation.push(SubstanceRoute(it)) }
-                }
-                entry<SubstanceRoute> { route -> SubstanceDetailScreen(route.key, onBack = { navigation.pop() }) { navigation.push(SubstanceRoute(it)) } }
-                entry<CombosRoute> {
-                    Box(Modifier.fillMaxSize().padding(WindowInsets.statusBars.asPaddingValues())) {
-                        CombosScreen(onOpenSubstance = { navigation.push(SubstanceRoute(it)) })
-                    }
-                }
-                entry<SettingsRoute> { SettingsScreen(WindowInsets.statusBars.asPaddingValues()) }
+            entries = navigationState.toDecoratedEntries(entryProvider),
+            onBack = { navigator.pop() },
+            sceneStrategy = overlayStrategy,
+            transitionSpec = {
+                (slideInHorizontally { it / 5 } + fadeIn()) togetherWith (slideOutHorizontally { -it / 8 } + fadeOut())
+            },
+            popTransitionSpec = {
+                (slideInHorizontally { -it / 6 } + fadeIn()) togetherWith (slideOutHorizontally { it / 5 } + fadeOut())
+            },
+            predictivePopTransitionSpec = {
+                (slideInHorizontally { -it / 6 } + fadeIn()) togetherWith (slideOutHorizontally { it / 4 } + fadeOut())
             },
         )
     }
@@ -159,60 +294,127 @@ private fun SubstancesHome(
     onBrowseMode: (BrowseMode) -> Unit,
     selectedKey: String?,
     onSelectedKey: (String) -> Unit,
-    onPush: (String) -> Unit,
+    overlayDepth: Int,
+    onOpenSubstance: (String) -> Unit,
+    onOpenDetail: (String, CardDetail) -> Unit,
+    onSelectCombo: (String, String) -> Unit,
+    onPickCountry: () -> Unit,
+    onOpenSearch: () -> Unit,
 ) {
     val pack = LocalPack.current
-    val top = WindowInsets.statusBars.asPaddingValues()
+    val prefs = LocalPrefs.current
+    val top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+    val visible = remember(pack, prefs.showUnreviewed) { pack.visibleSubstances(prefs.showUnreviewed) }
+
+    // If unreviewed was toggled off while an unreviewed card is selected on wide screen, fall back to first reviewed.
+    LaunchedEffect(prefs.showUnreviewed, selectedKey) {
+        if (!prefs.showUnreviewed && selectedKey != null && pack.substance(selectedKey)?.isUnreviewed == true) {
+            visible.firstOrNull()?.let { onSelectedKey(it.key) }
+        }
+    }
+
     val header: @Composable () -> Unit = { HomeHeader(browseMode, onBrowseMode) }
-    WithBodyDock(showDock = browseMode == BrowseMode.wheel) {
+
+    Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.displayCutout.only(WindowInsetsSides.Horizontal))) {
         BoxWithConstraints(Modifier.fillMaxSize()) {
             when {
                 browseMode == BrowseMode.wheel -> WheelScreen(
-                    selectedKey = selectedKey ?: pack.substances.firstOrNull()?.key,
+                    selectedKey = selectedKey ?: visible.firstOrNull()?.key,
                     onSelect = onSelectedKey,
-                    onOpenSubstance = onPush,
+                    onOpenSubstance = onOpenSubstance,
+                    onOpenDetail = onOpenDetail,
+                    onSelectCombo = onSelectCombo,
+                    onPickCountry = onPickCountry,
+                    overlayDepth = overlayDepth,
                     header = header,
-                    contentPadding = PaddingValues(top = top.calculateTopPadding(), bottom = 110.dp),
+                    contentPadding = PaddingValues(top = top, bottom = 24.dp),
                 )
                 maxWidth >= 840.dp -> Row(Modifier.fillMaxSize()) {
                     SubstanceListScreen(
                         selectedKey = selectedKey,
                         onOpen = onSelectedKey,
+                        onOpenSearch = onOpenSearch,
                         header = header,
-                        contentPadding = PaddingValues(top = top.calculateTopPadding(), bottom = 24.dp),
+                        contentPadding = PaddingValues(top = top, bottom = 24.dp),
                         modifier = Modifier.weight(0.4f),
                     )
-                    val key = selectedKey ?: pack.substances.firstOrNull()?.key
-                    WithBodyDock(showDock = true, modifier = Modifier.weight(0.6f)) {
-                        key?.let { pack.substance(it) }?.let { substance ->
-                            Box(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(top = top.calculateTopPadding()).padding(16.dp).padding(bottom = 96.dp)) {
-                                SubstanceCardContent(substance, onPush)
-                            }
+                    val key = selectedKey?.takeIf { pack.substance(it)?.let { s -> prefs.showUnreviewed || !s.isUnreviewed } == true }
+                        ?: visible.firstOrNull()?.key
+                    Box(
+                        Modifier
+                            .weight(0.6f)
+                            .fillMaxSize()
+                            .verticalScroll(rememberScrollState())
+                            .padding(top = top + 16.dp, start = 16.dp, end = 16.dp, bottom = 32.dp),
+                        contentAlignment = Alignment.TopCenter,
+                    ) {
+                        val sub = key?.let { pack.substance(it) }
+                        val card = key?.let { pack.card(it) }
+                        if (sub != null && card != null) {
+                            SubstanceCardDeck(
+                                card = card,
+                                moleculeAsset = if (card.details.hasStructure) sub.molecule?.assetName else null,
+                                onOpenDetail = { detail -> onOpenDetail(sub.key, detail) },
+                                onSelectCombo = { partner -> onSelectCombo(sub.key, partner) },
+                                onPickCountry = onPickCountry,
+                                overlayDepth = overlayDepth,
+                            )
                         }
                     }
                 }
                 else -> SubstanceListScreen(
                     selectedKey = selectedKey,
-                    onOpen = { onSelectedKey(it); onPush(it) },
+                    onOpen = { onSelectedKey(it); onOpenSubstance(it) },
+                    onOpenSearch = onOpenSearch,
                     header = header,
-                    contentPadding = PaddingValues(top = top.calculateTopPadding(), bottom = 24.dp),
+                    contentPadding = PaddingValues(top = top, bottom = 24.dp),
                 )
             }
         }
+        StatusBarProtection()
     }
 }
 
 @Composable
 private fun HomeHeader(browseMode: BrowseMode, onBrowseMode: (BrowseMode) -> Unit) {
     val pack = LocalPack.current
+    val prefs = LocalPrefs.current
+    val unreviewedCount = remember(pack) { pack.unreviewedVisibleCount }
     Row(
         Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Image(painterResource(R.drawable.logo), null, Modifier.size(26.dp).clip(RoundedCornerShape(6.dp)))
         Text("psy.cards", fontSize = 18.sp, fontWeight = FontWeight.Black)
         Spacer(Modifier.weight(1f))
+        // Synced Unreviewed visibility toggle (eye-bold / eye-slash-bold + count)
+        if (unreviewedCount > 0) {
+            Surface(
+                onClick = { prefs.toggleShowUnreviewed() },
+                shape = CircleShape,
+                color = if (prefs.showUnreviewed) PsyColors.unreviewedBg else PsyColors.ink3,
+                contentColor = if (prefs.showUnreviewed) PsyColors.unreviewedFg else PsyColors.fgMute,
+                border = BorderStroke(1.dp, if (prefs.showUnreviewed) PsyColors.unreviewedBorder else PsyColors.tileEdge),
+                modifier = Modifier
+                    .defaultMinSize(minHeight = 40.dp)
+                    .testTag("home-unreviewed-toggle")
+                    .semantics { contentDescription = pack.t("landing.unreviewedToggleAria") },
+            ) {
+                Row(
+                    Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(5.dp),
+                ) {
+                    PhIcon(
+                        if (prefs.showUnreviewed) "eye-bold" else "eye-slash-bold",
+                        size = 14.dp,
+                        tint = if (prefs.showUnreviewed) PsyColors.unreviewedFg else PsyColors.fgMute,
+                    )
+                    Text("$unreviewedCount", fontSize = 12.sp, fontWeight = FontWeight.Black)
+                }
+            }
+        }
         SingleChoiceSegmentedButtonRow {
             BrowseMode.entries.forEachIndexed { index, mode ->
                 SegmentedButton(
@@ -222,50 +424,76 @@ private fun HomeHeader(browseMode: BrowseMode, onBrowseMode: (BrowseMode) -> Uni
                     icon = {},
                     colors = SegmentedButtonDefaults.colors(activeContainerColor = PsyColors.fg, activeContentColor = PsyColors.ink),
                     modifier = Modifier.testTag("browse-${mode.name}"),
-                ) { Text(pack.t(if (mode == BrowseMode.list) "landing.viewList" else "landing.viewWheel"), fontWeight = FontWeight.SemiBold) }
+                ) { Text(pack.t(if (mode == BrowseMode.list) "landing.viewList" else "landing.viewWheel"), fontSize = 13.sp, fontWeight = FontWeight.SemiBold) }
             }
         }
     }
 }
 
-/** A substance's own page: top bar, card + details, floating body dock. */
+/** A substance's own page: clean M3 Scaffold + TopAppBar + two-sided A6 bento card (no below-card details). */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun SubstanceDetailScreen(key: String, onBack: () -> Unit, onOpenSubstance: (String) -> Unit) {
+private fun SubstanceDetailScreen(
+    key: String,
+    initialBack: Boolean,
+    overlayDepth: Int,
+    onBack: () -> Unit,
+    onOpenDetail: (CardDetail) -> Unit,
+    onSelectCombo: (String) -> Unit,
+    onPickCountry: () -> Unit,
+) {
     val pack = LocalPack.current
     val substance = pack.substance(key) ?: return
-    val hue = PsyColors.group(substance.group)
-    WithBodyDock(showDock = true) {
-        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(hue.copy(alpha = 0.14f), PsyColors.ink), endY = 1600f))) {
-            val scroll = rememberScrollState()
-            Box(
-                Modifier
-                    .fillMaxSize()
-                    .verticalScroll(scroll)
-                    .padding(WindowInsets.statusBars.asPaddingValues())
-                    .padding(top = 64.dp, start = 16.dp, end = 16.dp, bottom = 110.dp),
-            ) {
-                SubstanceCardContent(substance, onOpenSubstance)
-            }
+    val card = pack.card(key) ?: return
+    val rawHue = PsyColors.group(substance.group)
+    val hue = if (substance.isUnreviewed) desaturate(rawHue, 0.36f) else rawHue
+    val scroll = rememberScrollState()
+    val isScrolled by remember { derivedStateOf { scroll.value > 0 } }
+
+    Scaffold(
+        containerColor = Color.Transparent,
+        topBar = {
             TopAppBar(
-                title = { Text(substance.prettyName, fontWeight = FontWeight.Bold) },
+                title = {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(formatSubstanceTitle(substance.prettyName), fontWeight = FontWeight.Bold)
+                        if (substance.isUnreviewed) UnreviewedBadge()
+                    }
+                },
                 navigationIcon = {
-                    IconButton(onClick = onBack, modifier = Modifier.testTag("back")) {
+                    IconButton(onClick = onBack, modifier = Modifier.size(48.dp).testTag("back")) {
                         Icon(painterResource(R.drawable.ph_caret_left_bold), pack.t("layout.close"), Modifier.size(20.dp))
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = if (scroll.value > 0) PsyColors.ink.copy(alpha = 0.97f) else PsyColors.ink.copy(alpha = 0f),
+                    containerColor = if (isScrolled) PsyColors.ink.copy(alpha = 0.96f) else Color.Transparent,
+                    titleContentColor = PsyColors.fg,
+                    navigationIconContentColor = PsyColors.fg,
                 ),
             )
+        },
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Brush.verticalGradient(listOf(hue.copy(alpha = 0.14f), PsyColors.ink), endY = 1600f)),
+    ) { innerPadding ->
+        Box(
+            Modifier
+                .fillMaxSize()
+                .consumeWindowInsets(innerPadding)
+                .verticalScroll(scroll)
+                .padding(innerPadding)
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+            contentAlignment = Alignment.TopCenter,
+        ) {
+            SubstanceCardDeck(
+                card = card,
+                moleculeAsset = if (card.details.hasStructure) substance.molecule?.assetName else null,
+                onOpenDetail = onOpenDetail,
+                onSelectCombo = onSelectCombo,
+                onPickCountry = onPickCountry,
+                initialBack = initialBack,
+                overlayDepth = overlayDepth,
+            )
         }
-    }
-}
-
-@Composable
-private fun WithBodyDock(showDock: Boolean, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
-    Box(modifier.fillMaxSize()) {
-        content()
-        if (showDock) BodyDock(Modifier.align(Alignment.BottomCenter).navigationBarsPadding())
     }
 }

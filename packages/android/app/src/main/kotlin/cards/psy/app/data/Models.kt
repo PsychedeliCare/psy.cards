@@ -27,13 +27,16 @@ data class Substance(
     val origin: String = "tripsit",
     val verificationStatus: String = "peer-reviewed",
     val peerReviewed: Boolean = true,
+    val lastUpdated: String? = null,
     val aliases: List<String> = emptyList(),
     val listAliases: List<String> = emptyList(),
     val listMeta: ListMeta = ListMeta(),
     val searchTerms: List<String> = emptyList(),
     val summary: String? = null,
     val molecule: MoleculeInfo? = null,
-)
+) {
+    val isUnreviewed get() = origin == "extension" && !peerReviewed
+}
 
 @Serializable
 data class ListMeta(
@@ -67,10 +70,14 @@ data class ComboColumn(
     val slug: String,
     val label: String,
     val group: String,
+    val common: Boolean = false,
     val origin: String = "tripsit",
     val verificationStatus: String = "peer-reviewed",
     val peerReviewed: Boolean = true,
-)
+    val lastUpdated: String? = null,
+) {
+    val isUnreviewed get() = origin == "extension" && !peerReviewed
+}
 
 @Serializable
 data class ComboCell(
@@ -80,7 +87,10 @@ data class ComboCell(
     val origin: String = "tripsit",
     val verificationStatus: String = "peer-reviewed",
     val peerReviewed: Boolean = true,
-)
+    val lastUpdated: String? = null,
+) {
+    val isUnreviewed get() = origin == "extension" && !peerReviewed
+}
 
 @Serializable
 data class ComboPair(
@@ -96,7 +106,13 @@ data class ComboPair(
     val origin: String = "tripsit",
     val verificationStatus: String = "peer-reviewed",
     val peerReviewed: Boolean = true,
-)
+    val lastUpdated: String? = null,
+    val primarySlang: String? = null,
+    val slang: List<String> = emptyList(),
+    val searchTerms: List<String> = emptyList(),
+) {
+    val isUnreviewed get() = origin == "extension" && !peerReviewed
+}
 
 @Serializable
 data class ComboSource(val author: String = "", val title: String = "", val url: String = "")
@@ -116,6 +132,9 @@ data class MetaPack(
     val siteDescription: String,
     val disclaimer: String,
     val about: String,
+    val commonSubstanceKeys: List<String> = emptyList(),
+    val defaultSearchKeys: List<String> = emptyList(),
+    val effectCategoryOrder: List<String> = emptyList(),
 )
 
 // ---------------------------------------------------------------- Cards
@@ -149,6 +168,28 @@ data class GableRow(
 )
 
 @Serializable
+data class Neuroplasticity(
+    val window: PlasticityWindow? = null,
+    val findings: List<PlasticityFinding> = emptyList(),
+    val review: CardSource? = null,
+)
+
+@Serializable
+data class PlasticityWindow(
+    val species: String,
+    val openDays: Double,
+    val closedByDays: Double? = null,
+    val source: CardSource? = null,
+)
+
+@Serializable
+data class PlasticityFinding(
+    val species: String,
+    val text: String,
+    val source: CardSource? = null,
+)
+
+@Serializable
 data class SubstanceCard(
     val key: String,
     val slug: String,
@@ -156,6 +197,7 @@ data class SubstanceCard(
     val origin: String = "tripsit",
     val verificationStatus: String = "peer-reviewed",
     val peerReviewed: Boolean = true,
+    val lastUpdated: String? = null,
     val displayName: String,
     val groupLabel: String,
     val aliases: List<String> = emptyList(),
@@ -165,16 +207,24 @@ data class SubstanceCard(
     val referenceName: String? = null,
     val doseNote: String? = null,
     val timing: CardTiming,
+    val plasticity: Neuroplasticity? = null,
     val margin: ToxicityMargin? = null,
     val marginDanger: Boolean = false,
     val dependence: DependenceRating,
     val spacing: SpacingPattern = SpacingPattern(),
     val personal: PersonalDose? = null,
     val avoid: List<AvoidCombo> = emptyList(),
+    val caution: List<AvoidCombo> = emptyList(),
     val sources: List<CardSource> = emptyList(),
     val details: CardDetails,
 ) {
+    val isUnreviewed get() = origin == "extension" && !peerReviewed
     val hasTiming get() = timing.onset != null || timing.duration != null || timing.after != null
+    val allRoutes get() = buildList {
+        primary?.let { add(it) }
+        addAll(otherRoutes)
+    }
+    val hasDoseDetails get() = allRoutes.isNotEmpty() || !doseNote.isNullOrBlank()
 }
 
 @Serializable
@@ -213,8 +263,10 @@ data class CardTiming(
 data class TimingValue(val value: String, val unit: String) {
     /** Card shorthand for units (web CardFront `unitLabel`). */
     val shortUnit get() = when (unit) {
+        "seconds" -> "s"
         "minutes" -> "min"
         "hours" -> "h"
+        "days" -> "d"
         else -> unit
     }
 }
@@ -253,7 +305,10 @@ data class AvoidCombo(
     val origin: String = "tripsit",
     val verificationStatus: String = "peer-reviewed",
     val peerReviewed: Boolean = true,
-)
+    val lastUpdated: String? = null,
+) {
+    val isUnreviewed get() = origin == "extension" && !peerReviewed
+}
 
 @Serializable
 data class CardDetails(
@@ -274,7 +329,14 @@ data class CardDetails(
 data class EffectItem(val text: String, val icon: String)
 
 @Serializable
-data class PsychonautEffect(val label: String, val url: String)
+data class PsychonautEffect(
+    val id: String = "",
+    val label: String,
+    val url: String,
+    val category: String = "cognitive",
+    val illustrationKey: String? = null,
+    val description: String? = null,
+)
 
 @Serializable
 data class SubstanceLinks(
@@ -284,6 +346,74 @@ data class SubstanceLinks(
 ) {
     val isEmpty get() = experiences == null && pihkal == null && tihkal == null
 }
+
+// --------------------------------------------------- Subjective effects
+
+@Serializable
+data class EffectsPack(
+    val locale: String,
+    val categoryOrder: List<String> = emptyList(),
+    val effects: Map<String, SubjectiveEffect> = emptyMap(),
+)
+
+@Serializable
+data class SubjectiveEffect(
+    val id: String,
+    val pwKey: String = "",
+    val name: String,
+    val description: String? = null,
+    val category: String = "cognitive",
+    val url: String = "",
+    val illustrationKey: String = "",
+    val substances: List<EffectSubstanceRef> = emptyList(),
+)
+
+@Serializable
+data class EffectSubstanceRef(
+    val key: String,
+    val slug: String,
+    val label: String,
+    val group: String,
+)
+
+@Serializable
+data class EffectIllustrationsPack(
+    val viewBox: List<Float> = listOf(280f, 112f),
+    val categoryFallback: Map<String, String> = emptyMap(),
+    val illustrations: Map<String, List<IllustrationPrimitive>> = emptyMap(),
+)
+
+@Serializable
+data class IllustrationRotate(
+    val angle: Float,
+    val cx: Float = 0f,
+    val cy: Float = 0f,
+)
+
+@Serializable
+data class IllustrationPrimitive(
+    val type: String,
+    val role: String = "line",
+    val cx: Float? = null,
+    val cy: Float? = null,
+    val r: Float? = null,
+    val rx: Float? = null,
+    val ry: Float? = null,
+    val x: Float? = null,
+    val y: Float? = null,
+    val width: Float? = null,
+    val height: Float? = null,
+    val x1: Float? = null,
+    val y1: Float? = null,
+    val x2: Float? = null,
+    val y2: Float? = null,
+    val points: List<List<Float>> = emptyList(),
+    val d: String? = null,
+    val rotate: IllustrationRotate? = null,
+    val dash: List<Float>? = null,
+)
+
+// ------------------------------------------------------------ Dose chart
 
 /** One route's dose scale, parsed by the web's `lib/dose-chart.ts`. */
 @Serializable

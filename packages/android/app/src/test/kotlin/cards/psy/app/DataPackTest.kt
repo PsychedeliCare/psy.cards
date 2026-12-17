@@ -2,17 +2,23 @@ package cards.psy.app
 
 import cards.psy.app.data.BodyProfileStore
 import cards.psy.app.data.ComboGrouping
+import cards.psy.app.data.CountryInfo
 import cards.psy.app.data.DataPack
 import cards.psy.app.data.LegalStatus
 import cards.psy.app.data.LocalInfoStore
+import cards.psy.app.data.Organisation
 import cards.psy.app.data.PersonalDose
 import cards.psy.app.data.PersonalDoseMath
+import cards.psy.app.data.PreferencesStore
 import cards.psy.app.data.Sex
 import cards.psy.app.data.SupportedLocales
 import cards.psy.app.data.WeightUnit
+import cards.psy.app.ui.card.SvgPathParser
 import cards.psy.app.ui.components.LabelLayout
+import cards.psy.app.ui.wheel.buildDial
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -20,66 +26,156 @@ import java.io.File
 import java.util.Locale
 
 /** Reads the generated data pack straight from the app's assets. */
-private fun pack(locale: String = "en"): DataPack {
-    fun read(name: String) = File("src/main/assets/datapack/$locale/$name.json").readText()
-    return DataPack.fromJson(locale, read("substances"), read("combos"), read("cards"), read("meta"), read("ui"))
+internal fun loadTestPack(locale: String = "en"): DataPack {
+    fun read(path: String) = File("src/main/assets/datapack/$path").readText()
+    return DataPack.fromJson(
+        locale = locale,
+        substances = read("$locale/substances.json"),
+        combos = read("$locale/combos.json"),
+        cards = read("$locale/cards.json"),
+        meta = read("$locale/meta.json"),
+        ui = read("$locale/ui.json"),
+        effects = read("$locale/effects.json"),
+        illustrations = read("effect-illustrations.json"),
+        timezoneCoords = read("timezone-coords.json"),
+    )
 }
 
 class DataPackTest {
-    @Test fun everyLocaleDecodesWithAllCards() {
-        val baseCount = pack().substances.size
-        assertTrue(baseCount >= 25)
+    @Test fun everyLocaleDecodesWithAllCardsEffectsAndMetadata() {
+        val basePack = loadTestPack("en")
+        assertEquals(30, basePack.substances.size)
+        assertEquals(48, basePack.illustrationsPack.illustrations.size)
+        assertEquals(518, basePack.timezoneCoords.size)
+        assertEquals(10, basePack.meta.commonSubstanceKeys.size)
+        assertEquals(11, basePack.meta.defaultSearchKeys.size)
+        assertEquals(8, basePack.effectCategoryOrder.size)
+
         SupportedLocales.forEach { locale ->
-            val pack = pack(locale)
-            assertEquals(locale, baseCount, pack.cardsPack.cards.size)
+            val pack = loadTestPack(locale)
+            assertEquals(locale, 30, pack.cardsPack.cards.size)
+            assertEquals(locale, 147, pack.effectsPack.effects.size)
             assertTrue(locale, pack.cardsPack.cards.values.all { it.content.overdose != null || it.content.risks != null })
         }
     }
 
     @Test fun mdmaCardMatchesTheWeb() {
-        val card = pack().card("mdma")!!
+        val pack = loadTestPack()
+        val card = pack.card("mdma")!!
         assertEquals("mg", card.primary?.unit)
         assertEquals(listOf("maois", "dxm", "tramadol"), card.avoid.filter { it.origin == "tripsit" }.map { it.key })
+        assertTrue(card.caution.isNotEmpty())
         assertEquals(PersonalDose.MgPerKg(male = 1.5, female = 1.3), card.personal)
+        assertNotNull(card.plasticity)
+        assertEquals(14.0, card.plasticity!!.window!!.openDays, 0.0)
+        assertEquals(21.0, card.plasticity!!.window!!.closedByDays!!, 0.0)
     }
 
-    /** Effects are translated by the overlays but keep the authored icons. */
+    @Test fun plasticityPresentOnSevenCards() {
+        val pack = loadTestPack()
+        val withPlasticity = pack.cardsPack.cards.values.filter { it.plasticity != null }.map { it.key }.toSet()
+        assertEquals(setOf("mdma", "lsd", "mushrooms", "dmt", "dox", "5-meo-xxt", "ketamine"), withPlasticity)
+    }
+
+    @Test fun unreviewedExtensionsDecodeWithLastUpdated() {
+        val pack = loadTestPack()
+        val unreviewed = pack.substances.filter { it.isUnreviewed }
+        assertEquals(5, unreviewed.size)
+        assertTrue(unreviewed.all { !it.lastUpdated.isNullOrBlank() })
+        val kratomCard = pack.card("kratom")!!
+        assertTrue(kratomCard.isUnreviewed)
+        assertFalse(kratomCard.lastUpdated.isNullOrBlank())
+    }
+
+    @Test fun effectsCatalogAndAll48IllustrationsParseCleanly() {
+        val pack = loadTestPack()
+        assertEquals(147, pack.effectsPack.effects.size)
+        val lsdCard = pack.card("lsd")!!
+        assertTrue(lsdCard.details.pwEffects.isNotEmpty())
+        assertTrue(lsdCard.details.pwEffects.all { it.id.isNotBlank() && !it.illustrationKey.isNullOrBlank() })
+
+        // Verify every single motif resolves and parses every SVG path cleanly on the JVM
+        assertEquals(48, pack.illustrationsPack.illustrations.size)
+        pack.illustrationsPack.illustrations.forEach { (key, prims) ->
+            assertTrue("Motif $key should have primitives", prims.isNotEmpty())
+            prims.filter { it.type == "path" && !it.d.isNullOrBlank() }.forEach { prim ->
+                val ops = SvgPathParser.parseOps(prim.d!!)
+                assertTrue("Path in $key should produce ops", ops.isNotEmpty())
+            }
+        }
+    }
+
     @Test fun cardEffectsKeepTheirIconsInEveryLocale() {
-        val icons = pack().card("mdma")!!.content.effects!!.map { it.icon }
+        val icons = loadTestPack().card("mdma")!!.content.effects!!.map { it.icon }
         assertEquals(4, icons.size)
         SupportedLocales.forEach { locale ->
-            assertEquals(locale, icons, pack(locale).card("mdma")!!.content.effects!!.map { it.icon })
+            assertEquals(locale, icons, loadTestPack(locale).card("mdma")!!.content.effects!!.map { it.icon })
         }
-        assertTrue(pack("fr").card("mdma")!!.content.effects!!.none { it.label == "Love of music" })
+        assertTrue(loadTestPack("fr").card("mdma")!!.content.effects!!.none { it.label == "Love of music" })
     }
 
-    /** Column keys that differ from the dataset's (dxm → dextromethorphan) still resolve. */
-    @Test fun comboMatrixResolvesAliasedKeys() {
-        val pack = pack()
+    @Test fun comboMatrixResolvesAliasedKeysAndGhbSlug() {
+        val pack = loadTestPack()
         assertEquals("dangerous", pack.interaction("mdma", "dxm")?.statusKey)
+        assertEquals(10, pack.combosPack.columns.count { it.common })
+        // GHB/GBL slug resolution fix (e56e0e5)
+        val ghbAlcohol = pack.pair("ghb-gbl", "alcohol")
+        assertNotNull(ghbAlcohol)
+        assertEquals("dangerous", ghbAlcohol!!.statusKey)
         assertTrue(
             pack.combosPack.matrix.values
                 .flatMap { it.values }
-                .none { it.statusKey == "unknown" && it.origin == "tripsit" }
+                .none { it.statusKey == "unknown" && it.origin == "tripsit" },
         )
+        // Slang is populated from combos-extended.json entriesById
+        val candyFlip = pack.pair("lsd", "mdma")!!
+        assertEquals("Candy flip", candyFlip.primarySlang)
+        assertTrue(candyFlip.slang.contains("Candy flip"))
     }
 
     @Test fun comboGroupsFollowRiskOrder() {
-        val pack = pack()
+        val pack = loadTestPack()
         val groups = pack.comboGroups("lsd")
         val ranks = groups.map { ComboGrouping.riskOrder.indexOf(it.statusKey) }
         assertEquals(ranks.sorted(), ranks)
         assertEquals(pack.substances.size - 1, groups.sumOf { it.partners.size })
     }
 
+    @Test fun dialSupportsFivePerCategoryAndExcludesAntidepressants() {
+        val pack = loadTestPack()
+        val withUnreviewed = buildDial(pack, maxPerCategory = 5, showUnreviewed = true)
+        assertTrue(withUnreviewed.none { it.group == "antidepressant" })
+        assertEquals(7, withUnreviewed.size)
+        assertTrue(withUnreviewed.flatMap { it.substances }.any { it.isUnreviewed })
+
+        val reviewedOnly = buildDial(pack, maxPerCategory = 5, showUnreviewed = false)
+        assertTrue(reviewedOnly.flatMap { it.substances }.none { it.isUnreviewed })
+    }
+
+    @Test fun preferencesStoreCommonDefaultAndFilterUnblocking() {
+        val pack = loadTestPack()
+        val cols = pack.combosPack.columns
+        val prefs = PreferencesStore(null)
+        assertTrue(prefs.showUnreviewed)
+        assertEquals(10, prefs.visibleComboColumns(cols).size)
+
+        prefs.setShowUnreviewed(false)
+        val kratom = cols.first { it.key == "kratom" }
+        prefs.toggleComboSubstance(kratom, cols)
+        // Picking an unreviewed substance automatically lifts the unreviewed filter
+        assertTrue(prefs.showUnreviewed)
+        assertTrue(prefs.visibleComboColumns(cols).any { it.key == "kratom" })
+    }
+
     @Test fun namedPlaceholdersSurviveReordering() {
-        assertEquals("112 anrufen", pack("de").t("card.call", "number" to "112"))
-        assertEquals("Call 112", pack().t("card.call", "number" to "112"))
+        assertEquals("112 anrufen", loadTestPack("de").t("card.call", "number" to "112"))
+        assertEquals("Call 112", loadTestPack().t("card.call", "number" to "112"))
+        assertTrue(loadTestPack().t("country.noSubstanceData", "country" to "Switzerland").contains("Switzerland"))
     }
 
     @Test fun localeAwareNumbers() {
-        assertEquals("1,5", pack("fr").number(1.5, 1))
-        assertEquals("1.5", pack().number(1.5, 1))
+        assertEquals("1,5", loadTestPack("fr").number(1.5, 1))
+        assertEquals("1.5", loadTestPack().number(1.5, 1))
     }
 }
 
@@ -114,13 +210,25 @@ class LocalInfoTest {
         assertEquals("112", store.emergencyNumber)
     }
 
-    @Test fun organisationsSkipPoisonCentresAndPreferSubstanceServices() {
-        val store = LocalInfoStore(countries, prefs = null, regions = listOf("CH"))
+    @Test fun organisationsPrioritizeFeaturedAndScope() {
+        val synthetic = mapOf(
+            "XX" to CountryInfo(
+                country = "XX",
+                name = "Testland",
+                asOf = "2026",
+                emergency = CountryInfo.Emergency("112"),
+                organisations = listOf(
+                    Organisation(id = "reg", name = "Regional", scope = "regional", substances = listOf("all"), featured = false),
+                    Organisation(id = "nat", name = "National", scope = "national", substances = listOf("all"), featured = false),
+                    Organisation(id = "feat", name = "Featured", scope = "regional", substances = listOf("all"), featured = true),
+                    Organisation(id = "spec", name = "Specific", scope = "regional", substances = listOf("mdma"), featured = false),
+                    Organisation(id = "poison", name = "Poison", scope = "national", services = listOf("poison-centre"), substances = listOf("all"), featured = true),
+                ),
+            ),
+        )
+        val store = LocalInfoStore(synthetic, prefs = null, regions = listOf("XX"))
         val picked = store.organisations("mdma")
-        assertTrue(picked.size in 1..3)
-        assertTrue(picked.none { "poison-centre" in it.services })
-        val specific = countries.getValue("CH").organisations.filter { "mdma" in it.substances && "poison-centre" !in it.services }
-        if (specific.isNotEmpty()) assertEquals(specific.first(), picked.first())
+        assertEquals(listOf("spec", "feat", "nat"), picked.map { it.id })
     }
 
     @Test fun localNumbersAndNames() {

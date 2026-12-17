@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -28,6 +30,7 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -43,11 +46,13 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlin.math.roundToInt
 import cards.psy.app.data.DoseChart
 import cards.psy.app.data.DoseRow
+import cards.psy.app.data.EffectCurveData
 import cards.psy.app.data.GableRow
 import cards.psy.app.data.PersonalDoseMath
 import cards.psy.app.ui.LocalPack
@@ -116,9 +121,15 @@ fun DoseScale(
                 DoseTrack(chart, face, Modifier.fillMaxWidth().height(TrackHeight + BracketGap + BracketHeight))
                 if (markerFraction >= 0f) {
                     val trackHeight = TrackHeight
+                    val trackHeightPx = with(density) { trackHeight.toPx() }
                     Box(
                         Modifier
-                            .offset(x = with(density) { (widthPx * markerFraction).toDp() } - trackHeight * 0.85f, y = -trackHeight * 0.35f)
+                            .offset {
+                                IntOffset(
+                                    x = (widthPx * markerFraction - trackHeightPx * 0.85f).roundToInt(),
+                                    y = (-trackHeightPx * 0.35f).roundToInt(),
+                                )
+                            }
                             .requiredSize(trackHeight * 1.7f)
                             .shadow(4.dp, CircleShape)
                             .background(face, CircleShape)
@@ -136,14 +147,12 @@ fun DoseScale(
 }
 
 private val TrackHeight = 9.dp
-
-/** Dotted bracket under each range (start → end amount). */
 private val BracketHeight = 5.dp
 private val BracketGap = 2.dp
 
 /** Positions each child centred at x% of the row (web `left: var(--x)` + translateX(-50%)). */
 @Composable
-private fun PlacedRow(xs: List<Double>, content: @Composable () -> Unit) {
+fun PlacedRow(xs: List<Double>, content: @Composable () -> Unit) {
     Layout(content, Modifier.fillMaxWidth()) { measurables, constraints ->
         val placeables = measurables.map { it.measure(constraints.copy(minWidth = 0)) }
         val height = placeables.maxOfOrNull { it.height } ?: 0
@@ -160,7 +169,6 @@ private fun PlacedRow(xs: List<Double>, content: @Composable () -> Unit) {
 private fun DoseTrack(chart: DoseChart, face: Color, modifier: Modifier) {
     Canvas(modifier) {
         val h = TrackHeight.toPx()
-        // The continuous line the ranges sit on.
         val lineH = h * 0.45f
         drawRoundRect(
             PsyColors.fg.copy(alpha = 0.11f),
@@ -168,7 +176,6 @@ private fun DoseTrack(chart: DoseChart, face: Color, modifier: Modifier) {
             size = Size(size.width + 6.dp.toPx(), lineH),
             cornerRadius = CornerRadius(lineH / 2),
         )
-        // Dotted brackets spanning each range.
         val half = 0.5.dp.toPx()
         val dots = PathEffect.dashPathEffect(floatArrayOf(1.5.dp.toPx(), 1.8.dp.toPx()))
         for (segment in chart.segments) {
@@ -197,10 +204,9 @@ private fun DoseTrack(chart: DoseChart, face: Color, modifier: Modifier) {
             }
             val w = max(size.width * (segment.width / 100).toFloat(), h)
             if (segment.openEnd) {
-                // Dashes fading out: the range has no upper bound.
                 val shape = Path().apply {
                     addRoundRect(
-                        androidx.compose.ui.geometry.RoundRect(
+                        RoundRect(
                             left = x, top = 0f, right = x + w, bottom = h,
                             topLeftCornerRadius = CornerRadius(h / 2), bottomLeftCornerRadius = CornerRadius(h / 2),
                         ),
@@ -222,6 +228,54 @@ private fun DoseTrack(chart: DoseChart, face: Color, modifier: Modifier) {
             } else {
                 drawRoundRect(face, Offset(x - ring, -ring), Size(w + ring * 2, h + ring * 2), CornerRadius(h / 2 + ring))
                 drawRoundRect(color, Offset(x, 0f), Size(w, h), CornerRadius(h / 2))
+            }
+        }
+    }
+}
+
+/** Compact 26+6 bar sparkline on the card front's "Effects over time" tile. */
+@Composable
+fun EffectCurveSparkline(curve: EffectCurveData, hue: Color, modifier: Modifier = Modifier) {
+    Canvas(modifier.fillMaxWidth().height(34.dp)) {
+        val count = curve.bars.size
+        if (count == 0) return@Canvas
+        val gap = 1.6.dp.toPx()
+        val barW = ((size.width - gap * (count - 1)) / count).coerceAtLeast(1.5.dp.toPx())
+        val radius = CornerRadius(barW / 2f)
+        curve.bars.forEachIndexed { i, bar ->
+            val h = (size.height * bar.height).coerceAtLeast(3.dp.toPx())
+            val x = i * (barW + gap)
+            drawRoundRect(
+                color = PsyColors.phaseColor(bar.phase, hue),
+                topLeft = Offset(x, size.height - h),
+                size = Size(barW, h),
+                cornerRadius = radius,
+            )
+        }
+    }
+}
+
+/** Structured level/amount pills for each route in the `doses` detail modal. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun DoseSegmentGrid(chart: DoseChart, modifier: Modifier = Modifier) {
+    val pack = LocalPack.current
+    FlowRow(
+        modifier = modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        chart.segments.forEach { seg ->
+            val color = hexColor(seg.color)
+            Column(
+                Modifier
+                    .background(PsyColors.fg.copy(alpha = 0.05f), RoundedCornerShape(10.dp))
+                    .border(1.dp, PsyColors.tileEdge, RoundedCornerShape(10.dp))
+                    .padding(horizontal = 10.dp, vertical = 6.dp),
+                verticalArrangement = Arrangement.spacedBy(2.dp),
+            ) {
+                Text(pack.t("doseChart.${seg.level}").lowercase(), fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, color = color)
+                Text(seg.amount, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = PsyColors.fg)
             }
         }
     }
@@ -257,6 +311,7 @@ fun RouteLabel(chart: DoseChart, unitOverride: String? = null) {
             fontWeight = FontWeight.Bold,
             color = PsyColors.fg,
             maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
         )
         val unit = unitOverride ?: chart.unit
         if (chart.chartable && unit != null) {
@@ -265,6 +320,7 @@ fun RouteLabel(chart: DoseChart, unitOverride: String? = null) {
                 fontSize = 11.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = PsyColors.fgMute,
+                maxLines = 1,
                 modifier = Modifier
                     .background(PsyColors.fg.copy(alpha = 0.08f), RoundedCornerShape(6.dp))
                     .padding(horizontal = 6.dp, vertical = 2.dp),

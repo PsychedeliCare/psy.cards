@@ -35,15 +35,12 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.net.toUri
@@ -69,22 +66,47 @@ fun rememberDialer(): (String) -> Unit {
 
 // ------------------------------------------------------------- Help
 
-/** Local harm reduction services (web `.psy-tile--help`). */
+/** Compact Help & support strip on the card back (web `.psy-tile--help`); taps open the full `help` modal. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun HelpTile(organisations: List<Organisation>, hue: Color) {
+fun HelpStrip(organisations: List<Organisation>, hue: Color, onShowAll: () -> Unit) {
     val pack = LocalPack.current
-    CardTile {
-        TileHeading("hand-heart-fill", pack.t("card.help"), iconColor = hue)
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            organisations.forEach { OrganisationRow(it, hue) }
+    CardTile(
+        onClick = onShowAll,
+        onClickLabel = pack.t("card.helpAll"),
+        modifier = Modifier.testTag("tile-help"),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            TileHeading("hand-heart-fill", pack.t("card.help"), Modifier.weight(1f), iconColor = hue)
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+                Text(pack.t("card.helpAll"), fontSize = 11.sp, fontWeight = FontWeight.Bold, color = PsyColors.fgMute)
+                PhIcon("caret-right-bold", size = 10.dp, tint = PsyColors.fgMute)
+            }
+        }
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            organisations.forEach { org ->
+                val city = org.city?.takeIf { org.scope == "regional" }
+                Row(
+                    Modifier
+                        .background(PsyColors.fg.copy(alpha = 0.06f), CircleShape)
+                        .padding(horizontal = 9.dp, vertical = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    Text(org.name, fontSize = 11.5.sp, fontWeight = FontWeight.Bold, color = PsyColors.fg, maxLines = 1)
+                    if (city != null) {
+                        Text("· $city", fontSize = 10.5.sp, color = PsyColors.fgMute, maxLines = 1)
+                    }
+                }
+            }
         }
     }
 }
 
-/** One harm reduction service (web `.psy-help__item`). */
+/** Full harm reduction service card inside the `help` detail modal. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun OrganisationRow(organisation: Organisation, hue: Color) {
+fun OrganisationRow(organisation: Organisation, hue: Color) {
     val pack = LocalPack.current
     val uri = LocalUriHandler.current
     val dial = rememberDialer()
@@ -93,50 +115,54 @@ private fun OrganisationRow(organisation: Organisation, hue: Color) {
             .fillMaxWidth()
             .drawBehind { drawRoundRect(hue.copy(alpha = 0.7f), size = Size(3.dp.toPx(), size.height), cornerRadius = CornerRadius(1.5.dp.toPx())) }
             .padding(start = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(3.dp),
+        verticalArrangement = Arrangement.spacedBy(5.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             val url = organisation.url
             Row(
-                (if (url != null) Modifier.clickable(role = Role.Button) { uri.openUri(url) } else Modifier).weight(1f, fill = false),
+                (if (url != null) Modifier.clickable(role = Role.Button) { uri.openUri(url) }.defaultMinSize(minHeight = 48.dp) else Modifier).weight(1f, fill = false),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(3.dp),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                Text(organisation.name, fontSize = 13.sp, fontWeight = FontWeight.Black, color = PsyColors.fg)
-                if (url != null) PhIcon("arrow-square-out-bold", Modifier.alpha(0.6f), size = 10.dp, tint = PsyColors.fg)
+                Text(organisation.name, fontSize = 15.sp, fontWeight = FontWeight.Black, color = PsyColors.fg)
+                if (url != null) PhIcon("arrow-up-right-bold", Modifier.alpha(0.75f), size = 12.dp, tint = PsyColors.safe)
             }
             val city = organisation.city
             if (organisation.scope == "regional" && city != null) {
-                Text(city, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = PsyColors.fgMute)
+                Text(city, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = PsyColors.fgMute)
             }
         }
         organisation.description(pack.locale)?.let {
-            Text(it, fontSize = 12.sp, lineHeight = 16.sp, color = PsyColors.inkSoft)
+            Text(it, fontSize = 13.sp, lineHeight = 18.sp, color = PsyColors.inkSoft)
         }
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(5.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
             organisation.services.take(3).forEach { service ->
                 Text(
                     pack.t("card.services.$service"),
-                    fontSize = 11.sp,
+                    fontSize = 11.5.sp,
                     fontWeight = FontWeight.Bold,
                     color = PsyColors.fg,
                     modifier = Modifier
                         .background(PsyColors.fg.copy(alpha = 0.08f), CircleShape)
-                        .padding(horizontal = 7.dp, vertical = 2.dp),
+                        .padding(horizontal = 8.dp, vertical = 3.dp),
                 )
             }
             organisation.phone?.let { phone ->
-                Row(
-                    Modifier
-                        .border(1.dp, PsyColors.tileEdge, CircleShape)
-                        .clip(CircleShape)
-                        .clickable(role = Role.Button) { dial(phone) }
-                        .padding(horizontal = 7.dp, vertical = 2.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(3.dp),
+                Surface(
+                    onClick = { dial(phone) },
+                    shape = CircleShape,
+                    color = PsyColors.fg.copy(alpha = 0.06f),
+                    contentColor = PsyColors.fg,
+                    border = BorderStroke(1.dp, PsyColors.tileEdge),
                 ) {
-                    PhIcon("phone-fill", size = 10.dp, tint = PsyColors.fg)
-                    Text(phone, fontSize = 11.sp, fontWeight = FontWeight.Black, color = PsyColors.fg, style = TabularDigits)
+                    Row(
+                        Modifier.defaultMinSize(minHeight = 32.dp).padding(horizontal = 9.dp, vertical = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                        PhIcon("phone-fill", size = 11.dp, tint = PsyColors.fg)
+                        Text(phone, fontSize = 12.sp, fontWeight = FontWeight.Black, style = TabularDigits)
+                    }
                 }
             }
         }
@@ -145,41 +171,48 @@ private fun OrganisationRow(organisation: Organisation, hue: Color) {
 
 // ------------------------------------------------------------ Legal
 
-/** Legal status in the person's country, with the country chip (web `.psy-tile--legal`). */
+/** Compact 7-col Legal status tile on the card back (distinguishes prompt / noData / noSubstanceData). */
 @Composable
-fun LegalTile(card: SubstanceCard, hue: Color, onPickCountry: () -> Unit, onShowDetails: () -> Unit) {
+fun LegalTile(
+    card: SubstanceCard,
+    hue: Color,
+    onPickCountry: () -> Unit,
+    onShowDetails: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val pack = LocalPack.current
     val country = LocalCountry.current
     val info = country.current
     val entry = info?.substances?.get(card.key)
-    CardTile {
+    CardTile(
+        modifier = modifier.testTag("tile-legal"),
+        onClick = if (info != null && entry != null) onShowDetails else onPickCountry,
+        onClickLabel = if (info != null && entry != null) pack.t("card.legalDetails") else pack.t("country.choose"),
+    ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             TileHeading("gavel-fill", pack.t("card.legal"), Modifier.weight(1f), iconColor = hue)
             CountryChip(onPickCountry)
         }
-        if (info != null && entry != null) {
-            Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        when {
+            info != null && entry != null -> {
                 LegalStatusPill(entry.status)
-                entry.note?.let { Text(it, fontSize = 12.sp, lineHeight = 16.sp, color = PsyColors.inkSoft) }
-            }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(pack.t("card.legalAsOf", "date" to info.asOf), fontSize = 11.sp, color = PsyColors.fgMute, modifier = Modifier.weight(1f))
+                entry.note?.let {
+                    Text(it, fontSize = 11.5.sp, lineHeight = 15.sp, color = PsyColors.inkSoft, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
                 Row(
-                    Modifier
-                        .clip(CircleShape)
-                        .clickable(role = Role.Button, onClick = onShowDetails)
-                        .defaultMinSize(minHeight = 28.dp)
-                        .padding(horizontal = 6.dp)
-                        .testTag("legal-details"),
+                    Modifier.testTag("legal-details"),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(3.dp),
                 ) {
-                    Text(pack.t("card.legalDetails"), fontSize = 11.sp, fontWeight = FontWeight.Black, color = PsyColors.fg)
-                    PhIcon("caret-right-bold", size = 9.dp, tint = PsyColors.fg)
+                    Text(pack.t("card.legalDetails"), fontSize = 11.sp, fontWeight = FontWeight.Bold, color = PsyColors.fgMute)
+                    PhIcon("caret-right-bold", size = 9.dp, tint = PsyColors.fgMute)
                 }
             }
-        } else {
-            TileText(pack.t(if (country.code == null) "country.prompt" else "country.noData"))
+            country.code == null -> TileText(pack.t("country.prompt"))
+            info == null -> TileText(pack.t("country.noData"))
+            else -> TileText(
+                pack.t("country.noSubstanceData", "country" to country.name(info.country, pack.javaLocale)),
+            )
         }
     }
 }
@@ -196,7 +229,7 @@ fun LegalStatusPill(status: LegalStatus) {
     )
 }
 
-/** Country chip on the card: picks the country for every card. */
+/** Country chip on the card: opens the app-wide country picker. */
 @Composable
 fun CountryChip(onClick: () -> Unit) {
     val pack = LocalPack.current
@@ -209,12 +242,12 @@ fun CountryChip(onClick: () -> Unit) {
         contentColor = PsyColors.fg,
         border = BorderStroke(1.dp, PsyColors.tileEdge),
         modifier = Modifier
-            .widthIn(max = 170.dp)
+            .widthIn(max = 140.dp)
             .testTag("card-country")
             .semantics { contentDescription = "${pack.t("country.title")}: ${code?.let { country.name(it, pack.javaLocale) } ?: pack.t("country.choose")}" },
     ) {
         Row(
-            Modifier.defaultMinSize(minHeight = 28.dp).padding(horizontal = 9.dp),
+            Modifier.defaultMinSize(minHeight = 32.dp).padding(horizontal = 8.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
@@ -224,7 +257,7 @@ fun CountryChip(onClick: () -> Unit) {
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
-                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f, fill = false),
             )
             PhIcon("caret-down-bold", Modifier.alpha(0.6f), size = 9.dp)
@@ -232,79 +265,33 @@ fun CountryChip(onClick: () -> Unit) {
     }
 }
 
-/** Legal status details: the country's approach, sources and caveats. */
-@Composable
-fun LegalDetailsSheet(card: SubstanceCard, onDismiss: () -> Unit) {
-    val pack = LocalPack.current
-    val country = LocalCountry.current
-    val uri = LocalUriHandler.current
-    val info = country.current
-    val entry = info?.substances?.get(card.key)
-    PsySheet("${card.displayName} · ${country.code?.let { country.name(it, pack.javaLocale) } ?: ""}", onDismiss) {
-        if (info == null || entry == null) return@PsySheet
-        Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            LegalStatusPill(entry.status)
-            entry.note?.let { Text(it, fontSize = 15.sp, lineHeight = 20.sp) }
-        }
-        info.summary?.let { Text(it, fontSize = 13.sp, lineHeight = 18.sp, color = PsyColors.inkSoft) }
-        info.drugChecking?.let { BoldLead("${pack.t("card.services.drug-checking")}: ", it) }
-        info.callingForHelp?.let { BoldLead("${pack.t("card.emergency")} ", it) }
-        if (entry.sources.isNotEmpty()) {
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(
-                    pack.t("card.legalSources").uppercase(),
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Black,
-                    letterSpacing = 1.sp,
-                    color = PsyColors.fgMute,
-                    modifier = Modifier.semantics { heading() },
-                )
-                entry.sources.forEach { source ->
-                    val url = source.url
-                    Text(
-                        source.title,
-                        fontSize = 13.sp,
-                        lineHeight = 18.sp,
-                        fontWeight = if (url != null) FontWeight.SemiBold else FontWeight.Normal,
-                        color = if (url != null) PsyColors.safe else PsyColors.fg,
-                        modifier = if (url != null) Modifier.clickable(role = Role.Button) { uri.openUri(url) } else Modifier,
-                    )
-                }
-            }
-        }
-        Text(pack.t("card.legalDisclaimer"), fontSize = 12.sp, lineHeight = 16.sp, color = PsyColors.fgMute)
-    }
-}
-
-@Composable
-private fun BoldLead(lead: String, text: String) {
-    Text(
-        buildAnnotatedString {
-            withStyle(SpanStyle(fontWeight = FontWeight.Bold, color = PsyColors.fg)) { append(lead) }
-            append(text)
-        },
-        fontSize = 13.sp,
-        lineHeight = 18.sp,
-        color = PsyColors.inkSoft,
-    )
-}
-
 // ---------------------------------------------------------- Picker
 
-/**
- * One country picker for the whole app (web `#country-picker`), opened from
- * a card, the body dock or Settings. `allowNone` offers clearing the choice.
- */
+/** Country picker body (used inside Nav3 overlay sheet and Settings). */
 @Composable
-fun CountryPickerSheet(onDismiss: () -> Unit, allowNone: Boolean = false) {
+fun CountryPickerSheetContent(onDismiss: () -> Unit, allowNone: Boolean = false) {
     val pack = LocalPack.current
     val country = LocalCountry.current
-    PsySheet(pack.t("country.title"), onDismiss) {
+    DetailSheetFrame(
+        kicker = pack.t("card.legal"),
+        title = pack.t("country.title"),
+        onClose = onDismiss,
+    ) {
         Text(pack.t("country.hint"), fontSize = 13.sp, lineHeight = 18.sp, color = PsyColors.fgMute)
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            if (allowNone) CountryOption("🌍", pack.t("country.choose"), country.code == null) { country.setCountry(null); onDismiss() }
+            if (allowNone) {
+                CountryOption("🌍", pack.t("country.choose"), country.code == null) {
+                    country.setCountry(null)
+                    onDismiss()
+                }
+            }
             country.sortedCodes(pack.javaLocale).forEach { code ->
-                CountryOption(LocalInfoStore.flag(code), country.name(code, pack.javaLocale), country.code == code, Modifier.testTag("country-$code")) {
+                CountryOption(
+                    flag = LocalInfoStore.flag(code),
+                    name = country.name(code, pack.javaLocale),
+                    selected = country.code == code,
+                    modifier = Modifier.testTag("country-$code"),
+                ) {
                     country.setCountry(code)
                     onDismiss()
                 }
@@ -324,7 +311,7 @@ private fun CountryOption(flag: String, name: String, selected: Boolean, modifie
             .background(PsyColors.fg.copy(alpha = if (selected) 0.13f else 0.04f), shape)
             .border(1.dp, if (selected) PsyColors.fg.copy(alpha = 0.4f) else Color.Transparent, shape)
             .clickable(onClick = onClick)
-            .defaultMinSize(minHeight = 44.dp)
+            .defaultMinSize(minHeight = 48.dp)
             .padding(horizontal = 12.dp, vertical = 6.dp)
             .semantics {
                 role = Role.RadioButton

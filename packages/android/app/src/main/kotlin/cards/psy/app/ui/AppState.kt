@@ -4,6 +4,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import cards.psy.app.data.BodyProfileStore
 import cards.psy.app.data.DataPack
 import cards.psy.app.data.LocalInfoStore
+import cards.psy.app.data.PreferencesStore
 
 /** The current locale's data pack; replaced wholesale when the language changes. */
 val LocalPack = staticCompositionLocalOf<DataPack> { error("No data pack provided") }
@@ -13,3 +14,6 @@ val LocalBody = staticCompositionLocalOf<BodyProfileStore> { error("No body prof
 
 /** The person's country: legal status, emergency numbers and local help on the cards. */
 val LocalCountry = staticCompositionLocalOf<LocalInfoStore> { error("No local info provided") }
+
+/** Synced on-device preferences (unreviewed visibility, combo matrix filters). */
+val LocalPrefs = staticCompositionLocalOf<PreferencesStore> { error("No preferences provided") }

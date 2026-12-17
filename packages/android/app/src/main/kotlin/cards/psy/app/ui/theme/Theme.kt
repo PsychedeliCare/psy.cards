@@ -9,6 +9,7 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import cards.psy.app.data.EffectPhase
 import cards.psy.app.data.LegalStatus
 import kotlin.math.abs
 import kotlin.math.log10
@@ -51,11 +52,21 @@ object PsyColors {
         if (key in setOf("decrease", "dangerous", "serotoninsyndrome", "unknown")) Color.White else ink
 
     // Card surfaces (web styles/substance-card.css)
-    fun face(group: String) = lerp(ink2, group(group), 0.06f)
+    fun face(group: String, unreviewed: Boolean = false): Color {
+        val hue = if (unreviewed) desaturate(group(group), 0.36f) else group(group)
+        return lerp(ink2, hue, if (unreviewed) 0.045f else 0.06f)
+    }
+
     val tile = fg.copy(alpha = 0.045f)
     val tileEdge = fg.copy(alpha = 0.08f)
     val faceEdge = fg.copy(alpha = 0.13f)
     val inkSoft = fg.copy(alpha = 0.84f)
+
+    // Unreviewed extension tokens (web global.css --unreviewed-*)
+    val unreviewedAccent = Color(0xFFD5C625)
+    val unreviewedBg = unreviewedAccent.copy(alpha = 0.13f)
+    val unreviewedBorder = unreviewedAccent.copy(alpha = 0.48f)
+    val unreviewedFg = Color(0xFFEBE07C)
 
     fun dependence(level: Int) = when (level) {
         1 -> Color(0xFF4ADE80)
@@ -75,6 +86,13 @@ object PsyColors {
         LegalStatus.unknown -> Color(0xFFA1A1AA)
     }
 
+    fun phaseColor(phase: EffectPhase, hue: Color): Color = when (phase) {
+        EffectPhase.onset -> hue.copy(alpha = 0.62f)
+        EffectPhase.peak -> hue
+        EffectPhase.comedown -> hue.copy(alpha = 0.72f)
+        EffectPhase.after -> fgMute.copy(alpha = 0.45f)
+    }
+
     fun marginHue(ratio: Double) = (((log10(ratio) - 0.7) / 2.3).coerceIn(0.0, 1.0) * 130).toFloat()
 
     val emergency = Color(0xFFEF4444)
@@ -86,6 +104,16 @@ object PsyColors {
     val riskIconWell = Color(0xFFF97316).copy(alpha = 0.18f)
     val saveOn = Color(0xFF84CC16)
 }
+
+/** Mixes a colour toward its perceptual luminance grey (factor 0 = grey, 1 = original). */
+fun desaturate(color: Color, saturationFactor: Float): Color {
+    val luma = color.red * 0.299f + color.green * 0.587f + color.blue * 0.114f
+    val grey = Color(luma, luma, luma, color.alpha)
+    return lerp(grey, color, saturationFactor.coerceIn(0f, 1f))
+}
+
+/** Chemical formula formatting on card titles (`N2O` → `N₂O`). */
+fun formatSubstanceTitle(name: String): String = name.replace("N2O", "N₂O")
 
 /** CSS `hsl()` — hue in degrees, saturation and lightness 0–1. */
 fun hsl(hue: Float, saturation: Float, lightness: Float, alpha: Float = 1f): Color {
