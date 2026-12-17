@@ -16,6 +16,7 @@ import { getSubstanceStructure } from "../data/substances";
 import type { Locale } from "../i18n/locales";
 import { getUiMessages } from "../i18n/load-locale";
 import { t } from "../i18n/ui";
+import { isUnreviewed } from "../../../../packages/shared/lib/extension-types";
 
 interface Props {
   substanceKey: string;
@@ -36,6 +37,7 @@ const displayName = (drug?.pretty_name ?? getDisplayName(substanceKey, locale)).
 const classNote = getClassDescriptionText(substanceKey, locale);
 const groupLabel = column ? getGroupLabels(locale)[column.group] : undefined;
 const cardData = getCardData(substanceKey, locale);
+const unreviewed = isUnreviewed(cardData.review);
 
 const props = drug?.properties ?? {};
 const summary = props.summary ?? classNote;
@@ -61,6 +63,7 @@ const aliases = Array.from(
   class={`substance-card${column ? ` group-${column.group}` : ""}`}
   data-card-type="substance"
   data-substance-key={substanceKey}
+  data-unreviewed={unreviewed ? "true" : undefined}
 >
   <div class="psy-deck" data-psy-deck>
     <input type="radio" class="psy-deck__radio" name={`${uid}-side`} id={`${uid}-side-front`} value="front" checked aria-label={t(locale, ui, "card.faceDose")} />
@@ -75,7 +78,11 @@ const aliases = Array.from(
         {t(locale, ui, "card.faceSafety")}
       </label>
     </div>
-    <div class={`psy-card${column ? ` group-${column.group}` : ""}`} data-psy-card>
+    <div
+      class={`psy-card${column ? ` group-${column.group}` : ""}`}
+      data-psy-card
+      data-unreviewed={unreviewed ? "true" : undefined}
+    >
       <div class="psy-card__inner">
         <CardFront
           data={cardData}

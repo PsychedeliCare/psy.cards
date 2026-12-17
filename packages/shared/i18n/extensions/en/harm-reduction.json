@@ -1,0 +1,228 @@
+{
+  "x-mmc": {
+    "dose": "Weigh doses on a milligram scale. Oral dosing (50–150 mg) lasts longer and triggers less compulsive redosing than snorting (20–60 mg).",
+    "prepare": "Lab-test if possible: '3-MMC' is frequently substituted with 2-MMC, 3-CMC, or 4-CMC. Pre-portion a strict session limit and lock away the rest.",
+    "spacing": {
+      "value": "4–6 weeks",
+      "label": "Recovery",
+      "text": "Serotonergic cathinones deplete monoamines and trigger intense redosing cravings. Space sessions by at least a month and set a strict session cap beforehand."
+    },
+    "dependence": "Very strong urge to redose as effects fade quickly; binge sessions easily escalate to grams and psychological dependence.",
+    "risks": [
+      {
+        "icon": "repeat-bold",
+        "title": "Compulsive redosing",
+        "text": "Short duration triggers intense cravings. Multi-day binges sharply raise the risk of psychosis, exhaustion, and cardiovascular crisis."
+      },
+      {
+        "icon": "heartbeat-fill",
+        "title": "Heart & overheating",
+        "text": "Raises heart rate, blood pressure, and body temperature. Vasoconstriction can cause cold, blue extremities ('blue knees')."
+      },
+      {
+        "icon": "flask-fill",
+        "title": "Mis-sold analogues",
+        "text": "Samples sold as 3-MMC often contain 2-MMC or chlorinated cathinones (3-CMC/4-CMC) with suspected higher neurotoxicity."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Chest pain, racing or irregular heartbeat",
+        "High fever (>39 °C), heavy sweating, confusion",
+        "Seizures, extreme agitation, or paranoid psychosis"
+      ],
+      "actions": [
+        "Stop redosing; move to a cool, quiet place",
+        "Cool the body with wet cloths and sip water slowly",
+        "Call 112 immediately for chest pain, seizures, collapse, or high fever"
+      ]
+    },
+    "effects": [
+      { "icon": "lightning-fill", "label": "Stimulation" },
+      { "icon": "smiley-fill", "label": "Euphoria" },
+      { "icon": "heart-fill", "label": "Empathy" },
+      { "icon": "tooth-fill", "label": "Jaw clenching" }
+    ]
+  },
+  "amanita": {
+    "dose": "Potency varies up to 10× between caps; homogenize dried caps into a powder or tea and start low (1–3 g). Amanita pantherina is 3–5× stronger.",
+    "prepare": "Never eat raw: drying and acidic simmering converts neuroexcitatory ibotenic acid into muscimol. Avoid unregulated 'Amanita gummies'—many contain hidden synthetics.",
+    "spacing": {
+      "value": "1–2 weeks",
+      "label": "Reset",
+      "text": "Avoid frequent use: unpredictable potency and GABA-A tolerance can accumulate and disturb sleep."
+    },
+    "dependence": "Low compulsive potential, but frequent high-dose use may cause GABAergic rebound anxiety or sleep disruption.",
+    "risks": [
+      {
+        "icon": "skull-fill",
+        "title": "Deadly lookalikes & adulterants",
+        "text": "Never confuse with lethal Amanita phalloides (death cap). Commercial gummies have caused ICU admissions due to undisclosed 4-AcO-DMT, psilocybin, or other drugs."
+      },
+      {
+        "icon": "brain-fill",
+        "title": "Delirium & thought loops",
+        "text": "High doses or undecarboxylated ibotenic acid cause severe confusion, repetitive loops, involuntary muscle jerks, and risky sleepwalking-like behavior."
+      },
+      {
+        "icon": "wind-fill",
+        "title": "CNS depression",
+        "text": "Muscimol is a direct GABA-A agonist: mixing with alcohol, benzodiazepines, GHB, or opioids risks blackouts, vomiting while unconscious, and respiratory depression."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Severe confusion, delirium, or uncontrollable agitation",
+        "Involuntary muscle twitching or seizures (ibotenic acid)",
+        "Unresponsiveness, slow breathing, or vomiting while sedated"
+      ],
+      "actions": [
+        "Do not leave them alone; remove hazards and place in recovery position if sedated",
+        "Do not induce vomiting; keep airway clear",
+        "Call 112 for seizures, unresponsiveness, breathing trouble, or any uncertain wild mushroom"
+      ]
+    },
+    "effects": [
+      { "icon": "moon-fill", "label": "Sedation" },
+      { "icon": "cloud-fill", "label": "Dreamlike state" },
+      { "icon": "clock-countdown-fill", "label": "Time distortion" },
+      { "icon": "smiley-sad-fill", "label": "Nausea" }
+    ]
+  },
+  "synthetic-cannabinoids": {
+    "dose": "No safe standard dose exists: modern SCRAs are active in micrograms and sprayed herb has unpredictable 'hotspots'. If used at all, take one tiny puff and wait 15+ minutes.",
+    "prepare": "Low-THC/CBD flower and cheap 'THC vapes' (PTC / Buddha Blue) are common adulteration vectors. Use drug checking when available and never use alone.",
+    "marginNote": "Narrow margin — sudden fatal overdoses reported",
+    "spacing": {
+      "value": "Avoid daily",
+      "label": "Dependence",
+      "text": "CB1 downregulation occurs rapidly; daily use quickly leads to intense cravings and severe physical withdrawal."
+    },
+    "dependence": "Rapid tolerance and physical dependence; abrupt cessation after heavy use can trigger severe withdrawal (vomiting, tremors, panic, seizures).",
+    "risks": [
+      {
+        "icon": "lightning-fill",
+        "title": "Seizures & psychosis",
+        "text": "Unlike natural cannabis, full CB1 agonists frequently cause generalized seizures, extreme agitation, catatonia, and acute psychosis."
+      },
+      {
+        "icon": "heartbeat-fill",
+        "title": "Heart & organ failure",
+        "text": "Linked to severe tachycardia, arrhythmias, heart attack, stroke, and acute kidney injury—even in young healthy people."
+      },
+      {
+        "icon": "wind-fill",
+        "title": "Sudden collapse & apnea",
+        "text": "High-potency analogues (e.g. MDMB-4en-PINACA) can cause abrupt loss of consciousness and fatal respiratory depression."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Seizures, extreme panic, or violent confusion/psychosis",
+        "Unresponsiveness, slowed breathing, or bluish lips",
+        "Severe chest pain, racing/irregular pulse, or repeated vomiting"
+      ],
+      "actions": [
+        "Call 112 immediately—synthetic cannabinoid overdoses can turn fatal rapidly",
+        "Place in recovery position if unconscious; protect head during seizures (do not restrain)",
+        "Keep the environment calm and dim; tell medics a synthetic cannabinoid is suspected"
+      ]
+    },
+    "effects": [
+      { "icon": "smiley-nervous-fill", "label": "Intense anxiety" },
+      { "icon": "cloud-fill", "label": "Heavy sedation" },
+      { "icon": "clock-countdown-fill", "label": "Time distortion" },
+      { "icon": "heartbeat-fill", "label": "Rapid heart rate" }
+    ]
+  },
+  "kratom": {
+    "dose": "Weigh plain dried leaf: 2–3 g is stimulating, 3–5 g is balanced, and 5 g+ is sedating. Avoid concentrated 7-OH tablets and shots—they act like potent addictive opioids.",
+    "prepare": "Stay hydrated and start low with new batches. Kratom strongly inhibits CYP2D6 and CYP3A4 enzymes—check prescription medications before combining.",
+    "spacing": {
+      "value": "2–3 days",
+      "label": "Avoid daily use",
+      "text": "Daily use builds opioid tolerance within weeks and causes flu-like withdrawal, anxiety, and insomnia upon stopping."
+    },
+    "dependence": "Regular daily use leads to opioid-type physical dependence and withdrawal; concentrated 7-OH extracts escalate dependence rapidly.",
+    "risks": [
+      {
+        "icon": "repeat-bold",
+        "title": "Dependence & 7-OH extracts",
+        "text": "Daily plain leaf causes opioid withdrawal; isolated 7-hydroxymitragynine (7-OH) products carry far steeper addiction and overdose risk."
+      },
+      {
+        "icon": "pill-fill",
+        "title": "CYP enzyme interactions",
+        "text": "Inhibits CYP2D6 and CYP3A4, which can dangerously raise blood levels of opioids, benzodiazepines, antidepressants, and tramadol."
+      },
+      {
+        "icon": "warning-fill",
+        "title": "Polydrug & rare organ toxicity",
+        "text": "Most kratom-associated deaths involve mixing with opioids, benzodiazepines, or alcohol. Rare cholestatic liver injury and seizures at high doses are reported."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Severe nausea, vomiting, dizziness, or shaky vision ('the wobbles')",
+        "Extreme drowsiness, slurred speech, or slow breathing (especially if mixed or 7-OH)",
+        "Seizures, rapid heartbeat, or severe agitation"
+      ],
+      "actions": [
+        "Stop taking more; rest on your side and hydrate slowly",
+        "Give naloxone if unresponsive or breathing slowly—it reverses μ-opioid respiratory depression",
+        "Call 112 for slow breathing, unresponsiveness, seizures, or polydrug ingestion"
+      ]
+    },
+    "effects": [
+      { "icon": "lightning-fill", "label": "Mild stimulation" },
+      { "icon": "bandaids-fill", "label": "Pain relief" },
+      { "icon": "moon-fill", "label": "Sedation" },
+      { "icon": "smiley-sad-fill", "label": "Nausea" }
+    ]
+  },
+  "poppers": {
+    "dose": "Take 1–2 short sniffs seated or lying down, and breathe fresh air between hits. Never swallow poppers—even a single sip can cause fatal methemoglobinemia.",
+    "prepare": "NEVER combine with erectile dysfunction drugs (sildenafil/Viagra, tadalafil/Cialis)—the blood-pressure crash can be fatal. Avoid isopropyl nitrite (linked to retinal damage).",
+    "spacing": {
+      "value": "Pause hits",
+      "label": "Oxygenation",
+      "text": "Space inhalations and breathe fresh air between hits to limit headaches, fainting, and methemoglobin buildup."
+    },
+    "dependence": "No physical dependence, though frequent repeated use during a session raises risks of headaches, fainting, and methemoglobinemia.",
+    "risks": [
+      {
+        "icon": "prohibit-fill",
+        "title": "Fatal with Viagra / Cialis",
+        "text": "Combining with PDE5 inhibitors (sildenafil, tadalafil, vardenafil) or nitrate heart medications causes catastrophic, refractory blood-pressure collapse."
+      },
+      {
+        "icon": "skull-fill",
+        "title": "Swallowing & methemoglobinemia",
+        "text": "Drinking the liquid—or heavy prolonged huffing—oxidizes hemoglobin so blood cannot carry oxygen (blue lips/grey skin). Fatal without emergency methylene blue."
+      },
+      {
+        "icon": "eye-slash-fill",
+        "title": "Vision loss & burns",
+        "text": "Isopropyl nitrite is strongly linked to 'poppers maculopathy' (central blind spot). Liquid causes chemical burns on skin/lips and is highly flammable."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Bluish/grey lips, fingernails, or skin that does not improve with breathing (methemoglobinemia)",
+        "Severe dizziness, fainting, chest pain, or collapse (blood-pressure crash)",
+        "Accidental ingestion of any amount, or sudden central blurred/yellow vision"
+      ],
+      "actions": [
+        "Lay the person flat with legs raised if fainting; move to fresh air",
+        "Call 112 immediately for blue/grey skin, chest pain, collapse, or ANY swallowing (antidote: IV methylene blue)",
+        "Do not induce vomiting if swallowed; rinse skin burns thoroughly with water"
+      ]
+    },
+    "effects": [
+      { "icon": "heartbeat-fill", "label": "Head rush" },
+      { "icon": "sun-fill", "label": "Warmth & flushing" },
+      { "icon": "smiley-fill", "label": "Brief euphoria" },
+      { "icon": "cloud-fill", "label": "Dizziness" }
+    ]
+  }
+}

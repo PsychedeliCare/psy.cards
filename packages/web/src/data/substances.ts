@@ -1,4 +1,5 @@
 import substancesData from "../../../../packages/shared/data/substances.json";
+import { getExtensionSubstances } from "./extensions";
 
 export type SubstanceStructure = {
   smiles: string;
@@ -9,10 +10,23 @@ export type SubstanceStructure = {
 
 type SubstancesMap = Record<string, SubstanceStructure>;
 
-const substances = substancesData as SubstancesMap;
+const substances: SubstancesMap = { ...(substancesData as SubstancesMap) };
+for (const ext of getExtensionSubstances()) {
+  if (ext.structure) {
+    substances[ext.key] = {
+      smiles: ext.structure.smiles,
+      compound: ext.structure.compound,
+      ...(ext.structure.representative ? { representative: true } : {}),
+    };
+  }
+}
 
 export const SMILES_DRAWER_DOI =
   "https://pubs.acs.org/doi/10.1021/acs.jcim.7b00425";
+
+export function getAllSubstanceStructures(): SubstancesMap {
+  return substances;
+}
 
 export function getSubstanceStructure(
   key: string

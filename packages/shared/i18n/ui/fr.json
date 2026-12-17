@@ -51,7 +51,10 @@
     "viewSwitchAria": "Basculer entre substances et combinaisons",
     "viewList": "Liste",
     "viewWheel": "Roue",
-    "browseSwitchAria": "Basculer entre la roue et la liste"
+    "browseSwitchAria": "Basculer entre la roue et la liste",
+    "tabUnreviewed": "Non révisés",
+    "unreviewedToggleTitle": "Afficher ou masquer les substances en attente de révision par des pairs",
+    "unreviewedToggleAria": "Afficher les substances non révisées"
   },
   "footer": {
     "projectBy": "Un projet de",
@@ -95,6 +98,9 @@
     "medication": "Médicaments",
     "medicationTitle": "Afficher les IMAO et les ISRS",
     "medicationAriaLabel": "Afficher les médicaments",
+    "unreviewed": "Non révisés",
+    "unreviewedTitle": "Afficher ou masquer les substances en attente de révision par des pairs",
+    "unreviewedAriaLabel": "Afficher les substances non révisées",
     "highlightOnHover": "Surligner au survol",
     "highlightTitle": "Activer l'effet de surbrillance au survol",
     "showGroup": "Afficher {group}",
@@ -384,6 +390,26 @@
     "prompt": "Choisis ton pays pour voir la loi, le numéro d'urgence et l'aide locale.",
     "hint": "Définit le numéro d'urgence, le statut légal et les services locaux affichés sur les cartes.",
     "privacy": "Enregistré uniquement sur cet appareil.",
-    "noData": "Pas encore de données pour ce pays."
+    "noData": "Pas encore de données pour ce pays.",
+    "noSubstanceData": "Le statut légal de cette substance en/au {country} n'est pas encore renseigné."
+  },
+  "review": {
+    "badgeShort": "Non révisé",
+    "bannerTitle": "Pas encore évalué par des pairs",
+    "bannerBody": "Cette fiche complète TripSit avec d'autres sources et n'a pas encore été évaluée par des pairs. Vérifiez les doses et risques séparément.",
+    "comboBannerBody": "Cette interaction complète TripSit et n'a pas encore été évaluée par des pairs. Renseignez-vous soigneusement avant de combiner.",
+    "legendLabel": "Pas encore évalué par des pairs",
+    "legendDefinition": "Les cases désaturées en pointillés complètent TripSit (nouvelles substances ou notes) et attendent une évaluation par des pairs.",
+    "extensionContributeNote": "Cette entrée est une extension psy.cards au-delà de TripSit, en attente de révision par des pairs.",
+    "printStamp": "Brouillon · Non révisé",
+    "statusUnreviewed": "Non révisé",
+    "statusInReview": "En cours de révision",
+    "statusPeerReviewed": "Évalué par des pairs",
+    "originTripsit": "Base TripSit",
+    "originExtension": "Extension psy.cards",
+    "provenanceTitle": "Source et révision",
+    "originLabel": "Origine",
+    "statusLabel": "Statut de vérification",
+    "lastUpdatedLabel": "Dernière mise à jour"
   }
 }

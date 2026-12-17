@@ -1,0 +1,228 @@
+{
+  "x-mmc": {
+    "dose": "Dosen mit einer Milligrammwaage abwiegen. Orale Einnahme (50–150 mg) wirkt länger und löst weniger zwanghaftes Nachlegen aus als Ziehen (20–60 mg).",
+    "prepare": "Wenn möglich im Labor testen lassen: Als „3-MMC“ verkauftes Pulver enthält oft 2-MMC, 3-CMC oder 4-CMC. Vorab ein festes Session-Limit abfüllen und den Rest wegschließen.",
+    "spacing": {
+      "value": "4–6 Wo.",
+      "label": "Erholung",
+      "text": "Serotonerge Cathinone erschöpfen Monoamine und lösen starken Nachlegedrang aus. Mindestens einen Monat Pause einhalten und vorab ein Limit festlegen."
+    },
+    "dependence": "Sehr starker Nachlegedrang beim raschen Abklingen; Sessions eskalieren leicht in den Grammbereich und zu psychischer Abhängigkeit.",
+    "risks": [
+      {
+        "icon": "repeat-bold",
+        "title": "Zwanghaftes Nachlegen",
+        "text": "Die kurze Wirkdauer erzeugt starkes Craving. Mehrtägige Sessions erhöhen das Risiko für Psychosen, Erschöpfung und Herz-Kreislauf-Krisen deutlich."
+      },
+      {
+        "icon": "heartbeat-fill",
+        "title": "Herz & Überhitzung",
+        "text": "Erhöht Puls, Blutdruck und Körpertemperatur. Starke Gefäßverengung kann kalte, bläuliche Gliedmaßen verursachen."
+      },
+      {
+        "icon": "flask-fill",
+        "title": "Falsch deklarierte Analoga",
+        "text": "Als 3-MMC verkaufte Proben enthalten häufig 2-MMC oder chlorierte Cathinone (3-CMC/4-CMC) mit vermutet höherer Neurotoxizität."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Brustschmerzen, rasender oder unregelmäßiger Puls",
+        "Hohes Fieber (>39 °C), starkes Schwitzen, Verwirrtheit",
+        "Krampfanfälle, extreme Unruhe oder paranoide Psychose"
+      ],
+      "actions": [
+        "Sofort aufhören nachzulegen; an einen kühlen, ruhigen Ort gehen",
+        "Körper mit feuchten Tüchern kühlen und langsam Wasser schluckweise trinken",
+        "Bei Brustschmerzen, Krampfanfällen, Kollaps oder hohem Fieber sofort 112 rufen"
+      ]
+    },
+    "effects": [
+      { "icon": "lightning-fill", "label": "Stimulation" },
+      { "icon": "smiley-fill", "label": "Euphorie" },
+      { "icon": "heart-fill", "label": "Empathie" },
+      { "icon": "tooth-fill", "label": "Kiefermahlen" }
+    ]
+  },
+  "amanita": {
+    "dose": "Die Wirkstoffstärke schwankt bis zum 10-Fachen pro Hut: getrocknete Hüte zu Pulver oder Tee homogenisieren und niedrig starten (1–3 g). Amanita pantherina ist 3–5× stärker.",
+    "prepare": "Niemals roh essen: Trocknen und saures Köcheln wandeln neuroexzitatorische Ibotensäure in Muscimol um. Unregulierte „Amanita-Gummies“ meiden — viele enthalten versteckte Synthetika.",
+    "spacing": {
+      "value": "1–2 Wo.",
+      "label": "Pause",
+      "text": "Häufigen Konsum vermeiden: unberechenbare Potenz und GABA-A-Toleranz können sich aufsummieren und den Schlaf stören."
+    },
+    "dependence": "Geringes zwanghaftes Suchtpotenzial, aber häufiger Hochdosiskonsum kann GABAerge Rebound-Angst oder Schlafstörungen auslösen.",
+    "risks": [
+      {
+        "icon": "skull-fill",
+        "title": "Tödliche Verwechslung & Streckmittel",
+        "text": "Niemals mit dem tödlichen Grünen Knollenblätterpilz (Amanita phalloides) verwechseln. Kommerzielle Gummies führten durch verstecktes 4-AcO-DMT oder Psilocybin zu Intensivaufenthalten."
+      },
+      {
+        "icon": "brain-fill",
+        "title": "Delir & Gedankenschleifen",
+        "text": "Hohe Dosen oder nicht decarboxylierte Ibotensäure verursachen starke Verwirrtheit, Endlosschleifen, Muskelzuckungen und riskantes Schlafwandeln."
+      },
+      {
+        "icon": "wind-fill",
+        "title": "ZNS-Dämpfung",
+        "text": "Muscimol ist ein direkter GABA-A-Agonist: Mischen mit Alkohol, Benzodiazepinen, GHB oder Opioiden riskiert Blackouts, Erbrechen im Schlaf und Atemdepression."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Starke Verwirrtheit, Delir oder unkontrollierbare Unruhe",
+        "Unwillkürliche Muskelzuckungen oder Krampfanfälle (Ibotensäure)",
+        "Bewusstlosigkeit, langsame Atmung oder Erbrechen bei Sedierung"
+      ],
+      "actions": [
+        "Person nicht allein lassen; Gefahren entfernen und bei Sedierung in stabile Seitenlage bringen",
+        "Kein Erbrechen auslösen; Atemwege freihalten",
+        "Bei Krampfanfällen, Bewusstlosigkeit, Atemproblemen oder unsicherer Pilzart sofort 112 rufen"
+      ]
+    },
+    "effects": [
+      { "icon": "moon-fill", "label": "Sedierung" },
+      { "icon": "cloud-fill", "label": "Traumhafter Zustand" },
+      { "icon": "clock-countdown-fill", "label": "Zeitverzerrung" },
+      { "icon": "smiley-sad-fill", "label": "Übelkeit" }
+    ]
+  },
+  "synthetic-cannabinoids": {
+    "dose": "Es gibt keine sichere Standarddosis: Moderne SCRAs wirken im Mikrogrammbereich und besprühte Kräuter haben unberechenbare „Hotspots“. Wenn überhaupt, nur einen winzigen Zug nehmen und 15+ Min. warten.",
+    "prepare": "CBD-/Nutzhanfblüten und billige „THC-Vapes“ (PTC / Buddha Blue) sind häufig mit SCRAs besprüht. Wenn möglich Drug-Checking nutzen und niemals allein konsumieren.",
+    "marginNote": "Sehr enge Sicherheitsbreite — plötzliche tödliche Überdosierungen dokumentiert",
+    "spacing": {
+      "value": "Nicht täglich",
+      "label": "Abhängigkeit",
+      "text": "CB1-Downregulation setzt rasch ein; täglicher Konsum führt schnell zu starkem Craving und schwerem körperlichem Entzug."
+    },
+    "dependence": "Rasche Toleranz und körperliche Abhängigkeit; abruptes Absetzen nach starkem Konsum kann schwere Entzugssymptome auslösen (Erbrechen, Zittern, Panik, Krampfanfälle).",
+    "risks": [
+      {
+        "icon": "lightning-fill",
+        "title": "Krampfanfälle & Psychosen",
+        "text": "Anders als natürliches Cannabis verursachen volle CB1-Agonisten häufig generalisierte Krampfanfälle, extreme Unruhe, Katatonie und akute Psychosen."
+      },
+      {
+        "icon": "heartbeat-fill",
+        "title": "Herz- & Organschäden",
+        "text": "Verknüpft mit schwerer Tachykardie, Rhythmusstörungen, Herzinfarkt, Schlaganfall und akutem Nierenversagen — selbst bei jungen, gesunden Menschen."
+      },
+      {
+        "icon": "wind-fill",
+        "title": "Plötzlicher Kollaps & Atemstillstand",
+        "text": "Hochpotente Analoga (z. B. MDMB-4en-PINACA) können abrupten Bewusstseinsverlust und tödliche Atemdepression auslösen."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Krampfanfälle, extreme Panik oder heftige Verwirrtheit/Psychose",
+        "Bewusstlosigkeit, verlangsamte Atmung oder bläuliche Lippen",
+        "Starke Brustschmerzen, rasender/unregelmäßiger Puls oder anhaltendes Erbrechen"
+      ],
+      "actions": [
+        "Sofort 112 rufen — Überdosierungen mit synthetischen Cannabinoiden können rasch lebensbedrohlich werden",
+        "Bei Bewusstlosigkeit stabile Seitenlage; bei Krampfanfall Kopf schützen (nicht festhalten)",
+        "Umgebung ruhig und abgedunkelt halten; Rettungskräften Verdacht auf synthetische Cannabinoide nennen"
+      ]
+    },
+    "effects": [
+      { "icon": "smiley-nervous-fill", "label": "Starke Angst" },
+      { "icon": "cloud-fill", "label": "Starke Sedierung" },
+      { "icon": "clock-countdown-fill", "label": "Zeitverzerrung" },
+      { "icon": "heartbeat-fill", "label": "Herzrasen" }
+    ]
+  },
+  "kratom": {
+    "dose": "Reines getrocknetes Blattpulver abwiegen: 2–3 g wirken anregend, 3–5 g ausgewogen, ab 5 g sedierend. Konzentrierte 7-OH-Tabletten und -Shots meiden — sie wirken wie potente, stark süchtig machende Opioide.",
+    "prepare": "Ausreichend trinken und bei neuen Chargen niedrig starten. Kratom hemmt CYP2D6 und CYP3A4 stark — Wechselwirkungen mit Medikamenten vorher prüfen.",
+    "spacing": {
+      "value": "2–3 Tage",
+      "label": "Nicht täglich",
+      "text": "Täglicher Konsum baut innerhalb von Wochen Opioidtoleranz auf und verursacht beim Absetzen grippeähnlichen Entzug, Angst und Schlaflosigkeit."
+    },
+    "dependence": "Regelmäßiger täglicher Konsum führt zu opioidartiger körperlicher Abhängigkeit und Entzug; konzentrierte 7-OH-Extrakte beschleunigen die Abhängigkeit stark.",
+    "risks": [
+      {
+        "icon": "repeat-bold",
+        "title": "Abhängigkeit & 7-OH-Extrakte",
+        "text": "Tägliches Blattpulver verursacht Opioidentzug; isolierte 7-Hydroxymitragynin-Produkte (7-OH) bergen ein deutlich höheres Sucht- und Überdosisrisiko."
+      },
+      {
+        "icon": "pill-fill",
+        "title": "CYP-Enzym-Wechselwirkungen",
+        "text": "Hemmt CYP2D6 und CYP3A4, wodurch Blutspiegel von Opioiden, Benzodiazepinen, Antidepressiva und Tramadol gefährlich ansteigen können."
+      },
+      {
+        "icon": "warning-fill",
+        "title": "Mischkonsum & seltene Organtoxizität",
+        "text": "Die meisten Todesfälle im Zusammenhang mit Kratom betreffen Mischkonsum mit Opioiden, Benzodiazepinen oder Alkohol. Selten wurden Leberschäden und Krampfanfälle bei hohen Dosen berichtet."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Starke Übelkeit, Erbrechen, Schwindel oder Augenzittern („Wobbles“)",
+        "Extreme Schläfrigkeit, verwaschene Sprache oder langsame Atmung (v. a. bei Mischkonsum oder 7-OH)",
+        "Krampfanfälle, schneller Puls oder starke Unruhe"
+      ],
+      "actions": [
+        "Nichts weiter einnehmen; seitlich hinlegen und langsam Wasser trinken",
+        "Bei Bewusstlosigkeit oder langsamer Atmung Naloxon geben — es hebt μ-Opioid-Atemdepression auf",
+        "Bei langsamer Atmung, Bewusstlosigkeit, Krampfanfällen oder Mischkonsum 112 rufen"
+      ]
+    },
+    "effects": [
+      { "icon": "lightning-fill", "label": "Leichte Stimulation" },
+      { "icon": "bandaids-fill", "label": "Schmerzlinderung" },
+      { "icon": "moon-fill", "label": "Sedierung" },
+      { "icon": "smiley-sad-fill", "label": "Übelkeit" }
+    ]
+  },
+  "poppers": {
+    "dose": "1–2 kurze Züge im Sitzen oder Liegen nehmen und dazwischen frische Luft atmen. Poppers niemals schlucken — schon ein einzelner Schluck kann eine tödliche Methämoglobinämie auslösen.",
+    "prepare": "NIEMALS mit Potenzmitteln (Sildenafil/Viagra, Tadalafil/Cialis) kombinieren — der Blutdruckabfall kann tödlich sein. Isopropylnitrit meiden (Risiko für Netzhautschäden).",
+    "spacing": {
+      "value": "Pausen",
+      "label": "Sauerstoff",
+      "text": "Zwischen den Zügen pausieren und frische Luft atmen, um Kopfschmerzen, Ohnmacht und Methämoglobin-Bildung zu begrenzen."
+    },
+    "dependence": "Keine körperliche Abhängigkeit, doch häufiges Nachlegen in einer Session erhöht das Risiko für Kopfschmerzen, Ohnmacht und Methämoglobinämie.",
+    "risks": [
+      {
+        "icon": "prohibit-fill",
+        "title": "Tödlich mit Viagra / Cialis",
+        "text": "Kombination mit PDE5-Hemmern (Sildenafil, Tadalafil, Vardenafil) oder Nitrat-Herzmedikamenten verursacht einen lebensgefährlichen Blutdruckkollaps."
+      },
+      {
+        "icon": "skull-fill",
+        "title": "Verschlucken & Methämoglobinämie",
+        "text": "Trinken der Flüssigkeit — oder starkes anhaltendes Inhalieren — oxidiert Hämoglobin, sodass Blut keinen Sauerstoff mehr transportiert (blaue Lippen/graue Haut). Ohne Notfall-Methylenblau tödlich."
+      },
+      {
+        "icon": "eye-slash-fill",
+        "title": "Sehverlust & Verätzungen",
+        "text": "Isopropylnitrit ist stark mit der „Poppers-Makulopathie“ (zentraler Gesichtsfeldausfall) verknüpft. Flüssigkeit verätzt Haut/Lippen und ist leicht entzündlich."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Bläuliche/graue Lippen, Fingernägel oder Haut, die sich durch Atmen nicht bessern (Methämoglobinämie)",
+        "Starker Schwindel, Ohnmacht, Brustschmerzen oder Kreislaufkollaps",
+        "Versehentliches Schlucken jeglicher Menge oder plötzlicher zentraler Sehverlust/Gelbfleck"
+      ],
+      "actions": [
+        "Person bei Schwäche flach hinlegen, Beine hochlagern und an frische Luft bringen",
+        "Bei blaugrauer Haut, Brustschmerzen, Kollaps oder JEDEM Verschlucken sofort 112 rufen (Antidot: Methylenblau i.v.)",
+        "Nach Verschlucken kein Erbrechen auslösen; Hautverätzungen gründlich mit Wasser spülen"
+      ]
+    },
+    "effects": [
+      { "icon": "heartbeat-fill", "label": "Kopfrausch" },
+      { "icon": "sun-fill", "label": "Wärme & Erröten" },
+      { "icon": "smiley-fill", "label": "Kurze Euphorie" },
+      { "icon": "cloud-fill", "label": "Schwindel" }
+    ]
+  }
+}

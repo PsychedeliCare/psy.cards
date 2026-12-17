@@ -1,11 +1,16 @@
 import Fuse from "fuse.js";
 import extendedCombosData from "../../../../packages/shared/data/combos-extended.json";
-import drugsData from "../../../../drugs/drugs.json";
+import {
+  isUnreviewed,
+  type ReviewMeta,
+} from "../../../../packages/shared/lib/extension-types";
 import { openModalFromHref } from "./combo-modal.ts";
 import { lockPageScroll, unlockPageScroll } from "./scroll-lock.ts";
 import { getPageI18n, getUiString } from "../i18n/client";
 import type { GroupName } from "../data/config";
 import { getInteraction } from "../data/combos";
+import { getMergedDrugsMap } from "../data/drugs";
+import { getSubstanceReviewMeta } from "../data/extensions";
 import { pairSlug } from "../data/slug";
 
 type PageColumn = {
@@ -13,6 +18,7 @@ type PageColumn = {
   label: string;
   slug: string;
   group: GroupName;
+  review?: ReviewMeta;
 };
 
 function getPageColumns(): PageColumn[] {
@@ -111,6 +117,7 @@ type SearchItem = {
   group?: GroupName;
   pairKeys?: [string, string];
   featured?: boolean;
+  unreviewed?: boolean;
 };
 
 type SearchResult = {
@@ -271,9 +278,10 @@ type PairMeta = {
   href: string;
   statusKey: string;
   keys: [string, string];
+  unreviewed: boolean;
 };
 
-const drugs = drugsData as Record<string, DrugRecord>;
+const drugs = getMergedDrugsMap() as unknown as Record<string, DrugRecord>;
 const extendedCombos = extendedCombosData as ExtendedCombosData;
 
 const DRUG_KEY_ALIASES: Record<string, string> = {
@@ -408,6 +416,7 @@ function buildPairMeta(): Map<string, PairMeta> {
         href: `${comboRoute}?combo=${encodeURIComponent(slug)}`,
         statusKey: interaction.definition.statusKey,
         keys: [routeKeyA, routeKeyB],
+        unreviewed: isUnreviewed(interaction.review),
       });
     }
   }
@@ -458,6 +467,7 @@ function buildSearchItems(): SearchItem[] {
           statusKey: meta.statusKey,
           pairKeys: meta.keys,
           featured: FEATURED_COMBO_NAMES.has(normalizedLabel),
+          unreviewed: meta.unreviewed,
         });
       }
     }
@@ -516,6 +526,7 @@ function buildSearchItems(): SearchItem[] {
         ...aliases,
       ]),
       group: column.group,
+      unreviewed: isUnreviewed(column.review ?? getSubstanceReviewMeta(column.key)),
     };
   });
 
@@ -541,6 +552,7 @@ function buildSearchItems(): SearchItem[] {
       statusKey: meta.statusKey,
       pairKeys: meta.keys,
       featured: false,
+      unreviewed: meta.unreviewed,
     });
   }
 
@@ -770,6 +782,9 @@ export function initSearchPalette(): void {
       link.className = getResultClass(item);
       link.href = item.href;
       link.dataset.searchResult = String(index);
+      if (item.unreviewed) {
+        link.dataset.unreviewed = "true";
+      }
       if (item.kind === "substance") {
         link.dataset.substance = item.href;
       } else {
@@ -793,6 +808,13 @@ export function initSearchPalette(): void {
       name.className = "search-palette__result-name";
       name.textContent = getDisplayTitle(result);
       titleRow.appendChild(name);
+
+      if (item.unreviewed) {
+        const badge = document.createElement("span");
+        badge.className = "search-review-badge";
+        badge.textContent = getUiString("review.badgeShort", "Not peer-reviewed");
+        titleRow.appendChild(badge);
+      }
 
       if (matchedTerm) {
         const match = document.createElement("span");

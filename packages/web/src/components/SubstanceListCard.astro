@@ -8,6 +8,7 @@ import type { Locale } from "../i18n/locales";
 import { localePath } from "../i18n/locales";
 import { getUiMessages } from "../i18n/load-locale";
 import { t } from "../i18n/ui";
+import { isUnreviewed } from "../../../../packages/shared/lib/extension-types";
 
 interface Props {
   column: Column;
@@ -34,6 +35,7 @@ const aliases = Array.from(
 ).slice(0, 3);
 const href = localePath(locale, `/${column.slug}`);
 const hasStructure = Boolean(getSubstanceStructure(column.key));
+const unreviewed = isUnreviewed(column.review);
 
 function firstDurationValue(
   d: Record<string, unknown> | undefined
@@ -70,6 +72,7 @@ const commonDose = oralDose?.Common ?? oralDose?.common;
   data-substance-key={column.key}
   data-slug={column.slug}
   data-group={column.group}
+  data-unreviewed={unreviewed ? "true" : undefined}
 >
   <div class="list-card-shell">
     {hasStructure && <MoleculeFigure substanceKey={column.key} />}
@@ -82,7 +85,12 @@ const commonDose = oralDose?.Common ?? oralDose?.common;
     >
       <div class="list-card-body">
         <div class="list-card-title">
-          <h2 class="list-card-name">{displayName}</h2>
+          <div class="list-card-title-row">
+            <h2 class="list-card-name">{displayName}</h2>
+            {unreviewed && (
+              <span class="review-badge">{t(locale, ui, "review.badgeShort")}</span>
+            )}
+          </div>
           {
             aliases.length > 0 && (
               <ul class="list-card-tags">

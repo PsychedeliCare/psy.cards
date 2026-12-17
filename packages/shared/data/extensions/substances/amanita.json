@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "key": "amanita",
+  "slug": "amanita",
+  "mode": "add",
+  "label": "Amanita",
+  "group": "depressant",
+  "isClass": true,
+  "upstreamAliases": ["amanita-muscaria", "muscimol", "ibotenic-acid"],
+  "structure": {
+    "smiles": "C1=C(ONC1=O)CN",
+    "compound": "Muscimol",
+    "representative": false
+  },
+  "classDescription": "Amanita covers isoxazole mushrooms (Amanita muscaria, A. pantherina) whose primary active compound, muscimol, is a potent GABA-A agonist—pharmacologically distinct from psilocybin mushrooms.",
+  "drug": {
+    "name": "amanita",
+    "pretty_name": "Amanita",
+    "aliases": [
+      "Amanita muscaria",
+      "Fly agaric",
+      "Amanita pantherina",
+      "Muscimol",
+      "Ibotenic acid",
+      "Panther cap",
+      "Amanita gummies"
+    ],
+    "categories": ["depressant", "deliriant"],
+    "formatted_dose": {
+      "Oral": {
+        "Threshold": "0.5-1 g",
+        "Light": "1-5 g",
+        "Common": "5-10 g",
+        "Strong": "10-20 g",
+        "Heavy": "20-30 g+"
+      }
+    },
+    "dose_note": "Dried Amanita muscaria caps (oral). Potency varies up to 10-fold between caps; Amanita pantherina is 3–5× more potent with higher delirium and seizure risk. Isolated muscimol reference: 5–15 mg. Commercial 'Amanita gummies' are frequently mislabeled or adulterated with undisclosed synthetics.",
+    "formatted_onset": {
+      "_unit": "minutes",
+      "Oral": "30-120"
+    },
+    "formatted_duration": {
+      "_unit": "hours",
+      "Oral": "4-10"
+    },
+    "formatted_aftereffects": {
+      "_unit": "hours",
+      "value": "6-24"
+    },
+    "formatted_effects": [
+      "Sedation",
+      "Dreamlike state",
+      "Time distortion",
+      "Ataxia",
+      "Nausea",
+      "Muscle twitching",
+      "Confusion"
+    ],
+    "properties": {
+      "summary": "A GABAergic mushroom (Amanita muscaria and the far more potent A. pantherina) containing muscimol (a selective orthosteric GABA-A agonist) and ibotenic acid (an NMDA/glutamate receptor agonist). Unlike psilocybin mushrooms, it acts as a sedative-hypnotic and atypical dreamlike oneirogen rather than a serotonergic psychedelic. Raw mushrooms contain high ibotenic acid causing severe nausea, twitching, delirium, and seizures.",
+      "after-effects": "6–24 hours (grogginess, sedation, vivid dreams)",
+      "avoid": "Alcohol, Benzodiazepines, GHB/GBL, Opioids, Tramadol, Ketamine, MXE, DXM, Cocaine, Synthetic Cannabinoids",
+      "warning": "Never confuse with deadly Amanita phalloides (death cap). Never eat raw; unregulated commercial 'Amanita gummies' have caused ICU poisonings due to undisclosed adulterants.",
+      "test-kits": "Standard reagent kits cannot verify wild mushroom species or detect adulterants in gummies; rely on mycological identification and lab testing."
+    }
+  },
+  "harmReduction": {
+    "primaryRoute": "Oral",
+    "margin": null,
+    "dependence": {
+      "level": 1,
+      "editorial": true
+    },
+    "spacing": {},
+    "sourceIds": ["michelot2003", "johnston2014", "cdc2024_amanita"]
+  },
+  "sources": [
+    { "id": "michelot2003", "author": "Michelot D, Melendez-Howell LM", "title": "Amanita muscaria: chemistry, biology, toxicology, and ethnomycology" },
+    { "id": "johnston2014", "author": "Johnston GAR", "title": "Muscimol as an ionotropic GABA receptor agonist" },
+    { "id": "cdc2024_amanita", "author": "Michienzi A et al.", "title": "Notes from the Field: Schedule I Substances Identified in Nootropic Gummies Containing Amanita muscaria or Other Mushrooms — Charlottesville, Virginia, 2023–2024" }
+  ],
+  "review": {
+    "origin": "extension",
+    "peerReviewed": false,
+    "verificationStatus": "unreviewed",
+    "lastUpdated": "2026-12-17",
+    "authoredBy": "psy.cards research synthesis",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Awaiting clinical and harm-reduction peer review."
+  }
+}

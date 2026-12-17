@@ -1,0 +1,58 @@
+---
+import { Icon } from "@twodft/astro-icon/components";
+import type { Locale } from "../i18n/locales";
+import { getUiMessages } from "../i18n/load-locale";
+import { t } from "../i18n/ui";
+
+type VerificationStatus = "unreviewed" | "in-review" | "peer-reviewed";
+
+interface Props {
+  locale?: Locale;
+  variant?: "card" | "compact" | "combo";
+  verificationStatus?: VerificationStatus;
+  lastUpdated?: string | null;
+}
+
+const {
+  locale = "en",
+  variant = "card",
+  verificationStatus = "unreviewed",
+  lastUpdated = null,
+} = Astro.props;
+
+const ui = getUiMessages(locale);
+const title = t(locale, ui, "review.bannerTitle");
+const body =
+  variant === "combo"
+    ? t(locale, ui, "review.comboBannerBody")
+    : t(locale, ui, "review.bannerBody");
+
+const statusKey =
+  verificationStatus === "in-review"
+    ? "review.statusInReview"
+    : verificationStatus === "peer-reviewed"
+      ? "review.statusPeerReviewed"
+      : "review.statusUnreviewed";
+const statusLabel = t(locale, ui, statusKey);
+const metaParts = [
+  verificationStatus === "in-review" ? statusLabel : null,
+  lastUpdated ? lastUpdated : null,
+].filter((part): part is string => Boolean(part));
+const metaText = metaParts.join(" · ");
+---
+
+<aside
+  class:list={["unreviewed-banner", `unreviewed-banner--${variant}`]}
+  role="note"
+  data-unreviewed-banner
+  data-verification-status={verificationStatus}
+>
+  <Icon name="ph:flask-fill" class="unreviewed-banner__icon" aria-hidden="true" />
+  <div class="unreviewed-banner__content">
+    <div class="unreviewed-banner__head">
+      <strong class="unreviewed-banner__title">{title}</strong>
+      {metaText && <span class="unreviewed-banner__meta">{metaText}</span>}
+    </div>
+    {variant !== "compact" && <p class="unreviewed-banner__body">{body}</p>}
+  </div>
+</aside>

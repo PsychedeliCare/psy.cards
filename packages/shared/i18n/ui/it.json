@@ -51,7 +51,10 @@
     "viewSwitchAria": "Passa tra sostanze e combinazioni",
     "viewList": "Elenco",
     "viewWheel": "Ruota",
-    "browseSwitchAria": "Passa tra vista ruota e elenco"
+    "browseSwitchAria": "Passa tra vista ruota e elenco",
+    "tabUnreviewed": "Non revisionati",
+    "unreviewedToggleTitle": "Mostra o nascondi le sostanze in attesa di peer review",
+    "unreviewedToggleAria": "Mostra le sostanze non revisionate"
   },
   "footer": {
     "projectBy": "Un progetto di",
@@ -95,6 +98,9 @@
     "medication": "Farmaci",
     "medicationTitle": "Mostra IMAO e SSRI",
     "medicationAriaLabel": "Mostra farmaci",
+    "unreviewed": "Non revisionati",
+    "unreviewedTitle": "Mostra o nascondi le sostanze in attesa di peer review",
+    "unreviewedAriaLabel": "Mostra le sostanze non revisionate",
     "highlightOnHover": "Evidenzia al passaggio",
     "highlightTitle": "Attiva/disattiva evidenziazione al passaggio",
     "showGroup": "Mostra {group}",
@@ -384,6 +390,26 @@
     "prompt": "Scegli il tuo paese per vedere la legge, il numero d'emergenza e l'aiuto locale.",
     "hint": "Imposta il numero d'emergenza, lo stato legale e i servizi locali mostrati sulle carte.",
     "privacy": "Salvato solo su questo dispositivo.",
-    "noData": "Ancora nessun dato per questo paese."
+    "noData": "Ancora nessun dato per questo paese.",
+    "noSubstanceData": "Lo stato legale di questa sostanza in {country} non è ancora registrato."
+  },
+  "review": {
+    "badgeShort": "Non revisionato",
+    "bannerTitle": "Non ancora sottoposto a peer review",
+    "bannerBody": "Questa scheda estende TripSit con altre fonti e non è ancora stata sottoposta a peer review. Verifica dosi e rischi in modo indipendente.",
+    "comboBannerBody": "Questa interazione estende TripSit e non è ancora stata sottoposta a peer review. Informati con cura prima di combinare.",
+    "legendLabel": "Non ancora sottoposto a peer review",
+    "legendDefinition": "Le celle desaturate e tratteggiate estendono TripSit con sostanze o note emergenti e attendono la revisione tra pari.",
+    "extensionContributeNote": "Questa voce è un'estensione di psy.cards oltre TripSit, in attesa di revisione tra pari.",
+    "printStamp": "Bozza · Non revisionato",
+    "statusUnreviewed": "Non revisionato",
+    "statusInReview": "In revisione",
+    "statusPeerReviewed": "Revisionato",
+    "originTripsit": "Base TripSit",
+    "originExtension": "Estensione psy.cards",
+    "provenanceTitle": "Fonte e revisione",
+    "originLabel": "Origine",
+    "statusLabel": "Stato di verifica",
+    "lastUpdatedLabel": "Ultimo aggiornamento"
   }
 }

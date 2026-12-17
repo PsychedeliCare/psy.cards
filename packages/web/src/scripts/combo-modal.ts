@@ -19,6 +19,10 @@ import {
   getComboCardDataBySlug,
   type ComboCardData as BundledComboCardData,
 } from "../data/combo-card-data";
+import {
+  isUnreviewed,
+  type ReviewMeta,
+} from "../../../../packages/shared/lib/extension-types";
 import type { IconName } from "../data/definitions";
 import { statusIcons } from "../data/status-icons";
 import { CARD_REQUEST_HEADERS } from "./card-request";
@@ -389,11 +393,62 @@ function createSmilesCitation(): HTMLElement {
   return citation;
 }
 
-function createCardContribute(): HTMLElement {
+function createUnreviewedBanner(review: ReviewMeta): HTMLElement {
+  const aside = createElement("aside", "unreviewed-banner unreviewed-banner--combo");
+  aside.setAttribute("role", "note");
+  aside.dataset.unreviewedBanner = "";
+  aside.dataset.verificationStatus = review.verificationStatus;
+
+  const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  icon.setAttribute("viewBox", "0 0 256 256");
+  icon.setAttribute("fill", "currentColor");
+  icon.setAttribute("aria-hidden", "true");
+  icon.setAttribute("class", "unreviewed-banner__icon");
+  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  path.setAttribute(
+    "d",
+    "M221.69 199.77L160 96.92V40h8a8 8 0 0 0 0-16H88a8 8 0 0 0 0 16h8v56.92L34.31 199.77A16 16 0 0 0 48 224h160a16 16 0 0 0 13.72-24.23ZM110.86 103.25A7.93 7.93 0 0 0 112 99.14V40h32v59.14a7.93 7.93 0 0 0 1.14 4.11L183.36 167c-12 2.37-29.07 1.37-51.75-10.11c-15.91-8.05-31.05-12.32-45.22-12.81Z"
+  );
+  icon.appendChild(path);
+
+  const content = createElement("div", "unreviewed-banner__content");
+  const head = createElement("div", "unreviewed-banner__head");
+  const title = createElement("strong", "unreviewed-banner__title");
+  title.textContent = getUiString("review.bannerTitle", "Not yet peer-reviewed");
+  head.appendChild(title);
+
+  const metaParts: string[] = [];
+  if (review.verificationStatus === "in-review") {
+    metaParts.push(getUiString("review.statusInReview", "In review"));
+  }
+  if (review.lastUpdated) {
+    metaParts.push(review.lastUpdated);
+  }
+  if (metaParts.length > 0) {
+    const meta = createElement("span", "unreviewed-banner__meta");
+    meta.textContent = metaParts.join(" · ");
+    head.appendChild(meta);
+  }
+
+  const body = createElement("p", "unreviewed-banner__body");
+  body.textContent = getUiString(
+    "review.comboBannerBody",
+    "This interaction extends TripSit and has not yet been peer-reviewed. Research carefully before combining."
+  );
+
+  content.append(head, body);
+  aside.append(icon, content);
+  return aside;
+}
+
+function createCardContribute(origin: "tripsit" | "extension" = "tripsit"): HTMLElement {
+  const isExtension = origin === "extension";
   const section = createElement("section", "card-contribute");
 
   const contributeLink = createElement("a", "card-contribute-link");
-  contributeLink.href = "https://github.com/TripSit/drugs/issues";
+  contributeLink.href = isExtension
+    ? "https://github.com/psychedelicare/psy.cards"
+    : "https://github.com/TripSit/drugs/issues";
   contributeLink.target = "_blank";
   contributeLink.rel = "noreferrer noopener";
   contributeLink.setAttribute(
@@ -416,10 +471,15 @@ function createCardContribute(): HTMLElement {
   const notes = createElement("div", "card-contribute-notes");
 
   const communityNote = createElement("p", "card-contribute-note");
-  communityNote.textContent = getUiString(
-    "cardContribute.communityNote",
-    "Substance and interaction data is contributed and maintained by the TripSit community."
-  );
+  communityNote.textContent = isExtension
+    ? getUiString(
+        "review.extensionContributeNote",
+        "This entry is a psy.cards extension beyond TripSit, awaiting peer review."
+      )
+    : getUiString(
+        "cardContribute.communityNote",
+        "Substance and interaction data is contributed and maintained by the TripSit community."
+      );
 
   const chartNote = createElement("p", "card-contribute-note");
   appendText(
@@ -447,12 +507,17 @@ function createCardContribute(): HTMLElement {
 
 function renderComboCard(data: ComboCardData): HTMLElement {
   const [a, b] = data.substances;
+  const unreviewed = isUnreviewed(data.review);
+  const badgeShort = getUiString("review.badgeShort", "Not peer-reviewed");
   const article = createElement(
     "article",
     `combo-card status-${data.definition.statusKey}`
   );
   article.dataset.cardType = "combo";
   article.dataset.comboKeys = `${a.key}|${b.key}`;
+  if (unreviewed) {
+    article.dataset.unreviewed = "true";
+  }
 
   article.appendChild(createMoleculeFigure([a.key, b.key]));
 
@@ -478,6 +543,10 @@ function renderComboCard(data: ComboCardData): HTMLElement {
     );
     chip.href = `${substancePathPrefix}${substance.slug}`;
     chip.dataset.substance = `${substancePathPrefix}${substance.slug}`;
+    if (isUnreviewed(substance.review)) {
+      chip.dataset.unreviewed = "true";
+      chip.title = `${substance.label} — ${badgeShort}`;
+    }
     chip.textContent = substance.label;
     pair.appendChild(chip);
   }
@@ -508,6 +577,10 @@ function renderComboCard(data: ComboCardData): HTMLElement {
   heading.appendChild(statusLine);
   header.appendChild(heading);
   article.appendChild(header);
+
+  if (unreviewed && data.review) {
+    article.appendChild(createUnreviewedBanner(data.review));
+  }
 
   const definition = createElement("p", "definition");
   definition.textContent = data.definition.definition;
@@ -567,7 +640,7 @@ function renderComboCard(data: ComboCardData): HTMLElement {
   article.appendChild(actions);
 
   article.appendChild(createSmilesCitation());
-  article.appendChild(createCardContribute());
+  article.appendChild(createCardContribute(data.review?.origin));
 
   return article;
 }

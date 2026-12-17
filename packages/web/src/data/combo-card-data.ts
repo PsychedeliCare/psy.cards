@@ -1,3 +1,4 @@
+import type { ReviewMeta } from "../../../../packages/shared/lib/extension-types";
 import type { Locale } from "../i18n/locales";
 import {
   getColumnByKey,
@@ -15,6 +16,7 @@ export type ComboSubstanceData = {
   label: string;
   slug: string;
   group: GroupName;
+  review: ReviewMeta;
 };
 
 export type ComboCardData = {
@@ -23,6 +25,7 @@ export type ComboCardData = {
   definition: Definition;
   note?: string;
   sources?: Source[];
+  review: ReviewMeta;
 };
 
 export function getComboCardData(
@@ -35,7 +38,7 @@ export function getComboCardData(
   const colB = getColumnByKey(locale, b);
   if (!colA || !colB) return null;
 
-  const { definition, note, sources } = getInteraction(a, b, locale);
+  const { definition, note, sources, review } = getInteraction(a, b, locale);
 
   return {
     slug: pairSlug(a, b),
@@ -43,19 +46,22 @@ export function getComboCardData(
       {
         key: a,
         label: colA.label,
-        slug: keyToSlug(a),
+        slug: colA.slug ?? keyToSlug(a),
         group: colA.group,
+        review: colA.review,
       },
       {
         key: b,
         label: colB.label,
-        slug: keyToSlug(b),
+        slug: colB.slug ?? keyToSlug(b),
         group: colB.group,
+        review: colB.review,
       },
     ],
     definition,
     note,
     sources,
+    review,
   };
 }
 

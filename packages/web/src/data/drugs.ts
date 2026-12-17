@@ -2,10 +2,26 @@ import drugsData from "../../../../drugs/drugs.json";
 import type { Drug } from "../../../../drugs/types/tripsit";
 import type { Locale } from "../i18n/locales";
 import { getClassDescription, getLocaleBundle } from "../i18n/load-locale";
-import { getColumnByKey, getDisplayLabel } from "./config";
+import { deepMerge } from "../i18n/merge";
+import { getDisplayLabel } from "./config";
+import { getExtensionSubstance, getExtensionSubstances } from "./extensions";
 
 type DrugsMap = Record<string, Drug>;
-const drugs = drugsData as unknown as DrugsMap;
+const baseDrugs = drugsData as unknown as DrugsMap;
+
+const mergedDrugs: DrugsMap = { ...baseDrugs };
+for (const ext of getExtensionSubstances()) {
+  if (!ext.drug) continue;
+  const existing = mergedDrugs[ext.key];
+  if (ext.mode === "enrich" && existing) {
+    mergedDrugs[ext.key] = deepMerge(
+      existing as unknown as Record<string, unknown>,
+      ext.drug
+    ) as unknown as Drug;
+  } else if (!existing || ext.mode === "add") {
+    mergedDrugs[ext.key] = ext.drug as unknown as Drug;
+  }
+}
 
 const keyAlias: Record<string, string> = {
   dxm: "dextromethorphan",
@@ -51,9 +67,13 @@ function mergeDrugOverlay(drug: Drug, overlay: Record<string, unknown>): Drug {
   return applyOverlayValue(drug, overlay);
 }
 
+export function getMergedDrugsMap(): DrugsMap {
+  return mergedDrugs;
+}
+
 export function getDrugByKey(key: string, locale: Locale = "en"): Drug | undefined {
-  const direct = drugs[key];
-  const aliased = keyAlias[key] ? drugs[keyAlias[key]!] : undefined;
+  const direct = mergedDrugs[key];
+  const aliased = keyAlias[key] ? mergedDrugs[keyAlias[key]!] : undefined;
   const base = direct ?? aliased;
   if (!base) return undefined;
 
@@ -63,6 +83,8 @@ export function getDrugByKey(key: string, locale: Locale = "en"): Drug | undefin
 }
 
 export function isDrugClass(key: string): boolean {
+  const ext = getExtensionSubstance(key);
+  if (ext?.isClass) return true;
   const bundle = getLocaleBundle("en");
   return key in bundle.classDescriptions;
 }
@@ -71,7 +93,7 @@ export function getClassDescriptionText(
   key: string,
   locale: Locale = "en"
 ): string | undefined {
-  return getClassDescription(locale, key);
+  return getClassDescription(locale, key) ?? getExtensionSubstance(key)?.classDescription;
 }
 
 export function getDisplayName(key: string, locale: Locale = "en"): string {

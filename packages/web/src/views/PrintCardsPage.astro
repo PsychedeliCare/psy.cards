@@ -6,6 +6,7 @@ import type { Locale } from "../i18n/locales";
 import { localeLabels, localePath, locales } from "../i18n/locales";
 import { getUiMessages } from "../i18n/load-locale";
 import { t } from "../i18n/ui";
+import { isUnreviewed } from "../../../../packages/shared/lib/extension-types";
 import "../styles/print.css";
 
 interface Props {
@@ -52,31 +53,42 @@ const galleryPath = localePath(locale, "/print-cards");
 
     <div class="print-gallery-grid">
       {
-        columns.map((column) => (
-          <article class="print-gallery-item">
-            <h2>
-              {column.label}
-              <span> · {column.group}</span>
-            </h2>
-            <div class="print-gallery-preview print-root">
-              <PrintCardPair
-                substanceKey={column.key}
-                locale={locale}
-                siteOrigin={siteOrigin}
-                spread={true}
-                showSideLabels={true}
-              />
-            </div>
-            <div class="print-gallery-links">
-              <a href={localePath(locale, `/print/${column.slug}`)}>
-                {t(locale, ui, "print.openPrintView")}
-              </a>
-              <a href={localePath(locale, `/${column.slug}`)}>
-                {t(locale, ui, "print.webCard")}
-              </a>
-            </div>
-          </article>
-        ))
+        columns.map((column) => {
+          const unreviewed = isUnreviewed(column.review);
+          return (
+            <article
+              class="print-gallery-item"
+              data-unreviewed={unreviewed ? "true" : undefined}
+            >
+              <h2>
+                {column.label}
+                <span> · {column.group}</span>
+                {unreviewed && (
+                  <span class="review-badge">
+                    {t(locale, ui, "review.badgeShort")}
+                  </span>
+                )}
+              </h2>
+              <div class="print-gallery-preview print-root">
+                <PrintCardPair
+                  substanceKey={column.key}
+                  locale={locale}
+                  siteOrigin={siteOrigin}
+                  spread={true}
+                  showSideLabels={true}
+                />
+              </div>
+              <div class="print-gallery-links">
+                <a href={localePath(locale, `/print/${column.slug}`)}>
+                  {t(locale, ui, "print.openPrintView")}
+                </a>
+                <a href={localePath(locale, `/${column.slug}`)}>
+                  {t(locale, ui, "print.webCard")}
+                </a>
+              </div>
+            </article>
+          );
+        })
       }
     </div>
   </main>

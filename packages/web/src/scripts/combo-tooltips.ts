@@ -1,3 +1,5 @@
+import { getUiString } from "../i18n/client";
+
 const TOOLTIP_GAP = 10;
 const VIEWPORT_GUTTER = 8;
 
@@ -28,6 +30,7 @@ export function initComboTooltips(root: HTMLElement): void {
   let activeHitArea: HTMLElement | null = null;
   let tooltip: HTMLSpanElement | null = null;
   let title: HTMLSpanElement | null = null;
+  let review: HTMLSpanElement | null = null;
   let note: HTMLSpanElement | null = null;
   let hideTimer = 0;
   let positionFrame = 0;
@@ -64,7 +67,7 @@ export function initComboTooltips(root: HTMLElement): void {
   };
 
   const ensureTooltip = () => {
-    if (tooltip && title && note) return;
+    if (tooltip && title && review && note) return;
 
     tooltipSequence += 1;
     tooltip = document.createElement("span");
@@ -75,10 +78,14 @@ export function initComboTooltips(root: HTMLElement): void {
     title = document.createElement("span");
     title.className = "combo-tooltip__title";
 
+    review = document.createElement("span");
+    review.className = "combo-tooltip__review";
+    review.hidden = true;
+
     note = document.createElement("span");
     note.className = "combo-tooltip__note";
 
-    tooltip.append(title, note);
+    tooltip.append(title, review, note);
     document.body.append(tooltip);
   };
 
@@ -105,7 +112,7 @@ export function initComboTooltips(root: HTMLElement): void {
     if (cell === activeCell && tooltip?.dataset.open === "true") return;
 
     ensureTooltip();
-    if (!tooltip || !title || !note) return;
+    if (!tooltip || !title || !review || !note) return;
 
     if (activeCell !== cell) {
       activeHitArea?.removeAttribute("aria-describedby");
@@ -114,10 +121,16 @@ export function initComboTooltips(root: HTMLElement): void {
     activeCell = cell;
     activeHitArea = cell.querySelector<HTMLElement>(".combo-cell__hit-area");
     title.textContent = cell.dataset.tooltipTitle ?? "";
+    const isUnreviewedCell = cell.dataset.tooltipUnreviewed === "true";
+    review.textContent = isUnreviewedCell
+      ? getUiString("review.bannerTitle", "Not yet peer-reviewed")
+      : "";
+    review.hidden = !isUnreviewedCell;
     const noteText = tooltipNotes[cell.dataset.tooltipKey ?? ""] ?? "";
     note.textContent = noteText;
     note.hidden = !noteText;
     tooltip.className = `combo-tooltip status-${cell.dataset.tooltipStatus ?? "unknown"}`;
+    tooltip.dataset.unreviewed = isUnreviewedCell ? "true" : "false";
     activeHitArea?.setAttribute("aria-describedby", tooltip.id);
 
     tooltip.dataset.open = "true";

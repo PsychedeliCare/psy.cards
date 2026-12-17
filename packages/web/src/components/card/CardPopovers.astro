@@ -20,6 +20,7 @@ import type { CardData } from "../../data/harm-reduction";
 import type { Locale } from "../../i18n/locales";
 import { getUiMessages } from "../../i18n/load-locale";
 import { t, tFormat } from "../../i18n/ui";
+import { isUnreviewed } from "../../../../../packages/shared/lib/extension-types";
 
 interface Props {
   data: CardData;
@@ -50,6 +51,17 @@ const {
 } = Astro.props;
 
 const ui = getUiMessages(locale);
+const unreviewed = isUnreviewed(data.review);
+const originLabel =
+  data.review.origin === "extension"
+    ? t(locale, ui, "review.originExtension")
+    : t(locale, ui, "review.originTripsit");
+const statusLabel =
+  data.review.verificationStatus === "in-review"
+    ? t(locale, ui, "review.statusInReview")
+    : data.review.verificationStatus === "peer-reviewed"
+      ? t(locale, ui, "review.statusPeerReviewed")
+      : t(locale, ui, "review.statusUnreviewed");
 const level = Math.min(5, Math.max(1, data.dependence.level));
 const spacing = data.content.spacing;
 const pattern = data.spacing.pattern ? [...data.spacing.pattern] : [];
@@ -138,6 +150,22 @@ const curatedEffects = data.content.effects ?? [];
     )}
 
     <section class="psy-popover__tile">
+      <h4 class="psy-popover__subhead">{t(locale, ui, "review.provenanceTitle")}</h4>
+      <dl class="psy-provenance">
+        <dt>{t(locale, ui, "review.originLabel")}</dt>
+        <dd>{originLabel}</dd>
+        <dt>{t(locale, ui, "review.statusLabel")}</dt>
+        <dd class="psy-provenance__status" data-unreviewed={unreviewed ? "true" : undefined}>{statusLabel}</dd>
+        {data.review.lastUpdated && (
+          <>
+            <dt>{t(locale, ui, "review.lastUpdatedLabel")}</dt>
+            <dd>{data.review.lastUpdated}</dd>
+          </>
+        )}
+      </dl>
+    </section>
+
+    <section class="psy-popover__tile">
       <h4 class="psy-popover__subhead">{t(locale, ui, "card.sources")}</h4>
       <ul class="psy-popover__sources">
         {data.sources.map((source) => (
@@ -155,7 +183,7 @@ const curatedEffects = data.content.effects ?? [];
 
     <div class="psy-popover__meta-foot">
       {hasStructure && <SmilesCitation locale={locale} />}
-      <CardContribute locale={locale} />
+      <CardContribute locale={locale} origin={data.review.origin} />
     </div>
   </div>
 
@@ -386,7 +414,9 @@ const curatedEffects = data.content.effects ?? [];
       <img src="/favicon.png" alt="" width="14" height="14" />
       {t(locale, ui, "card.brand")}
     </span>
-    <span class="psy-popover__foot-meta">TripSit</span>
+    <span class="psy-popover__foot-meta">
+      {data.review.origin === "extension" ? originLabel : "TripSit"}
+    </span>
   </footer>
 </div>
 

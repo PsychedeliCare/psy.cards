@@ -8,6 +8,7 @@ import { pairSlug } from "../data/slug";
 import { getUiMessages } from "../i18n/load-locale";
 import { t } from "../i18n/ui";
 import { localePath } from "../i18n/locales";
+import { isUnreviewed } from "../../../../packages/shared/lib/extension-types";
 
 interface Props {
   locale?: Locale;
@@ -24,7 +25,9 @@ const {
 } = Astro.props;
 
 const columns = getColumns(locale);
+const reviewedCount = columns.filter((col) => !isUnreviewed(col.review)).length;
 const ui = getUiMessages(locale);
+const unreviewedBadge = t(locale, ui, "review.badgeShort");
 const substanceBase = substanceBaseProp.endsWith("/")
   ? substanceBaseProp
   : `${substanceBaseProp}/`;
@@ -60,8 +63,12 @@ function getDisplayLabel(label: string) {
 <div class="combo-table-block">
 <section
   class="table-wrap"
+  style={`--col-count: ${columns.length};`}
   aria-label={t(locale, ui, "comboTable.ariaLabel")}
   data-medication="true"
+  data-show-unreviewed="true"
+  data-total-cols={String(columns.length)}
+  data-reviewed-cols={String(reviewedCount)}
   data-hover-enabled="true"
   data-substance-set={initialSubstanceSet}
 >
@@ -96,26 +103,34 @@ function getDisplayLabel(label: string) {
         <thead>
           <tr>
             {
-              columns.map((col) => (
-                <th
-                  scope="col"
-                  class={`col-head stack group-${col.group} ${getLabelSizeClass(col.label)}`}
-                  data-substance-slug={col.slug}
-                  data-col-key={col.key}
-                  data-col-group={col.group}
-                  data-col-common={String(isCommonSubstance(col.key))}
-                  data-hover-cell
-                >
-                  <a
-                    href={`${substanceBase}${col.slug}`}
-                    class="label-link col-link stack-card category-surface cell-text"
-                    data-substance={`${substanceBase}${col.slug}`}
-                    data-card-pull
+              columns.map((col) => {
+                const colUnreviewed = isUnreviewed(col.review);
+                const colTitle = colUnreviewed ? `${col.label} — ${unreviewedBadge}` : undefined;
+                return (
+                  <th
+                    scope="col"
+                    class={`col-head stack group-${col.group} ${getLabelSizeClass(col.label)}`}
+                    data-substance-slug={col.slug}
+                    data-col-key={col.key}
+                    data-col-group={col.group}
+                    data-col-common={String(isCommonSubstance(col.key))}
+                    data-col-unreviewed={String(colUnreviewed)}
+                    data-unreviewed={colUnreviewed ? "true" : undefined}
+                    data-hover-cell
                   >
-                    <span class="label-text">{getDisplayLabel(col.label)}</span>
-                  </a>
-                </th>
-              ))
+                    <a
+                      href={`${substanceBase}${col.slug}`}
+                      class="label-link col-link stack-card category-surface cell-text"
+                      data-substance={`${substanceBase}${col.slug}`}
+                      data-card-pull
+                      title={colTitle}
+                      aria-label={colTitle}
+                    >
+                      <span class="label-text">{getDisplayLabel(col.label)}</span>
+                    </a>
+                  </th>
+                );
+              })
             }
           </tr>
         </thead>
@@ -127,71 +142,91 @@ function getDisplayLabel(label: string) {
     <table class="combos-table combos-table--body" role="grid">
       <tbody>
         {
-          columns.map((row) => (
-            <tr data-row-substance={row.key} data-row-common={String(isCommonSubstance(row.key))}>
-              <th
-                scope="row"
-                class={`row-head stack group-${row.group} ${getLabelSizeClass(row.label)}`}
-                data-substance-slug={row.slug}
-                data-row-key={row.key}
-                data-row-group={row.group}
+          columns.map((row) => {
+            const rowUnreviewed = isUnreviewed(row.review);
+            const rowTitle = rowUnreviewed ? `${row.label} — ${unreviewedBadge}` : undefined;
+            return (
+              <tr
+                data-row-substance={row.key}
                 data-row-common={String(isCommonSubstance(row.key))}
-                data-hover-cell
+                data-row-unreviewed={String(rowUnreviewed)}
               >
-                <a
-                  href={`${substanceBase}${row.slug}`}
-                  class="label-link row-link stack-card category-surface cell-text"
-                  data-substance={`${substanceBase}${row.slug}`}
-                  data-card-pull
+                <th
+                  scope="row"
+                  class={`row-head stack group-${row.group} ${getLabelSizeClass(row.label)}`}
+                  data-substance-slug={row.slug}
+                  data-row-key={row.key}
+                  data-row-group={row.group}
+                  data-row-common={String(isCommonSubstance(row.key))}
+                  data-row-unreviewed={String(rowUnreviewed)}
+                  data-unreviewed={rowUnreviewed ? "true" : undefined}
+                  data-hover-cell
                 >
-                  <span class="label-text">{getDisplayLabel(row.label)}</span>
-                </a>
-              </th>
-              {columns.map((col) =>
-                row.key === col.key ? (
-                  <th
-                    scope="col"
-                    class={`diag group-${row.group} category-surface cell-text ${getLabelSizeClass(row.label)}`}
-                    data-row-key={row.key}
-                    data-col-key={col.key}
-                    data-row-group={row.group}
-                    data-col-group={col.group}
-                    data-row-common={String(isCommonSubstance(row.key))}
-                    data-col-common={String(isCommonSubstance(col.key))}
-                    data-hover-cell
+                  <a
+                    href={`${substanceBase}${row.slug}`}
+                    class="label-link row-link stack-card category-surface cell-text"
+                    data-substance={`${substanceBase}${row.slug}`}
+                    data-card-pull
+                    title={rowTitle}
+                    aria-label={rowTitle}
                   >
-                    <a
-                      href={`${substanceBase}${row.slug}`}
-                      class="label-link diag-link"
-                      data-substance={`${substanceBase}${row.slug}`}
+                    <span class="label-text">{getDisplayLabel(row.label)}</span>
+                  </a>
+                </th>
+                {columns.map((col) => {
+                  const colUnreviewed = isUnreviewed(col.review);
+                  return row.key === col.key ? (
+                    <th
+                      scope="col"
+                      class={`diag group-${row.group} category-surface cell-text ${getLabelSizeClass(row.label)}`}
+                      data-row-key={row.key}
+                      data-col-key={col.key}
+                      data-row-group={row.group}
+                      data-col-group={col.group}
+                      data-row-common={String(isCommonSubstance(row.key))}
+                      data-col-common={String(isCommonSubstance(col.key))}
+                      data-row-unreviewed={String(rowUnreviewed)}
+                      data-col-unreviewed={String(colUnreviewed)}
+                      data-unreviewed={rowUnreviewed ? "true" : undefined}
+                      data-hover-cell
                     >
-                      <span class="label-text">{getDisplayLabel(row.label)}</span>
-                    </a>
-                  </th>
-                ) : (
-                  <td
-                    class="cell-td"
-                    data-row-key={row.key}
-                    data-col-key={col.key}
-                    data-row-group={row.group}
-                    data-col-group={col.group}
-                    data-row-common={String(isCommonSubstance(row.key))}
-                    data-col-common={String(isCommonSubstance(col.key))}
-                    data-hover-cell
-                  >
-                    <ComboCell
-                      rowKey={row.key}
-                      colKey={col.key}
-                      rowLabel={row.label}
-                      colLabel={col.label}
-                      comboRoute={comboRoute}
-                      locale={locale}
-                    />
-                  </td>
-                )
-              )}
-            </tr>
-          ))
+                      <a
+                        href={`${substanceBase}${row.slug}`}
+                        class="label-link diag-link"
+                        data-substance={`${substanceBase}${row.slug}`}
+                        title={rowTitle}
+                        aria-label={rowTitle}
+                      >
+                        <span class="label-text">{getDisplayLabel(row.label)}</span>
+                      </a>
+                    </th>
+                  ) : (
+                    <td
+                      class="cell-td"
+                      data-row-key={row.key}
+                      data-col-key={col.key}
+                      data-row-group={row.group}
+                      data-col-group={col.group}
+                      data-row-common={String(isCommonSubstance(row.key))}
+                      data-col-common={String(isCommonSubstance(col.key))}
+                      data-row-unreviewed={String(rowUnreviewed)}
+                      data-col-unreviewed={String(colUnreviewed)}
+                      data-hover-cell
+                    >
+                      <ComboCell
+                        rowKey={row.key}
+                        colKey={col.key}
+                        rowLabel={row.label}
+                        colLabel={col.label}
+                        comboRoute={comboRoute}
+                        locale={locale}
+                      />
+                    </td>
+                  );
+                })}
+              </tr>
+            );
+          })
         }
       </tbody>
     </table>
@@ -212,7 +247,7 @@ function getDisplayLabel(label: string) {
 <style>
   .combo-table-block {
     position: relative;
-    --category-nav-height: 118px;
+    --category-nav-height: 136px;
     padding-bottom: var(--category-nav-height);
     user-select: none;
     -webkit-user-select: none;
@@ -220,7 +255,7 @@ function getDisplayLabel(label: string) {
 
   .table-wrap {
     --cell-gap: 2px;
-    --fluid-cell-width: calc((100cqi - 56px) / 27);
+    --fluid-cell-width: calc((100cqi - 56px) / (var(--col-count, 25) + 2));
     --table-cell-width: max(92px, var(--fluid-cell-width));
     --table-cell-height: clamp(48px, calc(var(--table-cell-width) * 0.55), 58px);
     --table-header-height: calc(var(--table-cell-height) + var(--cell-gap) * 2);
@@ -303,7 +338,7 @@ function getDisplayLabel(label: string) {
     position: absolute;
     top: var(--table-header-height);
     left: var(--row-head-size);
-    height: calc((var(--table-cell-height) + var(--cell-gap)) * 25);
+    height: calc((var(--table-cell-height) + var(--cell-gap)) * var(--col-count, 25));
     width: 14px;
     pointer-events: none;
     background: linear-gradient(90deg, rgba(0, 0, 0, 0.28), transparent);
@@ -480,6 +515,12 @@ function getDisplayLabel(label: string) {
     display: none;
   }
 
+  .table-wrap[data-show-unreviewed="false"] tr[data-row-unreviewed="true"],
+  .table-wrap[data-show-unreviewed="false"] th[data-col-unreviewed="true"],
+  .table-wrap[data-show-unreviewed="false"] td[data-col-unreviewed="true"] {
+    display: none;
+  }
+
   .is-row-hidden {
     display: none !important;
   }
@@ -610,6 +651,51 @@ function getDisplayLabel(label: string) {
 
   .table-wrap[data-hovering="true"] .stack:not(.is-highlight) .stack-card {
     filter: brightness(0.42) saturate(0.7);
+  }
+
+  /* Unreviewed extension headers: use filter + inset dashed outline (never
+     opacity, since stacked cards overlap each other). */
+  .stack[data-unreviewed="true"] .stack-card {
+    filter: saturate(0.32) brightness(0.84);
+    outline: 1.5px dashed rgb(0 0 0 / 0.38);
+    outline-offset: -3px;
+  }
+
+  .stack[data-unreviewed="true"] .stack-card::after {
+    content: "";
+    position: absolute;
+    top: 4px;
+    right: 5px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--unreviewed-badge-fg);
+    box-shadow: 0 0 0 1.5px rgb(0 0 0 / 0.35);
+    pointer-events: none;
+  }
+
+  .col-head.stack[data-unreviewed="true"] .stack-card::after {
+    right: calc(var(--stack-overlap-x) + 5px);
+  }
+
+  .row-head.stack[data-unreviewed="true"] .stack-card:hover,
+  .col-head.stack[data-unreviewed="true"] .stack-card:hover {
+    filter: saturate(0.48) brightness(0.96);
+  }
+
+  .stack[data-unreviewed="true"] .stack-card:focus-visible {
+    outline: 2px solid var(--color-fg);
+    outline-offset: 1px;
+  }
+
+  .table-wrap[data-hovering="true"] .stack[data-unreviewed="true"]:not(.is-highlight) .stack-card {
+    filter: brightness(0.38) saturate(0.28);
+  }
+
+  .diag[data-unreviewed="true"] {
+    filter: saturate(0.32) brightness(0.84);
+    outline: 1.5px dashed rgb(0 0 0 / 0.38);
+    outline-offset: -3px;
   }
 
   .label-link {

@@ -5,6 +5,11 @@
  * ratings (acute toxicity margin, dependence, spacing).
  */
 import hrData from "../../../../packages/shared/data/harm-reduction.json";
+import {
+  TRIPSIT_REVIEW_META,
+  resolveExtensionSources,
+  type ReviewMeta,
+} from "../../../../packages/shared/lib/extension-types";
 import type { Duration } from "../../../../drugs/types/tripsit";
 import { buildDoseCharts, type DoseRouteChart } from "../lib/dose-chart";
 import type { Locale } from "../i18n/locales";
@@ -13,10 +18,21 @@ import { getColumnByKey, getColumns, sortPair, type GroupName } from "./config";
 import { getInteraction } from "./combos";
 import type { IconName, StatusKey } from "./definitions";
 import { getDrugByKey } from "./drugs";
+import {
+  getExtensionSources,
+  getExtensionSubstance,
+  getExtensionSubstances,
+  getSubstanceReviewMeta,
+} from "./extensions";
 import { pairSlug } from "./slug";
 
 const contentModules = import.meta.glob<Record<string, SubstanceContent>>(
   "../../../../packages/shared/i18n/content/*/harm-reduction.json",
+  { eager: true, import: "default" }
+);
+
+const extContentModules = import.meta.glob<Record<string, SubstanceContent>>(
+  "../../../../packages/shared/i18n/extensions/*/harm-reduction.json",
   { eager: true, import: "default" }
 );
 
@@ -34,7 +50,7 @@ export type SubstanceContent = {
   overdose?: { signs: string[]; actions: string[] };
 };
 
-export type SourceId = keyof typeof hrData.sources;
+export type SourceId = string;
 export type Source = { author: string; title: string; publication?: string; url?: string };
 
 export type Margin = {
@@ -60,6 +76,7 @@ type SubstanceData = {
   dependence: { level: number; nutt?: number; nuttDrug?: string; editorial?: boolean };
   spacing: { pattern?: string; unit?: "week" | "month" };
   personal?: Personal;
+  sourceIds?: string[];
 };
 
 export type GableRow = {
@@ -81,11 +98,13 @@ export type AvoidCombo = {
   statusKey: StatusKey;
   statusLabel: string;
   icon: IconName;
+  review: ReviewMeta;
 };
 
 export type CardData = {
   key: string;
   group: GroupName | "unknown";
+  review: ReviewMeta;
   content: SubstanceContent;
   primary?: DoseRouteChart;
   otherRoutes: DoseRouteChart[];
@@ -105,14 +124,36 @@ export type CardData = {
   sources: Array<Source & { id: string }>;
 };
 
-const substances = hrData.substances as Record<string, SubstanceData>;
+const allSources: Record<string, Source> = {
+  ...(hrData.sources as Record<string, Source>),
+};
+for (const [id, src] of Object.entries(getExtensionSources())) {
+  allSources[id] = {
+    author: src.author,
+    title: src.title,
+    publication: src.publication ?? (src.year ? String(src.year) : undefined),
+    url: src.url ?? (src.doi ? `https://doi.org/${src.doi.replace(/^https?:\/\/doi\.org\//i, "")}` : undefined),
+  };
+}
+
+const substances: Record<string, SubstanceData> = {
+  ...(hrData.substances as Record<string, SubstanceData>),
+};
+for (const ext of getExtensionSubstances()) {
+  if (ext.harmReduction) {
+    substances[ext.key] = ext.harmReduction as SubstanceData;
+  }
+}
+
 const AVOID_STATUSES: StatusKey[] = ["dangerous", "serotoninsyndrome", "unsafe"];
 
 function contentFor(locale: Locale): Record<string, SubstanceContent> {
   // Vite shortens glob keys to relative paths; match on the stable suffix.
-  const suffix = `/i18n/content/${locale}/harm-reduction.json`;
-  const match = Object.entries(contentModules).find(([path]) => path.endsWith(suffix));
-  return match?.[1] ?? {};
+  const coreSuffix = `/i18n/content/${locale}/harm-reduction.json`;
+  const coreMatch = Object.entries(contentModules).find(([path]) => path.endsWith(coreSuffix));
+  const extSuffix = `/i18n/extensions/${locale}/harm-reduction.json`;
+  const extMatch = Object.entries(extContentModules).find(([path]) => path.endsWith(extSuffix));
+  return { ...(coreMatch?.[1] ?? {}), ...(extMatch?.[1] ?? {}) };
 }
 
 /** Locale text wins field by field; anything untranslated falls back to English. */
@@ -146,13 +187,15 @@ function pickTiming(duration: Duration | undefined, route: string | null): Timin
 }
 
 export function getHarmReductionSource(id: string): Source | undefined {
-  return (hrData.sources as Record<string, Source>)[id];
+  return allSources[id];
 }
 
 export function getCardData(key: string, locale: Locale): CardData {
   const data = substances[key];
   if (!data) throw new Error(`Missing harm reduction data for "${key}"`);
   const content = mergeContent(contentFor("en")[key], locale === "en" ? undefined : contentFor(locale)[key]);
+  const ext = getExtensionSubstance(key);
+  const review = getSubstanceReviewMeta(key);
 
   const ownDrug = getDrugByKey(key, locale);
   const doseDrug = data.doseFrom === undefined ? ownDrug : data.doseFrom ? getDrugByKey(data.doseFrom, locale) : undefined;
@@ -170,7 +213,7 @@ export function getCardData(key: string, locale: Locale): CardData {
   const combos = getColumns(locale)
     .filter((other) => other.key !== key)
     .flatMap((other): AvoidCombo[] => {
-      const { definition } = getInteraction(key, other.key, locale);
+      const { definition, review: comboReview } = getInteraction(key, other.key, locale);
       if (![...AVOID_STATUSES, "caution"].includes(definition.statusKey)) return [];
       const [a, b] = sortPair(locale, key, other.key);
       const slug = pairSlug(a, b);
@@ -182,22 +225,49 @@ export function getCardData(key: string, locale: Locale): CardData {
         statusKey: definition.statusKey,
         statusLabel: definition.label,
         icon: definition.icon,
+        review: comboReview,
       }];
     })
     .sort((a, b) => AVOID_STATUSES.indexOf(a.statusKey) - AVOID_STATUSES.indexOf(b.statusKey));
   const avoid = combos.filter((combo) => combo.statusKey !== "caution");
   const caution = combos.filter((combo) => combo.statusKey === "caution");
 
-  const sourceIds = new Set<string>(["tripsit"]);
-  if (data.margin || data.marginDanger) sourceIds.add("gable2004");
+  const sourceIds = new Set<string>(review.origin === "tripsit" ? ["tripsit"] : []);
+  if (data.margin?.source) sourceIds.add(data.margin.source);
+  else if (data.margin || data.marginDanger) sourceIds.add("gable2004");
   if (data.dependence.nutt !== undefined) sourceIds.add("nutt2007");
   if (data.personal && "source" in data.personal) sourceIds.add(data.personal.source);
   if (key === "alcohol") sourceIds.add("ukcmo2016");
   if (key === "caffeine") sourceIds.add("efsa2015");
+  for (const id of data.sourceIds ?? []) sourceIds.add(id);
+
+  const resolvedSources: Array<Source & { id: string }> = [...sourceIds].flatMap((id) => {
+    const source = getHarmReductionSource(id);
+    return source ? [{ id, ...source }] : [];
+  });
+
+  if (ext?.sources?.length) {
+    const seenTitles = new Set(resolvedSources.map((s) => s.title));
+    for (const [idx, citation] of resolveExtensionSources(
+      { sources: ext.sources },
+      getExtensionSources()
+    ).entries()) {
+      if (seenTitles.has(citation.title)) continue;
+      seenTitles.add(citation.title);
+      resolvedSources.push({
+        id: `${ext.key}-src-${idx + 1}`,
+        author: citation.author,
+        title: citation.title,
+        publication: citation.publication ?? (citation.year ? String(citation.year) : undefined),
+        url: citation.url || undefined,
+      });
+    }
+  }
 
   return {
     key,
     group: column?.group ?? "unknown",
+    review: review ?? TRIPSIT_REVIEW_META,
     content,
     primary,
     otherRoutes: charts.filter((chart) => chart !== primary),
@@ -215,10 +285,11 @@ export function getCardData(key: string, locale: Locale): CardData {
     personal: data.personal,
     avoid,
     caution,
-    gable: hrData.gable2004 as GableRow[],
-    sources: [...sourceIds].flatMap((id) => {
-      const source = getHarmReductionSource(id);
-      return source ? [{ id, ...source }] : [];
-    }),
+    gable: (hrData.gable2004 as GableRow[]).map((row) =>
+      row.name === "Isobutyl nitrite" && !row.key && substances["poppers"]
+        ? { ...row, key: "poppers" }
+        : row
+    ),
+    sources: resolvedSources,
   };
 }

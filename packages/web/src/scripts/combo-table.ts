@@ -2,6 +2,24 @@ import { initComboTooltips } from "./combo-tooltips";
 
 type CellIndex = Map<string, Set<HTMLElement>>;
 
+const UNREVIEWED_STORAGE_KEY = "psy-show-unreviewed";
+
+function readShowUnreviewedPreference(): boolean {
+  try {
+    return window.localStorage.getItem(UNREVIEWED_STORAGE_KEY) !== "false";
+  } catch {
+    return true;
+  }
+}
+
+function writeShowUnreviewedPreference(visible: boolean): void {
+  try {
+    window.localStorage.setItem(UNREVIEWED_STORAGE_KEY, visible ? "true" : "false");
+  } catch {
+    // Ignore storage errors (private mode / blocked storage).
+  }
+}
+
 function elements<T extends Element>(root: ParentNode, selector: string): T[] {
   return Array.from(root.querySelectorAll<T>(selector));
 }
@@ -90,6 +108,10 @@ function initComboTable(wrap: HTMLElement): void {
   const medicationToggle =
     categoryNav instanceof HTMLElement
       ? categoryNav.querySelector<HTMLInputElement>("[data-medication-toggle]")
+      : null;
+  const unreviewedToggle =
+    categoryNav instanceof HTMLElement
+      ? categoryNav.querySelector<HTMLInputElement>("[data-unreviewed-toggle]")
       : null;
   const highlightToggle =
     categoryNav instanceof HTMLElement
@@ -197,6 +219,19 @@ function initComboTable(wrap: HTMLElement): void {
 
   const setMedication = (visible: boolean) => {
     wrap.dataset.medication = visible ? "true" : "false";
+    requestAnimationFrame(() => syncScroll(bodyScroll));
+  };
+
+  const setShowUnreviewed = (visible: boolean, persist = false) => {
+    wrap.dataset.showUnreviewed = visible ? "true" : "false";
+    const colCount = visible ? wrap.dataset.totalCols : wrap.dataset.reviewedCols;
+    if (colCount) {
+      wrap.style.setProperty("--col-count", colCount);
+    }
+    if (persist) {
+      writeShowUnreviewedPreference(visible);
+    }
+    clearHover();
     requestAnimationFrame(() => syncScroll(bodyScroll));
   };
 
@@ -328,6 +363,15 @@ function initComboTable(wrap: HTMLElement): void {
     });
     setMedication(medicationToggle.checked);
   }
+
+  const initialShowUnreviewed = readShowUnreviewedPreference();
+  if (unreviewedToggle) {
+    unreviewedToggle.checked = initialShowUnreviewed;
+    unreviewedToggle.addEventListener("change", () => {
+      setShowUnreviewed(unreviewedToggle.checked, true);
+    });
+  }
+  setShowUnreviewed(initialShowUnreviewed, false);
 
   if (highlightToggle) {
     if (window.matchMedia("(pointer: coarse)").matches) {

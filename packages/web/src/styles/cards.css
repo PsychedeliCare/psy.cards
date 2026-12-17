@@ -1780,3 +1780,46 @@ html[data-color-scheme="light"] .combo-card .sources a,
 html[data-color-scheme="light"] .combo-card .action-link {
   color: color-mix(in oklab, var(--color-safe) 55%, var(--color-fg));
 }
+
+/* ---------- Unreviewed combo card & substance chips ---------- */
+
+.modal-panel:has(.combo-card[data-unreviewed="true"]) {
+  border-style: dashed;
+  border-color: var(--unreviewed-badge-border);
+}
+
+.combo-card[data-unreviewed="true"] {
+  border: 1px dashed var(--unreviewed-badge-border);
+}
+
+.modal-panel:has(.combo-card) .combo-card[data-unreviewed="true"] {
+  border: 0;
+}
+
+.combo-card[data-unreviewed="true"] .status-bar {
+  filter: saturate(0.42);
+}
+
+.combo-card[data-unreviewed="true"] .status-chip {
+  filter: saturate(0.42);
+  outline: 1px dashed rgb(0 0 0 / 0.35);
+  outline-offset: -2px;
+}
+
+.combo-card .chip[data-unreviewed="true"] {
+  filter: saturate(0.38);
+  opacity: 0.82;
+  outline: 1px dashed var(--unreviewed-badge-border);
+  outline-offset: -2px;
+}
+
+.combo-card .chip[data-unreviewed="true"]:hover,
+.combo-card .chip[data-unreviewed="true"]:focus-visible {
+  filter: saturate(0.55) brightness(1.08);
+  opacity: 0.95;
+}
+
+.substance-combos-list a[data-unreviewed="true"] {
+  border-bottom: 1px dashed var(--unreviewed-badge-border);
+  opacity: 0.84;
+}

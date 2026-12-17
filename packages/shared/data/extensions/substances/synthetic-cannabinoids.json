@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "key": "synthetic-cannabinoids",
+  "slug": "synthetic-cannabinoids",
+  "mode": "add",
+  "label": "Synthetic Cannabinoids",
+  "group": "cannabinoid",
+  "isClass": true,
+  "upstreamAliases": [
+    "5f-akb48",
+    "5f-pb-22",
+    "ab-chminaca",
+    "ab-fubinaca",
+    "am-2201",
+    "jwh-018",
+    "mdmb-4en-pinaca"
+  ],
+  "structure": {
+    "smiles": "C=CCCCN1C2=CC=CC=C2C(C(NC(C(C)(C)C)C(OC)=O)=O)=N1",
+    "compound": "MDMB-4en-PINACA",
+    "representative": true
+  },
+  "classDescription": "Synthetic cannabinoid receptor agonists (SCRAs, e.g. MDMB-4en-PINACA, ADB-BUTINACA, JWH-018) are full CB1 agonists—vastly more potent and toxic than Δ9-THC, frequently adulterating hemp flower or illicit vape liquids.",
+  "drug": {
+    "name": "synthetic-cannabinoids",
+    "pretty_name": "Synthetic Cannabinoids",
+    "aliases": [
+      "SCRAs",
+      "Spice",
+      "K2",
+      "MDMB-4en-PINACA",
+      "ADB-BUTINACA",
+      "JWH-018",
+      "AB-FUBINACA",
+      "5F-MDMB-PICA",
+      "C-Liquid",
+      "PTC",
+      "Buddha Blue",
+      "Synthetic weed"
+    ],
+    "categories": ["research-chemical", "habit-forming"],
+    "dose_note": "No safe universal dose exists for street SCRAs. Active doses span orders of magnitude (modern analogues like MDMB-4en-PINACA are active at 50–300 µg vaporised; legacy JWH-018 at 1–5 mg) and sprayed plant material suffers from extreme 'hotspots'.",
+    "formatted_onset": {
+      "_unit": "minutes",
+      "Smoked": "1-5",
+      "Oral": "30-90"
+    },
+    "formatted_duration": {
+      "_unit": "minutes",
+      "Smoked": "30-120"
+    },
+    "formatted_aftereffects": {
+      "_unit": "hours",
+      "value": "2-12"
+    },
+    "formatted_effects": [
+      "Intense anxiety",
+      "Heavy sedation",
+      "Time distortion",
+      "Rapid heart rate",
+      "Paranoia",
+      "Dissociation",
+      "Nausea"
+    ],
+    "properties": {
+      "summary": "Structurally diverse man-made full agonists at cannabinoid CB1/CB2 receptors. Unlike natural Δ9-THC (a partial CB1 agonist with a ceiling effect), modern SCRAs are ultra-potent full agonists with no ceiling effect. They are sprayed unevenly onto herbal blends or dissolved in e-liquids ('Buddha Blue', 'PTC', counterfeit THC vapes), causing severe unpredictable overdoses, seizures, acute psychosis, cardiac arrhythmias, acute kidney injury, rapid dependence, and fatalities.",
+      "after-effects": "2–12 hours (lethargy, anxiety, irritability, intense cravings)",
+      "avoid": "Alcohol, GHB/GBL, Opioids, Tramadol, Cocaine, Amphetamines, DOx, NBOMes, 5-MeO-xxT, Amanita, x-MMC",
+      "warning": "High lethality compared to natural cannabis. Frequent adulterant in CBD/low-THC hemp flower and illicit THC vape liquids across Europe.",
+      "test-kits": "Lab drug checking (GC-MS/LC-MS) or specialized SCRA test strips where available; visual inspection cannot detect sprayed flower or spiked e-liquids."
+    }
+  },
+  "harmReduction": {
+    "doseFrom": null,
+    "primaryRoute": null,
+    "margin": null,
+    "marginDanger": true,
+    "dependence": {
+      "level": 4,
+      "editorial": true
+    },
+    "spacing": {},
+    "sourceIds": ["tait2016", "darke2020", "emcdda2021_scra", "who2020_scra"]
+  },
+  "sources": [
+    { "id": "tait2016", "author": "Tait RJ et al.", "title": "A systematic review of adverse events arising from the use of synthetic cannabinoids and their associated treatment" },
+    { "id": "darke2020", "author": "Darke S et al.", "title": "Characteristics and circumstances of synthetic cannabinoid-related death" },
+    { "id": "emcdda2021_scra", "author": "EMCDDA", "title": "Risk Assessment Report on a new psychoactive substance: MDMB-4en-PINACA" },
+    { "id": "who2020_scra", "author": "WHO Expert Committee on Drug Dependence (ECDD)", "title": "Critical Review Report: MDMB-4en-PINACA" }
+  ],
+  "review": {
+    "origin": "extension",
+    "peerReviewed": false,
+    "verificationStatus": "unreviewed",
+    "lastUpdated": "2026-12-17",
+    "authoredBy": "psy.cards research synthesis",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Awaiting clinical and harm-reduction peer review."
+  }
+}

@@ -26,6 +26,9 @@
       "label": "MAOI",
       "prettyName": "MAOI",
       "group": "antidepressant",
+      "origin": "tripsit",
+      "verificationStatus": "peer-reviewed",
+      "peerReviewed": true,
       "aliases": [],
       "listAliases": [],
       "listMeta": {
@@ -60,6 +63,9 @@
       "label": "SSRI",
       "prettyName": "SSRI",
       "group": "antidepressant",
+      "origin": "tripsit",
+      "verificationStatus": "peer-reviewed",
+      "peerReviewed": true,
       "aliases": [],
       "listAliases": [],
       "listMeta": {
@@ -94,6 +100,9 @@
       "label": "Amphetamine",
       "prettyName": "Amphetamine",
       "group": "stimulant",
+      "origin": "tripsit",
+      "verificationStatus": "peer-reviewed",
+      "peerReviewed": true,
       "aliases": [],
       "listAliases": [],
       "listMeta": {
@@ -128,6 +137,9 @@
       "label": "Kokain",
       "prettyName": "Kokain",
       "group": "stimulant",
+      "origin": "tripsit",
+      "verificationStatus": "peer-reviewed",
+      "peerReviewed": true,
       "aliases": [
         "coke"
       ],
@@ -187,6 +199,9 @@
       "label": "Coffein",
       "prettyName": "Koffein",
       "group": "stimulant",
+      "origin": "tripsit",
+      "verificationStatus": "peer-reviewed",
+      "peerReviewed": true,
       "aliases": [
         "coffee"
       ],
@@ -243,11 +258,110 @@
       }
     },
     {
+      "key": "x-mmc",
+      "slug": "x-mmc",
+      "label": "x-MMC",
+      "prettyName": "x-MMC",
+      "group": "stimulant",
+      "origin": "extension",
+      "verificationStatus": "unreviewed",
+      "peerReviewed": false,
+      "aliases": [
+        "3-MMC",
+        "4-MMC",
+        "2-MMC",
+        "Mephedrone",
+        "Metaphedrone",
+        "3-methylmethcathinone",
+        "4-methylmethcathinone",
+        "M-cat",
+        "Meow meow",
+        "3M",
+        "MMC"
+      ],
+      "listAliases": [
+        "3-MMC",
+        "4-MMC",
+        "2-MMC"
+      ],
+      "listMeta": {
+        "onset": "5-15 minutes",
+        "duration": "2-4 hours",
+        "commonDose": "150-250 mg"
+      },
+      "searchTerms": [
+        "x-MMC",
+        "x-MMC",
+        "3-MMC",
+        "4-MMC",
+        "2-MMC",
+        "Mephedrone",
+        "Metaphedrone",
+        "3-methylmethcathinone",
+        "4-methylmethcathinone",
+        "M-cat",
+        "Meow meow",
+        "3M",
+        "MMC"
+      ],
+      "summary": "Substituierte Cathinon-Stimulanzien und Empathogene, die als Substrate und Freisetzer an Monoamintransportern (Dopamin, Noradrenalin, Serotonin) wirken. 4-MMC (Mephedron) erzeugt starke serotonerge Euphorie; 3-MMC ist stärker dopaminerg und stimulierend; 2-MMC wirkt vorwiegend kurz stimulierend. Als „3-MMC“ verkaufte Proben sind häufig mit 2-MMC, 3-CMC oder 4-CMC gestreckt oder ersetzt.",
+      "isClass": true,
+      "classDescription": "x-MMC ist eine Familie ringsubstituierter synthetischer Cathinone (3-MMC, 4-MMC/Mephedron, 2-MMC), die amphetaminähnliche Stimulation mit unterschiedlich stark empathogenen Effekten und starkem Nachlegedrang verbindet.",
+      "dose": {
+        "Insufflated": {
+          "Threshold": "10 mg",
+          "Light": "20-40 mg",
+          "Common": "40-60 mg",
+          "Strong": "60-120 mg",
+          "Heavy": "120 mg+"
+        },
+        "Oral": {
+          "Threshold": "25 mg",
+          "Light": "50-150 mg",
+          "Common": "150-250 mg",
+          "Strong": "250-350 mg",
+          "Heavy": "350 mg+"
+        }
+      },
+      "doseNote": null,
+      "onset": {
+        "_unit": "minutes",
+        "Insufflated": "5-15",
+        "Oral": "15-45"
+      },
+      "duration": {
+        "_unit": "hours",
+        "Insufflated": "2-4",
+        "Oral": "3-6"
+      },
+      "afterEffects": "4–24 hours (residual stimulation, insomnia, mood crash, craving)",
+      "effects": [
+        "Stimulation",
+        "Euphoria",
+        "Empathy",
+        "Increased sociability",
+        "Jaw clenching",
+        "Vasoconstriction",
+        "Compulsive redosing"
+      ],
+      "avoid": "MAOIs, MDMA, DXM, Tramadol, Cocaine, Amphetamines, GHB/GBL, Opioids, Synthetic Cannabinoids",
+      "halfLife": null,
+      "molecule": {
+        "smiles": "CC1=CC=CC(=C1)C(=O)C(C)NC",
+        "compound": "3-MMC",
+        "representative": true,
+        "assetName": "molecule_x_mmc"
+      }
+    },
+    {
       "key": "mdma",
       "slug": "mdma",
       "label": "MDMA",
       "prettyName": "MDMA",
       "group": "empathogen",
+      "origin": "tripsit",
+      "verificationStatus": "peer-reviewed",
+      "peerReviewed": true,
       "aliases": [
         "molly",
         "ecstasy",
@@ -327,6 +441,9 @@
       "label": "LSD",
       "prettyName": "LSD",
       "group": "psychedelic",
+      "origin": "tripsit",
+      "verificationStatus": "peer-reviewed",
+      "peerReviewed": true,
       "aliases": [
         "lsd-25",
         "acid",
@@ -397,6 +514,9 @@
       "label": "Zauberpilze",
       "prettyName": "Pilze",
       "group": "psychedelic",
+      "origin": "tripsit",
+      "verificationStatus": "peer-reviewed",
+      "peerReviewed": true,
       "aliases": [
         "psilocybin",
         "shrooms",
@@ -465,6 +585,9 @@
       "label": "DMT",
       "prettyName": "DMT",
       "group": "psychedelic",
+      "origin": "tripsit",
+      "verificationStatus": "peer-reviewed",
+      "peerReviewed": true,
       "aliases": [
         "n,n-dmt",
         "dimethyltryptamine"
@@ -550,6 +673,9 @@
       "label": "Meskalin",
       "prettyName": "Meskalin",
       "group": "psychedelic",
+      "origin": "tripsit",
+      "verificationStatus": "peer-reviewed",
+      "peerReviewed": true,
       "aliases": [
         "buttons",
         "mesc",
@@ -629,6 +755,9 @@
       "label": "DOx",
       "prettyName": "DOx",
       "group": "psychedelic",
+      "origin": "tripsit",
+      "verificationStatus": "peer-reviewed",
+      "peerReviewed": true,
       "aliases": [],
       "listAliases": [],
       "listMeta": {
@@ -663,6 +792,9 @@
       "label": "NBOMe",
       "prettyName": "NBOMe",
       "group": "psychedelic",
+      "origin": "tripsit",
+      "verificationStatus": "peer-reviewed",
+      "peerReviewed": true,
       "aliases": [],
       "listAliases": [],
       "listMeta": {
@@ -697,6 +829,9 @@
       "label": "2C-x",
       "prettyName": "2C-x",
       "group": "psychedelic",
+      "origin": "tripsit",
+      "verificationStatus": "peer-reviewed",
+      "peerReviewed": true,
       "aliases": [],
       "listAliases": [],
       "listMeta": {
@@ -731,6 +866,9 @@
       "label": "2C-T-x",
       "prettyName": "2C-T-x",
       "group": "psychedelic",
+      "origin": "tripsit",
+      "verificationStatus": "peer-reviewed",
+      "peerReviewed": true,
       "aliases": [],
       "listAliases": [],
       "listMeta": {
@@ -765,6 +903,9 @@
       "label": "5-MeO-xxT",
       "prettyName": "5-MeO-xxT",
       "group": "psychedelic",
+      "origin": "tripsit",
+      "verificationStatus": "peer-reviewed",
+      "peerReviewed": true,
       "aliases": [],
       "listAliases": [],
       "listMeta": {
@@ -799,6 +940,9 @@
       "label": "Ketamin",
       "prettyName": "Ketamin",
       "group": "dissociative",
+      "origin": "tripsit",
+      "verificationStatus": "peer-reviewed",
+      "peerReviewed": true,
       "aliases": [
         "k",
         "ket",
@@ -870,6 +1014,9 @@
       "label": "MXE",
       "prettyName": "MXE",
       "group": "dissociative",
+      "origin": "tripsit",
+      "verificationStatus": "peer-reviewed",
+      "peerReviewed": true,
       "aliases": [
         "methoxetamine",
         "3-meo-2'oxo-pce"
@@ -941,6 +1088,9 @@
       "label": "DXM",
       "prettyName": "Dextromethorphan",
       "group": "dissociative",
+      "origin": "tripsit",
+      "verificationStatus": "peer-reviewed",
+      "peerReviewed": true,
       "aliases": [
         "dxm",
         "robo",
@@ -1008,6 +1158,9 @@
       "label": "Lachgas",
       "prettyName": "N2O",
       "group": "dissociative",
+      "origin": "tripsit",
+      "verificationStatus": "peer-reviewed",
+      "peerReviewed": true,
       "aliases": [
         "laughing_gas",
         "n20",
@@ -1080,6 +1233,9 @@
       "label": "Alkohol",
       "prettyName": "Alkohol",
       "group": "depressant",
+      "origin": "tripsit",
+      "verificationStatus": "peer-reviewed",
+      "peerReviewed": true,
       "aliases": [
         "etoh",
         "beer",
@@ -1155,6 +1311,9 @@
       "label": "GHB/GBL",
       "prettyName": "GHB",
       "group": "depressant",
+      "origin": "tripsit",
+      "verificationStatus": "peer-reviewed",
+      "peerReviewed": true,
       "aliases": [],
       "listAliases": [],
       "listMeta": {
@@ -1207,6 +1366,9 @@
       "label": "Benzodiazepine",
       "prettyName": "Benzodiazepine",
       "group": "depressant",
+      "origin": "tripsit",
+      "verificationStatus": "peer-reviewed",
+      "peerReviewed": true,
       "aliases": [],
       "listAliases": [],
       "listMeta": {
@@ -1236,11 +1398,167 @@
       }
     },
     {
+      "key": "amanita",
+      "slug": "amanita",
+      "label": "Amanita",
+      "prettyName": "Amanita",
+      "group": "depressant",
+      "origin": "extension",
+      "verificationStatus": "unreviewed",
+      "peerReviewed": false,
+      "aliases": [
+        "Amanita muscaria",
+        "Fly agaric",
+        "Amanita pantherina",
+        "Muscimol",
+        "Ibotenic acid",
+        "Panther cap",
+        "Amanita gummies"
+      ],
+      "listAliases": [
+        "Amanita muscaria",
+        "Fly agaric",
+        "Amanita pantherina"
+      ],
+      "listMeta": {
+        "onset": "30-120 minutes",
+        "duration": "4-10 hours",
+        "commonDose": "5-10 g"
+      },
+      "searchTerms": [
+        "Amanita",
+        "Amanita",
+        "Amanita muscaria",
+        "Fly agaric",
+        "Amanita pantherina",
+        "Muscimol",
+        "Ibotenic acid",
+        "Panther cap",
+        "Amanita gummies"
+      ],
+      "summary": "Ein GABAerger Pilz (Amanita muscaria und der deutlich stärkere A. pantherina) mit Muscimol (selektiver orthosterischer GABA-A-Agonist) und Ibotensäure (NMDA-/Glutamat-Agonist). Anders als Psilocybin-Pilze wirkt er als Sedativum-Hypnotikum und atypisches traumartiges Halluzinogen statt als serotonerges Psychedelikum. Rohe Pilze enthalten viel Ibotensäure, die starke Übelkeit, Muskelzuckungen, Delir und Krampfanfälle auslöst.",
+      "isClass": true,
+      "classDescription": "Amanita umfasst Isoxazol-Pilze (Amanita muscaria, A. pantherina), deren Hauptwirkstoff Muscimol ein potenter GABA-A-Agonist ist — pharmakologisch völlig verschieden von Psilocybin-Pilzen.",
+      "dose": {
+        "Oral": {
+          "Threshold": "0.5-1 g",
+          "Light": "1-5 g",
+          "Common": "5-10 g",
+          "Strong": "10-20 g",
+          "Heavy": "20-30 g+"
+        }
+      },
+      "doseNote": null,
+      "onset": {
+        "_unit": "minutes",
+        "Oral": "30-120"
+      },
+      "duration": {
+        "_unit": "hours",
+        "Oral": "4-10"
+      },
+      "afterEffects": "6–24 hours (grogginess, sedation, vivid dreams)",
+      "effects": [
+        "Sedation",
+        "Dreamlike state",
+        "Time distortion",
+        "Ataxia",
+        "Nausea",
+        "Muscle twitching",
+        "Confusion"
+      ],
+      "avoid": "Alcohol, Benzodiazepines, GHB/GBL, Opioids, Tramadol, Ketamine, MXE, DXM, Cocaine, Synthetic Cannabinoids",
+      "halfLife": null,
+      "molecule": {
+        "smiles": "C1=C(ONC1=O)CN",
+        "compound": "Muscimol",
+        "representative": false,
+        "assetName": "molecule_amanita"
+      }
+    },
+    {
+      "key": "poppers",
+      "slug": "poppers",
+      "label": "Poppers",
+      "prettyName": "Poppers",
+      "group": "depressant",
+      "origin": "extension",
+      "verificationStatus": "unreviewed",
+      "peerReviewed": false,
+      "aliases": [
+        "Alkyl nitrites",
+        "Amyl nitrite",
+        "Pentyl nitrite",
+        "Isobutyl nitrite",
+        "Isopropyl nitrite",
+        "Butyl nitrite",
+        "Rush",
+        "Jungle Juice",
+        "Liquid Gold"
+      ],
+      "listAliases": [
+        "Alkyl nitrites",
+        "Amyl nitrite",
+        "Pentyl nitrite"
+      ],
+      "listMeta": {
+        "onset": "5-15 seconds",
+        "duration": "1-3 minutes",
+        "commonDose": null
+      },
+      "searchTerms": [
+        "Poppers",
+        "Poppers",
+        "Alkyl nitrites",
+        "Amyl nitrite",
+        "Pentyl nitrite",
+        "Isobutyl nitrite",
+        "Isopropyl nitrite",
+        "Butyl nitrite",
+        "Rush",
+        "Jungle Juice",
+        "Liquid Gold"
+      ],
+      "summary": "Flüchtige flüssige organische Nitrite, die direkt aus dem Fläschchen inhaliert werden und als rasche Stickstoffmonoxid-(NO)-Donoren Gefäß- und glatte Muskulatur entspannen. Die Wirkung erreicht binnen Sekunden ihren Höhepunkt und klingt in 1–3 Minuten ab. Hauptgefahren sind lebensbedrohlicher Blutdruckabfall mit PDE5-Hemmern (Viagra/Cialis), Methämoglobinämie (tödlich bei Verschlucken oder starkem Inhalieren), Hautverätzungen und Poppers-Makulopathie (zentraler Sehschaden, stark verknüpft mit Isopropylnitrit).",
+      "isClass": true,
+      "classDescription": "Poppers sind flüchtige Alkylnitrite (Amyl-, Pentyl-, Isobutyl- oder Isopropylnitrit), die für einen kurzen vasodilatatorischen Rausch und Entspannung der glatten Muskulatur inhaliert werden. Lebensgefährlich mit Potenzmitteln (PDE5-Hemmern) oder beim Verschlucken.",
+      "dose": null,
+      "doseNote": null,
+      "onset": {
+        "_unit": "seconds",
+        "value": "5-15"
+      },
+      "duration": {
+        "_unit": "minutes",
+        "value": "1-3"
+      },
+      "afterEffects": "5–30 minutes (throbbing headache, flushing, lightheadedness)",
+      "effects": [
+        "Head rush",
+        "Warmth and flushing",
+        "Brief euphoria",
+        "Smooth muscle relaxation",
+        "Dizziness",
+        "Headache"
+      ],
+      "avoid": "PDE5 inhibitors (Viagra/Cialis/sildenafil/tadalafil), Alcohol, GHB/GBL, Opioids, Cocaine, Amphetamines, Nitrous, DOx, NBOMes, 5-MeO-xxT",
+      "halfLife": null,
+      "molecule": {
+        "smiles": "CC(C)CCON=O",
+        "compound": "Amyl nitrite",
+        "representative": true,
+        "assetName": "molecule_poppers"
+      }
+    },
+    {
       "key": "opioids",
       "slug": "opioids",
       "label": "Opioide",
       "prettyName": "Opioide",
       "group": "opioid",
+      "origin": "tripsit",
+      "verificationStatus": "peer-reviewed",
+      "peerReviewed": true,
       "aliases": [],
       "listAliases": [],
       "listMeta": {
@@ -1275,6 +1593,9 @@
       "label": "Tramadol",
       "prettyName": "Tramadol",
       "group": "opioid",
+      "origin": "tripsit",
+      "verificationStatus": "peer-reviewed",
+      "peerReviewed": true,
       "aliases": [
         "tram"
       ],
@@ -1333,11 +1654,95 @@
       }
     },
     {
+      "key": "kratom",
+      "slug": "kratom",
+      "label": "Kratom",
+      "prettyName": "Kratom",
+      "group": "opioid",
+      "origin": "extension",
+      "verificationStatus": "unreviewed",
+      "peerReviewed": false,
+      "aliases": [
+        "Mitragyna speciosa",
+        "Mitragynine",
+        "7-hydroxymitragynine",
+        "7-OH",
+        "7-OH-MIT",
+        "Ketum",
+        "Biak-biak",
+        "Maeng Da"
+      ],
+      "listAliases": [
+        "Mitragyna speciosa",
+        "Mitragynine",
+        "7-hydroxymitragynine"
+      ],
+      "listMeta": {
+        "onset": "15-40 minutes",
+        "duration": "3-6 hours",
+        "commonDose": "3-5 g"
+      },
+      "searchTerms": [
+        "Kratom",
+        "Kratom",
+        "Mitragyna speciosa",
+        "Mitragynine",
+        "7-hydroxymitragynine",
+        "7-OH",
+        "7-OH-MIT",
+        "Ketum",
+        "Biak-biak",
+        "Maeng Da"
+      ],
+      "summary": "Pflanzliches Blattpräparat mit dosisabhängiger biphasischer Wirkung: in niedrigen Dosen (1–3 g) adrenerg-anregend, in höheren Dosen (5 g+) μ-opioidartig schmerzlindernd und sedierend. Mitragynin ist ein G-Protein-geprägter μ-Opioid-Partialagonist, der über CYP3A4 zu potentem 7-Hydroxymitragynin metabolisiert wird. Kratom-Alkaloide hemmen CYP2D6 und CYP3A4 stark — was klinisch bedeutsame Wechselwirkungen auslöst — und isolierte 7-OH-Produkte wirken wie stark süchtig machende Opioide.",
+      "isClass": false,
+      "classDescription": null,
+      "dose": {
+        "Oral": {
+          "Threshold": "1 g",
+          "Light": "2-3 g",
+          "Common": "3-5 g",
+          "Strong": "5-8 g",
+          "Heavy": "8 g+"
+        }
+      },
+      "doseNote": null,
+      "onset": {
+        "_unit": "minutes",
+        "Oral": "15-40"
+      },
+      "duration": {
+        "_unit": "hours",
+        "Oral": "3-6"
+      },
+      "afterEffects": "2–6 hours",
+      "effects": [
+        "Mild stimulation",
+        "Pain relief",
+        "Sedation",
+        "Euphoria",
+        "Nausea",
+        "Itching",
+        "Pupil constriction"
+      ],
+      "avoid": "Opioids, Benzodiazepines, GHB/GBL, Tramadol, Alcohol, Ketamine, MXE, DXM, MAOIs, Amanita",
+      "halfLife": null,
+      "molecule": {
+        "smiles": "CC[C@@H]1CN2CCc3c([nH]c4cccc(OC)c34)[C@@H]2C[C@@H]1/C(=C\\OC)/C(=O)OC",
+        "compound": "Mitragynine",
+        "representative": false,
+        "assetName": "molecule_kratom"
+      }
+    },
+    {
       "key": "cannabis",
       "slug": "cannabis",
       "label": "Cannabis",
       "prettyName": "Cannabis",
       "group": "cannabinoid",
+      "origin": "tripsit",
+      "verificationStatus": "peer-reviewed",
+      "peerReviewed": true,
       "aliases": [
         "weed",
         "thc",
@@ -1410,6 +1815,88 @@
         "compound": "Δ9-THC",
         "representative": false,
         "assetName": "molecule_cannabis"
+      }
+    },
+    {
+      "key": "synthetic-cannabinoids",
+      "slug": "synthetic-cannabinoids",
+      "label": "Synthetische Cannabinoide",
+      "prettyName": "Synthetische Cannabinoide",
+      "group": "cannabinoid",
+      "origin": "extension",
+      "verificationStatus": "unreviewed",
+      "peerReviewed": false,
+      "aliases": [
+        "SCRAs",
+        "Spice",
+        "K2",
+        "MDMB-4en-PINACA",
+        "ADB-BUTINACA",
+        "JWH-018",
+        "AB-FUBINACA",
+        "5F-MDMB-PICA",
+        "C-Liquid",
+        "PTC",
+        "Buddha Blue",
+        "Synthetic weed"
+      ],
+      "listAliases": [
+        "SCRAs",
+        "Spice",
+        "K2"
+      ],
+      "listMeta": {
+        "onset": "1-5 minutes",
+        "duration": "30-120 minutes",
+        "commonDose": null
+      },
+      "searchTerms": [
+        "Synthetische Cannabinoide",
+        "Synthetische Cannabinoide",
+        "SCRAs",
+        "Spice",
+        "K2",
+        "MDMB-4en-PINACA",
+        "ADB-BUTINACA",
+        "JWH-018",
+        "AB-FUBINACA",
+        "5F-MDMB-PICA",
+        "C-Liquid",
+        "PTC",
+        "Buddha Blue",
+        "Synthetic weed"
+      ],
+      "summary": "Strukturell vielfältige, vollsynthetische Agonisten an CB1-/CB2-Rezeptoren. Anders als natürliches Δ9-THC (Partialagonist mit Deckeneffekt) sind moderne SCRAs hochpotente Vollagonisten ohne Deckeneffekt. Ungleichmäßig auf Kräutermischungen gesprüht oder in E-Liquids gelöst („Buddha Blue“, „PTC“, gefälschte THC-Vapes), verursachen sie unberechenbare Überdosierungen, Krampfanfälle, akute Psychosen, Herzrhythmusstörungen, akutes Nierenversagen, rasche Abhängigkeit und Todesfälle.",
+      "isClass": true,
+      "classDescription": "Synthetische Cannabinoid-Rezeptoragonisten (SCRAs, z. B. MDMB-4en-PINACA, ADB-BUTINACA, JWH-018) sind volle CB1-Agonisten — deutlich potenter und toxischer als Δ9-THC und häufig als Streckmittel in CBD-Blüten oder illegalen Vape-Liquids.",
+      "dose": null,
+      "doseNote": null,
+      "onset": {
+        "_unit": "minutes",
+        "Smoked": "1-5",
+        "Oral": "30-90"
+      },
+      "duration": {
+        "_unit": "minutes",
+        "Smoked": "30-120"
+      },
+      "afterEffects": "2–12 hours (lethargy, anxiety, irritability, intense cravings)",
+      "effects": [
+        "Intense anxiety",
+        "Heavy sedation",
+        "Time distortion",
+        "Rapid heart rate",
+        "Paranoia",
+        "Dissociation",
+        "Nausea"
+      ],
+      "avoid": "Alcohol, GHB/GBL, Opioids, Tramadol, Cocaine, Amphetamines, DOx, NBOMes, 5-MeO-xxT, Amanita, x-MMC",
+      "halfLife": null,
+      "molecule": {
+        "smiles": "C=CCCCN1C2=CC=CC=C2C(C(NC(C(C)(C)C)C(OC)=O)=O)=N1",
+        "compound": "MDMB-4en-PINACA",
+        "representative": true,
+        "assetName": "molecule_synthetic_cannabinoids"
       }
     }
   ]

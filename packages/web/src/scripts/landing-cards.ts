@@ -19,6 +19,7 @@ import { CARD_REQUEST_HEADERS } from "./card-request";
 
 const DESKTOP_MQ = "(min-width: 821px)";
 const CARD_UPDATE_DEBOUNCE_MS = 160;
+const UNREVIEWED_STORAGE_KEY = "psy-show-unreviewed";
 
 let layout: AutoLayout | null = null;
 let listRoot: HTMLElement | null = null;
@@ -27,6 +28,7 @@ let statusRoot: HTMLElement | null = null;
 let statusText: HTMLElement | null = null;
 let retryButton: HTMLButtonElement | null = null;
 let activeGroup = "all";
+let showUnreviewed = true;
 let initialised = false;
 let reducedMotion = false;
 let desktopQuery: MediaQueryList | null = null;
@@ -41,6 +43,22 @@ const cardCache = new Map<string, string>();
 
 function prefersReducedMotion(): boolean {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function readShowUnreviewedPreference(): boolean {
+  try {
+    return window.localStorage.getItem(UNREVIEWED_STORAGE_KEY) !== "false";
+  } catch {
+    return true;
+  }
+}
+
+function writeShowUnreviewedPreference(visible: boolean): void {
+  try {
+    window.localStorage.setItem(UNREVIEWED_STORAGE_KEY, visible ? "true" : "false");
+  } catch {
+    // Ignore storage errors (private mode / blocked storage).
+  }
 }
 
 function isDesktop(): boolean {
@@ -98,20 +116,32 @@ function scrollReadingToTop(): void {
   document.querySelector(".browse-reading")?.scrollTo({ top: 0, behavior: "auto" });
 }
 
-function applyFilter(group: string): void {
+function cardMatchesFilter(card: HTMLElement, group: string): boolean {
+  const isUnreviewedCard = card.dataset.unreviewed === "true";
+  if (!showUnreviewed && isUnreviewedCard) return false;
+  if (group === "all") return true;
+  if (group === "unreviewed") return isUnreviewedCard;
+  return card.dataset.group === group;
+}
+
+function applyFilter(
+  group: string,
+  options: { animate?: boolean; scroll?: boolean } = {}
+): void {
+  const { animate: shouldAnimate = true, scroll = true } = options;
   activeGroup = group;
   setTabState(group);
 
   const run = () => {
     for (const card of getCards()) {
-      const matches = group === "all" || card.dataset.group === group;
+      const matches = cardMatchesFilter(card, group);
       card.classList.toggle("is-filtered-out", !matches);
     }
   };
 
-  if (!layout || reducedMotion) {
+  if (!shouldAnimate || !layout || reducedMotion) {
     run();
-    scrollFirstItemIntoView();
+    if (scroll) scrollFirstItemIntoView();
     return;
   }
 
@@ -122,26 +152,73 @@ function applyFilter(group: string): void {
     enterFrom: { opacity: 0, scale: 0.96 },
     leaveTo: { opacity: 0, scale: 0.96 },
   });
-  requestAnimationFrame(scrollFirstItemIntoView);
+  if (scroll) requestAnimationFrame(scrollFirstItemIntoView);
+}
+
+function applyShowUnreviewed(
+  visible: boolean,
+  options: { animate?: boolean; persist?: boolean } = {}
+): void {
+  const { animate: shouldAnimate = true, persist = false } = options;
+  showUnreviewed = visible;
+
+  if (persist) {
+    writeShowUnreviewedPreference(visible);
+  }
+
+  const toggle = document.querySelector<HTMLInputElement>("[data-landing-unreviewed-toggle]");
+  if (toggle) {
+    toggle.checked = visible;
+  }
+
+  const unreviewedTab = document.querySelector<HTMLElement>(
+    '[data-landing-nav] [data-tab="unreviewed"]'
+  );
+  if (unreviewedTab) {
+    unreviewedTab.hidden = !visible;
+  }
+
+  if (!visible && activeGroup === "unreviewed") {
+    activeGroup = "all";
+  }
+
+  applyFilter(activeGroup, { animate: shouldAnimate, scroll: false });
+
+  if (!visible && selectedSlug) {
+    const selectedCard = getCards().find((card) => card.dataset.slug === selectedSlug);
+    if (selectedCard?.dataset.unreviewed === "true") {
+      const firstReviewed =
+        getCards().find(
+          (card) =>
+            !card.classList.contains("is-filtered-out") &&
+            card.dataset.unreviewed !== "true"
+        ) ?? getCards().find((card) => card.dataset.unreviewed !== "true");
+      if (firstReviewed?.dataset.slug) {
+        scheduleCardUpdate(firstReviewed.dataset.slug, false);
+      }
+    }
+  }
 }
 
 function runEntrance(): void {
-  const cards = getCards();
-  if (!cards.length) return;
+  const allCards = getCards();
+  if (!allCards.length) return;
 
-  if (reducedMotion) {
-    for (const card of cards) {
-      card.style.opacity = "1";
-      card.style.transform = "";
-    }
-    return;
+  for (const card of allCards) {
+    card.style.opacity = "1";
+    card.style.transform = "";
   }
 
-  for (const card of cards) {
+  const visibleCards = allCards.filter(
+    (card) => !card.classList.contains("is-filtered-out")
+  );
+  if (!visibleCards.length || reducedMotion) return;
+
+  for (const card of visibleCards) {
     card.style.opacity = "0";
   }
 
-  animate(cards, {
+  animate(visibleCards, {
     opacity: [0, 1],
     y: [18, 0],
     delay: stagger(40, { from: "first" }),
@@ -351,6 +428,13 @@ export function initLandingCards(): void {
     window.addEventListener("popstate", handlePopState);
   }
 
+  const unreviewedToggle = document.querySelector<HTMLInputElement>(
+    "[data-landing-unreviewed-toggle]"
+  );
+  unreviewedToggle?.addEventListener("change", () => {
+    applyShowUnreviewed(unreviewedToggle.checked, { animate: true, persist: true });
+  });
+
   try {
     layout = createLayout(listRoot, {
       children: "[data-list-card]",
@@ -362,6 +446,11 @@ export function initLandingCards(): void {
   } catch {
     layout = null;
   }
+
+  applyShowUnreviewed(readShowUnreviewedPreference(), {
+    animate: false,
+    persist: false,
+  });
 
   runEntrance();
 }

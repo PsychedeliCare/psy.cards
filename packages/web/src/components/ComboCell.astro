@@ -6,6 +6,7 @@ import { sortPair } from "../data/config";
 import type { Locale } from "../i18n/locales";
 import { getUiMessages } from "../i18n/load-locale";
 import { t } from "../i18n/ui";
+import { isUnreviewed } from "../../../../packages/shared/lib/extension-types";
 
 interface Props {
   rowKey: string;
@@ -26,12 +27,14 @@ const {
 } = Astro.props;
 
 const ui = getUiMessages(locale);
-const { definition, note, sources } = getInteraction(rowKey, colKey, locale);
+const { definition, note, sources, review } = getInteraction(rowKey, colKey, locale);
+const unreviewed = isUnreviewed(review);
 const [aKey, bKey] = sortPair(locale, rowKey, colKey);
 const slug = pairSlug(aKey, bKey);
 const href = `${comboRoute}?combo=${slug}`;
 const sourceCount = sources?.length ?? 0;
 const metadataLabels = [
+  unreviewed ? t(locale, ui, "review.badgeShort") : null,
   note ? t(locale, ui, "comboCard.noteOnPair") : null,
   sourceCount > 0 ? `${t(locale, ui, "comboCard.sources")}: ${sourceCount}` : null,
 ].filter((label): label is string => Boolean(label));
@@ -47,6 +50,8 @@ const tooltipTitle = `${rowLabel} + ${colLabel} = ${definition.label}`;
   data-combo-tooltip
   data-has-note={String(Boolean(note))}
   data-has-sources={String(sourceCount > 0)}
+  data-unreviewed={unreviewed ? "true" : undefined}
+  data-tooltip-unreviewed={unreviewed ? "true" : undefined}
   data-tooltip-key={slug}
   data-tooltip-title={tooltipTitle}
   data-tooltip-status={definition.statusKey}
@@ -120,6 +125,23 @@ const tooltipTitle = `${rowLabel} + ${colLabel} = ${definition.label}`;
 
   .combo-cell:focus-within :global(.combo-cell__icon) {
     transform: scale(1.08);
+  }
+
+  .combo-cell[data-unreviewed="true"] {
+    border-style: dashed;
+    opacity: var(--unreviewed-cell-opacity, 0.62);
+    filter: saturate(var(--unreviewed-saturate, 0.34));
+    background-image: repeating-linear-gradient(
+      -45deg,
+      transparent 0 5px,
+      color-mix(in oklab, var(--hue, var(--color-unknown)) 8%, transparent) 5px 6px
+    );
+  }
+
+  .combo-cell[data-unreviewed="true"]:hover,
+  .combo-cell[data-unreviewed="true"]:focus-within {
+    opacity: 0.88;
+    filter: saturate(0.55);
   }
 
   .combo-cell__hit-area:focus-visible {

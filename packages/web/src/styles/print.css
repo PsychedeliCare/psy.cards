@@ -980,3 +980,61 @@
 .print-face.group-opioid { --hue: var(--color-opioid); }
 .print-face.group-cannabinoid { --hue: var(--color-cannabinoid); }
 .print-face.group-antidepressant { --hue: var(--color-antidepressant); }
+
+/* ---------- Unreviewed print draft treatment ---------- */
+
+.print-face[data-unreviewed="true"] {
+  border: 0.45mm dashed #92400e;
+}
+
+.print-face[data-unreviewed="true"] .print-face-accent {
+  filter: saturate(0.3);
+  opacity: 0.72;
+}
+
+.print-face[data-unreviewed="true"] .print-group-pill {
+  filter: saturate(0.34);
+  border: 0.2mm dashed rgba(20, 21, 18, 0.45);
+}
+
+.print-draft-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.1mm;
+  align-self: flex-start;
+  padding: 0.65mm 1.9mm;
+  border: 0.25mm dashed #92400e;
+  border-radius: 1mm;
+  background: #fef3c7;
+  color: #78350f;
+  font-size: 5.5pt;
+  font-weight: 850;
+  letter-spacing: 0.08em;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.print-draft-strip--footer {
+  margin-bottom: 0.7mm;
+  font-size: 5.1pt;
+  padding: 0.5mm 1.5mm;
+}
+
+.print-avoid__chip[data-unreviewed="true"] {
+  filter: saturate(0.38);
+  outline: 0.25mm dashed rgba(20, 21, 18, 0.5);
+  outline-offset: -0.35mm;
+}
+
+.print-gallery-item h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+
+@media print {
+  .print-output .print-face[data-unreviewed="true"] {
+    border: 0.45mm dashed #92400e;
+  }
+}

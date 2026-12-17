@@ -212,10 +212,28 @@ function writeImageSet(assetName, png) {
   );
 }
 
-async function main() {
+function loadMergedSubstances() {
   const substances = JSON.parse(
     fs.readFileSync(path.join(sharedRoot, "data/substances.json"), "utf8")
   );
+  const extDir = path.join(sharedRoot, "data/extensions/substances");
+  if (fs.existsSync(extDir)) {
+    for (const file of fs.readdirSync(extDir).filter((f) => f.endsWith(".json")).sort()) {
+      const ext = JSON.parse(fs.readFileSync(path.join(extDir, file), "utf8"));
+      if (ext?.key && ext?.structure?.smiles) {
+        substances[ext.key] = {
+          smiles: ext.structure.smiles,
+          compound: ext.structure.compound,
+          ...(ext.structure.representative ? { representative: true } : {}),
+        };
+      }
+    }
+  }
+  return substances;
+}
+
+async function main() {
+  const substances = loadMergedSubstances();
 
   if (web) {
     // Prepare every image before writing so a bad structure cannot leave a

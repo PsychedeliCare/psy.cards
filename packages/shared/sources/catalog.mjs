@@ -113,6 +113,19 @@ export const providers = [
     limitations: ["The local Git date records a repository change, not chemical validation or retrieval from a scientific provider.", "Do not infer an unrecorded PubChem or other external import."],
   },
   {
+    id: "local-extensions", name: "psy.cards · composable dataset extensions", kind: "local",
+    role: "Emerging substances and interactions beyond TripSit", url: "https://github.com/psychedelicare/psy.cards/tree/main/packages/shared/data/extensions",
+    inputs: [directory("packages/shared/data/extensions", ".json"), directory("packages/shared/i18n/extensions", ".json")],
+    description: "Composable extension files adding substances and interaction ratings absent from TripSit's combination chart without modifying upstream git submodules. Unreviewed entries are visually desaturated and marked 'Not yet peer-reviewed' until verified.",
+    licenseStatement: "Local editorial dataset; cited scientific publications remain under their publishers' terms.",
+    fields: [
+      field("data/extensions/substances/*.json", "Extended substance profiles, representative SMILES, harm-reduction ratings, citations and review metadata.", "Merged into substances.json, cards.json and prerendered molecule assets.", "Merged non-destructively over TripSit baseline; upstream updates take precedence on chart collisions."),
+      field("data/extensions/combos.json", "Extended interaction statuses, mechanistic notes, citations and review metadata.", "Merged into combos.json matrix and pair entries.", "Keyed by canonical sorted pair; unreviewed cells carry desaturated dashed styling."),
+      field("i18n/extensions/{locale}/*", "Localized labels, class descriptions, drug overlays, harm-reduction texts and combo notes.", "Merged into per-locale data packs.", "Field-by-field English fallback; _source tracks drift for /admin translation auditing."),
+    ],
+    limitations: ["Entries with verificationStatus != 'peer-reviewed' are research syntheses awaiting independent clinical and community peer review.", "Upstream TripSit additions are automatically monitored for overlaps on /admin."],
+  },
+  {
     id: "psychonautwiki", name: "PsychonautWiki · inherited effect links", kind: "indirect",
     role: "Linked effect vocabulary", url: "https://psychonautwiki.org", inputs: [], inheritedFrom: "tripsit-facts",
     description: "Effect names and URLs arrive through TripSit's pweffects field; there is no independent PsychonautWiki importer.",

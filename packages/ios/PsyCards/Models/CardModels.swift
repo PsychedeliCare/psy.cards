@@ -38,6 +38,9 @@ struct SubstanceCardData: Codable, Hashable, Sendable, Identifiable {
     var key: String
     var slug: String
     var group: String
+    var origin: String?
+    var verificationStatus: String?
+    var peerReviewed: Bool?
     var displayName: String
     var groupLabel: String
     var aliases: [String]
@@ -153,6 +156,9 @@ struct AvoidCombo: Codable, Hashable, Sendable, Identifiable {
     var statusKey: String
     var statusLabel: String
     var icon: String
+    var origin: String?
+    var verificationStatus: String?
+    var peerReviewed: Bool?
 
     var id: String { key }
 }

@@ -3,15 +3,11 @@
  * Watches for dynamically injected modal content (combo + substance cards).
  */
 
-import substancesData from "../../../../packages/shared/data/substances.json";
+import { getAllSubstanceStructures, type SubstanceStructure } from "../data/substances";
 
 type SmilesDrawerModule = typeof import("smiles-drawer").default;
 
-type SubstanceEntry = {
-  smiles: string;
-  compound: string;
-  representative?: boolean;
-};
+type SubstanceEntry = SubstanceStructure;
 
 type SubstancesMap = Record<string, SubstanceEntry>;
 
@@ -85,7 +81,7 @@ async function loadDrawer(): Promise<SmilesDrawerModule> {
 
 async function loadSubstances(): Promise<SubstancesMap> {
   if (substancesMap) return substancesMap;
-  substancesMap = substancesData as SubstancesMap;
+  substancesMap = getAllSubstanceStructures();
   return substancesMap;
 }
 

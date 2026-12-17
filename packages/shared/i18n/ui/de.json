@@ -51,7 +51,10 @@
     "viewSwitchAria": "Zwischen Substanzen und Kombinationen wechseln",
     "viewList": "Liste",
     "viewWheel": "Rad",
-    "browseSwitchAria": "Zwischen Rad- und Listenansicht wechseln"
+    "browseSwitchAria": "Zwischen Rad- und Listenansicht wechseln",
+    "tabUnreviewed": "Ungeprüft",
+    "unreviewedToggleTitle": "Substanzen ein- oder ausblenden, die noch auf fachliche Prüfung warten",
+    "unreviewedToggleAria": "Ungeprüfte Substanzen anzeigen"
   },
   "footer": {
     "projectBy": "Ein Projekt von",
@@ -95,6 +98,9 @@
     "medication": "Medikamente",
     "medicationTitle": "MAO-Hemmer und SSRIs anzeigen",
     "medicationAriaLabel": "Medikamente anzeigen",
+    "unreviewed": "Ungeprüft",
+    "unreviewedTitle": "Substanzen ein- oder ausblenden, die noch auf fachliche Prüfung warten",
+    "unreviewedAriaLabel": "Ungeprüfte Substanzen anzeigen",
     "highlightOnHover": "Bei Hover hervorheben",
     "highlightTitle": "Hover-Hervorhebung umschalten",
     "showGroup": "{group} anzeigen",
@@ -384,6 +390,26 @@
     "prompt": "Wähle dein Land, um Rechtslage, Notrufnummer und Hilfe vor Ort zu sehen.",
     "hint": "Legt Notrufnummer, Rechtslage und lokale Angebote auf den Karten fest.",
     "privacy": "Nur auf diesem Gerät gespeichert.",
-    "noData": "Für dieses Land gibt es noch keine Daten."
+    "noData": "Für dieses Land gibt es noch keine Daten.",
+    "noSubstanceData": "Der rechtliche Status dieser Substanz in {country} ist noch nicht erfasst."
+  },
+  "review": {
+    "badgeShort": "Nicht geprüft",
+    "bannerTitle": "Noch nicht fachlich geprüft",
+    "bannerBody": "Dieser Eintrag erweitert TripSit um weitere Quellen und wurde noch nicht fachlich geprüft. Dosen und Risiken unabhängig prüfen.",
+    "comboBannerBody": "Diese Wechselwirkung erweitert TripSit und wurde noch nicht fachlich geprüft. Vor dem Kombinieren sorgfältig recherchieren.",
+    "legendLabel": "Noch nicht fachlich geprüft",
+    "legendDefinition": "Entsättigte, gestrichelte Felder erweitern TripSit um neuere Substanzen oder Hinweise und warten auf fachliche Prüfung.",
+    "extensionContributeNote": "Dieser Eintrag ist eine psy.cards-Erweiterung über TripSit hinaus und wartet auf fachliche Prüfung.",
+    "printStamp": "Entwurf · Nicht geprüft",
+    "statusUnreviewed": "Ungeprüft",
+    "statusInReview": "In Prüfung",
+    "statusPeerReviewed": "Fachlich geprüft",
+    "originTripsit": "TripSit-Basis",
+    "originExtension": "psy.cards-Erweiterung",
+    "provenanceTitle": "Quelle & Prüfung",
+    "originLabel": "Herkunft",
+    "statusLabel": "Prüfstatus",
+    "lastUpdatedLabel": "Zuletzt aktualisiert"
   }
 }

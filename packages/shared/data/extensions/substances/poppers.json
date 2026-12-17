@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "key": "poppers",
+  "slug": "poppers",
+  "mode": "add",
+  "label": "Poppers",
+  "group": "depressant",
+  "isClass": true,
+  "upstreamAliases": ["amyl-nitrite", "isobutyl-nitrite", "alkyl-nitrites"],
+  "structure": {
+    "smiles": "CC(C)CCON=O",
+    "compound": "Amyl nitrite",
+    "representative": true
+  },
+  "classDescription": "Poppers are volatile alkyl nitrites (amyl, pentyl, isobutyl, or isopropyl nitrite) inhaled for a brief vasodilatory rush and smooth-muscle relaxation. Potentially fatal with erectile dysfunction (PDE5) medications or if swallowed.",
+  "drug": {
+    "name": "poppers",
+    "pretty_name": "Poppers",
+    "aliases": [
+      "Alkyl nitrites",
+      "Amyl nitrite",
+      "Pentyl nitrite",
+      "Isobutyl nitrite",
+      "Isopropyl nitrite",
+      "Butyl nitrite",
+      "Rush",
+      "Jungle Juice",
+      "Liquid Gold"
+    ],
+    "categories": ["depressant"],
+    "dose_note": "Inhaled vapor only: 1–2 short sniffs seated or lying down, breathing fresh air between hits. Never swallow the liquid—even a single sip can cause fatal methemoglobinemia.",
+    "formatted_onset": {
+      "_unit": "seconds",
+      "value": "5-15"
+    },
+    "formatted_duration": {
+      "_unit": "minutes",
+      "value": "1-3"
+    },
+    "formatted_aftereffects": {
+      "_unit": "minutes",
+      "value": "5-30"
+    },
+    "formatted_effects": [
+      "Head rush",
+      "Warmth and flushing",
+      "Brief euphoria",
+      "Smooth muscle relaxation",
+      "Dizziness",
+      "Headache"
+    ],
+    "properties": {
+      "summary": "Volatile liquid organic nitrites inhaled directly from the bottle, acting as rapid exogenous nitric oxide (NO) donors that relax vascular and involuntary smooth muscle. Effects peak within seconds and fade within 1–3 minutes. Major hazards include life-threatening hypotension with PDE5 inhibitors (Viagra/Cialis), methemoglobinemia (fatal if swallowed or heavily huffed), chemical skin burns, and poppers maculopathy (central vision damage, strongly linked to isopropyl nitrite).",
+      "after-effects": "5–30 minutes (throbbing headache, flushing, lightheadedness)",
+      "avoid": "PDE5 inhibitors (Viagra/Cialis/sildenafil/tadalafil), Alcohol, GHB/GBL, Opioids, Cocaine, Amphetamines, Nitrous, DOx, NBOMes, 5-MeO-xxT",
+      "warning": "NEVER combine with erectile dysfunction medications (sildenafil, tadalafil, vardenafil) or nitrate heart drugs—causes catastrophic blood-pressure collapse. Never swallow; highly flammable.",
+      "test-kits": "Check bottle formulation labels where listed: avoid isopropyl nitrite (highest maculopathy risk) and keep bottles upright away from skin, eyes, and flames."
+    }
+  },
+  "harmReduction": {
+    "doseFrom": null,
+    "primaryRoute": null,
+    "margin": {
+      "ratio": 8,
+      "source": "gable2004",
+      "compound": "Isobutyl nitrite"
+    },
+    "marginDanger": false,
+    "dependence": {
+      "level": 1,
+      "editorial": true
+    },
+    "spacing": {},
+    "sourceIds": ["gable2004", "romanelli2004", "hunter2011", "davies2012", "acmd2016"]
+  },
+  "sources": [
+    { "id": "romanelli2004", "author": "Romanelli F et al.", "title": "Poppers: epidemiology and clinical management of inhaled nitrite abuse" },
+    { "id": "hunter2011", "author": "Hunter L et al.", "title": "Methaemoglobinaemia associated with the use of cocaine and volatile nitrites as recreational drugs: a review" },
+    { "id": "davies2012", "author": "Davies AJ et al.", "title": "'Poppers maculopathy'—an emerging ophthalmic reaction to recreational substance abuse" },
+    { "id": "acmd2016", "author": "UK Advisory Council on the Misuse of Drugs (ACMD)", "title": "ACMD review of alkyl nitrites (\"poppers\")" }
+  ],
+  "review": {
+    "origin": "extension",
+    "peerReviewed": false,
+    "verificationStatus": "unreviewed",
+    "lastUpdated": "2026-12-17",
+    "authoredBy": "psy.cards research synthesis",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Awaiting clinical and harm-reduction peer review."
+  }
+}

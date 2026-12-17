@@ -5,19 +5,22 @@ import { t } from "../i18n/ui";
 
 interface Props {
   locale?: Locale;
+  origin?: "tripsit" | "extension";
 }
 
-const { locale = "en" } = Astro.props;
+const { locale = "en", origin = "tripsit" } = Astro.props;
 const ui = getUiMessages(locale);
 
 const tripsitIssuesUrl = "https://github.com/TripSit/drugs/issues";
 const psyCardsRepoUrl = "https://github.com/psychedelicare/psy.cards";
+const isExtension = origin === "extension";
+const contributeUrl = isExtension ? psyCardsRepoUrl : tripsitIssuesUrl;
 ---
 
 <section class="card-contribute">
   <a
     class="card-contribute-link"
-    href={tripsitIssuesUrl}
+    href={contributeUrl}
     target="_blank"
     rel="noreferrer noopener"
     aria-label={`${t(locale, ui, "footer.contributeOn")} GitHub`}
@@ -33,7 +36,9 @@ const psyCardsRepoUrl = "https://github.com/psychedelicare/psy.cards";
   </a>
   <div class="card-contribute-notes">
     <p class="card-contribute-note">
-      {t(locale, ui, "cardContribute.communityNote")}
+      {isExtension
+        ? t(locale, ui, "review.extensionContributeNote")
+        : t(locale, ui, "cardContribute.communityNote")}
     </p>
     <p class="card-contribute-note">
       {t(locale, ui, "cardContribute.chartIssuePrefix")}

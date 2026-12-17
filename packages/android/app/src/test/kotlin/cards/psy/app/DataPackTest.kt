@@ -27,9 +27,11 @@ private fun pack(locale: String = "en"): DataPack {
 
 class DataPackTest {
     @Test fun everyLocaleDecodesWithAllCards() {
+        val baseCount = pack().substances.size
+        assertTrue(baseCount >= 25)
         SupportedLocales.forEach { locale ->
             val pack = pack(locale)
-            assertEquals(locale, 25, pack.cardsPack.cards.size)
+            assertEquals(locale, baseCount, pack.cardsPack.cards.size)
             assertTrue(locale, pack.cardsPack.cards.values.all { it.content.overdose != null || it.content.risks != null })
         }
     }
@@ -37,7 +39,7 @@ class DataPackTest {
     @Test fun mdmaCardMatchesTheWeb() {
         val card = pack().card("mdma")!!
         assertEquals("mg", card.primary?.unit)
-        assertEquals(listOf("maois", "dxm", "tramadol"), card.avoid.map { it.key })
+        assertEquals(listOf("maois", "dxm", "tramadol"), card.avoid.filter { it.origin == "tripsit" }.map { it.key })
         assertEquals(PersonalDose.MgPerKg(male = 1.5, female = 1.3), card.personal)
     }
 
@@ -55,7 +57,11 @@ class DataPackTest {
     @Test fun comboMatrixResolvesAliasedKeys() {
         val pack = pack()
         assertEquals("dangerous", pack.interaction("mdma", "dxm")?.statusKey)
-        assertTrue(pack.combosPack.matrix.values.flatMap { it.values }.none { it.statusKey == "unknown" })
+        assertTrue(
+            pack.combosPack.matrix.values
+                .flatMap { it.values }
+                .none { it.statusKey == "unknown" && it.origin == "tripsit" }
+        )
     }
 
     @Test fun comboGroupsFollowRiskOrder() {

@@ -24,6 +24,9 @@ data class Substance(
     val label: String,
     val prettyName: String,
     val group: String,
+    val origin: String = "tripsit",
+    val verificationStatus: String = "peer-reviewed",
+    val peerReviewed: Boolean = true,
     val aliases: List<String> = emptyList(),
     val listAliases: List<String> = emptyList(),
     val listMeta: ListMeta = ListMeta(),
@@ -59,10 +62,25 @@ data class CombosPack(
 )
 
 @Serializable
-data class ComboColumn(val key: String, val slug: String, val label: String, val group: String)
+data class ComboColumn(
+    val key: String,
+    val slug: String,
+    val label: String,
+    val group: String,
+    val origin: String = "tripsit",
+    val verificationStatus: String = "peer-reviewed",
+    val peerReviewed: Boolean = true,
+)
 
 @Serializable
-data class ComboCell(val statusKey: String, val label: String, val icon: String)
+data class ComboCell(
+    val statusKey: String,
+    val label: String,
+    val icon: String,
+    val origin: String = "tripsit",
+    val verificationStatus: String = "peer-reviewed",
+    val peerReviewed: Boolean = true,
+)
 
 @Serializable
 data class ComboPair(
@@ -75,6 +93,9 @@ data class ComboPair(
     val definition: String,
     val note: String? = null,
     val sources: List<ComboSource> = emptyList(),
+    val origin: String = "tripsit",
+    val verificationStatus: String = "peer-reviewed",
+    val peerReviewed: Boolean = true,
 )
 
 @Serializable
@@ -132,6 +153,9 @@ data class SubstanceCard(
     val key: String,
     val slug: String,
     val group: String,
+    val origin: String = "tripsit",
+    val verificationStatus: String = "peer-reviewed",
+    val peerReviewed: Boolean = true,
     val displayName: String,
     val groupLabel: String,
     val aliases: List<String> = emptyList(),
@@ -226,6 +250,9 @@ data class AvoidCombo(
     val statusKey: String,
     val statusLabel: String,
     val icon: String,
+    val origin: String = "tripsit",
+    val verificationStatus: String = "peer-reviewed",
+    val peerReviewed: Boolean = true,
 )
 
 @Serializable

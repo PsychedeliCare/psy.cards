@@ -42,6 +42,8 @@ export const PWA_GLOB_IGNORES = [
   "*/print-cards/**",
   // The way out for a client in trouble, so never answered from a cache.
   "cache/**",
+  // Internal admin dashboard: online-only, never precached for visitors.
+  "admin/**",
 ];
 
 /** Allow large font assets and hero images in the precache manifest. */

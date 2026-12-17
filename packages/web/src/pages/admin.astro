@@ -1,0 +1,1637 @@
+---
+/**
+ * Internal static operations dashboard (/admin):
+ *   1. Sync status (TripSit submodules, extension layer, upstream conflicts, native DataPacks)
+ *   2. Verification & peer-review status (substances + extended interactions + readiness checklists)
+ *   3. Translation coverage (en/fr/de/it across core & extension layers + missing/stale inspector)
+ *
+ * English only, static prerendered, not indexed, excluded from PWA offline cache.
+ */
+import Layout from "../components/Layout.astro";
+import Footer from "../components/Footer.astro";
+import { buildAdminSnapshot, type TargetLocale } from "../data/admin-status";
+import { locales, type Locale } from "../i18n/locales";
+
+export const prerender = true;
+
+const snap = buildAdminSnapshot();
+const { kpis, sync, verification, translations } = snap;
+const targetLocales: TargetLocale[] = ["fr", "de", "it"];
+
+const formatDate = (iso: string | null) => {
+  if (!iso) return "—";
+  const parsed = Date.parse(iso);
+  if (!Number.isFinite(parsed)) return iso;
+  return new Intl.DateTimeFormat("en-GB", {
+    dateStyle: "medium",
+    timeZone: "UTC",
+  }).format(new Date(parsed));
+};
+
+const formatDateTime = (iso: string) =>
+  new Intl.DateTimeFormat("en-GB", {
+    dateStyle: "medium",
+    timeStyle: "short",
+    timeZone: "UTC",
+  }).format(new Date(iso)) + " UTC";
+
+const reviewLabel: Record<string, string> = {
+  unreviewed: "Unreviewed",
+  "in-review": "In review",
+  "peer-reviewed": "Peer-reviewed",
+};
+
+const pctTone = (pct: number) =>
+  pct >= 98 ? "ok" : pct >= 85 ? "warn" : "bad";
+
+const totalDefectCount = targetLocales.reduce(
+  (sum, loc) =>
+    sum +
+    translations.localeTotals[loc].missing +
+    translations.localeTotals[loc].stale,
+  0
+);
+---
+
+<Layout
+  locale="en"
+  title="Admin — psy.cards"
+  description="Internal dataset sync, peer-review verification, and translation coverage dashboard."
+  showLanguageSwitcher={false}
+  noindex
+>
+  <main class="admin">
+    <header class="hero">
+      <div class="hero__top">
+        <p class="eyebrow">Internal · dataset operations</p>
+        <p class="build-stamp">
+          Static snapshot · <time datetime={snap.builtAt}>{formatDateTime(snap.builtAt)}</time>
+        </p>
+      </div>
+      <h1>Dataset &amp; review status</h1>
+      <p class="lede">
+        Upstream TripSit submodule alignment, composable extension verification, and
+        multilingual translation coverage computed at build time.
+      </p>
+
+      <ul class="kpi-strip" aria-label="Key metrics">
+        <li class="kpi">
+          <span class="kpi__label">Substances</span>
+          <strong class="kpi__value">{kpis.totalSubstances}</strong>
+          <span class="kpi__sub">{kpis.coreSubstances} TripSit + {kpis.extensionSubstances} ext</span>
+        </li>
+        <li class:list={["kpi", kpis.extensionsUnreviewed > 0 ? "is-warn" : "is-ok"]}>
+          <span class="kpi__label">Extensions reviewed</span>
+          <strong class="kpi__value">{kpis.extensionsReviewed}/{kpis.extensionSubstances}</strong>
+          <span class="kpi__sub">
+            {kpis.extensionsInReview} in review · {kpis.extensionsUnreviewed} unreviewed
+          </span>
+        </li>
+        <li class:list={["kpi", kpis.extensionCombosReviewed < kpis.extensionCombosTotal ? "is-warn" : "is-ok"]}>
+          <span class="kpi__label">Extended combos</span>
+          <strong class="kpi__value">{kpis.extensionCombosReviewed}/{kpis.extensionCombosTotal}</strong>
+          <span class="kpi__sub">
+            reviewed · {kpis.unknownExtensionPairs} unknown
+          </span>
+        </li>
+        <li class:list={["kpi", kpis.conflictsActionable > 0 ? "is-bad" : kpis.conflictsTotal > 0 ? "is-info" : "is-ok"]}>
+          <span class="kpi__label">Upstream conflicts</span>
+          <strong class="kpi__value">{kpis.conflictsActionable}</strong>
+          <span class="kpi__sub">
+            actionable · {sync.conflictCounts.info} info
+          </span>
+        </li>
+        <li class:list={["kpi", `is-${pctTone(kpis.avgTranslationPct)}`]}>
+          <span class="kpi__label">Translations</span>
+          <strong class="kpi__value">{kpis.avgTranslationPct}%</strong>
+          <span class="kpi__sub">avg fr / de / it · {totalDefectCount} missing/stale</span>
+        </li>
+        <li class:list={["kpi", kpis.datapacksInSync === kpis.datapacksTotal ? "is-ok" : "is-warn"]}>
+          <span class="kpi__label">Native DataPacks</span>
+          <strong class="kpi__value">{kpis.datapacksInSync}/{kpis.datapacksTotal}</strong>
+          <span class="kpi__sub">iOS &amp; Android synced</span>
+        </li>
+      </ul>
+
+      <div class="nav-row">
+        <div class="tabs" role="tablist" aria-label="Admin sections" data-admin-tabs>
+          <button
+            type="button"
+            role="tab"
+            id="tab-sync"
+            aria-controls="panel-sync"
+            aria-selected="true"
+            data-tab="sync"
+          >
+            Sync
+            <span class:list={["tab-count", { "is-alert": kpis.conflictsActionable > 0 || kpis.datapacksInSync < kpis.datapacksTotal }]}>
+              {kpis.conflictsTotal}
+            </span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-verification"
+            aria-controls="panel-verification"
+            aria-selected="false"
+            data-tab="verification"
+          >
+            Verification
+            <span class:list={["tab-count", { "is-warn": kpis.extensionsUnreviewed > 0 }]}>
+              {kpis.extensionsUnreviewed}
+            </span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-translations"
+            aria-controls="panel-translations"
+            aria-selected="false"
+            data-tab="translations"
+          >
+            Translations
+            <span class:list={["tab-count", { "is-warn": totalDefectCount > 0 }]}>
+              {kpis.avgTranslationPct}%
+            </span>
+          </button>
+        </div>
+
+        <nav class="quick-links" aria-label="Related internal pages">
+          <a href="/sources">Sources</a>
+          <a href="/improvements">Improvements</a>
+          <a href="/combos">Matrix</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- =========================== TAB 1: SYNC =========================== -->
+    <section
+      class="panel"
+      id="panel-sync"
+      role="tabpanel"
+      aria-labelledby="tab-sync"
+      data-panel="sync"
+    >
+      <div class="section-block">
+        <div class="section-head">
+          <h2>Upstream TripSit submodules</h2>
+          <p>Read-only git submodules compared against <code>packages/shared/data/sources.json</code>.</p>
+        </div>
+        <div class="card-grid card-grid--2">
+          {sync.submodules.map((sub) => (
+            <article class="card">
+              <div class="card__head">
+                <div>
+                  <p class="card__eyebrow">Submodule · {sub.id}/</p>
+                  <h3><a href={sub.repoUrl} target="_blank" rel="noreferrer noopener">{sub.name}</a></h3>
+                </div>
+                <span class:list={[
+                  "pill",
+                  sub.gitDirty
+                    ? "pill--bad"
+                    : sub.inSyncWithRegistry === false
+                      ? "pill--warn"
+                      : "pill--ok",
+                ]}>
+                  {sub.gitDirty
+                    ? "Dirty"
+                    : sub.inSyncWithRegistry === false
+                      ? "Ahead of sources.json"
+                      : "Clean"}
+                </span>
+              </div>
+              <dl class="kv">
+                <div>
+                  <dt>Checked-out commit</dt>
+                  <dd>
+                    {sub.gitCommit ? (
+                      <a href={`${sub.repoUrl}/commit/${sub.gitCommit}`} target="_blank" rel="noreferrer noopener">
+                        <code>{sub.gitCommit.slice(0, 12)}</code>
+                      </a>
+                    ) : "Not available"}
+                    {sub.gitDate && <span class="muted"> · {formatDate(sub.gitDate)}</span>}
+                  </dd>
+                </div>
+                <div>
+                  <dt>Recorded in sources.json</dt>
+                  <dd>
+                    {sub.recordedCommit ? <code>{sub.recordedCommit.slice(0, 12)}</code> : "—"}
+                    {sub.recordedDate && <span class="muted"> · {formatDate(sub.recordedDate)}</span>}
+                  </dd>
+                </div>
+                {sub.stats.map((stat) => (
+                  <div>
+                    <dt>{stat.label}</dt>
+                    <dd>{stat.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-head">
+          <h2>Extension layer &amp; native DataPacks</h2>
+          <p>Local dataset extensions in <code>packages/shared/data/extensions/</code> and native bundle sync.</p>
+        </div>
+        <div class="card-grid card-grid--3">
+          <article class="card">
+            <div class="card__head">
+              <div>
+                <p class="card__eyebrow">Local extensions · v{sync.extensions.schemaVersion}</p>
+                <h3>Composable overlay</h3>
+              </div>
+              <span class="pill pill--info">{sync.extensions.totalSubstances} files</span>
+            </div>
+            <dl class="kv">
+              <div><dt>Added substances</dt><dd>{sync.extensions.addedCount}</dd></div>
+              <div><dt>Enriched TripSit entries</dt><dd>{sync.extensions.enrichedCount}</dd></div>
+              <div><dt>Extended combo pairs</dt><dd>{sync.extensions.comboPairsCount} ({sync.extensions.overridePairsCount} overrides)</dd></div>
+              <div><dt>Extension bibliography</dt><dd>{sync.extensions.sourcesCount} sources</dd></div>
+              <div><dt>Latest updated</dt><dd>{formatDate(sync.extensions.latestUpdated)}</dd></div>
+            </dl>
+          </article>
+
+          {sync.datapacks.map((dp) => (
+            <article class="card">
+              <div class="card__head">
+                <div>
+                  <p class="card__eyebrow">Native bundle</p>
+                  <h3>{dp.platform} DataPack</h3>
+                </div>
+                <span class:list={[
+                  "pill",
+                  dp.status === "in-sync"
+                    ? "pill--ok"
+                    : dp.status === "stale"
+                      ? "pill--warn"
+                      : "pill--bad",
+                ]}>
+                  {dp.status === "in-sync" ? "In sync" : dp.status === "stale" ? "Stale" : "Missing"}
+                </span>
+              </div>
+              <dl class="kv">
+                <div><dt>Substances</dt><dd>{dp.packSubstanceCount ?? "—"} / {dp.liveSubstanceCount} live</dd></div>
+                <div><dt>Generated</dt><dd>{formatDate(dp.generatedAt)}</dd></div>
+                <div><dt>Manifest</dt><dd><code>{dp.manifestPath}</code></dd></div>
+                <div><dt>Status</dt><dd>{dp.reason}</dd></div>
+              </dl>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-head">
+          <h2>Upstream overlap &amp; conflict detection</h2>
+          <p>
+            Automatically compares local extensions against <code>combogen/config.json</code>,
+            <code>drugs/drugs.json</code>, and <code>drugs/combos.json</code>.
+          </p>
+        </div>
+
+        {sync.conflicts.length === 0 ? (
+          <p class="empty-box">No upstream overlaps or conflicts detected.</p>
+        ) : (
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Severity</th>
+                  <th>Kind</th>
+                  <th>Extension key</th>
+                  <th>Upstream match</th>
+                  <th>Resolution</th>
+                  <th>Details</th>
+                </tr>
+              </thead>
+              <tbody>
+                {sync.conflicts.map((conflict) => (
+                  <tr>
+                    <td>
+                      <span class:list={[
+                        "pill",
+                        conflict.severity === "error"
+                          ? "pill--bad"
+                          : conflict.severity === "warning"
+                            ? "pill--warn"
+                            : "pill--info",
+                      ]}>
+                        {conflict.severity}
+                      </span>
+                    </td>
+                    <td><code>{conflict.kind}</code></td>
+                    <td><strong>{conflict.key}</strong></td>
+                    <td>
+                      <code>{conflict.matchedUpstreamKey}</code>
+                      {conflict.upstreamStatus && (
+                        <span class="muted">
+                          {" "}({conflict.upstreamStatus} vs {conflict.extensionStatus})
+                        </span>
+                      )}
+                    </td>
+                    <td><code>{conflict.resolution}</code></td>
+                    <td class="cell-wrap">{conflict.message}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+    </section>
+
+    <!-- ======================= TAB 2: VERIFICATION ======================= -->
+    <section
+      class="panel"
+      id="panel-verification"
+      role="tabpanel"
+      aria-labelledby="tab-verification"
+      data-panel="verification"
+      hidden
+    >
+      <div class="section-block">
+        <div class="section-head">
+          <h2>Substances verification</h2>
+          <p>
+            Core TripSit substances are shown as upstream baseline; local extensions track explicit
+            peer-review sign-off and a 6-point readiness checklist.
+          </p>
+        </div>
+
+        <div class="toolbar">
+          <div class="filter-pills" role="group" aria-label="Filter substances" data-sub-filters>
+            <button type="button" aria-pressed="true" data-sub-filter="all">All ({verification.substances.length})</button>
+            <button type="button" aria-pressed="false" data-sub-filter="extension">Extensions ({kpis.extensionSubstances})</button>
+            <button type="button" aria-pressed="false" data-sub-filter="unreviewed">Unreviewed ({kpis.extensionsUnreviewed})</button>
+            <button type="button" aria-pressed="false" data-sub-filter="in-review">In review ({kpis.extensionsInReview})</button>
+            <button type="button" aria-pressed="false" data-sub-filter="peer-reviewed">Peer-reviewed ({kpis.extensionsReviewed})</button>
+            <button type="button" aria-pressed="false" data-sub-filter="tripsit">TripSit baseline ({kpis.coreSubstances})</button>
+          </div>
+          <label class="search-field">
+            <span class="sr-only">Search substances</span>
+            <input type="search" placeholder="Filter by substance or group…" data-sub-search />
+          </label>
+        </div>
+
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Substance</th>
+                <th>Group</th>
+                <th>Origin</th>
+                <th>Review status</th>
+                <th>Sources</th>
+                <th>Readiness</th>
+                <th>Updated</th>
+                <th>Checklist</th>
+              </tr>
+            </thead>
+            <tbody data-sub-tbody>
+              {verification.substances.map((row) => (
+                <tr
+                  data-sub-row
+                  data-origin={row.origin}
+                  data-review={row.origin === "tripsit" ? "tripsit" : row.verificationStatus}
+                  data-search={`${row.key} ${row.label} ${row.group} ${row.origin}`.toLowerCase()}
+                >
+                  <td>
+                    <a class="row-link" href={`/${row.slug}`}><strong>{row.label}</strong></a>
+                    <span class="muted"> <code>{row.key}</code></span>
+                  </td>
+                  <td>
+                    <span class={`group-dot group-${row.group}`} aria-hidden="true"></span>
+                    {row.group}
+                  </td>
+                  <td>
+                    <span class:list={["pill", row.origin === "extension" ? "pill--info" : "pill--muted"]}>
+                      {row.origin === "extension" ? `Extension (${row.mode})` : "TripSit"}
+                    </span>
+                  </td>
+                  <td>
+                    {row.origin === "tripsit" ? (
+                      <span class="pill pill--muted">TripSit baseline</span>
+                    ) : (
+                      <span class:list={[
+                        "pill",
+                        row.verificationStatus === "peer-reviewed"
+                          ? "pill--ok"
+                          : row.verificationStatus === "in-review"
+                            ? "pill--info"
+                            : "pill--warn",
+                      ]}>
+                        {reviewLabel[row.verificationStatus] ?? row.verificationStatus}
+                      </span>
+                    )}
+                  </td>
+                  <td>{row.sourceCount}</td>
+                  <td>
+                    <span class="meter-inline">
+                      <span class="meter-track" aria-hidden="true">
+                        <span
+                          class:list={[
+                            "meter-fill",
+                            row.readinessPassed === row.readinessTotal
+                              ? "is-ok"
+                              : row.readinessPassed >= 4
+                                ? "is-warn"
+                                : "is-bad",
+                          ]}
+                          style={`width: ${Math.round((row.readinessPassed / row.readinessTotal) * 100)}%`}
+                        ></span>
+                      </span>
+                      <span class="meter-num">{row.readinessPassed}/{row.readinessTotal}</span>
+                    </span>
+                  </td>
+                  <td class="nowrap">{formatDate(row.lastUpdated)}</td>
+                  <td>
+                    <details class="inline-details">
+                      <summary>Inspect</summary>
+                      <ul class="checklist">
+                        {row.checklist.map((item) => (
+                          <li class={item.passed ? "is-pass" : "is-fail"}>
+                            <span class="check-mark" aria-hidden="true">{item.passed ? "✓" : "○"}</span>
+                            <div>
+                              <strong>{item.label}</strong>
+                              <span class="muted"> — {item.detail}</span>
+                            </div>
+                          </li>
+                        ))}
+                      </ul>
+                      {(row.authoredBy || row.reviewedBy.length > 0 || row.reviewNotes) && (
+                        <p class="check-meta">
+                          {row.authoredBy && <span>Authored by: {row.authoredBy}. </span>}
+                          {row.reviewedBy.length > 0 && (
+                            <span>Reviewed by: {row.reviewedBy.join(", ")} ({formatDate(row.reviewedAt)}). </span>
+                          )}
+                          {row.reviewNotes && <span>Notes: {row.reviewNotes}</span>}
+                        </p>
+                      )}
+                    </details>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="empty-box" data-sub-empty hidden>No substances match this filter.</p>
+      </div>
+
+      <div class="section-block">
+        <div class="section-head">
+          <h2>Extended interactions verification</h2>
+          <p>
+            Every pair defined in <code>extensions/combos.json</code> plus any unpopulated pairs
+            involving an extended substance.
+          </p>
+        </div>
+
+        <div class="toolbar">
+          <div class="filter-pills" role="group" aria-label="Filter interactions" data-combo-filters>
+            <button type="button" aria-pressed="true" data-combo-filter="all">All ({verification.interactions.length})</button>
+            <button type="button" aria-pressed="false" data-combo-filter="unreviewed">Unreviewed</button>
+            <button type="button" aria-pressed="false" data-combo-filter="in-review">In review</button>
+            <button type="button" aria-pressed="false" data-combo-filter="peer-reviewed">Peer-reviewed</button>
+            <button type="button" aria-pressed="false" data-combo-filter="high-risk">Dangerous / Unsafe</button>
+            <button type="button" aria-pressed="false" data-combo-filter="unknown">Unknown ({kpis.unknownExtensionPairs})</button>
+          </div>
+          <label class="search-field">
+            <span class="sr-only">Search interactions</span>
+            <input type="search" placeholder="Filter pairs (e.g. x-mmc, maois)…" data-combo-search />
+          </label>
+        </div>
+
+        {verification.interactions.length === 0 ? (
+          <p class="empty-box">No extended interaction pairs defined yet.</p>
+        ) : (
+          <>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Pair</th>
+                    <th>Rating</th>
+                    <th>Type</th>
+                    <th>Review status</th>
+                    <th>Note</th>
+                    <th>Sources</th>
+                    <th>Updated</th>
+                  </tr>
+                </thead>
+                <tbody data-combo-tbody>
+                  {verification.interactions.map((row) => (
+                    <tr
+                      data-combo-row
+                      data-review={row.verificationStatus}
+                      data-status={row.statusKey}
+                      data-high-risk={String(
+                        row.statusKey === "dangerous" ||
+                          row.statusKey === "serotoninsyndrome" ||
+                          row.statusKey === "unsafe"
+                      )}
+                      data-search={`${row.pairKey} ${row.labelA} ${row.labelB} ${row.statusLabel}`.toLowerCase()}
+                    >
+                      <td class="nowrap">
+                        <a class="row-link" href={`/combos?combo=${row.slug}`}>
+                          <strong>{row.labelA}</strong> + <strong>{row.labelB}</strong>
+                        </a>
+                      </td>
+                      <td class="nowrap">
+                        <span class={`status-dot status-${row.statusKey}`} aria-hidden="true"></span>
+                        {row.statusLabel}
+                      </td>
+                      <td>
+                        <span class:list={[
+                          "pill",
+                          row.isGap
+                            ? "pill--bad"
+                            : row.overrideUpstream
+                              ? "pill--warn"
+                              : "pill--info",
+                        ]}>
+                          {row.isGap ? "Gap" : row.overrideUpstream ? "Override" : "Extension"}
+                        </span>
+                      </td>
+                      <td>
+                        <span class:list={[
+                          "pill",
+                          row.verificationStatus === "peer-reviewed"
+                            ? "pill--ok"
+                            : row.verificationStatus === "in-review"
+                              ? "pill--info"
+                              : "pill--warn",
+                        ]}>
+                          {reviewLabel[row.verificationStatus] ?? row.verificationStatus}
+                        </span>
+                      </td>
+                      <td>{row.hasNote ? "Yes" : <span class="muted">No</span>}</td>
+                      <td>{row.sourceCount}</td>
+                      <td class="nowrap">{formatDate(row.lastUpdated)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p class="empty-box" data-combo-empty hidden>No interaction pairs match this filter.</p>
+          </>
+        )}
+      </div>
+    </section>
+
+    <!-- ======================= TAB 3: TRANSLATIONS ======================= -->
+    <section
+      class="panel"
+      id="panel-translations"
+      role="tabpanel"
+      aria-labelledby="tab-translations"
+      data-panel="translations"
+      hidden
+    >
+      <div class="section-block">
+        <div class="section-head">
+          <h2>Coverage by dataset layer</h2>
+          <p>
+            Compares <code>fr</code>, <code>de</code>, and <code>it</code> against the English
+            reference across core and extension layers. Stale entries have a <code>_source</code>
+            that drifted from English.
+          </p>
+        </div>
+
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Layer</th>
+                <th>Scope</th>
+                <th>EN keys</th>
+                {targetLocales.map((loc) => (
+                  <th>
+                    {loc.toUpperCase()}
+                    <span class="th-sub"> ({translations.localeTotals[loc].coveragePct}%)</span>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {translations.layers.map((layer) => (
+                <tr>
+                  <td><strong>{layer.label}</strong></td>
+                  <td>
+                    <span class:list={["pill", layer.scope === "extension" ? "pill--info" : "pill--muted"]}>
+                      {layer.scope}
+                    </span>
+                  </td>
+                  <td>{layer.enCount}</td>
+                  {targetLocales.map((loc) => {
+                    const cell = layer.byLocale[loc];
+                    const tone = pctTone(cell.coveragePct);
+                    return (
+                      <td>
+                        <div class="cov-cell">
+                          <span class="meter-inline">
+                            <span class="meter-track" aria-hidden="true">
+                              <span class={`meter-fill is-${tone}`} style={`width: ${cell.coveragePct}%`}></span>
+                            </span>
+                            <strong class="meter-num">{cell.coveragePct}%</strong>
+                          </span>
+                          <span class="cov-meta">
+                            {cell.missing > 0 && <span class="tag-bad">{cell.missing} missing</span>}
+                            {cell.stale > 0 && <span class="tag-warn">{cell.stale} stale</span>}
+                            {cell.untranslated > 0 && <span class="tag-muted">{cell.untranslated} same as EN</span>}
+                            {cell.missing === 0 && cell.stale === 0 && cell.untranslated === 0 && (
+                              <span class="tag-ok">{cell.total === 0 ? "Empty" : "Complete"}</span>
+                            )}
+                          </span>
+                        </div>
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-head">
+          <h2>Extended substances locale readiness</h2>
+          <p>Checks label, harm-reduction card, drug overlay, class description, and combo notes per language.</p>
+        </div>
+
+        {translations.extensionSubstances.length === 0 ? (
+          <p class="empty-box">No extended substances configured yet.</p>
+        ) : (
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Substance</th>
+                  {locales.map((loc: Locale) => <th>{loc.toUpperCase()}</th>)}
+                </tr>
+              </thead>
+              <tbody>
+                {translations.extensionSubstances.map((row) => (
+                  <tr>
+                    <td>
+                      <a class="row-link" href={`/${row.slug}`}><strong>{row.label}</strong></a>
+                      <span class="muted"> <code>{row.key}</code></span>
+                    </td>
+                    {locales.map((loc: Locale) => {
+                      const cell = row.byLocale[loc];
+                      const parts = [
+                        `Label: ${cell.labelOk ? "✓" : "✕"}`,
+                        `Card: ${cell.harmReductionOk ? "✓" : "✕"}`,
+                        `Overlay: ${cell.drugOverlayOk ? "✓" : "✕"}`,
+                        ...(cell.classDescOk === null ? [] : [`Class: ${cell.classDescOk ? "✓" : "✕"}`]),
+                        ...(cell.comboNotesTotal > 0
+                          ? [`Notes: ${cell.comboNotesTranslated}/${cell.comboNotesTotal}`]
+                          : []),
+                      ];
+                      return (
+                        <td>
+                          <div class="loc-readiness">
+                            <span class:list={[
+                              "pill",
+                              cell.status === "complete"
+                                ? "pill--ok"
+                                : cell.status === "partial"
+                                  ? "pill--warn"
+                                  : "pill--bad",
+                            ]}>
+                              {cell.status}
+                            </span>
+                            <span class="loc-detail">{parts.join(" · ")}</span>
+                          </div>
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+
+      <div class="section-block">
+        <div class="section-head">
+          <h2>Missing &amp; stale key inspector</h2>
+          <p>Drill into untranslated, missing, or source-drifted keys by locale and layer.</p>
+        </div>
+
+        <div class="toolbar">
+          <div class="filter-pills" role="group" aria-label="Filter locale" data-i18n-locale-filters>
+            <button type="button" aria-pressed="true" data-i18n-locale="all">All locales</button>
+            <button type="button" aria-pressed="false" data-i18n-locale="fr">FR</button>
+            <button type="button" aria-pressed="false" data-i18n-locale="de">DE</button>
+            <button type="button" aria-pressed="false" data-i18n-locale="it">IT</button>
+          </div>
+          <div class="filter-pills" role="group" aria-label="Filter defect kind" data-i18n-kind-filters>
+            <button type="button" aria-pressed="true" data-i18n-kind="all">All defects</button>
+            <button type="button" aria-pressed="false" data-i18n-kind="missing">Missing</button>
+            <button type="button" aria-pressed="false" data-i18n-kind="stale">Stale</button>
+            <button type="button" aria-pressed="false" data-i18n-kind="untranslated">Same as EN</button>
+          </div>
+        </div>
+
+        <div class="defect-groups" data-i18n-defects>
+          {translations.layers.flatMap((layer) =>
+            targetLocales.flatMap((loc) => {
+              const cell = layer.byLocale[loc];
+              if (cell.issues.length === 0) return [];
+              const totalCellIssues = cell.missing + cell.stale + cell.untranslated;
+              return (
+                <details
+                  class="defect-card"
+                  data-defect-group
+                  data-locale={loc}
+                >
+                  <summary>
+                    <span class="defect-card__title">
+                      <span class="pill pill--muted">{loc.toUpperCase()}</span>
+                      <strong>{layer.label}</strong>
+                      <span class="muted">({layer.scope})</span>
+                    </span>
+                    <span class="defect-card__counts">
+                      {cell.missing > 0 && <span class="tag-bad">{cell.missing} missing</span>}
+                      {cell.stale > 0 && <span class="tag-warn">{cell.stale} stale</span>}
+                      {cell.untranslated > 0 && <span class="tag-muted">{cell.untranslated} same as EN</span>}
+                    </span>
+                  </summary>
+                  <ul class="defect-list">
+                    {cell.issues.map((issue) => (
+                      <li data-defect-item data-kind={issue.kind}>
+                        <span class:list={[
+                          "pill",
+                          issue.kind === "missing"
+                            ? "pill--bad"
+                            : issue.kind === "stale"
+                              ? "pill--warn"
+                              : "pill--muted",
+                        ]}>
+                          {issue.kind}
+                        </span>
+                        <code>{issue.key}</code>
+                        {issue.enPreview && <span class="muted">EN: “{issue.enPreview}”</span>}
+                      </li>
+                    ))}
+                  </ul>
+                  {totalCellIssues > cell.issues.length && (
+                    <p class="defect-more muted">
+                      Showing first {cell.issues.length} of {totalCellIssues} entries.
+                    </p>
+                  )}
+                </details>
+              );
+            })
+          )}
+        </div>
+        <p class="empty-box" data-i18n-empty hidden>No translation issues match the active filters.</p>
+      </div>
+    </section>
+
+    <Footer locale="en" variant="wide" />
+  </main>
+
+  <script>
+    // ---- Hash-synced tabs ----
+    const tabList = document.querySelector<HTMLElement>("[data-admin-tabs]");
+    const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-tab]"));
+    const panels = Array.from(document.querySelectorAll<HTMLElement>("[data-panel]"));
+    const validTabs = new Set(tabs.map((tab) => tab.dataset.tab ?? ""));
+
+    function activateTab(name: string, pushHash = true): void {
+      const target = validTabs.has(name) ? name : "sync";
+      for (const tab of tabs) {
+        const active = tab.dataset.tab === target;
+        tab.setAttribute("aria-selected", active ? "true" : "false");
+        tab.tabIndex = active ? 0 : -1;
+      }
+      for (const panel of panels) {
+        panel.hidden = panel.dataset.panel !== target;
+      }
+      if (pushHash && window.location.hash !== `#${target}`) {
+        history.replaceState(null, "", `#${target}`);
+      }
+    }
+
+    tabList?.addEventListener("click", (event) => {
+      const btn = (event.target as Element).closest<HTMLButtonElement>("[data-tab]");
+      if (btn?.dataset.tab) activateTab(btn.dataset.tab);
+    });
+
+    tabList?.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      const current = tabs.findIndex((t) => t.getAttribute("aria-selected") === "true");
+      if (current === -1) return;
+      event.preventDefault();
+      const next = (current + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+      const nextTab = tabs[next];
+      if (nextTab?.dataset.tab) {
+        activateTab(nextTab.dataset.tab);
+        nextTab.focus();
+      }
+    });
+
+    const initialHash = window.location.hash.replace(/^#/, "");
+    activateTab(initialHash || "sync", false);
+    window.addEventListener("hashchange", () => {
+      const h = window.location.hash.replace(/^#/, "");
+      if (validTabs.has(h)) activateTab(h, false);
+    });
+
+    // ---- Verification: substance filters + search ----
+    let subFilter = "all";
+    let subQuery = "";
+    const subRows = Array.from(document.querySelectorAll<HTMLTableRowElement>("[data-sub-row]"));
+    const subEmpty = document.querySelector<HTMLElement>("[data-sub-empty]");
+
+    function applySubFilters(): void {
+      let visible = 0;
+      for (const row of subRows) {
+        const matchesFilter =
+          subFilter === "all" ||
+          (subFilter === "extension" && row.dataset.origin === "extension") ||
+          (subFilter === "tripsit" && row.dataset.origin === "tripsit") ||
+          row.dataset.review === subFilter;
+        const matchesQuery = !subQuery || (row.dataset.search ?? "").includes(subQuery);
+        const show = matchesFilter && matchesQuery;
+        row.hidden = !show;
+        if (show) visible += 1;
+      }
+      if (subEmpty) subEmpty.hidden = visible > 0;
+    }
+
+    const subFilterGroup = document.querySelector<HTMLElement>("[data-sub-filters]");
+    subFilterGroup?.addEventListener("click", (event) => {
+      const btn = (event.target as Element).closest<HTMLButtonElement>("[data-sub-filter]");
+      if (!btn?.dataset.subFilter) return;
+      subFilter = btn.dataset.subFilter;
+      subFilterGroup.querySelectorAll("[data-sub-filter]").forEach((b) => {
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      applySubFilters();
+    });
+
+    const subSearch = document.querySelector<HTMLInputElement>("[data-sub-search]");
+    subSearch?.addEventListener("input", () => {
+      subQuery = subSearch.value.trim().toLowerCase();
+      applySubFilters();
+    });
+
+    // ---- Verification: interaction filters + search ----
+    let comboFilter = "all";
+    let comboQuery = "";
+    const comboRows = Array.from(document.querySelectorAll<HTMLTableRowElement>("[data-combo-row]"));
+    const comboEmpty = document.querySelector<HTMLElement>("[data-combo-empty]");
+
+    function applyComboFilters(): void {
+      let visible = 0;
+      for (const row of comboRows) {
+        const matchesFilter =
+          comboFilter === "all" ||
+          (comboFilter === "high-risk" && row.dataset.highRisk === "true") ||
+          (comboFilter === "unknown" && row.dataset.status === "unknown") ||
+          row.dataset.review === comboFilter;
+        const matchesQuery = !comboQuery || (row.dataset.search ?? "").includes(comboQuery);
+        const show = matchesFilter && matchesQuery;
+        row.hidden = !show;
+        if (show) visible += 1;
+      }
+      if (comboEmpty) comboEmpty.hidden = visible > 0 || comboRows.length === 0;
+    }
+
+    const comboFilterGroup = document.querySelector<HTMLElement>("[data-combo-filters]");
+    comboFilterGroup?.addEventListener("click", (event) => {
+      const btn = (event.target as Element).closest<HTMLButtonElement>("[data-combo-filter]");
+      if (!btn?.dataset.comboFilter) return;
+      comboFilter = btn.dataset.comboFilter;
+      comboFilterGroup.querySelectorAll("[data-combo-filter]").forEach((b) => {
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      applyComboFilters();
+    });
+
+    const comboSearch = document.querySelector<HTMLInputElement>("[data-combo-search]");
+    comboSearch?.addEventListener("input", () => {
+      comboQuery = comboSearch.value.trim().toLowerCase();
+      applyComboFilters();
+    });
+
+    // ---- Translations: missing/stale defect filters ----
+    let i18nLocale = "all";
+    let i18nKind = "all";
+    const defectGroups = Array.from(document.querySelectorAll<HTMLElement>("[data-defect-group]"));
+    const i18nEmpty = document.querySelector<HTMLElement>("[data-i18n-empty]");
+
+    function applyI18nFilters(): void {
+      let visibleGroups = 0;
+      for (const group of defectGroups) {
+        const localeOk = i18nLocale === "all" || group.dataset.locale === i18nLocale;
+        let visibleItems = 0;
+        const items = group.querySelectorAll<HTMLElement>("[data-defect-item]");
+        items.forEach((item) => {
+          const show = localeOk && (i18nKind === "all" || item.dataset.kind === i18nKind);
+          item.hidden = !show;
+          if (show) visibleItems += 1;
+        });
+        const showGroup = localeOk && visibleItems > 0;
+        group.hidden = !showGroup;
+        if (showGroup) visibleGroups += 1;
+      }
+      if (i18nEmpty) i18nEmpty.hidden = visibleGroups > 0;
+    }
+
+    const localeGroup = document.querySelector<HTMLElement>("[data-i18n-locale-filters]");
+    localeGroup?.addEventListener("click", (event) => {
+      const btn = (event.target as Element).closest<HTMLButtonElement>("[data-i18n-locale]");
+      if (!btn?.dataset.i18nLocale) return;
+      i18nLocale = btn.dataset.i18nLocale;
+      localeGroup.querySelectorAll("[data-i18n-locale]").forEach((b) => {
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      applyI18nFilters();
+    });
+
+    const kindGroup = document.querySelector<HTMLElement>("[data-i18n-kind-filters]");
+    kindGroup?.addEventListener("click", (event) => {
+      const btn = (event.target as Element).closest<HTMLButtonElement>("[data-i18n-kind]");
+      if (!btn?.dataset.i18nKind) return;
+      i18nKind = btn.dataset.i18nKind;
+      kindGroup.querySelectorAll("[data-i18n-kind]").forEach((b) => {
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      applyI18nFilters();
+    });
+
+    applyI18nFilters();
+  </script>
+</Layout>
+
+<style>
+  .admin {
+    --ok: #4ade80;
+    --warn: #facc15;
+    --bad: #f87171;
+    --info: #60a5fa;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 32px 16px 0;
+    color: var(--color-fg);
+  }
+
+  .hero {
+    display: grid;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+
+  .hero__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .eyebrow,
+  .card__eyebrow {
+    margin: 0;
+    color: var(--color-fg-mute);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .build-stamp {
+    margin: 0;
+    color: var(--color-fg-mute);
+    font-size: 12px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: 850;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+
+  .lede {
+    max-width: 48rem;
+    margin: 0;
+    color: var(--color-fg-mute);
+    font-size: 15.5px;
+    line-height: 1.5;
+  }
+
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+    gap: 10px;
+    margin: 4px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .kpi {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 14px;
+    border: 1px solid color-mix(in oklab, var(--color-fg) 10%, transparent);
+    border-top: 2px solid color-mix(in oklab, var(--color-fg) 22%, transparent);
+    border-radius: 14px;
+    background: color-mix(in oklab, var(--color-fg) 3.5%, var(--color-ink));
+  }
+
+  .kpi.is-ok { border-top-color: var(--ok); }
+  .kpi.is-warn { border-top-color: var(--warn); }
+  .kpi.is-bad { border-top-color: var(--bad); }
+  .kpi.is-info { border-top-color: var(--info); }
+
+  .kpi__label {
+    color: var(--color-fg-mute);
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .kpi__value {
+    font-size: 24px;
+    font-weight: 850;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  .kpi__sub {
+    color: var(--color-fg-mute);
+    font-size: 12px;
+  }
+
+  .nav-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 6px;
+    border-bottom: 1px solid color-mix(in oklab, var(--color-fg) 10%, transparent);
+    padding-bottom: 14px;
+  }
+
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tabs button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 0 15px;
+    border: 1px solid color-mix(in oklab, var(--color-fg) 14%, transparent);
+    border-radius: 999px;
+    color: var(--color-fg-mute);
+    background: transparent;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+  }
+
+  .tabs button:hover {
+    color: var(--color-fg);
+    border-color: color-mix(in oklab, var(--color-fg) 28%, transparent);
+  }
+
+  .tabs button[aria-selected="true"] {
+    color: var(--color-ink);
+    background: var(--color-fg);
+    border-color: var(--color-fg);
+  }
+
+  .tab-count {
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--color-fg) 10%, transparent);
+    color: var(--color-fg);
+    font-size: 11px;
+    font-weight: 800;
+  }
+
+  .tabs button[aria-selected="true"] .tab-count {
+    background: color-mix(in oklab, var(--color-ink) 14%, transparent);
+    color: var(--color-ink);
+  }
+
+  .tab-count.is-warn {
+    background: color-mix(in oklab, var(--warn) 22%, transparent);
+    color: var(--warn);
+  }
+
+  .tab-count.is-alert {
+    background: color-mix(in oklab, var(--bad) 22%, transparent);
+    color: var(--bad);
+  }
+
+  .tabs button[aria-selected="true"] .tab-count.is-warn,
+  .tabs button[aria-selected="true"] .tab-count.is-alert {
+    background: color-mix(in oklab, var(--color-ink) 18%, transparent);
+    color: var(--color-ink);
+  }
+
+  .quick-links {
+    display: flex;
+    gap: 14px;
+    font-size: 13px;
+    color: var(--color-fg-mute);
+  }
+
+  .quick-links a {
+    text-decoration: none;
+    border-bottom: 1px solid color-mix(in oklab, var(--color-fg) 20%, transparent);
+  }
+
+  .quick-links a:hover {
+    color: var(--color-fg);
+    border-bottom-color: var(--color-fg);
+  }
+
+  .panel[hidden] {
+    display: none;
+  }
+
+  .section-block {
+    margin-bottom: 38px;
+  }
+
+  .section-head {
+    margin-bottom: 14px;
+  }
+
+  .section-head h2 {
+    margin: 0 0 4px;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+  }
+
+  .section-head p {
+    margin: 0;
+    color: var(--color-fg-mute);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  code {
+    font-size: 0.85em;
+    color: color-mix(in oklab, var(--color-fg) 88%, transparent);
+  }
+
+  .card-grid {
+    display: grid;
+    gap: 12px;
+  }
+
+  .card-grid--2 {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  }
+
+  .card-grid--3 {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  }
+
+  .card {
+    padding: 16px;
+    border: 1px solid color-mix(in oklab, var(--color-fg) 10%, transparent);
+    border-radius: 16px;
+    background: color-mix(in oklab, var(--color-fg) 3.5%, var(--color-ink));
+  }
+
+  .card__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .card h3 {
+    margin: 3px 0 0;
+    font-size: 17px;
+    font-weight: 800;
+  }
+
+  .card h3 a {
+    text-decoration: none;
+  }
+
+  .card h3 a:hover {
+    text-decoration: underline;
+  }
+
+  .kv {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    font-size: 13.5px;
+  }
+
+  .kv > div {
+    display: grid;
+    grid-template-columns: 11.5rem minmax(0, 1fr);
+    gap: 8px;
+    padding-top: 6px;
+    border-top: 1px solid color-mix(in oklab, var(--color-fg) 7%, transparent);
+  }
+
+  .kv dt {
+    color: var(--color-fg-mute);
+  }
+
+  .kv dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  .pill--ok {
+    background: color-mix(in oklab, var(--ok) 18%, transparent);
+    color: var(--ok);
+  }
+
+  .pill--warn {
+    background: color-mix(in oklab, var(--warn) 18%, transparent);
+    color: var(--warn);
+  }
+
+  .pill--bad {
+    background: color-mix(in oklab, var(--bad) 20%, transparent);
+    color: var(--bad);
+  }
+
+  .pill--info {
+    background: color-mix(in oklab, var(--info) 18%, transparent);
+    color: var(--info);
+  }
+
+  .pill--muted {
+    background: color-mix(in oklab, var(--color-fg) 8%, transparent);
+    color: var(--color-fg-mute);
+  }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .filter-pills button {
+    min-height: 32px;
+    padding: 0 12px;
+    border: 1px solid color-mix(in oklab, var(--color-fg) 14%, transparent);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--color-fg-mute);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .filter-pills button[aria-pressed="true"] {
+    color: var(--color-ink);
+    background: var(--color-fg);
+    border-color: var(--color-fg);
+  }
+
+  .search-field input {
+    min-width: 220px;
+    min-height: 34px;
+    padding: 0 12px;
+    border: 1px solid color-mix(in oklab, var(--color-fg) 16%, transparent);
+    border-radius: 999px;
+    background: var(--color-ink-2);
+    color: var(--color-fg);
+    font: inherit;
+    font-size: 13px;
+  }
+
+  .search-field input::placeholder {
+    color: var(--color-fg-mute);
+  }
+
+  .table-scroll {
+    overflow-x: auto;
+    border: 1px solid color-mix(in oklab, var(--color-fg) 10%, transparent);
+    border-radius: 14px;
+    background: color-mix(in oklab, var(--color-fg) 2.5%, var(--color-ink));
+  }
+
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    text-align: left;
+  }
+
+  .data-table th {
+    padding: 10px 12px;
+    color: var(--color-fg-mute);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-bottom: 1px solid color-mix(in oklab, var(--color-fg) 10%, transparent);
+    white-space: nowrap;
+  }
+
+  .th-sub {
+    font-weight: 700;
+    letter-spacing: 0;
+    color: var(--color-fg);
+  }
+
+  .data-table td {
+    padding: 10px 12px;
+    border-top: 1px solid color-mix(in oklab, var(--color-fg) 7%, transparent);
+    vertical-align: top;
+  }
+
+  .data-table tbody tr:first-child td {
+    border-top: 0;
+  }
+
+  .data-table tr[hidden] {
+    display: none;
+  }
+
+  .cell-wrap {
+    max-width: 34ch;
+    line-height: 1.4;
+    color: var(--color-fg-mute);
+  }
+
+  .nowrap {
+    white-space: nowrap;
+  }
+
+  .row-link {
+    text-decoration: none;
+  }
+
+  .row-link:hover {
+    text-decoration: underline;
+  }
+
+  .group-dot,
+  .status-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin-right: 6px;
+    border-radius: 999px;
+    background: var(--hue, var(--color-fg-mute));
+    vertical-align: middle;
+  }
+
+  .meter-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .meter-track {
+    display: inline-block;
+    width: 64px;
+    height: 6px;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--color-fg) 10%, transparent);
+    overflow: hidden;
+  }
+
+  .meter-fill {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--info);
+  }
+
+  .meter-fill.is-ok { background: var(--ok); }
+  .meter-fill.is-warn { background: var(--warn); }
+  .meter-fill.is-bad { background: var(--bad); }
+
+  .meter-num {
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .inline-details summary {
+    cursor: pointer;
+    color: var(--info);
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+
+  .checklist {
+    display: grid;
+    gap: 6px;
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+    min-width: 260px;
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+
+  .checklist li {
+    display: grid;
+    grid-template-columns: 14px minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .checklist .is-pass .check-mark {
+    color: var(--ok);
+    font-weight: 800;
+  }
+
+  .checklist .is-fail .check-mark {
+    color: var(--warn);
+    font-weight: 800;
+  }
+
+  .check-meta {
+    margin: 8px 0 0;
+    color: var(--color-fg-mute);
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .cov-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .cov-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 11px;
+  }
+
+  .tag-ok { color: var(--ok); }
+  .tag-warn { color: var(--warn); }
+  .tag-bad { color: var(--bad); }
+  .tag-muted { color: var(--color-fg-mute); }
+
+  .loc-readiness {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .loc-detail {
+    font-size: 11px;
+    color: var(--color-fg-mute);
+  }
+
+  .defect-groups {
+    display: grid;
+    gap: 8px;
+  }
+
+  .defect-card {
+    border: 1px solid color-mix(in oklab, var(--color-fg) 10%, transparent);
+    border-radius: 14px;
+    background: color-mix(in oklab, var(--color-fg) 3%, var(--color-ink));
+  }
+
+  .defect-card[hidden] {
+    display: none;
+  }
+
+  .defect-card summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+    cursor: pointer;
+  }
+
+  .defect-card__title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+  }
+
+  .defect-card__counts {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .defect-list {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0 14px 14px;
+    list-style: none;
+    font-size: 12.5px;
+  }
+
+  .defect-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 8px;
+    padding-top: 6px;
+    border-top: 1px solid color-mix(in oklab, var(--color-fg) 7%, transparent);
+  }
+
+  .defect-list li[hidden] {
+    display: none;
+  }
+
+  .defect-more {
+    margin: 0;
+    padding: 0 14px 12px;
+    font-size: 12px;
+  }
+
+  .empty-box {
+    margin: 0;
+    padding: 18px;
+    border: 1px dashed color-mix(in oklab, var(--color-fg) 14%, transparent);
+    border-radius: 14px;
+    color: var(--color-fg-mute);
+    font-size: 14px;
+  }
+
+  .empty-box[hidden] {
+    display: none;
+  }
+
+  .muted {
+    color: var(--color-fg-mute);
+    font-size: 12px;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (max-width: 640px) {
+    .kv > div {
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+
+    .search-field,
+    .search-field input {
+      width: 100%;
+    }
+  }
+</style>

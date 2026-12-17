@@ -49,6 +49,7 @@ const uid = `dial-${buildUid()}`;
 const optionId = (slug: string) => `${uid}-opt-${slug}`;
 
 const ariaLabel = t(locale, ui, "dial.ariaLabel");
+const badgeShort = t(locale, ui, "review.badgeShort");
 const substanceBase = localePath(locale, "/");
 ---
 
@@ -122,7 +123,7 @@ const substanceBase = localePath(locale, "/");
                 id={optionId(sub.slug)}
                 class={`dial-substance group-${sub.group}`}
                 role="option"
-                aria-label={sub.label}
+                aria-label={sub.unreviewed ? `${sub.label} (${badgeShort})` : sub.label}
                 aria-selected={isActive ? "true" : "false"}
                 data-dial-substance
                 data-key={sub.key}
@@ -132,6 +133,7 @@ const substanceBase = localePath(locale, "/");
                 data-mid-angle={sub.midAngle}
                 data-active={isActive ? "true" : "false"}
                 data-in-active-group={sub.group === activeGroup ? "true" : "false"}
+                data-unreviewed={sub.unreviewed ? "true" : undefined}
               >
                 <path class="dial-substance-wedge" data-dial-wedge d={sub.path} />
                 {[false, true].map((reversed) => {

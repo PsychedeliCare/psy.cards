@@ -10,14 +10,24 @@ import { t } from "../i18n/ui";
 
 interface Props {
   locale?: Locale;
+  unreviewedCount?: number;
 }
 
-const { locale = "en" } = Astro.props;
+const { locale = "en", unreviewedCount = 0 } = Astro.props;
 const ui = getUiMessages(locale);
 const groupLabels = getGroupLabels(locale);
 
-const tabs: Array<{ id: "all" | GroupName; label: string }> = [
+const tabs: Array<{ id: "all" | "unreviewed" | GroupName; label: string; count?: number }> = [
   { id: "all", label: t(locale, ui, "landing.tabAll") },
+  ...(unreviewedCount > 0
+    ? [
+        {
+          id: "unreviewed" as const,
+          label: t(locale, ui, "landing.tabUnreviewed"),
+          count: unreviewedCount,
+        },
+      ]
+    : []),
   ...visibleGroupOrder.map((group) => ({
     id: group,
     label: groupLabels[group],
@@ -51,7 +61,8 @@ const tabs: Array<{ id: "all" | GroupName; label: string }> = [
           role="tab"
           class:list={[
             "landing-tab",
-            tab.id !== "all" && `group-${tab.id}`,
+            tab.id === "unreviewed" && "landing-tab--unreviewed",
+            tab.id !== "all" && tab.id !== "unreviewed" && `group-${tab.id}`,
             index === 0 && "is-active",
           ]}
           data-tab={tab.id}
@@ -59,6 +70,9 @@ const tabs: Array<{ id: "all" | GroupName; label: string }> = [
           aria-pressed={index === 0 ? "true" : "false"}
         >
           <span class="landing-tab-label">{tab.label}</span>
+          {tab.count !== undefined && (
+            <span class="landing-tab-count">{tab.count}</span>
+          )}
         </button>
       ))
     }

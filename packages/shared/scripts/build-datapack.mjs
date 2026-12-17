@@ -18,6 +18,14 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildDoseCharts, formatDoseTick, getRouteIcon, getRouteLabel } from "../../web/src/lib/dose-chart.ts";
 import { statusIcons } from "../../web/src/data/status-icons.ts";
+import {
+  TRIPSIT_REVIEW_META,
+  UNREVIEWED_EXTENSION_META,
+  canonicalPairKey,
+  combineReviewMeta,
+  normalizeReviewMeta,
+  resolveExtensionSources,
+} from "../lib/extension-types.ts";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const monorepoRoot = path.resolve(__dirname, "../../..");
@@ -253,14 +261,72 @@ function toTitleCase(text) {
 }
 
 function loadDrugOverlays(locale) {
-  const dir = path.join(sharedRoot, `i18n/content/${locale}/drugs`);
   const overlays = {};
-  if (!fs.existsSync(dir)) return overlays;
-  for (const file of fs.readdirSync(dir).filter((f) => f.endsWith(".json"))) {
-    const key = file.replace(/\.json$/, "").replace(/__/g, "/");
-    overlays[key] = JSON.parse(fs.readFileSync(path.join(dir, file), "utf8"));
+  for (const rel of [`i18n/content/${locale}/drugs`, `i18n/extensions/${locale}/drugs`]) {
+    const dir = path.join(sharedRoot, rel);
+    if (!fs.existsSync(dir)) continue;
+    for (const file of fs.readdirSync(dir).filter((f) => f.endsWith(".json"))) {
+      const key = file.replace(/\.json$/, "").replace(/__/g, "/");
+      overlays[key] = { ...(overlays[key] ?? {}), ...JSON.parse(fs.readFileSync(path.join(dir, file), "utf8")) };
+    }
   }
   return overlays;
+}
+
+function loadExtensions() {
+  const manifest = readSharedJsonIfExists("data/extensions/manifest.json", { schemaVersion: 1, substances: [] });
+  const sourcesFile = readSharedJsonIfExists("data/extensions/sources.json", { schemaVersion: 1, sources: {} });
+  const combosFile = readSharedJsonIfExists("data/extensions/combos.json", { schemaVersion: 1, pairs: {} });
+  const dir = path.join(sharedRoot, "data/extensions/substances");
+  const discovered = new Map();
+  if (fs.existsSync(dir)) {
+    for (const file of fs.readdirSync(dir).filter((f) => f.endsWith(".json")).sort()) {
+      const raw = JSON.parse(fs.readFileSync(path.join(dir, file), "utf8"));
+      if (!raw?.key) continue;
+      discovered.set(raw.key, {
+        ...raw,
+        review: normalizeReviewMeta(raw.review, "extension"),
+        sources: Array.isArray(raw.sources) ? raw.sources : [],
+      });
+    }
+  }
+  const substances = [];
+  const byKey = new Map();
+  for (const key of manifest.substances ?? []) {
+    const entry = discovered.get(key);
+    if (!entry || byKey.has(entry.key)) continue;
+    byKey.set(entry.key, entry);
+    substances.push(entry);
+  }
+  for (const [key, entry] of [...discovered.entries()].sort(([a], [b]) => a.localeCompare(b))) {
+    if (byKey.has(key)) continue;
+    byKey.set(key, entry);
+    substances.push(entry);
+  }
+  const pairs = {};
+  for (const [rawKey, entry] of Object.entries(combosFile.pairs ?? {})) {
+    const parts = rawKey.split("|");
+    if (parts.length !== 2) continue;
+    pairs[canonicalPairKey(parts[0], parts[1])] = {
+      ...entry,
+      review: normalizeReviewMeta(entry.review, "extension"),
+    };
+  }
+  return { manifest, substances, byKey, sources: sourcesFile.sources ?? {}, pairs };
+}
+
+function deepMergePlain(base, patch) {
+  if (!patch || typeof patch !== "object" || Array.isArray(patch)) return patch ?? base;
+  if (!base || typeof base !== "object" || Array.isArray(base)) return structuredClone(patch);
+  const out = { ...base };
+  for (const [k, v] of Object.entries(patch)) {
+    if (v === undefined) continue;
+    out[k] =
+      v && typeof v === "object" && !Array.isArray(v) && out[k] && typeof out[k] === "object" && !Array.isArray(out[k])
+        ? deepMergePlain(out[k], v)
+        : v;
+  }
+  return out;
 }
 
 function flattenMessages(obj, prefix = "") {
@@ -330,12 +396,12 @@ function resolveStatus(raw, localeBundle, comboDefs, combogen) {
   };
 }
 
-function buildColumns(localeBundle, combogen, enLabelToKey) {
+function buildColumns(localeBundle, combogen, enLabelToKey, extensions) {
   const labelToKey = {};
   for (const [key, label] of Object.entries(localeBundle.tripsit.drugs)) labelToKey[label] = key;
 
   const groupNames = combogen.groupNames;
-  const originalColumns = combogen.tableOrder.flatMap((groupLabels, groupIndex) =>
+  const baseColumns = combogen.tableOrder.flatMap((groupLabels, groupIndex) =>
     groupLabels.map((label) => {
       const key = enLabelToKey[label] ?? labelToKey[label] ?? label.toLowerCase();
       return {
@@ -343,16 +409,45 @@ function buildColumns(localeBundle, combogen, enLabelToKey) {
         label: localeBundle.drugLabels[key] ?? label,
         slug: keyToSlug(key),
         group: groupOverrides[key] ?? groupNames[groupIndex],
+        review: TRIPSIT_REVIEW_META,
       };
     })
   );
 
-  const originalOrder = new Map(originalColumns.map((column, index) => [column.key, index]));
+  const byKey = new Map(baseColumns.map((col) => [col.key, col]));
+  const combined = [...baseColumns];
+
+  for (const ext of extensions.substances) {
+    const localizedLabel = localeBundle.drugLabels[ext.key] ?? ext.label;
+    if (ext.mode === "enrich" && byKey.has(ext.key)) {
+      byKey.get(ext.key).label = localizedLabel;
+      continue;
+    }
+    if (byKey.has(ext.key)) continue;
+    const newCol = {
+      key: ext.key,
+      label: localizedLabel,
+      slug: ext.slug ?? keyToSlug(ext.key),
+      group: ext.group,
+      review: ext.review,
+    };
+    byKey.set(ext.key, newCol);
+    if (ext.insertAfter) {
+      const idx = combined.findIndex((c) => c.key === ext.insertAfter);
+      if (idx !== -1) {
+        combined.splice(idx + 1, 0, newCol);
+        continue;
+      }
+    }
+    combined.push(newCol);
+  }
+
+  const originalOrder = new Map(combined.map((column, index) => [column.key, index]));
   const rank = (group) => {
     const index = groupOrder.indexOf(group);
     return index === -1 ? groupOrder.length : index;
   };
-  return [...originalColumns].sort(
+  return [...combined].sort(
     (a, b) => rank(a.group) - rank(b.group) || (originalOrder.get(a.key) ?? 0) - (originalOrder.get(b.key) ?? 0)
   );
 }
@@ -409,6 +504,9 @@ function buildSubstance(key, column, drug, substances, classDescriptions, slangI
     label: column.label,
     prettyName,
     group: column.group,
+    origin: column.review.origin,
+    verificationStatus: column.review.verificationStatus,
+    peerReviewed: column.review.peerReviewed,
     aliases: uniqueAliases,
     listAliases,
     listMeta: listMetaFor(drug),
@@ -440,8 +538,9 @@ const matrixKeyAlias = { dxm: "dextromethorphan" };
 const resolveMatrixKey = (key) => matrixKeyAlias[key] ?? key;
 
 /** Mirrors the web's getInteraction (packages/web/src/data/combos.ts). */
-function buildCombos(columns, combos, localeBundle, comboDefs, combogen) {
+function buildCombos(columns, combos, localeBundle, comboDefs, combogen, extensions) {
   const keys = columns.map((c) => c.key);
+  const reviewByKey = new Map(columns.map((c) => [c.key, c.review]));
   const matrix = {};
   const pairs = [];
 
@@ -454,17 +553,54 @@ function buildCombos(columns, combos, localeBundle, comboDefs, combogen) {
       const dataB = resolveMatrixKey(b);
       const ab = combos[dataA]?.[dataB];
       const ba = combos[dataB]?.[dataA];
-      const entry =
+      const upstreamEntry =
         ab && ba ? { status: ab.status ?? ba.status, note: ab.note ?? ba.note, sources: ab.sources ?? ba.sources } : ab ?? ba;
 
-      // Overlay notes are keyed by sorted dataset keys, then column order.
+      const extEntry =
+        extensions.pairs[canonicalPairKey(a, b)] ?? extensions.pairs[canonicalPairKey(dataA, dataB)];
+      const subReviewA = reviewByKey.get(a) ?? TRIPSIT_REVIEW_META;
+      const subReviewB = reviewByKey.get(b) ?? TRIPSIT_REVIEW_META;
+
+      const useExtension = Boolean(extEntry) && (!upstreamEntry?.status || Boolean(extEntry?.overrideUpstream));
+      let entry;
+      let entryReview;
+
+      if (useExtension && extEntry) {
+        const resolvedSources = resolveExtensionSources(extEntry, extensions.sources).map(({ author, title, url }) => ({
+          author,
+          title,
+          url,
+        }));
+        entry = {
+          status: extEntry.status,
+          note: extEntry.note,
+          sources: resolvedSources,
+        };
+        entryReview = extEntry.review;
+      } else if (upstreamEntry?.status) {
+        entry = upstreamEntry;
+        entryReview = TRIPSIT_REVIEW_META;
+      } else {
+        entry = undefined;
+        entryReview =
+          subReviewA.origin === "extension" || subReviewB.origin === "extension"
+            ? UNREVIEWED_EXTENSION_META
+            : TRIPSIT_REVIEW_META;
+      }
+
+      const review = combineReviewMeta(entryReview, subReviewA, subReviewB);
+
+      // Overlay notes are keyed by sorted column/dataset keys, then column order.
       const [first, second] = i < j ? [a, b] : [b, a];
       const note =
+        overlayText(localeBundle.comboNotes[[a, b].sort().join("|")]) ??
         overlayText(localeBundle.comboNotes[[dataA, dataB].sort().join("|")]) ??
         overlayText(localeBundle.comboNotes[`${first}|${second}`]) ??
         entry?.note ??
         null;
-      const definition = resolveStatus(entry?.status, localeBundle, comboDefs, combogen);
+      const statusInput =
+        entry?.status && entry.status.toLowerCase() !== "unknown" ? entry.status : undefined;
+      const definition = resolveStatus(statusInput, localeBundle, comboDefs, combogen);
       const cell = {
         a,
         b,
@@ -475,10 +611,20 @@ function buildCombos(columns, combos, localeBundle, comboDefs, combogen) {
         definition: definition.definition,
         note,
         sources: entry?.sources ?? [],
+        origin: review.origin,
+        verificationStatus: review.verificationStatus,
+        peerReviewed: review.peerReviewed,
       };
 
       matrix[a] ??= {};
-      matrix[a][b] = { statusKey: cell.statusKey, label: cell.label, icon: cell.icon };
+      matrix[a][b] = {
+        statusKey: cell.statusKey,
+        label: cell.label,
+        icon: cell.icon,
+        origin: review.origin,
+        verificationStatus: review.verificationStatus,
+        peerReviewed: review.peerReviewed,
+      };
       if (i < j) pairs.push({ id: `${keyToSlug(a)}~${keyToSlug(b)}`, ...cell });
     }
   }
@@ -510,12 +656,25 @@ function buildLocaleBundle(locale) {
     ui,
     t: makeT(ui),
     tripsit,
-    drugLabels: { ...tripsit.drugs, ...readSharedJson(`i18n/content/${locale}/drug-labels.json`) },
-    comboNotes: readSharedJson(`i18n/content/${locale}/combo-notes.json`),
+    drugLabels: {
+      ...tripsit.drugs,
+      ...readSharedJson(`i18n/content/${locale}/drug-labels.json`),
+      ...readSharedJsonIfExists(`i18n/extensions/${locale}/drug-labels.json`, {}),
+    },
+    comboNotes: {
+      ...readSharedJson(`i18n/content/${locale}/combo-notes.json`),
+      ...readSharedJsonIfExists(`i18n/extensions/${locale}/combo-notes.json`, {}),
+    },
     statusDefinitions: readSharedJson(`i18n/content/${locale}/status-definitions.json`),
-    classDescriptions: readSharedJson(`i18n/content/${locale}/class-descriptions.json`),
+    classDescriptions: {
+      ...readSharedJson(`i18n/content/${locale}/class-descriptions.json`),
+      ...readSharedJsonIfExists(`i18n/extensions/${locale}/class-descriptions.json`, {}),
+    },
     drugOverlays: loadDrugOverlays(locale),
-    harmReduction: readSharedJsonIfExists(`i18n/content/${locale}/harm-reduction.json`, {}),
+    harmReduction: {
+      ...readSharedJsonIfExists(`i18n/content/${locale}/harm-reduction.json`, {}),
+      ...readSharedJsonIfExists(`i18n/extensions/${locale}/harm-reduction.json`, {}),
+    },
   };
 }
 
@@ -635,7 +794,7 @@ function effectIconResolver() {
   };
 }
 
-function buildCards({ localeBundle, enBundle, columns, matrix, drugs, hr, substancesData, effectIcon, iconSet }) {
+function buildCards({ localeBundle, enBundle, columns, matrix, drugs, hr, substancesData, effectIcon, iconSet, extensions }) {
   const { t } = localeBundle;
   const en = enBundle.harmReduction;
   const local = localeBundle.locale === "en" ? {} : localeBundle.harmReduction;
@@ -666,16 +825,44 @@ function buildCards({ localeBundle, enBundle, columns, matrix, drugs, hr, substa
       .flatMap((other) => {
         const cell = matrix[key]?.[other.key] ?? matrix[other.key]?.[key];
         if (!cell || !AVOID_STATUSES.includes(cell.statusKey)) return [];
-        return [{ key: other.key, label: other.label, statusKey: cell.statusKey, statusLabel: cell.label, icon: cell.icon }];
+        return [{
+          key: other.key,
+          label: other.label,
+          statusKey: cell.statusKey,
+          statusLabel: cell.label,
+          icon: cell.icon,
+          origin: cell.origin,
+          verificationStatus: cell.verificationStatus,
+          peerReviewed: cell.peerReviewed,
+        }];
       })
       .sort((a, b) => AVOID_STATUSES.indexOf(a.statusKey) - AVOID_STATUSES.indexOf(b.statusKey));
 
-    const sourceIds = new Set(["tripsit"]);
-    if (data.margin || data.marginDanger) sourceIds.add("gable2004");
+    const sourceIds = new Set(column.review.origin === "tripsit" ? ["tripsit"] : []);
+    if (data.margin?.source) sourceIds.add(data.margin.source);
+    else if (data.margin || data.marginDanger) sourceIds.add("gable2004");
     if (data.dependence.nutt !== undefined) sourceIds.add("nutt2007");
     if (data.personal && "source" in data.personal) sourceIds.add(data.personal.source);
     if (key === "alcohol") sourceIds.add("ukcmo2016");
     if (key === "caffeine") sourceIds.add("efsa2015");
+    for (const id of data.sourceIds ?? []) sourceIds.add(id);
+
+    const resolvedSources = [...sourceIds].flatMap((id) => (hr.sources[id] ? [{ id, ...hr.sources[id] }] : []));
+    const ext = extensions.byKey.get(key);
+    if (ext?.sources?.length) {
+      const seenTitles = new Set(resolvedSources.map((s) => s.title));
+      for (const [idx, citation] of resolveExtensionSources({ sources: ext.sources }, extensions.sources).entries()) {
+        if (seenTitles.has(citation.title)) continue;
+        seenTitles.add(citation.title);
+        resolvedSources.push({
+          id: `${ext.key}-src-${idx + 1}`,
+          author: citation.author,
+          title: citation.title,
+          publication: citation.publication ?? (citation.year ? String(citation.year) : undefined),
+          url: citation.url || undefined,
+        });
+      }
+    }
 
     let personal = data.personal ?? null;
     if (personal?.kind === "perKgChart") {
@@ -700,6 +887,9 @@ function buildCards({ localeBundle, enBundle, columns, matrix, drugs, hr, substa
       key,
       slug: column.slug,
       group: column.group,
+      origin: column.review.origin,
+      verificationStatus: column.review.verificationStatus,
+      peerReviewed: column.review.peerReviewed,
       displayName,
       groupLabel: localeBundle.ui.groups?.[column.group] ?? column.group,
       aliases: cardAliases(ownDrug, displayName, key),
@@ -719,7 +909,7 @@ function buildCards({ localeBundle, enBundle, columns, matrix, drugs, hr, substa
       spacing: data.spacing ?? {},
       personal,
       avoid,
-      sources: [...sourceIds].flatMap((id) => (hr.sources[id] ? [{ id, ...hr.sources[id] }] : [])),
+      sources: resolvedSources,
       details: {
         summary: props.summary ?? overlayText(localeBundle.classDescriptions[key]) ?? null,
         isClassFallback: !ownDrug && key in enBundle.classDescriptions,
@@ -791,7 +981,7 @@ ${body}
 `;
 }
 
-function writeIcons(iconSet) {
+function writeIcons(iconSet, substancesData) {
   const iconify = readJson("packages/web/node_modules/@iconify-json/ph/icons.json");
   const icons = [...iconSet].sort().map((name) => ({ asset: `ph-${name}`, paths: pathsFromBody(phosphorBody(name, iconify)) }));
   // Combo status icons are Phosphor duotone; the secondary layer sits at 20% (web Icon.astro).
@@ -816,7 +1006,7 @@ function writeIcons(iconSet) {
   }
 
   if (hasAndroid) {
-    writeAndroidAssetIndex(icons.map(({ asset }) => asset));
+    writeAndroidAssetIndex(icons.map(({ asset }) => asset), substancesData);
     const drawables = path.join(androidRoot, "res/drawable");
     fs.mkdirSync(drawables, { recursive: true });
     for (const file of fs.readdirSync(drawables)) {
@@ -833,8 +1023,7 @@ function writeIcons(iconSet) {
  * Resource ids by name, so the app never resolves drawables reflectively
  * (which would also defeat resource shrinking).
  */
-function writeAndroidAssetIndex(iconAssets) {
-  const substances = readSharedJson("data/substances.json");
+function writeAndroidAssetIndex(iconAssets, substances) {
   const resName = (asset) => asset.replace(/-/g, "_");
   const icons = iconAssets.map((asset) => `        "${asset.replace(/^(ph|status)-/, "$1:")}" to R.drawable.${resName(asset)},`);
   const molecules = Object.keys(substances).map((key) => {
@@ -890,11 +1079,51 @@ function writeAndroidStrings(locale, ui) {
 
 function main() {
   const combogen = readJson("combogen/config.json");
-  const drugs = readJson("drugs/drugs.json");
+  const baseDrugs = readJson("drugs/drugs.json");
   const combos = readJson("drugs/combos.json");
   const comboDefs = readJson("drugs/combo_definitions.json");
-  const substancesData = readSharedJson("data/substances.json");
-  const hr = readSharedJson("data/harm-reduction.json");
+  const baseSubstancesData = readSharedJson("data/substances.json");
+  const baseHr = readSharedJson("data/harm-reduction.json");
+  const extensions = loadExtensions();
+
+  const drugs = { ...baseDrugs };
+  const substancesData = { ...baseSubstancesData };
+  const hr = {
+    ...baseHr,
+    sources: { ...baseHr.sources },
+    substances: { ...baseHr.substances },
+    gable2004: baseHr.gable2004.map((row) => ({ ...row })),
+  };
+
+  for (const [id, src] of Object.entries(extensions.sources)) {
+    hr.sources[id] = {
+      author: src.author,
+      title: src.title,
+      publication: src.publication ?? (src.year ? String(src.year) : undefined),
+      url: src.url ?? (src.doi ? `https://doi.org/${src.doi.replace(/^https?:\/\/doi\.org\//i, "")}` : undefined),
+    };
+  }
+  for (const ext of extensions.substances) {
+    if (ext.drug) {
+      drugs[ext.key] = ext.mode === "enrich" && drugs[ext.key] ? deepMergePlain(drugs[ext.key], ext.drug) : ext.drug;
+    }
+    if (ext.structure) {
+      substancesData[ext.key] = {
+        smiles: ext.structure.smiles,
+        compound: ext.structure.compound,
+        ...(ext.structure.representative ? { representative: true } : {}),
+      };
+    }
+    if (ext.harmReduction) {
+      hr.substances[ext.key] = ext.harmReduction;
+    }
+  }
+  if (hr.substances.poppers) {
+    hr.gable2004 = hr.gable2004.map((row) =>
+      row.name === "Isobutyl nitrite" && !row.key ? { ...row, key: "poppers" } : row
+    );
+  }
+
   const slangIndex = buildSlangIndex(readSharedJson("data/combos-extended.json"));
   const effectIcon = effectIconResolver();
   const enLabelToKey = Object.fromEntries(Object.entries(readJson("drugs/translations/en.json").drugs).map(([key, label]) => [label, key]));
@@ -907,11 +1136,13 @@ function main() {
     generatedAt: new Date().toISOString(),
     locales: LOCALES,
     substanceCount: 0,
+    coreSubstanceCount: 0,
+    extensionSubstanceCount: 0,
   };
 
   for (const locale of LOCALES) {
     const localeBundle = locale === "en" ? enBundle : buildLocaleBundle(locale);
-    const columns = buildColumns(localeBundle, combogen, enLabelToKey);
+    const columns = buildColumns(localeBundle, combogen, enLabelToKey, extensions);
     const substanceList = columns.map((column) =>
       buildSubstance(
         column.key,
@@ -922,8 +1153,8 @@ function main() {
         slangIndex
       )
     );
-    const { matrix, pairs, legend } = buildCombos(columns, combos, localeBundle, comboDefs, combogen);
-    const cards = buildCards({ localeBundle, enBundle, columns, matrix, drugs, hr, substancesData, effectIcon, iconSet });
+    const { matrix, pairs, legend } = buildCombos(columns, combos, localeBundle, comboDefs, combogen, extensions);
+    const cards = buildCards({ localeBundle, enBundle, columns, matrix, drugs, hr, substancesData, effectIcon, iconSet, extensions });
     const labelOf = Object.fromEntries(columns.map((column) => [column.key, column.label]));
 
     const files = {
@@ -935,7 +1166,15 @@ function main() {
       },
       "combos.json": {
         locale,
-        columns: columns.map(({ key, slug, label, group }) => ({ key, slug, label, group })),
+        columns: columns.map(({ key, slug, label, group, review }) => ({
+          key,
+          slug,
+          label,
+          group,
+          origin: review.origin,
+          verificationStatus: review.verificationStatus,
+          peerReviewed: review.peerReviewed,
+        })),
         matrix,
         pairs,
         legend,
@@ -964,14 +1203,16 @@ function main() {
     writeIosStrings(locale, localeBundle.ui);
     writeAndroidStrings(locale, localeBundle.ui);
     manifest.substanceCount = substanceList.length;
-    console.log(`Wrote ${locale} datapack (${substanceList.length} substances, ${Object.keys(cards).length} cards)`);
+    manifest.coreSubstanceCount = substanceList.filter((s) => s.origin === "tripsit").length;
+    manifest.extensionSubstanceCount = substanceList.filter((s) => s.origin === "extension").length;
+    console.log(`Wrote ${locale} datapack (${substanceList.length} substances: ${manifest.coreSubstanceCount} core + ${manifest.extensionSubstanceCount} ext, ${Object.keys(cards).length} cards)`);
   }
 
   const local = buildLocalInfo();
   for (const root of outputRoots) writeJson(path.join(root, "local.json"), local);
   console.log(`Wrote local info (${Object.keys(local.countries).length} countries)`);
   for (const root of outputRoots) writeJson(path.join(root, "manifest.json"), manifest);
-  const iconCount = writeIcons(iconSet);
+  const iconCount = writeIcons(iconSet, substancesData);
   console.log(`Wrote ${iconCount} vector icons${hasAndroid ? " (iOS + Android)" : " (iOS)"}`);
   console.log(`Data pack ready at ${outputRoots.join(", ")}`);
 }

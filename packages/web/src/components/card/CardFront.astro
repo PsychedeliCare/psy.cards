@@ -9,6 +9,8 @@ import type { CardData } from "../../data/harm-reduction";
 import type { Locale } from "../../i18n/locales";
 import { getUiMessages } from "../../i18n/load-locale";
 import { t, tFormat } from "../../i18n/ui";
+import UnreviewedBanner from "../UnreviewedBanner.astro";
+import { isUnreviewed } from "../../../../../packages/shared/lib/extension-types";
 
 interface Props {
   data: CardData;
@@ -33,6 +35,7 @@ const {
 } = Astro.props;
 const ui = getUiMessages(locale);
 const c = data.content;
+const unreviewed = isUnreviewed(data.review);
 const primary = data.primary?.chartable ? (data.primary as DoseChart) : undefined;
 const otherRoutes = data.otherRoutes;
 const personal = data.personal;
@@ -97,6 +100,15 @@ const pairCurve = Boolean(curve) && effects.length > 0;
       </p>
     )}
   </header>
+
+  {unreviewed && (
+    <UnreviewedBanner
+      locale={locale}
+      variant="card"
+      verificationStatus={data.review.verificationStatus}
+      lastUpdated={data.review.lastUpdated}
+    />
+  )}
 
   <div class="psy-bento">
     <section class="psy-tile psy-tile--dose psy-span-12" aria-labelledby={`${uid}-dose`}>

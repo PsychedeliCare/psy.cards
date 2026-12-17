@@ -104,6 +104,34 @@ const drugOverlayModules = import.meta.glob<Record<string, unknown>>(
   { eager: true, import: "default" }
 );
 
+const extDrugOverlayModules = import.meta.glob<Record<string, unknown>>(
+  "../../../../packages/shared/i18n/extensions/*/drugs/*.json",
+  { eager: true, import: "default" }
+);
+
+const extDrugLabelModules = import.meta.glob<Record<string, string>>(
+  "../../../../packages/shared/i18n/extensions/*/drug-labels.json",
+  { eager: true, import: "default" }
+);
+
+const extComboNoteModules = import.meta.glob<Record<string, OverlayEntry>>(
+  "../../../../packages/shared/i18n/extensions/*/combo-notes.json",
+  { eager: true, import: "default" }
+);
+
+const extClassDescModules = import.meta.glob<Record<string, OverlayEntry>>(
+  "../../../../packages/shared/i18n/extensions/*/class-descriptions.json",
+  { eager: true, import: "default" }
+);
+
+function findLocaleGlob<T>(
+  modules: Record<string, T>,
+  suffix: string
+): T | undefined {
+  const match = Object.entries(modules).find(([path]) => path.endsWith(suffix));
+  return match?.[1];
+}
+
 function drugFileKeyToMatrixKey(filename: string): string {
   return filename.replace(/\.json$/, "").replace(/__/g, "/");
 }
@@ -111,15 +139,24 @@ function drugFileKeyToMatrixKey(filename: string): string {
 function loadDrugOverlays(locale: Locale): Record<string, Record<string, unknown>> {
   // Vite rewrites glob keys to the shortest relative path, so match the
   // stable suffix rather than the literal pattern prefix.
-  const suffix = `/i18n/content/${locale}/drugs/`;
   const overlays: Record<string, Record<string, unknown>> = {};
 
+  const coreSuffix = `/i18n/content/${locale}/drugs/`;
   for (const [path, mod] of Object.entries(drugOverlayModules)) {
-    const at = path.indexOf(suffix);
+    const at = path.indexOf(coreSuffix);
     if (at === -1) continue;
-    const filename = path.slice(at + suffix.length);
+    const filename = path.slice(at + coreSuffix.length);
     const key = drugFileKeyToMatrixKey(filename);
     overlays[key] = mod;
+  }
+
+  const extSuffix = `/i18n/extensions/${locale}/drugs/`;
+  for (const [path, mod] of Object.entries(extDrugOverlayModules)) {
+    const at = path.indexOf(extSuffix);
+    if (at === -1) continue;
+    const filename = path.slice(at + extSuffix.length);
+    const key = drugFileKeyToMatrixKey(filename);
+    overlays[key] = { ...(overlays[key] ?? {}), ...mod };
   }
 
   return overlays;
@@ -134,18 +171,41 @@ export function getDrugOverlays(locale: Locale): Record<string, Record<string, u
   return drugOverlaysCache.get(locale)!;
 }
 
+function getMergedComboNotes(locale: Locale): Record<string, OverlayEntry> {
+  const ext = findLocaleGlob(
+    extComboNoteModules,
+    `/i18n/extensions/${locale}/combo-notes.json`
+  );
+  return ext ? { ...comboNotesByLocale[locale], ...ext } : comboNotesByLocale[locale];
+}
+
+function getMergedClassDescriptions(locale: Locale): Record<string, OverlayEntry> {
+  const ext = findLocaleGlob(
+    extClassDescModules,
+    `/i18n/extensions/${locale}/class-descriptions.json`
+  );
+  return ext ? { ...classDescByLocale[locale], ...ext } : classDescByLocale[locale];
+}
+
 export function getLocaleBundle(locale: Locale): LocaleBundle {
   const tripsit = tripsitByLocale[locale];
-  const drugLabels = mergeDrugLabels(tripsit.drugs, drugLabelsAugment[locale]);
+  const extDrugLabels = findLocaleGlob(
+    extDrugLabelModules,
+    `/i18n/extensions/${locale}/drug-labels.json`
+  );
+  const drugLabels = mergeDrugLabels(tripsit.drugs, {
+    ...drugLabelsAugment[locale],
+    ...(extDrugLabels ?? {}),
+  });
 
   return {
     locale,
     ui: uiByLocale[locale],
     tripsit,
     drugLabels,
-    comboNotes: comboNotesByLocale[locale],
+    comboNotes: getMergedComboNotes(locale),
     statusDefinitions: statusDefsByLocale[locale],
-    classDescriptions: classDescByLocale[locale],
+    classDescriptions: getMergedClassDescriptions(locale),
     drugOverlays: getDrugOverlays(locale),
   };
 }
@@ -155,7 +215,7 @@ export function getUiMessages(locale: Locale): UiMessages {
 }
 
 export function getComboNote(locale: Locale, pairKey: string): string | undefined {
-  const entry = comboNotesByLocale[locale][pairKey];
+  const entry = getMergedComboNotes(locale)[pairKey];
   return entry?.text;
 }
 
@@ -164,7 +224,7 @@ export function getStatusDefinition(locale: Locale, statusKey: string): string |
 }
 
 export function getClassDescription(locale: Locale, key: string): string | undefined {
-  return classDescByLocale[locale][key]?.text;
+  return getMergedClassDescriptions(locale)[key]?.text;
 }
 
 export function getInteractionLabel(locale: Locale, normalizedStatus: string): string | undefined {

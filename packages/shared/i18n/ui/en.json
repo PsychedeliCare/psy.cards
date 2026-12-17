@@ -51,7 +51,10 @@
     "viewSwitchAria": "Switch between substances and combinations",
     "viewList": "List",
     "viewWheel": "Wheel",
-    "browseSwitchAria": "Switch between wheel and list views"
+    "browseSwitchAria": "Switch between wheel and list views",
+    "tabUnreviewed": "Unreviewed",
+    "unreviewedToggleTitle": "Show or hide substances awaiting peer review",
+    "unreviewedToggleAria": "Show unreviewed substances"
   },
   "footer": {
     "projectBy": "A project by",
@@ -95,6 +98,9 @@
     "medication": "Medication",
     "medicationTitle": "Show MAOIs and SSRIs",
     "medicationAriaLabel": "Show medication",
+    "unreviewed": "Unreviewed",
+    "unreviewedTitle": "Show or hide substances awaiting peer review",
+    "unreviewedAriaLabel": "Show unreviewed substances",
     "highlightOnHover": "Highlight on hover",
     "highlightTitle": "Toggle hover highlight effect",
     "showGroup": "Show {group}",
@@ -384,6 +390,26 @@
     "prompt": "Choose your country to see the law, the emergency number and local help.",
     "hint": "Sets the emergency number, legal status and local services shown on the cards.",
     "privacy": "Saved on this device only.",
-    "noData": "No data for this country yet."
+    "noData": "No data for this country yet.",
+    "noSubstanceData": "Legal status for this substance in {country} is not yet recorded."
+  },
+  "review": {
+    "badgeShort": "Not peer-reviewed",
+    "bannerTitle": "Not yet peer-reviewed",
+    "bannerBody": "This entry extends TripSit with additional sources and has not yet been peer-reviewed. Verify doses and risks independently.",
+    "comboBannerBody": "This interaction extends TripSit and has not yet been peer-reviewed. Research carefully before combining.",
+    "legendLabel": "Not yet peer-reviewed",
+    "legendDefinition": "Desaturated, dashed entries extend TripSit with emerging substances or notes and are awaiting peer review.",
+    "extensionContributeNote": "This entry is a psy.cards extension beyond TripSit, awaiting peer review.",
+    "printStamp": "Draft · Not peer-reviewed",
+    "statusUnreviewed": "Unreviewed",
+    "statusInReview": "In review",
+    "statusPeerReviewed": "Peer-reviewed",
+    "originTripsit": "TripSit baseline",
+    "originExtension": "psy.cards extension",
+    "provenanceTitle": "Source & review",
+    "originLabel": "Origin",
+    "statusLabel": "Verification status",
+    "lastUpdatedLabel": "Last updated"
   }
 }

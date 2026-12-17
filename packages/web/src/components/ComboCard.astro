@@ -8,9 +8,11 @@ import { localePath } from "../i18n/locales";
 import MoleculeFigure from "./MoleculeFigure.astro";
 import CardContribute from "./CardContribute.astro";
 import SmilesCitation from "./SmilesCitation.astro";
+import UnreviewedBanner from "./UnreviewedBanner.astro";
 import type { Locale } from "../i18n/locales";
 import { getUiMessages } from "../i18n/load-locale";
 import { t, tFormat } from "../i18n/ui";
+import { isUnreviewed } from "../../../../packages/shared/lib/extension-types";
 
 interface Props {
   keyA: string;
@@ -28,7 +30,11 @@ const colB = getColumnByKey(locale, keyB);
 const labelA = colA?.label ?? keyA;
 const labelB = colB?.label ?? keyB;
 
-const { definition, note, sources } = getInteraction(keyA, keyB, locale);
+const { definition, note, sources, review } = getInteraction(keyA, keyB, locale);
+const unreviewed = isUnreviewed(review);
+const aUnreviewed = isUnreviewed(colA?.review);
+const bUnreviewed = isUnreviewed(colB?.review);
+const badgeShort = t(locale, ui, "review.badgeShort");
 const hasStructure =
   Boolean(getSubstanceStructure(keyA)) || Boolean(getSubstanceStructure(keyB));
 const statusTooltipId = `status-tooltip-${keyA}-${keyB}`;
@@ -38,6 +44,7 @@ const statusTooltipId = `status-tooltip-${keyA}-${keyB}`;
   class={`combo-card status-${definition.statusKey}`}
   data-card-type="combo"
   data-combo-keys={`${keyA}|${keyB}`}
+  data-unreviewed={unreviewed ? "true" : undefined}
 >
   <MoleculeFigure substanceKeys={[keyA, keyB]} />
   <header class="card-header">
@@ -48,6 +55,8 @@ const statusTooltipId = `status-tooltip-${keyA}-${keyB}`;
           href={`${substanceBase}${keyToSlug(keyA)}`}
           class={`chip group-${colA?.group ?? "unknown"} category-surface cell-text`}
           data-substance={`${substanceBase}${keyToSlug(keyA)}`}
+          data-unreviewed={aUnreviewed ? "true" : undefined}
+          title={aUnreviewed ? `${labelA} — ${badgeShort}` : undefined}
         >
           {labelA}
         </a>
@@ -56,6 +65,8 @@ const statusTooltipId = `status-tooltip-${keyA}-${keyB}`;
           href={`${substanceBase}${keyToSlug(keyB)}`}
           class={`chip group-${colB?.group ?? "unknown"} category-surface cell-text`}
           data-substance={`${substanceBase}${keyToSlug(keyB)}`}
+          data-unreviewed={bUnreviewed ? "true" : undefined}
+          title={bUnreviewed ? `${labelB} — ${badgeShort}` : undefined}
         >
           {labelB}
         </a>
@@ -78,6 +89,15 @@ const statusTooltipId = `status-tooltip-${keyA}-${keyB}`;
       </div>
     </div>
   </header>
+
+  {unreviewed && (
+    <UnreviewedBanner
+      locale={locale}
+      variant="combo"
+      verificationStatus={review.verificationStatus}
+      lastUpdated={review.lastUpdated}
+    />
+  )}
 
   <p class="definition">{definition.definition}</p>
 
@@ -119,5 +139,5 @@ const statusTooltipId = `status-tooltip-${keyA}-${keyB}`;
 
   {hasStructure && <SmilesCitation locale={locale} />}
 
-  <CardContribute locale={locale} />
+  <CardContribute locale={locale} origin={review.origin} />
 </article>

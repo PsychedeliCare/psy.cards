@@ -21,6 +21,91 @@
   pointer-events: none;
 }
 
+.browse-chrome-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.landing-unreviewed-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 4px 10px 4px 10px;
+  border: 1px dashed var(--unreviewed-badge-border);
+  border-radius: 999px;
+  background: var(--unreviewed-badge-bg);
+  color: var(--unreviewed-badge-fg);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    opacity 140ms ease,
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease;
+}
+
+.landing-unreviewed-toggle input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  width: 0;
+  height: 0;
+}
+
+.landing-unreviewed-toggle:has(input:focus-visible) {
+  outline: 2px solid var(--color-safe);
+  outline-offset: 2px;
+}
+
+.landing-eye-icon {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+.landing-unreviewed-toggle .eye-off {
+  display: none;
+}
+
+.landing-unreviewed-toggle:has(input:not(:checked)) {
+  border-color: color-mix(in oklab, var(--color-fg) 16%, transparent);
+  background: color-mix(in oklab, var(--color-ink-2), transparent 8%);
+  color: var(--color-fg-mute);
+}
+
+.landing-unreviewed-toggle:has(input:not(:checked)) .eye-on {
+  display: none;
+}
+
+.landing-unreviewed-toggle:has(input:not(:checked)) .eye-off {
+  display: inline-block;
+}
+
+.landing-unreviewed-toggle__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: color-mix(in oklab, currentColor 16%, transparent);
+  font-size: 10.5px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
 .landing-nav {
   position: static;
 }
@@ -146,20 +231,66 @@ html[data-color-scheme="light"] .landing-tab[class*="group-"]:focus-visible {
   background: rgba(23, 24, 19, 0.04);
 }
 
-.landing-tab:not([class*="group-"]):hover,
-.landing-tab:not([class*="group-"]):focus-visible {
+.landing-tab:not([class*="group-"]):not(.landing-tab--unreviewed):hover,
+.landing-tab:not([class*="group-"]):not(.landing-tab--unreviewed):focus-visible {
   color: var(--color-fg);
   background: rgba(255, 255, 255, 0.03);
 }
 
-html[data-color-scheme="light"] .landing-tab:not([class*="group-"]):hover,
-html[data-color-scheme="light"] .landing-tab:not([class*="group-"]):focus-visible {
+html[data-color-scheme="light"] .landing-tab:not([class*="group-"]):not(.landing-tab--unreviewed):hover,
+html[data-color-scheme="light"] .landing-tab:not([class*="group-"]):not(.landing-tab--unreviewed):focus-visible {
   background: rgba(23, 24, 19, 0.04);
 }
 
-.landing-tab.is-active:not([class*="group-"]) {
+.landing-tab.is-active:not([class*="group-"]):not(.landing-tab--unreviewed) {
   color: var(--color-ink);
   background: var(--color-fg);
+}
+
+.landing-tab.landing-tab--unreviewed {
+  gap: 6px;
+  color: var(--unreviewed-badge-fg);
+  border: 1px dashed var(--unreviewed-badge-border);
+  background: var(--unreviewed-badge-bg);
+}
+
+.landing-tab.landing-tab--unreviewed[hidden] {
+  display: none;
+}
+
+.landing-tab.landing-tab--unreviewed:hover,
+.landing-tab.landing-tab--unreviewed:focus-visible {
+  color: var(--unreviewed-badge-fg);
+  background: color-mix(in oklab, var(--unreviewed-badge-bg), var(--unreviewed-badge-fg) 10%);
+}
+
+.landing-tab.landing-tab--unreviewed.is-active {
+  color: #0b0b0c;
+  background: var(--color-caution);
+  border-color: color-mix(in oklab, var(--color-caution), black 25%);
+}
+
+html[data-color-scheme="light"] .landing-tab.landing-tab--unreviewed.is-active {
+  color: #171813;
+  background: color-mix(in oklab, var(--color-caution) 85%, white 15%);
+  border-color: var(--unreviewed-badge-border);
+}
+
+.landing-tab-count {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: color-mix(in oklab, currentColor 16%, transparent);
+  font-size: 10.5px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
 }
 
 .landing-tab[class*="group-"].is-active {
@@ -311,7 +442,21 @@ html[data-color-scheme="light"] .landing-tab:not([class*="group-"]):focus-visibl
   border: 1px solid color-mix(in oklab, var(--color-fg) 12%, transparent);
   border-radius: 16px;
   box-shadow: 0 18px 60px -30px rgb(0 0 0 / 0.28);
-  transition: box-shadow 180ms ease, background-color 180ms ease, border-color 180ms ease;
+  transition: box-shadow 180ms ease, background-color 180ms ease, border-color 180ms ease, opacity 180ms ease, filter 180ms ease;
+}
+
+.list-card[data-unreviewed="true"] .list-card-shell {
+  border-style: dashed;
+  border-color: var(--unreviewed-badge-border);
+  opacity: 0.72;
+  filter: saturate(0.38);
+}
+
+.list-card[data-unreviewed="true"].is-selected .list-card-shell,
+.list-card[data-unreviewed="true"] .list-card-shell:hover,
+.list-card[data-unreviewed="true"] .list-card-shell:focus-within {
+  opacity: 0.92;
+  filter: saturate(0.55);
 }
 
 .list-card-shell > :not(.molecule-figure) {
@@ -365,6 +510,14 @@ html[data-color-scheme="light"] .landing-tab:not([class*="group-"]):focus-visibl
   display: flex;
   flex-direction: column;
   gap: 4px;
+}
+
+.list-card-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-width: 0;
 }
 
 .list-card-name {
@@ -453,12 +606,19 @@ html[data-color-scheme="light"] .landing-tab:not([class*="group-"]):focus-visibl
     padding: 9px 12px;
     font-size: 11.5px;
   }
+
+  .landing-unreviewed-toggle {
+    min-height: 34px;
+    padding: 4px 9px;
+    font-size: 11.5px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .list-card-shell,
   .landing-search,
-  .landing-tab {
+  .landing-tab,
+  .landing-unreviewed-toggle {
     transition: none !important;
   }
 }

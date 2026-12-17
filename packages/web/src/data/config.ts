@@ -2,6 +2,11 @@ import type { Locale } from "../i18n/locales";
 import { getDrugLabel, getLocaleBundle } from "../i18n/load-locale";
 import combogenConfig from "../../../../combogen/config.json";
 import enTranslations from "../../../../drugs/translations/en.json";
+import {
+  TRIPSIT_REVIEW_META,
+  type ReviewMeta,
+} from "../../../../packages/shared/lib/extension-types";
+import { getExtensionSubstances } from "./extensions";
 import { keyToSlug } from "./slug";
 
 export type GroupName =
@@ -19,6 +24,7 @@ export type Column = {
   label: string;
   slug: string;
   group: GroupName;
+  review: ReviewMeta;
 };
 
 const labelToKey: Record<string, string> = {};
@@ -49,7 +55,7 @@ const groupOrder: GroupName[] = ["antidepressant", ...visibleGroupOrder];
 
 function buildColumns(locale: Locale): Column[] {
   const bundle = getLocaleBundle(locale);
-  const originalColumns: Column[] = combogenConfig.tableOrder.flatMap(
+  const baseColumns: Column[] = combogenConfig.tableOrder.flatMap(
     (groupLabels, groupIndex) =>
       groupLabels.map((label) => {
         const key = labelToKey[label] ?? label.toLowerCase();
@@ -59,15 +65,48 @@ function buildColumns(locale: Locale): Column[] {
           label: localizedLabel,
           slug: keyToSlug(key),
           group: groupOverrides[key] ?? groupNames[groupIndex]!,
+          review: TRIPSIT_REVIEW_META,
         } satisfies Column;
       })
   );
 
+  const byKey = new Map<string, Column>(baseColumns.map((col) => [col.key, col]));
+  const combined: Column[] = [...baseColumns];
+
+  for (const ext of getExtensionSubstances()) {
+    const localizedLabel = bundle.drugLabels[ext.key] ?? ext.label;
+    if (ext.mode === "enrich" && byKey.has(ext.key)) {
+      const existing = byKey.get(ext.key)!;
+      existing.label = localizedLabel;
+      continue;
+    }
+    if (byKey.has(ext.key)) {
+      // Upstream combogen/config.json now includes this key; upstream wins to avoid duplicates.
+      continue;
+    }
+    const newCol: Column = {
+      key: ext.key,
+      label: localizedLabel,
+      slug: ext.slug ?? keyToSlug(ext.key),
+      group: ext.group,
+      review: ext.review,
+    };
+    byKey.set(ext.key, newCol);
+    if (ext.insertAfter) {
+      const idx = combined.findIndex((c) => c.key === ext.insertAfter);
+      if (idx !== -1) {
+        combined.splice(idx + 1, 0, newCol);
+        continue;
+      }
+    }
+    combined.push(newCol);
+  }
+
   const originalOrder = new Map<string, number>(
-    originalColumns.map((column, index) => [column.key, index])
+    combined.map((column, index) => [column.key, index])
   );
 
-  return [...originalColumns].sort((a, b) => {
+  return [...combined].sort((a, b) => {
     const groupA = groupOrder.indexOf(a.group);
     const groupB = groupOrder.indexOf(b.group);
     const safeGroupA = groupA === -1 ? groupOrder.length : groupA;

@@ -46,6 +46,7 @@ export type DialSubstanceInput = {
   slug: string;
   label: string;
   group: GroupName;
+  unreviewed?: boolean;
 };
 
 export type DialCategoryInput = {

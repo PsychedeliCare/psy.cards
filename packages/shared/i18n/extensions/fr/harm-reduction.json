@@ -1,0 +1,228 @@
+{
+  "x-mmc": {
+    "dose": "Pesez les doses sur une balance au milligramme. La prise orale (50–150 mg) dure plus longtemps et provoque moins de redosage compulsif que le sniff (20–60 mg).",
+    "prepare": "Faites analyser si possible : la « 3-MMC » est souvent remplacée par de la 2-MMC, 3-CMC ou 4-CMC. Préparez une limite stricte pour la session et rangez le reste.",
+    "spacing": {
+      "value": "4–6 sem.",
+      "label": "Récupération",
+      "text": "Les cathinones sérotoninergiques épuisent les monoamines et déclenchent de fortes envies de redoser. Espacez d'au moins un mois et fixez une limite avant de commencer."
+    },
+    "dependence": "Très forte envie de redoser lorsque les effets retombent vite ; les sessions dérapent facilement vers plusieurs grammes et une dépendance psychologique.",
+    "risks": [
+      {
+        "icon": "repeat-bold",
+        "title": "Redosage compulsif",
+        "text": "La courte durée provoque un craving intense. Les sessions sur plusieurs jours augmentent fortement le risque de psychose, d'épuisement et d'accident cardiovasculaire."
+      },
+      {
+        "icon": "heartbeat-fill",
+        "title": "Cœur et surchauffe",
+        "text": "Augmente rythme cardiaque, tension et température corporelle. La vasoconstriction peut rendre les extrémités froides et bleutées."
+      },
+      {
+        "icon": "flask-fill",
+        "title": "Analogues substitués",
+        "text": "Les poudres vendues comme 3-MMC contiennent souvent de la 2-MMC ou des cathinones chlorées (3-CMC/4-CMC) suspectées d'une neurotoxicité plus élevée."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Douleur thoracique, pouls très rapide ou irrégulier",
+        "Forte fièvre (>39 °C), sueurs abondantes, confusion",
+        "Convulsions, agitation extrême ou psychose paranoïaque"
+      ],
+      "actions": [
+        "Arrêtez de redoser ; installez la personne au frais et au calme",
+        "Refroidissez le corps avec des linges humides et faites boire à petites gorgées",
+        "Appelez le 112 immédiatement en cas de douleur thoracique, convulsions, malaise ou forte fièvre"
+      ]
+    },
+    "effects": [
+      { "icon": "lightning-fill", "label": "Stimulation" },
+      { "icon": "smiley-fill", "label": "Euphorie" },
+      { "icon": "heart-fill", "label": "Empathie" },
+      { "icon": "tooth-fill", "label": "Mâchoire serrée" }
+    ]
+  },
+  "amanita": {
+    "dose": "La puissance varie jusqu'à 10× d'un chapeau à l'autre : homogénéisez les chapeaux séchés en poudre ou tisane et commencez bas (1–3 g). Amanita pantherina est 3–5× plus forte.",
+    "prepare": "Ne consommez jamais cru : le séchage et le mijotage acide convertissent l'acide iboténique neuroexcitateur en muscimol. Évitez les « gummies Amanita » non régulés, souvent adultérés.",
+    "spacing": {
+      "value": "1–2 sem.",
+      "label": "Pause",
+      "text": "Évitez l'usage fréquent : la puissance imprévisible et la tolérance GABA-A peuvent s'accumuler et perturber le sommeil."
+    },
+    "dependence": "Faible potentiel compulsif, mais un usage fréquent à forte dose peut entraîner anxiété de rebond ou troubles du sommeil.",
+    "risks": [
+      {
+        "icon": "skull-fill",
+        "title": "Confusions mortelles et adultérants",
+        "text": "Ne jamais confondre avec l'amanite phalloïde (mortelle). Des gummies commerciaux ont provoqué des hospitalisations en réanimation à cause de 4-AcO-DMT ou psilocybine non déclarés."
+      },
+      {
+        "icon": "brain-fill",
+        "title": "Délire et boucles mentales",
+        "text": "Les fortes doses ou l'acide iboténique non décarboxylé provoquent confusion sévère, boucles répétitives, spasmes musculaires et comportements à risque."
+      },
+      {
+        "icon": "wind-fill",
+        "title": "Dépression du SNC",
+        "text": "Le muscimol est un agoniste GABA-A direct : le mélanger avec alcool, benzodiazépines, GHB ou opioïdes expose à des black-outs, vomissements inconscients et dépression respiratoire."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Confusion sévère, délire ou agitation incontrôlable",
+        "Spasmes musculaires involontaires ou convulsions (acide iboténique)",
+        "Inconscience, respiration lente ou vomissements sous sédation"
+      ],
+      "actions": [
+        "Ne laissez pas la personne seule ; écartez les dangers et placez-la en PLS si somnolente",
+        "Ne faites pas vomir ; gardez les voies respiratoires dégagées",
+        "Appelez le 112 en cas de convulsions, inconscience, gêne respiratoire ou doute sur l'espèce"
+      ]
+    },
+    "effects": [
+      { "icon": "moon-fill", "label": "Sédation" },
+      { "icon": "cloud-fill", "label": "État onirique" },
+      { "icon": "clock-countdown-fill", "label": "Distorsion du temps" },
+      { "icon": "smiley-sad-fill", "label": "Nausées" }
+    ]
+  },
+  "synthetic-cannabinoids": {
+    "dose": "Aucune dose standard sûre n'existe : les SCRAs modernes agissent en microgrammes et les herbes pulvérisées présentent des « points chauds ». Si consommé, une minuscule bouffée puis attendez 15+ min.",
+    "prepare": "Les fleurs CBD/faible THC et les vapes « THC » bon marché (PTC / Buddha Blue) sont des vecteurs fréquents d'adultération. Faites analyser si possible et ne consommez jamais seul.",
+    "marginNote": "Marge étroite — surdoses mortelles soudaines rapportées",
+    "spacing": {
+      "value": "Éviter/jour",
+      "label": "Dépendance",
+      "text": "La désensibilisation CB1 est très rapide ; l'usage quotidien entraîne vite un craving intense et un sevrage physique sévère."
+    },
+    "dependence": "Tolérance et dépendance physique rapides ; l'arrêt brutal après un usage intense peut provoquer un sevrage sévère (vomissements, tremblements, panique, convulsions).",
+    "risks": [
+      {
+        "icon": "lightning-fill",
+        "title": "Convulsions et psychose",
+        "text": "Contrairement au cannabis naturel, les agonistes complets CB1 provoquent souvent convulsions généralisées, agitation extrême, catatonie et psychose aiguë."
+      },
+      {
+        "icon": "heartbeat-fill",
+        "title": "Cœur et atteintes d'organes",
+        "text": "Associés à une tachycardie sévère, arythmies, infarctus, AVC et insuffisance rénale aiguë — même chez des personnes jeunes en bonne santé."
+      },
+      {
+        "icon": "wind-fill",
+        "title": "Effondrement et apnée",
+        "text": "Les analogues très puissants (p. ex. MDMB-4en-PINACA) peuvent entraîner une perte de connaissance brutale et un arrêt respiratoire."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Convulsions, panique extrême ou confusion/psychose violente",
+        "Inconscience, respiration ralentie ou lèvres bleutées",
+        "Douleur thoracique sévère, pouls très rapide/irrégulier ou vomissements répétés"
+      ],
+      "actions": [
+        "Appelez le 112 immédiatement — une surdose de cannabinoïde de synthèse peut devenir fatale très vite",
+        "Placez en PLS si inconscient ; protégez la tête en cas de convulsions sans immobiliser",
+        "Gardez l'environnement calme et tamisé ; signalez aux secours un cannabinoïde de synthèse suspecté"
+      ]
+    },
+    "effects": [
+      { "icon": "smiley-nervous-fill", "label": "Anxiété intense" },
+      { "icon": "cloud-fill", "label": "Forte sédation" },
+      { "icon": "clock-countdown-fill", "label": "Distorsion du temps" },
+      { "icon": "heartbeat-fill", "label": "Pouls rapide" }
+    ]
+  },
+  "kratom": {
+    "dose": "Pesez la feuille séchée brute : 2–3 g stimulent, 3–5 g équilibrent, 5 g+ sédatent. Évitez les comprimés et shots concentrés en 7-OH : ils agissent comme des opioïdes très addictifs.",
+    "prepare": "Hydratez-vous bien et commencez bas avec chaque nouveau lot. Le kratom inhibe fortement les enzymes CYP2D6 et CYP3A4 : vérifiez vos médicaments avant d'associer.",
+    "spacing": {
+      "value": "2–3 jours",
+      "label": "Pas chaque jour",
+      "text": "Un usage quotidien installe une tolérance opioïde en quelques semaines et provoque un sevrage grippal, anxiété et insomnie à l'arrêt."
+    },
+    "dependence": "L'usage quotidien régulier crée une dépendance physique de type opioïde ; les extraits concentrés en 7-OH accélèrent fortement l'addiction.",
+    "risks": [
+      {
+        "icon": "repeat-bold",
+        "title": "Dépendance et extraits 7-OH",
+        "text": "La feuille quotidienne entraîne un sevrage opioïde ; les produits isolés à la 7-hydroxymitragynine (7-OH) comportent un risque bien plus élevé d'addiction et de surdose."
+      },
+      {
+        "icon": "pill-fill",
+        "title": "Interactions enzymatiques CYP",
+        "text": "Inhibe CYP2D6 et CYP3A4, pouvant augmenter dangereusement les taux sanguins d'opioïdes, benzodiazépines, antidépresseurs et tramadol."
+      },
+      {
+        "icon": "warning-fill",
+        "title": "Polymédication et toxicité rare",
+        "text": "La plupart des décès associés au kratom impliquent un mélange avec opioïdes, benzodiazépines ou alcool. Atteintes hépatiques rares et convulsions à forte dose décrites."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Nausées intenses, vomissements, vertiges ou vision instable (« wobbles »)",
+        "Somnolence extrême, élocution pâteuse ou respiration lente (surtout en mélange ou 7-OH)",
+        "Convulsions, rythme cardiaque rapide ou agitation sévère"
+      ],
+      "actions": [
+        "Arrêtez toute prise ; allongez-vous sur le côté et hydratez-vous doucement",
+        "Administrez de la naloxone si inconscient ou respiration lente : elle inverse la dépression respiratoire μ-opioïde",
+        "Appelez le 112 en cas de respiration lente, inconscience, convulsions ou mélange de substances"
+      ]
+    },
+    "effects": [
+      { "icon": "lightning-fill", "label": "Légère stimulation" },
+      { "icon": "bandaids-fill", "label": "Antalgie" },
+      { "icon": "moon-fill", "label": "Sédation" },
+      { "icon": "smiley-sad-fill", "label": "Nausées" }
+    ]
+  },
+  "poppers": {
+    "dose": "Prenez 1–2 brèves inhalations assis ou allongé, puis respirez de l'air frais entre chaque prise. Ne buvez jamais de poppers : même une gorgée peut être mortelle (méthémoglobinémie).",
+    "prepare": "NE JAMAIS associer aux médicaments érectiles (sildénafil/Viagra, tadalafil/Cialis) : chute de tension potentiellement mortelle. Évitez le nitrite d'isopropyle (risque rétinien).",
+    "spacing": {
+      "value": "Espacer",
+      "label": "Oxygénation",
+      "text": "Espacez les inhalations et respirez de l'air frais entre les prises pour limiter maux de tête, malaises et méthémoglobine."
+    },
+    "dependence": "Pas de dépendance physique, mais les prises répétées sur une session augmentent maux de tête, syncopes et méthémoglobinémie.",
+    "risks": [
+      {
+        "icon": "prohibit-fill",
+        "title": "Mortel avec Viagra / Cialis",
+        "text": "L'association avec des inhibiteurs de PDE5 (sildénafil, tadalafil, vardénafil) ou des dérivés nitrés cardiaques provoque une chute de tension catastrophique."
+      },
+      {
+        "icon": "skull-fill",
+        "title": "Ingestion et méthémoglobinémie",
+        "text": "Avaler le liquide — ou inhaler massivement — oxyde l'hémoglobine et empêche l'oxygénation (lèvres bleues, peau grise). Mortel sans bleu de méthylène en urgence."
+      },
+      {
+        "icon": "eye-slash-fill",
+        "title": "Troubles visuels et brûlures",
+        "text": "Le nitrite d'isopropyle est fortement lié à la « maculopathie aux poppers » (tache centrale). Le liquide brûle peau/lèvres et est très inflammable."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Lèvres, ongles ou peau bleu-gris qui ne s'améliorent pas en respirant (méthémoglobinémie)",
+        "Vertiges intenses, évanouissement, douleur thoracique ou collapsus tensionnel",
+        "Ingestion accidentelle même minime, ou flou/tache jaune au centre de la vision"
+      ],
+      "actions": [
+        "Allongez la personne jambes surélevées en cas de malaise ; aérez immédiatement",
+        "Appelez le 112 immédiatement pour peau bleu-gris, douleur thoracique, malaise ou TOUTE ingestion (antidote : bleu de méthylène IV)",
+        "Ne faites pas vomir en cas d'ingestion ; rincez abondamment les brûlures cutanées à l'eau"
+      ]
+    },
+    "effects": [
+      { "icon": "heartbeat-fill", "label": "Bouffée céphalique" },
+      { "icon": "sun-fill", "label": "Chaleur et rougeurs" },
+      { "icon": "smiley-fill", "label": "Brève euphorie" },
+      { "icon": "cloud-fill", "label": "Étourdissements" }
+    ]
+  }
+}

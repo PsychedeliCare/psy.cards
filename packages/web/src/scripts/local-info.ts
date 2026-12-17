@@ -285,9 +285,22 @@ function applyToCard(card: HTMLElement, info: LocalInfo | null, code: string | u
     if (foot) foot.hidden = !legal;
     if (empty) {
       empty.hidden = Boolean(legal);
-      empty.textContent = code && !info
-        ? getUiString("country.noData", "No data for this country yet.")
-        : getUiString("country.prompt", "Choose your country to see the law, emergency numbers and local help.");
+      if (code && !info) {
+        empty.textContent = getUiString("country.noData", "No data for this country yet.");
+      } else if (code && info && !legal) {
+        empty.textContent = fill(
+          getUiString(
+            "country.noSubstanceData",
+            "Legal status for this substance in {country} is not yet recorded."
+          ),
+          { country: name ?? info.name ?? code }
+        );
+      } else {
+        empty.textContent = getUiString(
+          "country.prompt",
+          "Choose your country to see the law, the emergency number and local help."
+        );
+      }
     }
     if (!legal || !info) return;
     setStatus(tile.querySelector("[data-local-status]"), legal.status);

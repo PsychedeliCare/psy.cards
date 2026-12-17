@@ -5,6 +5,8 @@ struct DataPackManifest: Codable, Sendable {
     var generatedAt: String
     var locales: [String]
     var substanceCount: Int
+    var coreSubstanceCount: Int?
+    var extensionSubstanceCount: Int?
 }
 
 struct SubstancesPack: Codable, Sendable {
@@ -20,6 +22,9 @@ struct Substance: Codable, Identifiable, Hashable, Sendable {
     var label: String
     var prettyName: String
     var group: String
+    var origin: String?
+    var verificationStatus: String?
+    var peerReviewed: Bool?
     var aliases: [String]
     /// Up to three aliases for list rows (web SubstanceListCard).
     var listAliases: [String]
@@ -79,6 +84,9 @@ struct ComboColumn: Codable, Identifiable, Hashable, Sendable {
     var slug: String
     var label: String
     var group: String
+    var origin: String?
+    var verificationStatus: String?
+    var peerReviewed: Bool?
 
     var id: String { key }
 }
@@ -87,6 +95,9 @@ struct ComboCellSummary: Codable, Hashable, Sendable {
     var statusKey: String
     var label: String
     var icon: String
+    var origin: String?
+    var verificationStatus: String?
+    var peerReviewed: Bool?
 }
 
 struct ComboPair: Codable, Identifiable, Hashable, Sendable {
@@ -100,6 +111,9 @@ struct ComboPair: Codable, Identifiable, Hashable, Sendable {
     var definition: String
     var note: String?
     var sources: [ComboSource]
+    var origin: String?
+    var verificationStatus: String?
+    var peerReviewed: Bool?
 }
 
 struct ComboSource: Codable, Hashable, Sendable {

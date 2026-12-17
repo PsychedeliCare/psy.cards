@@ -7,9 +7,11 @@ import cards.psy.app.R
 object GeneratedIcons {
     val byName: Map<String, Int> = mapOf(
         "ph:armchair-fill" to R.drawable.ph_armchair_fill,
+        "ph:arrow-down-fill" to R.drawable.ph_arrow_down_fill,
         "ph:arrow-square-out-bold" to R.drawable.ph_arrow_square_out_bold,
         "ph:arrow-up-fill" to R.drawable.ph_arrow_up_fill,
         "ph:arrows-clockwise-bold" to R.drawable.ph_arrows_clockwise_bold,
+        "ph:arrows-clockwise-fill" to R.drawable.ph_arrows_clockwise_fill,
         "ph:arrows-counter-clockwise-bold" to R.drawable.ph_arrows_counter_clockwise_bold,
         "ph:arrows-left-right-fill" to R.drawable.ph_arrows_left_right_fill,
         "ph:bandaids-fill" to R.drawable.ph_bandaids_fill,
@@ -165,5 +167,10 @@ object GeneratedMolecules {
         "molecule_benzodiazepines" to R.drawable.molecule_benzodiazepines,
         "molecule_maois" to R.drawable.molecule_maois,
         "molecule_ssris" to R.drawable.molecule_ssris,
+        "molecule_x_mmc" to R.drawable.molecule_x_mmc,
+        "molecule_amanita" to R.drawable.molecule_amanita,
+        "molecule_synthetic_cannabinoids" to R.drawable.molecule_synthetic_cannabinoids,
+        "molecule_kratom" to R.drawable.molecule_kratom,
+        "molecule_poppers" to R.drawable.molecule_poppers,
     )
 }

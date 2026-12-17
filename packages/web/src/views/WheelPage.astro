@@ -16,6 +16,7 @@ import { getColumns, getGroupLabels, visibleGroupOrder } from "../data/config";
 import { getUiMessages } from "../i18n/load-locale";
 import { t } from "../i18n/ui";
 import type { DialCategoryInput } from "../lib/dial-geometry";
+import { isUnreviewed } from "../../../../packages/shared/lib/extension-types";
 
 interface Props {
   locale?: Locale;
@@ -24,10 +25,10 @@ interface Props {
 const { locale = "en" } = Astro.props;
 const ui = getUiMessages(locale);
 const title = t(locale, ui, "dial.pageTitle");
+const badgeShort = t(locale, ui, "review.badgeShort");
 
-/** Cap per category so the arc stays legible (columns are already in curated
- *  table order, so "first N" is the curated pick). */
-const MAX_SUBSTANCES_PER_CATEGORY = 4;
+/** Cap per category so the arc stays legible while fitting extended substances. */
+const MAX_SUBSTANCES_PER_CATEGORY = 5;
 
 const columns = getColumns(locale);
 const groupLabels = getGroupLabels(locale);
@@ -38,7 +39,13 @@ const categories: DialCategoryInput[] = visibleGroupOrder.map((group) => ({
   substances: columns
     .filter((column) => column.group === group)
     .slice(0, MAX_SUBSTANCES_PER_CATEGORY)
-    .map(({ key, label, slug, group: g }) => ({ key, label, slug, group: g })),
+    .map(({ key, label, slug, group: g, review }) => ({
+      key,
+      label,
+      slug,
+      group: g,
+      unreviewed: isUnreviewed(review),
+    })),
 }));
 
 const initial = categories[0]!.substances[0]!;
@@ -64,7 +71,9 @@ const initial = categories[0]!.substances[0]!;
                 {categories.map((category) => (
                   <optgroup label={category.label}>
                     {category.substances.map((substance) => (
-                      <option value={substance.slug} selected={substance.key === initial.key}>{substance.label}</option>
+                      <option value={substance.slug} selected={substance.key === initial.key}>
+                        {substance.unreviewed ? `${substance.label} (${badgeShort})` : substance.label}
+                      </option>
                     ))}
                   </optgroup>
                 ))}

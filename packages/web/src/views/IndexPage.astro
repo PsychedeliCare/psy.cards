@@ -10,6 +10,7 @@ import { getUiMessages } from "../i18n/load-locale";
 import { t } from "../i18n/ui";
 import { localePath } from "../i18n/locales";
 import { getColumns, visibleGroupOrder } from "../data/config";
+import { isUnreviewed } from "../../../../packages/shared/lib/extension-types";
 
 interface Props {
   locale?: Locale;
@@ -21,8 +22,13 @@ const visibleGroups = new Set(visibleGroupOrder);
 const columns = getColumns(locale).filter((column) =>
   visibleGroups.has(column.group)
 );
+const unreviewedCount = columns.filter((column) => isUnreviewed(column.review)).length;
 const initial = columns[0]!;
 const homeRoute = localePath(locale, "/");
+const eyeOnPath =
+  "M12 5c-7 0-11 7-11 7s4 7 11 7 11-7 11-7-4-7-11-7zm0 12a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z";
+const eyeOffPath =
+  "M2 4.27 3.28 3 21 20.72 19.73 22l-3.04-3.04A11.6 11.6 0 0 1 12 19c-7 0-11-7-11-7a18.9 18.9 0 0 1 4.06-4.94L2 4.27zm6.5 6.5L9.94 12.2A2 2 0 0 0 12 14a2 2 0 0 0 1.43-.6l1.42 1.42A4 4 0 0 1 8.5 10.77zM12 5c7 0 11 7 11 7a18.7 18.7 0 0 1-3.07 3.95l-2.97-2.97A4 4 0 0 0 12 8a4 4 0 0 0-1.98.53L7.6 6.13A11.5 11.5 0 0 1 12 5z";
 ---
 
 <Layout
@@ -35,8 +41,33 @@ const homeRoute = localePath(locale, "/");
     <div class="browse-layout">
       <aside class="browse-explorer">
         <div class="browse-chrome">
-          <BrowseViewSwitcher locale={locale} active="list" />
-          <LandingNav locale={locale} />
+          <div class="browse-chrome-row">
+            <BrowseViewSwitcher locale={locale} active="list" />
+            {unreviewedCount > 0 && (
+              <label
+                class="landing-unreviewed-toggle"
+                title={t(locale, ui, "landing.unreviewedToggleTitle")}
+              >
+                <input
+                  type="checkbox"
+                  data-landing-unreviewed-toggle
+                  checked
+                  aria-label={t(locale, ui, "landing.unreviewedToggleAria")}
+                />
+                <svg class="landing-eye-icon eye-on" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d={eyeOnPath}></path>
+                </svg>
+                <svg class="landing-eye-icon eye-off" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d={eyeOffPath}></path>
+                </svg>
+                <span class="landing-unreviewed-toggle__label">
+                  {t(locale, ui, "landing.tabUnreviewed")}
+                </span>
+                <span class="landing-unreviewed-toggle__count">{unreviewedCount}</span>
+              </label>
+            )}
+          </div>
+          <LandingNav locale={locale} unreviewedCount={unreviewedCount} />
         </div>
 
         <ul class="substance-list" data-substance-list>

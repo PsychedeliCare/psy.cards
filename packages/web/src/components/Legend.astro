@@ -1,5 +1,6 @@
 ---
 import Icon from "./Icon.astro";
+import { Icon as PhIcon } from "@twodft/astro-icon/components";
 import { getLegendDefinitions } from "../data/definitions";
 import type { Locale } from "../i18n/locales";
 import { getUiMessages } from "../i18n/load-locale";
@@ -27,6 +28,15 @@ const legendDefinitions = getLegendDefinitions(locale);
         </li>
       ))
     }
+    <li class="legend__item--unreviewed" data-unreviewed="true">
+      <span class="legend__swatch-unreviewed" aria-hidden="true">
+        <PhIcon name="ph:flask-fill" class="legend__swatch-icon" />
+      </span>
+      <span class="body">
+        <span class="label">{t(locale, ui, "review.legendLabel")}</span>
+        <span class="definition">{t(locale, ui, "review.legendDefinition")}</span>
+      </span>
+    </li>
   </ul>
 </aside>
 
@@ -52,6 +62,30 @@ const legendDefinitions = getLegendDefinitions(locale);
     font-size: 12px;
     line-height: 1.45;
     color: var(--color-fg);
+  }
+
+  .legend__swatch-unreviewed {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    box-sizing: border-box;
+    border: 2px dashed var(--unreviewed-badge-border);
+    border-radius: 4px;
+    color: var(--unreviewed-badge-fg);
+    background-color: var(--unreviewed-badge-bg);
+    background-image: repeating-linear-gradient(
+      -45deg,
+      transparent 0 4px,
+      color-mix(in oklab, var(--unreviewed-badge-fg) 12%, transparent) 4px 5px
+    );
+  }
+
+  .legend__swatch-icon {
+    width: 15px;
+    height: 15px;
   }
 
   .body {

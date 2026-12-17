@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "key": "x-mmc",
+  "slug": "x-mmc",
+  "mode": "add",
+  "label": "x-MMC",
+  "group": "stimulant",
+  "isClass": true,
+  "upstreamAliases": ["mephedrone", "3-mmc", "2-mmc"],
+  "structure": {
+    "smiles": "CC1=CC=CC(=C1)C(=O)C(C)NC",
+    "compound": "3-MMC",
+    "representative": true
+  },
+  "classDescription": "x-MMC is a family of ring-substituted synthetic cathinones (3-MMC, 4-MMC/mephedrone, 2-MMC) combining amphetamine-like stimulation with varying MDMA-like empathogenic effects and intense compulsive redosing.",
+  "drug": {
+    "name": "x-mmc",
+    "pretty_name": "x-MMC",
+    "aliases": [
+      "3-MMC",
+      "4-MMC",
+      "2-MMC",
+      "Mephedrone",
+      "Metaphedrone",
+      "3-methylmethcathinone",
+      "4-methylmethcathinone",
+      "M-cat",
+      "Meow meow",
+      "3M",
+      "MMC"
+    ],
+    "categories": ["stimulant", "empathogen", "habit-forming", "research-chemical"],
+    "formatted_dose": {
+      "Insufflated": {
+        "Threshold": "10 mg",
+        "Light": "20-40 mg",
+        "Common": "40-60 mg",
+        "Strong": "60-120 mg",
+        "Heavy": "120 mg+"
+      },
+      "Oral": {
+        "Threshold": "25 mg",
+        "Light": "50-150 mg",
+        "Common": "150-250 mg",
+        "Strong": "250-350 mg",
+        "Heavy": "350 mg+"
+      }
+    },
+    "dose_note": "Representative dosing shown for 3-MMC. Potency and serotonergic load vary markedly across isomers (4-MMC > 3-MMC > 2-MMC), and street samples sold as 3-MMC are frequently substituted with 2-MMC, 3-CMC, or 4-CMC. Start at 50–100 mg oral or 20–30 mg insufflated.",
+    "formatted_onset": {
+      "_unit": "minutes",
+      "Insufflated": "5-15",
+      "Oral": "15-45"
+    },
+    "formatted_duration": {
+      "_unit": "hours",
+      "Insufflated": "2-4",
+      "Oral": "3-6"
+    },
+    "formatted_aftereffects": {
+      "_unit": "hours",
+      "value": "4-24"
+    },
+    "formatted_effects": [
+      "Stimulation",
+      "Euphoria",
+      "Empathy",
+      "Increased sociability",
+      "Jaw clenching",
+      "Vasoconstriction",
+      "Compulsive redosing"
+    ],
+    "properties": {
+      "summary": "Substituted cathinone stimulants and empathogens acting as monoamine transporter substrates and releasers (dopamine, noradrenaline, serotonin). 4-MMC (mephedrone) produces strong serotonergic euphoria; 3-MMC is more dopaminergic and stimulating; 2-MMC is predominantly a short-acting stimulant. Street samples sold as '3-MMC' are frequently substituted with 2-MMC, 3-CMC, or 4-CMC.",
+      "after-effects": "4–24 hours (residual stimulation, insomnia, mood crash, craving)",
+      "avoid": "MAOIs, MDMA, DXM, Tramadol, Cocaine, Amphetamines, GHB/GBL, Opioids, Synthetic Cannabinoids",
+      "warning": "High compulsive redosing drive. Multi-day binges sharply increase risks of cardiovascular crisis, hyperthermia, and stimulant psychosis.",
+      "test-kits": "Lab drug checking is strongly recommended: reagent tests struggle to distinguish 3-MMC from 2-MMC, 4-MMC, 3-CMC, or 4-CMC."
+    }
+  },
+  "harmReduction": {
+    "primaryRoute": "Insufflated",
+    "margin": null,
+    "dependence": {
+      "level": 4,
+      "editorial": true
+    },
+    "spacing": {
+      "pattern": "x..x..x..x..",
+      "unit": "month"
+    },
+    "sourceIds": ["emcdda2022_3mmc", "luethi2018", "baumann2012", "who2022_3mmc"]
+  },
+  "sources": [
+    { "id": "emcdda2022_3mmc", "author": "EMCDDA", "title": "Report on the risk assessment of 2-(methylamino)-1-(3-methylphenyl)propan-1-one (3-methylmethcathinone, 3-MMC)" },
+    { "id": "luethi2018", "author": "Luethi D et al.", "title": "Pharmacological profile of mephedrone analogs and related new psychoactive substances" },
+    { "id": "baumann2012", "author": "Baumann MH et al.", "title": "The designer methcathinone analogs, mephedrone and methylone, are substrates for monoamine transporters in brain tissue" },
+    { "id": "who2022_3mmc", "author": "WHO Expert Committee on Drug Dependence (ECDD)", "title": "Critical Review Report: 3-Methylmethcathinone (3-MMC)" }
+  ],
+  "review": {
+    "origin": "extension",
+    "peerReviewed": false,
+    "verificationStatus": "unreviewed",
+    "lastUpdated": "2026-12-17",
+    "authoredBy": "psy.cards research synthesis",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Awaiting clinical and harm-reduction peer review."
+  }
+}

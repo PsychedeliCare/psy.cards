@@ -9,6 +9,7 @@ import { getUiMessages } from "../../i18n/load-locale";
 import { t, tFormat } from "../../i18n/ui";
 import DoseChartPrint from "./DoseChartPrint.astro";
 import PrintMolecule from "./PrintMolecule.astro";
+import { isUnreviewed } from "../../../../../packages/shared/lib/extension-types";
 
 interface Props {
   substanceKey: string;
@@ -27,6 +28,7 @@ const {
 const ui = getUiMessages(locale);
 const data = getPrintCardData(substanceKey, locale, siteOrigin);
 const { card } = data;
+const unreviewed = isUnreviewed(card.review);
 const c = card.content;
 const primary = card.primary?.chartable
   ? (card.primary as DoseChart)
@@ -83,12 +85,16 @@ const timingSummary = timingParts
   class={`print-face group-${data.group}`}
   data-print-side="front"
   data-substance-key={substanceKey}
+  data-unreviewed={unreviewed ? "true" : undefined}
 >
   <div class="print-face-accent" aria-hidden="true"></div>
   <PrintMolecule substanceKey={substanceKey} />
 
   <div class="print-face-body">
     <header class="print-header">
+      {unreviewed && (
+        <p class="print-draft-strip">{t(locale, ui, "review.printStamp")}</p>
+      )}
       <h1
         class:list={[
           "print-title",

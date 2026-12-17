@@ -5,6 +5,8 @@ import type { CardData } from "../../data/harm-reduction";
 import type { Locale } from "../../i18n/locales";
 import { getUiMessages } from "../../i18n/load-locale";
 import { t, tFormat } from "../../i18n/ui";
+import UnreviewedBanner from "../UnreviewedBanner.astro";
+import { isUnreviewed } from "../../../../../packages/shared/lib/extension-types";
 
 interface Props {
   data: CardData;
@@ -16,6 +18,8 @@ interface Props {
 const { data, locale, uid, displayName } = Astro.props;
 const ui = getUiMessages(locale);
 const c = data.content;
+const unreviewed = isUnreviewed(data.review);
+const badgeShort = t(locale, ui, "review.badgeShort");
 const level = Math.min(5, Math.max(1, data.dependence.level));
 const levelLabel = t(locale, ui, `card.dependenceLevels.${level}`);
 const emergencyNumber = t(locale, ui, "card.emergencyNumber");
@@ -37,9 +41,19 @@ const callingPopover = `${uid}-pop-calling`;
 
 <section class="psy-face psy-face--back" id={`${uid}-back`} aria-labelledby={`${uid}-back-title`}>
   <header class="psy-head psy-head--back">
-    <div>
-      <p class="psy-head__kicker">{displayName}</p>
-      <h2 class="psy-head__title psy-head__title--back" id={`${uid}-back-title`}>{t(locale, ui, "card.flipToSafety")}</h2>
+    <div class="psy-head--back-wrap">
+      <div>
+        <p class="psy-head__kicker">{displayName}</p>
+        <h2 class="psy-head__title psy-head__title--back" id={`${uid}-back-title`}>{t(locale, ui, "card.flipToSafety")}</h2>
+      </div>
+      {unreviewed && (
+        <UnreviewedBanner
+          locale={locale}
+          variant="compact"
+          verificationStatus={data.review.verificationStatus}
+          lastUpdated={data.review.lastUpdated}
+        />
+      )}
     </div>
   </header>
 
@@ -80,14 +94,26 @@ const callingPopover = `${uid}-pop-calling`;
       <div class="psy-avoid-body">
         {data.avoid.length > 0 ? (
           <ul class="psy-avoid">
-            {shownAvoid.map((combo) => (
-              <li class={`status-${combo.statusKey}`}>
-                <a href={combo.href} data-combo={combo.slug} class="psy-avoid__chip status-surface cell-text" title={combo.statusLabel}>
-                  <StatusIcon name={combo.icon} size="1.05em" />
-                  {combo.label}
-                </a>
-              </li>
-            ))}
+            {shownAvoid.map((combo) => {
+              const comboUnreviewed = isUnreviewed(combo.review);
+              const chipTitle = comboUnreviewed
+                ? `${combo.statusLabel} — ${badgeShort}`
+                : combo.statusLabel;
+              return (
+                <li class={`status-${combo.statusKey}`}>
+                  <a
+                    href={combo.href}
+                    data-combo={combo.slug}
+                    data-unreviewed={comboUnreviewed ? "true" : undefined}
+                    class="psy-avoid__chip status-surface cell-text"
+                    title={chipTitle}
+                  >
+                    <StatusIcon name={combo.icon} size="1.05em" />
+                    {combo.label}
+                  </a>
+                </li>
+              );
+            })}
             {hiddenAvoid > 0 && (
               <li>
                 <button type="button" class="psy-avoid__chip psy-avoid__more" popovertarget={combosPopover}>
@@ -102,9 +128,17 @@ const callingPopover = `${uid}-pop-calling`;
         {data.caution.length > 0 && (
           <p class="psy-tile__text psy-tile__text--small psy-caution">
             <strong>{t(locale, ui, "card.caution")}:</strong>{" "}
-            {shownCaution.map((combo, index) => (
-              <><a href={combo.href} data-combo={combo.slug}>{combo.label}</a>{index < shownCaution.length - 1 ? ", " : ""}</>
-            ))}
+            {shownCaution.map((combo, index) => {
+              const comboUnreviewed = isUnreviewed(combo.review);
+              return (
+                <><a
+                  href={combo.href}
+                  data-combo={combo.slug}
+                  data-unreviewed={comboUnreviewed ? "true" : undefined}
+                  title={comboUnreviewed ? `${combo.statusLabel} — ${badgeShort}` : undefined}
+                >{combo.label}</a>{index < shownCaution.length - 1 ? ", " : ""}</>
+              );
+            })}
             {hiddenCaution > 0 && (
               <>{" "}<button type="button" class="psy-caution__more" popovertarget={combosPopover}>+{hiddenCaution}</button></>
             )}

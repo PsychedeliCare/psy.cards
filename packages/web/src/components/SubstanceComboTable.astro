@@ -9,6 +9,7 @@ import type { Locale } from "../i18n/locales";
 import { localePath } from "../i18n/locales";
 import { getUiMessages } from "../i18n/load-locale";
 import { t } from "../i18n/ui";
+import { isUnreviewed } from "../../../../packages/shared/lib/extension-types";
 
 interface Props {
   substanceKey: string;
@@ -17,6 +18,7 @@ interface Props {
 
 const { substanceKey, locale = "en" } = Astro.props;
 const ui = getUiMessages(locale);
+const badgeShort = t(locale, ui, "review.badgeShort");
 const comboRoute = localePath(locale, "/combos");
 const headingId = `substance-combos-${substanceKey.replace(/[^a-z0-9_-]+/gi, "-")}`;
 const riskOrder: StatusKey[] = [
@@ -26,7 +28,7 @@ const riskOrder: StatusKey[] = [
 const rows = getColumns(locale)
   .filter((column) => column.key !== substanceKey)
   .map((column) => {
-    const { definition } = getInteraction(substanceKey, column.key, locale);
+    const { definition, review } = getInteraction(substanceKey, column.key, locale);
     const [a, b] = sortPair(locale, substanceKey, column.key);
     const slug = pairSlug(a, b);
     return {
@@ -35,6 +37,7 @@ const rows = getColumns(locale)
       href: `${comboRoute}?combo=${slug}`,
       definition,
       slang: getPrimaryComboSlang(substanceKey, column.key),
+      unreviewed: isUnreviewed(review),
     };
   });
 const groups = riskOrder.flatMap((status) => {
@@ -56,11 +59,22 @@ const groups = riskOrder.flatMap((status) => {
             <span>{definition.statusKey === "unknown" ? t(locale, ui, "status.unknown") : definition.label}</span>
           </dt>
           <dd>
-            {substances.map((row, index) => (
-              <><a href={row.href} data-combo={row.slug} title={row.slang}>
-                {row.label}
-              </a>{index < substances.length - 1 ? ", " : ""}</>
-            ))}
+            {substances.map((row, index) => {
+              const titleParts = [
+                row.slang,
+                row.unreviewed ? badgeShort : undefined,
+              ].filter((part): part is string => Boolean(part));
+              return (
+                <><a
+                  href={row.href}
+                  data-combo={row.slug}
+                  data-unreviewed={row.unreviewed ? "true" : undefined}
+                  title={titleParts.length > 0 ? titleParts.join(" — ") : undefined}
+                >
+                  {row.label}
+                </a>{index < substances.length - 1 ? ", " : ""}</>
+              );
+            })}
           </dd>
         </div>
       ))}

@@ -2240,3 +2240,88 @@ html[data-color-scheme="light"] .psy-popover {
 .psy-meter--wide {
   width: 100%;
 }
+
+/* ---------- Unreviewed substance card & partner chips ---------- */
+
+.psy-card[data-unreviewed="true"] .psy-face {
+  --face-band: linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--hue, #888) 34%, var(--color-fg-mute)),
+      color-mix(in oklab, var(--hue, #888) 34%, var(--color-fg-mute))
+    )
+    top / 100% 0.32em no-repeat border-box;
+  border: 1px dashed var(--unreviewed-badge-border);
+}
+
+.psy-card[data-unreviewed="true"] .psy-face--front {
+  background:
+    var(--face-band),
+    radial-gradient(95% 48% at 100% 0%, color-mix(in oklab, var(--hue, #888) 6%, transparent), transparent 62%),
+    var(--face);
+}
+
+.psy-card[data-unreviewed="true"] .psy-face--back {
+  background:
+    var(--face-band),
+    radial-gradient(85% 45% at 0% 0%, color-mix(in oklab, var(--hue, #888) 4%, transparent), transparent 60%),
+    var(--face);
+}
+
+.psy-card[data-unreviewed="true"] .psy-head__group {
+  filter: saturate(var(--unreviewed-saturate));
+  border: 1px dashed rgb(0 0 0 / 0.35);
+}
+
+.psy-head--back-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+  width: 100%;
+}
+
+.psy-avoid__chip[data-unreviewed="true"] {
+  border: 1px dashed var(--unreviewed-badge-border);
+  filter: saturate(0.38);
+  opacity: 0.78;
+}
+
+.psy-avoid__chip[data-unreviewed="true"]:hover,
+.psy-avoid__chip[data-unreviewed="true"]:focus-visible {
+  filter: saturate(0.55) brightness(1.08);
+  opacity: 0.94;
+}
+
+.psy-caution a[data-unreviewed="true"],
+.psy-popover__body--combos .substance-combos-list a[data-unreviewed="true"] {
+  border-bottom: 1px dashed var(--unreviewed-badge-border);
+  color: color-mix(in oklab, var(--color-fg) 76%, var(--unreviewed-badge-fg));
+  opacity: 0.86;
+}
+
+.psy-provenance {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.25em 0.75em;
+  margin: 0;
+  font-size: 0.76em;
+  line-height: 1.4;
+}
+
+.psy-provenance dt {
+  color: var(--color-fg-mute);
+  font-weight: 650;
+}
+
+.psy-provenance dd {
+  margin: 0;
+  color: var(--color-fg);
+  font-weight: 700;
+}
+
+.psy-provenance__status[data-unreviewed="true"] {
+  color: var(--unreviewed-badge-fg);
+}
+
+.psy-meter--wide {
+  width: 100%;
+}

@@ -6,6 +6,7 @@ import { qrCodeSvg } from "../../lib/qr-code";
 import type { Locale } from "../../i18n/locales";
 import { getUiMessages } from "../../i18n/load-locale";
 import { t, tFormat } from "../../i18n/ui";
+import { isUnreviewed } from "../../../../../packages/shared/lib/extension-types";
 
 interface Props {
   substanceKey: string;
@@ -24,6 +25,7 @@ const {
 const ui = getUiMessages(locale);
 const data = getPrintCardData(substanceKey, locale, siteOrigin);
 const { card } = data;
+const unreviewed = isUnreviewed(card.review);
 const c = card.content;
 const qrSvg = await qrCodeSvg(data.cardUrl, 96);
 
@@ -50,6 +52,7 @@ const hiddenCaution = card.caution.length - shownCaution.length;
   class={`print-face print-face--back group-${data.group}`}
   data-print-side="back"
   data-substance-key={substanceKey}
+  data-unreviewed={unreviewed ? "true" : undefined}
 >
   <div class="print-face-accent" aria-hidden="true"></div>
 
@@ -84,7 +87,10 @@ const hiddenCaution = card.caution.length - shownCaution.length;
       {card.avoid.length > 0 ? (
         <ul class="print-avoid">
           {shownAvoid.map((combo) => (
-            <li class={`print-avoid__chip status-${combo.statusKey}`}>
+            <li
+              class={`print-avoid__chip status-${combo.statusKey}`}
+              data-unreviewed={isUnreviewed(combo.review) ? "true" : undefined}
+            >
               <StatusIcon name={combo.icon} size="1em" />
               <span>{combo.label}</span>
             </li>
@@ -149,6 +155,11 @@ const hiddenCaution = card.caution.length - shownCaution.length;
 
     <footer class="print-face-footer print-face-footer--back">
       <div class="print-footer-meta">
+        {unreviewed && (
+          <p class="print-draft-strip print-draft-strip--footer">
+            {t(locale, ui, "review.printStamp")}
+          </p>
+        )}
         <p class="print-disclaimer">{t(locale, ui, "print.disclaimer")}</p>
         <p class="print-brand-url">{data.shortUrl}</p>
       </div>

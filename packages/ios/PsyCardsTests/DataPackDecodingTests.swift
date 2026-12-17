@@ -5,7 +5,7 @@ import Testing
 struct DataPackDecodingTests {
     @Test func substancesPackDecodes() throws {
         let pack = try decodePack(SubstancesPack.self, "substances")
-        #expect(pack.substances.count == 25)
+        #expect(pack.substances.count >= 25)
         let mdma = try #require(pack.substances.first { $0.key == "mdma" })
         #expect(mdma.listAliases.count <= 3)
         #expect(mdma.listMeta.commonDose != nil)
@@ -23,19 +23,24 @@ struct DataPackDecodingTests {
     @Test func comboMatrixResolvesAliasedKeys() throws {
         let pack = try decodePack(CombosPack.self, "combos")
         #expect(pack.matrix["mdma"]?["dxm"]?.statusKey == "dangerous")
-        let unknown = pack.matrix.values.flatMap(\.values).filter { $0.statusKey == "unknown" }
-        #expect(unknown.isEmpty)
+        let unknownTripsit = pack.matrix.values
+            .flatMap(\.values)
+            .filter { $0.statusKey == "unknown" && ($0.origin ?? "tripsit") == "tripsit" }
+        #expect(unknownTripsit.isEmpty)
     }
 
     @Test func cardsPackDecodesEveryCard() throws {
+        let substances = try decodePack(SubstancesPack.self, "substances")
         let pack = try decodePack(CardsPack.self, "cards")
-        #expect(pack.cards.count == 25)
+        #expect(pack.cards.count == substances.substances.count)
+        #expect(pack.cards.count >= 25)
         #expect(!pack.gable.isEmpty)
 
         let mdma = try #require(pack.cards["mdma"])
         #expect(mdma.primary?.chartable == true)
         #expect(mdma.primary?.unit == "mg")
-        #expect(mdma.avoid.map(\.key) == ["maois", "dxm", "tramadol"])
+        let coreAvoid = mdma.avoid.filter { ($0.origin ?? "tripsit") == "tripsit" }.map(\.key)
+        #expect(coreAvoid == ["maois", "dxm", "tramadol"])
         #expect(mdma.personal == .mgPerKg(male: 1.5, female: 1.3))
         #expect(mdma.content.overdose?.actions.isEmpty == false)
 
@@ -47,9 +52,10 @@ struct DataPackDecodingTests {
     }
 
     @Test func everyLocaleHasCards() throws {
+        let baseCount = try decodePack(SubstancesPack.self, "substances").substances.count
         for locale in ["en", "fr", "de", "it"] {
             let pack = try decodePack(CardsPack.self, "cards", locale: locale)
-            #expect(pack.cards.count == 25, "\(locale)")
+            #expect(pack.cards.count == baseCount, "\(locale)")
             #expect(pack.cards.values.allSatisfy { $0.content.overdose != nil || $0.content.risks != nil }, "\(locale)")
         }
     }

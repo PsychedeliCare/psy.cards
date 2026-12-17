@@ -233,6 +233,27 @@ html[data-color-scheme="light"] .search-palette__backdrop {
   color: var(--search-match-separator);
 }
 
+.search-review-badge {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border: 1px dashed var(--unreviewed-badge-border);
+  border-radius: 999px;
+  background: var(--unreviewed-badge-bg);
+  color: var(--unreviewed-badge-fg);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.search-palette__result[data-unreviewed="true"] .search-palette__result-border {
+  filter: saturate(var(--unreviewed-saturate));
+  opacity: 0.72;
+}
+
 .search-palette__result-subtitle {
   display: block;
   margin-top: 2px;
