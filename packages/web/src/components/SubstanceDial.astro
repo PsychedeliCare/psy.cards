@@ -8,6 +8,7 @@
  *
  * Full disc at every screen size, with the selection marker at 90° (east).
  */
+import { buildUid } from "../lib/build-uid";
 import "../styles/dial.css";
 import type { Locale } from "../i18n/locales";
 import { localePath } from "../i18n/locales";
@@ -44,7 +45,7 @@ const activeGroup = initialSub.group;
 // The east-facing marker stays in the same position on every screen size.
 const initialRotation = rotationForSubstance(initialSub.midAngle, DESKTOP_DETENT, 0);
 
-const uid = `dial-${Math.random().toString(36).slice(2, 8)}`;
+const uid = `dial-${buildUid()}`;
 const optionId = (slug: string) => `${uid}-opt-${slug}`;
 
 const ariaLabel = t(locale, ui, "dial.ariaLabel");

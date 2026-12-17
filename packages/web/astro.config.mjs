@@ -24,12 +24,12 @@ export default defineConfig({
     mdx(),
     icon(),
     AstroPWA({
-      // Our own worker (src/sw.ts): it never substitutes one page for another,
-      // and a new deploy takes over as soon as it is installed.
+      // Our own worker (src/sw.ts), registered by src/scripts/pwa.ts. The
+      // plugin bundles it and lists the files of the build.
       strategies: "injectManifest",
       srcDir: "src",
       filename: "sw.ts",
-      registerType: "autoUpdate",
+      injectRegister: false,
       minify: false,
       includeAssets: ["favicon.png", "appicon.png"],
       manifest: {

@@ -26,17 +26,22 @@ export const PWA_GLOB_IGNORES = [
   "about/**",
   "_astro/AboutPage.astro_*.js",
   "_astro/about.*.css",
+  // Guides are unlisted presentations: online only, like /about.
+  "guides/**",
+  "*/guides/**",
+  "assets/guides/**",
+  "_astro/ChemsexGuidePage.*",
   // Combination cards are built from data bundled with the page scripts; the
   // JSON copies are a network fallback, and the "Download for offline use"
   // panel caches them on request. Print layouts are for printing, online.
-  // Both were most of the precache, and install time is how long a visitor
-  // on an old worker waits for this one to take over.
   "combo-data/**",
   "*/combo-data/**",
   "print/**",
   "*/print/**",
   "print-cards/**",
   "*/print-cards/**",
+  // The way out for a client in trouble, so never answered from a cache.
+  "cache/**",
 ];
 
 /** Allow large font assets and hero images in the precache manifest. */

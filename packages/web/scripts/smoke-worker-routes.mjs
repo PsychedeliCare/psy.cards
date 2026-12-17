@@ -111,6 +111,53 @@ const checks = [
 		status: 200,
 		assetPath: "/card/lsd/",
 	},
+	{
+		url: "https://bm.psy.cards/version.json",
+		status: 200,
+		assetPath: "/version.json",
+	},
+	// The way out for clients stuck on an old version, on every host.
+	{
+		url: "https://psy.cards/cache/reset?to=/mdma",
+		status: 200,
+		bodyIncludes: ["unregister()", "caches.delete"],
+	},
+	{
+		url: "https://bm.psy.cards/cache/reset",
+		status: 200,
+		bodyIncludes: ["unregister()", "caches.delete"],
+	},
+	{
+		url: "https://psy.cards/cache/",
+		status: 200,
+		assetPath: "/cache/",
+	},
+	// A script from an earlier build: recovery for a page that runs it, a 404
+	// for anything that would store it.
+	{
+		url: "https://psy.cards/_astro/gone.abc123.js",
+		headers: { "Sec-Fetch-Dest": "script" },
+		status: 200,
+		bodyIncludes: ["/cache/reset?to="],
+	},
+	{
+		url: "https://psy.cards/_astro/gone.abc123.js",
+		headers: { "Sec-Fetch-Dest": "empty", "X-Psy-Script": "1" },
+		status: 200,
+		bodyIncludes: ["/cache/reset?to="],
+	},
+	{
+		url: "https://psy.cards/_astro/gone.abc123.js",
+		headers: { "Sec-Fetch-Dest": "empty" },
+		status: 404,
+		cacheControl: "no-store",
+	},
+	{
+		url: "https://psy.cards/_astro/current.abc123.js",
+		headers: { "Sec-Fetch-Dest": "script" },
+		status: 200,
+		assetPath: "/_astro/current.abc123.js",
+	},
 	// A card that doesn't exist. Current pages mark their requests and get the
 	// 404; old service workers' combos page doesn't, and gets the "updating"
 	// card instead of a 404 it would loop on.
@@ -137,7 +184,7 @@ const env = {
 		fetch(request) {
 			const url = new URL(request.url);
 			assetPaths.push(url.pathname);
-			if (url.pathname.includes("/card/about")) return new Response("not found", { status: 404 });
+			if (url.pathname.includes("/card/about") || url.pathname.includes("/gone.")) return new Response("not found", { status: 404, headers: { "cache-control": "public, max-age=31536000, immutable" } });
 			return new Response(`asset:${url.pathname}`);
 		},
 	},
@@ -147,6 +194,11 @@ for (const check of checks) {
 	const response = await worker.fetch(new Request(check.url, { headers: check.headers }), env);
 	if (response.status !== check.status) {
 		throw new Error(`${check.url}: expected ${check.status}, got ${response.status}`);
+	}
+
+	const cacheControl = response.headers.get("cache-control");
+	if (check.cacheControl && cacheControl !== check.cacheControl) {
+		throw new Error(`${check.url}: expected cache-control ${check.cacheControl}, got ${cacheControl}`);
 	}
 
 	const location = response.headers.get("location");

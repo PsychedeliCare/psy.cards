@@ -1,4 +1,5 @@
 ---
+import { buildUid } from "../lib/build-uid";
 import { Icon } from "@twodft/astro-icon/components";
 import type { Dose } from "../../../../drugs/types/tripsit";
 import {
@@ -21,7 +22,7 @@ interface Props {
 const { formattedDose, doseNote, locale = "en" } = Astro.props;
 const ui = getUiMessages(locale);
 const charts = buildDoseCharts(formattedDose);
-const uid = crypto.randomUUID().slice(0, 8);
+const uid = `u${buildUid()}`;
 const hasChartable = charts.some((chart) => chart.chartable);
 
 function isChart(chart: (typeof charts)[number]): chart is DoseChart {

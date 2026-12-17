@@ -1,5 +1,8 @@
-import { registerSW } from "virtual:pwa-register";
-import { getUiString } from "../i18n/client";
+import { getPageI18n, getUiString } from "../i18n/client";
+import { fillOfflineCopy } from "../lib/offline-copy";
+import { reloadIfOutdated, resetClient } from "../lib/page-version";
+
+const OFFLINE_READY_KEY = "psy-offline-ready";
 
 type BeforeInstallPromptEvent = Event & {
   prompt: () => Promise<void>;
@@ -66,36 +69,36 @@ function initPwaShell(): void {
     }
   );
 
-  const hadController = Boolean(navigator.serviceWorker.controller);
-  let reloaded = false;
-  navigator.serviceWorker.addEventListener("controllerchange", () => {
-    if (!hadController || reloaded) return;
-    reloaded = true;
-    window.location.reload();
-  });
-
-  const updateServiceWorker = registerSW({
-    immediate: true,
-    onRegisteredSW(_url, registration) {
-      if (!registration) return;
-      document.addEventListener("visibilitychange", () => {
-        if (document.visibilityState === "visible") void registration.update();
-      });
-    },
-    onNeedRefresh() {
-      showBanner(updateBanner, shell);
-    },
-    onOfflineReady() {
-      showBanner(readyBanner, shell);
-    },
-  });
-
   query<HTMLButtonElement>("[data-pwa-update-reload]")?.addEventListener(
     "click",
-    () => {
-      void updateServiceWorker(true);
-    }
+    resetClient
   );
+
+  // The dev server has no service worker and no build to compare with.
+  if (import.meta.env.PROD) {
+    navigator.serviceWorker
+      .register("/sw.js", { scope: "/", updateViaCache: "none" })
+      .then(async (registration) => {
+        const checkVersion = async (): Promise<void> => {
+          if (await reloadIfOutdated(registration)) showBanner(updateBanner, shell);
+        };
+        // Back in a tab or an installed app that was left open.
+        document.addEventListener("visibilitychange", () => {
+          if (document.visibilityState === "visible") void checkVersion();
+        });
+        window.addEventListener("pageshow", (event) => {
+          if (event.persisted) void checkVersion();
+        });
+        await checkVersion();
+
+        const complete = await fillOfflineCopy(getPageI18n()?.locale ?? "en");
+        if (complete && !localStorage.getItem(OFFLINE_READY_KEY)) {
+          localStorage.setItem(OFFLINE_READY_KEY, "1");
+          showBanner(readyBanner, shell);
+        }
+      })
+      .catch((error) => console.warn("Offline support is unavailable", error));
+  }
 
   // Populate strings from the page i18n payload so banners stay localized.
   const offlineMessage = query<HTMLElement>("[data-pwa-offline-message]");

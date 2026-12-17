@@ -1,0 +1,19 @@
+# File names under /_astro/ contain a hash of their content.
+/_astro/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+# How clients find out about a new version: never from a cache.
+/sw.js
+  ! Cache-Control
+  Cache-Control: no-store
+/version.json
+  ! Cache-Control
+  Cache-Control: no-store
+
+# Unlisted guides (see also the robots meta tag on the pages). They are left
+# out of robots.txt on purpose: an entry there would publish the address.
+/guides/*
+  X-Robots-Tag: noindex, nofollow
+/:locale/guides/*
+  X-Robots-Tag: noindex, nofollow

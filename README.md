@@ -47,6 +47,19 @@ Some of the core data used by `psy.cards` lives in Git submodules, currently inc
 
 The aim is not only to reuse these amazing data sources from the `TripSit` project, but also to contribute improvements back upstream whenever possible so the broader harm reduction community can benefit from better data, clearer structures, and shared maintenance.
 
+## Deploys and offline copies
+
+The website works offline through a service worker (`packages/web/src/sw.ts`). Online, pages, cards and data always come from the network, so a deploy is visible on the next page load; tabs left open reload when they are returned to. The offline copy is only used when the network fails or takes more than three seconds.
+
+If a visitor still sees an old version:
+
+| Situation | Action |
+| :-- | :-- |
+| One person | Send them `https://psy.cards/cache/reset`. It removes the service worker and caches, keeps their settings and opens the site (`?to=/mdma` opens a specific page). |
+| Everyone | Increase `OFFLINE_EPOCH` in `sw.ts` and deploy. On its next visit every browser reloads its open tabs and replaces its offline copy. |
+
+A redirect on Cloudflare can't do this: a service worker answers for the page before the request leaves the device. `/sw.js` is the one file browsers always ask the server for.
+
 ## Local Development
 
 All commands run from the project root:

@@ -27,6 +27,7 @@ function isRootPassthroughAsset(pathname) {
 	return (
 		name === "sw.js" ||
 		name === "manifest.webmanifest" ||
+		name === "version.json" ||
 		name === "registerSW.js" ||
 		name === "favicon.png" ||
 		name === "appicon.png" ||
@@ -186,9 +187,79 @@ async function cardOrUpdate(request, env, locale) {
 	return updateCard(locale);
 }
 
+/**
+ * Two ways back to the current version for a browser that is stuck on an old
+ * one. A redirect from here can't help it: its service worker answers for the
+ * page, so the request never arrives. What does arrive is
+ *
+ * - `/cache/reset`, which no service worker since August 2026 intercepts. It
+ *   removes the service worker and every cache, keeps the visitor's settings,
+ *   and opens the page in `?to=` (default: the home page). The link can be
+ *   given to anyone who reports a problem;
+ * - requests for scripts of an earlier build. An outdated page asking for one
+ *   gets a script that sends it to `/cache/reset` instead of a 404.
+ */
+const RESET_PATH = /^\/cache\/reset\/?$/;
+const RESET_PAGE = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>PSY.CARDS</title></head><body style="margin:0;display:grid;place-items:center;min-height:100vh;background:#0b0b0c;color:#f3f3f5;font:16px/1.5 system-ui,sans-serif"><p>Updating PSY.CARDS…</p><script>
+(async function () {
+  var target = new URL("/", location.origin);
+  try {
+    var to = new URL(new URLSearchParams(location.search).get("to") || "/", location.origin);
+    if (to.origin === location.origin && !/^\\/cache\\/reset/.test(to.pathname)) target = to;
+  } catch (e) {}
+  var work = (async function () {
+    if ("serviceWorker" in navigator) {
+      var registrations = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(registrations.map(function (r) { return r.unregister(); }));
+    }
+    if ("caches" in window) {
+      var names = await caches.keys();
+      await Promise.all(names.map(function (n) { return caches.delete(n); }));
+    }
+  })().catch(function () {});
+  await Promise.race([work, new Promise(function (r) { setTimeout(r, 8000); })]);
+  location.replace(target.href);
+})();
+</script></body></html>`;
+
+const HASHED_ASSET_PATH = /^\/_astro\//;
+// At most once every ten minutes per tab, so it can never become a loop.
+const MISSING_SCRIPT = `var k = "psy-recovered-at", last = 0;
+try { last = Number(sessionStorage.getItem(k)) || 0; } catch (e) {}
+if (Date.now() - last < 600000) throw new Error("This script is no longer available");
+sessionStorage.setItem(k, String(Date.now()));
+location.replace("/cache/reset?to=" + encodeURIComponent(location.pathname + location.search + location.hash));
+`;
+
+function noStore(body, contentType) {
+	return new Response(body, {
+		headers: {
+			"content-type": `${contentType}; charset=utf-8`,
+			"cache-control": "no-store",
+			"x-robots-tag": "noindex",
+		},
+	});
+}
+
+async function hashedAsset(request, env, pathname) {
+	const response = await env.ASSETS.fetch(request);
+	if (response.status !== 404) return response;
+	// Only for a page running the script. A service worker storing files must
+	// see the 404, or it would keep the recovery script under that name. The
+	// browser says which it is, or src/sw.ts when it passes a page's request on.
+	const runsIt = request.headers.get("sec-fetch-dest") === "script" || request.headers.has("x-psy-script");
+	if (runsIt && pathname.endsWith(".js")) return noStore(MISSING_SCRIPT, "text/javascript");
+	// public/_headers lets browsers keep everything under /_astro/ for a year,
+	// this 404 included; the file may only be a few seconds away in a deploy.
+	return new Response(null, { status: 404, headers: { "cache-control": "no-store" } });
+}
+
 export default {
 	fetch(request, env) {
 		const url = new URL(request.url);
+
+		if (RESET_PATH.test(url.pathname)) return noStore(RESET_PAGE, "text/html");
+		if (HASHED_ASSET_PATH.test(url.pathname)) return hashedAsset(request, env, url.pathname);
 
 		if (BURNING_MOUNTAIN_HOSTS.has(url.hostname)) {
 			url.protocol = "https:";

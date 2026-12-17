@@ -1,4 +1,5 @@
 import { getPageI18n, getUiString } from "../i18n/client";
+import { fillOfflineCopy } from "../lib/offline-copy";
 import { getOfflineCachePaths } from "../lib/offline-urls";
 import { showToast } from "./toast";
 
@@ -171,9 +172,14 @@ export function initOfflineCachePanel(): void {
     setProgress(progressRoot, progressBar, progressLabel, 0);
 
     try {
-      const failed = await preloadUrls(urls, refresh, (ratio) => {
-        setProgress(progressRoot, progressBar, progressLabel, ratio);
-      });
+      const [missing, complete] = await Promise.all([
+        preloadUrls(urls, refresh, (ratio) => {
+          setProgress(progressRoot, progressBar, progressLabel, ratio);
+        }),
+        // The pages themselves, with their scripts, fonts and images.
+        fillOfflineCopy(getPageI18n()?.locale ?? "en"),
+      ]);
+      const failed = missing + (complete ? 0 : 1);
 
       if (failed > 0) {
         showToast(

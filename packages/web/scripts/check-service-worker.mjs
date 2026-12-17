@@ -2,15 +2,19 @@
  * Guards the built service worker (dist/sw.js) against the ways it has
  * broken the site before. Runs after every build and fails it on:
  *
- * - a precached URL that Cloudflare would redirect or not find: precaching a
- *   redirect slows installs to minutes and Safari refuses redirected
- *   responses for pages. Cloudflare's default "auto-trailing-slash" serves
+ * - an offline file that Cloudflare would redirect or not find: the offline
+ *   copy would never be complete. Cloudflare's default "auto-trailing-slash" serves
  *   `mdma/index.html` at `/mdma/` and redirects `/mdma` and
  *   `/mdma/index.html` there;
- * - a page listed twice, or an unlisted page (/about, /logo) in the precache;
+ * - a page listed twice, or one that must stay online-only (/about, /logo,
+ *   /cache) in the offline copy;
  * - a catch-all navigation fallback, which answers new or unknown URLs with
  *   another page (the combos shell sent /about into a reload loop);
- * - a worker that waits for every tab to close before it takes over.
+ * - a worker that waits for every tab to close before it takes over, or that
+ *   has to download the site first (Workbox precaching): clients where that
+ *   fails stay on the old version for good;
+ * - a build that scripts/stamp-build.mjs didn't stamp, whose pages could not
+ *   tell that they are outdated.
  *
  * Usage: node scripts/check-service-worker.mjs [distDir]
  */
@@ -19,7 +23,7 @@ import path from "node:path";
 
 const dist = path.resolve(process.argv[2] ?? new URL("../dist", import.meta.url).pathname);
 const swPath = path.join(dist, "sw.js");
-const UNLISTED = [/^about\//, /^logo\//];
+const ONLINE_ONLY = [/^about\//, /^logo\//, /^cache\//, /^(?:[a-z]{2}\/)?guides\//, /^assets\/guides\//];
 const errors = [];
 /** Problems with the worker itself, listed before the per-URL ones. */
 const structural = [];
@@ -51,22 +55,31 @@ function cloudflareResponse(url) {
 const seen = new Map();
 for (const url of urls) {
   const status = cloudflareResponse(url);
-  if (status !== 200) errors.push(`precached ${url} would get ${status === 307 ? "a redirect" : "a 404"} from Cloudflare`);
+  if (status !== 200) errors.push(`offline file ${url} would get ${status === 307 ? "a redirect" : "a 404"} from Cloudflare`);
   const page = url.replace(/^\.?\//, "").replace(/index\.html$/, "").replace(/\/?$/, "");
   if (!/\.[a-z0-9]+$/i.test(page)) {
-    if (seen.has(page)) errors.push(`page /${page} is precached twice (${seen.get(page)}, ${url})`);
+    if (seen.has(page)) errors.push(`page /${page} is listed twice (${seen.get(page)}, ${url})`);
     seen.set(page, url);
   }
-  if (UNLISTED.some((pattern) => pattern.test(url.replace(/^\.?\//, "")))) errors.push(`unlisted page precached: ${url}`);
+  if (ONLINE_ONLY.some((pattern) => pattern.test(url.replace(/^\.?\//, "")))) errors.push(`online-only page in the offline copy: ${url}`);
 }
 
-// The Workbox runtime bundled into sw.js defines these; only a call with a
-// URL (or a NavigationRoute) registers a fallback.
-if (/new [\w.]*NavigationRoute\(|createHandlerBoundToURL\(\s*["'`]/.test(sw)) {
+if (/new [\w.]*NavigationRoute\(|createHandlerBoundToURL\(/.test(sw)) {
   structural.push("sw.js registers a navigation fallback: unknown and new URLs would be answered with another page");
 }
+if (/precacheAndRoute|PrecacheController/.test(sw)) {
+  structural.push("sw.js uses Workbox precaching: an install would depend on downloading the whole site");
+}
 if (!/skipWaiting\(\)/.test(sw)) structural.push("sw.js does not call skipWaiting(): new deploys would wait for every tab to close");
-if (!/clientsClaim\(\)/.test(sw)) structural.push("sw.js does not call clientsClaim()");
+if (!/clients\.claim\(\)/.test(sw)) structural.push("sw.js does not call clients.claim()");
+
+const versionPath = path.join(dist, "version.json");
+const build = fs.existsSync(versionPath) ? JSON.parse(fs.readFileSync(versionPath, "utf8")).build : null;
+const home = fs.readFileSync(path.join(dist, "index.html"), "utf8");
+if (!build) structural.push("version.json is missing or has no build id");
+else if (!sw.includes(build) || !home.includes(`name="psy-build" content="${build}"`)) {
+  structural.push(`sw.js or index.html does not carry the build id ${build}`);
+}
 errors.unshift(...structural);
 
 if (errors.length) {
@@ -75,4 +88,4 @@ if (errors.length) {
   if (errors.length > 40) console.error(`  … and ${errors.length - 40} more`);
   process.exit(1);
 }
-console.log(`check-service-worker: ${urls.length} precached URLs, ${seen.size} pages, all served without redirects`);
+console.log(`check-service-worker: build ${build}, ${urls.length} offline files, ${seen.size} pages, all served without redirects`);
