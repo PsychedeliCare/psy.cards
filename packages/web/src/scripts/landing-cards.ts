@@ -79,20 +79,16 @@ function setTabState(tabId: string): void {
   });
 }
 
+/** Height of everything pinned above the list, including the fade below the bar. */
 function stickyListOffset(): number {
   const chrome = document.querySelector<HTMLElement>(".browse-chrome");
-  const header = document.querySelector<HTMLElement>(".site-header");
-  const stickyTop = chrome
-    ? Number.parseFloat(getComputedStyle(chrome).top) || 0
-    : (header?.getBoundingClientRect().height ?? 0);
-  if (!chrome) return stickyTop;
-
-  const nav = chrome.querySelector<HTMLElement>(".landing-nav");
-  const chromeRect = chrome.getBoundingClientRect();
-  const contentBottom = nav
-    ? nav.getBoundingClientRect().bottom - chromeRect.top
-    : chromeRect.height;
-  return stickyTop + contentBottom + 8;
+  if (!chrome) {
+    return document.querySelector(".site-header")?.getBoundingClientRect().height ?? 0;
+  }
+  const style = getComputedStyle(chrome);
+  const stickyTop = Number.parseFloat(style.top) || 0;
+  const scrim = Number.parseFloat(style.getPropertyValue("--browse-scrim")) || 0;
+  return stickyTop + chrome.getBoundingClientRect().height + scrim;
 }
 
 function layoutDocumentTop(el: HTMLElement): number {

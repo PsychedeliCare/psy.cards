@@ -10,6 +10,7 @@ import { getUiMessages } from "../i18n/load-locale";
 import { t } from "../i18n/ui";
 import { localePath } from "../i18n/locales";
 import { getColumns, visibleGroupOrder } from "../data/config";
+import { getDisplayName } from "../data/drugs";
 import { isUnreviewed } from "../../../../packages/shared/lib/extension-types";
 
 interface Props {
@@ -19,9 +20,14 @@ interface Props {
 const { locale = "en" } = Astro.props;
 const ui = getUiMessages(locale);
 const visibleGroups = new Set(visibleGroupOrder);
-const columns = getColumns(locale).filter((column) =>
-  visibleGroups.has(column.group)
-);
+const columns = getColumns(locale)
+  .filter((column) => visibleGroups.has(column.group))
+  .sort((a, b) =>
+    getDisplayName(a.key, locale).localeCompare(getDisplayName(b.key, locale), locale, {
+      sensitivity: "base",
+      numeric: true,
+    })
+  );
 const unreviewedCount = columns.filter((column) => isUnreviewed(column.review)).length;
 const initial = columns[0]!;
 const homeRoute = localePath(locale, "/");

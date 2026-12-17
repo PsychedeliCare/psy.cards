@@ -331,3 +331,93 @@ html[data-color-scheme="light"] .search-palette__backdrop {
     transition: none !important;
   }
 }
+
+/* ---------- Substance picker of the combo chart (combo-picker.ts) ---------- */
+
+/* Visible from the first frame: hidden elements cannot take the focus. */
+.combo-picker[data-open="true"] {
+  transition: opacity 120ms ease;
+}
+
+@media (min-width: 641px) {
+  .combo-picker .search-palette__panel {
+    width: min(440px, calc(100vw - 32px));
+  }
+}
+
+.combo-picker__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding-block: 8px;
+  cursor: pointer;
+}
+
+.combo-picker__row--all {
+  border-bottom: 1px solid var(--search-divider);
+}
+
+.combo-picker__check {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid color-mix(in oklab, var(--color-fg) 38%, transparent);
+  border-radius: 6px;
+}
+
+.combo-picker__check svg {
+  width: 15px;
+  height: 15px;
+  fill: var(--color-ink);
+  opacity: 0;
+}
+
+.combo-picker__row[aria-selected="true"] .combo-picker__check {
+  border-color: var(--hue, var(--color-fg));
+  background: var(--hue, var(--color-fg));
+}
+
+.combo-picker__row[aria-selected="true"] .combo-picker__check svg {
+  opacity: 1;
+}
+
+.combo-picker__row .search-review-badge {
+  margin-left: auto;
+}
+
+.combo-picker__footer {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px max(10px, env(safe-area-inset-bottom, 0px)) 20px;
+  border-top: 1px solid var(--search-divider);
+}
+
+.combo-picker__count {
+  color: var(--color-fg-mute);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.combo-picker__done {
+  min-height: 36px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  color: var(--color-ink);
+  background: var(--color-fg);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.combo-picker__done:focus-visible {
+  outline: 2px solid var(--color-fg);
+  outline-offset: 2px;
+}

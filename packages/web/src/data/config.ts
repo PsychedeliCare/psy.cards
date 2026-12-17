@@ -160,10 +160,10 @@ export function getGroupLabels(locale: Locale): Record<GroupName, string> {
 
 export const groupLabels: Record<GroupName, string> = getGroupLabels("en");
 
+/** The ten substances the combo chart opens with; the rest are added on demand. */
 export const commonSubstanceKeys = [
   "amphetamines",
   "cocaine",
-  "caffeine",
   "mdma",
   "lsd",
   "mushrooms",

@@ -1,5 +1,5 @@
 import { getColumnByKey, getGroupLabels, type GroupName } from "../data/config";
-import { getDisplayName, getDrugByKey } from "../data/drugs";
+import { getAliases, getDisplayName, getDrugByKey } from "../data/drugs";
 import { getCardData, type CardData } from "../data/harm-reduction";
 import { getSubstanceStructure } from "../data/substances";
 import type { Locale } from "../i18n/locales";
@@ -31,22 +31,7 @@ export function getPrintCardData(
   const slug = column?.slug ?? substanceKey;
   const cardUrl = new URL(localePath(locale, `/${slug}`), siteOrigin).href;
   const shortUrl = cardUrl.replace(/^https?:\/\//, "").replace(/\/$/, "");
-  const props = drug?.properties ?? {};
-  const aliases = Array.from(
-    new Set(
-      [...(drug?.aliases ?? []), ...(props.aliases ?? [])]
-        .filter(
-          (alias): alias is string =>
-            typeof alias === "string" && alias.trim().length > 0
-        )
-        .map((alias) => alias.trim().replace(/_/g, " ").toLocaleLowerCase())
-        .filter(
-          (alias) =>
-            alias !== displayName.toLocaleLowerCase() &&
-            alias !== substanceKey.toLocaleLowerCase()
-        )
-    )
-  ).slice(0, 3);
+  const aliases = getAliases(substanceKey, locale).slice(0, 3);
 
   return {
     substanceKey,

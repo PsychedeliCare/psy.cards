@@ -8,15 +8,17 @@
   flex-direction: column;
   gap: 8px;
   margin: 0 -20px;
-  padding: 8px 20px 0;
+  padding: 8px 20px 4px;
   background: var(--color-ink);
 }
 
+/* Fades rows out as they scroll under the bar. It hangs below the bar, and the
+   list starts below it (--browse-scrim), so the first row is never covered. */
 .browse-chrome::after {
   content: "";
-  display: block;
-  height: 16px;
-  margin: 6px -20px -16px;
+  position: absolute;
+  inset: 100% 0 auto;
+  height: var(--browse-scrim);
   background: linear-gradient(var(--color-ink), transparent);
   pointer-events: none;
 }
@@ -311,6 +313,7 @@ html[data-color-scheme="light"] .landing-tab.landing-tab--unreviewed.is-active {
 
 .browse-page {
   --browse-sticky-top: 56px;
+  --browse-scrim: 12px;
   max-width: 880px;
   width: 100%;
 }
@@ -386,10 +389,6 @@ html[data-color-scheme="light"] .landing-tab.landing-tab--unreviewed.is-active {
     padding-inline: 0;
   }
 
-  .browse-chrome::after {
-    margin-inline: 0;
-  }
-
   .browse-reading {
     display: block;
     min-width: 0;
@@ -423,7 +422,7 @@ html[data-color-scheme="light"] .landing-tab.landing-tab--unreviewed.is-active {
 .substance-list {
   list-style: none;
   margin: 0;
-  padding: 4px 0 0;
+  padding: var(--browse-scrim, 12px) 0 0;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -459,18 +458,62 @@ html[data-color-scheme="light"] .landing-tab.landing-tab--unreviewed.is-active {
   filter: saturate(0.55);
 }
 
-.list-card-shell > :not(.molecule-figure) {
+/* Category tile: the group's hue, deepened so the white molecule stands out. */
+.list-card-tile {
+  --tile-hue: color-mix(in oklab, var(--hue, var(--color-unknown)), black 24%);
   position: relative;
-  z-index: 1;
+  flex: none;
+  align-self: center;
+  width: 60px;
+  height: 60px;
+  overflow: hidden;
+  border-radius: 11px;
+  background: linear-gradient(
+    145deg,
+    color-mix(in oklab, var(--tile-hue), white 8%),
+    color-mix(in oklab, var(--tile-hue), black 14%)
+  );
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14);
 }
 
-.list-card-shell .molecule-figure {
-  --molecule-frame-size: 92px;
+/* Same idea without greying the hue: cap the lightness, keep the chroma. */
+@supports (color: oklch(from red l c h)) {
+  .list-card-tile {
+    --tile-hue: oklch(from var(--hue, var(--color-unknown)) min(l, 0.64) calc(c * 1.08) h);
+  }
 }
 
-.list-card.is-selected .list-card-shell {
-  background-color: color-mix(in oklab, var(--hue, var(--color-fg)) 9%, var(--color-ink-2));
-  border-color: color-mix(in oklab, var(--color-fg) 20%, transparent);
+.list-card-tile .molecule-figure,
+html[data-color-scheme="light"] .list-card-tile .molecule-figure {
+  --molecule-frame-size: 100%;
+  inset: 3px;
+  width: auto;
+  height: auto;
+  opacity: 1;
+}
+
+.list-card-tile .molecule-figure .molecule-frame {
+  background: none;
+}
+
+/* SmilesDrawer colours atoms by element; in the tile everything is white, with
+   bonds at the same on-screen weight whatever the size of the molecule. */
+.list-card-tile .molecule-svg line {
+  stroke: #fff;
+  stroke-width: 1.3px;
+  vector-effect: non-scaling-stroke;
+}
+
+.list-card-tile .molecule-svg :is(text, tspan, polygon) {
+  fill: #fff;
+}
+
+/* The selection only means something next to the desktop reading pane. */
+@media (min-width: 821px) {
+  .list-card.is-selected .list-card-shell {
+    background-color: color-mix(in oklab, var(--hue, var(--color-fg)) 12%, var(--color-ink-2));
+    border-color: color-mix(in oklab, var(--hue, var(--color-fg)) 55%, transparent);
+  }
 }
 
 .list-card.is-filtered-out {
@@ -486,15 +529,12 @@ html[data-color-scheme="light"] .landing-tab.landing-tab--unreviewed.is-active {
 .list-card-compact {
   display: flex;
   align-items: stretch;
+  gap: 12px;
   min-height: 56px;
-  padding: 8px 12px;
+  padding: 8px 12px 8px 8px;
   color: inherit;
   text-decoration: none;
   cursor: pointer;
-}
-
-.list-card-compact:not(.no-molecule) .list-card-body {
-  padding-right: 56px;
 }
 
 .list-card-body {
@@ -542,11 +582,17 @@ html[data-color-scheme="light"] .landing-tab.landing-tab--unreviewed.is-active {
 }
 
 .list-card-tags li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-fg-mute);
   font-size: 11px;
+}
+
+.list-card-tag {
   padding: 1px 7px;
   border-radius: 5px;
   background-color: color-mix(in oklab, var(--color-fg) 5%, transparent);
-  color: var(--color-fg-mute);
 }
 
 .list-card-meta {
@@ -577,18 +623,6 @@ html[data-color-scheme="light"] .landing-tab.landing-tab--unreviewed.is-active {
 }
 
 @media (max-width: 560px) {
-  .list-card-compact {
-    padding: 7px 10px;
-  }
-
-  .list-card-compact:not(.no-molecule) .list-card-body {
-    padding-right: 48px;
-  }
-
-  .list-card-shell .molecule-figure {
-    --molecule-frame-size: 80px;
-  }
-
   .list-card-name {
     font-size: 15px;
   }

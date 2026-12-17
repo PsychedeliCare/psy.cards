@@ -3,6 +3,12 @@ import type { Drug } from "../../../../drugs/types/tripsit";
 import type { Locale } from "../i18n/locales";
 import { getClassDescription, getLocaleBundle } from "../i18n/load-locale";
 import { deepMerge } from "../i18n/merge";
+import aliasesData from "../../../../packages/shared/data/aliases.json";
+import {
+  displayAliases,
+  searchAliases,
+  type AliasEntry,
+} from "../../../../packages/shared/lib/aliases";
 import { getDisplayLabel } from "./config";
 import { getExtensionSubstance, getExtensionSubstances } from "./extensions";
 
@@ -99,4 +105,22 @@ export function getClassDescriptionText(
 export function getDisplayName(key: string, locale: Locale = "en"): string {
   const drug = getDrugByKey(key, locale);
   return drug?.pretty_name ?? getDisplayLabel(locale, key);
+}
+
+const curatedAliases = aliasesData.substances as Record<string, AliasEntry>;
+
+function upstreamAliases(key: string): unknown[] {
+  const drug = mergedDrugs[key] ?? mergedDrugs[keyAlias[key] ?? ""];
+  const more: unknown = drug?.properties?.aliases;
+  return [...(drug?.aliases ?? []), ...(Array.isArray(more) ? more : [])];
+}
+
+/** Alternative names and slang to display, most recognisable first. */
+export function getAliases(key: string, locale: Locale = "en"): string[] {
+  return displayAliases(curatedAliases[key], upstreamAliases(key), getDisplayName(key, locale));
+}
+
+/** Displayed names plus the misspellings and vague terms only the search knows. */
+export function getSearchAliases(key: string): string[] {
+  return searchAliases(curatedAliases[key], upstreamAliases(key));
 }

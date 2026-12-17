@@ -12,6 +12,7 @@
  */
 
 import { animateCardModal, clearCardMotionStyles } from "./card-motion";
+import { beginCardPull } from "./card-pull";
 import { initStatusTooltips } from "./status-tooltip.ts";
 import { lockPageScroll, unlockPageScroll } from "./scroll-lock.ts";
 import { dismissCardStack } from "./substance-card.ts";
@@ -718,6 +719,7 @@ async function navigateToModal(target: ModalTarget, push: boolean, origin?: HTML
   if (!content) return;
   const token = ++navigationToken;
   const wasOpen = root.getAttribute("data-open") === "true";
+  let pull: ReturnType<typeof beginCardPull> = null;
   if (!wasOpen) {
     if (push) {
       surfaceUrl = window.location.pathname + window.location.search + currentHash();
@@ -728,10 +730,16 @@ async function navigateToModal(target: ModalTarget, push: boolean, origin?: HTML
     }
     returnFocus = origin ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
     modalOrigin = origin?.closest("[data-list-card]") ?? origin ?? returnFocus;
+    // Header cards start moving at once; the modal joins in when it has loaded.
+    if (origin) pull = beginCardPull(modalOrigin);
   }
   const fragment = await fetchModalContent(target);
-  if (token !== navigationToken) return;
+  if (token !== navigationToken) {
+    pull?.cancel();
+    return;
+  }
   if (!fragment) {
+    pull?.cancel();
     loadPageInstead(target.url);
     return;
   }

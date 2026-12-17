@@ -8,6 +8,7 @@ import {
   getDrugByKey,
   isDrugClass,
   getClassDescriptionText,
+  getAliases,
   getDisplayName,
 } from "../data/drugs";
 import { getColumnByKey, getGroupLabels } from "../data/config";
@@ -46,18 +47,7 @@ const showClassFallback = !drug && isDrugClass(substanceKey);
 const links = drug?.links ?? undefined;
 const pwEffects = getSubstanceEffectPills(drug?.pweffects, locale);
 const hasStructure = Boolean(getSubstanceStructure(substanceKey));
-const aliases = Array.from(
-  new Set(
-    [...(drug?.aliases ?? []), ...(props.aliases ?? [])]
-      .filter((alias): alias is string => typeof alias === "string" && alias.trim().length > 0)
-      .map((alias) => alias.trim().replace(/_/g, " ").toLocaleLowerCase())
-      .filter(
-        (alias) =>
-          alias !== displayName.toLocaleLowerCase() &&
-          alias !== substanceKey.toLocaleLowerCase()
-      )
-  )
-);
+const aliases = getAliases(substanceKey, locale);
 ---
 
 <article

@@ -9,7 +9,7 @@ import { lockPageScroll, unlockPageScroll } from "./scroll-lock.ts";
 import { getPageI18n, getUiString } from "../i18n/client";
 import type { GroupName } from "../data/config";
 import { getInteraction } from "../data/combos";
-import { getMergedDrugsMap } from "../data/drugs";
+import { getMergedDrugsMap, getSearchAliases } from "../data/drugs";
 import { getSubstanceReviewMeta } from "../data/extensions";
 import { pairSlug } from "../data/slug";
 
@@ -502,8 +502,7 @@ function buildSearchItems(): SearchItem[] {
       column.key,
       drug?.name,
       drug?.pretty_name,
-      ...(drug?.aliases ?? []),
-      ...stringArray(drug?.properties?.aliases),
+      ...getSearchAliases(column.key),
       ...Array.from(substanceAliases.get(column.key) ?? []),
     ]).filter((alias) => normalize(alias) !== normalize(column.label));
 

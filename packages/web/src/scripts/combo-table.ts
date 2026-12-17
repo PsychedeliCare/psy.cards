@@ -1,8 +1,14 @@
 import { initComboTooltips } from "./combo-tooltips";
+import { createComboPicker, type PickerSubstance } from "./combo-picker";
 
 type CellIndex = Map<string, Set<HTMLElement>>;
 
 const UNREVIEWED_STORAGE_KEY = "psy-show-unreviewed";
+const SUBSTANCES_STORAGE_KEY = "psy-combo-substances";
+const MEDICATION_KEYS = new Set(["maois", "ssris"]);
+/** Up to this many substances, cells get a larger minimum width. */
+const ROOMY_MAX = 12;
+const LEAVE_MS = 150;
 
 function readShowUnreviewedPreference(): boolean {
   try {
@@ -15,6 +21,35 @@ function readShowUnreviewedPreference(): boolean {
 function writeShowUnreviewedPreference(visible: boolean): void {
   try {
     window.localStorage.setItem(UNREVIEWED_STORAGE_KEY, visible ? "true" : "false");
+  } catch {
+    // Ignore storage errors (private mode / blocked storage).
+  }
+}
+
+function readSubstances(wrap: HTMLElement): PickerSubstance[] {
+  const data = wrap.querySelector<HTMLScriptElement>("[data-combo-substances]");
+  try {
+    return JSON.parse(data?.textContent ?? "[]") as PickerSubstance[];
+  } catch {
+    return [];
+  }
+}
+
+/** The visitor's own selection: "all", a list of keys, or null for the default. */
+function readStoredSubstances(): "all" | string[] | null {
+  try {
+    const value: unknown = JSON.parse(window.localStorage.getItem(SUBSTANCES_STORAGE_KEY) ?? "null");
+    if (value === "all") return value;
+    return Array.isArray(value) ? value.filter((key) => typeof key === "string") : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeStoredSubstances(value: "all" | string[] | null): void {
+  try {
+    if (value === null) window.localStorage.removeItem(SUBSTANCES_STORAGE_KEY);
+    else window.localStorage.setItem(SUBSTANCES_STORAGE_KEY, JSON.stringify(value));
   } catch {
     // Ignore storage errors (private mode / blocked storage).
   }
@@ -42,40 +77,15 @@ function trackSiteHeaderHeight(): void {
 }
 
 /**
- * Substance headers are decks of cards: the picked card starts sliding out at
- * once (the modal then carries it on, see card-motion.ts) and settles back
- * into its deck when the modal closes.
+ * Substance headers are decks of cards: the picked one is pulled out and turns
+ * into the modal (see card-pull.ts). It settles when it is back in its deck.
  */
 function initCardPulls(wrap: HTMLElement): void {
-  const release = (card: HTMLElement) => {
-    card.classList.remove("is-pulling");
-    const deck = card.closest<HTMLElement>(".stack");
+  wrap.addEventListener("card-motion:returned", (event) => {
+    const deck = event.target instanceof Element ? event.target.closest(".stack") : null;
     if (!deck) return;
-    deck.classList.remove("is-settling");
-    void deck.offsetWidth;
     deck.classList.add("is-settling");
     deck.addEventListener("animationend", () => deck.classList.remove("is-settling"), { once: true });
-  };
-
-  wrap.addEventListener("click", (event) => {
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const card = (event.target as Element | null)?.closest<HTMLElement>("[data-card-pull]");
-    if (!card) return;
-    wrap.querySelectorAll<HTMLElement>("[data-card-pull].is-pulling").forEach((other) => {
-      if (other !== card) other.classList.remove("is-pulling");
-    });
-    card.classList.add("is-pulling");
-    if (window.matchMedia("(pointer: coarse)").matches) navigator.vibrate?.(6);
-    // If no modal picks the card up (e.g. it opened as a page), drop it back.
-    window.setTimeout(() => {
-      if (card.classList.contains("is-pulling") && !document.querySelector("[data-modal-root][data-open='true']")) {
-        release(card);
-      }
-    }, 1500);
-  });
-
-  wrap.addEventListener("card-motion:returned", (event) => {
-    if (event.target instanceof HTMLElement) release(event.target);
   });
 }
 
@@ -130,6 +140,16 @@ function initComboTable(wrap: HTMLElement): void {
     addToIndex(cellsByGroup, cell.dataset.colGroup, cell);
   });
 
+  const substances = readSubstances(wrap);
+  const rowsByKey = new Map(
+    elements<HTMLElement>(wrap, "[data-row-substance]").map((row) => [row.dataset.rowSubstance, row])
+  );
+  const headers = elements<HTMLElement>(wrap, ".stack");
+  const allKeys = substances.map(({ key }) => key);
+  const commonKeys = substances.filter(({ common }) => common).map(({ key }) => key);
+  /** The substances picked for the chart; the settings below can still filter them. */
+  let picked = new Set<string>();
+
   let highlightedCells = new Set<HTMLElement>();
   let highlightKey = "";
   let scrollFrame = 0;
@@ -152,6 +172,7 @@ function initComboTable(wrap: HTMLElement): void {
       headScroll.scrollLeft = nextLeft;
     }
     wrap.dataset.scrolledX = nextLeft > 2 ? "true" : "false";
+    wrap.dataset.atEnd = nextLeft > maxScroll - 4 ? "true" : "false";
   };
 
   const scheduleScrollSync = (source: HTMLElement) => {
@@ -204,75 +225,125 @@ function initComboTable(wrap: HTMLElement): void {
     showHighlight(`group:${category}`, cellsByGroup.get(category) ?? []);
   };
 
-  const setView = (view: string | undefined) => {
-    const substanceSet = view === "full" ? "full" : "common";
-    wrap.dataset.substanceSet = substanceSet;
+  const isCategoryHidden = (group: string) =>
+    categoryToggles.some(
+      (button) =>
+        button.dataset.categoryToggle === group && button.getAttribute("aria-pressed") === "false"
+    );
+
+  /** Whether the settings (medication, unreviewed, categories) let a substance show. */
+  const passesFilters = ({ key, group, unreviewed }: PickerSubstance) =>
+    !(medicationToggle && !medicationToggle.checked && MEDICATION_KEYS.has(key)) &&
+    !(unreviewedToggle && !unreviewedToggle.checked && unreviewed) &&
+    !isCategoryHidden(group);
+
+  const visibleKeys = () =>
+    new Set(
+      substances
+        .filter((substance) => picked.has(substance.key) && passesFilters(substance))
+        .map(({ key }) => key)
+    );
+
+  /** Shows exactly the picked substances that pass the settings. */
+  const renderSubstances = () => {
+    const visible = visibleKeys();
+    for (const key of allKeys) {
+      const hidden = !visible.has(key);
+      rowsByKey.get(key)?.classList.toggle("is-row-hidden", hidden);
+      cellsByColumn.get(key)?.forEach((cell) => cell.classList.toggle("is-col-hidden", hidden));
+    }
+    const last = allKeys.findLast((key) => visible.has(key));
+    headers.forEach((header) => {
+      const key = header.dataset.rowKey ?? header.dataset.colKey;
+      header.classList.toggle("is-last", key === last);
+    });
+    wrap.style.setProperty("--col-count", String(visible.size));
+    wrap.dataset.roomy = String(visible.size <= ROOMY_MAX);
+
+    const isAll = picked.size === allKeys.length;
+    const isCommon =
+      picked.size === commonKeys.length && commonKeys.every((key) => picked.has(key));
+    wrap.dataset.substanceSet = isAll ? "full" : isCommon ? "common" : "custom";
     viewButtons.forEach((button) => {
-      const active = button.dataset.view === substanceSet;
+      const active = button.dataset.view === wrap.dataset.substanceSet;
       button.classList.toggle("is-active", active);
       button.setAttribute("aria-pressed", active ? "true" : "false");
     });
-    bodyScroll.scrollLeft = 0;
-    headScroll.scrollLeft = 0;
-    requestAnimationFrame(() => syncScroll(bodyScroll));
-  };
 
-  const setMedication = (visible: boolean) => {
-    wrap.dataset.medication = visible ? "true" : "false";
-    requestAnimationFrame(() => syncScroll(bodyScroll));
-  };
-
-  const setShowUnreviewed = (visible: boolean, persist = false) => {
-    wrap.dataset.showUnreviewed = visible ? "true" : "false";
-    const colCount = visible ? wrap.dataset.totalCols : wrap.dataset.reviewedCols;
-    if (colCount) {
-      wrap.style.setProperty("--col-count", colCount);
-    }
-    if (persist) {
-      writeShowUnreviewedPreference(visible);
-    }
     clearHover();
     requestAnimationFrame(() => syncScroll(bodyScroll));
+  };
+
+  const setPicked = (keys: Iterable<string>, persist = true) => {
+    picked = new Set(keys);
+    renderSubstances();
+    if (!persist) return;
+    const set = wrap.dataset.substanceSet;
+    writeStoredSubstances(set === "full" ? "all" : set === "common" ? null : [...picked]);
+  };
+
+  const setView = (view: string | undefined) => {
+    setPicked(view === "full" ? allKeys : commonKeys);
+    bodyScroll.scrollLeft = 0;
+    headScroll.scrollLeft = 0;
+  };
+
+  /**
+   * Adds substances on request, so any setting that would keep them out gives
+   * way. What that setting was hiding besides them stays hidden.
+   */
+  const reveal = (keys: Iterable<string>) => {
+    const wantedKeys = new Set(keys);
+    const wanted = substances.filter(({ key }) => wantedKeys.has(key));
+    const blocked = wanted.filter((substance) => !passesFilters(substance));
+    if (!blocked.length) {
+      setPicked([...picked, ...wantedKeys]);
+      return;
+    }
+    const before = visibleKeys();
+    if (medicationToggle && blocked.some(({ key }) => MEDICATION_KEYS.has(key))) {
+      medicationToggle.checked = true;
+    }
+    if (unreviewedToggle && blocked.some(({ unreviewed }) => unreviewed)) {
+      unreviewedToggle.checked = true;
+      writeShowUnreviewedPreference(true);
+    }
+    const blockedGroups = new Set<string>(blocked.map(({ group }) => group));
+    categoryToggles.forEach((button) => {
+      if (blockedGroups.has(button.dataset.categoryToggle ?? "")) {
+        button.setAttribute("aria-pressed", "true");
+      }
+    });
+    setPicked(
+      substances
+        .filter(
+          (substance) =>
+            wantedKeys.has(substance.key) ||
+            before.has(substance.key) ||
+            (picked.has(substance.key) && !passesFilters(substance))
+        )
+        .map(({ key }) => key)
+    );
+  };
+
+  const hideSubstance = (key: string, done?: () => void) => {
+    const leaving = [...(cellsByRow.get(key) ?? []), ...(cellsByColumn.get(key) ?? [])];
+    const finish = () => {
+      leaving.forEach((cell) => cell.classList.remove("is-leaving"));
+      setPicked([...picked].filter((other) => other !== key));
+      done?.();
+    };
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      finish();
+      return;
+    }
+    leaving.forEach((cell) => cell.classList.add("is-leaving"));
+    window.setTimeout(finish, LEAVE_MS);
   };
 
   const setHighlightEnabled = (enabled: boolean) => {
     wrap.dataset.hoverEnabled = enabled ? "true" : "false";
     if (!enabled) clearHover();
-  };
-
-  const updateCategoryVisibility = () => {
-    const hiddenCategories = new Set<string>();
-    categoryToggles.forEach((button) => {
-      const category = button.dataset.categoryToggle;
-      if (category && button.getAttribute("aria-pressed") === "false") {
-        hiddenCategories.add(category);
-      }
-    });
-
-    wrap.dataset.hiddenCategories = Array.from(hiddenCategories).join(",");
-    hoverCells.forEach((cell) => {
-      const hidden =
-        hiddenCategories.has(cell.dataset.rowGroup ?? "") ||
-        hiddenCategories.has(cell.dataset.colGroup ?? "");
-      cell.classList.toggle("is-category-hidden", hidden);
-    });
-
-    elements<HTMLElement>(wrap, "[data-row-substance]").forEach((row) => {
-      const rowHead = row.querySelector<HTMLElement>("[data-row-group]");
-      row.classList.toggle(
-        "is-row-hidden",
-        hiddenCategories.has(rowHead?.dataset.rowGroup ?? "")
-      );
-    });
-
-    elements<HTMLElement>(wrap, "[data-col-key][data-col-group]").forEach((column) => {
-      column.classList.toggle(
-        "is-col-hidden",
-        hiddenCategories.has(column.dataset.colGroup ?? "")
-      );
-    });
-
-    requestAnimationFrame(() => syncScroll(bodyScroll));
   };
 
   bodyScroll.addEventListener("scroll", () => scheduleScrollSync(bodyScroll), {
@@ -340,11 +411,6 @@ function initComboTable(wrap: HTMLElement): void {
     );
   }
 
-  wrap.addEventListener("combo-table:viewchange", () => {
-    bodyScroll.scrollLeft = 0;
-    headScroll.scrollLeft = 0;
-    scheduleScrollSync(bodyScroll);
-  });
   wrap.addEventListener("pointerover", (event) => setCellHover(event.target));
   wrap.addEventListener("pointerleave", clearHover);
   wrap.addEventListener("focusin", (event) => setCellHover(event.target));
@@ -357,21 +423,49 @@ function initComboTable(wrap: HTMLElement): void {
     button.addEventListener("click", () => setView(button.dataset.view));
   });
 
-  if (medicationToggle) {
-    medicationToggle.addEventListener("change", () => {
-      setMedication(medicationToggle.checked);
+  medicationToggle?.addEventListener("change", renderSubstances);
+
+  if (unreviewedToggle) {
+    unreviewedToggle.checked = readShowUnreviewedPreference();
+    unreviewedToggle.addEventListener("change", () => {
+      writeShowUnreviewedPreference(unreviewedToggle.checked);
+      renderSubstances();
     });
-    setMedication(medicationToggle.checked);
   }
 
-  const initialShowUnreviewed = readShowUnreviewedPreference();
-  if (unreviewedToggle) {
-    unreviewedToggle.checked = initialShowUnreviewed;
-    unreviewedToggle.addEventListener("change", () => {
-      setShowUnreviewed(unreviewedToggle.checked, true);
+  let openPicker: ((trigger: HTMLElement) => void) | undefined;
+  wrap.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element)) return;
+
+    const addButton = event.target.closest<HTMLElement>("[data-add-substances]");
+    if (addButton) {
+      openPicker ??= createComboPicker({
+        substances,
+        isVisible: (key) => visibleKeys().has(key),
+        toggle: (key, visible) =>
+          visible ? reveal([key]) : setPicked([...picked].filter((other) => other !== key)),
+        toggleAll: (all) => (all ? reveal(allKeys) : setPicked(commonKeys)),
+      });
+      openPicker(addButton);
+      return;
+    }
+
+    const hideButton = event.target.closest<HTMLElement>("[data-hide-substance]");
+    const key = hideButton?.dataset.hideSubstance;
+    if (!hideButton || !key) return;
+    // Keyboard: carry on from the next header of the same deck.
+    const header = hideButton.closest(".stack");
+    const deck = elements<HTMLElement>(wrap, header?.matches(".col-head") ? ".col-head" : ".row-head");
+    const next = deck
+      .slice(deck.indexOf(header as HTMLElement) + 1)
+      .find((other) => other.getClientRects().length);
+    const byKeyboard = event.detail === 0;
+    hideSubstance(key, () => {
+      if (!byKeyboard) return;
+      const target = next?.querySelector(".stack-hide") ?? wrap.querySelector(".add-button");
+      if (target instanceof HTMLElement) target.focus();
     });
-  }
-  setShowUnreviewed(initialShowUnreviewed, false);
+  });
 
   if (highlightToggle) {
     if (window.matchMedia("(pointer: coarse)").matches) {
@@ -388,7 +482,7 @@ function initComboTable(wrap: HTMLElement): void {
       event.stopPropagation();
       const pressed = button.getAttribute("aria-pressed") === "true";
       button.setAttribute("aria-pressed", pressed ? "false" : "true");
-      updateCategoryVisibility();
+      renderSubstances();
     });
   });
 
@@ -414,7 +508,13 @@ function initComboTable(wrap: HTMLElement): void {
   resizeObserver.observe(wrap);
   window.addEventListener("resize", () => scheduleScrollSync(bodyScroll), { passive: true });
 
-  setView(wrap.dataset.substanceSet === "common" ? "common" : "full");
+  const stored = readStoredSubstances();
+  const initialKeys =
+    stored === "all" ? allKeys
+    : stored ? allKeys.filter((key) => stored.includes(key))
+    : wrap.dataset.substanceSet === "common" ? commonKeys
+    : allKeys;
+  setPicked(initialKeys, false);
   syncScroll(bodyScroll);
 }
 

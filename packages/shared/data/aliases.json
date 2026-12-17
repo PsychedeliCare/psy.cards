@@ -1,0 +1,30 @@
+{
+  "$comment": "Alternative names and slang for the TripSit substances, most recognisable first: lists and print cards only show the first few. `names` come before the upstream TripSit aliases; `searchOnly` terms (misspellings, vague words) are found by the search but never displayed. Extension substances keep their names in data/extensions/substances/*.json. Slang is lowercase; chemical and brand names keep their usual spelling. Do not add a name that means a different substance or a mixture (tusi is not 2C-B, ayahuasca and changa are DMT plus an MAOI): it would open the wrong safety card.",
+  "substances": {
+    "amphetamines": { "names": ["speed", "whizz", "pep", "meth", "crystal meth", "Adderall", "amphetamine", "dexamphetamine", "Dexedrine", "methamphetamine", "tina", "ice", "crank", "yaba", "billy", "sulph", "amph"], "searchOnly": ["paste", "sulphate", "glass", "dexies", "uppers", "amphetamin", "amfetamine", "lisdexamfetamine", "Vyvanse", "Elvanse", "Pervitin"] },
+    "cocaine": { "names": ["coke", "crack", "charlie", "blow", "snow", "nose candy", "yayo", "freebase"], "searchOnly": ["white", "rocks", "powder"] },
+    "caffeine": { "names": ["coffee", "energy drinks", "tea", "caffeine pills", "guarana", "yerba mate"] },
+    "mdma": { "names": ["molly", "ecstasy", "mandy", "pills", "MD", "XTC", "E", "X", "pingers", "beans", "adam"], "searchOnly": ["rolls", "tabs of ecstasy"] },
+    "lsd": { "names": ["acid", "tabs", "blotter", "trips", "lucy", "cid", "microdots", "LSD-25"], "searchOnly": ["dots", "drop", "lysergic acid diethylamide"] },
+    "mushrooms": { "names": ["shrooms", "magic mushrooms", "psilocybin", "mushies", "truffles", "liberty caps", "psilocin"], "searchOnly": ["mushroom", "psylocybin", "philosopher's stones", "golden teachers"] },
+    "dmt": { "names": ["N,N-DMT", "dimitri", "spirit molecule", "deems", "dimethyltryptamine"] },
+    "mescaline": { "names": ["peyote", "San Pedro", "mesc", "buttons", "cactus", "Peruvian torch"], "searchOnly": ["san", "san-pedro"] },
+    "dox": { "names": ["DOM", "STP", "DOB", "DOI", "DOC"] },
+    "nbomes": { "names": ["N-bomb", "25I", "25I-NBOMe", "25C-NBOMe", "25B-NBOMe", "smiles"], "searchOnly": ["25C", "25B", "nbome"] },
+    "2c-x": { "names": ["2C-B", "nexus", "bees", "2C-E", "2C-I", "2C-C", "2C-D", "2C-P"], "searchOnly": ["2cb", "2ce", "2ci"] },
+    "2c-t-x": { "names": ["2C-T-7", "2C-T-2", "blue mystic", "T7", "2C-T-4", "2C-T-21"], "searchOnly": ["2ct7", "2ct2"] },
+    "5-meo-xxt": { "names": ["5-MeO-DMT", "bufo", "toad", "5-MeO-MiPT", "moxy", "5-MeO-DiPT", "foxy", "5-MeO-DALT"], "searchOnly": ["toad venom", "bufo alvarius", "5meo", "foxy methoxy"] },
+    "ketamine": { "names": ["ket", "K", "special K", "kitty", "vitamin K", "super K", "esketamine"], "searchOnly": ["kittens", "ketalar"] },
+    "mxe": { "names": ["methoxetamine", "mexxy", "M-ket", "rhino ket", "roflcoptr"] },
+    "dxm": { "names": ["DXM", "robo", "tussin", "Robitussin", "dex", "DM"], "searchOnly": ["syrup", "cough syrup", "robotussin", "robotripping"] },
+    "nitrous": { "names": ["laughing gas", "nitrous oxide", "balloons", "nos", "whippets", "nangs", "hippy crack", "chargers"], "searchOnly": ["n20", "noz", "whippits", "nitrous"] },
+    "alcohol": { "names": ["booze", "beer", "wine", "spirits", "ethanol", "liquor", "hooch"], "searchOnly": ["etoh", "bevvy", "drink"] },
+    "ghb/gbl": { "names": ["GBL", "G", "gina", "liquid ecstasy", "1,4-BD", "geebs", "Xyrem"], "searchOnly": ["1,4-butanediol", "liquid G", "gbh", "sodium oxybate", "gamma-hydroxybutyrate", "gamma-butyrolactone"] },
+    "benzodiazepines": { "names": ["Xanax", "Valium", "diazepam", "alprazolam", "vallies", "bars", "Klonopin", "clonazepam", "Ativan", "lorazepam", "Rohypnol", "temazepam", "bromazolam"], "searchOnly": ["benzo", "benzos", "benzodiazepine", "xans", "xannies", "downers", "roofies", "jellies", "mazzies", "oxazepam", "Rivotril"] },
+    "opioids": { "names": ["heroin", "morphine", "fentanyl", "codeine", "oxycodone", "smack", "brown", "skag", "OxyContin", "percs", "lean", "methadone", "opium", "nitazenes"], "searchOnly": ["opiates", "H", "horse", "gear", "fent", "oxy", "hydrocodone", "Vicodin", "Percocet", "buprenorphine", "Subutex", "Suboxone", "hydromorphone", "diamorphine", "purple drank"] },
+    "tramadol": { "names": ["Ultram", "Tramal", "trammies", "tram"] },
+    "cannabis": { "names": ["weed", "hash", "THC", "pot", "marijuana", "skunk", "ganja", "grass", "bud", "edibles"], "searchOnly": ["hashish", "herb", "resin", "sinsemilla", "bhang", "joint", "mary jane"] },
+    "maois": { "names": ["harmaline", "Syrian rue", "moclobemide", "phenelzine", "tranylcypromine", "selegiline", "harmala"], "searchOnly": ["maoi", "Nardil", "Parnate", "Aurorix", "harmine", "peganum harmala", "banisteriopsis caapi"] },
+    "ssris": { "names": ["Prozac", "fluoxetine", "Zoloft", "sertraline", "citalopram", "escitalopram", "paroxetine"], "searchOnly": ["ssri", "antidepressants", "Lexapro", "Cipralex", "Celexa", "Paxil", "Seroxat", "fluvoxamine"] }
+  }
+}

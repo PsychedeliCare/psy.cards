@@ -77,11 +77,12 @@ export const providers = [
   {
     id: "local-language", name: "psy.cards · language and editorial content", kind: "local",
     role: "Local overlays, interface copy and terminology", url: "https://github.com/psychedelicare/psy.cards/tree/main/packages/shared/i18n",
-    inputs: [directory("packages/shared/i18n/content", ".json"), directory("packages/shared/i18n/ui", ".json"), directory("packages/shared/i18n/glossary", ".md"), file("packages/shared/i18n/translatable-fields.md")],
+    inputs: [directory("packages/shared/i18n/content", ".json"), directory("packages/shared/i18n/ui", ".json"), directory("packages/shared/i18n/glossary", ".md"), file("packages/shared/i18n/translatable-fields.md"), file("packages/shared/data/aliases.json")],
     description: "Local English source overlays, translated content, class descriptions and UI copy, with human-readable terminology guidance.",
     licenseStatement: "No separate license is asserted here for local editorial content.",
     fields: [
       field("ui/{locale}.json: all message keys", "Interface labels, descriptions and local editorial summaries.", "Generated Localizable.strings and data-pack metadata.", "Web replaces named placeholders; iOS currently converts them to unnumbered %@ placeholders."),
+      field("data/aliases.json: substances.[key].{names,searchOnly}", "Alternative names and slang on lists and cards; search terms.", "Same names in aliases, listAliases and searchTerms.", "Shown before the upstream TripSit aliases, without repeats. UK street names were compared with Talk to FRANK (talktofrank.com); the selection and order are editorial."),
       field("content/{locale}/drug-labels.json: [key]", "Label augmentation.", "Label augmentation.", "Overrides upstream labels."),
       field("content/{locale}/{combo-notes,status-definitions,class-descriptions}.json: [key].{_source,text}", "Translated notes, definitions and class text.", "Same inputs, resolved independently.", "text replaces source copy. _source is retained for comparison but runtime does not check drift."),
       field("content/{locale}/drugs/*.json: pretty_name, properties.summary, properties.effects, dose_note, formatted_effects[].{_source,text}", "Factsheet overlays; additional existing overlay keys are recursively applied.", "Overlays are applied before data-pack projection.", "Source identity is the substance key/file; array elements use positional identity. Extractor also attempts top-level avoid/test_kits, which do not match the rendered upstream fields."),

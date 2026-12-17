@@ -1,13 +1,13 @@
 ---
 import { Icon } from "@twodft/astro-icon/components";
 import MoleculeFigure from "./MoleculeFigure.astro";
-import { getDrugByKey, getDisplayName } from "../data/drugs";
-import { getSubstanceStructure } from "../data/substances";
-import type { Column } from "../data/config";
+import { getAliases, getDrugByKey, getDisplayName } from "../data/drugs";
+import { getGroupLabels, type Column } from "../data/config";
 import type { Locale } from "../i18n/locales";
 import { localePath } from "../i18n/locales";
 import { getUiMessages } from "../i18n/load-locale";
 import { t } from "../i18n/ui";
+import { LIST_ALIAS_LIMIT } from "../../../../packages/shared/lib/aliases";
 import { isUnreviewed } from "../../../../packages/shared/lib/extension-types";
 
 interface Props {
@@ -20,22 +20,13 @@ const { column, locale = "en", selected = false } = Astro.props;
 const ui = getUiMessages(locale);
 
 const drug = getDrugByKey(column.key, locale);
-const displayName = drug?.pretty_name ?? getDisplayName(column.key, locale);
-const aliases = Array.from(
-  new Set(
-    (drug?.aliases ?? [])
-      .filter((alias): alias is string => typeof alias === "string" && alias.trim().length > 0)
-      .map((alias) => alias.trim())
-      .filter(
-        (alias) =>
-          alias.toLocaleLowerCase() !== displayName.toLocaleLowerCase() &&
-          alias.toLocaleLowerCase() !== column.key.toLocaleLowerCase()
-      )
-  )
-).slice(0, 3);
+const displayName = getDisplayName(column.key, locale);
+const allAliases = getAliases(column.key, locale);
+const aliases = allAliases.slice(0, LIST_ALIAS_LIMIT);
+const moreAliases = allAliases.length - aliases.length;
 const href = localePath(locale, `/${column.slug}`);
-const hasStructure = Boolean(getSubstanceStructure(column.key));
 const unreviewed = isUnreviewed(column.review);
+const groupLabel = getGroupLabels(locale)[column.group];
 
 function firstDurationValue(
   d: Record<string, unknown> | undefined
@@ -75,18 +66,21 @@ const commonDose = oralDose?.Common ?? oralDose?.common;
   data-unreviewed={unreviewed ? "true" : undefined}
 >
   <div class="list-card-shell">
-    {hasStructure && <MoleculeFigure substanceKey={column.key} />}
     <a
-      class:list={["list-card-compact", !hasStructure && "no-molecule"]}
+      class="list-card-compact"
       href={href}
       data-substance={href}
       data-list-card-open
       aria-current={selected ? "true" : undefined}
     >
+      <div class="list-card-tile" aria-hidden="true">
+        <MoleculeFigure substanceKey={column.key} />
+      </div>
       <div class="list-card-body">
         <div class="list-card-title">
           <div class="list-card-title-row">
             <h2 class="list-card-name">{displayName}</h2>
+            <span class="sr-only">{groupLabel}</span>
             {unreviewed && (
               <span class="review-badge">{t(locale, ui, "review.badgeShort")}</span>
             )}
@@ -94,8 +88,11 @@ const commonDose = oralDose?.Common ?? oralDose?.common;
           {
             aliases.length > 0 && (
               <ul class="list-card-tags">
-                {aliases.map((alias) => (
-                  <li>{alias}</li>
+                {aliases.map((alias, index) => (
+                  <li>
+                    <span class="list-card-tag">{alias}</span>
+                    {moreAliases > 0 && index === aliases.length - 1 && `+${moreAliases}`}
+                  </li>
                 ))}
               </ul>
             )

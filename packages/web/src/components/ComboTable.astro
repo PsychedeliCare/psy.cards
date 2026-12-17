@@ -4,9 +4,10 @@ import ComboCell from "./ComboCell.astro";
 import type { Locale } from "../i18n/locales";
 import { getColumns, commonSubstanceKeySet, sortPair } from "../data/config";
 import { getInteraction } from "../data/combos";
+import { getSearchAliases } from "../data/drugs";
 import { pairSlug } from "../data/slug";
 import { getUiMessages } from "../i18n/load-locale";
-import { t } from "../i18n/ui";
+import { t, tFormat } from "../i18n/ui";
 import { localePath } from "../i18n/locales";
 import { isUnreviewed } from "../../../../packages/shared/lib/extension-types";
 
@@ -21,11 +22,10 @@ const {
   locale = "en",
   comboRoute = localePath(locale, "/combos"),
   substanceBase: substanceBaseProp = localePath(locale, "/"),
-  initialSubstanceSet = "full",
+  initialSubstanceSet = "common",
 } = Astro.props;
 
 const columns = getColumns(locale);
-const reviewedCount = columns.filter((col) => !isUnreviewed(col.review)).length;
 const ui = getUiMessages(locale);
 const unreviewedBadge = t(locale, ui, "review.badgeShort");
 const substanceBase = substanceBaseProp.endsWith("/")
@@ -45,9 +45,31 @@ for (let rowIndex = 0; rowIndex < columns.length; rowIndex += 1) {
   }
 }
 
-const tooltipNotesJson = JSON.stringify(tooltipNotes).replaceAll("<", "\\u003c");
+const toInlineJson = (value: unknown) => JSON.stringify(value).replaceAll("<", "\\u003c");
+const tooltipNotesJson = toInlineJson(tooltipNotes);
 
 const isCommonSubstance = (key: string) => commonSubstanceKeySet.has(key);
+const initialCount =
+  initialSubstanceSet === "common"
+    ? columns.filter((col) => isCommonSubstance(col.key)).length
+    : columns.length;
+
+/** Everything the chart's script and the substance picker need to know. */
+const substancesJson = toInlineJson(
+  columns.map((col) => ({
+    key: col.key,
+    label: col.label,
+    group: col.group,
+    common: isCommonSubstance(col.key),
+    unreviewed: isUnreviewed(col.review),
+    aliases: getSearchAliases(col.key),
+  }))
+);
+
+const crossPath =
+  "M18.3 5.71 12 12.01l-6.3-6.3-1.41 1.41L10.59 13.4l-6.3 6.3 1.41 1.41 6.3-6.3 6.3 6.3 1.41-1.41-6.3-6.3 6.3-6.3z";
+const plusPath = "M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z";
+const addLabel = t(locale, ui, "comboTable.addSubstances");
 
 function getLabelSizeClass(label: string) {
   if (label.length >= 11) return "label-xs";
@@ -63,12 +85,9 @@ function getDisplayLabel(label: string) {
 <div class="combo-table-block">
 <section
   class="table-wrap"
-  style={`--col-count: ${columns.length};`}
+  style={`--col-count: ${initialCount};`}
   aria-label={t(locale, ui, "comboTable.ariaLabel")}
-  data-medication="true"
-  data-show-unreviewed="true"
-  data-total-cols={String(columns.length)}
-  data-reviewed-cols={String(reviewedCount)}
+  data-roomy={String(initialCount <= 12)}
   data-hover-enabled="true"
   data-substance-set={initialSubstanceSet}
 >
@@ -77,6 +96,12 @@ function getDisplayLabel(label: string) {
     type="application/json"
     data-combo-tooltip-notes
     set:html={tooltipNotesJson}
+  ></script>
+  <script
+    is:inline
+    type="application/json"
+    data-combo-substances
+    set:html={substancesJson}
   ></script>
   <div class="shadow-left" aria-hidden="true" data-table-shadow></div>
   <div class="table-head-stick">
@@ -128,6 +153,15 @@ function getDisplayLabel(label: string) {
                     >
                       <span class="label-text">{getDisplayLabel(col.label)}</span>
                     </a>
+                    <button
+                      type="button"
+                      class="stack-hide"
+                      data-hide-substance={col.key}
+                      title={tFormat(locale, ui, "comboTable.hideSubstance", { label: col.label })}
+                      aria-label={tFormat(locale, ui, "comboTable.hideSubstance", { label: col.label })}
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d={crossPath}></path></svg>
+                    </button>
                   </th>
                 );
               })
@@ -136,6 +170,16 @@ function getDisplayLabel(label: string) {
         </thead>
       </table>
     </div>
+    <button
+      type="button"
+      class="add-button add-button--col"
+      data-add-substances
+      aria-haspopup="dialog"
+      aria-label={addLabel}
+      title={addLabel}
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d={plusPath}></path></svg>
+    </button>
   </div>
 
   <div class="table-scroll" role="region" tabindex="0" data-body-scroll>
@@ -172,6 +216,15 @@ function getDisplayLabel(label: string) {
                   >
                     <span class="label-text">{getDisplayLabel(row.label)}</span>
                   </a>
+                  <button
+                    type="button"
+                    class="stack-hide"
+                    data-hide-substance={row.key}
+                    title={tFormat(locale, ui, "comboTable.hideSubstance", { label: row.label })}
+                    aria-label={tFormat(locale, ui, "comboTable.hideSubstance", { label: row.label })}
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d={crossPath}></path></svg>
+                  </button>
                 </th>
                 {columns.map((col) => {
                   const colUnreviewed = isUnreviewed(col.review);
@@ -231,6 +284,16 @@ function getDisplayLabel(label: string) {
       </tbody>
     </table>
   </div>
+  <button
+    type="button"
+    class="add-button add-button--row"
+    data-add-substances
+    aria-haspopup="dialog"
+    aria-label={addLabel}
+    title={addLabel}
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d={plusPath}></path></svg>
+  </button>
 </section>
 
 <CategoryNav locale={locale} initialSubstanceSet={initialSubstanceSet} />
@@ -255,30 +318,42 @@ function getDisplayLabel(label: string) {
 
   .table-wrap {
     --cell-gap: 2px;
-    --fluid-cell-width: calc((100cqi - 56px) / (var(--col-count, 25) + 2));
-    --table-cell-width: max(92px, var(--fluid-cell-width));
+    /* Space past the last column and row, where the "+" buttons sit. */
+    --add-gutter: 18px;
+    /* The row headers and the substances on show share the width, up to a
+       sensible size: with few substances the chart gets narrower instead. */
+    --min-cell-width: 92px;
+    --max-cell-width: 128px;
+    --fluid-cell-width: calc(
+      (100cqi - var(--add-gutter) - (var(--col-count, 10) + 1) * var(--cell-gap)) /
+        (var(--col-count, 10) + 1)
+    );
+    --table-cell-width: max(var(--min-cell-width), var(--fluid-cell-width));
     --table-cell-height: clamp(48px, calc(var(--table-cell-width) * 0.55), 58px);
     --table-header-height: calc(var(--table-cell-height) + var(--cell-gap) * 2);
     --table-cell-size: var(--table-cell-width);
     --cell-size: var(--table-cell-height);
-    --row-head-size: calc(var(--table-cell-width) + var(--cell-gap));
+    --row-head-size: var(--table-cell-width);
     --stack-radius: clamp(7px, calc(var(--table-cell-height) * 0.17), 10px);
     /* How far each header card runs under the next one. */
     --stack-overlap-y: calc(var(--table-cell-height) * 0.5);
-    --stack-overlap-x: calc(var(--table-cell-width) * 0.4);
+    --stack-overlap-x: calc(var(--stack-radius) + 4px);
     /* How far column cards run down behind the table: more than they ever
        slide out, so their bottom corners never show. */
     --stack-tuck: calc(var(--stack-radius) + 8px);
     --ink: var(--color-ink);
     width: 100%;
-    padding: 0;
+    max-width: calc(
+      (var(--col-count, 10) + 1) * (var(--max-cell-width) + var(--cell-gap)) + var(--add-gutter)
+    );
+    margin-inline: auto;
+    padding: 0 0 var(--add-gutter);
     position: relative;
     container-type: inline-size;
   }
 
-  .table-wrap[data-substance-set="common"] {
-    --fluid-cell-width: calc((100cqi - 26px) / 12);
-    --table-cell-width: max(104px, var(--fluid-cell-width));
+  .table-wrap[data-roomy="true"] {
+    --min-cell-width: 104px;
   }
 
   .table-head-stick {
@@ -338,7 +413,7 @@ function getDisplayLabel(label: string) {
     position: absolute;
     top: var(--table-header-height);
     left: var(--row-head-size);
-    height: calc((var(--table-cell-height) + var(--cell-gap)) * var(--col-count, 25));
+    height: calc((var(--table-cell-height) + var(--cell-gap)) * var(--col-count, 10));
     width: 14px;
     pointer-events: none;
     background: linear-gradient(90deg, rgba(0, 0, 0, 0.28), transparent);
@@ -377,6 +452,17 @@ function getDisplayLabel(label: string) {
     min-width: max-content;
   }
 
+  .combos-table--head,
+  .combos-table--body {
+    padding-right: calc(var(--add-gutter) - var(--cell-gap));
+  }
+
+  /* The row headers start at the very edge, where they stay when the table
+     scrolls: they neither shift nor let cells show through beside them. */
+  .combos-table--body {
+    margin-left: calc(-1 * var(--cell-gap));
+  }
+
   .combos-table th,
   .combos-table td {
     padding: 0;
@@ -389,9 +475,19 @@ function getDisplayLabel(label: string) {
     overflow: hidden;
   }
 
-  .table-wrap[data-substance-set="common"] [data-col-common="false"],
-  .table-wrap[data-substance-set="common"] [data-row-common="false"] {
-    display: none;
+  /* Until the script takes over (see combo-table.ts). Without scripting there
+     is no way to add substances, so all of them show. */
+  @media (scripting: enabled) {
+    .table-wrap[data-substance-set="common"]:not([data-table-init]) [data-col-common="false"],
+    .table-wrap[data-substance-set="common"]:not([data-table-init]) [data-row-common="false"] {
+      display: none;
+    }
+  }
+
+  @media (scripting: none) {
+    .add-button {
+      display: none;
+    }
   }
 
   [data-hover-cell] {
@@ -407,19 +503,40 @@ function getDisplayLabel(label: string) {
     opacity: 1;
   }
 
+  /* The search button is the blank card of the deck: it lines up with the
+     column headers beside it and the row headers below. */
   .corner {
+    position: relative;
+    z-index: 3;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 4px;
-    background-color: var(--ink);
     width: var(--row-head-size);
     min-width: var(--row-head-size);
-    height: var(--table-header-height);
+    height: calc(var(--table-header-height) - 5px - var(--cell-gap) * 2);
     min-height: 0;
-    overflow: hidden;
+    margin-top: calc(5px + var(--cell-gap));
     box-sizing: border-box;
     touch-action: pan-y pinch-zoom;
+  }
+
+  /* Columns slide under the pinned column: the same shadow as on the rows. */
+  .corner::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 100%;
+    width: 14px;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.38), transparent);
+    opacity: 0;
+    transition: opacity 140ms ease;
+  }
+
+  .table-wrap[data-scrolled-x="true"] .corner::after {
+    opacity: 1;
   }
 
   .search-trigger {
@@ -427,8 +544,20 @@ function getDisplayLabel(label: string) {
     padding: 4px 5px;
     color: var(--color-fg);
     border: 0;
-    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--stack-radius);
+    background-color: color-mix(in oklab, var(--color-fg) 10%, var(--ink));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1);
     cursor: pointer;
+    transition: background-color 120ms ease;
+  }
+
+  .search-trigger:hover {
+    background-color: color-mix(in oklab, var(--color-fg) 16%, var(--ink));
+  }
+
+  .search-trigger:focus-visible {
+    outline: 2px solid var(--color-fg);
+    outline-offset: -2px;
   }
 
   .search-trigger svg {
@@ -492,7 +621,6 @@ function getDisplayLabel(label: string) {
 
   :global(html[data-color-scheme="light"]) .search-trigger {
     color: var(--color-fg);
-    border-right-color: rgba(23, 24, 19, 0.1);
   }
 
   :global(html[data-color-scheme="light"]) .search-trigger-label {
@@ -501,24 +629,6 @@ function getDisplayLabel(label: string) {
 
   :global(html[data-color-scheme="light"]) .search-trigger-kbd {
     color: rgba(23, 24, 19, 0.42);
-  }
-
-  .table-wrap[data-medication="false"] tr[data-row-substance="maois"],
-  .table-wrap[data-medication="false"] tr[data-row-substance="ssris"] {
-    display: none;
-  }
-
-  .table-wrap[data-medication="false"] th[data-col-key="maois"],
-  .table-wrap[data-medication="false"] th[data-col-key="ssris"],
-  .table-wrap[data-medication="false"] td[data-col-key="maois"],
-  .table-wrap[data-medication="false"] td[data-col-key="ssris"] {
-    display: none;
-  }
-
-  .table-wrap[data-show-unreviewed="false"] tr[data-row-unreviewed="true"],
-  .table-wrap[data-show-unreviewed="false"] th[data-col-unreviewed="true"],
-  .table-wrap[data-show-unreviewed="false"] td[data-col-unreviewed="true"] {
-    display: none;
   }
 
   .is-row-hidden {
@@ -543,7 +653,7 @@ function getDisplayLabel(label: string) {
      down behind the table. Hovering slides a card up: rows along their
      stack, columns out from behind the table. Clicking pulls it out into
      the substance card modal and drops it back into place when the modal
-     closes (see card-motion.ts). */
+     closes (see card-pull.ts). */
   .stack {
     position: relative;
     background: transparent;
@@ -576,7 +686,7 @@ function getDisplayLabel(label: string) {
   /* Rows: the card runs down under the next row's card; its shadow falls
      on the card above. */
   .row-head.stack .stack-card {
-    inset: 0 4px calc(-1 * var(--stack-overlap-y)) 0;
+    inset: 0 0 calc(-1 * var(--stack-overlap-y)) 0;
     padding-bottom: calc(var(--stack-overlap-y) + 2px);
     box-shadow:
       inset 0 1px 0 rgb(255 255 255 / 0.34),
@@ -592,6 +702,27 @@ function getDisplayLabel(label: string) {
     box-shadow:
       inset 1px 1px 0 rgb(255 255 255 / 0.3),
       -2px 0 5px -1px rgb(0 0 0 / 0.5);
+  }
+
+  /* Nothing follows the last card of a deck, so it is not tucked under. */
+  .row-head.stack.is-last .stack-card {
+    bottom: 0;
+    padding-bottom: var(--label-pad);
+  }
+
+  /* Keeps cells sliding underneath from showing around its bottom corners. */
+  .row-head.stack.is-last {
+    background: var(--ink);
+    box-shadow: 0 1px 0 var(--ink);
+  }
+
+  .col-head.stack.is-last .stack-card {
+    right: 0;
+    padding-right: var(--label-pad);
+  }
+
+  .col-head.stack.is-last[data-unreviewed="true"] .stack-card::after {
+    right: 5px;
   }
 
   @media (hover: hover) {
@@ -622,20 +753,165 @@ function getDisplayLabel(label: string) {
     transform: translateY(-2px);
   }
 
-  /* Picked: the card starts to slide out before the modal takes over. */
-  .stack.stack .stack-card.is-pulling {
-    transform: translateY(-6px);
-    transition-duration: 140ms;
-  }
-
-  /* Back in place after the modal closes. */
+  /* Dropped back into the deck after the modal closes. */
   .stack.is-settling .stack-card {
-    animation: card-settle 380ms cubic-bezier(0.22, 1, 0.36, 1);
+    animation: card-settle 300ms ease-out;
   }
 
   @keyframes card-settle {
-    0% { transform: translateY(-6px); }
-    60% { transform: translateY(1.5px); }
+    40% { transform: translateY(2px); }
+  }
+
+  /* Hiding a substance: its card leaves the deck, its cells fade. */
+  .combos-table .is-leaving {
+    opacity: 0 !important;
+    transition: opacity 150ms ease;
+    pointer-events: none;
+  }
+
+  .combos-table .stack.is-leaving .stack-card {
+    transform: translateY(-14px);
+    transition-duration: 150ms;
+  }
+
+  .stack-hide {
+    position: absolute;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    color: #fff;
+    background: rgb(12 12 14 / 0.78);
+    opacity: 0;
+    pointer-events: none;
+    cursor: pointer;
+    transition: opacity 120ms ease, background-color 120ms ease;
+  }
+
+  .stack-hide::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+  }
+
+  .stack-hide svg {
+    width: 11px;
+    height: 11px;
+    fill: currentColor;
+  }
+
+  .col-head .stack-hide {
+    top: 1px;
+    left: 1px;
+  }
+
+  .row-head .stack-hide {
+    top: -3px;
+    left: 1px;
+  }
+
+  .stack-hide:hover {
+    background: #000;
+  }
+
+  .stack-hide:focus-visible {
+    opacity: 1;
+    outline: 2px solid var(--color-fg);
+    outline-offset: 1px;
+  }
+
+  @media (hover: hover) {
+    /* Always clickable: a quick click can land before the hover styles do. */
+    .stack-hide {
+      pointer-events: auto;
+    }
+
+    .stack:hover .stack-hide {
+      opacity: 1;
+    }
+  }
+
+  /* The card is out of the deck (open in the modal). */
+  .stack-card:global(.is-card-motion-origin) ~ .stack-hide {
+    visibility: hidden;
+  }
+
+  /* "+" at the end of each deck, straddling the edge of its last card. With a
+     mouse it shows while the pointer is over the chart. */
+  .add-button {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    color: var(--color-ink);
+    background: var(--color-fg);
+    box-shadow: 0 2px 10px rgb(0 0 0 / 0.55);
+    cursor: pointer;
+    transition:
+      opacity 160ms ease,
+      scale 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .add-button::before {
+    content: "";
+    position: absolute;
+    inset: -6px;
+  }
+
+  .add-button svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+  }
+
+  .add-button--col {
+    z-index: 4;
+    top: calc(50% + 2.5px - 15px);
+    right: calc(var(--add-gutter) - 15px);
+  }
+
+  .add-button--row {
+    z-index: 7;
+    bottom: calc(var(--add-gutter) - 15px);
+    left: calc(var(--row-head-size) / 2 - 15px);
+  }
+
+  @media (hover: hover) {
+    .add-button {
+      opacity: 0;
+      scale: 0.7;
+    }
+
+    .table-wrap:hover .add-button,
+    .add-button:focus-visible {
+      opacity: 1;
+      scale: 1;
+    }
+
+    .add-button:hover {
+      scale: 1.12;
+    }
+  }
+
+  /* Touch: always there, but never on top of a column being read. */
+  @media (hover: none) {
+    .table-wrap:not([data-at-end="true"]) .add-button--col {
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
+
+  .add-button:focus-visible {
+    outline: 2px solid var(--color-fg);
+    outline-offset: 2px;
   }
 
   .stack-card:focus-visible {
@@ -768,7 +1044,8 @@ function getDisplayLabel(label: string) {
 
   .diag .label-text {
     display: inline-block;
-    transform: rotate(-45deg);
+    /* Along the diagonal of the cell, which is wider than it is tall. */
+    transform: rotate(calc(-1 * atan2(var(--table-cell-height), var(--table-cell-width))));
     font-weight: 700;
     font-size: clamp(12px, calc(var(--table-cell-size) * 0.13), 17px);
     white-space: nowrap;
@@ -805,7 +1082,7 @@ function getDisplayLabel(label: string) {
       --table-cell-height: 44px;
     }
 
-    .table-wrap[data-substance-set="common"] {
+    .table-wrap[data-roomy="true"] {
       --fluid-cell-width: 90px;
       --table-cell-width: 90px;
       --table-cell-height: 48px;
@@ -848,6 +1125,9 @@ function getDisplayLabel(label: string) {
 
   @media (prefers-reduced-motion: reduce) {
     [data-hover-cell],
+    .stack-hide,
+    .add-button,
+    .corner::after,
     .stack-card {
       transition: none !important;
       animation: none !important;
