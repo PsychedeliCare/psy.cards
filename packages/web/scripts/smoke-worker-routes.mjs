@@ -183,6 +183,11 @@ const checks = [
 		assetPath: "/lsd/",
 	},
 	{
+		url: "https://psy.cards/lsd/timeline",
+		status: 200,
+		assetPath: "/lsd/",
+	},
+	{
 		url: "https://psy.cards/lsd/effects/acuity-enhancement",
 		status: 200,
 		assetPath: "/lsd/",

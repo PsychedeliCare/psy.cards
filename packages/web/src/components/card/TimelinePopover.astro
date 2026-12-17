@@ -1,0 +1,257 @@
+---
+/**
+ * Expanded "Effects over time": the curve on a real time axis, against
+ * daylight, with clock times that follow the time of intake, and what studies
+ * measured about neuroplasticity.
+ *
+ * Durations and bars are rendered here. Everything that depends on the clock
+ * (sky, time marks, "22:05–22:15") is filled in by scripts/effect-timeline.ts.
+ */
+import { Icon } from "@twodft/astro-icon/components";
+import type { CardData } from "../../data/harm-reduction";
+import { shortCitation } from "../../data/neuroplasticity";
+import type { Locale } from "../../i18n/locales";
+import { getUiMessages } from "../../i18n/load-locale";
+import { t, tFormat } from "../../i18n/ui";
+import { buildEffectTimeline } from "../../lib/effect-curve";
+import { formatApproxHours, formatTimingRange } from "../../lib/format-timing";
+import { estimateTextEm, spreadLabels } from "../../lib/label-layout";
+
+interface Props {
+  data: CardData;
+  locale: Locale;
+  uid: string;
+  displayName: string;
+}
+
+const { data, locale, uid, displayName } = Astro.props;
+const ui = getUiMessages(locale);
+const { timing, plasticity } = data;
+const timeline = buildEffectTimeline(timing);
+const id = `${uid}-pop-timeline`;
+const round = (n: number) => Math.round(n * 100) / 100;
+
+const phaseLabel = {
+  onset: t(locale, ui, "card.phaseOnset"),
+  peak: t(locale, ui, "card.phasePeak"),
+  comedown: t(locale, ui, "card.phaseComedown"),
+  after: t(locale, ui, "card.phaseAfter"),
+};
+
+// Laid out for the narrowest chart (phones); wider ones only have more room.
+const PLOT_EM = 22;
+const LABEL_EM = 0.68;
+const pct = (em: number) => (em / PLOT_EM) * 100;
+const labels = timeline
+  ? spreadLabels(
+      timeline.phases.map((phase) => ({
+        pos: (phase.start + phase.end) / 2,
+        width: pct(estimateTextEm(phaseLabel[phase.phase], LABEL_EM) + (phase.phase === "after" ? 1 : 0.3)),
+        priority: phase.phase === "peak" ? 3 : phase.phase === "after" ? 2 : 1,
+      })),
+      pct(0.35)
+    )
+  : [];
+
+const clock = (key: string) => t(locale, ui, `timeline.${key}`);
+const steps = timeline
+  ? [
+      timing.duration && {
+        phase: "total",
+        label: t(locale, ui, "timeline.total"),
+        ...formatTimingRange(timing.duration, locale),
+        template: clock("totalClock"),
+        from: timeline.end.min,
+        to: timeline.end.max,
+      },
+      timing.onset && timeline.onset && {
+        phase: "onset",
+        label: phaseLabel.onset,
+        ...formatTimingRange(timing.onset, locale),
+        template: clock("onsetClock"),
+        from: timeline.onset.min,
+        to: timeline.onset.max,
+      },
+      {
+        phase: "peak",
+        label: phaseLabel.peak,
+        approx: true,
+        ...formatApproxHours(timeline.peak.end - timeline.peak.start, locale),
+        template: clock("spanClock"),
+        from: timeline.peak.start,
+        to: timeline.peak.end,
+      },
+      {
+        phase: "comedown",
+        label: phaseLabel.comedown,
+        approx: true,
+        ...formatApproxHours(timeline.end.avg - timeline.peak.end, locale),
+        template: clock("spanClock"),
+        from: timeline.peak.end,
+        to: timeline.end.avg,
+      },
+      timing.after && timeline.afterEnd !== undefined && {
+        phase: "after",
+        label: phaseLabel.after,
+        ...formatTimingRange(timing.after, locale),
+        template: clock("afterClock"),
+        from: timeline.end.avg,
+        to: timeline.afterEnd,
+      },
+    ].filter((step) => step !== undefined && step !== false)
+  : [];
+
+// Neuroplasticity: a four-week scale, in days since the dose.
+const SCALE_DAYS = 28;
+const days = (count: number) => {
+  const [value, unit] = count < 7 ? [count * 24, "hour"] : [count / 7, "week"];
+  return new Intl.NumberFormat(locale, { style: "unit", unit, unitDisplay: "long" }).format(value as number);
+};
+const tested = plasticity?.window;
+const inline = tested && t(locale, ui, `timeline.speciesInline.${tested.species}`);
+const plasticityLead = tested
+  ? tested.closedByDays !== null
+    ? tFormat(locale, ui, "timeline.plasticityWindow", { open: days(tested.openDays), closed: days(tested.closedByDays), species: inline! })
+    : tFormat(locale, ui, "timeline.plasticityMeasured", { open: days(tested.openDays), species: inline! })
+  : plasticity && tFormat(locale, ui, "timeline.plasticityOpenEnded", { species: t(locale, ui, "timeline.speciesInline.mouse") });
+const closeLabel = t(locale, ui, "layout.close");
+---
+
+{timeline && (
+  <div
+    class="psy-popover psy-popover--timeline"
+    id={id}
+    popover="manual"
+    data-popover-slug="timeline"
+    data-timeline={data.key}
+    data-span={timeline.span}
+    data-locale={locale}
+    data-now-label={t(locale, ui, "timeline.now")}
+    data-daylight-label={t(locale, ui, "timeline.daylight")}
+  >
+    <header class="psy-popover__head">
+      <div class="psy-popover__titles">
+        <p class="psy-popover__kicker">{displayName}</p>
+        <h3>{t(locale, ui, "card.effectsOverTime")}</h3>
+      </div>
+      <button type="button" class="psy-popover__close" popovertarget={id} popovertargetaction="hide" aria-label={closeLabel}>
+        <Icon name="ph:x-bold" aria-hidden="true" />
+      </button>
+    </header>
+
+    <div class="psy-popover__body">
+      <section class="psy-time">
+        <div class="psy-time__plot" role="img" aria-label={t(locale, ui, "timeline.chartLabel")}>
+          <div class="psy-time__sky" data-timeline-sky></div>
+          <div class="psy-time__sun" data-timeline-sun></div>
+          <div class="psy-time__phases">
+            {timeline.phases.slice(1).map((phase) => <i style={`--x: ${round(phase.start)}%`} />)}
+            {labels.map(({ index, x }) => (
+              <span style={`--x: ${round(x)}%`}>
+                {phaseLabel[timeline.phases[index]!.phase]}
+                {timeline.continues && timeline.phases[index]!.phase === "after" && " →"}
+              </span>
+            ))}
+          </div>
+          <div class="psy-time__bars">
+            {timeline.bars.map((bar) => <span class={`is-${bar.phase}`} style={`--h: ${round(bar.height)}`} />)}
+          </div>
+          <div class="psy-time__now" data-timeline-now hidden><span>{t(locale, ui, "timeline.now")}</span></div>
+        </div>
+        <div class="psy-time__axis" data-timeline-axis aria-hidden="true"></div>
+        <template data-timeline-sunrise><span class="psy-time__event"><Icon name="ph:sun-horizon-fill" aria-hidden="true" /><b>↑</b><span class="psy-time__sr">{t(locale, ui, "timeline.sunrise")}</span><time></time></span></template>
+        <template data-timeline-sunset><span class="psy-time__event"><Icon name="ph:sun-horizon-fill" aria-hidden="true" /><b>↓</b><span class="psy-time__sr">{t(locale, ui, "timeline.sunset")}</span><time></time></span></template>
+
+        <div class="psy-time__controls" data-timeline-controls hidden>
+          <label class="psy-time__taken">
+            <span>{t(locale, ui, "timeline.takenAt")}</span>
+            <input type="time" step="60" data-timeline-time />
+          </label>
+          <input
+            type="range"
+            class="psy-time__shift"
+            min="-720"
+            max="720"
+            step="5"
+            value="0"
+            data-timeline-shift
+            aria-label={t(locale, ui, "timeline.shift")}
+          />
+          <output class="psy-time__relative" data-timeline-relative></output>
+          <button type="button" class="psy-time__reset" data-timeline-reset>{t(locale, ui, "timeline.now")}</button>
+        </div>
+      </section>
+
+      <dl class="psy-time__steps">
+        {steps.map((step) => (
+          <div class={`psy-time__step is-${step.phase}`}>
+            <dt>{step.label}</dt>
+            <dd class="psy-time__value">
+              {"approx" in step && <span>≈</span>}<strong>{step.value}</strong> <span>{step.unit}</span>
+            </dd>
+            <dd class="psy-time__clock" data-timeline-clock={step.template} data-from={step.from} data-to={step.to}></dd>
+          </div>
+        ))}
+      </dl>
+
+      {plasticity && (
+        <section class="psy-popover__tile psy-plastic" aria-labelledby={`${id}-plastic`}>
+          <div class="psy-plastic__summary">
+            <h4 class="psy-popover__subhead" id={`${id}-plastic`}>
+              <Icon name="ph:brain-fill" aria-hidden="true" />
+              {t(locale, ui, "timeline.plasticity")}
+            </h4>
+            <p class="psy-plastic__lead">{plasticityLead}</p>
+            {tested && (
+              <div
+                class:list={["psy-plastic__scale", { "is-untested": tested.closedByDays === null }]}
+                style={`--open: ${round((tested.openDays / SCALE_DAYS) * 100)}%; --closed: ${round(((tested.closedByDays ?? SCALE_DAYS) / SCALE_DAYS) * 100)}%`}
+                aria-hidden="true"
+              >
+                <div class="psy-plastic__track"><span></span></div>
+                <div class="psy-plastic__ticks">
+                  {[1, 2, 3, 4].map((week) => <span style={`--x: ${week * 25}%`}>{days(week * 7)}</span>)}
+                </div>
+              </div>
+            )}
+            <p class="psy-popover__note">
+              {t(locale, ui, "timeline.plasticityCaveat")}{" "}
+              <a href={plasticity.review.url} target="_blank" rel="noreferrer noopener" title={plasticity.review.title}>
+                {t(locale, ui, "timeline.plasticityReview")}: {shortCitation(plasticity.review)}
+              </a>
+            </p>
+          </div>
+          <ul class="psy-plastic__findings">
+            {plasticity.findings.map((finding) => (
+              <li>
+                <span class:list={["psy-plastic__species", { "is-human": finding.species === "human" }]}>
+                  {t(locale, ui, `timeline.species.${finding.species}`)}
+                </span>
+                <p>
+                  {finding.text}{" "}
+                  <a href={finding.source.url} target="_blank" rel="noreferrer noopener" title={`${finding.source.title}. ${finding.source.publication}`}>
+                    {shortCitation(finding.source)}
+                  </a>
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <p class="psy-popover__note psy-time__notes">
+        {t(locale, ui, "timeline.estimate")}
+        <span data-timeline-daylight></span>
+        {t(locale, ui, "timeline.privacy")}
+      </p>
+    </div>
+
+    <footer class="psy-popover__foot">
+      <span class="psy-foot__brand">
+        <img src="/favicon.png" alt="" width="14" height="14" />
+        {t(locale, ui, "card.brand")}
+      </span>
+      <span class="psy-popover__foot-meta">{t(locale, ui, "card.effectsOverTime")}</span>
+    </footer>
+  </div>
+)}

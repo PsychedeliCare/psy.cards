@@ -1,56 +1,7 @@
-type CityRecord = {
-  lat: number;
-  lng: number;
-  pop?: number;
-  timezone?: string;
-};
-
 export type TimezoneCoords = {
   latitude: number;
   longitude: number;
 };
-
-type StoredTimezoneCoords = TimezoneCoords & {
-  pop: number;
-};
-
-const timezoneCoords = new Map<string, StoredTimezoneCoords>();
-let loadPromise: Promise<void> | null = null;
-
-function rememberTimezoneCoords(
-  timeZone: string,
-  latitude: number,
-  longitude: number,
-  pop = 0
-): void {
-  const existing = timezoneCoords.get(timeZone);
-  if (!existing || pop > existing.pop) {
-    timezoneCoords.set(timeZone, { latitude, longitude, pop });
-  }
-}
-
-async function ensureTimezoneCoords(): Promise<void> {
-  if (timezoneCoords.size > 0) return;
-  if (loadPromise) return loadPromise;
-
-  loadPromise = import("city-timezones")
-    .then((module) => {
-      const cityTimezones = module.default ?? module;
-      const cities = (cityTimezones.cityMapping ?? []) as CityRecord[];
-
-      for (const city of cities) {
-        if (!city.timezone || !Number.isFinite(city.lat) || !Number.isFinite(city.lng)) {
-          continue;
-        }
-        rememberTimezoneCoords(city.timezone, city.lat, city.lng, city.pop ?? 0);
-      }
-    })
-    .catch(() => {
-      // city-timezones is optional at runtime; fall back to offset-based estimates.
-    });
-
-  return loadPromise;
-}
 
 function getOffsetFallbackCoords(timeZone: string): TimezoneCoords {
   const now = new Date();
@@ -92,18 +43,12 @@ function clamp(value: number, min: number, max: number): number {
   return Math.min(Math.max(value, min), max);
 }
 
+/** The city a time zone is named after: close enough for daylight, and no location permission needed. */
 export async function getTimezoneLocation(timeZone: string): Promise<TimezoneCoords> {
-  await ensureTimezoneCoords();
-
-  const coords = timezoneCoords.get(timeZone);
-  if (coords) {
-    return {
-      latitude: coords.latitude,
-      longitude: coords.longitude,
-    };
-  }
-
-  return getOffsetFallbackCoords(timeZone);
+  const known = await import("../data/timezone-coords.json")
+    .then((module) => (module.default as unknown as Record<string, [number, number]>)[timeZone])
+    .catch(() => undefined);
+  return known ? { latitude: known[0], longitude: known[1] } : getOffsetFallbackCoords(timeZone);
 }
 
 export function listSupportedTimeZones(): string[] {

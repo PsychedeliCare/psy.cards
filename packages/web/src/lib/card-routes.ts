@@ -15,6 +15,7 @@ export const DETAIL_SLUGS = [
   "doses",
   "ld50",
   "spacing",
+  "timeline",
   "effects",
   "combinations",
   "dependence",

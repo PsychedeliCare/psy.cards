@@ -60,6 +60,7 @@ const routesPopover = `${uid}-pop-routes`;
 const marginPopover = `${uid}-pop-margin`;
 const spacingPopover = `${uid}-pop-spacing`;
 const effectsPopover = `${uid}-pop-effects`;
+const timelinePopover = `${uid}-pop-timeline`;
 
 const spacing = c.spacing;
 const pattern = data.spacing.pattern ? [...data.spacing.pattern] : [];
@@ -270,13 +271,22 @@ const pairCurve = Boolean(curve) && effects.length > 0;
     )}
 
     {curve && (
-      <section class:list={["psy-tile psy-tile--curve", span(pairCurve, true)]} aria-labelledby={`${uid}-curve`}>
-        <h3 id={`${uid}-curve`}>
-          <Icon name="ph:clock-fill" aria-hidden="true" />
-          {t(locale, ui, "card.effectsOverTime")}
-        </h3>
-        {/* Plot widths on the phone card, the narrowest: 7 of 12 columns, or all of them. */}
-        <EffectCurve timing={data.timing} locale={locale} widthEm={pairCurve ? 11.5 : 19.6} />
+      <section class:list={["psy-tile psy-tile--curve psy-tile--tap", span(pairCurve, true)]} aria-labelledby={`${uid}-curve`}>
+        <div class="psy-tile__head">
+          <h3 id={`${uid}-curve`}>
+            <Icon name="ph:clock-fill" aria-hidden="true" />
+            {t(locale, ui, "card.effectsOverTime")}
+          </h3>
+          <button
+            type="button"
+            class="psy-info-btn psy-tap"
+            popovertarget={timelinePopover}
+            aria-label={`${t(locale, ui, "card.effectsOverTime")}. ${t(locale, ui, "timeline.open")}`}
+          >
+            <Icon name="ph:arrows-out-simple-bold" aria-hidden="true" />
+          </button>
+        </div>
+        <EffectCurve timing={data.timing} locale={locale} />
       </section>
     )}
 

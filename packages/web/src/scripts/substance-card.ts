@@ -21,6 +21,7 @@ import {
   upperLimitMg,
 } from "../lib/personal-dose";
 import { getProfile, onProfileChange, type BodyProfile } from "./body-profile";
+import { initEffectTimelines } from "./effect-timeline";
 
 const DECK = "[data-psy-deck]";
 const SWIPE_MIN_PX = 48;
@@ -991,6 +992,7 @@ export function initSubstanceCards(): void {
   initialised = true;
 
   initPopoverTransitions();
+  initEffectTimelines();
 
   deckObserver = new IntersectionObserver((entries) => {
     for (const entry of entries) {

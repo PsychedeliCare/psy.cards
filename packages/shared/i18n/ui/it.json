@@ -174,6 +174,39 @@
     "heavy": "Molto forte",
     "dangerous": "Pericolosa"
   },
+  "timeline": {
+    "open": "Apri la cronologia",
+    "total": "totale",
+    "takenAt": "Assunzione alle",
+    "now": "Adesso",
+    "shift": "Sposta l'ora di assunzione",
+    "chartLabel": "Intensità degli effetti nel tempo, rispetto alla luce del giorno",
+    "onsetClock": "inizio {from}–{to}",
+    "spanClock": "≈ {from}–{to}",
+    "totalClock": "finito verso {from}–{to}",
+    "afterClock": "al massimo fino a {to}",
+    "sunrise": "Alba",
+    "sunset": "Tramonto",
+    "daylight": "Luce del giorno per {place}, stimata dal tuo fuso orario.",
+    "privacy": "L'ora scelta non viene salvata né inviata.",
+    "estimate": "Valori tipici: dose, via di assunzione, cibo e il tuo corpo li spostano. Picco e discesa (≈) sono una nostra stima dalla curva.",
+    "plasticity": "Neuroplasticità",
+    "plasticityWindow": "Finestra di apprendimento ancora aperta dopo {open} nei {species}, chiusa dopo {closed}",
+    "plasticityMeasured": "Cambiamenti ancora misurati dopo {open} nei {species}, fine non testata",
+    "plasticityOpenEnded": "Cambiamenti duraturi nei {species}, fine sconosciuta",
+    "plasticityCaveat": "Nessuno sa se questa finestra esista nelle persone, né quanto duri. Un cervello più plasmabile può imparare schemi cattivi quanto buoni: prevedi riposo e buona compagnia, e non prenderla come un motivo per ridosare.",
+    "plasticityReview": "Rassegna",
+    "species": {
+      "mouse": "Topi",
+      "rat": "Ratti",
+      "ratCells": "Neuroni di ratto",
+      "human": "Persone"
+    },
+    "speciesInline": {
+      "mouse": "topi",
+      "rat": "ratti"
+    }
+  },
   "timingChart": {
     "startTime": "Ora di inizio",
     "timezone": "Fuso orario",

@@ -416,6 +416,7 @@
         "duration": null,
         "after": null
       },
+      "plasticity": null,
       "margin": null,
       "marginDanger": false,
       "dependence": {
@@ -638,6 +639,7 @@
         "duration": null,
         "after": null
       },
+      "plasticity": null,
       "margin": {
         "ratio": 100,
         "source": "gable2004",
@@ -1036,6 +1038,7 @@
           "unit": "hours"
         }
       },
+      "plasticity": null,
       "margin": {
         "ratio": 10,
         "source": "gable2004",
@@ -1385,6 +1388,7 @@
           "unit": "hours"
         }
       },
+      "plasticity": null,
       "margin": {
         "ratio": 15,
         "source": "gable2004"
@@ -2135,6 +2139,7 @@
           "unit": "hours"
         }
       },
+      "plasticity": null,
       "margin": null,
       "marginDanger": false,
       "dependence": {
@@ -2859,6 +2864,7 @@
           "unit": "hours"
         }
       },
+      "plasticity": null,
       "margin": null,
       "marginDanger": false,
       "dependence": {
@@ -3806,6 +3812,51 @@
           "unit": "hours"
         }
       },
+      "plasticity": {
+        "window": {
+          "species": "mouse",
+          "openDays": 14,
+          "closedByDays": 21,
+          "source": {
+            "id": "nardou2023",
+            "author": "Nardou R, Sawyer E, Song YJ, et al.",
+            "title": "Psychedelics reopen the social reward learning critical period",
+            "publication": "Nature 618:790–798, 2023",
+            "url": "https://doi.org/10.1038/s41586-023-06204-3"
+          }
+        },
+        "findings": [
+          {
+            "species": "mouse",
+            "text": "Una finestra di apprendimento sociale, simile a quella giovanile, era ancora aperta due settimane dopo una dose e chiusa dopo tre settimane.",
+            "source": {
+              "id": "nardou2023",
+              "author": "Nardou R, Sawyer E, Song YJ, et al.",
+              "title": "Psychedelics reopen the social reward learning critical period",
+              "publication": "Nature 618:790–798, 2023",
+              "url": "https://doi.org/10.1038/s41586-023-06204-3"
+            }
+          },
+          {
+            "species": "mouse",
+            "text": "Si apriva solo se l'ossitocina, l'ormone del legame, poteva agire nel centro della ricompensa del cervello.",
+            "source": {
+              "id": "nardou2019",
+              "author": "Nardou R, Lewis EM, Rothhaas R, et al.",
+              "title": "Oxytocin-dependent reopening of a social reward learning critical period with MDMA",
+              "publication": "Nature 569:116–120, 2019",
+              "url": "https://doi.org/10.1038/s41586-019-1075-9"
+            }
+          }
+        ],
+        "review": {
+          "id": "calder2023",
+          "author": "Calder AE, Hasler G",
+          "title": "Towards an understanding of psychedelic-induced neuroplasticity",
+          "publication": "Neuropsychopharmacology 48:104–112, 2023",
+          "url": "https://doi.org/10.1038/s41386-022-01389-z"
+        }
+      },
       "margin": {
         "ratio": 16,
         "source": "gable2004"
@@ -4470,6 +4521,62 @@
         "after": {
           "value": "12–24",
           "unit": "hours"
+        }
+      },
+      "plasticity": {
+        "window": {
+          "species": "mouse",
+          "openDays": 21,
+          "closedByDays": 28,
+          "source": {
+            "id": "nardou2023",
+            "author": "Nardou R, Sawyer E, Song YJ, et al.",
+            "title": "Psychedelics reopen the social reward learning critical period",
+            "publication": "Nature 618:790–798, 2023",
+            "url": "https://doi.org/10.1038/s41586-023-06204-3"
+          }
+        },
+        "findings": [
+          {
+            "species": "mouse",
+            "text": "Una finestra di apprendimento sociale, simile a quella giovanile, era ancora aperta tre settimane dopo una dose e chiusa dopo quattro settimane.",
+            "source": {
+              "id": "nardou2023",
+              "author": "Nardou R, Sawyer E, Song YJ, et al.",
+              "title": "Psychedelics reopen the social reward learning critical period",
+              "publication": "Nature 618:790–798, 2023",
+              "url": "https://doi.org/10.1038/s41586-023-06204-3"
+            }
+          },
+          {
+            "species": "ratCells",
+            "text": "In 24 ore neuroni in coltura hanno formato quasi il doppio dei punti di contatto.",
+            "source": {
+              "id": "ly2018",
+              "author": "Ly C, Greb AC, Cameron LP, et al.",
+              "title": "Psychedelics promote structural and functional neural plasticity",
+              "publication": "Cell Reports 23(11):3170–3182, 2018",
+              "url": "https://doi.org/10.1016/j.celrep.2018.05.022"
+            }
+          },
+          {
+            "species": "human",
+            "text": "Dosi basse hanno aumentato il BDNF, un fattore di crescita, nel sangue 4-6 ore dopo. È solo un segnale indiretto.",
+            "source": {
+              "id": "hutten2021",
+              "author": "Hutten NRPW, Mason NL, Dolder PC, et al.",
+              "title": "Low doses of LSD acutely increase BDNF blood plasma levels in healthy volunteers",
+              "publication": "ACS Pharmacology & Translational Science 4(2):461–466, 2021",
+              "url": "https://doi.org/10.1021/acsptsci.0c00099"
+            }
+          }
+        ],
+        "review": {
+          "id": "calder2023",
+          "author": "Calder AE, Hasler G",
+          "title": "Towards an understanding of psychedelic-induced neuroplasticity",
+          "publication": "Neuropsychopharmacology 48:104–112, 2023",
+          "url": "https://doi.org/10.1038/s41386-022-01389-z"
         }
       },
       "margin": {
@@ -5235,6 +5342,73 @@
         "after": {
           "value": "1–24",
           "unit": "hours"
+        }
+      },
+      "plasticity": {
+        "window": {
+          "species": "mouse",
+          "openDays": 14,
+          "closedByDays": 21,
+          "source": {
+            "id": "nardou2023",
+            "author": "Nardou R, Sawyer E, Song YJ, et al.",
+            "title": "Psychedelics reopen the social reward learning critical period",
+            "publication": "Nature 618:790–798, 2023",
+            "url": "https://doi.org/10.1038/s41586-023-06204-3"
+          }
+        },
+        "findings": [
+          {
+            "species": "mouse",
+            "text": "Una finestra di apprendimento sociale, simile a quella giovanile, era ancora aperta due settimane dopo una dose di psilocibina e chiusa dopo tre settimane.",
+            "source": {
+              "id": "nardou2023",
+              "author": "Nardou R, Sawyer E, Song YJ, et al.",
+              "title": "Psychedelics reopen the social reward learning critical period",
+              "publication": "Nature 618:790–798, 2023",
+              "url": "https://doi.org/10.1038/s41586-023-06204-3"
+            }
+          },
+          {
+            "species": "mouse",
+            "text": "In 24 ore i neuroni frontali avevano circa il 10% di punti di contatto in più, e più grandi. Erano ancora presenti un mese dopo.",
+            "source": {
+              "id": "shao2021",
+              "author": "Shao LX, Liao C, Gregg I, et al.",
+              "title": "Psilocybin induces rapid and persistent growth of dendritic spines in frontal cortex in vivo",
+              "publication": "Neuron 109(16):2535–2544, 2021",
+              "url": "https://doi.org/10.1016/j.neuron.2021.06.008"
+            }
+          },
+          {
+            "species": "human",
+            "text": "Dopo 25 mg di psilocibina, una regione della memoria (l'ippocampo) è rimasta meno sincronizzata con la rete di default del cervello per settimane.",
+            "source": {
+              "id": "siegel2024",
+              "author": "Siegel JS, Subramanian S, Perry D, et al.",
+              "title": "Psilocybin desynchronizes the human brain",
+              "publication": "Nature 632:131–138, 2024",
+              "url": "https://doi.org/10.1038/s41586-024-07624-5"
+            }
+          },
+          {
+            "species": "human",
+            "text": "Nessun aumento complessivo significativo della densità delle sinapsi una settimana dopo una dose, in un piccolo studio su 15 persone.",
+            "source": {
+              "id": "johansen2026",
+              "author": "Johansen A, Plavén-Sigray P, Madsen MK, et al.",
+              "title": "Psilocybin's effect on human brain synaptic plasticity",
+              "publication": "Translational Psychiatry 16, 2026",
+              "url": "https://doi.org/10.1038/s41398-026-04285-y"
+            }
+          }
+        ],
+        "review": {
+          "id": "calder2023",
+          "author": "Calder AE, Hasler G",
+          "title": "Towards an understanding of psychedelic-induced neuroplasticity",
+          "publication": "Neuropsychopharmacology 48:104–112, 2023",
+          "url": "https://doi.org/10.1038/s41386-022-01389-z"
         }
       },
       "margin": {
@@ -6170,6 +6344,40 @@
         "after": {
           "value": "15–60",
           "unit": "minutes"
+        }
+      },
+      "plasticity": {
+        "window": {
+          "species": "rat",
+          "openDays": 1,
+          "closedByDays": null,
+          "source": {
+            "id": "ly2018",
+            "author": "Ly C, Greb AC, Cameron LP, et al.",
+            "title": "Psychedelics promote structural and functional neural plasticity",
+            "publication": "Cell Reports 23(11):3170–3182, 2018",
+            "url": "https://doi.org/10.1016/j.celrep.2018.05.022"
+          }
+        },
+        "findings": [
+          {
+            "species": "rat",
+            "text": "I neuroni prefrontali avevano più punti di contatto 24 ore dopo una dose, circa quanti dopo la ketamina. Quanto durino non è stato testato.",
+            "source": {
+              "id": "ly2018",
+              "author": "Ly C, Greb AC, Cameron LP, et al.",
+              "title": "Psychedelics promote structural and functional neural plasticity",
+              "publication": "Cell Reports 23(11):3170–3182, 2018",
+              "url": "https://doi.org/10.1016/j.celrep.2018.05.022"
+            }
+          }
+        ],
+        "review": {
+          "id": "calder2023",
+          "author": "Calder AE, Hasler G",
+          "title": "Towards an understanding of psychedelic-induced neuroplasticity",
+          "publication": "Neuropsychopharmacology 48:104–112, 2023",
+          "url": "https://doi.org/10.1038/s41386-022-01389-z"
         }
       },
       "margin": {
@@ -7110,6 +7318,7 @@
           "unit": "hours"
         }
       },
+      "plasticity": null,
       "margin": {
         "ratio": 24,
         "source": "gable2004",
@@ -7893,6 +8102,51 @@
           "unit": "hours"
         }
       },
+      "plasticity": {
+        "window": {
+          "species": "mouse",
+          "openDays": 7,
+          "closedByDays": null,
+          "source": {
+            "id": "delafuente2021",
+            "author": "de la Fuente Revenga M, Zhu B, Guevara CA, et al.",
+            "title": "Prolonged epigenomic and synaptic plasticity alterations following single exposure to a psychedelic in mice",
+            "publication": "Cell Reports 37(3):109836, 2021",
+            "url": "https://doi.org/10.1016/j.celrep.2021.109836"
+          }
+        },
+        "findings": [
+          {
+            "species": "mouse",
+            "text": "Il DOI, della famiglia dei DOx, ha fatto crescere nuovi punti di contatto sui neuroni frontali in 24 ore. Molti interruttori genetici erano ancora alterati dopo 7 giorni.",
+            "source": {
+              "id": "delafuente2021",
+              "author": "de la Fuente Revenga M, Zhu B, Guevara CA, et al.",
+              "title": "Prolonged epigenomic and synaptic plasticity alterations following single exposure to a psychedelic in mice",
+              "publication": "Cell Reports 37(3):109836, 2021",
+              "url": "https://doi.org/10.1016/j.celrep.2021.109836"
+            }
+          },
+          {
+            "species": "mouse",
+            "text": "Gli autori avvertono anche che questi geni si sovrappongono ad alcuni legati a schizofrenia e depressione.",
+            "source": {
+              "id": "delafuente2021",
+              "author": "de la Fuente Revenga M, Zhu B, Guevara CA, et al.",
+              "title": "Prolonged epigenomic and synaptic plasticity alterations following single exposure to a psychedelic in mice",
+              "publication": "Cell Reports 37(3):109836, 2021",
+              "url": "https://doi.org/10.1016/j.celrep.2021.109836"
+            }
+          }
+        ],
+        "review": {
+          "id": "calder2023",
+          "author": "Calder AE, Hasler G",
+          "title": "Towards an understanding of psychedelic-induced neuroplasticity",
+          "publication": "Neuropsychopharmacology 48:104–112, 2023",
+          "url": "https://doi.org/10.1038/s41386-022-01389-z"
+        }
+      },
       "margin": null,
       "marginDanger": false,
       "dependence": {
@@ -8222,6 +8476,7 @@
           "unit": "hours"
         }
       },
+      "plasticity": null,
       "margin": null,
       "marginDanger": true,
       "dependence": {
@@ -8767,6 +9022,7 @@
           "unit": "hours"
         }
       },
+      "plasticity": null,
       "margin": null,
       "marginDanger": false,
       "dependence": {
@@ -9015,6 +9271,7 @@
           "unit": "hours"
         }
       },
+      "plasticity": null,
       "margin": null,
       "marginDanger": false,
       "dependence": {
@@ -9376,6 +9633,29 @@
         "after": {
           "value": "1–2",
           "unit": "hours"
+        }
+      },
+      "plasticity": {
+        "window": null,
+        "findings": [
+          {
+            "species": "mouse",
+            "text": "Una dose di 5-MeO-DMT ha portato a un aumento duraturo dei punti di contatto tra neuroni frontali. Non è stabilito quando finisca.",
+            "source": {
+              "id": "jefferson2023",
+              "author": "Jefferson SJ, Gregg I, Dibbs M, et al.",
+              "title": "5-MeO-DMT modifies innate behaviors and promotes structural neural plasticity in mice",
+              "publication": "Neuropsychopharmacology 48:1257–1266, 2023",
+              "url": "https://doi.org/10.1038/s41386-023-01572-w"
+            }
+          }
+        ],
+        "review": {
+          "id": "calder2023",
+          "author": "Calder AE, Hasler G",
+          "title": "Towards an understanding of psychedelic-induced neuroplasticity",
+          "publication": "Neuropsychopharmacology 48:104–112, 2023",
+          "url": "https://doi.org/10.1038/s41386-022-01389-z"
         }
       },
       "margin": null,
@@ -9748,6 +10028,62 @@
         "after": {
           "value": "1–2",
           "unit": "hours"
+        }
+      },
+      "plasticity": {
+        "window": {
+          "species": "mouse",
+          "openDays": 2,
+          "closedByDays": 7,
+          "source": {
+            "id": "nardou2023",
+            "author": "Nardou R, Sawyer E, Song YJ, et al.",
+            "title": "Psychedelics reopen the social reward learning critical period",
+            "publication": "Nature 618:790–798, 2023",
+            "url": "https://doi.org/10.1038/s41586-023-06204-3"
+          }
+        },
+        "findings": [
+          {
+            "species": "mouse",
+            "text": "Una finestra di apprendimento sociale, simile a quella giovanile, era ancora aperta 48 ore dopo una dose e di nuovo chiusa dopo una settimana.",
+            "source": {
+              "id": "nardou2023",
+              "author": "Nardou R, Sawyer E, Song YJ, et al.",
+              "title": "Psychedelics reopen the social reward learning critical period",
+              "publication": "Nature 618:790–798, 2023",
+              "url": "https://doi.org/10.1038/s41586-023-06204-3"
+            }
+          },
+          {
+            "species": "mouse",
+            "text": "In topi stressati, nuove connessioni tra neuroni prefrontali sono cresciute in 12-24 ore. Poco meno della metà era ancora presente quattro giorni dopo.",
+            "source": {
+              "id": "modasava2019",
+              "author": "Moda-Sava RN, Murdock MH, Parekh PK, et al.",
+              "title": "Sustained rescue of prefrontal circuit dysfunction by antidepressant-induced spine formation",
+              "publication": "Science 364(6436):eaat8078, 2019",
+              "url": "https://doi.org/10.1126/science.aat8078"
+            }
+          },
+          {
+            "species": "human",
+            "text": "Le scansioni cerebrali non hanno trovato cambiamenti misurabili nella densità delle sinapsi 24 ore dopo una dose.",
+            "source": {
+              "id": "holmes2022",
+              "author": "Holmes SE, Finnema SJ, Naganawa M, et al.",
+              "title": "Imaging the effect of ketamine on synaptic density (SV2A) in the living brain",
+              "publication": "Molecular Psychiatry 27:2273–2281, 2022",
+              "url": "https://doi.org/10.1038/s41380-022-01465-2"
+            }
+          }
+        ],
+        "review": {
+          "id": "calder2023",
+          "author": "Calder AE, Hasler G",
+          "title": "Towards an understanding of psychedelic-induced neuroplasticity",
+          "publication": "Neuropsychopharmacology 48:104–112, 2023",
+          "url": "https://doi.org/10.1038/s41386-022-01389-z"
         }
       },
       "margin": {
@@ -10866,6 +11202,7 @@
           "unit": "hours"
         }
       },
+      "plasticity": null,
       "margin": null,
       "marginDanger": false,
       "dependence": {
@@ -11937,6 +12274,7 @@
           "unit": "hours"
         }
       },
+      "plasticity": null,
       "margin": {
         "ratio": 10,
         "source": "gable2004"
@@ -12683,6 +13021,7 @@
           "unit": "minutes"
         }
       },
+      "plasticity": null,
       "margin": {
         "ratio": 150,
         "source": "gable2004",
@@ -13188,6 +13527,7 @@
           "unit": "hours"
         }
       },
+      "plasticity": null,
       "margin": {
         "ratio": 10,
         "source": "gable2004"
@@ -14022,6 +14362,7 @@
           "unit": "hours"
         }
       },
+      "plasticity": null,
       "margin": {
         "ratio": 8,
         "source": "gable2004"
@@ -14540,6 +14881,7 @@
           "unit": "hours"
         }
       },
+      "plasticity": null,
       "margin": {
         "ratio": 30,
         "source": "gable2004",
@@ -14892,6 +15234,7 @@
           "unit": "hours"
         }
       },
+      "plasticity": null,
       "margin": null,
       "marginDanger": false,
       "dependence": {
@@ -15363,6 +15706,7 @@
           "unit": "minutes"
         }
       },
+      "plasticity": null,
       "margin": {
         "ratio": 8,
         "source": "gable2004",
@@ -15653,6 +15997,7 @@
         "duration": null,
         "after": null
       },
+      "plasticity": null,
       "margin": {
         "ratio": 6,
         "source": "gable2004",
@@ -16019,6 +16364,7 @@
           "unit": "hours"
         }
       },
+      "plasticity": null,
       "margin": null,
       "marginDanger": false,
       "dependence": {
@@ -16768,6 +17114,7 @@
           "unit": "hours"
         }
       },
+      "plasticity": null,
       "margin": null,
       "marginDanger": false,
       "dependence": {
@@ -17296,6 +17643,7 @@
           "unit": "hours"
         }
       },
+      "plasticity": null,
       "margin": {
         "ratio": 1000,
         "source": "gable2004",
@@ -17891,6 +18239,7 @@
           "unit": "hours"
         }
       },
+      "plasticity": null,
       "margin": null,
       "marginDanger": true,
       "dependence": {

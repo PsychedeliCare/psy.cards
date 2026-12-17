@@ -174,6 +174,39 @@
     "heavy": "Très forte",
     "dangerous": "Dangereuse"
   },
+  "timeline": {
+    "open": "Ouvrir la chronologie",
+    "total": "total",
+    "takenAt": "Prise à",
+    "now": "Maintenant",
+    "shift": "Décaler l'heure de prise",
+    "chartLabel": "Intensité des effets dans le temps, selon la lumière du jour",
+    "onsetClock": "début {from}–{to}",
+    "spanClock": "≈ {from}–{to}",
+    "totalClock": "fini vers {from}–{to}",
+    "afterClock": "jusqu'à {to} au plus",
+    "sunrise": "Lever du soleil",
+    "sunset": "Coucher du soleil",
+    "daylight": "Lumière du jour pour {place}, estimée d'après ton fuseau horaire.",
+    "privacy": "L'heure choisie n'est ni enregistrée ni envoyée.",
+    "estimate": "Durées typiques : la dose, la voie, la nourriture et ton corps les font varier. Le plateau et la descente (≈) sont notre estimation d'après la courbe.",
+    "plasticity": "Neuroplasticité",
+    "plasticityWindow": "Fenêtre d'apprentissage encore ouverte après {open} chez {species}, refermée après {closed}",
+    "plasticityMeasured": "Changements encore mesurés après {open} chez {species}, fin non testée",
+    "plasticityOpenEnded": "Changements durables chez {species}, fin inconnue",
+    "plasticityCaveat": "Personne ne sait si cette fenêtre existe chez l'humain, ni combien de temps elle dure. Un cerveau plus malléable peut prendre de mauvais plis comme de bons : prévois du repos et de bonnes personnes autour de toi, et n'y vois pas une raison de reprendre une dose.",
+    "plasticityReview": "Synthèse",
+    "species": {
+      "mouse": "Souris",
+      "rat": "Rats",
+      "ratCells": "Neurones de rat",
+      "human": "Humains"
+    },
+    "speciesInline": {
+      "mouse": "la souris",
+      "rat": "le rat"
+    }
+  },
   "timingChart": {
     "startTime": "Heure de début",
     "timezone": "Fuseau horaire",

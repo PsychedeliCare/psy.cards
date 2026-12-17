@@ -24,6 +24,7 @@ import {
   getExtensionSubstances,
   getSubstanceReviewMeta,
 } from "./extensions";
+import { getPlasticity, type Plasticity } from "./neuroplasticity";
 import { pairSlug } from "./slug";
 
 const contentModules = import.meta.glob<Record<string, SubstanceContent>>(
@@ -112,6 +113,8 @@ export type CardData = {
   referenceName?: string;
   doseNote?: string;
   timing: { onset?: TimingValue; duration?: TimingValue; after?: TimingValue };
+  /** Only for substances studied directly. */
+  plasticity?: Plasticity;
   margin: Margin | null;
   marginDanger: boolean;
   dependence: SubstanceData["dependence"];
@@ -278,6 +281,7 @@ export function getCardData(key: string, locale: Locale): CardData {
       duration: pickTiming(timingDrug?.formatted_duration, timingRoute),
       after: pickTiming(timingDrug?.formatted_aftereffects, timingRoute),
     },
+    plasticity: getPlasticity(key, locale),
     margin: data.margin,
     marginDanger: Boolean(data.marginDanger),
     dependence: data.dependence,

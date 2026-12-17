@@ -1,0 +1,127 @@
+{
+  "$comment": "What studies measured about neuroplasticity after a single dose. Only substances with direct evidence are listed. `window.openDays` is the last time point at which the change was still measured, `window.closedByDays` the first one at which it was gone (null = not tested or not found). Windows come from animals: never present them as human durations. Texts: i18n/content/{locale}/neuroplasticity.json, findings in the same order.",
+  "sources": {
+    "nardou2019": {
+      "author": "Nardou R, Lewis EM, Rothhaas R, et al.",
+      "title": "Oxytocin-dependent reopening of a social reward learning critical period with MDMA",
+      "publication": "Nature 569:116–120, 2019",
+      "url": "https://doi.org/10.1038/s41586-019-1075-9"
+    },
+    "nardou2023": {
+      "author": "Nardou R, Sawyer E, Song YJ, et al.",
+      "title": "Psychedelics reopen the social reward learning critical period",
+      "publication": "Nature 618:790–798, 2023",
+      "url": "https://doi.org/10.1038/s41586-023-06204-3"
+    },
+    "shao2021": {
+      "author": "Shao LX, Liao C, Gregg I, et al.",
+      "title": "Psilocybin induces rapid and persistent growth of dendritic spines in frontal cortex in vivo",
+      "publication": "Neuron 109(16):2535–2544, 2021",
+      "url": "https://doi.org/10.1016/j.neuron.2021.06.008"
+    },
+    "ly2018": {
+      "author": "Ly C, Greb AC, Cameron LP, et al.",
+      "title": "Psychedelics promote structural and functional neural plasticity",
+      "publication": "Cell Reports 23(11):3170–3182, 2018",
+      "url": "https://doi.org/10.1016/j.celrep.2018.05.022"
+    },
+    "modasava2019": {
+      "author": "Moda-Sava RN, Murdock MH, Parekh PK, et al.",
+      "title": "Sustained rescue of prefrontal circuit dysfunction by antidepressant-induced spine formation",
+      "publication": "Science 364(6436):eaat8078, 2019",
+      "url": "https://doi.org/10.1126/science.aat8078"
+    },
+    "holmes2022": {
+      "author": "Holmes SE, Finnema SJ, Naganawa M, et al.",
+      "title": "Imaging the effect of ketamine on synaptic density (SV2A) in the living brain",
+      "publication": "Molecular Psychiatry 27:2273–2281, 2022",
+      "url": "https://doi.org/10.1038/s41380-022-01465-2"
+    },
+    "siegel2024": {
+      "author": "Siegel JS, Subramanian S, Perry D, et al.",
+      "title": "Psilocybin desynchronizes the human brain",
+      "publication": "Nature 632:131–138, 2024",
+      "url": "https://doi.org/10.1038/s41586-024-07624-5"
+    },
+    "johansen2026": {
+      "author": "Johansen A, Plavén-Sigray P, Madsen MK, et al.",
+      "title": "Psilocybin's effect on human brain synaptic plasticity",
+      "publication": "Translational Psychiatry 16, 2026",
+      "url": "https://doi.org/10.1038/s41398-026-04285-y"
+    },
+    "hutten2021": {
+      "author": "Hutten NRPW, Mason NL, Dolder PC, et al.",
+      "title": "Low doses of LSD acutely increase BDNF blood plasma levels in healthy volunteers",
+      "publication": "ACS Pharmacology & Translational Science 4(2):461–466, 2021",
+      "url": "https://doi.org/10.1021/acsptsci.0c00099"
+    },
+    "jefferson2023": {
+      "author": "Jefferson SJ, Gregg I, Dibbs M, et al.",
+      "title": "5-MeO-DMT modifies innate behaviors and promotes structural neural plasticity in mice",
+      "publication": "Neuropsychopharmacology 48:1257–1266, 2023",
+      "url": "https://doi.org/10.1038/s41386-023-01572-w"
+    },
+    "delafuente2021": {
+      "author": "de la Fuente Revenga M, Zhu B, Guevara CA, et al.",
+      "title": "Prolonged epigenomic and synaptic plasticity alterations following single exposure to a psychedelic in mice",
+      "publication": "Cell Reports 37(3):109836, 2021",
+      "url": "https://doi.org/10.1016/j.celrep.2021.109836"
+    },
+    "calder2023": {
+      "author": "Calder AE, Hasler G",
+      "title": "Towards an understanding of psychedelic-induced neuroplasticity",
+      "publication": "Neuropsychopharmacology 48:104–112, 2023",
+      "url": "https://doi.org/10.1038/s41386-022-01389-z"
+    }
+  },
+  "reviewSource": "calder2023",
+  "substances": {
+    "ketamine": {
+      "window": { "species": "mouse", "openDays": 2, "closedByDays": 7, "source": "nardou2023" },
+      "findings": [
+        { "species": "mouse", "source": "nardou2023" },
+        { "species": "mouse", "source": "modasava2019" },
+        { "species": "human", "source": "holmes2022" }
+      ]
+    },
+    "mushrooms": {
+      "window": { "species": "mouse", "openDays": 14, "closedByDays": 21, "source": "nardou2023" },
+      "findings": [
+        { "species": "mouse", "source": "nardou2023" },
+        { "species": "mouse", "source": "shao2021" },
+        { "species": "human", "source": "siegel2024" },
+        { "species": "human", "source": "johansen2026" }
+      ]
+    },
+    "lsd": {
+      "window": { "species": "mouse", "openDays": 21, "closedByDays": 28, "source": "nardou2023" },
+      "findings": [
+        { "species": "mouse", "source": "nardou2023" },
+        { "species": "ratCells", "source": "ly2018" },
+        { "species": "human", "source": "hutten2021" }
+      ]
+    },
+    "mdma": {
+      "window": { "species": "mouse", "openDays": 14, "closedByDays": 21, "source": "nardou2023" },
+      "findings": [
+        { "species": "mouse", "source": "nardou2023" },
+        { "species": "mouse", "source": "nardou2019" }
+      ]
+    },
+    "dmt": {
+      "window": { "species": "rat", "openDays": 1, "closedByDays": null, "source": "ly2018" },
+      "findings": [{ "species": "rat", "source": "ly2018" }]
+    },
+    "dox": {
+      "window": { "species": "mouse", "openDays": 7, "closedByDays": null, "source": "delafuente2021" },
+      "findings": [
+        { "species": "mouse", "source": "delafuente2021" },
+        { "species": "mouse", "source": "delafuente2021" }
+      ]
+    },
+    "5-meo-xxt": {
+      "window": null,
+      "findings": [{ "species": "mouse", "source": "jefferson2023" }]
+    }
+  }
+}

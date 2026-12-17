@@ -41,6 +41,7 @@ const DETAIL_SEGMENTS = new Set([
 	"doses",
 	"ld50",
 	"spacing",
+	"timeline",
 	"effects",
 	"combinations",
 	"dependence",

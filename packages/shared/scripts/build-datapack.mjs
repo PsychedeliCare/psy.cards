@@ -676,6 +676,7 @@ function buildLocaleBundle(locale) {
       ...readSharedJsonIfExists(`i18n/extensions/${locale}/harm-reduction.json`, {}),
     },
     subjectiveEffects: readSharedJsonIfExists(`i18n/content/${locale}/subjective-effects.json`, {}),
+    neuroplasticity: readSharedJsonIfExists(`i18n/content/${locale}/neuroplasticity.json`, {}),
   };
 }
 
@@ -804,7 +805,28 @@ function effectSlug(label) {
     .replace(/^-+|-+$/g, "");
 }
 
-function buildCards({ localeBundle, enBundle, columns, matrix, drugs, hr, substancesData, subjectiveEffectsMeta, effectIcon, iconSet, extensions }) {
+/** Mirrors the web's data/neuroplasticity.ts (getPlasticity). */
+function buildPlasticity(key, data, localeBundle, enBundle) {
+  const entry = data.substances[key];
+  if (!entry) return null;
+  const source = (id) => {
+    if (!data.sources[id]) throw new Error(`Unknown neuroplasticity source "${id}"`);
+    return { id, ...data.sources[id] };
+  };
+  const texts = localeBundle.neuroplasticity[key];
+  const fallback = enBundle.neuroplasticity[key];
+  return {
+    window: entry.window && { ...entry.window, source: source(entry.window.source) },
+    findings: entry.findings.map((finding, index) => ({
+      species: finding.species,
+      text: texts?.[index] ?? fallback?.[index] ?? "",
+      source: source(finding.source),
+    })),
+    review: source(data.reviewSource),
+  };
+}
+
+function buildCards({ localeBundle, enBundle, columns, matrix, drugs, hr, substancesData, subjectiveEffectsMeta, neuroplasticity, effectIcon, iconSet, extensions }) {
   const { t } = localeBundle;
   const en = enBundle.harmReduction;
   const local = localeBundle.locale === "en" ? {} : localeBundle.harmReduction;
@@ -913,6 +935,7 @@ function buildCards({ localeBundle, enBundle, columns, matrix, drugs, hr, substa
         duration: pickTiming(timingDrug?.formatted_duration, timingRoute),
         after: pickTiming(timingDrug?.formatted_aftereffects, timingRoute),
       },
+      plasticity: buildPlasticity(key, neuroplasticity, localeBundle, enBundle),
       margin: data.margin ?? null,
       marginDanger: Boolean(data.marginDanger),
       dependence: data.dependence,
@@ -1106,6 +1129,7 @@ function main() {
   const baseSubstancesData = readSharedJson("data/substances.json");
   const baseHr = readSharedJson("data/harm-reduction.json");
   const subjectiveEffectsMeta = readSharedJsonIfExists("data/subjective-effects.json", {});
+  const neuroplasticity = readSharedJson("data/neuroplasticity.json");
   const extensions = loadExtensions();
 
   const drugs = { ...baseDrugs };
@@ -1176,7 +1200,7 @@ function main() {
       )
     );
     const { matrix, pairs, legend } = buildCombos(columns, combos, localeBundle, comboDefs, combogen, extensions);
-    const cards = buildCards({ localeBundle, enBundle, columns, matrix, drugs, hr, substancesData, subjectiveEffectsMeta, effectIcon, iconSet, extensions });
+    const cards = buildCards({ localeBundle, enBundle, columns, matrix, drugs, hr, substancesData, subjectiveEffectsMeta, neuroplasticity, effectIcon, iconSet, extensions });
     const labelOf = Object.fromEntries(columns.map((column) => [column.key, column.label]));
 
     const files = {

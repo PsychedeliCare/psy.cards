@@ -12,6 +12,7 @@
 import { Icon } from "@twodft/astro-icon/components";
 import DoseScale from "./DoseScale.astro";
 import MarginChart from "./MarginChart.astro";
+import TimelinePopover from "./TimelinePopover.astro";
 import SubstanceComboTable from "../SubstanceComboTable.astro";
 import SmilesCitation from "../SmilesCitation.astro";
 import CardContribute from "../CardContribute.astro";
@@ -460,6 +461,9 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
     </footer>
   </div>
 )}
+
+<!-- Effects over time, against the clock and daylight -->
+<TimelinePopover data={data} locale={locale} uid={uid} displayName={displayName} />
 
 <!-- Extended effects (PsychonautWiki subjective experiences) -->
 {pwEffects.length > 0 && (

@@ -2,6 +2,7 @@
 import { Icon } from "@twodft/astro-icon/components";
 import { getPrintCardData } from "../../lib/print-card";
 import { buildEffectCurve } from "../../lib/effect-curve";
+import { unitLabel } from "../../lib/format-timing";
 import { getRouteLabel, type DoseChart } from "../../lib/dose-chart";
 import { estimateTextEm, spreadLabels } from "../../lib/label-layout";
 import type { Locale } from "../../i18n/locales";
@@ -70,11 +71,11 @@ const phaseLabels = curve
 
 const timingParts = [
   card.timing.onset &&
-    `${t(locale, ui, "card.onset")} ${card.timing.onset.value} ${card.timing.onset.unit === "minutes" ? "min" : "h"}`,
+    `${t(locale, ui, "card.onset")} ${card.timing.onset.value} ${unitLabel(card.timing.onset.unit)}`,
   card.timing.duration &&
-    `${t(locale, ui, "card.duration")} ${card.timing.duration.value} ${card.timing.duration.unit === "minutes" ? "min" : "h"}`,
+    `${t(locale, ui, "card.duration")} ${card.timing.duration.value} ${unitLabel(card.timing.duration.unit)}`,
   card.timing.after &&
-    `${t(locale, ui, "card.afterEffects")} ${card.timing.after.value} ${card.timing.after.unit === "minutes" ? "min" : "h"}`,
+    `${t(locale, ui, "card.afterEffects")} ${card.timing.after.value} ${unitLabel(card.timing.after.unit)}`,
 ].filter((item): item is string => Boolean(item));
 const timingSummary = timingParts
   .map((item) => item.replaceAll(" ", "\u00a0"))

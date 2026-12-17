@@ -1019,36 +1019,45 @@
   margin-left: 0.4em;
 }
 
-.psy-curve__labels {
-  position: relative;
-  height: 1.05em;
+/* The figures that matter most, in the colour of their bars. */
+.psy-curve__stats {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5em;
+  margin: 0.15em 0 0;
 }
 
-.psy-curve__phase {
-  position: absolute;
-  top: 0;
-  left: var(--x);
-  font-size: 0.6em;
-  line-height: 1.7;
-  white-space: nowrap;
-  transform: translateX(-50%);
+.psy-curve__stat {
+  min-width: 0;
 }
 
-.psy-curve__phase {
+.psy-curve__stat dt {
   color: var(--hue, var(--color-fg));
-  font-weight: 800;
-}
-
-.psy-curve__phase.is-after,
-.psy-curve__phase.is-comedown {
-  color: var(--color-fg-mute);
-}
-
-.psy-curve__summary {
-  margin: 0.1em 0 0;
-  color: var(--color-fg-mute);
   font-size: 0.6em;
-  line-height: 1.35;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.psy-curve__stat.is-total dt {
+  color: var(--color-fg-mute);
+}
+
+.psy-curve__stat dd {
+  margin: 0;
+  font-size: 0.62em;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.psy-curve__stat strong {
+  font-size: 1.75em;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.psy-curve__stat dd span {
+  color: var(--color-fg-mute);
 }
 
 .psy-caution {
@@ -2457,17 +2466,12 @@
     gap: 0.14em;
   }
 
-  .psy-face--front .psy-curve__labels {
-    height: 1.2em;
-  }
-
-  .psy-face--front .psy-curve__phase {
+  .psy-face--front .psy-curve__stat dt {
     font-size: 0.68em;
   }
 
-  .psy-face--front .psy-curve__summary {
+  .psy-face--front .psy-curve__stat dd {
     font-size: 0.7em;
-    line-height: 1.42;
   }
 }
 
@@ -2521,6 +2525,491 @@
       visibility: visible;
       transition: none;
     }
+  }
+}
+
+/* ---------- Expanded timeline ----------
+   An A6 card too, turned on its side when the screen is wide enough. */
+
+.psy-popover--timeline {
+  --pop-h: calc(100dvh - 3.2em);
+}
+
+/* The chart takes whatever height the timings and studies leave free. */
+.psy-time {
+  --plot-ink: #fff;
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  gap: 0.3em;
+}
+
+.psy-time__plot {
+  position: relative;
+  display: flex;
+  flex: 1 0 12em;
+  flex-direction: column;
+  max-height: 32em;
+  overflow: hidden;
+  color: var(--plot-ink);
+  border-radius: 0.8em;
+  isolation: isolate;
+}
+
+/* Until the sky is known: a plain night. */
+.psy-time__sky {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgb(24 28 66);
+}
+
+.psy-time__sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(0 0 0 / 0.16), transparent 45%, rgb(0 0 0 / 0.2));
+}
+
+.psy-time__sun {
+  position: relative;
+  flex: none;
+  height: 1.9em;
+}
+
+.psy-time__event {
+  position: absolute;
+  bottom: 0;
+  left: var(--x);
+  display: flex;
+  align-items: center;
+  gap: 0.2em;
+  padding: 0 0.6em;
+  font-size: 0.72em;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  white-space: nowrap;
+  transform: translateX(var(--shift));
+}
+
+.psy-time__event svg {
+  width: 1.35em;
+  height: 1.35em;
+}
+
+.psy-time__phases {
+  position: relative;
+  flex: none;
+  height: 1.5em;
+}
+
+.psy-time__phases span {
+  position: absolute;
+  bottom: 0;
+  left: var(--x);
+  font-size: 0.68em;
+  font-weight: 800;
+  line-height: 1.7;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.psy-time__phases i {
+  position: absolute;
+  top: 1.65em;
+  left: var(--x);
+  width: 1px;
+  height: 32em;
+  background: rgb(255 255 255 / 0.34);
+}
+
+.psy-time__bars {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  min-height: 0;
+  padding: 0.45em 0 0.5em;
+}
+
+/* Bars fill their share of the width exactly, so they line up with the clock. */
+.psy-time__bars span {
+  flex: 1 1 0;
+  height: calc(var(--h) * 100%);
+  border-right: 0.11em solid transparent;
+  border-left: 0.11em solid transparent;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.94) padding-box;
+}
+
+.psy-time__bars .is-onset {
+  background-color: rgb(255 255 255 / 0.72);
+}
+
+.psy-time__bars .is-comedown {
+  background-color: rgb(255 255 255 / 0.64);
+}
+
+.psy-time__bars .is-after {
+  background-color: rgb(255 255 255 / 0.4);
+}
+
+.psy-time__now {
+  position: absolute;
+  inset: 0 auto 0 var(--x);
+  width: 2px;
+  background: var(--color-caution);
+}
+
+.psy-time__now[hidden] {
+  display: none;
+}
+
+.psy-time__now span {
+  position: absolute;
+  bottom: 0.5em;
+  left: 0;
+  padding: 0.15em 0.6em;
+  color: #16130a;
+  font-size: 0.64em;
+  font-weight: 800;
+  line-height: 1.4;
+  white-space: nowrap;
+  background: var(--color-caution);
+  border-radius: 999px;
+  transform: translateX(var(--shift));
+}
+
+.psy-time__axis {
+  position: relative;
+  height: 1.5em;
+  overflow: hidden;
+  font-size: 0.74em;
+}
+
+.psy-time__axis span {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  padding-top: 0.35em;
+  color: var(--card-mute);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.psy-time__axis span::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 0.3em;
+  background: currentColor;
+}
+
+.psy-time__axis span[data-midnight] {
+  color: var(--color-fg);
+  font-weight: 800;
+}
+
+.psy-time__controls {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.35em 0.7em;
+}
+
+.psy-time__controls[hidden] {
+  display: none;
+}
+
+.psy-time__taken {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  font-size: 0.84em;
+  font-weight: 750;
+}
+
+.psy-time__taken input {
+  min-height: 2.3em;
+  padding: 0 0.55em;
+  color: var(--color-fg);
+  font: inherit;
+  /* iOS zooms into smaller fields. */
+  font-size: max(16px, 1.1em);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color-scheme: dark;
+  background: var(--tile);
+  border: 1px solid color-mix(in oklab, var(--color-fg) 22%, transparent);
+  border-radius: 0.55em;
+}
+
+html[data-color-scheme="light"] .psy-time__taken input {
+  color-scheme: light;
+}
+
+.psy-time__shift {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  width: 100%;
+  min-height: 1.8em;
+  margin: 0;
+  accent-color: var(--hue, var(--color-fg));
+  cursor: ew-resize;
+}
+
+.psy-time__relative {
+  color: var(--card-mute);
+  font-size: 0.78em;
+  font-variant-numeric: tabular-nums;
+}
+
+.psy-time__reset {
+  min-height: 2.5em;
+  padding: 0 0.95em;
+  color: var(--color-fg);
+  font-size: 0.78em;
+  font-weight: 750;
+  background: var(--tile);
+  border: 1px solid var(--tile-edge);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+/* Already "now": keep its place, so the slider doesn't change length. */
+.psy-time__reset:disabled {
+  visibility: hidden;
+}
+
+.psy-time :is(input, button):focus-visible {
+  outline: 2px solid var(--color-safe);
+  outline-offset: 2px;
+}
+
+.psy-time__steps {
+  display: grid;
+  flex: none;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45em;
+  margin: 0;
+}
+
+.psy-time__step {
+  min-width: 0;
+  padding: 0.5em 0.7em 0.55em;
+  border: 1px solid var(--tile-edge);
+  border-radius: 0.8em;
+  background: var(--tile);
+}
+
+.psy-time__step.is-total {
+  grid-column: 1 / -1;
+  border-color: color-mix(in oklab, var(--hue, var(--color-fg)) 45%, transparent);
+}
+
+.psy-time__step dt {
+  color: var(--hue, var(--color-fg));
+  font-size: 0.74em;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.psy-time__step:is(.is-total, .is-after) dt {
+  color: var(--card-mute);
+}
+
+.psy-time__step dd {
+  margin: 0;
+}
+
+.psy-time__value {
+  font-size: 0.84em;
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.psy-time__value strong {
+  font-size: 1.85em;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.psy-time__value span {
+  color: var(--card-mute);
+}
+
+.psy-time__clock {
+  min-height: 1.35em;
+  color: var(--ink-soft);
+  font-size: 0.78em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+}
+
+.psy-time__notes {
+  flex: none;
+}
+
+.psy-time__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* ---------- Neuroplasticity studies ---------- */
+
+.psy-plastic {
+  flex: none;
+  gap: 0.75em;
+}
+
+.psy-plastic .psy-popover__subhead {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+}
+
+.psy-plastic .psy-popover__subhead svg {
+  width: 1.35em;
+  height: 1.35em;
+  color: var(--hue, var(--color-fg-mute));
+}
+
+.psy-plastic__summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+}
+
+.psy-popover .psy-plastic__lead {
+  color: var(--color-fg);
+  font-size: 1em;
+  font-weight: 750;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.psy-plastic__track {
+  position: relative;
+  height: 0.75em;
+  overflow: hidden;
+  background: color-mix(in oklab, var(--color-fg) 10%, transparent);
+  border-radius: 999px;
+}
+
+/* Solid while measured open, fading out towards the first test that found it closed. */
+.psy-plastic__track span {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--hue, var(--color-fg)) var(--open), transparent var(--closed));
+}
+
+/* Nobody looked any later: striped, rather than a fade that suggests an end. */
+.psy-plastic__scale.is-untested .psy-plastic__track span {
+  background:
+    linear-gradient(90deg, var(--hue, var(--color-fg)) var(--open), transparent var(--open)),
+    repeating-linear-gradient(
+      -45deg,
+      color-mix(in oklab, var(--color-fg) 20%, transparent) 0 0.2em,
+      transparent 0.2em 0.5em
+    );
+}
+
+.psy-plastic__ticks {
+  position: relative;
+  height: 1.35em;
+  color: var(--card-mute);
+}
+
+.psy-plastic__ticks span {
+  position: absolute;
+  top: 0.35em;
+  left: var(--x);
+  font-size: 0.66em;
+  line-height: 1.3;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.psy-plastic__ticks span:last-child {
+  transform: translateX(-100%);
+}
+
+.psy-plastic__findings {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.psy-plastic__findings li {
+  display: grid;
+  gap: 0.15em;
+}
+
+.psy-plastic__species {
+  color: var(--card-mute);
+  font-size: 0.7em;
+  font-weight: 800;
+}
+
+.psy-plastic__species.is-human {
+  color: var(--hue, var(--color-fg));
+}
+
+.psy-plastic a {
+  color: inherit;
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--color-fg) 35%, transparent);
+  text-underline-offset: 2px;
+}
+
+.psy-plastic a:hover {
+  text-decoration-color: currentColor;
+}
+
+@media (min-width: 48rem) and (min-height: 34rem) {
+  .psy-popover--timeline {
+    --pop-w: min(66rem, calc(100vw - 48px), calc((100dvh - 32px) * 148 / 105));
+    --pop-h: calc(var(--pop-w) * 105 / 148);
+    font-size: max(13px, calc(var(--pop-w) / 66));
+  }
+
+  .psy-time__controls {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+  }
+
+  .psy-time__shift {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .psy-time__steps {
+    grid-template-columns: none;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+  }
+
+  .psy-time__step.is-total {
+    grid-column: auto;
+  }
+
+  .psy-plastic {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.6em;
+    padding: 0.8em 0.95em;
   }
 }
 

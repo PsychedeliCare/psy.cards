@@ -174,6 +174,39 @@
     "heavy": "Sehr stark",
     "dangerous": "Gefährlich"
   },
+  "timeline": {
+    "open": "Zeitverlauf öffnen",
+    "total": "gesamt",
+    "takenAt": "Eingenommen um",
+    "now": "Jetzt",
+    "shift": "Einnahmezeit verschieben",
+    "chartLabel": "Stärke der Wirkung im Zeitverlauf, mit Tageslicht",
+    "onsetClock": "ab {from}–{to}",
+    "spanClock": "≈ {from}–{to}",
+    "totalClock": "vorbei {from}–{to}",
+    "afterClock": "längstens bis {to}",
+    "sunrise": "Sonnenaufgang",
+    "sunset": "Sonnenuntergang",
+    "daylight": "Tageslicht für {place}, aus deiner Zeitzone geschätzt.",
+    "privacy": "Deine Zeitangabe wird weder gespeichert noch gesendet.",
+    "estimate": "Typische Werte: Dosis, Konsumform, Essen und dein Körper verschieben sie. Peak und Abklingen (≈) sind unsere Schätzung anhand der Kurve.",
+    "plasticity": "Neuroplastizität",
+    "plasticityWindow": "Lernfenster bei {species} nach {open} noch offen, nach {closed} geschlossen",
+    "plasticityMeasured": "Veränderungen bei {species} nach {open} noch messbar, Ende nicht getestet",
+    "plasticityOpenEnded": "Lang anhaltende Veränderungen bei {species}, Ende unbekannt",
+    "plasticityCaveat": "Niemand weiß, ob es dieses Fenster beim Menschen gibt und wie lange es dauert. Ein formbareres Gehirn kann schlechte Muster ebenso lernen wie gute: Plane Ruhe und gute Gesellschaft ein, und sieh es nicht als Grund zum Nachlegen.",
+    "plasticityReview": "Übersicht",
+    "species": {
+      "mouse": "Mäuse",
+      "rat": "Ratten",
+      "ratCells": "Rattenneuronen",
+      "human": "Menschen"
+    },
+    "speciesInline": {
+      "mouse": "Mäusen",
+      "rat": "Ratten"
+    }
+  },
   "timingChart": {
     "startTime": "Startzeit",
     "timezone": "Zeitzone",
