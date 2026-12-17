@@ -44,7 +44,7 @@ const eyeOffPath =
         >
           <span class="category-heading">{t(locale, ui, "categoryNav.settings")}</span>
           <svg class="chevron-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M7 10l5 5 5-5"></path>
+            <path d="M7 9.5l5 5 5-5"></path>
           </svg>
         </button>
       </div>
@@ -202,6 +202,7 @@ const eyeOffPath =
     align-items: center;
     justify-content: space-between;
     gap: 6px;
+    min-height: 18px;
     margin-bottom: 8px;
   }
 
@@ -217,7 +218,7 @@ const eyeOffPath =
   }
 
   .category-toggle {
-    margin: 0;
+    margin: -6px;
     padding: 6px;
     border: 0;
     background: transparent;
@@ -256,7 +257,12 @@ const eyeOffPath =
     display: inline-block;
   }
 
-  .category-toggle:focus-visible,
+  .category-toggle:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 0;
+    border-radius: 2px;
+  }
+
   .settings-toggle input:focus-visible ~ .eye-icon {
     outline: 2px solid #fff;
     outline-offset: 2px;
@@ -344,11 +350,11 @@ const eyeOffPath =
   }
 
   .chevron-icon {
-    width: 16px;
-    height: 16px;
+    width: 18px;
+    height: 18px;
     fill: none;
     stroke: currentColor;
-    stroke-width: 2.5;
+    stroke-width: 2.25;
     stroke-linecap: round;
     stroke-linejoin: round;
     flex-shrink: 0;
@@ -369,9 +375,12 @@ const eyeOffPath =
 
   .category-nav.is-collapsed .category-card {
     min-height: auto;
+    display: flex;
+    align-items: center;
   }
 
   .category-nav.is-collapsed .category-header {
+    width: 100%;
     margin-bottom: 0;
   }
 
@@ -464,11 +473,16 @@ const eyeOffPath =
       scroll-snap-align: start;
     }
 
+    .category-header {
+      min-height: 22px;
+    }
+
     .category-heading {
       font-size: 15px;
     }
 
-    .eye-icon {
+    .eye-icon,
+    .chevron-icon {
       width: 22px;
       height: 22px;
     }
