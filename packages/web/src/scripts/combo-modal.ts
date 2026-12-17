@@ -38,6 +38,7 @@ let navigationToken = 0;
 let closing = false;
 let backgroundElements: HTMLElement[] = [];
 let surfaceUrl = "";
+let keepHash = false;
 
 function configureLocaleRoutes(): void {
   const pageI18n = getPageI18n();
@@ -50,6 +51,7 @@ function configureLocaleRoutes(): void {
 
 function ensureRoutesConfigured(options: ComboModalOptions = {}): void {
   configureLocaleRoutes();
+  if (options.keepHash !== undefined) keepHash = options.keepHash;
   if (!initialised || options.rootRoute) {
     rootRoute = normalizeRootRoute(
       options.rootRoute ?? getPageI18n()?.comboRoute ?? DEFAULT_ROOT_ROUTE
@@ -62,6 +64,8 @@ function ensureRoutesConfigured(options: ComboModalOptions = {}): void {
 
 type ComboModalOptions = {
   rootRoute?: string;
+  /** Keep the page's `#fragment` (the open slide of a guide) in card URLs. */
+  keepHash?: boolean;
 };
 
 type ModalTarget =
@@ -72,6 +76,12 @@ type ModalTarget =
     }
   | {
       kind: "combo";
+      slug: string;
+      url: string;
+    }
+  | {
+      /** A card that ships with the page, in `<template data-inline-card-template>`. */
+      kind: "inline";
       slug: string;
       url: string;
     };
@@ -131,8 +141,27 @@ function loadPageInstead(url: string): void {
   window.location.assign(target.href);
 }
 
+function currentHash(): string {
+  return keepHash ? window.location.hash : "";
+}
+
 function comboUrl(slug: string): string {
-  return `${rootRoute}?combo=${encodeURIComponent(slug)}`;
+  return `${rootRoute}?combo=${encodeURIComponent(slug)}${currentHash()}`;
+}
+
+function getInlineTemplate(slug: string): HTMLTemplateElement | null {
+  return document.querySelector<HTMLTemplateElement>(
+    `template[data-inline-card-template="${CSS.escape(slug)}"]`
+  );
+}
+
+function getInlineTargetFromSlug(slug: string): ModalTarget | null {
+  if (!isSafeSlug(slug) || !getInlineTemplate(slug)) return null;
+  return {
+    kind: "inline",
+    slug,
+    url: `${rootRoute}?card=${encodeURIComponent(slug)}${currentHash()}`,
+  };
 }
 
 function getSubstanceSlugFromPath(pathname: string): string | null {
@@ -213,6 +242,8 @@ function getInitialModalTarget(): ModalTarget | null {
   if (path === rootRoute && combo) {
     return getComboTargetFromSlug(combo);
   }
+  const card = url.searchParams.get("card");
+  if (path === rootRoute && card) return getInlineTargetFromSlug(card);
 
   const slug = getSubstanceSlugFromPath(path);
   if (!slug) return null;
@@ -240,6 +271,9 @@ function getModalTargetFromHref(href: string): ModalTarget | null {
 }
 
 function getModalTargetFromAnchor(anchor: HTMLAnchorElement): ModalTarget | null {
+  const inlineSlug = anchor.dataset.inlineCard;
+  if (inlineSlug) return getInlineTargetFromSlug(inlineSlug);
+
   const comboSlug = anchor.dataset.combo;
   if (comboSlug) return getComboTargetFromSlug(comboSlug);
 
@@ -542,6 +576,10 @@ async function fetchModalContent(target: ModalTarget): Promise<Node | null> {
   if (target.kind === "substance") {
     return fetchSubstanceCardFragment(target.slug);
   }
+  if (target.kind === "inline") {
+    const template = getInlineTemplate(target.slug);
+    return template ? document.importNode(template.content, true) : null;
+  }
 
   const data = await fetchComboData(target.slug);
   return data ? renderComboCard(data) : null;
@@ -636,8 +674,8 @@ async function navigateToModal(target: ModalTarget, push: boolean, origin?: HTML
   const token = ++navigationToken;
   const wasOpen = root.getAttribute("data-open") === "true";
   if (!wasOpen) {
-    if (push) surfaceUrl = window.location.pathname + window.location.search;
-    else if (!surfaceUrl) surfaceUrl = rootRoute;
+    if (push) surfaceUrl = window.location.pathname + window.location.search + currentHash();
+    else if (!surfaceUrl) surfaceUrl = rootRoute + currentHash();
     returnFocus = origin ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
     modalOrigin = origin?.closest("[data-list-card]") ?? origin ?? returnFocus;
   }
@@ -717,7 +755,8 @@ function handleClose(): void {
   const currentUrl = new URL(window.location.href);
   const currentPath = normalizePathname(currentUrl.pathname);
   const hasModalUrl =
-    (currentPath === rootRoute && currentUrl.searchParams.has("combo")) ||
+    (currentPath === rootRoute &&
+      (currentUrl.searchParams.has("combo") || currentUrl.searchParams.has("card"))) ||
     (currentPath !== rootRoute && currentPath !== "/");
   if (hasModalUrl) {
     if (history.state && history.state.psyModalPushed) {
@@ -728,6 +767,16 @@ function handleClose(): void {
   }
 }
 
+/** Closes the open card; resolves once the page's own URL is back. */
+export function closeComboModal(): Promise<void> {
+  const willGoBack = Boolean(history.state?.psyModalPushed);
+  return new Promise((resolve) => {
+    if (willGoBack) window.addEventListener("popstate", () => resolve(), { once: true });
+    handleClose();
+    if (!willGoBack) resolve();
+  });
+}
+
 function handleDelegatedClick(event: MouseEvent): void {
   if (event.defaultPrevented) return;
   if (event.button !== 0) return;
@@ -736,7 +785,7 @@ function handleDelegatedClick(event: MouseEvent): void {
   const eventTarget = event.target as Element | null;
   if (!eventTarget) return;
   const anchor = eventTarget.closest<HTMLAnchorElement>(
-    "a[data-substance], a[data-combo]"
+    "a[data-substance], a[data-combo], a[data-inline-card]"
   );
   if (!anchor) return;
 

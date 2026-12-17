@@ -1,0 +1,35 @@
+---
+/** A molecule as plain SVG. Inside an active slide its bonds draw themselves. */
+import { drawMolecule } from "../../lib/molecule-svg";
+
+interface Props {
+  id: string;
+  class?: string;
+  omitBonds?: number[];
+  viewBox?: string;
+}
+
+const { id, class: className, omitBonds, viewBox } = Astro.props;
+const drawing = drawMolecule(id, omitBonds);
+---
+
+<svg class:list={["gd-mol", className]} viewBox={viewBox ?? drawing.viewBox} aria-hidden="true" focusable="false">
+  <g class="gd-mol__bonds">
+    {drawing.bonds.map((d, i) => <path d={d} pathLength="1" style={`--i:${i}`} />)}
+  </g>
+  <g class="gd-mol__atoms">
+    {
+      drawing.labels.map((label) => (
+        <g class={`gd-mol__atom gd-mol__atom--${label.element.toLowerCase()}`}>
+          <text x={label.x} y={label.y} text-anchor={label.anchor} dominant-baseline="central">
+            {label.parts.map((part) => (part.sub ? <tspan font-size="10" dy="4">{part.text}</tspan> : <tspan>{part.text}</tspan>))}
+          </text>
+          {(label.hydrogenAbove || label.hydrogenBelow) && (
+            <text x={label.x} y={label.y + (label.hydrogenAbove ? -14 : 14)} text-anchor="middle" dominant-baseline="central">H</text>
+          )}
+        </g>
+      ))
+    }
+  </g>
+  <slot />
+</svg>

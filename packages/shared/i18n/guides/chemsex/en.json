@@ -1,0 +1,283 @@
+{
+  "meta": {
+    "title": "Chemsex: substances, effects and interactions",
+    "description": "Interactive presentation by Uli Mühlan, University Psychiatric Clinics Basel."
+  },
+  "ui": {
+    "next": "Next",
+    "previous": "Back",
+    "overview": "Overview",
+    "fullscreen": "Full screen",
+    "slide": "Slide {n} of {total}",
+    "slideShort": "Slide {n}",
+    "sources": "Sources",
+    "language": "Language",
+    "close": "Close",
+    "home": "Go to psy.cards",
+    "hint": "Use the arrow keys to move. Coloured names open a card."
+  },
+  "card": {
+    "alsoKnownAs": "Also known as",
+    "effects": "Effects",
+    "risks": "Risks",
+    "onset": "Onset",
+    "duration": "Duration",
+    "minutes": "min",
+    "hours": "h",
+    "halfLife": "Half-life",
+    "timingSource": "Times: TripSit database, approximate values from user reports.",
+    "related": "Related",
+    "citedOn": "In this talk",
+    "readOriginal": "Open the original",
+    "authors": "Authors",
+    "publisher": "Published by",
+    "paperKinds": { "review": "Review", "study": "Study", "guideline": "Guideline", "label": "Prescribing information", "database": "Database", "report": "Report" },
+    "affiliation": "Institution",
+    "affiliationThen": "Institution as published",
+    "papers": "Papers in this talk",
+    "speaker": "Speaker",
+    "author": "Research",
+    "orcid": "ORCID profile",
+    "pairSource": "Assessment from this talk. The pair is not in the TripSit chart.",
+    "why": "What happens",
+    "routes": { "Oral": "swallowed", "Insufflated": "snorted", "Smoked": "smoked", "Intravenous": "injected" }
+  },
+  "groups": { "vascular": "Acts on blood vessels", "medication": "Medication" },
+  "slides": {
+    "cover": {
+      "title": "Chemsex",
+      "kicker": "Addiction medicine and harm reduction",
+      "sub": "Substances, effects and interactions",
+      "lead": "Understanding risks and offering competent support",
+      "start": "Start the presentation",
+      "partners": "Organisations involved"
+    },
+    "what": {
+      "title": "What is chemsex?",
+      "sub": "An introduction to sexualised substance use",
+      "parts": ["Substance", "Sexuality", "Context"],
+      "meaning": {
+        "title": "What does it mean?",
+        "items": ["Deliberate use of psychoactive substances before or during sex.", "Often to intensify or prolong sexual experiences."]
+      },
+      "framing": {
+        "title": "Putting it in context",
+        "items": ["Mostly researched among men who have sex with men (MSM).", "Chemsex alone does not mean someone has a substance use disorder."]
+      },
+      "callout": "A separate chemsex diagnosis for ICD-12 is a [research proposal](paper-7), not an established diagnosis."
+    },
+    "why": {
+      "title": "Why do people practise chemsex?",
+      "sub": "Motives and psychosocial functions",
+      "body": { "title": "Physical", "items": ["More desire and stamina", "More intense sensations"] },
+      "mind": { "title": "Psychological", "items": ["Less shame, anxiety and inhibition", "Coping with difficult feelings"] },
+      "social": { "title": "Social", "items": ["Closeness and connection", "Belonging, coping with minority stress"] },
+      "callout": "Ask about each person's motives and talk together about the changes they want."
+    },
+    "survey": {
+      "title": "Sexual desire and emotional intimacy",
+      "sub": "Self-reported changes under the influence of substances (Global Drug Survey 2013)",
+      "less": "Less",
+      "more": "More",
+      "intimacy": "Emotional intimacy",
+      "desire": "Sexual desire",
+      "sort": "Sort",
+      "sortAlpha": "As in the talk",
+      "labels": { "alcohol": "Ethanol (alcohol)", "cannabis": "Cannabis", "cocaine": "Cocaine", "ghb-gbl": "GHB/GBL", "ketamine": "Ketamine", "mdma": "MDMA", "4-mmc": "Mephedrone (4-MMC)", "methamphetamine": "Methamphetamine", "poppers": "Poppers", "sildenafil": "Sildenafil (Viagra)" },
+      "note": "Rated from −10 (strong decrease) through 0 (no change) to +10 (strong increase). The chart shows −2 to +10. Weighted by number of responses, supplementary table S3.",
+      "callout": "Self-reports with very different numbers of responses. They do not prove a causal effect or that use is safe."
+    },
+    "classes": {
+      "title": "Which substances are involved?",
+      "sub": "Classic chemsex substances: methamphetamine, mephedrone and GHB/GBL",
+      "stimulants": { "title": "Stimulants", "effect": "Drive, wakefulness, sometimes closeness" },
+      "depressants": { "title": "Depressants", "effect": "Relaxation, reduced consciousness" },
+      "dissociatives": { "title": "Dissociatives", "effect": "Altered perception of the body" },
+      "vascular": { "title": "Substances acting on blood vessels", "effect": "Widening of blood vessels" },
+      "cathinones": "Cathinones",
+      "pde5": "PDE5 inhibitors",
+      "classic": "Classic",
+      "callout": "Patterns of use differ by region. Opioids are not among the classic chemsex substances."
+    },
+    "meth": {
+      "title": "Methamphetamine",
+      "sub": "Crystal meth, Tina (C₁₀H₁₅N)",
+      "effects": { "title": "Effects", "items": ["Increased release of dopamine and noradrenaline", "Euphoria, increased drive and sexual disinhibition", "Long duration, less fatigue"] },
+      "risks": { "title": "Risks", "items": ["Narrowed blood vessels, irregular heartbeat, overheating", "Erectile problems despite increased desire", "Strong craving, lack of sleep, dependence and psychosis"] }
+    },
+    "cathinones": {
+      "title": "Synthetic cathinones",
+      "sub": "2-MMC, 3-MMC (metaphedrone) and 4-MMC (mephedrone)",
+      "toggle": "Position of the methyl group",
+      "effects": { "title": "Effects", "items": ["Act on dopamine, noradrenaline and serotonin", "Depending on the substance, more drive, euphoria and closeness", "Sexual stimulation and disinhibition"] },
+      "risks": { "title": "Risks", "items": ["Strong craving and repeated redosing", "Overheating, cardiovascular problems and mental health crises", "Serotonergic overload when mixed. There is little data on [2-MMC](2-mmc)."] }
+    },
+    "pyrovalerones": {
+      "title": "“Monkey dust” and “flakka”",
+      "sub": "Highly potent synthetic cathinones from the pyrrolidinophenone group",
+      "ratio": "α-PVP, α-PHP and MDPHP: about ten times more potent than [cocaine](cocaine) at inhibiting dopamine and noradrenaline transporters.",
+      "ratioNote": "Laboratory finding (DAT/NET), not a direct comparison of dose or effect in humans.",
+      "effects": { "title": "Effects and sexual context", "items": ["Strong stimulation, euphoria and increased drive", "Sometimes increased sexual desire and disinhibition", "Strong craving and repeated redosing"] },
+      "risks": { "title": "Risks", "items": ["Even small amounts can have strong effects. High potential for dependence.", "Paranoia, hallucinations and psychosis", "Cardiovascular strain, overheating, seizures and sleep deprivation"] }
+    },
+    "alcohol": {
+      "title": "Ethanol (alcohol)",
+      "sub": "Psychoactive depressant (C₂H₅OH)",
+      "effects": { "title": "Effects and sexual context", "items": ["Strengthens inhibitory GABA signals in the brain, among others.", "Relaxation, fewer inhibitions and sometimes more sexual desire", "With heavier use: sedation, problems with erection and orgasm"] },
+      "risks": { "title": "Risks", "items": ["Impaired judgement and reduced capacity to consent", "Memory gaps, loss of consciousness and dependence", "Respiratory depression when mixed with [GHB/GBL](ghb-gbl~alcohol), [opioids](opioids~alcohol) or [benzodiazepines](alcohol~benzodiazepines)"] },
+      "callout": "[Ethanol + cocaine](cocaine~alcohol): the body forms [cocaethylene](paper-16), an active metabolite that further increases cardiovascular risk."
+    },
+    "ghb": {
+      "title": "GHB, GBL and 1,4-butanediol",
+      "sub": "The body converts GBL and 1,4-butanediol into GHB",
+      "effects": { "title": "Effects", "items": ["GHB depresses the central nervous system (GABA-B receptor).", "Disinhibition, euphoria and relaxation", "Small differences in amount can change the effect greatly."] },
+      "risks": { "title": "Risks", "items": ["Loss of consciousness and dangerously slow breathing", "Inhaling vomit (aspiration)", "Dependence. Withdrawal can become life-threatening."] }
+    },
+    "cocaineMdma": {
+      "title": "Cocaine and MDMA",
+      "sub": "Two different effect profiles",
+      "cocaine": { "title": "Cocaine", "art": "Reuptake blocked", "items": ["Inhibits the reuptake of dopamine, noradrenaline and serotonin.", "Euphoria, wakefulness and narrowed blood vessels", "Risks: heart problems, reduced blood flow, erectile problems"] },
+      "mdma": { "title": "MDMA", "art": "Release increased", "items": ["Mainly increases the release of serotonin.", "Stronger feelings of closeness and connection", "Risks: overheating, low sodium in the blood, serotonin syndrome"] },
+      "combo": "Both together"
+    },
+    "ketamine": {
+      "title": "Ketamine",
+      "sub": "Dissociative anaesthetic (C₁₃H₁₆ClNO)",
+      "effects": { "title": "Effects", "items": ["Blocks the NMDA receptor (glutamate system).", "Feeling detached from the body, altered perception", "Reduced sensation of pain"] },
+      "risks": { "title": "Risks", "items": ["Injuries, because pain is felt less", "Disorientation and impaired consciousness, dependence", "Damage to the bladder and urinary tract with repeated use"] }
+    },
+    "poppers": {
+      "title": "Poppers",
+      "sub": "Alkyl nitrites, such as amyl, isopropyl and isobutyl nitrite",
+      "molecule": "Isopropyl nitrite",
+      "levelsTitle": "Poppers use has several social levels",
+      "levels": ["Individual", "Relationships", "Community", "Care / law"],
+      "levelsNote": "[Pepper et al.](paper-6): qualitative interviews with 15 young MSM with HIV, not representative.",
+      "effects": { "title": "Effects", "items": ["NO pathway: more cGMP, which widens blood vessels", "Relaxes smooth muscle (including the internal anal sphincter), brief high"] },
+      "risks": { "title": "Risks", "items": ["Drop in blood pressure, fainting, racing heart, chemical burns", "Can impair oxygen transport in the blood and damage the retina."] },
+      "callout": "[Do not combine poppers with PDE5 inhibitors](combo-poppers-pde5) (such as [Viagra](sildenafil) or [Cialis](tadalafil))."
+    },
+    "pde5": {
+      "title": "Sildenafil and tadalafil",
+      "sub": "PDE5 inhibitors: Viagra and Cialis",
+      "chart": "Half-life compared",
+      "effects": { "title": "Effects", "items": ["PDE5 inhibition: cGMP is broken down more slowly.", "Improves blood flow to the penis and erection, does not directly increase libido."] },
+      "risks": { "title": "Risks", "items": ["Drop in blood pressure and visual disturbances", "Painful or persistent erection: get medical advice, an emergency after 4 hours."] },
+      "callout": "The half-life is not a reliable safety interval for the [combination with poppers](combo-poppers-pde5)."
+    },
+    "opioids": {
+      "title": "Opioids in a sexual context",
+      "sub": "Tramadol and other opioids",
+      "effects": { "title": "Effects and motives", "items": ["[Opioids](opioids) can delay ejaculation and orgasm.", "[Tramadol](tramadol) also inhibits the reuptake of serotonin and noradrenaline.", "Off-label for premature ejaculation ([EAU](paper-10): third choice, with caution)."] },
+      "risks": { "title": "Risks", "items": ["Dependence and respiratory depression", "Loss of libido and erectile problems possible in the long term", "Additionally with tramadol: seizures and serotonin syndrome, especially with serotonergic substances."] },
+      "callout": "Especially dangerous: opioids together with [GHB/GBL](ghb-gbl~opioids), [alcohol](opioids~alcohol) or [benzodiazepines](opioids~benzodiazepines)."
+    },
+    "stimPde5": {
+      "title": "Stimulants + PDE5 inhibitors",
+      "sub": "Opposing effects on blood vessels do not protect against risks",
+      "stimulants": ["Stimulants", "The stress nervous system is activated", "Blood vessels narrow", "Heart rate and oxygen demand rise"],
+      "pde5": ["PDE5 inhibitors", "cGMP stays active for longer", "Blood vessels widen", "Vascular resistance falls"],
+      "callout": "[The effects do not cancel each other out.](combo-stimulants-pde5) Additional cardiovascular strain is possible.",
+      "note": "Direct clinical data on many of these combinations is limited."
+    },
+    "poppersPde5": {
+      "title": "Poppers + PDE5 inhibitors",
+      "sub": "A dangerous and medically contraindicated combination",
+      "whyTitle": "Why blood pressure drops",
+      "flow": { "poppers": "Poppers", "pde5": "Sildenafil", "more": "More cGMP is formed", "slower": "cGMP is broken down more slowly", "dilation": "Excessive widening of blood vessels", "collapse": "Severe hypotension / circulatory collapse" },
+      "chartTitle": "Clinical measurements (GTN study)",
+      "chartSub": "Mean maximum drop in blood pressure (mmHg) in healthy men, GTN after 1 hour",
+      "systolic": "Systolic",
+      "diastolic": "Diastolic",
+      "placebo": "Placebo + GTN",
+      "sildenafil": "Sildenafil + GTN",
+      "chartNote": "GTN = nitroglycerin (an organic nitrate), not poppers. Says nothing about safe intervals between uses. Data: [Oliver et al. (2009)](paper-9), table 1.",
+      "callout": "Taking stimulants at the same time does not protect against the drop in blood pressure."
+    },
+    "interactions": {
+      "title": "Other interactions",
+      "sub": "Mixing substances and interactions with medication",
+      "rows": [
+        { "title": "GHB + alcohol, benzodiazepines or opioids", "text": "Stronger depression of consciousness and breathing" },
+        { "title": "GHB + ketamine", "text": "Impaired consciousness, danger from vomiting" },
+        { "title": "GHB + stimulants", "text": "Sedation may be less noticeable at first" },
+        { "title": "Several stimulants / tramadol + MDMA", "text": "Cardiovascular strain or serotonergic overload, respectively" },
+        { "title": "Ritonavir / cobicistat + PDE5 inhibitors", "text": "Slower breakdown; higher drug levels possible" }
+      ],
+      "callout": "[Ritonavir](combo-ritonavir-pde5): about 11 times the total sildenafil exposure. [Check HIV medication individually](paper-5)."
+    },
+    "harmReduction": {
+      "title": "Harm reduction and sexual health",
+      "sub": "Accepting of drug use, respectful and free of moral judgement",
+      "substances": { "title": "Substance-related prevention", "items": ["Use drug checking and sterile equipment, talk about mixing.", "Allow for breaks and recovery. Consider the risks of unknown substances.", "Offer naloxone and training where contact with opioids is possible.", "GHB dependence: withdrawal under medical supervision."] },
+      "health": { "title": "Sexual health and counselling", "items": ["Talk about consent and boundaries, including in altered states.", "Offer tests for HIV and other sexually transmitted infections.", "Provide access to PrEP (HIV prevention) and PEP (emergency HIV prophylaxis).", "Respect the person's goals, offer low-threshold support."] }
+    },
+    "emergency": {
+      "title": "Recognising emergencies and acting correctly",
+      "sub": "Watch for these warning signs",
+      "signs": ["Cannot be woken", "Abnormal breathing", "Chest pain", "Seizure", "Severe overheating"],
+      "call": "Emergency call",
+      "countries": ["Switzerland", "Germany"],
+      "breathing": { "title": "Unconscious, breathing normally", "items": ["Recovery position", "Check breathing regularly", "Do not leave them alone, wait for help."] },
+      "notBreathing": { "title": "Not breathing normally", "items": ["Start resuscitation immediately.", "Get an AED and follow its instructions.", "If opioids are suspected, also give naloxone if available."] },
+      "callout": "Tell the emergency services about the substances. Naloxone replaces neither the emergency call nor resuscitation."
+    },
+    "practice": {
+      "title": "What does this mean in practice?",
+      "sub": "Key points for addiction services and counselling",
+      "items": [
+        { "title": "Understand motives", "text": "Chemsex meets different sexual and psychosocial needs." },
+        { "title": "Differentiate risks", "text": "Consider substance, person, situation and mixing together." },
+        { "title": "Recognise dangerous combinations", "text": "Effects do not cancel each other out. [Poppers + PDE5 inhibitors](combo-poppers-pde5) are contraindicated." },
+        { "title": "Make help accessible", "text": "Accepting attitudes and open conversations make it easier to get care." }
+      ]
+    },
+    "sources": {
+      "title": "Scientific sources",
+      "sub": "Reviews, studies, prescribing information and guidelines",
+      "further": "Further reading"
+    }
+  },
+  "substances": {
+    "methamphetamine": { "name": "Methamphetamine", "aliases": "Crystal meth, Tina" },
+    "2-mmc": { "name": "2-MMC", "aliases": "2-Methylmethcathinone" },
+    "3-mmc": { "name": "3-MMC", "aliases": "Metaphedrone" },
+    "4-mmc": { "name": "4-MMC", "aliases": "Mephedrone" },
+    "mdpv": { "name": "MDPV", "aliases": "Methylenedioxypyrovalerone" },
+    "a-pvp": { "name": "α-PVP", "aliases": "Flakka" },
+    "a-php": { "name": "α-PHP", "aliases": "PV-7" },
+    "mdphp": { "name": "MDPHP", "aliases": "Monkey dust" },
+    "gbl": { "name": "GBL", "aliases": "γ-Butyrolactone" },
+    "bdo": { "name": "1,4-Butanediol", "aliases": "BDO, 1,4-BD" },
+    "poppers": { "name": "Poppers", "aliases": "Alkyl nitrites: amyl, isopropyl, isobutyl nitrite" },
+    "sildenafil": { "name": "Sildenafil", "aliases": "Viagra" },
+    "tadalafil": { "name": "Tadalafil", "aliases": "Cialis" }
+  },
+  "combos": {
+    "combo-poppers-pde5": { "a": "Poppers", "b": "PDE5 inhibitors", "status": "Contraindicated", "lead": "A dangerous and medically contraindicated combination.", "points": ["Poppers: more cGMP is formed.", "PDE5 inhibitors: cGMP is broken down more slowly.", "Excessive widening of blood vessels can lead to severe hypotension and circulatory collapse."], "note": "The half-life is not a reliable safety interval. Taking stimulants at the same time does not protect against the drop in blood pressure." },
+    "combo-stimulants-pde5": { "a": "Stimulants", "b": "PDE5 inhibitors", "status": "Additional strain possible", "lead": "Opposing effects on blood vessels do not protect against risks.", "points": ["Stimulants: blood vessels narrow, heart rate and oxygen demand rise.", "PDE5 inhibitors: blood vessels widen, vascular resistance falls.", "The effects do not cancel each other out."], "note": "Direct clinical data on many of these combinations is limited." },
+    "combo-ritonavir-pde5": { "a": "Ritonavir / cobicistat", "b": "PDE5 inhibitors", "status": "Higher drug levels possible", "lead": "HIV medication containing ritonavir or cobicistat slows the breakdown of PDE5 inhibitors.", "points": ["Ritonavir: about 11 times the total sildenafil exposure.", "Check HIV medication individually."], "note": "The University of Liverpool database shows the interactions of individual HIV medicines." }
+  },
+  "papers": {
+    "1": "Overview of the clinical pharmacology of the substances used in chemsex. Most are taken in combination, which can contribute to serotonergic overload, seizures and interactions. The team calls for less stigma and for medical, psychological and social support.",
+    "2": "Questions and answers for health professionals: what chemsex is, which substances are involved, and how to raise the topic without judgement.",
+    "3": "Official US prescribing information for sildenafil. It lists nitrates as a contraindication and describes the greatly increased sildenafil exposure when taken with ritonavir.",
+    "4": "Review of the effects, poisoning, detection and withdrawal of GHB. GBL and 1,4-butanediol are rapidly converted into GHB. There is no effective antidote. Tolerance, dependence and withdrawal are possible after prolonged regular use.",
+    "5": "Freely accessible database for checking interactions between HIV medicines and other drugs one by one.",
+    "6": "Qualitative interviews with 15 young MSM with HIV. Whether and how poppers are used depends on personal, interpersonal, community and system-level factors.",
+    "7": "Narrative review that proposes chemsex as a diagnostic entity of its own and sets out preliminary criteria for a future ICD-12. So far there is no agreed definition.",
+    "8": "Study with 150 men: tadalafil still increased the drop in blood pressure caused by nitroglycerin 24 hours after the last dose; from 48 hours no difference was measurable. It tested nitroglycerin, not poppers, so it does not establish a safe interval.",
+    "9": "Two placebo-controlled studies of sildenafil and nitroglycerin (GTN). In healthy men blood pressure fell more than with placebo at 1 hour; in men with angina the interaction was detectable for up to 8 hours.",
+    "10": "European guideline on disorders of ejaculation, with recommendations for treating premature ejaculation.",
+    "11": "Official US prescribing information for tramadol, with warnings about respiratory depression, seizures and serotonin syndrome.",
+    "12": "Swiss algorithm for basic life support and the use of a defibrillator (AED).",
+    "13": "Updated harms assessment of synthetic cathinones by the UK's Advisory Council on the Misuse of Drugs.",
+    "14": "Laboratory study in rat brain preparations and mice: α-PVP blocks the dopamine and noradrenaline transporters about as strongly as MDPV.",
+    "15": "Information for health professionals on risky interactions between alcohol and medication.",
+    "16": "Systematic review: cocaine combined with alcohol is associated with higher mortality than cocaine alone. Cocaethylene, which forms in the process, is linked to heart muscle damage and cardiac arrest.",
+    "17": "Online survey with 22,289 participants. Sex on substances occurs among men and women of all sexual orientations. Alcohol, cannabis and MDMA were named most often."
+  },
+  "people": {
+    "muehlan": { "role": "EX-IN recovery companion / peer support worker", "text": "Speaker, “Chemsex: substances, effects and interactions”, University Psychiatric Clinics Basel." }
+  }
+}

@@ -1,0 +1,38 @@
+---
+/**
+ * A synapse. `block`: the transporter is plugged, so messengers stay in the
+ * gap. `release`: the transporter runs backwards and pours them out.
+ */
+interface Props {
+  mode: "block" | "release";
+}
+
+const { mode } = Astro.props;
+const vesicles = [[104, 44], [140, 30], [178, 42], [214, 30]];
+const dots = mode === "block"
+  ? [[112, 96, 6], [134, 104, -8], [156, 94, 8], [178, 106, -6], [200, 97, 7], [146, 110, 5], [190, 112, -7], [122, 112, 9]]
+  : [[98, 100, -12], [116, 108, -20], [132, 98, 10], [150, 110, 18], [166, 97, 24], [184, 108, 34], [202, 100, 44], [218, 110, 52], [140, 104, 4], [174, 103, 14], [210, 96, 30], [108, 95, -8]];
+const receptors = [96, 130, 164, 198, 232];
+---
+
+<svg class={`gd-synapse gd-synapse--${mode}`} viewBox="0 0 320 156" aria-hidden="true" focusable="false">
+  <path class="gd-synapse__cell" d="M128 0h64c2 16 12 18 40 22 34 5 44 28 30 46-8 10-24 12-46 12H104c-22 0-38-2-46-12-14-18-4-41 30-46 28-4 38-6 40-22Z"></path>
+  {vesicles.map(([x, y]) => (
+    <g class="gd-synapse__vesicle">
+      <circle cx={x} cy={y} r="11"></circle>
+      <circle cx={x! - 4} cy={y! - 2} r="2.4"></circle><circle cx={x! + 4} cy={y! - 3} r="2.4"></circle><circle cx={x} cy={y! + 4} r="2.4"></circle>
+    </g>
+  ))}
+  <g class="gd-synapse__transporter">
+    <rect x="66" y="60" width="11" height="28" rx="5"></rect>
+    <rect x="83" y="60" width="11" height="28" rx="5"></rect>
+    {mode === "block"
+      ? <g class="gd-synapse__plug"><circle cx="80" cy="90" r="9"></circle><path d="m76 86 8 8m0-8-8 8"></path></g>
+      : <path class="gd-synapse__arrow" d="M80 58v32m-5-6 5 6 5-6"></path>}
+  </g>
+  <g class="gd-synapse__dots">
+    {dots.map(([x, y, shift], i) => <circle cx={x} cy={y} r="3.6" style={`--x:${mode === "block" ? shift : 80 - x!}px;--y:${mode === "block" ? -24 : 62 - y!}px;--i:${i}`} />)}
+  </g>
+  <path class="gd-synapse__cell gd-synapse__cell--post" d="M40 156c0-18 12-26 34-26h172c22 0 34 8 34 26Z"></path>
+  {receptors.map((x, i) => <path class="gd-synapse__receptor" style={`--i:${i}`} d={`M${x - 8} 122v6a8 8 0 0 0 16 0v-6`} />)}
+</svg>

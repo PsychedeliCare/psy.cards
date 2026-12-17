@@ -1,0 +1,22 @@
+---
+/** A blood vessel that narrows or widens while cells flow through it. */
+interface Props {
+  mode: "constrict" | "dilate";
+}
+
+const { mode } = Astro.props;
+const cells = [[0, 56], [46, 64], [92, 58], [138, 65], [184, 55], [230, 62], [276, 57], [322, 64], [368, 56]];
+---
+
+<svg class={`gd-vessel gd-vessel--${mode}`} viewBox="0 0 360 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <rect class="gd-vessel__lumen" x="-10" y="10" width="380" height="100"></rect>
+  <g class="gd-vessel__flow">
+    {[0, 414].map((offset) => cells.map(([x, y]) => (
+      <g transform={`translate(${x! + offset} ${y})`}>
+        <g class="gd-vessel__cell"><ellipse rx="11" ry="8"></ellipse><ellipse rx="4.5" ry="2.8"></ellipse></g>
+      </g>
+    )))}
+  </g>
+  <path class="gd-vessel__wall gd-vessel__wall--top" d="M-10 0H370V26C280 34 250 38 180 38S80 34-10 26Z"></path>
+  <path class="gd-vessel__wall gd-vessel__wall--bottom" d="M-10 120H370V94C280 86 250 82 180 82S80 86-10 94Z"></path>
+</svg>

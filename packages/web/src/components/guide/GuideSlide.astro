@@ -1,0 +1,59 @@
+---
+/** One slide: a landscape card with a category band, a title and its sources. */
+import { Icon } from "@twodft/astro-icon/components";
+import type { Locale } from "../../i18n/locales";
+import { getGuideCopy, slideNumber, slides, type SlideId } from "../../data/guides/chemsex";
+import GuideChip from "./GuideChip.astro";
+import GuideRich from "./GuideRich.astro";
+
+interface Props {
+  locale: Locale;
+  id: SlideId;
+  layout?: string;
+  callout?: string;
+  calloutTone?: "info" | "danger";
+}
+
+const { locale, id, layout, callout, calloutTone = "info" } = Astro.props;
+const copy = getGuideCopy(locale);
+const slide = slides.find((entry) => entry.id === id)!;
+const { title, sub } = copy.slides[id];
+---
+
+<section
+  class:list={["gd-slide", `hue-${slide.hue}`]}
+  id={`slide-${id}`}
+  data-guide-slide={id}
+  data-hue={slide.hue}
+  aria-labelledby={`slide-${id}-title`}
+>
+  <div class="gd-face">
+    <header class="gd-head">
+      <span class="gd-head__icon gd-in" style="--d:0"><Icon name={slide.icon} aria-hidden="true" /></span>
+      <div class="gd-head__text gd-in" style="--d:0">
+        <h2 id={`slide-${id}-title`}>{title}</h2>
+        <p>{sub}</p>
+      </div>
+      <span class="gd-head__number" aria-hidden="true">{String(slideNumber(id)).padStart(2, "0")}</span>
+    </header>
+    <div class:list={["gd-body", layout && `gd-body--${layout}`]}>
+      <slot />
+    </div>
+    {
+      callout && (
+        <p class:list={["gd-callout", `gd-callout--${calloutTone}`, "gd-in"]} style="--d:8">
+          <Icon name={calloutTone === "danger" ? "ph:warning-octagon-duotone" : "ph:info-duotone"} aria-hidden="true" />
+          <span><GuideRich locale={locale} text={callout} /></span>
+        </p>
+      )
+    }
+    {
+      slide.refs.length > 0 && (
+        <footer class="gd-refs gd-in" style="--d:9">
+          <span>{copy.ui.sources}</span>
+          {slide.refs.map((ref) => <GuideChip locale={locale} target={`paper-${ref}`} />)}
+        </footer>
+      )
+    }
+  </div>
+</section>

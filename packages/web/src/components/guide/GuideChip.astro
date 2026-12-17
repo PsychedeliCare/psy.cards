@@ -1,0 +1,32 @@
+---
+/**
+ * A pill that opens a card: substance, pair, paper or person. Icons are inline:
+ * chips also sit in <template>s, where a shared sprite symbol would be inert.
+ */
+import { Icon } from "@twodft/astro-icon/components";
+import type { Locale } from "../../i18n/locales";
+import { resolveGuideLink } from "../../data/guides/chemsex";
+
+interface Props {
+  locale: Locale;
+  target: string;
+  label?: string;
+  classic?: string;
+  class?: string;
+}
+
+const { locale, target, label, classic, class: className } = Astro.props;
+const link = resolveGuideLink(locale, target);
+const icons = { substance: "ph:hexagon-duotone", combo: "ph:warning-duotone", paper: "ph:article-duotone", person: "ph:user-circle-duotone" } as const;
+---
+
+<a
+  href={link.href}
+  {...link.attrs}
+  class:list={["gd-chip", `gd-chip--${link.kind}`, link.hue && `hue-${link.hue}`, link.status && `status-${link.status}`, className]}
+  aria-label={label ? link.label : undefined}
+>
+  <Icon is:inline name={icons[link.kind]} aria-hidden="true" />
+  <span>{label ?? link.label}</span>
+  {classic && <span class="gd-chip__classic" title={classic}><Icon is:inline name="ph:star-fill" aria-hidden="true" /><span class="gd-sr">({classic})</span></span>}
+</a>

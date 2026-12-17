@@ -1,0 +1,571 @@
+---
+/**
+ * /guides/chemsex: Uli Mühlan's talk "Chemsex" (UPK Basel) as an interactive
+ * presentation. Unlisted: nothing links here, robots are told not to index
+ * it, and offline copies skip it.
+ *
+ * Wide screens get a 16:9 stage (scripts/guide-deck.ts); small screens, print
+ * and browsers without JavaScript get the same slides in a column.
+ */
+import "../styles/global.css";
+import "../styles/guide.css";
+import { Icon } from "@twodft/astro-icon/components";
+import GuideCards from "../components/guide/GuideCards.astro";
+import GuideChip from "../components/guide/GuideChip.astro";
+import GuideMolecule from "../components/guide/GuideMolecule.astro";
+import GuidePanel from "../components/guide/GuidePanel.astro";
+import GuideRich from "../components/guide/GuideRich.astro";
+import GuideSlide from "../components/guide/GuideSlide.astro";
+import GuideSynapse from "../components/guide/GuideSynapse.astro";
+import GuideVessel from "../components/guide/GuideVessel.astro";
+import { getColumns } from "../data/config";
+import {
+  furtherReading, getGuideCopy, GUIDE_PATH, gtnStudy, halfLives, papers, partnerLogos,
+  resolveGuideLink, slides, surveyRows, type Hue,
+} from "../data/guides/chemsex";
+import { getUiMessages } from "../i18n/load-locale";
+import { localeLabels, localePath, locales, type Locale } from "../i18n/locales";
+import { PWA_THEME_COLOR } from "../pwa-config";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props;
+const copy = getGuideCopy(locale);
+const { ui } = copy;
+const s = copy.slides;
+const root = localePath(locale, GUIDE_PATH);
+const site = Astro.site ?? Astro.url.origin;
+// Drawn by scripts/generate-guide-og.mjs.
+const ogImage = new URL(`/assets/guides/chemsex-${locale}.jpg`, site).href;
+const decimal = new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const number = new Intl.NumberFormat(locale);
+const signed = (value: number) => decimal.format(value).replace("-", "−");
+
+const i18nPayload = JSON.stringify({
+  locale,
+  ui: getUiMessages(locale),
+  columns: getColumns(locale),
+  comboRoute: root,
+  substanceBase: localePath(locale, "/"),
+});
+
+const fan: Array<{ target: string; molecule: string }> = [
+  { target: "methamphetamine", molecule: "methamphetamine" },
+  { target: "4-mmc", molecule: "4-mmc" },
+  { target: "ghb-gbl", molecule: "ghb" },
+  { target: "ketamine", molecule: "ketamine" },
+  { target: "mdma", molecule: "mdma" },
+  { target: "cocaine", molecule: "cocaine" },
+  { target: "poppers", molecule: "poppers" },
+];
+
+// Survey chart: −2 … +10.
+const scale = (value: number) => ((value + 2) / 12) * 100;
+const ranks = (key: "intimacy" | "desire") => {
+  const order = [...surveyRows].sort((a, b) => b[key] - a[key]);
+  return new Map(order.map((row, i) => [row.id, i]));
+};
+const byIntimacy = ranks("intimacy");
+const byDesire = ranks("desire");
+
+const lanes: Array<{ key: "stimulants" | "depressants" | "dissociatives" | "vascular"; hue: Hue; icon: string; groups: Array<{ label?: string; chips: Array<[string, boolean?]> }> }> = [
+  { key: "stimulants", hue: "stimulant", icon: "ph:lightning-duotone", groups: [{ chips: [["methamphetamine", true], ["cocaine"], ["mdma"]] }, { label: s.classes.cathinones, chips: [["4-mmc", true], ["3-mmc"], ["2-mmc"], ["a-pvp"]] }] },
+  { key: "depressants", hue: "depressant", icon: "ph:moon-stars-duotone", groups: [{ chips: [["ghb-gbl", true], ["bdo"], ["alcohol"], ["opioids"]] }] },
+  { key: "dissociatives", hue: "dissociative", icon: "ph:spiral-duotone", groups: [{ chips: [["ketamine"]] }] },
+  { key: "vascular", hue: "vascular", icon: "ph:heartbeat-duotone", groups: [{ chips: [["poppers"]] }, { label: s.classes.pde5, chips: [["sildenafil"], ["tadalafil"]] }] },
+];
+
+const interactionRows = [
+  { icon: "ph:moon-stars-duotone", pairs: ["ghb-gbl~alcohol", "ghb-gbl~benzodiazepines", "ghb-gbl~opioids"] },
+  { icon: "ph:spiral-duotone", pairs: ["ghb-gbl~ketamine"] },
+  { icon: "ph:eye-slash-duotone", pairs: ["ghb-gbl~amphetamines", "ghb-gbl~cocaine", "ghb-gbl~mdma"] },
+  { icon: "ph:heartbeat-duotone", pairs: ["amphetamines~cocaine", "cocaine~mdma", "tramadol~mdma"] },
+  { icon: "ph:virus-duotone", pairs: ["combo-ritonavir-pde5"] },
+];
+const partnerLabel = (pair: string) =>
+  pair.startsWith("ghb-gbl~") ? `+ ${resolveGuideLink(locale, pair.slice(8)).label}` : undefined;
+
+const positions = [
+  { id: "2", target: "2-mmc", x2: 60, y2: 0, x1: 45, y1: 26 },
+  { id: "3", target: "3-mmc", x2: 0, y2: 0, x1: 15, y1: 26 },
+  { id: "4", target: "4-mmc", x2: -30, y2: 52, x1: 0, y1: 52 },
+];
+const maxFall = 32;
+const phones = [{ number: "144", label: s.emergency.countries[0] }, { number: "112", label: s.emergency.countries[1] }];
+const signIcons = ["ph:bed-duotone", "ph:wind-duotone", "ph:heart-break-duotone", "ph:lightning-duotone", "ph:thermometer-hot-duotone"];
+const practiceIcons = ["ph:chats-circle-duotone", "ph:scales-duotone", "ph:warning-octagon-duotone", "ph:door-open-duotone"];
+const practiceHues: Hue[] = ["empathogen", "dissociative", "alert", "psychedelic"];
+---
+
+<!doctype html>
+<html lang={locale} data-color-scheme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content={PWA_THEME_COLOR} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/appicon.png" />
+    <title>{copy.meta.title}</title>
+    <meta name="description" content={copy.meta.description} />
+    <!-- Unlisted: nothing links here, and search engines should not list it. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="psy.cards" />
+    <meta property="og:title" content={copy.meta.title} />
+    <meta property="og:description" content={copy.meta.description} />
+    <meta property="og:url" content={new URL(root, site).href} />
+    <meta property="og:locale" content={locale} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={copy.meta.title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={copy.meta.title} />
+    <meta name="twitter:description" content={copy.meta.description} />
+    <meta name="twitter:image" content={ogImage} />
+    <script is:inline>
+      document.documentElement.classList.add("gd-js");
+      if (matchMedia("(min-width: 900px) and (min-height: 480px)").matches) document.documentElement.classList.add("gd-stage");
+    </script>
+    <script id="psy-i18n" type="application/json" set:html={i18nPayload}></script>
+  </head>
+  <body class="gd-body-root">
+    <div class="gd-ambient" aria-hidden="true"><span></span><span></span><span></span></div>
+
+    <main class="gd-deck" data-guide-deck data-slide-label={ui.slide}>
+      <!-- 1 ─ Cover -->
+      <section class="gd-slide gd-cover hue-cannabinoid" id="slide-cover" data-guide-slide="cover" data-hue="cannabinoid" aria-labelledby="slide-cover-title">
+        <div class="gd-face">
+          <div class="gd-cover__text">
+            <p class="gd-kicker gd-in" style="--d:0">{s.cover.kicker}</p>
+            <h1 id="slide-cover-title" class="gd-holo gd-in" style="--d:1">{s.cover.title}</h1>
+            <p class="gd-cover__sub gd-in" style="--d:2">{s.cover.sub}</p>
+            <p class="gd-cover__lead gd-in" style="--d:3">{s.cover.lead}</p>
+            <div class="gd-cover__actions gd-in" style="--d:4">
+              <button type="button" class="gd-start" data-guide-next>{s.cover.start}<Icon name="ph:arrow-right-bold" aria-hidden="true" /></button>
+              <a class="gd-speaker" href={`${root}?card=person-muehlan`} data-inline-card="person-muehlan">
+                <span class="gd-speaker__avatar" aria-hidden="true">UM</span>
+                <span><strong>Uli Mühlan</strong><small>{copy.people.muehlan.role}</small></span>
+              </a>
+            </div>
+          </div>
+          <div class="gd-fan">
+            {
+              fan.map(({ target, molecule }, i) => {
+                const link = resolveGuideLink(locale, target);
+                return (
+                  <a href={link.href} {...link.attrs} class={`gd-fan__card hue-${link.hue}`} style={`--tilt:${[-4, 2.5, -2, 4, 3, -3, 2][i]}deg;--dy:${[0.5, -0.3, 0.2, 0.6, 0.1, -0.4, 0.3][i]};--d:${i}`}>
+                    <span class="gd-fan__face">
+                      <GuideMolecule id={molecule} />
+                      <span class="gd-fan__name">{target === "4-mmc" ? copy.substances["4-mmc"].aliases : link.label}</span>
+                    </span>
+                  </a>
+                );
+              })
+            }
+          </div>
+          <div class="gd-partners gd-in" style="--d:7">
+            <p class="gd-sr">{s.cover.partners}</p>
+            <ul>
+              {
+                partnerLogos.map((logo) => {
+                  const image = <img src={`/assets/guides/logo-${logo.src}.webp`} alt={logo.name} width={logo.width} height={logo.height} />;
+                  return <li>{"url" in logo ? <a href={logo.url} target="_blank" rel="noreferrer noopener">{image}</a> : image}</li>;
+                })
+              }
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <script is:inline>
+        // The cover doesn't wait for the page's scripts.
+        if (!location.hash) setTimeout(() => document.getElementById("slide-cover").classList.add("is-active"), 60);
+      </script>
+
+      <!-- 2 ─ What -->
+      <GuideSlide locale={locale} id="what" layout="art" callout={s.what.callout}>
+        <div class="gd-art">
+          <svg class="gd-venn" viewBox="0 0 320 290" aria-hidden="true" focusable="false">
+            <g class="gd-venn__circle" style="--i:0;--from-x:-40px;--from-y:-30px;--hue:var(--color-stimulant)"><circle cx="118" cy="108" r="92"></circle></g>
+            <g class="gd-venn__circle" style="--i:1;--from-x:40px;--from-y:-30px;--hue:var(--color-cannabinoid)"><circle cx="202" cy="108" r="92"></circle></g>
+            <g class="gd-venn__circle" style="--i:2;--from-x:0px;--from-y:40px;--hue:var(--color-dissociative)"><circle cx="160" cy="182" r="92"></circle></g>
+            <text x="84" y="88">{s.what.parts[0]}</text>
+            <text x="236" y="88">{s.what.parts[1]}</text>
+            <text x="160" y="236">{s.what.parts[2]}</text>
+            <text class="gd-venn__core" x="160" y="136">Chemsex</text>
+          </svg>
+        </div>
+        <div class="gd-stack">
+          <GuidePanel locale={locale} {...s.what.meaning} icon="ph:chats-circle-duotone" icons={["ph:hand-palm-duotone", "ph:arrows-out-duotone"]} order={3} />
+          <GuidePanel locale={locale} {...s.what.framing} icon="ph:compass-duotone" icons={["ph:microscope-duotone", "ph:scales-duotone"]} order={5} />
+        </div>
+      </GuideSlide>
+
+      <!-- 3 ─ Why -->
+      <GuideSlide locale={locale} id="why" layout="thirds" callout={s.why.callout}>
+        {
+          ([["body", "ph:fire-duotone", "stimulant", "flame"], ["mind", "ph:brain-duotone", "depressant", "breathe"], ["social", "ph:users-three-duotone", "psychedelic", "sway"]] as const).map(([key, icon, hue, motion], i) => (
+            <section class={`gd-motive hue-${hue} gd-in`} style={`--d:${2 + i * 2}`}>
+              <span class={`gd-motive__icon gd-motion-${motion}`}><Icon name={icon} aria-hidden="true" /></span>
+              <h3>{s.why[key].title}</h3>
+              <ul>{s.why[key].items.map((item) => <li>{item}</li>)}</ul>
+            </section>
+          ))
+        }
+      </GuideSlide>
+
+      <!-- 4 ─ Survey -->
+      <GuideSlide locale={locale} id="survey" layout="survey" callout={s.survey.callout}>
+        <div class="gd-survey gd-in" style="--d:1" data-guide-survey>
+          <div class="gd-survey__bar">
+            <span class="gd-key gd-key--intimacy">{s.survey.intimacy}</span>
+            <span class="gd-key gd-key--desire">{s.survey.desire}</span>
+            <div class="gd-segments" role="group" aria-label={s.survey.sort}>
+              <button type="button" data-sort="row" aria-pressed="true">{s.survey.sortAlpha}</button>
+              <button type="button" data-sort="intimacy" aria-pressed="false">{s.survey.intimacy}</button>
+              <button type="button" data-sort="desire" aria-pressed="false">{s.survey.desire}</button>
+            </div>
+          </div>
+          <div class="gd-survey__plot">
+            <div class="gd-survey__axis" aria-hidden="true">
+              {[-2, 0, 2, 4, 6, 8, 10].map((tick) => <span class:list={[tick === 0 && "is-zero"]} style={`--at:${scale(tick)}%`}>{tick > 0 ? `+${tick}` : String(tick).replace("-", "−")}</span>)}
+            </div>
+            <ol class="gd-survey__rows">
+              {
+                surveyRows.map((row, i) => {
+                  const link = resolveGuideLink(locale, row.id);
+                  const label = s.survey.labels[row.id];
+                  return (
+                    <li data-row={i} data-intimacy={byIntimacy.get(row.id)} data-desire={byDesire.get(row.id)} style={`--row:${i};--a:${scale(row.intimacy)}%;--b:${scale(row.desire)}%;--lo:${scale(Math.min(row.intimacy, row.desire))}%;--hi:${scale(Math.max(row.intimacy, row.desire))}%`}>
+                      <a href={link.href} {...link.attrs} class={`hue-${link.hue}`}>
+                        <span class="gd-survey__name">{label}</span>
+                        <span class="gd-survey__track" aria-hidden="true"><i class="gd-survey__span"></i><i class="gd-survey__dot gd-survey__dot--desire"></i><i class="gd-survey__dot gd-survey__dot--intimacy"></i></span>
+                        <span class="gd-survey__value gd-survey__value--intimacy"><span class="gd-sr">{s.survey.intimacy}: </span>{signed(row.intimacy)}</span>
+                        <span class="gd-survey__value gd-survey__value--desire"><span class="gd-sr">{s.survey.desire}: </span>{signed(row.desire)}</span>
+                      </a>
+                    </li>
+                  );
+                })
+              }
+            </ol>
+          </div>
+          <p class="gd-note">{s.survey.note}</p>
+        </div>
+      </GuideSlide>
+
+      <!-- 5 ─ Classes -->
+      <GuideSlide locale={locale} id="classes" layout="lanes" callout={s.classes.callout}>
+        {
+          lanes.map((lane, i) => (
+            <section class={`gd-lane hue-${lane.hue} gd-in`} style={`--d:${2 + i}`}>
+              <span class="gd-lane__icon"><Icon name={lane.icon} aria-hidden="true" /></span>
+              <h3>{s.classes[lane.key].title}</h3>
+              <p>{s.classes[lane.key].effect}</p>
+              {lane.groups.map((group) => (
+                <div class="gd-lane__group">
+                  {group.label && <h4>{group.label}</h4>}
+                  {group.chips.map(([target, classic]) => <GuideChip locale={locale} target={target} classic={classic ? s.classes.classic : undefined} />)}
+                </div>
+              ))}
+            </section>
+          ))
+        }
+        <p class="gd-legend gd-in" style="--d:7"><Icon name="ph:star-fill" aria-hidden="true" />{s.classes.classic}</p>
+      </GuideSlide>
+
+      <!-- 6 ─ Methamphetamine -->
+      <GuideSlide locale={locale} id="meth" layout="drug">
+        <a class="gd-art gd-art--link" href={`${root}?card=methamphetamine`} data-inline-card="methamphetamine" aria-label={s.meth.title}><GuideMolecule id="methamphetamine" /><span class="gd-formula" aria-hidden="true">C₁₀H₁₅N</span></a>
+        <GuidePanel locale={locale} {...s.meth.effects} tone="effects" icons={["ph:brain-duotone", "ph:fire-duotone", "ph:clock-duotone"]} order={3} />
+        <GuidePanel locale={locale} {...s.meth.risks} tone="risks" icons={["ph:heartbeat-duotone", "ph:trend-down-duotone", "ph:repeat-duotone"]} order={5} />
+      </GuideSlide>
+
+      <!-- 7 ─ Cathinones -->
+      <GuideSlide locale={locale} id="cathinones" layout="drug">
+        <div class="gd-art gd-hop" data-guide-hop data-active="4">
+          <GuideMolecule id="2-mmc" omitBonds={[9]} viewBox="-46 -16 212 110">
+            {positions.map((position) => (
+              <g class="gd-hop__methyl" data-position={position.id}>
+                <circle cx={position.x2} cy={position.y2} r="9" />
+                <path d={`M${position.x1} ${position.y1}L${position.x2} ${position.y2}`} />
+              </g>
+            ))}
+          </GuideMolecule>
+          <div class="gd-segments gd-segments--big" role="group" aria-label={s.cathinones.toggle}>
+            {positions.map((position) => <button type="button" data-hop={position.id} aria-pressed={position.id === "4" ? "true" : "false"}>{copy.substances[position.target as "2-mmc"].name}</button>)}
+          </div>
+          <div class="gd-hop__chips">
+            {positions.map((position) => <span data-position={position.id}><GuideChip locale={locale} target={position.target} label={position.id === "2" ? "2-MMC" : copy.substances[position.target as "3-mmc"].aliases} /></span>)}
+          </div>
+        </div>
+        <GuidePanel locale={locale} {...s.cathinones.effects} tone="effects" icons={["ph:brain-duotone", "ph:lightning-duotone", "ph:fire-duotone"]} order={3} />
+        <GuidePanel locale={locale} {...s.cathinones.risks} tone="risks" icons={["ph:repeat-duotone", "ph:thermometer-hot-duotone", "ph:warning-duotone"]} order={5} />
+      </GuideSlide>
+
+      <!-- 8 ─ Pyrovalerones -->
+      <GuideSlide locale={locale} id="pyrovalerones" layout="drug">
+        <div class="gd-art gd-pyro">
+          <div class="gd-pyro__mols">
+            {(["a-pvp", "a-php", "mdphp"] as const).map((id, i) => (
+              <a href={`${root}?card=${id}`} data-inline-card={id} class="gd-tile gd-in" style={`--d:${1 + i}`}><GuideMolecule id={id} /><span>{copy.substances[id].name}</span></a>
+            ))}
+          </div>
+          <div class="gd-ratio gd-in" style="--d:4">
+            <div class="gd-ratio__dots" aria-hidden="true"><i class="is-base"></i><span></span>{Array.from({ length: 10 }, (_, i) => <i style={`--i:${i}`}></i>)}<strong>≈ 10×</strong></div>
+            <p><GuideRich locale={locale} text={s.pyrovalerones.ratio} /></p>
+            <p class="gd-note">{s.pyrovalerones.ratioNote}</p>
+          </div>
+        </div>
+        <GuidePanel locale={locale} {...s.pyrovalerones.effects} tone="effects" icons={["ph:lightning-duotone", "ph:fire-duotone", "ph:repeat-duotone"]} order={4} />
+        <GuidePanel locale={locale} {...s.pyrovalerones.risks} tone="risks" icons={["ph:gauge-duotone", "ph:eye-duotone", "ph:heartbeat-duotone"]} order={6} />
+      </GuideSlide>
+
+      <!-- 9 ─ Alcohol -->
+      <GuideSlide locale={locale} id="alcohol" layout="drug" callout={s.alcohol.callout}>
+        <a class="gd-art gd-art--link" href={localePath(locale, "/alcohol")} data-substance={localePath(locale, "/alcohol")} aria-label={s.alcohol.title}><GuideMolecule id="alcohol" /><span class="gd-formula" aria-hidden="true">C₂H₅OH</span></a>
+        <GuidePanel locale={locale} {...s.alcohol.effects} tone="effects" icons={["ph:brain-duotone", "ph:smiley-duotone", "ph:moon-stars-duotone"]} order={3} />
+        <GuidePanel locale={locale} {...s.alcohol.risks} tone="risks" icons={["ph:scales-duotone", "ph:cloud-duotone", "ph:wind-duotone"]} order={5} />
+      </GuideSlide>
+
+      <!-- 10 ─ GHB -->
+      <GuideSlide locale={locale} id="ghb" layout="convert">
+        <div class="gd-convert">
+          <a class="gd-tile gd-in" style="--d:1" href={`${root}?card=gbl`} data-inline-card="gbl"><GuideMolecule id="gbl" /><span>GBL</span></a>
+          <svg class="gd-arrow" viewBox="0 0 80 24" aria-hidden="true"><path d="M2 12h68"></path><path class="gd-arrow__head" d="m64 4 10 8-10 8"></path></svg>
+          <a class="gd-tile gd-tile--main gd-in" style="--d:3" href={localePath(locale, "/ghb-gbl")} data-substance={localePath(locale, "/ghb-gbl")}><GuideMolecule id="ghb" /><span>GHB</span></a>
+          <svg class="gd-arrow gd-arrow--left" viewBox="0 0 80 24" aria-hidden="true"><path d="M2 12h68"></path><path class="gd-arrow__head" d="m64 4 10 8-10 8"></path></svg>
+          <a class="gd-tile gd-in" style="--d:1" href={`${root}?card=bdo`} data-inline-card="bdo"><GuideMolecule id="bdo" /><span>{copy.substances.bdo.name}</span></a>
+        </div>
+        <div class="gd-columns">
+          <GuidePanel locale={locale} {...s.ghb.effects} tone="effects" icons={["ph:brain-duotone", "ph:smiley-duotone", "ph:drop-half-duotone"]} order={4} />
+          <GuidePanel locale={locale} {...s.ghb.risks} tone="risks" icons={["ph:bed-duotone", "ph:wind-duotone", "ph:repeat-duotone"]} order={6} />
+        </div>
+      </GuideSlide>
+
+      <!-- 11 ─ Cocaine and MDMA -->
+      <GuideSlide locale={locale} id="cocaineMdma" layout="halves">
+        {
+          ([["cocaine", "stimulant", "block", ["ph:brain-duotone", "ph:eye-duotone", "ph:warning-duotone"]], ["mdma", "empathogen", "release", ["ph:brain-duotone", "ph:hand-heart-duotone", "ph:warning-duotone"]]] as const).map(([key, hue, mode, icons], i) => (
+            <section class={`gd-half hue-${hue} gd-in`} style={`--d:${2 + i * 2}`}>
+              <header><GuideChip locale={locale} target={key} class="gd-chip--big" /><span>{s.cocaineMdma[key].art}</span></header>
+              <GuideSynapse mode={mode} />
+              <ul>{s.cocaineMdma[key].items.map((item, n) => <li><Icon name={icons[n]!} aria-hidden="true" /><span>{item}</span></li>)}</ul>
+            </section>
+          ))
+        }
+        <a class="gd-plus status-caution gd-in" style="--d:7" href={`${root}?combo=cocaine~mdma`} data-combo="cocaine~mdma"><Icon name="ph:plus-bold" aria-hidden="true" /><span>{s.cocaineMdma.combo}</span></a>
+      </GuideSlide>
+
+      <!-- 12 ─ Ketamine -->
+      <GuideSlide locale={locale} id="ketamine" layout="drug">
+        <a class="gd-art gd-art--link gd-ghosts" href={localePath(locale, "/ketamine")} data-substance={localePath(locale, "/ketamine")} aria-label={s.ketamine.title}><GuideMolecule id="ketamine" /><GuideMolecule id="ketamine" class="gd-ghost gd-ghost--a" /><GuideMolecule id="ketamine" class="gd-ghost gd-ghost--b" /><span class="gd-formula" aria-hidden="true">C₁₃H₁₆ClNO</span></a>
+        <GuidePanel locale={locale} {...s.ketamine.effects} tone="effects" icons={["ph:brain-duotone", "ph:ghost-duotone", "ph:bandaids-duotone"]} order={3} />
+        <GuidePanel locale={locale} {...s.ketamine.risks} tone="risks" icons={["ph:first-aid-kit-duotone", "ph:compass-duotone", "ph:drop-duotone"]} order={5} />
+      </GuideSlide>
+
+      <!-- 13 ─ Poppers -->
+      <GuideSlide locale={locale} id="poppers" layout="drug" callout={s.poppers.callout} calloutTone="danger">
+        <div class="gd-art gd-levels">
+          <a class="gd-levels__mol" href={`${root}?card=poppers`} data-inline-card="poppers"><GuideMolecule id="poppers" /><span>{s.poppers.molecule}</span></a>
+          <p class="gd-levels__title">{s.poppers.levelsTitle}</p>
+          <svg viewBox="0 0 300 190" aria-hidden="true" focusable="false">
+            {[[148, 92], [114, 70], [81, 48], [49, 26]].map(([rx, ry], i) => <ellipse style={`--i:${3 - i}`} cx="150" cy={188 - ry!} rx={rx} ry={ry} />)}
+            {s.poppers.levels.map((level, i) => <text x="150" y={[167, 119, 75, 31][i]}>{level}</text>)}
+          </svg>
+          <ol class="gd-sr">{s.poppers.levels.map((level) => <li>{level}</li>)}</ol>
+          <p class="gd-note"><GuideRich locale={locale} text={s.poppers.levelsNote} /></p>
+        </div>
+        <GuidePanel locale={locale} {...s.poppers.effects} tone="effects" icons={["ph:arrows-out-duotone", "ph:waves-duotone"]} order={3} />
+        <GuidePanel locale={locale} {...s.poppers.risks} tone="risks" icons={["ph:trend-down-duotone", "ph:eye-duotone"]} order={5} />
+      </GuideSlide>
+
+      <!-- 14 ─ PDE5 -->
+      <GuideSlide locale={locale} id="pde5" layout="drug" callout={s.pde5.callout} calloutTone="danger">
+        <div class="gd-art gd-halflife">
+          <h3>{s.pde5.chart}</h3>
+          {(["sildenafil", "tadalafil"] as const).map((id, i) => (
+            <a href={`${root}?card=${id}`} data-inline-card={id} class="gd-in" style={`--d:${2 + i};--size:${(halfLives[id] / halfLives.tadalafil) * 100}%`}>
+              <GuideMolecule id={id} />
+              <span class="gd-halflife__name">{copy.substances[id].name} <small>{copy.substances[id].aliases}</small></span>
+              <span class="gd-halflife__bar"><i></i><strong>≈ {number.format(halfLives[id])} {copy.card.hours}</strong></span>
+            </a>
+          ))}
+        </div>
+        <GuidePanel locale={locale} {...s.pde5.effects} tone="effects" icons={["ph:hourglass-duotone", "ph:heartbeat-duotone"]} order={3} />
+        <GuidePanel locale={locale} {...s.pde5.risks} tone="risks" icons={["ph:eye-duotone", "ph:clock-duotone"]} order={5} />
+      </GuideSlide>
+
+      <!-- 15 ─ Opioids -->
+      <GuideSlide locale={locale} id="opioids" layout="drug" callout={s.opioids.callout} calloutTone="danger">
+        <a class="gd-art gd-art--link" href={localePath(locale, "/tramadol")} data-substance={localePath(locale, "/tramadol")} aria-label={resolveGuideLink(locale, "tramadol").label}><GuideMolecule id="tramadol" /><span class="gd-formula" aria-hidden="true">{resolveGuideLink(locale, "tramadol").label}</span></a>
+        <GuidePanel locale={locale} {...s.opioids.effects} tone="effects" icons={["ph:hourglass-duotone", "ph:brain-duotone", "ph:clipboard-text-duotone"]} order={3} />
+        <GuidePanel locale={locale} {...s.opioids.risks} tone="risks" icons={["ph:wind-duotone", "ph:heart-break-duotone", "ph:lightning-duotone"]} order={5} />
+      </GuideSlide>
+
+      <!-- 16 ─ Stimulants + PDE5 -->
+      <GuideSlide locale={locale} id="stimPde5" layout="halves" callout={s.stimPde5.callout} calloutTone="danger">
+        {
+          ([["stimulants", "stimulant", "constrict", ["ph:lightning-duotone", "ph:arrows-in-duotone", "ph:heartbeat-duotone"], ["methamphetamine", "cocaine"]], ["pde5", "vascular", "dilate", ["ph:hourglass-duotone", "ph:arrows-out-duotone", "ph:trend-down-duotone"], ["sildenafil", "tadalafil"]]] as const).map(([key, hue, mode, icons, chips], i) => (
+            <section class={`gd-half hue-${hue} gd-in`} style={`--d:${2 + i * 2}`}>
+              <header><h3>{s.stimPde5[key][0]}</h3><div class="gd-half__chips">{chips.map((target) => <GuideChip locale={locale} target={target} />)}</div></header>
+              <GuideVessel mode={mode} />
+              <ol class="gd-steps">{s.stimPde5[key].slice(1).map((item, n) => <li class="gd-in" style={`--d:${4 + i + n}`}><Icon name={icons[n]!} aria-hidden="true" /><span>{item}</span></li>)}</ol>
+            </section>
+          ))
+        }
+        <p class="gd-note gd-in" style="--d:8">{s.stimPde5.note}</p>
+      </GuideSlide>
+
+      <!-- 17 ─ Poppers + PDE5 -->
+      <GuideSlide locale={locale} id="poppersPde5" layout="halves" callout={s.poppersPde5.callout} calloutTone="danger">
+        <section class="gd-half gd-flow gd-in" style="--d:2">
+          <h3>{s.poppersPde5.whyTitle}</h3>
+          <div class="gd-flow__pair">
+            <div class="hue-vascular"><GuideChip locale={locale} target="poppers" class="gd-chip--big" /><Icon name="ph:arrow-down-bold" aria-hidden="true" /><p>{s.poppersPde5.flow.more}</p></div>
+            <div class="hue-vascular"><GuideChip locale={locale} target="sildenafil" class="gd-chip--big" /><Icon name="ph:arrow-down-bold" aria-hidden="true" /><p>{s.poppersPde5.flow.slower}</p></div>
+          </div>
+          <svg class="gd-flow__merge" viewBox="0 0 200 36" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0C50 22 100 12 100 36"></path><path d="M150 0C150 22 100 12 100 36"></path></svg>
+          <p class="gd-flow__step"><Icon name="ph:arrows-out-duotone" aria-hidden="true" />{s.poppersPde5.flow.dilation}</p>
+          <Icon name="ph:arrow-down-bold" class="gd-flow__down" aria-hidden="true" />
+          <a class="gd-flow__end status-dangerous" href={`${root}?card=combo-poppers-pde5`} data-inline-card="combo-poppers-pde5"><Icon name="ph:trend-down-duotone" aria-hidden="true" />{s.poppersPde5.flow.collapse}</a>
+        </section>
+        <section class="gd-half gd-bars gd-in" style="--d:4">
+          <h3>{s.poppersPde5.chartTitle}</h3>
+          <p class="gd-note">{s.poppersPde5.chartSub}</p>
+          <p class="gd-bars__legend"><span class="gd-key gd-key--intimacy">{s.poppersPde5.placebo}</span><span class="gd-key gd-key--desire">{s.poppersPde5.sildenafil}</span></p>
+          {(["systolic", "diastolic"] as const).map((kind) => (
+            <div class="gd-bars__group">
+              <h4>{s.poppersPde5[kind]}</h4>
+              {(["placebo", "sildenafil"] as const).map((arm, i) => (
+                <div class={`gd-bars__row gd-bars__row--${arm}`} title={`${s.poppersPde5[arm]}: −${decimal.format(gtnStudy[kind][arm])} mmHg`} style={`--size:${(gtnStudy[kind][arm] / maxFall) * 100}%;--i:${i}`}>
+                  <span class="gd-sr">{s.poppersPde5[arm]}: </span><i aria-hidden="true"></i><strong>−{decimal.format(gtnStudy[kind][arm])}</strong>
+                </div>
+              ))}
+            </div>
+          ))}
+          <p class="gd-note"><GuideRich locale={locale} text={s.poppersPde5.chartNote} /></p>
+        </section>
+      </GuideSlide>
+
+      <!-- 18 ─ Interactions -->
+      <GuideSlide locale={locale} id="interactions" layout="rows" callout={s.interactions.callout}>
+        {
+          s.interactions.rows.map((row, i) => (
+            <section class="gd-row gd-in" style={`--d:${2 + i}`}>
+              <span class="gd-row__icon"><Icon name={interactionRows[i]!.icon} aria-hidden="true" /></span>
+              <div><h3>{row.title}</h3><p>{row.text}</p></div>
+              <div class="gd-row__chips">{interactionRows[i]!.pairs.map((pair) => <GuideChip locale={locale} target={pair} label={partnerLabel(pair)} />)}</div>
+            </section>
+          ))
+        }
+      </GuideSlide>
+
+      <!-- 19 ─ Harm reduction -->
+      <GuideSlide locale={locale} id="harmReduction" layout="columns">
+        <GuidePanel locale={locale} {...s.harmReduction.substances} icon="ph:shield-check-duotone" icons={["ph:test-tube-duotone", "ph:coffee-duotone", "ph:first-aid-kit-duotone", "ph:hand-heart-duotone"]} order={2} />
+        <GuidePanel locale={locale} {...s.harmReduction.health} icon="ph:heart-duotone" icons={["ph:handshake-duotone", "ph:drop-duotone", "ph:pill-duotone", "ph:compass-duotone"]} order={4} />
+      </GuideSlide>
+
+      <!-- 20 ─ Emergency -->
+      <GuideSlide locale={locale} id="emergency" layout="emergency" callout={s.emergency.callout} calloutTone="danger">
+        <ul class="gd-signs">{s.emergency.signs.map((sign, i) => <li class="gd-in" style={`--d:${1 + i}`}><Icon name={signIcons[i]!} aria-hidden="true" /><span>{sign}</span></li>)}</ul>
+        <div class="gd-phones gd-in" style="--d:5">
+          <h3><Icon name="ph:phone-call-duotone" aria-hidden="true" />{s.emergency.call}</h3>
+          {phones.map((phone) => <a href={`tel:${phone.number}`}><strong>{phone.number}</strong><span>{phone.label}</span></a>)}
+        </div>
+        <section class="gd-aid gd-aid--breathing gd-in" style="--d:6">
+          <span class="gd-aid__icon"><Icon name="ph:wind-duotone" aria-hidden="true" /></span>
+          <h3>{s.emergency.breathing.title}</h3>
+          <ol>{s.emergency.breathing.items.map((item) => <li>{item}</li>)}</ol>
+        </section>
+        <section class="gd-aid gd-aid--cpr gd-in" style="--d:7">
+          <span class="gd-aid__icon"><Icon name="ph:heartbeat-duotone" aria-hidden="true" /></span>
+          <h3>{s.emergency.notBreathing.title}</h3>
+          <ol>{s.emergency.notBreathing.items.map((item) => <li>{item}</li>)}</ol>
+        </section>
+      </GuideSlide>
+
+      <!-- 21 ─ Practice -->
+      <GuideSlide locale={locale} id="practice" layout="quarters">
+        {
+          s.practice.items.map((item, i) => (
+            <section class={`gd-takeaway hue-${practiceHues[i]} gd-in`} style={`--d:${2 + i}`}>
+              <span class="gd-takeaway__icon"><Icon name={practiceIcons[i]!} aria-hidden="true" /></span>
+              <h3>{item.title}</h3>
+              <p><GuideRich locale={locale} text={item.text} /></p>
+            </section>
+          ))
+        }
+      </GuideSlide>
+
+      <!-- 22 ─ Sources -->
+      <GuideSlide locale={locale} id="sources" layout="sources">
+        <ol class="gd-papers">
+          {
+            papers.map((paper, i) => (
+              <li class="gd-in" style={`--d:${1 + i / 3}`}>
+                <a href={`${root}?card=paper-${paper.id}`} data-inline-card={`paper-${paper.id}`} class={`hue-${slides.find((slide) => slide.refs.includes(Number(paper.id)))?.hue ?? "neutral"}`}>
+                  <span class="gd-papers__kind">{copy.card.paperKinds[paper.kind]}</span>
+                  <strong>{paper.short}{paper.year && ` (${paper.year})`}</strong>
+                  <small lang="en">{paper.title}</small>
+                </a>
+              </li>
+            ))
+          }
+          <li class="gd-papers__more gd-in" style="--d:7">
+            <strong>{s.sources.further}</strong>
+            {furtherReading.map((entry) => <a href={entry.url} target="_blank" rel="noreferrer noopener">{entry.name}<Icon name="ph:arrow-up-right-bold" aria-hidden="true" /></a>)}
+          </li>
+        </ol>
+      </GuideSlide>
+    </main>
+
+    <nav class="gd-bar" aria-label={ui.overview}>
+      <a class="gd-bar__home" href={localePath(locale, "/")} aria-label={ui.home}><img src="/favicon.png" alt="" width="28" height="28" /></a>
+      <a class="gd-speaker gd-speaker--small" href={`${root}?card=person-muehlan`} data-inline-card="person-muehlan"><span class="gd-speaker__avatar" aria-hidden="true">UM</span><span>Uli Mühlan</span></a>
+      <ol class="gd-progress">
+        {slides.map((slide, i) => <li><a class={`hue-${slide.hue}`} href={`#slide-${slide.id}`} data-guide-goto={slide.id} title={`${i + 1}. ${s[slide.id].title}`}><span class="gd-sr">{i + 1}. {s[slide.id].title}</span></a></li>)}
+      </ol>
+      <p class="gd-count" aria-hidden="true"><strong data-guide-count>1</strong> / {slides.length}</p>
+      <ul class="gd-langs" aria-label={ui.language}>
+        {locales.map((code) => <li><a href={localePath(code, GUIDE_PATH)} hreflang={code} lang={code} data-guide-lang aria-current={code === locale ? "page" : undefined} aria-label={localeLabels[code]}>{code.toUpperCase()}</a></li>)}
+      </ul>
+      <button type="button" class="gd-btn" data-guide-overview aria-label={ui.overview} title={`${ui.overview} (O)`}><Icon name="ph:squares-four-duotone" aria-hidden="true" /></button>
+      <button type="button" class="gd-btn gd-btn--stage" data-guide-fullscreen aria-label={ui.fullscreen} title={`${ui.fullscreen} (F)`}><Icon name="ph:corners-out-bold" aria-hidden="true" /></button>
+      <button type="button" class="gd-btn gd-btn--stage" data-guide-prev aria-label={ui.previous} title={`${ui.previous} (←)`}><Icon name="ph:arrow-left-bold" aria-hidden="true" /></button>
+      <button type="button" class="gd-btn gd-btn--stage gd-btn--next" data-guide-next aria-label={ui.next} title={`${ui.next} (→)`}><Icon name="ph:arrow-right-bold" aria-hidden="true" /></button>
+    </nav>
+    <p class="gd-hint" data-guide-hint hidden>{ui.hint}</p>
+    <p class="gd-sr" role="status" data-guide-status></p>
+
+    <dialog class="gd-overview" data-guide-dialog aria-label={ui.overview}>
+      <header><h2>{ui.overview}</h2><button type="button" class="gd-btn" data-guide-dialog-close aria-label={ui.close}><Icon name="ph:x-bold" aria-hidden="true" /></button></header>
+      <ol>
+        {slides.map((slide, i) => <li><a class={`hue-${slide.hue}`} href={`#slide-${slide.id}`} data-guide-goto={slide.id}><Icon name={slide.icon} aria-hidden="true" /><span>{i + 1}</span><strong>{s[slide.id].title}</strong></a></li>)}
+      </ol>
+    </dialog>
+
+    <GuideCards locale={locale} />
+    <div id="modal-slot" data-modal-slot></div>
+
+    <script>
+      import { initComboModal } from "../scripts/combo-modal.ts";
+      import { initGuideDeck } from "../scripts/guide-deck.ts";
+      import { initLocalInfo } from "../scripts/local-info.ts";
+      import { initSmilesDrawer } from "../scripts/smiles-drawer.ts";
+      import { initSubstanceCards } from "../scripts/substance-card.ts";
+      import { getPageI18n } from "../i18n/client";
+
+      initLocalInfo();
+      initSubstanceCards();
+      initSmilesDrawer();
+      // The deck first: it reads the slide from the URL a card may replace.
+      initGuideDeck();
+      initComboModal({ rootRoute: getPageI18n()?.comboRoute, keepHash: true });
+    </script>
+  </body>
+</html>

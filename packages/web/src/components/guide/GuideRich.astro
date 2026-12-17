@@ -1,0 +1,23 @@
+---
+/** Copy with `[label](target)` links that open cards. */
+import type { Locale } from "../../i18n/locales";
+import { parseGuideText, resolveGuideLink } from "../../data/guides/chemsex";
+
+interface Props {
+  locale: Locale;
+  text: string;
+}
+
+const { locale, text } = Astro.props;
+const parts = parseGuideText(text).map((part) => ({ ...part, link: part.target ? resolveGuideLink(locale, part.target) : undefined }));
+---
+
+{
+  parts.map(({ text: label, link }) =>
+    link ? (
+      <a href={link.href} {...link.attrs} class:list={["gd-link", `gd-link--${link.kind}`, link.hue && `hue-${link.hue}`, link.status && `status-${link.status}`]}>{label}</a>
+    ) : (
+      <Fragment>{label}</Fragment>
+    )
+  )
+}

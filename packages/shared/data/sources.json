@@ -387,7 +387,7 @@
       "inheritedFrom": null,
       "repositoryRevision": null,
       "sourceRevision": null,
-      "dataRevisionAt": "2026-09-20T20:05:26.000Z",
+      "dataRevisionAt": "2026-10-20T10:19:21.000Z",
       "retrievedAt": null,
       "scientificReviewedAt": null,
       "reviewStatus": "not-recorded",
@@ -629,6 +629,13 @@
           "lastChangedRevision": "39f0742bdedbb38a73fee670158eebffe2bd2ae1",
           "lastChangedAt": "2026-08-16T21:05:52.000Z",
           "url": "https://github.com/psychedelicare/psy.cards/blob/39f0742bdedbb38a73fee670158eebffe2bd2ae1/packages/shared/i18n/content/de/drugs/tramadol.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/de/harm-reduction.json",
+          "sha256": "bda98ef911534c92a568db79570159877c2a9055a275703cf2ea3f1c88256d43",
+          "lastChangedRevision": "d14729a8ff8fd44bc26b2e181076b91d251962af",
+          "lastChangedAt": "2026-10-19T18:12:18.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/d14729a8ff8fd44bc26b2e181076b91d251962af/packages/shared/i18n/content/de/harm-reduction.json"
         },
         {
           "path": "packages/shared/i18n/content/de/status-definitions.json",
@@ -876,6 +883,13 @@
           "url": "https://github.com/psychedelicare/psy.cards/blob/39f0742bdedbb38a73fee670158eebffe2bd2ae1/packages/shared/i18n/content/en/drugs/tramadol.json"
         },
         {
+          "path": "packages/shared/i18n/content/en/harm-reduction.json",
+          "sha256": "f64e47ad21c3f15bf5d250d12c95a72b29b1dfde4c55f7822453cc2a834d1d43",
+          "lastChangedRevision": "d14729a8ff8fd44bc26b2e181076b91d251962af",
+          "lastChangedAt": "2026-10-19T18:12:18.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/d14729a8ff8fd44bc26b2e181076b91d251962af/packages/shared/i18n/content/en/harm-reduction.json"
+        },
+        {
           "path": "packages/shared/i18n/content/en/status-definitions.json",
           "sha256": "618a1491ca3d15156f28d735a6dc31b385a23cadb879f10e0260e1aa2cf30ef7",
           "lastChangedRevision": "39f0742bdedbb38a73fee670158eebffe2bd2ae1",
@@ -1119,6 +1133,13 @@
           "lastChangedRevision": "39f0742bdedbb38a73fee670158eebffe2bd2ae1",
           "lastChangedAt": "2026-08-16T21:05:52.000Z",
           "url": "https://github.com/psychedelicare/psy.cards/blob/39f0742bdedbb38a73fee670158eebffe2bd2ae1/packages/shared/i18n/content/fr/drugs/tramadol.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/fr/harm-reduction.json",
+          "sha256": "6e869df64e626226ad9bad7ef92a26ca7a93780f5d25bf3aeb117ae0bb50fd65",
+          "lastChangedRevision": "d14729a8ff8fd44bc26b2e181076b91d251962af",
+          "lastChangedAt": "2026-10-19T18:12:18.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/d14729a8ff8fd44bc26b2e181076b91d251962af/packages/shared/i18n/content/fr/harm-reduction.json"
         },
         {
           "path": "packages/shared/i18n/content/fr/status-definitions.json",
@@ -1366,6 +1387,13 @@
           "url": "https://github.com/psychedelicare/psy.cards/blob/39f0742bdedbb38a73fee670158eebffe2bd2ae1/packages/shared/i18n/content/it/drugs/tramadol.json"
         },
         {
+          "path": "packages/shared/i18n/content/it/harm-reduction.json",
+          "sha256": "6bc10821c7298ab90bf7735e698320fff79cbeb7779bf622d9a469a5ecaea5e4",
+          "lastChangedRevision": "d14729a8ff8fd44bc26b2e181076b91d251962af",
+          "lastChangedAt": "2026-10-19T18:12:18.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/d14729a8ff8fd44bc26b2e181076b91d251962af/packages/shared/i18n/content/it/harm-reduction.json"
+        },
+        {
           "path": "packages/shared/i18n/content/it/status-definitions.json",
           "sha256": "a21cce0bb7d22b262e2a55cd5198d077dbe229b7350d6d77fba1089a475c27df",
           "lastChangedRevision": "39f0742bdedbb38a73fee670158eebffe2bd2ae1",
@@ -1409,31 +1437,87 @@
         },
         {
           "path": "packages/shared/i18n/ui/de.json",
-          "sha256": "e2c994d92b6037c421159574c9c140fc1da97c3b74951852a13c400e8b71b8a0",
-          "lastChangedRevision": "cac37b1c35a9fcb7b4a08f0068eac361ff9eed69",
-          "lastChangedAt": "2026-09-20T20:05:26.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/cac37b1c35a9fcb7b4a08f0068eac361ff9eed69/packages/shared/i18n/ui/de.json"
+          "sha256": "095890dbbc562fd805842b0fe60865a422882586baebc78840b9a7c2becfe32d",
+          "lastChangedRevision": "8a59c5940b1b541df97ac46015a1f3ed065957bb",
+          "lastChangedAt": "2026-10-20T10:19:21.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/8a59c5940b1b541df97ac46015a1f3ed065957bb/packages/shared/i18n/ui/de.json"
         },
         {
           "path": "packages/shared/i18n/ui/en.json",
-          "sha256": "3b90958d6345e351fac4577f8ddf30c5df3d5f6e1582cb191dc22b20d632520c",
-          "lastChangedRevision": "cac37b1c35a9fcb7b4a08f0068eac361ff9eed69",
-          "lastChangedAt": "2026-09-20T20:05:26.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/cac37b1c35a9fcb7b4a08f0068eac361ff9eed69/packages/shared/i18n/ui/en.json"
+          "sha256": "30fa2717bd5d44c4f15a20d4e38946c3efdc737c81d9afe0f41f27d75744980d",
+          "lastChangedRevision": "8a59c5940b1b541df97ac46015a1f3ed065957bb",
+          "lastChangedAt": "2026-10-20T10:19:21.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/8a59c5940b1b541df97ac46015a1f3ed065957bb/packages/shared/i18n/ui/en.json"
         },
         {
           "path": "packages/shared/i18n/ui/fr.json",
-          "sha256": "204fa0693b784700c7bc1c64e720f4e543de39b259853c57ad6e2ceb4a108e86",
-          "lastChangedRevision": "cac37b1c35a9fcb7b4a08f0068eac361ff9eed69",
-          "lastChangedAt": "2026-09-20T20:05:26.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/cac37b1c35a9fcb7b4a08f0068eac361ff9eed69/packages/shared/i18n/ui/fr.json"
+          "sha256": "07f5db8224b5b067dcc19377948b3545765284ae2614bbab4ced91ad6eb03cac",
+          "lastChangedRevision": "8a59c5940b1b541df97ac46015a1f3ed065957bb",
+          "lastChangedAt": "2026-10-20T10:19:21.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/8a59c5940b1b541df97ac46015a1f3ed065957bb/packages/shared/i18n/ui/fr.json"
         },
         {
           "path": "packages/shared/i18n/ui/it.json",
-          "sha256": "2023a623c3e3a0d502d6fc7e95e4ef2baf3591570de057327ff5d415c8e14eab",
-          "lastChangedRevision": "cac37b1c35a9fcb7b4a08f0068eac361ff9eed69",
-          "lastChangedAt": "2026-09-20T20:05:26.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/cac37b1c35a9fcb7b4a08f0068eac361ff9eed69/packages/shared/i18n/ui/it.json"
+          "sha256": "4e20596b8c65ef62871e12a91f6f642106f3d4d04a7f432b6c70ba226ab27b8e",
+          "lastChangedRevision": "8a59c5940b1b541df97ac46015a1f3ed065957bb",
+          "lastChangedAt": "2026-10-20T10:19:21.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/8a59c5940b1b541df97ac46015a1f3ed065957bb/packages/shared/i18n/ui/it.json"
+        }
+      ]
+    },
+    {
+      "id": "local-harm-reduction",
+      "name": "psy.cards · harm reduction ratings",
+      "kind": "local",
+      "role": "Two-sided card ratings and personal-dose formulas",
+      "url": "https://github.com/psychedelicare/psy.cards/blob/main/packages/shared/data/harm-reduction.json",
+      "description": "Per-substance primary route, reference compounds for classes, acute toxicity margins transcribed from Gable (2004, Addiction 99:686–696), dependence ratings informed by Nutt et al. (2007, Lancet 369:1047–1053), spacing patterns and personal-dose formulas. Card texts live in i18n/content/{locale}/harm-reduction.json.",
+      "licenseStatement": "Local editorial dataset; cited publications remain under their publishers' terms.",
+      "fields": [
+        {
+          "path": "substances.[key].primaryRoute, doseFrom",
+          "web": "Route shown first on the card front; class cards borrow a named reference compound's TripSit dosing.",
+          "ios": "Not exported.",
+          "transformation": "Other routes stay available in a popover; opioids, MAOIs and SSRIs deliberately show no standard dose."
+        },
+        {
+          "path": "substances.[key].margin, gable2004[]",
+          "web": "Toxicity margin meter and comparison chart.",
+          "ios": "Not exported.",
+          "transformation": "Ratios from Gable 2004 Table 1; extrapolated (animal-derived) values are flagged. Classes name the compound used (e.g. heroin for opioids)."
+        },
+        {
+          "path": "substances.[key].dependence",
+          "web": "Dependence meter (1–5).",
+          "ios": "Not exported.",
+          "transformation": "Editorial 1–5 rating; Nutt et al. 2007 mean dependence scores (0–3) are shown where available, other ratings are labelled as estimates."
+        },
+        {
+          "path": "substances.[key].spacing, personal",
+          "web": "Spacing pattern and the personalised 'For you' tile.",
+          "ios": "Not exported.",
+          "transformation": "MDMA 1.5/1.3 mg/kg (Saferparty), caffeine 3 mg/kg single dose and 400 mg/day (EFSA 2015), alcohol Widmark r = 0.68/0.55, DXM mg/kg × body weight."
+        }
+      ],
+      "limitations": [
+        "Safety ratios describe acute lethality of a single substance in a healthy adult without tolerance; they ignore mixing, accidents, mental health and addiction.",
+        "Dependence ratings for substances not scored by Nutt et al. are editorial estimates pending review.",
+        "Harm reduction texts and their FR/DE/IT translations are local editorial content and need scientific and language review before print."
+      ],
+      "inheritedFrom": null,
+      "repositoryRevision": null,
+      "sourceRevision": null,
+      "dataRevisionAt": "2026-10-19T18:12:18.000Z",
+      "retrievedAt": null,
+      "scientificReviewedAt": null,
+      "reviewStatus": "not-recorded",
+      "imports": [
+        {
+          "path": "packages/shared/data/harm-reduction.json",
+          "sha256": "a7c96ab4a4005ec386cc1a209d77e3b4ad612590779e36491e0086e541f54283",
+          "lastChangedRevision": "d14729a8ff8fd44bc26b2e181076b91d251962af",
+          "lastChangedAt": "2026-10-19T18:12:18.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/d14729a8ff8fd44bc26b2e181076b91d251962af/packages/shared/data/harm-reduction.json"
         }
       ]
     },
