@@ -1,54 +1,126 @@
 import SwiftUI
 
+enum SubstanceFilter: Hashable {
+    case all
+    case unreviewed
+    case group(String)
+}
+
 struct SubstanceListView: View {
     @Environment(DataPackStore.self) private var store
+    @Environment(AppPreferencesStore.self) private var prefs
     @Binding var selectedKey: String?
     /// Rows become zoom sources for the floating card when given.
     var zoomNamespace: Namespace.ID? = nil
     var onChoose: ((String) -> Void)? = nil
     var onLongPress: (() -> Void)? = nil
-    @State private var query = ""
-    @State private var selectedGroup: String? = nil
-    @FocusState private var searchFocused: Bool
+    var onOpenSearch: (() -> Void)? = nil
 
-    private var filtered: [Substance] {
-        let base = store.search(query)
-        guard let selectedGroup else { return base }
-        return base.filter { $0.group == selectedGroup }
+    @State private var query = ""
+    @State private var activeFilter: SubstanceFilter = .all
+    @FocusState private var searchFocused: Bool
+    @Namespace private var filterGlassNS
+
+    private var visibleBase: [Substance] {
+        let base = store.visibleSubstances
+        return prefs.showUnreviewed ? base : base.filter { !$0.isUnreviewed }
     }
 
-    private var grouped: [(group: String, items: [Substance])] {
-        store.groups.compactMap { group in
-            let items = filtered.filter { $0.group == group }
-            guard !items.isEmpty else { return nil }
-            return (group, items)
+    private var filteredItems: [Substance] {
+        let searched: [Substance]
+        let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        if trimmed.isEmpty {
+            searched = visibleBase
+        } else {
+            searched = visibleBase.filter { sub in
+                sub.searchTerms.contains { $0.lowercased().contains(trimmed) }
+                    || sub.key.lowercased().contains(trimmed)
+                    || sub.slug.lowercased().contains(trimmed)
+            }
+        }
+
+        let byFilter: [Substance]
+        switch activeFilter {
+        case .all:
+            byFilter = searched
+        case .unreviewed:
+            byFilter = searched.filter(\.isUnreviewed)
+        case let .group(group):
+            byFilter = searched.filter { $0.group == group }
+        }
+
+        return byFilter.sorted {
+            $0.prettyName.localizedStandardCompare($1.prettyName) == .orderedAscending
+        }
+    }
+
+    private var accentColor: Color {
+        switch activeFilter {
+        case let .group(group): PsyCardsColors.group(group)
+        case .unreviewed: PsyCardsColors.caution
+        case .all: PsyCardsColors.dissociative
         }
     }
 
     var body: some View {
-        ScrollView {
+        Group {
+            if prefs.browseMode == .wheel {
+                WheelBrowserView(
+                    selectedKey: $selectedKey,
+                    onChoose: onChoose
+                )
+            } else {
+                listContent
+            }
+        }
+        .background {
+            PsyCardsBackground(accent: accentColor)
+                .animation(.smooth, value: activeFilter)
+        }
+        .navigationTitle("psy.cards")
+        .toolbar(.hidden, for: .navigationBar)
+        .safeAreaBar(edge: .top, spacing: 0) {
+            VStack(alignment: .leading, spacing: 10) {
+                topChromeRow
+                    .padding(.horizontal, PsyCardsSpacing.m)
+                if prefs.browseMode == .list {
+                    searchBar
+                        .padding(.horizontal, PsyCardsSpacing.m)
+                    filterChips
+                }
+            }
+            .padding(.top, 8)
+            .padding(.bottom, 6)
+        }
+        .scrollEdgeEffectStyle(.soft, for: .top)
+        .onChange(of: prefs.showUnreviewed) { _, shown in
+            if !shown && activeFilter == .unreviewed {
+                withAnimation(.smooth) { activeFilter = .all }
+            }
+        }
+    }
+
+    // MARK: List
+
+    private var listContent: some View {
+        let items = filteredItems
+        return ScrollView {
             VStack(alignment: .leading, spacing: PsyCardsSpacing.m) {
                 header
                 LazyVStack(alignment: .leading, spacing: 10) {
-                    ForEach(grouped, id: \.group) { section in
-                        Section {
-                            ForEach(section.items) { substance in
-                                Button {
-                                    selectedKey = substance.key
-                                    onChoose?(substance.key)
-                                } label: {
-                                    SubstanceRow(substance: substance, isSelected: selectedKey == substance.key)
-                                        .zoomSource(id: substance.key, in: zoomNamespace)
-                                }
-                                .buttonStyle(RowPressStyle())
-                                .accessibilityIdentifier("row-\(substance.slug)")
-                            }
-                        } header: {
-                            sectionHeader(section.group)
+                    ForEach(items) { substance in
+                        Button {
+                            selectedKey = substance.key
+                            onChoose?(substance.key)
+                        } label: {
+                            SubstanceRow(substance: substance, isSelected: selectedKey == substance.key)
+                                .zoomSource(id: substance.key, in: zoomNamespace)
                         }
+                        .buttonStyle(RowPressStyle())
+                        .accessibilityIdentifier("row-\(substance.slug)")
                     }
                 }
-                if grouped.isEmpty {
+                if items.isEmpty {
                     ContentUnavailableView.search(text: query)
                         .padding(.top, 40)
                 }
@@ -63,148 +135,253 @@ struct SubstanceListView: View {
             isEnabled: onLongPress != nil
         )
         .accessibilityAction(named: Text(store.t("dial.ariaLabel"))) { onLongPress?() }
-        .background {
-            PsyCardsBackground(accent: PsyCardsColors.group(selectedGroup ?? "dissociative"))
-                .animation(.smooth, value: selectedGroup)
-        }
-        .navigationTitle("psy.cards")
-        .toolbar(.hidden, for: .navigationBar)
-        // Brand, search and filters float over the list on its own
-        // background; cards scrolling under them fade out softly.
-        .safeAreaBar(edge: .top, spacing: 0) {
-            VStack(alignment: .leading, spacing: 14) {
-                brandBar
-                    .padding(.horizontal, PsyCardsSpacing.m)
-                searchField
-                    .padding(.horizontal, PsyCardsSpacing.m)
-                groupChips
+    }
+
+    // MARK: Top Chrome (Brand + List/Wheel Switcher + Unreviewed Eye Toggle)
+
+    private var topChromeRow: some View {
+        HStack(spacing: 6) {
+            brandBar
+            Spacer(minLength: 4)
+            GlassEffectContainer(spacing: 6) {
+                HStack(spacing: 6) {
+                    browseModeToggle
+                    if store.unreviewedVisibleCount > 0 {
+                        unreviewedEyeToggle
+                    }
+                }
             }
-            .padding(.top, 8)
+            .fixedSize(horizontal: true, vertical: false)
         }
-        .scrollEdgeEffectStyle(.soft, for: .top)
     }
 
     private var brandBar: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: 7) {
             Image("Logo")
                 .resizable()
                 .scaledToFit()
-                .frame(width: 34, height: 34)
-                .clipShape(.rect(cornerRadius: 8, style: .continuous))
-                .shadow(color: .black.opacity(0.35), radius: 6, y: 2)
+                .frame(width: 26, height: 26)
+                .clipShape(.rect(cornerRadius: 6, style: .continuous))
+                .shadow(color: .black.opacity(0.35), radius: 5, y: 2)
                 .accessibilityHidden(true)
             Text("psy.cards")
-                .font(.title2.weight(.heavy))
+                .font(.headline.weight(.heavy))
                 .foregroundStyle(PsyCardsColors.fg)
+                .lineLimit(1)
+                .minimumScaleFactor(0.75)
         }
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isHeader)
     }
 
-    private var searchField: some View {
+    private var browseModeToggle: some View {
+        HStack(spacing: 2) {
+            modeButton(.list, title: store.t("landing.viewList"), icon: "list.bullet")
+            modeButton(.wheel, title: store.t("landing.viewWheel"), icon: "circle.hexagongrid")
+        }
+        .padding(3)
+        .glassEffect(.regular.interactive(), in: .capsule)
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(store.t("landing.browseSwitchAria"))
+    }
+
+    private func modeButton(_ mode: BrowseMode, title: String, icon: String) -> some View {
+        let selected = prefs.browseMode == mode
+        return Button {
+            withAnimation(.spring(response: 0.32, dampingFraction: 0.85)) {
+                prefs.browseMode = mode
+            }
+        } label: {
+            HStack(spacing: 4) {
+                Image(systemName: icon)
+                    .font(.caption.weight(.bold))
+                Text(title)
+                    .font(.caption.weight(.bold))
+                    .lineLimit(1)
+            }
+            .fixedSize(horizontal: true, vertical: false)
+            .foregroundStyle(selected ? PsyCardsColors.ink : PsyCardsColors.fg)
+            .padding(.horizontal, 9)
+            .frame(minHeight: 34)
+            .background(selected ? PsyCardsColors.fg : .clear, in: .capsule)
+            .contentShape(.capsule)
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(selected ? [.isSelected] : [])
+        .accessibilityIdentifier("browse-mode-\(mode.rawValue)")
+    }
+
+    private var unreviewedEyeToggle: some View {
+        let on = prefs.showUnreviewed
+        return Button {
+            withAnimation(.spring(response: 0.32, dampingFraction: 0.85)) {
+                prefs.showUnreviewed.toggle()
+            }
+        } label: {
+            HStack(spacing: 4) {
+                PhIcon(on ? "eye-bold" : "eye-slash-bold", size: 14)
+                Text("\(store.unreviewedVisibleCount)")
+                    .font(.caption.weight(.heavy).monospacedDigit())
+                    .lineLimit(1)
+            }
+            .fixedSize(horizontal: true, vertical: false)
+            .foregroundStyle(on ? PsyCardsColors.unreviewedBadgeFg : PsyCardsColors.fgMute)
+            .padding(.horizontal, 9)
+            .frame(minWidth: 44, minHeight: 40)
+            .contentShape(.capsule)
+        }
+        .buttonStyle(.plain)
+        .glassEffect(
+            on ? .regular.tint(PsyCardsColors.caution.opacity(0.25)).interactive() : .regular.interactive(),
+            in: .capsule
+        )
+        .accessibilityLabel(store.t("landing.unreviewedToggleAria"))
+        .accessibilityValue(on ? "On, \(store.unreviewedVisibleCount)" : "Off")
+        .accessibilityAddTraits(.isToggle)
+        .accessibilityIdentifier("toggle-unreviewed")
+    }
+
+    // MARK: Search Bar (inline filter + universal search trigger for combos/slang)
+
+    private var searchBar: some View {
         HStack(spacing: 8) {
-            Image(systemName: "magnifyingglass")
-                .font(.body.weight(.semibold))
-                .foregroundStyle(PsyCardsColors.fgMute)
-            TextField(store.t("search.placeholder"), text: $query)
-                .focused($searchFocused)
-                .textFieldStyle(.plain)
-                .submitLabel(.search)
-                .autocorrectionDisabled()
-                .textInputAutocapitalization(.never)
-                .foregroundStyle(PsyCardsColors.fg)
-                .accessibilityIdentifier("search")
-            if !query.isEmpty {
-                Button {
-                    query = ""
-                } label: {
-                    Image(systemName: "xmark.circle.fill")
-                        .foregroundStyle(PsyCardsColors.fgMute)
+            HStack(spacing: 8) {
+                Image(systemName: "magnifyingglass")
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(PsyCardsColors.fgMute)
+                TextField(store.t("search.placeholder"), text: $query)
+                    .focused($searchFocused)
+                    .textFieldStyle(.plain)
+                    .submitLabel(.search)
+                    .autocorrectionDisabled()
+                    .textInputAutocapitalization(.never)
+                    .writingToolsBehavior(.disabled)
+                    .foregroundStyle(PsyCardsColors.fg)
+                    .accessibilityIdentifier("search")
+                if !query.isEmpty {
+                    Button {
+                        query = ""
+                    } label: {
+                        Image(systemName: "xmark.circle.fill")
+                            .foregroundStyle(PsyCardsColors.fgMute)
+                            .frame(width: 32, height: 32)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(store.t("layout.close"))
+                    .accessibilityIdentifier("search-clear")
+                }
+            }
+            .padding(.horizontal, 14)
+            .frame(minHeight: 44)
+            .contentShape(.capsule)
+            .onTapGesture { searchFocused = true }
+            .glassEffect(.regular.interactive(), in: .capsule)
+
+            if let onOpenSearch {
+                Button(action: onOpenSearch) {
+                    Image(systemName: "sparkle.magnifyingglass")
+                        .font(.body.weight(.semibold))
+                        .foregroundStyle(PsyCardsColors.fg)
+                        .frame(width: 44, height: 44)
+                        .contentShape(.circle)
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel(store.t("layout.close"))
-                .accessibilityIdentifier("search-clear")
+                .glassEffect(.regular.interactive(), in: .circle)
+                .accessibilityLabel(store.t("comboTable.searchAriaLabel"))
+                .accessibilityIdentifier("universal-search-trigger")
             }
         }
-        .padding(.horizontal, 14)
-        .frame(height: 46)
-        .contentShape(.capsule)
-        .onTapGesture { searchFocused = true }
-        .glassEffect(.regular.interactive(), in: .capsule)
     }
 
-    private var header: some View {
-        VStack(alignment: .leading, spacing: PsyCardsSpacing.s) {
-            Text(store.t("landing.title"))
-                .font(.largeTitle.bold())
-                .foregroundStyle(PsyCardsColors.fg)
-            Text(store.t("landing.lede"))
-                .font(.body)
-                .foregroundStyle(PsyCardsColors.fgMute)
-        }
-        .padding(.top, PsyCardsSpacing.s)
-    }
+    // MARK: Filter Chips (`All` + animated `Unreviewed (5)` + 7 visible categories)
 
-    private func sectionHeader(_ group: String) -> some View {
-        HStack(spacing: 8) {
-            Capsule()
-                .fill(PsyCardsColors.group(group))
-                .frame(width: 14, height: 4)
-            Text(store.groupLabel(group))
-                .font(.footnote.weight(.heavy))
-                .tracking(1.1)
-                .textCase(.uppercase)
-                .foregroundStyle(PsyCardsColors.group(group))
-            Spacer()
-        }
-        .padding(.top, 14)
-        .padding(.bottom, 4)
-        .accessibilityAddTraits(.isHeader)
-    }
-
-    private var groupChips: some View {
+    private var filterChips: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             GlassEffectContainer(spacing: 6) {
                 HStack(spacing: 6) {
-                    chip(title: store.t("landing.tabAll"), group: nil)
-                    ForEach(store.groups, id: \.self) { group in
-                        chip(title: store.groupLabel(group), group: group)
+                    chip(title: store.t("landing.tabAll"), filter: .all, accent: nil, isDashed: false)
+                        .glassEffectID("filter-all", in: filterGlassNS)
+
+                    if prefs.showUnreviewed && store.unreviewedVisibleCount > 0 {
+                        chip(
+                            title: "\(store.t("landing.tabUnreviewed")) (\(store.unreviewedVisibleCount))",
+                            filter: .unreviewed,
+                            accent: PsyCardsColors.caution,
+                            isDashed: true
+                        )
+                        .glassEffectID("filter-unreviewed", in: filterGlassNS)
+                        .glassEffectTransition(.matchedGeometry)
+                    }
+
+                    ForEach(store.visibleGroups, id: \.self) { group in
+                        chip(
+                            title: store.groupLabel(group),
+                            filter: .group(group),
+                            accent: PsyCardsColors.group(group),
+                            isDashed: false
+                        )
+                        .glassEffectID("filter-\(group)", in: filterGlassNS)
                     }
                 }
                 .padding(.horizontal, PsyCardsSpacing.m)
-                .padding(.bottom, 8)
+                .padding(.vertical, 4)
             }
         }
-        .accessibilityLabel(store.t("categoryNav.ariaLabel"))
+        .accessibilityLabel(store.t("landing.categoriesAria"))
     }
 
-    private func chip(title: String, group: String?) -> some View {
-        let selected = selectedGroup == group
+    private func chip(title: String, filter: SubstanceFilter, accent: Color?, isDashed: Bool) -> some View {
+        let selected = activeFilter == filter
         return Button {
             withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) {
-                selectedGroup = group
+                activeFilter = filter
             }
         } label: {
-            VStack(spacing: 4) {
+            VStack(spacing: 3) {
                 Text(title)
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(selected ? PsyCardsColors.ink : PsyCardsColors.fg)
-                if let group {
+                    .foregroundStyle(selected ? PsyCardsColors.ink : (isDashed ? PsyCardsColors.unreviewedBadgeFg : PsyCardsColors.fg))
+                if let accent {
                     Capsule()
-                        .fill(selected ? PsyCardsColors.ink.opacity(0.5) : PsyCardsColors.group(group))
+                        .fill(selected ? PsyCardsColors.ink.opacity(0.5) : accent)
                         .frame(height: 3)
                 }
             }
             .fixedSize()
             .padding(.horizontal, 14)
             .padding(.vertical, 8)
+            .frame(minHeight: 40)
         }
         .buttonStyle(.plain)
         .glassEffect(
-            selected ? .regular.tint(group.map(PsyCardsColors.group) ?? PsyCardsColors.fg).interactive() : .regular.interactive(),
+            selected
+                ? .regular.tint(accent ?? PsyCardsColors.fg).interactive()
+                : (isDashed ? .regular.tint(PsyCardsColors.caution.opacity(0.16)).interactive() : .regular.interactive()),
             in: .capsule
         )
+        .overlay {
+            if isDashed && !selected {
+                Capsule().strokeBorder(
+                    PsyCardsColors.unreviewedBadgeBorder,
+                    style: StrokeStyle(lineWidth: 1, dash: [4, 3])
+                )
+                .allowsHitTesting(false)
+            }
+        }
         .accessibilityAddTraits(selected ? [.isSelected] : [])
+        .accessibilityIdentifier("chip-\(title.lowercased())")
+    }
+
+    private var header: some View {
+        VStack(alignment: .leading, spacing: PsyCardsSpacing.xs) {
+            Text(store.t("landing.title"))
+                .font(.title.bold())
+                .foregroundStyle(PsyCardsColors.fg)
+            Text(store.t("landing.lede"))
+                .font(.subheadline)
+                .foregroundStyle(PsyCardsColors.fgMute)
+        }
+        .padding(.top, 4)
     }
 }
 
@@ -220,73 +397,124 @@ private extension View {
 }
 
 private struct RowPressStyle: ButtonStyle {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .scaleEffect(configuration.isPressed ? 0.98 : 1)
-            .animation(.spring(response: 0.25, dampingFraction: 0.7), value: configuration.isPressed)
+            .scaleEffect(configuration.isPressed && !reduceMotion ? 0.98 : 1)
+            .animation(reduceMotion ? nil : .spring(response: 0.25, dampingFraction: 0.7), value: configuration.isPressed)
     }
 }
 
-/// List card (web `SubstanceListCard.astro`): name, a few aliases, timing
-/// and the common oral dose, with the molecule as a faded watermark.
+/// List card (web `SubstanceListCard.astro`): 60×60 category-tinted white
+/// molecule tile, name + unreviewed badge, up to 3 curated aliases (+N),
+/// timing & common oral dose.
 struct SubstanceRow: View {
     @Environment(DataPackStore.self) private var store
     let substance: Substance
     var isSelected: Bool = false
 
+    private static let aliasLimit = 3
+
     var body: some View {
-        let hue = PsyCardsColors.group(substance.group)
-        VStack(alignment: .leading, spacing: 8) {
-            Text(substance.prettyName)
-                .font(.title3.weight(.heavy))
-                .foregroundStyle(PsyCardsColors.fg)
-            if !substance.listAliases.isEmpty {
-                HStack(spacing: 5) {
-                    ForEach(substance.listAliases, id: \.self) { alias in
-                        Text(alias)
-                            .font(.caption.weight(.medium))
-                            .foregroundStyle(PsyCardsColors.inkSoft)
-                            .lineLimit(1)
-                            .padding(.horizontal, 7)
-                            .padding(.vertical, 3)
-                            .background(PsyCardsColors.fg.opacity(0.08), in: .rect(cornerRadius: 6, style: .continuous))
+        let rawHue = PsyCardsColors.group(substance.group)
+        let hue = substance.isUnreviewed
+            ? PsyCardsColors.ink3.mix(with: rawHue, by: 0.36, in: .perceptual)
+            : rawHue
+        let shownAliases = Array(substance.listAliases.prefix(Self.aliasLimit))
+        let extraAliases = max(0, substance.aliases.count - shownAliases.count)
+
+        HStack(alignment: .center, spacing: 14) {
+            // 60×60 category-tinted tile with white molecule artwork (web SubstanceListCard)
+            ZStack {
+                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    .fill(hue.opacity(substance.isUnreviewed ? 0.22 : 0.28))
+                if let info = substance.molecule {
+                    Image(info.assetName)
+                        .renderingMode(.template)
+                        .resizable()
+                        .scaledToFit()
+                        .foregroundStyle(.white.opacity(substance.isUnreviewed ? 0.72 : 0.92))
+                        .padding(7)
+                } else {
+                    Image(systemName: PsyCardsColors.groupSymbol(substance.group))
+                        .font(.title3.weight(.semibold))
+                        .foregroundStyle(.white.opacity(0.85))
+                }
+            }
+            .frame(width: 60, height: 60)
+            .overlay {
+                if substance.isUnreviewed {
+                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        .strokeBorder(PsyCardsColors.unreviewedBadgeBorder, style: StrokeStyle(lineWidth: 1, dash: [3, 2]))
+                }
+            }
+            .accessibilityHidden(true)
+
+            VStack(alignment: .leading, spacing: 6) {
+                HStack(spacing: 6) {
+                    Text(PsyCardsColors.formattedDisplayName(substance.prettyName))
+                        .font(.headline.weight(.heavy))
+                        .foregroundStyle(PsyCardsColors.fg)
+                        .lineLimit(1)
+                    if substance.isUnreviewed {
+                        UnreviewedBadge(compact: true)
+                    }
+                }
+                if !shownAliases.isEmpty {
+                    FlowLayout(spacing: 5, lineSpacing: 4) {
+                        ForEach(shownAliases, id: \.self) { alias in
+                            Text(alias)
+                                .font(.caption.weight(.medium))
+                                .foregroundStyle(PsyCardsColors.inkSoft)
+                                .lineLimit(1)
+                                .padding(.horizontal, 6)
+                                .padding(.vertical, 2)
+                                .background(PsyCardsColors.fg.opacity(0.08), in: .rect(cornerRadius: 6, style: .continuous))
+                        }
+                        if extraAliases > 0 {
+                            Text("+\(extraAliases)")
+                                .font(.caption2.weight(.bold))
+                                .foregroundStyle(PsyCardsColors.fgMute)
+                                .padding(.horizontal, 5)
+                                .padding(.vertical, 2)
+                        }
+                    }
+                }
+                if !substance.listMeta.isEmpty {
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 12) { metaItems }
+                        VStack(alignment: .leading, spacing: 3) { metaItems }
                     }
                 }
             }
-            if !substance.listMeta.isEmpty {
-                ViewThatFits(in: .horizontal) {
-                    HStack(spacing: 14) { metaItems }
-                    VStack(alignment: .leading, spacing: 4) { metaItems }
-                }
-            }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 14)
+        .padding(.horizontal, 14)
+        .padding(.vertical, 12)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(alignment: .trailing) {
-            if let info = substance.molecule {
-                Image(info.assetName)
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 130, height: 130)
-                    .opacity(0.16)
-                    .offset(x: 18)
-                    .accessibilityHidden(true)
-            }
-        }
         .background {
             LinearGradient(
-                colors: [hue.opacity(isSelected ? 0.3 : 0.1), hue.opacity(isSelected ? 0.12 : 0.02)],
+                colors: [hue.opacity(isSelected ? 0.28 : 0.09), hue.opacity(isSelected ? 0.1 : 0.02)],
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
             )
         }
-        .background(PsyCardsColors.ink2.opacity(0.75))
+        .background(PsyCardsColors.ink2.opacity(0.8))
         .clipShape(.rect(cornerRadius: 18, style: .continuous))
         .overlay {
-            RoundedRectangle(cornerRadius: 18, style: .continuous)
-                .strokeBorder(isSelected ? hue.opacity(0.6) : PsyCardsColors.fg.opacity(0.1), lineWidth: 1)
+            if substance.isUnreviewed {
+                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    .strokeBorder(
+                        isSelected ? hue.opacity(0.75) : PsyCardsColors.unreviewedBadgeBorder,
+                        style: StrokeStyle(lineWidth: 1, dash: [5, 3])
+                    )
+            } else {
+                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    .strokeBorder(isSelected ? hue.opacity(0.65) : PsyCardsColors.fg.opacity(0.1), lineWidth: 1)
+            }
         }
+        .opacity(substance.isUnreviewed && !isSelected ? 0.82 : 1)
         .contentShape(.rect(cornerRadius: 18))
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(isSelected ? [.isSelected, .isButton] : .isButton)
@@ -307,10 +535,10 @@ struct SubstanceRow: View {
 
     private func meta(icon: String, text: String, label: String) -> some View {
         HStack(spacing: 4) {
-            PhIcon(icon, size: 14)
+            PhIcon(icon, size: 13)
                 .foregroundStyle(PsyCardsColors.fgMute)
             Text(text)
-                .font(.footnote.weight(.bold))
+                .font(.caption.weight(.bold))
                 .foregroundStyle(PsyCardsColors.fg)
                 .lineLimit(1)
         }

@@ -5,6 +5,7 @@ struct PsyCardsApp: App {
     @State private var store = DataPackStore()
     @State private var bodyProfile = BodyProfileStore()
     @State private var localInfo = LocalInfoStore()
+    @State private var preferences = AppPreferencesStore()
 
     var body: some Scene {
         WindowGroup {
@@ -12,8 +13,14 @@ struct PsyCardsApp: App {
                 .environment(store)
                 .environment(bodyProfile)
                 .environment(localInfo)
+                .environment(preferences)
                 .environment(\.locale, store.swiftLocale)
                 .preferredColorScheme(.dark)
+                .task {
+                    async let packLoad: Void = store.loadInitial()
+                    async let localLoad: Void = localInfo.loadIfNeeded()
+                    _ = await (packLoad, localLoad)
+                }
         }
     }
 }

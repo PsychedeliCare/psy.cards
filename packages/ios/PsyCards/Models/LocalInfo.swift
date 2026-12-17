@@ -73,13 +73,18 @@ struct Organisation: Decodable, Hashable, Sendable, Identifiable {
 
     var link: URL? { url.flatMap(URL.init(string:)) }
 
+    /// Priority score matching web `local-info.ts`: featured*4 + (national?2:online?1:0).
+    var rankScore: Int {
+        (featured ? 4 : 0) + (scope == "national" ? 2 : scope == "online" ? 1 : 0)
+    }
+
     func description(locale: String) -> String? {
         description[locale] ?? description["en"]
     }
 }
 
-/// The person's country (web `scripts/local-info.ts`): chosen in Settings,
-/// otherwise the device region. Stays on the device.
+/// The person's country (web `scripts/local-info.ts`): chosen in Settings
+/// or from a card, otherwise the device region. Stays on the device.
 @Observable
 @MainActor
 final class LocalInfoStore {
@@ -87,19 +92,45 @@ final class LocalInfoStore {
     private(set) var code: String?
     /// Whether the person picked the country (vs. the device region).
     private(set) var isChosen = false
+    private(set) var isLoaded = false
 
     private let defaults: UserDefaults
     private static let storageKey = "psy.cards:country"
     private static let maxOrganisations = 3
 
-    init(defaults: UserDefaults = .standard) {
+    init(defaults: UserDefaults = .standard, countries: [String: CountryInfo]? = nil) {
         self.defaults = defaults
-        countries = (try? Self.decode())?.countries ?? [:]
+        if let countries {
+            applyLoadedCountries(countries)
+        }
+    }
+
+    func loadIfNeeded() async {
+        guard !isLoaded else { return }
+        let decoded = await Task.detached(priority: .userInitiated) {
+            (try? Self.decodeFromBundle())?.countries ?? [:]
+        }.value
+        applyLoadedCountries(decoded)
+    }
+
+    /// Synchronous helper for unit tests.
+    func loadSynchronously() {
+        let decoded = (try? Self.decodeFromBundle())?.countries ?? [:]
+        applyLoadedCountries(decoded)
+    }
+
+    private func applyLoadedCountries(_ loaded: [String: CountryInfo]) {
+        countries = loaded
+        isLoaded = true
         if let saved = defaults.string(forKey: Self.storageKey), countries[saved] != nil {
             code = saved
             isChosen = true
         } else if let region = Locale.current.region?.identifier, countries[region] != nil {
             code = region
+            isChosen = false
+        } else {
+            code = nil
+            isChosen = false
         }
     }
 
@@ -131,18 +162,31 @@ final class LocalInfoStore {
     }
 
     /// Substance-specific services first, then general ones (not poison
-    /// centres, which the emergency tile already shows).
-    func organisations(for key: String) -> [Organisation] {
+    /// centres, which the emergency tile already shows), ranked by
+    /// `featured*4 + (national?2:online?1:0)` matching web `local-info.ts`.
+    func organisations(for key: String, limit: Int? = nil) -> [Organisation] {
         guard let current else { return [] }
+        let cap = limit ?? Self.maxOrganisations
         let shown = current.organisations.filter { !$0.services.contains("poison-centre") }
-        let specific = shown.filter { $0.substances.contains(key) }
-        let general = shown.filter { $0.substances.contains("all") }
+        let specific = Self.rank(shown.filter { $0.substances.contains(key) })
+        let general = Self.rank(shown.filter { $0.substances.contains("all") })
         var picked: [Organisation] = []
         for org in specific + general where !picked.contains(org) {
             picked.append(org)
-            if picked.count == Self.maxOrganisations { break }
+            if picked.count == cap { break }
         }
         return picked
+    }
+
+    static func rank(_ orgs: [Organisation]) -> [Organisation] {
+        orgs.enumerated()
+            .sorted { lhs, rhs in
+                if lhs.element.rankScore != rhs.element.rankScore {
+                    return lhs.element.rankScore > rhs.element.rankScore
+                }
+                return lhs.offset < rhs.offset
+            }
+            .map(\.element)
     }
 
     static func flag(_ code: String) -> String {
@@ -156,7 +200,7 @@ final class LocalInfoStore {
         URL(string: "tel:\(number.filter { $0.isNumber || $0 == "+" })")
     }
 
-    private static func decode() throws -> LocalInfoPack {
+    private nonisolated static func decodeFromBundle() throws -> LocalInfoPack {
         let candidates = [
             Bundle.main.bundleURL.appendingPathComponent("DataPack/local.json"),
             Bundle.main.url(forResource: "local", withExtension: "json", subdirectory: "DataPack"),

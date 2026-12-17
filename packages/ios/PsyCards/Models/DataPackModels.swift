@@ -1,5 +1,22 @@
 import Foundation
 
+protocol ReviewBearing {
+    var origin: String? { get }
+    var verificationStatus: String? { get }
+    var peerReviewed: Bool? { get }
+    var lastUpdated: String? { get }
+}
+
+extension ReviewBearing {
+    var isUnreviewed: Bool {
+        origin == "extension" && peerReviewed != true
+    }
+
+    var isExtension: Bool {
+        origin == "extension"
+    }
+}
+
 struct DataPackManifest: Codable, Sendable {
     var version: Int
     var generatedAt: String
@@ -7,6 +24,9 @@ struct DataPackManifest: Codable, Sendable {
     var substanceCount: Int
     var coreSubstanceCount: Int?
     var extensionSubstanceCount: Int?
+    var effectCount: Int?
+    var illustrationCount: Int?
+    var timezoneCount: Int?
 }
 
 struct SubstancesPack: Codable, Sendable {
@@ -16,7 +36,7 @@ struct SubstancesPack: Codable, Sendable {
     var substances: [Substance]
 }
 
-struct Substance: Codable, Identifiable, Hashable, Sendable {
+struct Substance: Codable, Identifiable, Hashable, Sendable, ReviewBearing {
     var key: String
     var slug: String
     var label: String
@@ -25,8 +45,9 @@ struct Substance: Codable, Identifiable, Hashable, Sendable {
     var origin: String?
     var verificationStatus: String?
     var peerReviewed: Bool?
+    var lastUpdated: String?
     var aliases: [String]
-    /// Up to three aliases for list rows (web SubstanceListCard).
+    /// The first few aliases, for list rows (web SubstanceListCard).
     var listAliases: [String]
     var listMeta: ListMeta
     var searchTerms: [String]
@@ -79,28 +100,32 @@ struct CombosPack: Codable, Sendable {
     var legend: [StatusDefinition]
 }
 
-struct ComboColumn: Codable, Identifiable, Hashable, Sendable {
+struct ComboColumn: Codable, Identifiable, Hashable, Sendable, ReviewBearing {
     var key: String
     var slug: String
     var label: String
     var group: String
+    var common: Bool?
     var origin: String?
     var verificationStatus: String?
     var peerReviewed: Bool?
+    var lastUpdated: String?
 
     var id: String { key }
+    var isCommon: Bool { common ?? false }
 }
 
-struct ComboCellSummary: Codable, Hashable, Sendable {
+struct ComboCellSummary: Codable, Hashable, Sendable, ReviewBearing {
     var statusKey: String
     var label: String
     var icon: String
     var origin: String?
     var verificationStatus: String?
     var peerReviewed: Bool?
+    var lastUpdated: String?
 }
 
-struct ComboPair: Codable, Identifiable, Hashable, Sendable {
+struct ComboPair: Codable, Identifiable, Hashable, Sendable, ReviewBearing {
     var id: String
     var a: String
     var b: String
@@ -114,6 +139,10 @@ struct ComboPair: Codable, Identifiable, Hashable, Sendable {
     var origin: String?
     var verificationStatus: String?
     var peerReviewed: Bool?
+    var lastUpdated: String?
+    var primarySlang: String?
+    var slang: [String]?
+    var searchTerms: [String]?
 }
 
 struct ComboSource: Codable, Hashable, Sendable {
@@ -139,11 +168,16 @@ struct MetaPack: Codable, Sendable {
     var siteDescription: String
     var disclaimer: String
     var about: String
+    var commonSubstanceKeys: [String]?
+    var defaultSearchKeys: [String]?
+    var effectCategoryOrder: [String]?
 }
 
 struct ComboPartner: Identifiable, Equatable, Sendable {
     var key: String
     var name: String
+    var isUnreviewed: Bool = false
+    var primarySlang: String? = nil
 
     var id: String { key }
 }
@@ -167,8 +201,19 @@ enum ComboGrouping {
     static func groups(
         for key: String,
         substances: [Substance],
-        matrix: [String: [String: ComboCellSummary]]
+        matrix: [String: [String: ComboCellSummary]],
+        pairs: [ComboPair] = []
     ) -> [ComboStatusGroup] {
+        var slangByPartner: [String: String] = [:]
+        for pair in pairs {
+            if let slang = pair.primarySlang, !slang.isEmpty {
+                if pair.a == key {
+                    slangByPartner[pair.b] = slang
+                } else if pair.b == key {
+                    slangByPartner[pair.a] = slang
+                }
+            }
+        }
         var buckets: [String: ComboStatusGroup] = [:]
         // Partners keep the curated table order, like the web list.
         for other in substances where other.key != key {
@@ -179,7 +224,12 @@ enum ComboGrouping {
                 icon: cell.icon,
                 partners: []
             )
-            group.partners.append(ComboPartner(key: other.key, name: other.label))
+            group.partners.append(ComboPartner(
+                key: other.key,
+                name: other.label,
+                isUnreviewed: cell.isUnreviewed || other.isUnreviewed,
+                primarySlang: slangByPartner[other.key]
+            ))
             buckets[cell.statusKey] = group
         }
         return riskOrder.compactMap { buckets[$0] }

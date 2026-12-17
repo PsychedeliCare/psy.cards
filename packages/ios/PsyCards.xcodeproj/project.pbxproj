@@ -8,26 +8,36 @@
 
 /* Begin PBXBuildFile section */
 		0057EE7F01E21ECA9256B1E4 /* CardPrimitives.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC3DF7FDD3D297A5F04FD25F /* CardPrimitives.swift */; };
+		0244D544C8A3380912DEE9A9 /* EffectCurveMath.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA82893D83DC07A5F8A45901 /* EffectCurveMath.swift */; };
+		046FD12116DF3F6CEAE5A18F /* TimelineDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 801EE070E4BB9D130F5DB4C8 /* TimelineDetailView.swift */; };
+		0550BB8EAA496C75127431F5 /* AppPreferencesStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B92F4339CF8902D038C4AB7D /* AppPreferencesStore.swift */; };
+		0A709B88F32B1BF15D40C26B /* UniversalSearchEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9671CB2F6AC7E2D22073FEA /* UniversalSearchEngine.swift */; };
 		11F9F8099676BFA47FEB73DD /* DataPackModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7E5E4628523F4D054AF0DF2 /* DataPackModels.swift */; };
 		12523F703EA7514B0CFA9D11 /* AppShell.swift in Sources */ = {isa = PBXBuildFile; fileRef = D72F7CA81D6BB90CD7B4B880 /* AppShell.swift */; };
 		12857EAA59D875A164D22FAA /* SubstanceDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14E4E7F0817027BD4D77A9C3 /* SubstanceDetailView.swift */; };
 		136AA6DE77872EDD20F55508 /* SubstanceListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DE48C8938B060D3BDA08945 /* SubstanceListView.swift */; };
 		17AEFF3664D4585BD5D2EA9F /* DoseScaleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15A926A15F35D31E3F2C72E1 /* DoseScaleView.swift */; };
+		17FFBE8438CC7F0C5A1ECF0A /* CardDetailSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBFC1CF9E076F323DE6D642A /* CardDetailSheet.swift */; };
 		20074F9843A440CEAAB901E5 /* WheelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AB798AC6DBB4165223AAC58 /* WheelView.swift */; };
 		2CE9BCA6FE71EFCF7BE3C728 /* fr.lproj in Resources */ = {isa = PBXBuildFile; fileRef = 7EDDB55AC8532C44CA9EFDDE /* fr.lproj */; };
 		2DD3FC630C04477DC5DA64F1 /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32499B13D99A22A074546062 /* AboutView.swift */; };
+		30FD4C3EEFC58AE7B5BB4629 /* EffectIllustrationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E1B069F5D3241AA2CF0CA88 /* EffectIllustrationView.swift */; };
 		31670320BD0D01C8DC2EDB98 /* CombosMatrixView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16AFB7F1C2776662A0124924 /* CombosMatrixView.swift */; };
-		3C3B95308FEC9DDD6A88519E /* HologramView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 472F6E6089CDF63885C525AA /* HologramView.swift */; };
 		42675BC7458D696655EBDECC /* HorizontalSwipeGesture.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7CAC7287DE90D682FBD555A /* HorizontalSwipeGesture.swift */; };
 		434F8E7A05B66E7C04F6EF0A /* SubstanceCardDeck.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51062DC2513CD3D8D7EBF09D /* SubstanceCardDeck.swift */; };
 		438724645C5BADCAB76CF62D /* CardModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = C39A36FFB68F93C15DC4F024 /* CardModels.swift */; };
+		56B00EA7BFAE000ED11AE9CA /* UniversalSearchSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF6509C4E08291A49AE4D8B7 /* UniversalSearchSheet.swift */; };
 		610C11E47299579461A0B333 /* FloatingCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B19FD51523956C2E2BC58BD /* FloatingCardView.swift */; };
+		621379766C48204A45F0EF36 /* UnreviewedViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BC562306FD9E1CF01A84A5D /* UnreviewedViews.swift */; };
 		62369D78E7D0F6F73247C614 /* en.lproj in Resources */ = {isa = PBXBuildFile; fileRef = 2A4DBA4815F947CC554D0205 /* en.lproj */; };
 		75E5B9650A9F16BF39198541 /* CardFaces.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DFC582EC374EF1EB3B962A6 /* CardFaces.swift */; };
+		7FA6C62FB49B1E9474B39B51 /* AppRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = 625D8F9D1DCE64A94C53B533 /* AppRoute.swift */; };
 		801F20B1BB9792687866E121 /* it.lproj in Resources */ = {isa = PBXBuildFile; fileRef = 6E96626A83CBFB36D22F265C /* it.lproj */; };
 		8D29A07CB35584922EB33147 /* de.lproj in Resources */ = {isa = PBXBuildFile; fileRef = BFC6FEF6B6DF6A720829CC2C /* de.lproj */; };
 		93E4A91DA35934B77AF102F8 /* PsyCardsDesignTokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4D9873B94B37D101EC2B556 /* PsyCardsDesignTokens.swift */; };
 		9A5B8AD7AB8E4FE4660826CD /* CardTourUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77817E0B83DD28E954FE47DC /* CardTourUITests.swift */; };
+		A437D38D535C48CF4CB387B2 /* DaylightMath.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4599A13E0F0DDBD109CE7FA /* DaylightMath.swift */; };
+		A49CABEC4376161432699B8E /* SubjectiveExperienceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88C7523481C5DB3923AEF6EB /* SubjectiveExperienceView.swift */; };
 		B0FF3BE08BE867D94D0753D5 /* MarginViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54C268FC94CA3499BE07D592 /* MarginViews.swift */; };
 		B358157C70738845E8D155D4 /* DataPack in Resources */ = {isa = PBXBuildFile; fileRef = FDBA376BFA4FAF0FF1ED938E /* DataPack */; };
 		B8C0EBB4D73FA3EE38618D24 /* DataPackDecodingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87F70DF95F46E1607B8E17D0 /* DataPackDecodingTests.swift */; };
@@ -36,6 +46,7 @@
 		C23005EAB6489CC0FD0BD637 /* DataPackStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9A84BA0CC33DBB20B9C70BD /* DataPackStore.swift */; };
 		DBF5C801DF60B49B894308E5 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AFDC5A4901A2E353550FE8D1 /* Assets.xcassets */; };
 		E37BB7D79F7939F26CA95E92 /* PsyCardsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 281AF71EBE7DB1407431CB71 /* PsyCardsApp.swift */; };
+		EB53ECA362F9D16A6EC763B0 /* EffectsModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30A6FD86DD21FA8341A7F5BE /* EffectsModels.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -57,6 +68,7 @@
 
 /* Begin PBXFileReference section */
 		0AB798AC6DBB4165223AAC58 /* WheelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WheelView.swift; sourceTree = "<group>"; };
+		0E1B069F5D3241AA2CF0CA88 /* EffectIllustrationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EffectIllustrationView.swift; sourceTree = "<group>"; };
 		122A8B20B2DCB22D19ED49CA /* LocalInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalInfo.swift; sourceTree = "<group>"; };
 		14E4E7F0817027BD4D77A9C3 /* SubstanceDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubstanceDetailView.swift; sourceTree = "<group>"; };
 		15A926A15F35D31E3F2C72E1 /* DoseScaleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoseScaleView.swift; sourceTree = "<group>"; };
@@ -64,28 +76,38 @@
 		18CBE014C53CE4DB0BA567E0 /* PsyCardsUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PsyCardsUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		281AF71EBE7DB1407431CB71 /* PsyCardsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PsyCardsApp.swift; sourceTree = "<group>"; };
 		2A4DBA4815F947CC554D0205 /* en.lproj */ = {isa = PBXFileReference; path = en.lproj; sourceTree = "<group>"; };
+		30A6FD86DD21FA8341A7F5BE /* EffectsModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EffectsModels.swift; sourceTree = "<group>"; };
 		32499B13D99A22A074546062 /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
+		3BC562306FD9E1CF01A84A5D /* UnreviewedViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnreviewedViews.swift; sourceTree = "<group>"; };
 		3D7F70D1E90C8BC387FA1A64 /* PsyCardsTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PsyCardsTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		46D1C1E7A800D938ACA30FD1 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
-		472F6E6089CDF63885C525AA /* HologramView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HologramView.swift; sourceTree = "<group>"; };
 		4DFC582EC374EF1EB3B962A6 /* CardFaces.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardFaces.swift; sourceTree = "<group>"; };
 		51062DC2513CD3D8D7EBF09D /* SubstanceCardDeck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubstanceCardDeck.swift; sourceTree = "<group>"; };
 		54C268FC94CA3499BE07D592 /* MarginViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarginViews.swift; sourceTree = "<group>"; };
+		625D8F9D1DCE64A94C53B533 /* AppRoute.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRoute.swift; sourceTree = "<group>"; };
 		6DE48C8938B060D3BDA08945 /* SubstanceListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubstanceListView.swift; sourceTree = "<group>"; };
 		6E96626A83CBFB36D22F265C /* it.lproj */ = {isa = PBXFileReference; path = it.lproj; sourceTree = "<group>"; };
 		740E11A7D412781F67D1658D /* BodyProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BodyProfile.swift; sourceTree = "<group>"; };
 		77817E0B83DD28E954FE47DC /* CardTourUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardTourUITests.swift; sourceTree = "<group>"; };
 		7C77EFF60A694276158DA5B8 /* PsyCards.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PsyCards.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		7EDDB55AC8532C44CA9EFDDE /* fr.lproj */ = {isa = PBXFileReference; path = fr.lproj; sourceTree = "<group>"; };
+		801EE070E4BB9D130F5DB4C8 /* TimelineDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimelineDetailView.swift; sourceTree = "<group>"; };
 		87F70DF95F46E1607B8E17D0 /* DataPackDecodingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataPackDecodingTests.swift; sourceTree = "<group>"; };
+		88C7523481C5DB3923AEF6EB /* SubjectiveExperienceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubjectiveExperienceView.swift; sourceTree = "<group>"; };
 		9B19FD51523956C2E2BC58BD /* FloatingCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloatingCardView.swift; sourceTree = "<group>"; };
 		A7CAC7287DE90D682FBD555A /* HorizontalSwipeGesture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HorizontalSwipeGesture.swift; sourceTree = "<group>"; };
+		A9671CB2F6AC7E2D22073FEA /* UniversalSearchEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniversalSearchEngine.swift; sourceTree = "<group>"; };
 		A9A84BA0CC33DBB20B9C70BD /* DataPackStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataPackStore.swift; sourceTree = "<group>"; };
 		AFDC5A4901A2E353550FE8D1 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B92F4339CF8902D038C4AB7D /* AppPreferencesStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppPreferencesStore.swift; sourceTree = "<group>"; };
 		BFC6FEF6B6DF6A720829CC2C /* de.lproj */ = {isa = PBXFileReference; path = de.lproj; sourceTree = "<group>"; };
 		C39A36FFB68F93C15DC4F024 /* CardModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardModels.swift; sourceTree = "<group>"; };
+		CBFC1CF9E076F323DE6D642A /* CardDetailSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardDetailSheet.swift; sourceTree = "<group>"; };
+		CF6509C4E08291A49AE4D8B7 /* UniversalSearchSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniversalSearchSheet.swift; sourceTree = "<group>"; };
+		D4599A13E0F0DDBD109CE7FA /* DaylightMath.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DaylightMath.swift; sourceTree = "<group>"; };
 		D4D9873B94B37D101EC2B556 /* PsyCardsDesignTokens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PsyCardsDesignTokens.swift; sourceTree = "<group>"; };
 		D72F7CA81D6BB90CD7B4B880 /* AppShell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppShell.swift; sourceTree = "<group>"; };
+		DA82893D83DC07A5F8A45901 /* EffectCurveMath.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EffectCurveMath.swift; sourceTree = "<group>"; };
 		DC3DF7FDD3D297A5F04FD25F /* CardPrimitives.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardPrimitives.swift; sourceTree = "<group>"; };
 		F7E5E4628523F4D054AF0DF2 /* DataPackModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataPackModels.swift; sourceTree = "<group>"; };
 		FDBA376BFA4FAF0FF1ED938E /* DataPack */ = {isa = PBXFileReference; lastKnownFileType = folder; name = DataPack; path = PsyCards/Resources/DataPack; sourceTree = SOURCE_ROOT; };
@@ -98,6 +120,7 @@
 				DC3DF7FDD3D297A5F04FD25F /* CardPrimitives.swift */,
 				A7CAC7287DE90D682FBD555A /* HorizontalSwipeGesture.swift */,
 				D4D9873B94B37D101EC2B556 /* PsyCardsDesignTokens.swift */,
+				3BC562306FD9E1CF01A84A5D /* UnreviewedViews.swift */,
 			);
 			path = Design;
 			sourceTree = "<group>";
@@ -121,13 +144,24 @@
 		441BF7428BA19EBCA0DF32EB /* Card */ = {
 			isa = PBXGroup;
 			children = (
+				CBFC1CF9E076F323DE6D642A /* CardDetailSheet.swift */,
 				4DFC582EC374EF1EB3B962A6 /* CardFaces.swift */,
 				15A926A15F35D31E3F2C72E1 /* DoseScaleView.swift */,
-				472F6E6089CDF63885C525AA /* HologramView.swift */,
+				0E1B069F5D3241AA2CF0CA88 /* EffectIllustrationView.swift */,
 				54C268FC94CA3499BE07D592 /* MarginViews.swift */,
+				88C7523481C5DB3923AEF6EB /* SubjectiveExperienceView.swift */,
 				51062DC2513CD3D8D7EBF09D /* SubstanceCardDeck.swift */,
+				801EE070E4BB9D130F5DB4C8 /* TimelineDetailView.swift */,
 			);
 			path = Card;
+			sourceTree = "<group>";
+		};
+		4D10A940AED8CFD51F2B639B /* Search */ = {
+			isa = PBXGroup;
+			children = (
+				CF6509C4E08291A49AE4D8B7 /* UniversalSearchSheet.swift */,
+			);
+			path = Search;
 			sourceTree = "<group>";
 		};
 		7CCC123176FF9E078DA3EABA /* PsyCards */ = {
@@ -135,6 +169,7 @@
 			children = (
 				136719CE9AD861C0AE57AF43 /* Design */,
 				F7E614093521201D07F90E12 /* Features */,
+				DCAF2303B5BA1B8CF959F6C5 /* Lib */,
 				841B2FA60682570E53DB0792 /* Models */,
 				E9230E281E0450ECB5FE081A /* Resources */,
 				D72F7CA81D6BB90CD7B4B880 /* AppShell.swift */,
@@ -151,10 +186,12 @@
 		841B2FA60682570E53DB0792 /* Models */ = {
 			isa = PBXGroup;
 			children = (
+				B92F4339CF8902D038C4AB7D /* AppPreferencesStore.swift */,
 				740E11A7D412781F67D1658D /* BodyProfile.swift */,
 				C39A36FFB68F93C15DC4F024 /* CardModels.swift */,
 				F7E5E4628523F4D054AF0DF2 /* DataPackModels.swift */,
 				A9A84BA0CC33DBB20B9C70BD /* DataPackStore.swift */,
+				30A6FD86DD21FA8341A7F5BE /* EffectsModels.swift */,
 				122A8B20B2DCB22D19ED49CA /* LocalInfo.swift */,
 			);
 			path = Models;
@@ -196,6 +233,17 @@
 			path = Combos;
 			sourceTree = "<group>";
 		};
+		DCAF2303B5BA1B8CF959F6C5 /* Lib */ = {
+			isa = PBXGroup;
+			children = (
+				625D8F9D1DCE64A94C53B533 /* AppRoute.swift */,
+				D4599A13E0F0DDBD109CE7FA /* DaylightMath.swift */,
+				DA82893D83DC07A5F8A45901 /* EffectCurveMath.swift */,
+				A9671CB2F6AC7E2D22073FEA /* UniversalSearchEngine.swift */,
+			);
+			path = Lib;
+			sourceTree = "<group>";
+		};
 		E048CB2C658FE651C9ED1B9C /* Substance */ = {
 			isa = PBXGroup;
 			children = (
@@ -228,6 +276,7 @@
 				441BF7428BA19EBCA0DF32EB /* Card */,
 				CA9A879958F3621C0C4230D4 /* Combos */,
 				FA037F4CAF0FBFE321F6BD8B /* Home */,
+				4D10A940AED8CFD51F2B639B /* Search */,
 				E913906EB707FAB0EA6DBB8F /* Settings */,
 				E048CB2C658FE651C9ED1B9C /* Substance */,
 				2E3FC00492D71300C7685F09 /* Wheel */,
@@ -380,25 +429,36 @@
 			buildActionMask = 2147483647;
 			files = (
 				2DD3FC630C04477DC5DA64F1 /* AboutView.swift in Sources */,
+				0550BB8EAA496C75127431F5 /* AppPreferencesStore.swift in Sources */,
+				7FA6C62FB49B1E9474B39B51 /* AppRoute.swift in Sources */,
 				12523F703EA7514B0CFA9D11 /* AppShell.swift in Sources */,
 				BB97EB804DB1CADB77944FAB /* BodyProfile.swift in Sources */,
+				17FFBE8438CC7F0C5A1ECF0A /* CardDetailSheet.swift in Sources */,
 				75E5B9650A9F16BF39198541 /* CardFaces.swift in Sources */,
 				438724645C5BADCAB76CF62D /* CardModels.swift in Sources */,
 				0057EE7F01E21ECA9256B1E4 /* CardPrimitives.swift in Sources */,
 				31670320BD0D01C8DC2EDB98 /* CombosMatrixView.swift in Sources */,
 				11F9F8099676BFA47FEB73DD /* DataPackModels.swift in Sources */,
 				C23005EAB6489CC0FD0BD637 /* DataPackStore.swift in Sources */,
+				A437D38D535C48CF4CB387B2 /* DaylightMath.swift in Sources */,
 				17AEFF3664D4585BD5D2EA9F /* DoseScaleView.swift in Sources */,
+				0244D544C8A3380912DEE9A9 /* EffectCurveMath.swift in Sources */,
+				30FD4C3EEFC58AE7B5BB4629 /* EffectIllustrationView.swift in Sources */,
+				EB53ECA362F9D16A6EC763B0 /* EffectsModels.swift in Sources */,
 				610C11E47299579461A0B333 /* FloatingCardView.swift in Sources */,
-				3C3B95308FEC9DDD6A88519E /* HologramView.swift in Sources */,
 				42675BC7458D696655EBDECC /* HorizontalSwipeGesture.swift in Sources */,
 				C01A4238484524EDE6A1086A /* LocalInfo.swift in Sources */,
 				B0FF3BE08BE867D94D0753D5 /* MarginViews.swift in Sources */,
 				E37BB7D79F7939F26CA95E92 /* PsyCardsApp.swift in Sources */,
 				93E4A91DA35934B77AF102F8 /* PsyCardsDesignTokens.swift in Sources */,
+				A49CABEC4376161432699B8E /* SubjectiveExperienceView.swift in Sources */,
 				434F8E7A05B66E7C04F6EF0A /* SubstanceCardDeck.swift in Sources */,
 				12857EAA59D875A164D22FAA /* SubstanceDetailView.swift in Sources */,
 				136AA6DE77872EDD20F55508 /* SubstanceListView.swift in Sources */,
+				046FD12116DF3F6CEAE5A18F /* TimelineDetailView.swift in Sources */,
+				0A709B88F32B1BF15D40C26B /* UniversalSearchEngine.swift in Sources */,
+				56B00EA7BFAE000ED11AE9CA /* UniversalSearchSheet.swift in Sources */,
+				621379766C48204A45F0EF36 /* UnreviewedViews.swift in Sources */,
 				20074F9843A440CEAAB901E5 /* WheelView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

@@ -25,6 +25,13 @@ enum PsyCardsColors {
     static let serotoninSyndrome = Color(hex: 0xB11F57)
     static let unknown = Color(hex: 0x6F6F6F)
 
+    // Unreviewed / extension visual language (web global.css)
+    static let unreviewedBadgeBg = caution.opacity(0.14)
+    static let unreviewedBadgeBorder = caution.opacity(0.48)
+    static let unreviewedBadgeFg = Color(hex: 0xF4E88A)
+    static let unreviewedCellOpacity = 0.62
+    static let unreviewedCardOpacity = 0.78
+
     static func group(_ name: String) -> Color {
         switch name {
         case "stimulant": stimulant
@@ -35,6 +42,20 @@ enum PsyCardsColors {
         case "opioid": opioid
         case "cannabinoid": cannabinoid
         case "antidepressant": antidepressant
+        default: fgMute
+        }
+    }
+
+    static func effectCategory(_ category: String) -> Color {
+        switch category {
+        case "visual": psychedelic
+        case "cognitive": dissociative
+        case "physical": stimulant
+        case "auditory": empathogen
+        case "tactile": cannabinoid
+        case "disconnective": depressant
+        case "transpersonal": opioid
+        case "multisensory": safe
         default: fgMute
         }
     }
@@ -50,6 +71,11 @@ enum PsyCardsColors {
         case "serotoninsyndrome": serotoninSyndrome
         default: unknown
         }
+    }
+
+    /// Formats special chemical display names (web `CardFront`: `N2O` -> `N₂O`).
+    static func formattedDisplayName(_ raw: String) -> String {
+        raw == "N2O" ? "N₂O" : raw
     }
 
     // Dose level palette — mirrors packages/web/src/lib/dose-chart.ts
@@ -76,9 +102,11 @@ enum PsyCardsColors {
 
     // MARK: Card surfaces (web styles/substance-card.css)
 
-    /// Card face: ink-2 with a 6% wash of the category hue.
-    static func face(_ group: String) -> Color {
-        ink2.mix(with: self.group(group), by: 0.06, in: .perceptual)
+    /// Card face: ink-2 with a 6% wash of the category hue (desaturated for unreviewed).
+    static func face(_ group: String, unreviewed: Bool = false) -> Color {
+        let hue = self.group(group)
+        let mixed = unreviewed ? ink3.mix(with: hue, by: 0.34, in: .perceptual) : hue
+        return ink2.mix(with: mixed, by: 0.06, in: .perceptual)
     }
 
     static let tile = fg.opacity(0.045)
@@ -183,21 +211,32 @@ struct PsyCardsBrandLabel: View {
     }
 }
 
-extension View {
-    /// Full-width, high sheet — page-sized so iPad does not present a narrow centered card.
-    func psyCardsSheetPresentation(detents: Set<PresentationDetent> = [.large]) -> some View {
-        self
+private struct PsyCardsSheetModifier: ViewModifier {
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    let detents: Set<PresentationDetent>
+
+    func body(content: Content) -> some View {
+        content
             .presentationDetents(detents)
             .presentationDragIndicator(.visible)
             .presentationCornerRadius(32)
             .presentationSizing(.page)
-            // Frosted but dark enough that the text stays readable over
-            // whatever is behind.
             .presentationBackground {
-                Rectangle()
-                    .fill(.regularMaterial)
-                    .overlay(PsyCardsColors.ink2.opacity(0.4))
+                if reduceTransparency {
+                    Rectangle().fill(PsyCardsColors.ink2)
+                } else {
+                    Rectangle()
+                        .fill(.regularMaterial)
+                        .overlay(PsyCardsColors.ink2.opacity(0.45))
+                }
             }
+    }
+}
+
+extension View {
+    /// Full-width, high sheet — page-sized so iPad does not present a narrow centered card.
+    func psyCardsSheetPresentation(detents: Set<PresentationDetent> = [.large]) -> some View {
+        modifier(PsyCardsSheetModifier(detents: detents))
     }
 }
 

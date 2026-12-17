@@ -1,81 +1,127 @@
 import SwiftUI
 
-/// Zoomed-in card: the two-sided card floats over the blurred, darkened
-/// context it was opened from; the details sit in a panel peeking from the
-/// bottom edge that is pulled up to read them.
+/// Wrapper for presenting a floating card with an optional nested detail route.
+struct FloatingCardRequest: Identifiable, Equatable {
+    var substance: Substance
+    var initialPresentation: CardDetailPresentation? = nil
+    var token: UUID = UUID()
+
+    var id: String {
+        if let initialPresentation {
+            return "\(substance.key):\(initialPresentation.id):\(token.uuidString)"
+        }
+        return "\(substance.key):\(token.uuidString)"
+    }
+}
+
+/// Zoomed-in floating card: the two-sided substance card floats over the
+/// blurred, darkened context it was opened from; tapping any tile or header
+/// control opens the corresponding Level-1 Liquid Glass detail sheet (and
+/// Level-2 Subjective Experience card inside `.effects`).
 struct FloatingCardView: View {
     @Environment(DataPackStore.self) private var store
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    let substance: Substance
 
+    let request: FloatingCardRequest
+
+    @State private var currentSubstance: Substance
+    @State private var activeDetail: CardDetailPresentation?
     @State private var selectedPair: ComboPair?
-    @State private var detailsExpanded = false
-    @State private var dragOffset: CGFloat = 0
-    @State private var detailsOverscroll: CGFloat = 0
-    @State private var combosRequest = 0
+    @State private var didApplyInitialPresentation = false
 
-    private static let peekHeight: CGFloat = 64
-    private static let expandedInset: CGFloat = 8
-    /// Pulling the expanded details this far past their top folds them away.
-    private static let collapseOverscroll: CGFloat = 70
+    init(request: FloatingCardRequest) {
+        self.request = request
+        _currentSubstance = State(initialValue: request.substance)
+    }
 
-    private var panelAnimation: Animation? {
-        reduceMotion ? nil : .spring(response: 0.42, dampingFraction: 0.86)
+    init(substance: Substance, initialPresentation: CardDetailPresentation? = nil) {
+        let req = FloatingCardRequest(substance: substance, initialPresentation: initialPresentation)
+        self.request = req
+        _currentSubstance = State(initialValue: substance)
     }
 
     var body: some View {
-        GeometryReader { geo in
-            ZStack(alignment: .top) {
-                if let card = store.card(key: substance.key) {
-                    cardStage(card: card, height: geo.size.height - Self.peekHeight)
-                    detailsPanel(card: card, geo: geo)
-                } else {
-                    ContentUnavailableView(substance.prettyName, systemImage: "rectangle.on.rectangle.slash")
+        ZStack(alignment: .topTrailing) {
+            if let card = store.card(key: currentSubstance.key) {
+                GeometryReader { geo in
+                    ScrollView {
+                        SubstanceCardDeck(
+                            card: card,
+                            moleculeAsset: card.details.hasStructure ? currentSubstance.molecule?.assetName : nil,
+                            onOpenDetail: { detail in
+                                activeDetail = CardDetailPresentation(detail: detail)
+                            },
+                            onSelectCombo: { partnerKey in
+                                selectedPair = store.pair(a: currentSubstance.key, b: partnerKey)
+                            }
+                        )
+                        .frame(maxWidth: 1040)
+                        .padding(.horizontal, 16)
+                        .padding(.top, 52)
+                        .padding(.bottom, 28)
+                        .frame(maxWidth: .infinity, minHeight: geo.size.height)
+                        .background {
+                            Color.clear
+                                .contentShape(.rect)
+                                .onTapGesture { dismiss() }
+                                .accessibilityHidden(true)
+                        }
+                    }
+                    .scrollBounceBehavior(.basedOnSize)
+                    .scrollIndicators(.hidden)
                 }
+            } else {
+                ContentUnavailableView(currentSubstance.prettyName, systemImage: "rectangle.on.rectangle.slash")
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
+
+            closeButton
+        }
+        .accessibilityAddTraits(.isModal)
+        .accessibilityAction(.escape) { dismiss() }
+        .onAppear {
+            if !didApplyInitialPresentation, let initial = request.initialPresentation {
+                didApplyInitialPresentation = true
+                activeDetail = initial
             }
         }
-        .overlay(alignment: .topTrailing) {
-            closeButton
-                .opacity(detailsExpanded ? 0 : 1)
+        .onChange(of: request) { _, next in
+            currentSubstance = next.substance
+            selectedPair = nil
+            activeDetail = next.initialPresentation
+        }
+        .sheet(item: $activeDetail) { presentation in
+            if let card = store.card(key: currentSubstance.key) {
+                CardDetailSheet(
+                    substance: currentSubstance,
+                    card: card,
+                    presentation: presentation,
+                    onSelectCombo: { partnerKey in
+                        selectedPair = store.pair(a: currentSubstance.key, b: partnerKey)
+                    },
+                    onNavigateToSubstance: { targetKey in
+                        if let next = store.substance(key: targetKey) {
+                            withAnimation(.smooth) {
+                                currentSubstance = next
+                            }
+                        }
+                    }
+                )
+                .id("\(currentSubstance.key)-\(presentation.id)")
+                .psyCardsSheetPresentation(detents: presentation.detail == .body ? [.medium, .large] : [.large])
+            }
         }
         .sheet(item: $selectedPair) { pair in
-            ComboPairSheet(pair: pair)
-                .psyCardsSheetPresentation(detents: [.medium, .large])
-        }
-    }
-
-    // MARK: Card
-
-    private func cardStage(card: SubstanceCardData, height: CGFloat) -> some View {
-        ScrollView {
-            SubstanceCardDeck(
-                card: card,
-                moleculeAsset: card.details.hasStructure ? substance.molecule?.assetName : nil,
-                onSelectCombo: { selectedPair = store.pair(a: substance.key, b: $0) },
-                onShowAllCombos: {
-                    setExpanded(true)
-                    combosRequest += 1
+            ComboPairSheet(pair: pair) { targetKey in
+                selectedPair = nil
+                if let next = store.substance(key: targetKey) {
+                    withAnimation(.smooth) {
+                        currentSubstance = next
+                    }
                 }
-            )
-            .frame(maxWidth: 1040)
-            .padding(.horizontal, 16)
-            .padding(.vertical, 12)
-            .frame(maxWidth: .infinity, minHeight: height)
-            .background {
-                // Taps on the dimmed backdrop around the card close it.
-                Color.clear
-                    .contentShape(.rect)
-                    .onTapGesture { dismiss() }
-                    .accessibilityHidden(true)
             }
+            .psyCardsSheetPresentation(detents: [.medium, .large])
         }
-        .scrollBounceBehavior(.basedOnSize)
-        .scrollIndicators(.hidden)
-        .frame(height: height)
-        .shadow(color: .black.opacity(0.45), radius: 30, y: 16)
-        .scaleEffect(detailsExpanded ? 0.94 : 1, anchor: .top)
-        .opacity(detailsExpanded ? 0.5 : 1)
     }
 
     private var closeButton: some View {
@@ -84,132 +130,30 @@ struct FloatingCardView: View {
         } label: {
             Image(systemName: "xmark")
                 .font(.body.weight(.semibold))
-                .frame(width: 36, height: 36)
+                .frame(width: 40, height: 40)
         }
         .buttonStyle(.glass)
         .buttonBorderShape(.circle)
         .padding(.trailing, 16)
-        .padding(.top, 4)
+        .padding(.top, 8)
         .accessibilityLabel(store.t("layout.close"))
         .accessibilityIdentifier("card-close")
-    }
-
-    // MARK: Details panel
-
-    private func detailsPanel(card: SubstanceCardData, geo: GeometryProxy) -> some View {
-        let collapsedTop = geo.size.height - Self.peekHeight
-        let restingTop = detailsExpanded ? Self.expandedInset : collapsedTop
-        let top = min(max(restingTop + dragOffset, Self.expandedInset * 0.5), collapsedTop + 24)
-        let shape = UnevenRoundedRectangle(topLeadingRadius: 30, topTrailingRadius: 30, style: .continuous)
-
-        return VStack(spacing: 0) {
-            panelHandle(card: card)
-            ScrollViewReader { proxy in
-                ScrollView {
-                    SubstanceDetailsSection(substance: substance, card: card, showsTitle: false) { partner in
-                        selectedPair = store.pair(a: substance.key, b: partner)
-                    }
-                    .frame(maxWidth: 640)
-                    .padding(.horizontal, 20)
-                    .padding(.bottom, geo.safeAreaInsets.bottom + 32)
-                    .frame(maxWidth: .infinity)
-                }
-                .scrollDisabled(!detailsExpanded)
-                // Folded, only the handle shows; the content fades in as it rises.
-                .opacity(detailsExpanded || dragOffset < -12 ? 1 : 0)
-                .accessibilityHidden(!detailsExpanded)
-                .onScrollGeometryChange(for: CGFloat.self) { scroll in
-                    -(scroll.contentOffset.y + scroll.contentInsets.top)
-                } action: { _, overscroll in
-                    detailsOverscroll = overscroll
-                }
-                .onScrollPhaseChange { old, _ in
-                    // Pulling down past the top of the details folds them back.
-                    if old == .interacting, detailsOverscroll > Self.collapseOverscroll {
-                        setExpanded(false)
-                    }
-                }
-                .onChange(of: combosRequest) {
-                    withAnimation(.smooth) {
-                        proxy.scrollTo(SubstanceCardContent.combosAnchor, anchor: .top)
-                    }
-                }
-            }
-        }
-        .frame(height: geo.size.height - Self.expandedInset + geo.safeAreaInsets.bottom, alignment: .top)
-        .background {
-            shape
-                .fill(PsyCardsColors.ink2)
-                .overlay(shape.strokeBorder(PsyCardsColors.fg.opacity(0.1)))
-                .shadow(color: .black.opacity(0.35), radius: 24, y: -4)
-        }
-        .clipShape(shape)
-        .offset(y: top)
-        .accessibilityElement(children: .contain)
-    }
-
-    private func panelHandle(card: SubstanceCardData) -> some View {
-        VStack(spacing: 10) {
-            Capsule()
-                .fill(PsyCardsColors.fg.opacity(0.3))
-                .frame(width: 38, height: 5)
-            HStack(spacing: 8) {
-                Text(store.t("card.details", ["name": card.displayName]))
-                    .font(.headline.weight(.heavy))
-                    .foregroundStyle(PsyCardsColors.fg)
-                    .lineLimit(1)
-                Spacer(minLength: 0)
-                Image(systemName: "chevron.up")
-                    .font(.footnote.weight(.bold))
-                    .foregroundStyle(PsyCardsColors.fgMute)
-                    .rotationEffect(.degrees(detailsExpanded ? 180 : 0))
-            }
-            .padding(.horizontal, 20)
-        }
-        .padding(.top, 8)
-        .frame(height: Self.peekHeight - 8, alignment: .top)
-        .frame(maxWidth: .infinity)
-        .contentShape(.rect)
-        .onTapGesture { setExpanded(!detailsExpanded) }
-        .gesture(panelDrag)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(store.t("card.details", ["name": card.displayName]))
-        .accessibilityAddTraits(.isButton)
-        .accessibilityValue(detailsExpanded ? store.t("layout.close") : "")
-        .accessibilityAction { setExpanded(!detailsExpanded) }
-        .accessibilityIdentifier("card-details-handle")
-    }
-
-    private var panelDrag: some Gesture {
-        DragGesture(minimumDistance: 6)
-            .onChanged { value in
-                dragOffset = value.translation.height
-            }
-            .onEnded { value in
-                let projected = value.predictedEndTranslation.height
-                let expand = detailsExpanded ? projected < 140 : projected < -80
-                withAnimation(panelAnimation) {
-                    dragOffset = 0
-                    detailsExpanded = expand
-                }
-            }
-    }
-
-    private func setExpanded(_ expanded: Bool) {
-        withAnimation(panelAnimation) {
-            detailsExpanded = expanded
-            dragOffset = 0
-        }
     }
 }
 
 /// Blurred, darkened copy of whatever the card was opened from.
 private struct FloatingCardBackdrop: View {
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+
     var body: some View {
-        Rectangle()
-            .fill(.ultraThinMaterial)
-            .overlay(Color.black.opacity(0.45))
-            .ignoresSafeArea()
+        if reduceTransparency {
+            PsyCardsColors.ink.opacity(0.96).ignoresSafeArea()
+        } else {
+            Rectangle()
+                .fill(.ultraThinMaterial)
+                .overlay(Color.black.opacity(0.45))
+                .ignoresSafeArea()
+        }
     }
 }
 
@@ -217,11 +161,34 @@ extension View {
     /// Presents `item` as a floating card over this view, zooming out of the
     /// `matchedTransitionSource` with `sourceID` (default: the substance key)
     /// as id when a namespace is given.
-    func floatingCard(item: Binding<Substance?>, zoomNamespace: Namespace.ID? = nil, sourceID: String? = nil) -> some View {
+    func floatingCard(
+        item: Binding<Substance?>,
+        zoomNamespace: Namespace.ID? = nil,
+        sourceID: String? = nil
+    ) -> some View {
         fullScreenCover(item: item) { substance in
             FloatingCardView(substance: substance)
                 .presentationBackground { FloatingCardBackdrop() }
                 .modifier(ZoomTransition(sourceID: sourceID ?? substance.key, namespace: zoomNamespace))
+        }
+    }
+
+    func floatingCard(
+        request: Binding<FloatingCardRequest?>,
+        zoomNamespace: Namespace.ID? = nil,
+        sourceID: String? = nil
+    ) -> some View {
+        fullScreenCover(
+            isPresented: Binding(
+                get: { request.wrappedValue != nil },
+                set: { presented in if !presented { request.wrappedValue = nil } }
+            )
+        ) {
+            if let req = request.wrappedValue {
+                FloatingCardView(request: req)
+                    .presentationBackground { FloatingCardBackdrop() }
+                    .modifier(ZoomTransition(sourceID: sourceID ?? req.substance.key, namespace: zoomNamespace))
+            }
         }
     }
 }

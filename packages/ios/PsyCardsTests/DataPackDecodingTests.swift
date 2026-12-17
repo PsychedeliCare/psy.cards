@@ -5,17 +5,34 @@ import Testing
 struct DataPackDecodingTests {
     @Test func substancesPackDecodes() throws {
         let pack = try decodePack(SubstancesPack.self, "substances")
-        #expect(pack.substances.count >= 25)
+        #expect(pack.substances.count == 30)
         let mdma = try #require(pack.substances.first { $0.key == "mdma" })
-        #expect(mdma.listAliases.count <= 3)
+        #expect((1...6).contains(mdma.listAliases.count))
         #expect(mdma.listMeta.commonDose != nil)
+        #expect(!mdma.isUnreviewed)
+
+        let xmmc = try #require(pack.substances.first { $0.key == "x-mmc" })
+        #expect(xmmc.isUnreviewed)
+        #expect(xmmc.lastUpdated != nil)
     }
 
-    @Test func combosPackDecodes() throws {
+    @Test func combosPackDecodesWithCommonAndSlang() throws {
         let pack = try decodePack(CombosPack.self, "combos")
-        #expect(!pack.columns.isEmpty)
+        #expect(pack.columns.count == 30)
+        #expect(pack.columns.count(where: \.isCommon) == 10)
         #expect(!pack.legend.isEmpty)
-        #expect(!pack.pairs.isEmpty)
+        #expect(pack.pairs.count == 435)
+
+        let candyFlip = try #require(pack.pairs.first {
+            ($0.a == "mdma" && $0.b == "lsd") || ($0.a == "lsd" && $0.b == "mdma")
+        })
+        #expect(candyFlip.primarySlang?.lowercased() == "candy flip")
+        #expect(candyFlip.slang?.isEmpty == false)
+
+        let speedball = try #require(pack.pairs.first {
+            ($0.a == "cocaine" && $0.b == "opioids") || ($0.a == "opioids" && $0.b == "cocaine")
+        })
+        #expect(speedball.slang?.contains(where: { $0.lowercased().contains("speedball") }) == true)
     }
 
     /// Column keys that differ from the dataset's (dxm → dextromethorphan)
@@ -29,11 +46,11 @@ struct DataPackDecodingTests {
         #expect(unknownTripsit.isEmpty)
     }
 
-    @Test func cardsPackDecodesEveryCard() throws {
+    @Test func cardsPackDecodesEveryCardWithCautionAndPlasticity() throws {
         let substances = try decodePack(SubstancesPack.self, "substances")
         let pack = try decodePack(CardsPack.self, "cards")
         #expect(pack.cards.count == substances.substances.count)
-        #expect(pack.cards.count >= 25)
+        #expect(pack.cards.count == 30)
         #expect(!pack.gable.isEmpty)
 
         let mdma = try #require(pack.cards["mdma"])
@@ -41,8 +58,16 @@ struct DataPackDecodingTests {
         #expect(mdma.primary?.unit == "mg")
         let coreAvoid = mdma.avoid.filter { ($0.origin ?? "tripsit") == "tripsit" }.map(\.key)
         #expect(coreAvoid == ["maois", "dxm", "tramadol"])
+        #expect(mdma.cautionList.isEmpty == false)
+        #expect(mdma.plasticity != nil)
+        #expect(mdma.plasticity?.window?.openDays == 14)
+        #expect(mdma.plasticity?.findings.isEmpty == false)
         #expect(mdma.personal == .mgPerKg(male: 1.5, female: 1.3))
         #expect(mdma.content.overdose?.actions.isEmpty == false)
+
+        let lsd = try #require(pack.cards["lsd"])
+        #expect(lsd.details.pwEffects.isEmpty == false)
+        #expect(lsd.details.pwEffects.allSatisfy { !$0.id.isEmpty && !$0.category.isEmpty && $0.illustrationKey != nil })
 
         guard case let .perKgChart(min, max) = pack.cards["dxm"]?.personal else {
             Issue.record("DXM should use a per-kg chart")
@@ -51,19 +76,50 @@ struct DataPackDecodingTests {
         #expect(min == 2.5 && max == 7.5)
     }
 
-    @Test func everyLocaleHasCards() throws {
+    @Test func everyLocaleHasCardsAndEffects() throws {
         let baseCount = try decodePack(SubstancesPack.self, "substances").substances.count
         for locale in ["en", "fr", "de", "it"] {
-            let pack = try decodePack(CardsPack.self, "cards", locale: locale)
-            #expect(pack.cards.count == baseCount, "\(locale)")
-            #expect(pack.cards.values.allSatisfy { $0.content.overdose != nil || $0.content.risks != nil }, "\(locale)")
+            let cards = try decodePack(CardsPack.self, "cards", locale: locale)
+            #expect(cards.cards.count == baseCount, "\(locale)")
+            #expect(cards.cards.values.allSatisfy { $0.content.overdose != nil || $0.content.risks != nil }, "\(locale)")
+
+            let effects = try decodePack(EffectsPack.self, "effects", locale: locale)
+            #expect(effects.effects.count == 147, "\(locale)")
+            #expect(effects.categoryOrder.count == 8, "\(locale)")
+            let acuity = try #require(effects.effects["acuity-enhancement"])
+            #expect(!acuity.name.isEmpty && !acuity.description.isEmpty && !acuity.substances.isEmpty)
         }
+    }
+
+    @Test func sharedIllustrationsAndTimezonesDecode() throws {
+        let illustrations = try decodeRoot(EffectIllustrationsPack.self, "effect-illustrations")
+        #expect(illustrations.width == 280)
+        #expect(illustrations.height == 112)
+        #expect(illustrations.illustrations.count == 48)
+        #expect(illustrations.categoryFallback.count == 8)
+
+        // Verify SVG path parser handles every single path primitive in all 48 illustrations without crashing.
+        var pathCount = 0
+        for (_, primitives) in illustrations.illustrations {
+            for p in primitives where p.type == "path" {
+                let d = try #require(p.d)
+                let parsed = SVGPathParser.parse(d)
+                #expect(!parsed.isEmpty)
+                pathCount += 1
+            }
+        }
+        #expect(pathCount > 20)
+
+        let timezones = try decodeRoot([String: [Double]].self, "timezone-coords")
+        #expect(timezones.count == 518)
+        let zurich = try #require(timezones["Europe/Zurich"])
+        #expect(zurich.count == 2)
     }
 
     @Test func comboGroupsFollowWebRiskOrder() throws {
         let substances = try decodePack(SubstancesPack.self, "substances")
         let combos = try decodePack(CombosPack.self, "combos")
-        let groups = ComboGrouping.groups(for: "lsd", substances: substances.substances, matrix: combos.matrix)
+        let groups = ComboGrouping.groups(for: "lsd", substances: substances.substances, matrix: combos.matrix, pairs: combos.pairs)
         #expect(!groups.isEmpty)
 
         let indexes = groups.compactMap { ComboGrouping.riskOrder.firstIndex(of: $0.statusKey) }
@@ -71,21 +127,32 @@ struct DataPackDecodingTests {
         #expect(groups.reduce(0) { $0 + $1.partners.count } == substances.substances.count - 1)
     }
 
-    @Test func metaPackDecodes() throws {
+    @Test func metaPackDecodesKeys() throws {
         let pack = try decodePack(MetaPack.self, "meta")
         #expect(pack.locale == "en")
         #expect(!pack.siteTitle.isEmpty)
+        #expect(pack.commonSubstanceKeys?.count == 10)
+        #expect(pack.defaultSearchKeys?.count == 11)
+        #expect(pack.effectCategoryOrder?.count == 8)
     }
 
     private func decodePack<T: Decodable>(_ type: T.Type, _ name: String, locale: String = "en") throws -> T {
-        let url = try #require(fixtureURL(name, locale: locale))
+        let url = try #require(fixtureURL("\(locale)/\(name)"))
         return try JSONDecoder().decode(T.self, from: Data(contentsOf: url))
     }
 
-    private func fixtureURL(_ name: String, locale: String) -> URL? {
+    private func decodeRoot<T: Decodable>(_ type: T.Type, _ name: String) throws -> T {
+        let url = try #require(fixtureURL(name))
+        return try JSONDecoder().decode(T.self, from: Data(contentsOf: url))
+    }
+
+    private func fixtureURL(_ relative: String) -> URL? {
+        let parts = relative.split(separator: "/").map(String.init)
+        let name = parts.last ?? relative
+        let subdir = parts.count > 1 ? "DataPack/\(parts.dropLast().joined(separator: "/"))" : "DataPack"
         let candidates = [
-            Bundle.main.url(forResource: name, withExtension: "json", subdirectory: "DataPack/\(locale)"),
-            Bundle(for: BundleToken.self).url(forResource: name, withExtension: "json", subdirectory: "DataPack/\(locale)"),
+            Bundle.main.url(forResource: name, withExtension: "json", subdirectory: subdir),
+            Bundle(for: BundleToken.self).url(forResource: name, withExtension: "json", subdirectory: subdir),
         ]
         if let found = candidates.compactMap({ $0 }).first {
             return found
@@ -93,13 +160,12 @@ struct DataPackDecodingTests {
         let source = URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent()
             .deletingLastPathComponent()
-            .appendingPathComponent("PsyCards/Resources/DataPack/\(locale)/\(name).json")
+            .appendingPathComponent("PsyCards/Resources/DataPack/\(relative).json")
         return FileManager.default.fileExists(atPath: source.path) ? source : nil
     }
 }
 
-/// Pure maths, mirrored from packages/web/src/lib/personal-dose.ts and
-/// covered by the same expectations as the web's card-layout tests.
+/// Pure maths, mirrored from packages/web/src/lib/personal-dose.ts.
 struct PersonalDoseTests {
     @Test func mdmaUpperLimit() {
         #expect(PersonalDoseMath.upperLimitMg(weightKg: 70, mgPerKg: 1.5) == 105)
@@ -128,6 +194,126 @@ struct PersonalDoseTests {
     }
 }
 
+struct EffectCurveAndDaylightTests {
+    @Test func compactCurveHas26Plus6Bars() throws {
+        let timing = CardTiming(
+            onset: CardTimingValue(value: "30-60", unit: "minutes"),
+            duration: CardTimingValue(value: "4-6", unit: "hours"),
+            after: CardTimingValue(value: "12-48", unit: "hours")
+        )
+        let curve = try #require(EffectCurveMath.buildEffectCurve(timing))
+        #expect(curve.bars.count == 32)
+        #expect(curve.phases.map(\.phase).contains(.after))
+
+        let timeline = try #require(EffectCurveMath.buildEffectTimeline(timing))
+        #expect(timeline.bars.count == 64)
+        #expect(timeline.continues == true)
+        #expect(timeline.peakEnd > timeline.peakStart)
+    }
+
+    @Test func formatTimingPromotesWholeHalfHours() {
+        let range = EffectCurveMath.formatTimingRange(CardTimingValue(value: "60-90", unit: "minutes"), locale: Locale(identifier: "en"))
+        #expect(range.value == "1–1.5")
+        #expect(range.unit == "h")
+
+        let approx = EffectCurveMath.formatApproxHours(2.3, locale: Locale(identifier: "en"))
+        #expect(approx.value == "2.5")
+        #expect(approx.unit == "h")
+    }
+
+    @Test func solarAltitudeAndSunEventsWorkForZurich() {
+        let zurich = GeoCoordinate(latitude: 47.37, longitude: 8.54)
+        // June 21 solstice noon UTC in Zurich should have high positive altitude (> 60°).
+        let noon = Date(timeIntervalSince1970: 1_782_043_200) // 2026-06-21T12:00:00Z
+        let midnight = Date(timeIntervalSince1970: 1_782_000_000) // 2026-06-21T00:00:00Z
+        #expect(DaylightMath.solarAltitude(at: noon, coordinate: zurich) > 55)
+        #expect(DaylightMath.solarAltitude(at: midnight, coordinate: zurich) < -10)
+
+        let events = DaylightMath.sunEvents(
+            start: midnight,
+            end: midnight.addingTimeInterval(24 * 3600),
+            coordinate: zurich
+        )
+        #expect(events.count == 2)
+        #expect(events.contains { $0.kind == .sunrise })
+        #expect(events.contains { $0.kind == .sunset })
+
+        let ticks = DaylightMath.clockTicks(start: midnight, end: midnight.addingTimeInterval(8 * 3600), maxCount: 5)
+        #expect((2...6).contains(ticks.count))
+    }
+
+    @Test func timelineFormattingHandlesCrossDayAndLocalizedUnits() {
+        let en = Locale(identifier: "en")
+        let fr = Locale(identifier: "fr")
+        let utc = TimeZone(secondsFromGMT: 0)!
+        let intake = Date(timeIntervalSince1970: 1_782_061_200) // 2026-06-21T17:00:00Z (Sun)
+        let sameDay = intake.addingTimeInterval(2 * 3600)
+        let nextDay = intake.addingTimeInterval(14 * 3600)
+
+        let sameDayClock = TimelineFormatting.clockWithDayIfDifferent(sameDay, comparedTo: intake, locale: en, timeZone: utc)
+        let nextDayClock = TimelineFormatting.clockWithDayIfDifferent(nextDay, comparedTo: intake, locale: en, timeZone: utc)
+        #expect(!sameDayClock.contains("Sun"))
+        #expect(nextDayClock.contains("Mon"))
+
+        #expect(TimelineFormatting.plasticityDuration(days: 7, locale: en) == "1 week")
+        #expect(TimelineFormatting.plasticityDuration(days: 14, locale: en) == "2 weeks")
+        #expect(TimelineFormatting.plasticityDuration(days: 2, locale: en) == "48 hours")
+        #expect(TimelineFormatting.plasticityDuration(days: 7, locale: fr).contains("1"))
+        #expect(!TimelineFormatting.relativeOffset(minutes: -120, locale: fr).isEmpty)
+    }
+}
+
+struct UniversalSearchAndRoutingTests {
+    @Test func deepLinksParseNestedRoutesAndCombos() throws {
+        let effectLink = try #require(AppDeepLink.parse(URL(string: "psycards://fr/lsd/effects/acuity-enhancement")!))
+        #expect(effectLink.locale == "fr")
+        #expect(effectLink.target == .substance(slug: "lsd", detail: .effects, effectId: "acuity-enhancement"))
+
+        let detailLink = try #require(AppDeepLink.parse(URL(string: "psycards://ghb-gbl/ld50")!))
+        #expect(detailLink.locale == nil)
+        #expect(detailLink.target == .substance(slug: "ghb-gbl", detail: .ld50, effectId: nil))
+
+        let comboLink = try #require(AppDeepLink.parse(URL(string: "psycards://de/ghb-gbl~alcohol")!))
+        #expect(comboLink.locale == "de")
+        #expect(comboLink.target == .comboPair(slugA: "ghb-gbl", slugB: "alcohol"))
+
+        let wheelLink = try #require(AppDeepLink.parse(URL(string: "psycards://wheel")!))
+        #expect(wheelLink.target == .wheel)
+    }
+
+    @Test func searchReturns11DefaultsAndMatchesWikipediaSlang() throws {
+        let root = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .appendingPathComponent("PsyCards/Resources/DataPack/en")
+        let subs = try JSONDecoder().decode(SubstancesPack.self, from: Data(contentsOf: root.appendingPathComponent("substances.json")))
+        let combos = try JSONDecoder().decode(CombosPack.self, from: Data(contentsOf: root.appendingPathComponent("combos.json")))
+        let meta = try JSONDecoder().decode(MetaPack.self, from: Data(contentsOf: root.appendingPathComponent("meta.json")))
+
+        let defaults = UniversalSearchEngine.search(
+            query: "",
+            substances: subs.substances,
+            pairs: combos.pairs,
+            defaultKeys: meta.defaultSearchKeys ?? []
+        )
+        #expect(defaults.count == 11)
+
+        let candy = UniversalSearchEngine.search(
+            query: "candy flip",
+            substances: subs.substances,
+            pairs: combos.pairs,
+            defaultKeys: meta.defaultSearchKeys ?? []
+        )
+        let first = try #require(candy.first)
+        #expect(first.isSlangMatch == true)
+        if case let .combo(aKey, bKey, _, _, _, _) = first.kind {
+            #expect(Set([aKey, bKey]) == Set(["lsd", "mdma"]))
+        } else {
+            Issue.record("Expected combo result for 'candy flip'")
+        }
+    }
+}
+
 struct LabelLayoutTests {
     @Test func labelsNeverOverlap() {
         let placed = LabelLayout.spread([
@@ -150,6 +336,42 @@ struct LabelLayoutTests {
         ], gap: 2)
         #expect(placed.count == 2)
         #expect(!placed.contains { $0.index == 0 })
+    }
+}
+
+@MainActor
+struct LocalInfoAndPreferencesTests {
+    @Test func organisationsRankByFeaturedAndScope() {
+        let orgs = [
+            Organisation(id: "reg", name: "Regional", city: "Bern", scope: "regional", services: ["counselling"], url: nil, phone: nil, substances: ["all"], featured: false, description: [:]),
+            Organisation(id: "nat", name: "National", city: nil, scope: "national", services: ["counselling"], url: nil, phone: nil, substances: ["all"], featured: false, description: [:]),
+            Organisation(id: "feat", name: "Featured", city: "Zurich", scope: "regional", services: ["drug-checking"], url: nil, phone: nil, substances: ["all"], featured: true, description: [:]),
+        ]
+        let ranked = LocalInfoStore.rank(orgs)
+        #expect(ranked.map(\.id) == ["feat", "nat", "reg"])
+    }
+
+    @Test func preferencesDefaultToMostCommonAndUnblockOnCustomPick() {
+        let name = "psy.cards.prefs.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: name)!
+        defaults.removePersistentDomain(forName: name)
+        let prefs = AppPreferencesStore(defaults: defaults)
+
+        #expect(prefs.showUnreviewed == true)
+        #expect(prefs.comboMode == .mostCommon)
+
+        let cols = [
+            ComboColumn(key: "mdma", slug: "mdma", label: "MDMA", group: "empathogen", common: true, origin: "tripsit", verificationStatus: "peer-reviewed", peerReviewed: true, lastUpdated: nil),
+            ComboColumn(key: "maois", slug: "maois", label: "MAOIs", group: "antidepressant", common: false, origin: "tripsit", verificationStatus: "peer-reviewed", peerReviewed: true, lastUpdated: nil),
+            ComboColumn(key: "kratom", slug: "kratom", label: "Kratom", group: "opioid", common: false, origin: "extension", verificationStatus: "unreviewed", peerReviewed: false, lastUpdated: "2026-12-17"),
+        ]
+        #expect(prefs.visibleComboColumns(from: cols).map(\.key) == ["mdma"])
+
+        prefs.showUnreviewed = false
+        prefs.applyComboSelection(["mdma", "maois", "kratom"], allColumns: cols)
+        #expect(prefs.showUnreviewed == true)
+        #expect(prefs.showMedication == true)
+        #expect(prefs.visibleComboColumns(from: cols).count == 3)
     }
 }
 

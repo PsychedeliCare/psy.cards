@@ -8,21 +8,32 @@ enum AppTab: Hashable {
 
 struct AppShell: View {
     @Environment(DataPackStore.self) private var store
+    @Environment(AppPreferencesStore.self) private var prefs
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+
     @State private var selectedTab: AppTab = .substances
     @State private var selectedSubstanceKey: String?
-    @State private var floatingSubstance: Substance?
+    @State private var splitInitialPresentation: CardDetailPresentation?
+    @State private var floatingRequest: FloatingCardRequest?
+    @State private var deepLinkedPair: ComboPair?
     @State private var showsWheel = false
+    @State private var showsSearch = false
+    @State private var pendingURL: URL?
+    @State private var deepLinkTask: Task<Void, Never>?
     @Namespace private var cardZoom
 
     var body: some View {
         Group {
-            if store.loadError != nil {
+            if let error = store.loadError {
                 ContentUnavailableView(
                     "Data pack missing",
                     systemImage: "exclamationmark.triangle",
-                    description: Text(store.loadError ?? "Run pnpm datapack")
+                    description: Text(error)
                 )
+            } else if !store.isReady {
+                ProgressView()
+                    .tint(PsyCardsColors.fg)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 TabView(selection: $selectedTab) {
                     Tab(store.t("landing.navList"), systemImage: "rectangle.portrait.on.rectangle.portrait.angled.fill", value: AppTab.substances) {
@@ -30,7 +41,7 @@ struct AppShell: View {
                     }
                     Tab(store.t("landing.navCombos"), systemImage: "square.grid.3x3.fill", value: AppTab.combos) {
                         NavigationStack {
-                            CombosMatrixView()
+                            CombosMatrixView(onOpenSearch: { showsSearch = true })
                         }
                     }
                     Tab(store.t("categoryNav.settings"), systemImage: "gearshape.fill", value: AppTab.about) {
@@ -44,7 +55,57 @@ struct AppShell: View {
         .tabBarMinimizeBehavior(.onScrollDown)
         .background(PsyCardsColors.ink.ignoresSafeArea())
         .tint(PsyCardsColors.fg)
-        .onOpenURL(perform: open)
+        .background {
+            // Hidden ⌘F trigger for iPad & hardware keyboards.
+            Button("") { showsSearch = true }
+                .keyboardShortcut("f", modifiers: .command)
+                .opacity(0)
+                .accessibilityHidden(true)
+        }
+        .sheet(isPresented: $showsSearch) {
+            UniversalSearchSheet(
+                onSelectSubstance: { substance in
+                    openSubstance(substance, detail: nil, effectId: nil)
+                },
+                onSelectCombo: { pair in
+                    deepLinkedPair = pair
+                }
+            )
+            .psyCardsSheetPresentation(detents: [.large])
+        }
+        .sheet(item: $deepLinkedPair) { pair in
+            ComboPairSheet(pair: pair) { targetKey in
+                deepLinkedPair = nil
+                if let sub = store.substance(key: targetKey) {
+                    openSubstance(sub, detail: nil, effectId: nil)
+                }
+            }
+            .psyCardsSheetPresentation(detents: [.medium, .large])
+        }
+        .onOpenURL { url in
+            if store.isReady {
+                open(url)
+            } else {
+                pendingURL = url
+            }
+        }
+        .onChange(of: store.isReady) { _, ready in
+            guard ready else { return }
+            selectDefaultSubstanceIfNeeded()
+            if let url = pendingURL {
+                pendingURL = nil
+                open(url)
+            }
+        }
+        .onChange(of: prefs.showUnreviewed) { _, shown in
+            guard !shown, let key = selectedSubstanceKey,
+                  let current = store.substance(key: key), current.isUnreviewed else { return }
+            selectedSubstanceKey = store.visibleSubstances.first { !$0.isUnreviewed }?.key
+        }
+        .onDisappear {
+            deepLinkTask?.cancel()
+            deepLinkTask = nil
+        }
     }
 
     private var usesSplitList: Bool {
@@ -60,7 +121,6 @@ struct AppShell: View {
             .sensoryFeedback(.impact(weight: .medium), trigger: showsWheel) { _, shown in shown }
     }
 
-    /// Long-pressing the list brings up the wheel; it fades in by itself.
     private func showWheel() {
         var transaction = Transaction()
         transaction.disablesAnimations = true
@@ -73,14 +133,28 @@ struct AppShell: View {
             NavigationSplitView {
                 SubstanceListView(
                     selectedKey: $selectedSubstanceKey,
-                    onLongPress: showWheel
+                    onChoose: { key in
+                        selectedSubstanceKey = key
+                        splitInitialPresentation = nil
+                    },
+                    onLongPress: showWheel,
+                    onOpenSearch: { showsSearch = true }
                 )
                 .navigationSplitViewColumnWidth(min: 320, ideal: 400, max: 520)
             } detail: {
                 if let key = selectedSubstanceKey, let substance = store.substance(key: key) {
                     NavigationStack {
-                        SubstanceDetailView(substance: substance)
+                        SubstanceDetailView(
+                            substance: substance,
+                            initialPresentation: splitInitialPresentation,
+                            onSelectSubstance: { targetKey in
+                                selectedSubstanceKey = targetKey
+                                splitInitialPresentation = nil
+                            },
+                            onOpenSearch: { showsSearch = true }
+                        )
                     }
+                    .id(substance.key)
                 } else {
                     ContentUnavailableView(
                         store.t("landing.navList"),
@@ -97,48 +171,93 @@ struct AppShell: View {
                     selectedKey: $selectedSubstanceKey,
                     zoomNamespace: cardZoom,
                     onChoose: { key in
-                        // The finger lifting after a long press is not a tap.
                         guard !showsWheel else { return }
-                        floatingSubstance = store.substance(key: key)
+                        if let substance = store.substance(key: key) {
+                            floatingRequest = FloatingCardRequest(substance: substance)
+                        }
                     },
-                    onLongPress: showWheel
+                    onLongPress: showWheel,
+                    onOpenSearch: { showsSearch = true }
                 )
             }
-            .floatingCard(item: $floatingSubstance, zoomNamespace: cardZoom)
+            .floatingCard(request: $floatingRequest, zoomNamespace: cardZoom)
         }
     }
 
-    /// `psycards://<slug>` opens a card, mirroring the web's `psy.cards/<slug>`
-    /// (and `/<locale>/<slug>`), so printed QR codes can deep-link into the app.
-    private func open(_ url: URL) {
-        let parts = ([url.host()] + url.pathComponents)
-            .compactMap { $0 }
-            .filter { $0 != "/" && !$0.isEmpty }
-        var remaining = parts[...]
-        if let first = remaining.first, store.supportedLocales.contains(first) {
-            store.setLocale(first)
-            remaining = remaining.dropFirst()
-        }
-        if remaining.first == "card" { remaining = remaining.dropFirst() }
-        if remaining.first == "combos" {
-            selectedTab = .combos
-            return
-        }
-        if remaining.first == "wheel" {
-            selectedTab = .substances
-            showWheel()
-            return
-        }
-        guard let slug = remaining.first, let substance = store.substance(slug: slug) else { return }
+    private func openSubstance(_ substance: Substance, detail: CardDetailRoute?, effectId: String?) {
         selectedTab = .substances
         selectedSubstanceKey = substance.key
-        if !usesSplitList {
-            floatingSubstance = substance
+        let presentation = detail.map { CardDetailPresentation(detail: $0, initialEffectId: effectId) }
+        if usesSplitList {
+            splitInitialPresentation = presentation
+        } else {
+            floatingRequest = FloatingCardRequest(substance: substance, initialPresentation: presentation)
+        }
+    }
+
+    /// Deep link handler supporting nested routes and sequential deep links while
+    /// covers/sheets are already presented:
+    /// `psycards://[locale/][card/]<slug>[/<detail>[/<effectId>]]`,
+    /// `psycards://combos`, `psycards://wheel`, and `psycards://<slugA>~<slugB>`.
+    private func open(_ url: URL) {
+        guard let parsed = AppDeepLink.parse(url) else { return }
+        deepLinkTask?.cancel()
+        deepLinkTask = nil
+
+        if let locale = parsed.locale {
+            store.setLocale(locale)
+        }
+
+        let hadBlockingCover = floatingRequest != nil || showsWheel
+        showsWheel = false
+        showsSearch = false
+
+        switch parsed.target {
+        case .combos:
+            floatingRequest = nil
+            deepLinkedPair = nil
+            selectedTab = .combos
+
+        case .wheel:
+            floatingRequest = nil
+            deepLinkedPair = nil
+            selectedTab = .substances
+            prefs.browseMode = .wheel
+
+        case let .comboPair(slugA, slugB):
+            guard let pair = store.pair(slugA: slugA, slugB: slugB) else { return }
+            floatingRequest = nil
+            selectedTab = .combos
+            if hadBlockingCover {
+                // Allow fullScreenCover dismissal to complete before presenting sheet.
+                deepLinkedPair = nil
+                deepLinkTask = Task { @MainActor in
+                    try? await Task.sleep(for: .milliseconds(380))
+                    guard !Task.isCancelled else { return }
+                    deepLinkedPair = pair
+                }
+            } else {
+                deepLinkedPair = pair
+            }
+
+        case let .substance(slug, detail, effectId):
+            guard let substance = store.substance(slug: slug) else { return }
+            let hadSheet = deepLinkedPair != nil
+            deepLinkedPair = nil
+            if hadSheet {
+                deepLinkTask = Task { @MainActor in
+                    try? await Task.sleep(for: .milliseconds(320))
+                    guard !Task.isCancelled else { return }
+                    openSubstance(substance, detail: detail, effectId: effectId)
+                }
+            } else {
+                openSubstance(substance, detail: detail, effectId: effectId)
+            }
         }
     }
 
     private func selectDefaultSubstanceIfNeeded() {
         guard selectedSubstanceKey == nil else { return }
-        selectedSubstanceKey = store.substances.first?.key
+        selectedSubstanceKey = store.visibleSubstances.first?.key ?? store.substances.first?.key
     }
 }

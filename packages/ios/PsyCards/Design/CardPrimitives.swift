@@ -124,25 +124,54 @@ struct CardTile<Content: View>: View {
     }
 }
 
+/// Interactive card tile button that opens a detail sheet with subtle press feedback.
+struct TappableCardTile<Content: View>: View {
+    var tint: Color? = nil
+    var edge: Color? = nil
+    var grows: Bool = false
+    let action: () -> Void
+    @ViewBuilder var content: Content
+
+    var body: some View {
+        Button(action: action) {
+            CardTile(tint: tint, edge: edge, grows: grows) {
+                content
+            }
+        }
+        .buttonStyle(TileButtonStyle())
+    }
+}
+
+struct TileButtonStyle: ButtonStyle {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed && !reduceMotion ? 0.985 : 1)
+            .brightness(configuration.isPressed ? 0.04 : 0)
+            .animation(reduceMotion ? nil : .spring(response: 0.22, dampingFraction: 0.78), value: configuration.isPressed)
+    }
+}
+
 /// Uppercase tile heading with a hue-tinted Phosphor icon (web `.psy-tile h3`).
 struct TileHeading: View {
     let icon: String
     let title: String
     var iconColor: Color = PsyCardsColors.fgMute
     var textColor: Color = PsyCardsColors.fgMute
-    @ScaledMetric(relativeTo: .caption2) private var iconSize: CGFloat = 15
+    @ScaledMetric(relativeTo: .caption2) private var iconSize: CGFloat = 14
 
     var body: some View {
-        HStack(spacing: 6) {
+        HStack(spacing: 5) {
             PhIcon(icon, size: iconSize)
                 .foregroundStyle(iconColor)
             Text(title)
                 .font(.caption2.weight(.heavy))
-                .tracking(1.1)
+                .tracking(1.0)
                 .textCase(.uppercase)
                 .foregroundStyle(textColor)
                 .lineLimit(1)
-                .minimumScaleFactor(0.5)
+                .minimumScaleFactor(0.65)
                 .allowsTightening(true)
         }
         .accessibilityElement(children: .combine)
@@ -150,8 +179,8 @@ struct TileHeading: View {
     }
 }
 
-/// A row of tiles sharing the width by weight (web `flex: 1.5` / `flex: 1`)
-/// and the height of the tallest one.
+/// A row of tiles sharing the width by weight (web 12-col bento `7/5` or `1/1`)
+/// and the height of the tallest one. Stacks vertically at Accessibility Dynamic Type sizes.
 struct TileRow: Layout {
     var weights: [CGFloat]
     var spacing: CGFloat = 8
@@ -184,19 +213,46 @@ struct TileRow: Layout {
     }
 }
 
-/// Small pill button inside tiles (web `.psy-chip-btn`).
+/// Adaptive pair that uses `TileRow` normally and stacks vertically at Accessibility text sizes.
+struct AdaptiveTilePair<Content: View>: View {
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    var weights: [CGFloat] = [7, 5]
+    var spacing: CGFloat = 8
+    @ViewBuilder var content: Content
+
+    var body: some View {
+        if dynamicTypeSize.isAccessibilitySize {
+            VStack(alignment: .leading, spacing: spacing) {
+                content
+            }
+        } else {
+            TileRow(weights: weights, spacing: spacing) {
+                content
+            }
+        }
+    }
+}
+
+/// Small pill button inside tiles (web `.psy-chip-btn`) with generous touch target.
 struct TileChipButtonStyle: ButtonStyle {
+    var tint: Color? = nil
+    var border: Color? = nil
+    var foreground: Color = PsyCardsColors.fg
+
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.caption.weight(.bold))
-            .foregroundStyle(PsyCardsColors.fg)
-            .padding(.horizontal, 10)
+            .foregroundStyle(foreground)
+            .padding(.horizontal, 9)
+            .padding(.vertical, 5)
             .frame(minHeight: 30)
             .background(
-                Capsule().fill(PsyCardsColors.fg.opacity(configuration.isPressed ? 0.16 : 0.08))
+                Capsule().fill((tint ?? PsyCardsColors.fg.opacity(0.08)).opacity(configuration.isPressed ? 1.35 : 1))
             )
-            .overlay(Capsule().strokeBorder(PsyCardsColors.tileEdge, lineWidth: 1))
-            .contentShape(Capsule())
+            .overlay(Capsule().strokeBorder(border ?? PsyCardsColors.tileEdge, lineWidth: 1))
+            .padding(.vertical, 4)
+            .frame(minWidth: 44, minHeight: 44)
+            .contentShape(.rect)
             .animation(.easeOut(duration: 0.14), value: configuration.isPressed)
     }
 }
@@ -248,12 +304,13 @@ struct FlowLayout: Layout {
     }
 }
 
-/// Diagonal hatching (web `repeating-linear-gradient(135deg, …)`).
+/// Diagonal hatching (web `repeating-linear-gradient(135deg / -45deg, …)`).
 struct HatchPattern: View {
     var color: Color
     var spacing: CGFloat = 8
     var lineWidth: CGFloat = 1
     var secondary: Color? = nil
+    var reverse: Bool = false
 
     var body: some View {
         Canvas { context, size in
@@ -263,8 +320,13 @@ struct HatchPattern: View {
             var path = Path()
             var x = -size.height
             while x < size.width + size.height {
-                path.move(to: CGPoint(x: x, y: size.height))
-                path.addLine(to: CGPoint(x: x + size.height, y: 0))
+                if reverse {
+                    path.move(to: CGPoint(x: x, y: 0))
+                    path.addLine(to: CGPoint(x: x + size.height, y: size.height))
+                } else {
+                    path.move(to: CGPoint(x: x, y: size.height))
+                    path.addLine(to: CGPoint(x: x + size.height, y: 0))
+                }
                 x += spacing
             }
             context.stroke(path, with: .color(color), lineWidth: lineWidth)

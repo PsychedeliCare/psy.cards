@@ -4,6 +4,10 @@ struct AboutView: View {
     @Environment(DataPackStore.self) private var store
     @Environment(BodyProfileStore.self) private var profile
     @Environment(LocalInfoStore.self) private var localInfo
+    @Environment(AppPreferencesStore.self) private var prefs
+
+    @State private var weightText = ""
+    @FocusState private var weightFocused: Bool
 
     var body: some View {
         List {
@@ -24,6 +28,15 @@ struct AboutView: View {
                     }
                 }
                 .pickerStyle(.navigationLink)
+
+                Toggle(isOn: Binding(get: { prefs.showUnreviewed }, set: { prefs.showUnreviewed = $0 })) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(store.t("categoryNav.unreviewed"))
+                        Text(store.t("categoryNav.unreviewedTitle"))
+                            .font(.caption)
+                            .foregroundStyle(PsyCardsColors.fgMute)
+                    }
+                }
             }
 
             countrySection
@@ -48,11 +61,21 @@ struct AboutView: View {
                         }
                         .accessibilityElement(children: .combine)
                     }
+                    UnreviewedLegendRow()
                 }
             }
 
             if let sources = store.cardsPack?.sources {
                 Section(store.t("card.sources")) {
+                    Link(destination: URL(string: "https://psy.cards/sources")!) {
+                        HStack {
+                            Text("psy.cards/sources")
+                                .font(.subheadline.weight(.semibold))
+                            Spacer()
+                            PhIcon("arrow-up-right-bold", size: 12)
+                                .foregroundStyle(PsyCardsColors.fgMute)
+                        }
+                    }
                     ForEach(sources.keys.sorted(), id: \.self) { id in
                         if let source = sources[id] {
                             SourceRow(source: source)
@@ -66,6 +89,10 @@ struct AboutView: View {
                 Text(store.meta?.about ?? "")
                     .font(.footnote)
                     .foregroundStyle(PsyCardsColors.fgMute)
+                Link(destination: URL(string: "https://thedrugswheel.com")!) {
+                    Text(store.t("acknowledgements.drugsWheelCredit", ["link": store.t("acknowledgements.drugsWheel")]))
+                        .font(.footnote)
+                }
                 Link("TripSit", destination: URL(string: "https://tripsit.me")!)
                 Link("PsychonautWiki", destination: URL(string: "https://psychonautwiki.org")!)
                 Link("\(store.t("footer.contributeOn")) GitHub", destination: URL(string: "https://github.com/TripSit/drugs")!)
@@ -78,10 +105,15 @@ struct AboutView: View {
             }
         }
         .scrollContentBackground(.hidden)
+        .scrollDismissesKeyboard(.interactively)
         .background {
             PsyCardsBackground()
         }
         .navigationTitle(store.t("categoryNav.settings"))
+        .onAppear(perform: syncWeightText)
+        .onChange(of: profile.snapshot) { _, _ in
+            if !weightFocused { syncWeightText() }
+        }
     }
 
     private var bodySection: some View {
@@ -91,21 +123,42 @@ struct AboutView: View {
                 Text(store.t("body.male")).tag(BodyProfileStore.Sex?.some(.male))
                 Text(store.t("body.female")).tag(BodyProfileStore.Sex?.some(.female))
             }
-            Stepper {
-                HStack {
-                    Text(store.t("body.weight"))
-                    Spacer()
-                    Text(profile.displayWeight.map { "\(store.number($0)) \(profile.unit.rawValue)" } ?? "—")
-                        .monospacedDigit()
-                        .foregroundStyle(PsyCardsColors.fgMute)
-                        .contentTransition(.numericText())
+            HStack(spacing: 8) {
+                Text(store.t("body.weight"))
+                Spacer()
+                TextField("70", text: $weightText)
+                    .focused($weightFocused)
+                    .keyboardType(.decimalPad)
+                    .multilineTextAlignment(.trailing)
+                    .monospacedDigit()
+                    .writingToolsBehavior(.disabled)
+                    .frame(width: 64)
+                    .onChange(of: weightText) { _, newValue in
+                        let cleaned = newValue.trimmingCharacters(in: .whitespacesAndNewlines).replacingOccurrences(of: ",", with: ".")
+                        if cleaned.isEmpty {
+                            profile.setDisplayWeight(nil)
+                        } else if let val = Double(cleaned) {
+                            profile.setDisplayWeight(val)
+                        }
+                    }
+                    .accessibilityLabel(store.t("body.weight"))
+                Text(profile.unit.rawValue)
+                    .foregroundStyle(PsyCardsColors.fgMute)
+                Stepper(store.t("body.weight")) {
+                    weightFocused = false
+                    profile.stepWeight(by: 1)
+                    syncWeightText()
+                } onDecrement: {
+                    weightFocused = false
+                    profile.stepWeight(by: -1)
+                    syncWeightText()
                 }
-            } onIncrement: {
-                profile.stepWeight(by: 1)
-            } onDecrement: {
-                profile.stepWeight(by: -1)
+                .labelsHidden()
             }
-            Picker(store.t("body.weight"), selection: Binding(get: { profile.unit }, set: { profile.setUnit($0) })) {
+            Picker(store.t("body.weight"), selection: Binding(get: { profile.unit }, set: { newUnit in
+                profile.setUnit(newUnit)
+                syncWeightText()
+            })) {
                 Text("kg").tag(BodyProfileStore.WeightUnit.kg)
                 Text("lb").tag(BodyProfileStore.WeightUnit.lb)
             }
@@ -113,7 +166,9 @@ struct AboutView: View {
             Toggle(store.t("body.saveHint"), isOn: Binding(get: { profile.remember }, set: { profile.setRemember($0) }))
             if !profile.isEmpty {
                 Button(store.t("body.clear"), role: .destructive) {
+                    weightFocused = false
                     profile.clear()
+                    weightText = ""
                 }
             }
         } header: {
@@ -141,6 +196,14 @@ struct AboutView: View {
             } footer: {
                 Text("\(store.t("country.hint")) \(store.t("country.privacy"))")
             }
+        }
+    }
+
+    private func syncWeightText() {
+        if let w = profile.displayWeight {
+            weightText = "\(Int(w.rounded()))"
+        } else {
+            weightText = ""
         }
     }
 

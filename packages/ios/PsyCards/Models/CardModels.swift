@@ -34,13 +34,14 @@ struct GableRow: Codable, Hashable, Sendable, Identifiable {
     var isLowerBound: Bool { atLeast ?? false }
 }
 
-struct SubstanceCardData: Codable, Hashable, Sendable, Identifiable {
+struct SubstanceCardData: Codable, Hashable, Sendable, Identifiable, ReviewBearing {
     var key: String
     var slug: String
     var group: String
     var origin: String?
     var verificationStatus: String?
     var peerReviewed: Bool?
+    var lastUpdated: String?
     var displayName: String
     var groupLabel: String
     var aliases: [String]
@@ -50,17 +51,48 @@ struct SubstanceCardData: Codable, Hashable, Sendable, Identifiable {
     var referenceName: String?
     var doseNote: String?
     var timing: CardTiming
+    var plasticity: Neuroplasticity?
     var margin: ToxicityMargin?
     var marginDanger: Bool
     var dependence: DependenceRating
     var spacing: SpacingPattern
     var personal: PersonalDose?
     var avoid: [AvoidCombo]
+    var caution: [AvoidCombo]?
     var sources: [CardSource]
     var details: CardDetails
 
     var id: String { key }
     var hasTiming: Bool { timing.onset != nil || timing.duration != nil || timing.after != nil }
+    var cautionList: [AvoidCombo] { caution ?? [] }
+    var allDoseCharts: [DoseChart] {
+        var charts: [DoseChart] = []
+        if let primary { charts.append(primary) }
+        charts.append(contentsOf: otherRoutes)
+        return charts
+    }
+}
+
+struct Neuroplasticity: Codable, Hashable, Sendable {
+    var window: PlasticityWindow?
+    var findings: [PlasticityFinding]
+    var review: CardSource?
+}
+
+struct PlasticityWindow: Codable, Hashable, Sendable {
+    var species: String
+    var openDays: Double?
+    var closedByDays: Double?
+    var openEnded: Bool?
+    var source: CardSource?
+}
+
+struct PlasticityFinding: Codable, Hashable, Sendable, Identifiable {
+    var species: String
+    var text: String
+    var source: CardSource?
+
+    var id: String { "\(species)-\(text)" }
 }
 
 struct CardContent: Codable, Hashable, Sendable {
@@ -114,8 +146,10 @@ struct CardTimingValue: Codable, Hashable, Sendable {
     /// Card shorthand for units (web CardFront `unitLabel`).
     var shortUnit: String {
         switch unit {
+        case "seconds": "s"
         case "minutes": "min"
         case "hours": "h"
+        case "days": "d"
         default: unit
         }
     }
@@ -150,7 +184,7 @@ struct SpacingPattern: Codable, Hashable, Sendable {
     var cells: [Bool] { (pattern ?? "").map { $0 == "x" } }
 }
 
-struct AvoidCombo: Codable, Hashable, Sendable, Identifiable {
+struct AvoidCombo: Codable, Hashable, Sendable, Identifiable, ReviewBearing {
     var key: String
     var label: String
     var statusKey: String
@@ -159,6 +193,7 @@ struct AvoidCombo: Codable, Hashable, Sendable, Identifiable {
     var origin: String?
     var verificationStatus: String?
     var peerReviewed: Bool?
+    var lastUpdated: String?
 
     var id: String { key }
 }
@@ -185,10 +220,12 @@ struct EffectItem: Codable, Hashable, Sendable, Identifiable {
 }
 
 struct PsychonautEffect: Codable, Hashable, Sendable, Identifiable {
+    var id: String
     var label: String
     var url: String
-
-    var id: String { label }
+    var category: String
+    var illustrationKey: String?
+    var description: String?
 }
 
 struct SubstanceLinks: Codable, Hashable, Sendable {
