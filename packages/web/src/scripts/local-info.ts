@@ -352,7 +352,7 @@ async function applyAll(root: ParentNode = document): Promise<void> {
   document.querySelectorAll<HTMLElement>("[data-country-option]").forEach((option) => {
     option.setAttribute("aria-selected", option.dataset.countryOption === code ? "true" : "false");
   });
-  document.querySelectorAll<HTMLElement>(".body-dock [data-country-button]").forEach((button) => {
+  document.querySelectorAll<HTMLElement>("[data-body-card] [data-country-button]").forEach((button) => {
     const flagEl = button.querySelector("[data-country-flag]");
     const nameEl = button.querySelector("[data-country-name]");
     if (flagEl) flagEl.textContent = code ? flag(code) : "🌍";

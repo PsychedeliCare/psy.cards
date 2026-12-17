@@ -11,6 +11,7 @@ export function getOfflineCachePaths(locale: Locale): string[] {
     localePath(locale, "/combos"),
     localePath(locale, "/burning-mountain"),
     `${localePrefix || ""}/data/substances.json`,
+    `/data/effects/${locale}.json`,
   ];
 
   for (const column of columns) {

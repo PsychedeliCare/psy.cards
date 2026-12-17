@@ -13,6 +13,7 @@ import {
 import { getColumnByKey, getGroupLabels } from "../data/config";
 import { getCardData } from "../data/harm-reduction";
 import { getSubstanceStructure } from "../data/substances";
+import { getSubstanceEffectPills } from "../data/subjective-effects";
 import type { Locale } from "../i18n/locales";
 import { getUiMessages } from "../i18n/load-locale";
 import { t } from "../i18n/ui";
@@ -43,7 +44,7 @@ const props = drug?.properties ?? {};
 const summary = props.summary ?? classNote;
 const showClassFallback = !drug && isDrugClass(substanceKey);
 const links = drug?.links ?? undefined;
-const pwEffectEntries = drug?.pweffects ? Object.entries(drug.pweffects) : [];
+const pwEffects = getSubstanceEffectPills(drug?.pweffects, locale);
 const hasStructure = Boolean(getSubstanceStructure(substanceKey));
 const aliases = Array.from(
   new Set(
@@ -63,6 +64,7 @@ const aliases = Array.from(
   class={`substance-card${column ? ` group-${column.group}` : ""}`}
   data-card-type="substance"
   data-substance-key={substanceKey}
+  data-substance-slug={column?.slug ?? substanceKey.replace(/\//g, "-")}
   data-unreviewed={unreviewed ? "true" : undefined}
 >
   <div class="psy-deck" data-psy-deck>
@@ -92,7 +94,7 @@ const aliases = Array.from(
           groupLabel={groupLabel}
           aliases={aliases}
           hasStructure={hasStructure}
-          pwEffectCount={pwEffectEntries.length}
+          pwEffectCount={pwEffects.length}
         />
         <CardBack
           data={cardData}
@@ -112,7 +114,7 @@ const aliases = Array.from(
       summary={summary}
       showClassFallback={showClassFallback}
       links={links}
-      pwEffectEntries={pwEffectEntries}
+      pwEffects={pwEffects}
       hasStructure={hasStructure}
     />
   </div>

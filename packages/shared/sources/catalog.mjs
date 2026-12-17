@@ -126,11 +126,13 @@ export const providers = [
     limitations: ["Entries with verificationStatus != 'peer-reviewed' are research syntheses awaiting independent clinical and community peer review.", "Upstream TripSit additions are automatically monitored for overlaps on /admin."],
   },
   {
-    id: "psychonautwiki", name: "PsychonautWiki · inherited effect links", kind: "indirect",
-    role: "Linked effect vocabulary", url: "https://psychonautwiki.org", inputs: [], inheritedFrom: "tripsit-facts",
-    description: "Effect names and URLs arrive through TripSit's pweffects field; there is no independent PsychonautWiki importer.",
-    fields: [field("drugs.json: [substance].pweffects.{effectName: URL}", "Expandable linked effect list.", "Not exported.", "Inherited through TripSit; the upstream page revisions are not recorded.")],
-    limitations: ["TripSit's snapshot date is not a PsychonautWiki page revision date."],
+    id: "psychonautwiki", name: "PsychonautWiki · subjective effect descriptions", kind: "local",
+    role: "Subjective effect taxonomy and descriptions", url: "https://psychonautwiki.org",
+    inputs: [file("packages/shared/data/subjective-effects.json"), file("packages/shared/i18n/content/en/subjective-effects.json")],
+    inheritedFrom: "tripsit-facts",
+    description: "Effect names and URLs arrive through TripSit's pweffects field; intro descriptions and categories are retrieved from the linked PsychonautWiki pages and translated across all site languages.",
+    fields: [field("subjective-effects.json + i18n/content/<locale>/subjective-effects.json", "Interactive Subjective Experience cards linked from each substance's Effects card.", "Localized effect titles, categories and descriptions in cards.json.", "Retrieved via PsychonautWiki's MediaWiki API; original PsychonautWiki links remain on every card.")],
+    limitations: ["Descriptions are periodic snapshots of PsychonautWiki intro text rather than a live sync."],
   },
   {
     id: "references", name: "Research citations and reference sites", kind: "indirect",

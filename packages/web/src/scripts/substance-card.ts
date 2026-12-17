@@ -10,6 +10,8 @@
  */
 
 import { getPageI18n, getUiString } from "../i18n/client";
+import { buildCardRoute, parseCardRoute, type DetailSlug } from "../lib/card-routes";
+import { renderEffectIllustrationSvg } from "../lib/effect-illustrations";
 import {
   bacPerUnit,
   caffeineSingleDoseMg,
@@ -244,17 +246,275 @@ function observeDecks(root: ParentNode): void {
   root.querySelectorAll<HTMLElement>(DECK).forEach((deck) => deckObserver?.observe(deck));
 }
 
-/* ---------- Detail card modal FLIP layout animations ---------- */
+/* ---------- Subjective effects catalog (lazy-fetched per locale) ---------- */
 
+type SubjectiveEffectEntry = {
+  id: string;
+  pwKey: string;
+  name: string;
+  description: string;
+  category: string;
+  url: string;
+  substances: Array<{
+    key: string;
+    slug: string;
+    label: string;
+    group: string;
+  }>;
+};
+
+type SubjectiveEffectsCatalog = Record<string, SubjectiveEffectEntry>;
+
+const effectsCatalogCache = new Map<string, Promise<SubjectiveEffectsCatalog | null>>();
+
+function getEffectsCatalog(locale?: string): Promise<SubjectiveEffectsCatalog | null> {
+  const lang = locale ?? getPageI18n()?.locale ?? "en";
+  let pending = effectsCatalogCache.get(lang);
+  if (!pending) {
+    pending = fetch(`/data/effects/${encodeURIComponent(lang)}.json`)
+      .then((res) => (res.ok ? (res.json() as Promise<SubjectiveEffectsCatalog>) : null))
+      .catch(() => null);
+    effectsCatalogCache.set(lang, pending);
+  }
+  return pending;
+}
+
+function escapeHtml(value: string): string {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+function buildEffectCardElement(params: {
+  effectId: string;
+  name: string;
+  category: string;
+  url: string;
+  substanceKey: string;
+  substanceName: string;
+  parentTitle: string;
+}): HTMLDivElement {
+  const { effectId, name, category, url, substanceKey, parentTitle } = params;
+  const categoryLabel = getUiString(`effects.categories.${category}`, category);
+  const experienceLabel = getUiString("effects.subjectiveExperience", "Subjective experience");
+  const backLabel = fill(getUiString("effects.backTo", "Back to {title}"), { title: parentTitle });
+  const closeLabel = getUiString("layout.close", "Close");
+  const loadingLabel = getUiString("effects.loading", "Loading description…");
+  const readOnPw = getUiString("effects.readOnPw", "Read on PsychonautWiki");
+  const brand = getUiString("card.brand", "psy.cards");
+  const svgMarkup = renderEffectIllustrationSvg(effectId, category);
+
+  const popover = document.createElement("div");
+  popover.className = "psy-popover psy-popover--effect";
+  popover.setAttribute("popover", "manual");
+  popover.dataset.effectPopover = effectId;
+  popover.dataset.effectCategory = category;
+  popover.dataset.fromSubstance = substanceKey;
+
+  popover.innerHTML = `
+    <header class="psy-popover__head psy-popover__head--stacked">
+      <button type="button" class="psy-popover__back" data-stack-back aria-label="${escapeHtml(backLabel)}" title="${escapeHtml(backLabel)}">
+        <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M228 128a12 12 0 0 1-12 12H69l51.52 51.51a12 12 0 0 1-17 17l-72-72a12 12 0 0 1 0-17l72-72a12 12 0 0 1 17 17L69 116h147a12 12 0 0 1 12 12Z"/></svg>
+      </button>
+      <div class="psy-popover__titles">
+        <p class="psy-popover__kicker">${escapeHtml(categoryLabel)} · ${escapeHtml(experienceLabel)}</p>
+        <h3>${escapeHtml(name)}</h3>
+      </div>
+      <button type="button" class="psy-popover__close" data-stack-close-all aria-label="${escapeHtml(closeLabel)}">
+        <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208.49 191.51a12 12 0 0 1-17 17L128 145l-63.51 63.49a12 12 0 0 1-17-17L111 128 47.51 64.49a12 12 0 0 1 17-17L128 111l63.51-63.52a12 12 0 0 1 17 17L145 128Z"/></svg>
+      </button>
+    </header>
+    <div class="psy-popover__body">
+      <figure class="psy-fx-art" aria-hidden="true">
+        ${svgMarkup}
+      </figure>
+      <section class="psy-popover__tile psy-fx-desc" data-fx-desc>
+        <p class="psy-fx-desc__loading">${escapeHtml(loadingLabel)}</p>
+      </section>
+      <section class="psy-popover__tile psy-fx-substances" data-fx-substances hidden></section>
+    </div>
+    <footer class="psy-popover__foot">
+      <span class="psy-foot__brand">
+        <img src="/favicon.png" alt="" width="14" height="14" />
+        ${escapeHtml(brand)}
+      </span>
+      <a class="psy-fx-source" href="${escapeHtml(url)}" target="_blank" rel="noreferrer noopener" data-fx-source>
+        <span>${escapeHtml(readOnPw)}</span>
+        <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M204 64v104a12 12 0 0 1-24 0V93L72.49 200.49a12 12 0 0 1-17-17L163 76H88a12 12 0 0 1 0-24h104a12 12 0 0 1 12 12Z"/></svg>
+      </a>
+    </footer>
+  `;
+
+  return popover;
+}
+
+function hydrateEffectCard(
+  popover: HTMLElement,
+  entry: SubjectiveEffectEntry | null,
+  currentSubstanceKey: string,
+): void {
+  if (!popover.isConnected) return;
+  const descBox = popover.querySelector<HTMLElement>("[data-fx-desc]");
+  const substancesBox = popover.querySelector<HTMLElement>("[data-fx-substances]");
+  const titleEl = popover.querySelector<HTMLElement>(".psy-popover__head h3");
+  const sourceLink = popover.querySelector<HTMLAnchorElement>("[data-fx-source]");
+
+  if (!entry) {
+    if (descBox) {
+      const errorLabel = getUiString("effects.error", "Could not load this description.");
+      descBox.innerHTML = `<p class="psy-popover__note">${escapeHtml(errorLabel)}</p>`;
+    }
+    return;
+  }
+
+  if (titleEl && entry.name) titleEl.textContent = entry.name;
+  if (sourceLink && entry.url) sourceLink.href = entry.url;
+
+  if (descBox) {
+    const paragraphs = entry.description
+      .split(/\n{2,}/)
+      .map((p) => p.trim())
+      .filter(Boolean);
+    if (paragraphs.length > 0) {
+      descBox.innerHTML = paragraphs
+        .map((p, index) => `<p class="${index === 0 ? "psy-popover__lead" : ""}">${escapeHtml(p)}</p>`)
+        .join("");
+    } else {
+      const errorLabel = getUiString("effects.error", "Could not load this description.");
+      descBox.innerHTML = `<p class="psy-popover__note">${escapeHtml(errorLabel)}</p>`;
+    }
+  }
+
+  if (substancesBox && entry.substances.length > 0) {
+    const pageI18n = getPageI18n();
+    const base = pageI18n?.substanceBase ?? "/";
+    const heading = getUiString("effects.reportedWith", "Also reported with");
+    const items = entry.substances
+      .map((sub) => {
+        const isCurrent = sub.key === currentSubstanceKey;
+        const href = `${base}${encodeURIComponent(sub.slug)}`;
+        if (isCurrent) {
+          return `<li><span class="psy-fx-sub-chip is-current group-${escapeHtml(sub.group)}"><i aria-hidden="true"></i>${escapeHtml(sub.label)}</span></li>`;
+        }
+        return `<li><a class="psy-fx-sub-chip group-${escapeHtml(sub.group)}" href="${escapeHtml(href)}" data-substance="${escapeHtml(sub.key)}"><i aria-hidden="true"></i>${escapeHtml(sub.label)}</a></li>`;
+      })
+      .join("");
+    substancesBox.innerHTML = `
+      <h4 class="psy-popover__subhead">${escapeHtml(heading)}</h4>
+      <ul class="psy-fx-substances__list">${items}</ul>
+    `;
+    substancesBox.hidden = false;
+  }
+}
+
+/* ---------- Detail card stack & FLIP layout animations ---------- */
+
+const popoverStack: HTMLElement[] = [];
 const popoverOrigins = new WeakMap<HTMLElement, HTMLElement>();
 const popoverAnimations = new WeakMap<HTMLElement, Animation[]>();
 const closingPopovers = new WeakSet<HTMLElement>();
 const POPOVER_OPEN_EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 const POPOVER_CLOSE_EASE = "cubic-bezier(0.4, 0, 0.2, 1)";
+let syncingFromHistory = false;
+
+function getDeckSubstancePath(deck: HTMLElement | null | undefined): string | null {
+  if (!deck) return null;
+  const card = deck.closest<HTMLElement>("[data-substance-slug]");
+  const slug = card?.dataset.substanceSlug;
+  if (!slug) return null;
+  const parsed = parseCardRoute(window.location.pathname);
+  if (!parsed || parsed.substanceSlug !== slug) return null;
+  return parsed.substancePath;
+}
+
+function currentStackTarget(deck: HTMLElement | null): { detailSlug?: DetailSlug; effectId?: string } {
+  const visible = activeStack().filter((el) => !closingPopovers.has(el));
+  if (visible.length === 0) return {};
+  const first = visible[0]!;
+  if (deck && first.closest<HTMLElement>(DECK) !== deck) return {};
+  const detailSlug = first.dataset.popoverSlug as DetailSlug | undefined;
+  const top = visible.at(-1)!;
+  const effectId = top !== first ? top.dataset.effectPopover : undefined;
+  return { detailSlug, effectId };
+}
+
+function pushStackHistory(deck: HTMLElement | null, detailSlug?: DetailSlug, effectId?: string): void {
+  if (syncingFromHistory) return;
+  const substancePath = getDeckSubstancePath(deck);
+  if (!substancePath) return;
+  const nextPathname = buildCardRoute(substancePath, detailSlug, effectId);
+  if (window.location.pathname === nextPathname) return;
+  const nextUrl = `${nextPathname}${window.location.search}${window.location.hash}`;
+  const prevDepth = Number(history.state?.psyStackDepth) || 0;
+  history.pushState({ ...history.state, psyStackDepth: prevDepth + 1 }, "", nextUrl);
+}
+
+function popStackHistory(deck: HTMLElement | null, levelsPopped: number): void {
+  if (syncingFromHistory || levelsPopped <= 0) return;
+  const substancePath = getDeckSubstancePath(deck);
+  if (!substancePath) return;
+  const { detailSlug, effectId } = currentStackTarget(deck);
+  const targetPathname = buildCardRoute(substancePath, detailSlug, effectId);
+  if (window.location.pathname === targetPathname) return;
+  const targetUrl = `${targetPathname}${window.location.search}${window.location.hash}`;
+  const pushed = Number(history.state?.psyStackDepth) || 0;
+  if (pushed >= levelsPopped) {
+    history.go(-levelsPopped);
+  } else {
+    history.replaceState({ ...history.state, psyStackDepth: 0 }, "", targetUrl);
+  }
+}
+
+/** Silently closes all open detail/experience popovers without mutating browser history. */
+export function dismissCardStack(): void {
+  const prev = syncingFromHistory;
+  syncingFromHistory = true;
+  closeAllPopovers(true);
+  syncingFromHistory = prev;
+}
 
 function cancelPopoverMotion(popover: HTMLElement): void {
   for (const anim of popoverAnimations.get(popover) ?? []) anim.cancel();
   popoverAnimations.delete(popover);
+}
+
+function activeStack(): HTMLElement[] {
+  for (let i = popoverStack.length - 1; i >= 0; i--) {
+    const el = popoverStack[i]!;
+    if (!el.isConnected || !el.matches(":popover-open")) {
+      popoverStack.splice(i, 1);
+    }
+  }
+  return popoverStack;
+}
+
+function syncStackState(): void {
+  const stack = activeStack();
+  const visible = stack.filter((el) => !closingPopovers.has(el));
+  const size = visible.length;
+
+  visible.forEach((popover, index) => {
+    const offset = size - 1 - index;
+    popover.dataset.stackOffset = String(offset);
+    popover.dataset.stackSize = String(size);
+    popover.toggleAttribute("data-stack-base", index === 0);
+    popover.toggleAttribute("data-stack-layer", index > 0);
+    const body = popover.querySelector<HTMLElement>(".psy-popover__body");
+    if (body) body.inert = offset > 0;
+  });
+
+  // Sync the underlying substance deck's depth so the substance card visibly recedes.
+  const activeDeck = visible[0]?.closest<HTMLElement>(DECK) ?? null;
+  document.querySelectorAll<HTMLElement>(DECK).forEach((deck) => {
+    if (deck === activeDeck && size > 0) {
+      deck.dataset.stackDepth = String(size);
+    } else {
+      delete deck.dataset.stackDepth;
+    }
+  });
 }
 
 function popoverFlipTransform(popover: HTMLElement, origin: HTMLElement | undefined): {
@@ -264,16 +524,16 @@ function popoverFlipTransform(popover: HTMLElement, origin: HTMLElement | undefi
   const toRect = popover.getBoundingClientRect();
   const toRadius = getComputedStyle(popover).borderRadius || "20px";
   if (!origin?.isConnected || toRect.width <= 0 || toRect.height <= 0) {
-    return { transform: "translate3d(0, 18px, 0) scale(0.92)", radius: toRadius };
+    return { transform: "translate3d(0, 26px, 0) scale(0.93)", radius: toRadius };
   }
   const fromRect = origin.getBoundingClientRect();
   if (fromRect.width <= 0 || fromRect.height <= 0) {
-    return { transform: "translate3d(0, 18px, 0) scale(0.92)", radius: toRadius };
+    return { transform: "translate3d(0, 26px, 0) scale(0.93)", radius: toRadius };
   }
   const dx = fromRect.left + fromRect.width / 2 - (toRect.left + toRect.width / 2);
   const dy = fromRect.top + fromRect.height / 2 - (toRect.top + toRect.height / 2);
-  const sx = Math.max(0.32, Math.min(1.15, fromRect.width / toRect.width));
-  const sy = Math.max(0.22, Math.min(1.15, fromRect.height / toRect.height));
+  const sx = Math.max(0.28, Math.min(1.12, fromRect.width / toRect.width));
+  const sy = Math.max(0.16, Math.min(1.12, fromRect.height / toRect.height));
   const fromRadius = getComputedStyle(origin).borderRadius || "12px";
   return {
     transform: `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`,
@@ -285,22 +545,25 @@ function animatePopoverOpen(popover: HTMLElement): void {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   cancelPopoverMotion(popover);
   const origin = popoverOrigins.get(popover);
+  const endTransform = getComputedStyle(popover).transform;
+  const resolvedEnd = endTransform && endTransform !== "none" ? endTransform : "none";
   const { transform, radius } = popoverFlipTransform(popover, origin);
+  const startTransform = resolvedEnd === "none" ? transform : `${transform} ${resolvedEnd}`;
   const toRadius = getComputedStyle(popover).borderRadius || "20px";
   const anims: Animation[] = [
     popover.animate(
       [
-        { transform, opacity: 0.72, borderRadius: radius },
-        { transform: "none", opacity: 1, borderRadius: toRadius },
+        { transform: startTransform, opacity: 0.72, borderRadius: radius },
+        { transform: resolvedEnd, opacity: 1, borderRadius: toRadius },
       ],
-      { duration: 310, easing: POPOVER_OPEN_EASE },
+      { duration: 320, easing: POPOVER_OPEN_EASE },
     ),
   ];
   const body = popover.querySelector<HTMLElement>(".psy-popover__body");
   if (body) {
     anims.push(
       body.animate([{ opacity: 0 }, { opacity: 1 }], {
-        duration: 180,
+        duration: 190,
         delay: 75,
         easing: "ease-out",
         fill: "backwards",
@@ -310,17 +573,42 @@ function animatePopoverOpen(popover: HTMLElement): void {
   popoverAnimations.set(popover, anims);
 }
 
+function cleanupClosedPopover(popover: HTMLElement): void {
+  cancelPopoverMotion(popover);
+  delete popover.dataset.closing;
+  delete popover.dataset.stackOffset;
+  delete popover.dataset.stackSize;
+  popover.removeAttribute("data-stack-base");
+  popover.removeAttribute("data-stack-layer");
+  const body = popover.querySelector<HTMLElement>(".psy-popover__body");
+  if (body) body.inert = false;
+  closingPopovers.delete(popover);
+  const idx = popoverStack.indexOf(popover);
+  if (idx !== -1) popoverStack.splice(idx, 1);
+  if (popover.matches(":popover-open")) popover.hidePopover();
+  if (popover.hasAttribute("data-effect-popover")) popover.remove();
+  syncStackState();
+}
+
 function closePopoverAnimated(popover: HTMLElement): void {
   if (!popover.matches(":popover-open") || closingPopovers.has(popover)) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    popover.hidePopover();
+    cleanupClosedPopover(popover);
     return;
   }
   closingPopovers.add(popover);
   cancelPopoverMotion(popover);
   popover.dataset.closing = "";
+  // Immediately promote the card behind so it glides forward in parallel!
+  syncStackState();
+
   const origin = popoverOrigins.get(popover);
-  const { transform, radius } = popoverFlipTransform(popover, origin);
+  const startTransform = getComputedStyle(popover).transform;
+  const resolvedStart = startTransform && startTransform !== "none" ? startTransform : "none";
+  const isStackedLayer = popover.hasAttribute("data-effect-popover");
+  const { transform, radius } = isStackedLayer
+    ? { transform: "translate3d(0, 38px, 0) scale(0.94)", radius: getComputedStyle(popover).borderRadius || "20px" }
+    : popoverFlipTransform(popover, origin);
   const fromRadius = getComputedStyle(popover).borderRadius || "20px";
   const body = popover.querySelector<HTMLElement>(".psy-popover__body");
   const anims: Animation[] = [];
@@ -335,7 +623,7 @@ function closePopoverAnimated(popover: HTMLElement): void {
   }
   const cardAnim = popover.animate(
     [
-      { transform: "none", opacity: 1, borderRadius: fromRadius },
+      { transform: resolvedStart, opacity: 1, borderRadius: fromRadius },
       { transform, opacity: 0, borderRadius: radius },
     ],
     { duration: 220, easing: POPOVER_CLOSE_EASE, fill: "forwards" },
@@ -343,21 +631,235 @@ function closePopoverAnimated(popover: HTMLElement): void {
   anims.push(cardAnim);
   popoverAnimations.set(popover, anims);
   void cardAnim.finished.catch(() => {}).finally(() => {
-    cancelPopoverMotion(popover);
-    delete popover.dataset.closing;
-    closingPopovers.delete(popover);
-    if (popover.matches(":popover-open")) popover.hidePopover();
+    cleanupClosedPopover(popover);
   });
 }
 
+function popTopPopover(): boolean {
+  const stack = activeStack().filter((el) => !closingPopovers.has(el));
+  const top = stack.at(-1);
+  if (!top) return false;
+  const deck = top.closest<HTMLElement>(DECK);
+  closePopoverAnimated(top);
+  popStackHistory(deck, 1);
+  return true;
+}
+
+function popStackTo(targetIndex: number): void {
+  const stack = activeStack().filter((el) => !closingPopovers.has(el));
+  const levelsPopped = Math.max(0, stack.length - 1 - targetIndex);
+  if (levelsPopped === 0) return;
+  const deck = stack[0]?.closest<HTMLElement>(DECK) ?? null;
+  for (let i = stack.length - 1; i > targetIndex; i--) {
+    closePopoverAnimated(stack[i]!);
+  }
+  popStackHistory(deck, levelsPopped);
+}
+
+function closeAllPopovers(immediate = false): void {
+  const stack = [...activeStack()];
+  const visibleCount = stack.filter((el) => !closingPopovers.has(el)).length;
+  const deck = stack[0]?.closest<HTMLElement>(DECK) ?? null;
+  for (let i = stack.length - 1; i >= 0; i--) {
+    const popover = stack[i]!;
+    if (immediate) cleanupClosedPopover(popover);
+    else closePopoverAnimated(popover);
+  }
+  if (!immediate && visibleCount > 0) {
+    popStackHistory(deck, visibleCount);
+  }
+}
+
+function openEffectCard(
+  trigger: HTMLAnchorElement,
+  options: { fromHistory?: boolean; animate?: boolean } = {},
+): void {
+  const deck = trigger.closest<HTMLElement>(DECK);
+  const effectId = trigger.dataset.effectCard;
+  if (!deck || !effectId) return;
+
+  const parentPopover = trigger.closest<HTMLElement>(".psy-popover");
+  const parentTitle =
+    parentPopover?.querySelector<HTMLElement>(".psy-popover__head h3")?.textContent?.trim() ??
+    getUiString("substanceCard.effects", "Effects");
+
+  const effectName = trigger.dataset.effectName || trigger.textContent?.trim() || effectId;
+  const category = trigger.dataset.effectCategory || "cognitive";
+  const substanceKey = trigger.dataset.substanceKey || "";
+  const substanceName = trigger.dataset.substanceName || "";
+  const url = trigger.getAttribute("href") || "https://psychonautwiki.org";
+
+  const popover = buildEffectCardElement({
+    effectId,
+    name: effectName,
+    category,
+    url,
+    substanceKey,
+    substanceName,
+    parentTitle,
+  });
+
+  deck.append(popover);
+  if (options.animate !== false) {
+    popoverOrigins.set(popover, trigger);
+  }
+  const prevSync = syncingFromHistory;
+  if (options.fromHistory) syncingFromHistory = true;
+  popover.showPopover();
+  syncingFromHistory = prevSync;
+
+  void getEffectsCatalog().then((catalog) => {
+    hydrateEffectCard(popover, catalog?.[effectId] ?? null, substanceKey);
+  });
+}
+
+function openEffectCardById(deck: HTMLElement, effectId: string): void {
+  const effectsPopover = deck.querySelector<HTMLElement>('.psy-popover[data-popover-slug="effects"]');
+  const trigger = effectsPopover?.querySelector<HTMLAnchorElement>(`a[data-effect-card="${CSS.escape(effectId)}"]`);
+  if (trigger) {
+    openEffectCard(trigger, { fromHistory: true, animate: false });
+    return;
+  }
+
+  // Fallback for an effect slug entered directly in the URL.
+  const article = deck.closest<HTMLElement>("[data-substance-key]");
+  const substanceKey = article?.dataset.substanceKey ?? "";
+  const substanceName = article?.querySelector<HTMLElement>(".psy-head__title")?.textContent?.trim() ?? "";
+  const parentTitle =
+    effectsPopover?.querySelector<HTMLElement>(".psy-popover__head h3")?.textContent?.trim() ??
+    getUiString("substanceCard.effects", "Effects");
+
+  void getEffectsCatalog().then((catalog) => {
+    const entry = catalog?.[effectId];
+    if (!entry || !deck.isConnected) return;
+    // Ensure URL still asks for this exact effect.
+    const parsed = parseCardRoute(window.location.pathname);
+    if (parsed?.detailSlug !== "effects" || parsed.effectId !== effectId) return;
+    const popover = buildEffectCardElement({
+      effectId,
+      name: entry.name,
+      category: entry.category,
+      url: entry.url,
+      substanceKey,
+      substanceName,
+      parentTitle,
+    });
+    deck.append(popover);
+    const prevSync = syncingFromHistory;
+    syncingFromHistory = true;
+    popover.showPopover();
+    syncingFromHistory = prevSync;
+    hydrateEffectCard(popover, entry, substanceKey);
+  });
+}
+
+function findDeckForSubstanceSlug(slug: string): HTMLElement | null {
+  const modalDeck = document.querySelector<HTMLElement>(
+    `[data-modal-root][data-open="true"] [data-substance-slug="${CSS.escape(slug)}"] ${DECK}`,
+  );
+  if (modalDeck) return modalDeck;
+  return document.querySelector<HTMLElement>(`[data-substance-slug="${CSS.escape(slug)}"] ${DECK}`);
+}
+
+function syncStackFromLocation(): void {
+  const parsed = parseCardRoute(window.location.pathname);
+  const prevSync = syncingFromHistory;
+  syncingFromHistory = true;
+
+  try {
+    if (!parsed || !parsed.detailSlug) {
+      const visible = activeStack().filter((el) => !closingPopovers.has(el));
+      if (visible.length > 0) closeAllPopovers();
+      return;
+    }
+
+    const deck = findDeckForSubstanceSlug(parsed.substanceSlug);
+    if (!deck) return;
+
+    const targetDetail = deck.querySelector<HTMLElement>(
+      `.psy-popover[data-popover-slug="${CSS.escape(parsed.detailSlug)}"]`,
+    );
+    if (!targetDetail) {
+      closeAllPopovers();
+      return;
+    }
+
+    const visible = activeStack().filter((el) => !closingPopovers.has(el));
+
+    // Step 1: ensure the desired Level-1 detail card is at index 0.
+    if (visible[0] !== targetDetail) {
+      closeAllPopovers(true);
+      targetDetail.showPopover();
+    }
+
+    // Step 2: sync optional Level-2 subjective experience card.
+    const afterDetail = activeStack().filter((el) => !closingPopovers.has(el));
+    const currentEffectPopover = afterDetail[1];
+    const desiredEffectId = parsed.detailSlug === "effects" ? parsed.effectId : undefined;
+
+    if (!desiredEffectId) {
+      for (let i = afterDetail.length - 1; i >= 1; i--) {
+        closePopoverAnimated(afterDetail[i]!);
+      }
+      return;
+    }
+
+    if (currentEffectPopover?.dataset.effectPopover === desiredEffectId) {
+      return;
+    }
+
+    for (let i = afterDetail.length - 1; i >= 1; i--) {
+      cleanupClosedPopover(afterDetail[i]!);
+    }
+    openEffectCardById(deck, desiredEffectId);
+  } finally {
+    syncingFromHistory = prevSync;
+  }
+}
+
+function pointInRect(x: number, y: number, rect: DOMRect): boolean {
+  return x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
+}
+
 function initPopoverTransitions(): void {
-  // Capture trigger tile before the browser opens the popover, and intercept
-  // explicit close buttons so closing runs the reverse FLIP transition.
+  // Capture triggers before the browser opens a popover, intercept close/back
+  // controls, and open Subjective Experience cards on top of the stack.
   document.addEventListener(
     "click",
     (event) => {
       const target = event.target instanceof Element ? event.target : null;
-      const trigger = target?.closest<HTMLElement>("[popovertarget]");
+      if (!target) return;
+
+      // Back button inside a stacked card: pop just this top card.
+      const backBtn = target.closest<HTMLElement>("[data-stack-back]");
+      if (backBtn) {
+        const popover = backBtn.closest<HTMLElement>(".psy-popover");
+        if (popover) {
+          event.preventDefault();
+          const deck = popover.closest<HTMLElement>(DECK);
+          closePopoverAnimated(popover);
+          popStackHistory(deck, 1);
+          return;
+        }
+      }
+
+      // Close-all button inside a stacked card: return straight to the substance card.
+      const closeAllBtn = target.closest<HTMLElement>("[data-stack-close-all]");
+      if (closeAllBtn) {
+        event.preventDefault();
+        closeAllPopovers();
+        return;
+      }
+
+      // Subjective experience pill inside the Effects card: push a new card onto the stack.
+      const effectLink = target.closest<HTMLAnchorElement>("a[data-effect-card]");
+      if (effectLink && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+        event.preventDefault();
+        openEffectCard(effectLink);
+        return;
+      }
+
+      const trigger = target.closest<HTMLElement>("[popovertarget]");
       if (!trigger) return;
       const id = trigger.getAttribute("popovertarget");
       const popover = id ? document.getElementById(id) : null;
@@ -365,41 +867,71 @@ function initPopoverTransitions(): void {
       const action = trigger.getAttribute("popovertargetaction");
       if (action === "hide" || (action !== "show" && popover.matches(":popover-open"))) {
         event.preventDefault();
-        closePopoverAnimated(popover);
+        const visible = activeStack().filter((el) => !closingPopovers.has(el));
+        const idx = visible.indexOf(popover);
+        if (idx >= 0) {
+          const deck = popover.closest<HTMLElement>(DECK);
+          const levels = visible.length - idx;
+          // Close this card and anything stacked on top of it.
+          for (let i = visible.length - 1; i >= idx; i--) {
+            closePopoverAnimated(visible[i]!);
+          }
+          popStackHistory(deck, levels);
+        } else {
+          closePopoverAnimated(popover);
+        }
         return;
       }
-      const origin =
-        trigger.closest<HTMLElement>(".psy-tile, .psy-head, .psy-foot") ?? trigger;
+      const origin = trigger.matches(".psy-dose__ld50, .psy-dose__body")
+        ? trigger
+        : (trigger.closest<HTMLElement>(".psy-tile, .psy-head, .psy-foot") ?? trigger);
       popoverOrigins.set(popover, origin);
-      // Close any other open detail card before opening this one.
-      document.querySelectorAll<HTMLElement>(".psy-popover:popover-open").forEach((other) => {
-        if (other !== popover) other.hidePopover();
-      });
+      // Opening a fresh Level-1 detail card replaces any existing stack cleanly.
+      const prevSync = syncingFromHistory;
+      syncingFromHistory = true;
+      closeAllPopovers(true);
+      syncingFromHistory = prevSync;
     },
     true,
   );
 
-  // Dismiss clicks outside an open `.psy-popover`: animate back into the
-  // source tile and absorb the click so nothing underneath triggers.
+  // Clicking a peeking card behind pops straight back to it; clicking outside
+  // all stacked cards pops the top card cleanly and absorbs the click.
   let suppressNextClick = false;
   document.addEventListener(
     "pointerdown",
     (event) => {
       if (event.button !== 0) return;
-      const open = document.querySelector<HTMLElement>(".psy-popover:popover-open");
-      if (!open) return;
-      const target = event.target instanceof Node ? event.target : null;
-      const rect = open.getBoundingClientRect();
-      const insideRect =
-        event.clientX >= rect.left &&
-        event.clientX <= rect.right &&
-        event.clientY >= rect.top &&
-        event.clientY <= rect.bottom;
-      if (target && open.contains(target) && (target !== open || insideRect)) return;
+      const stack = activeStack().filter((el) => !closingPopovers.has(el));
+      if (stack.length === 0) return;
+
+      // Allow interacting with the country picker popover opened from the body card.
+      const countryPicker = document.querySelector<HTMLElement>("[data-country-picker]:popover-open");
+      if (countryPicker && pointInRect(event.clientX, event.clientY, countryPicker.getBoundingClientRect())) {
+        return;
+      }
+
+      const top = stack.at(-1)!;
+      if (pointInRect(event.clientX, event.clientY, top.getBoundingClientRect())) {
+        return;
+      }
+
+      // Did the user tap a peeking card behind the active card?
+      for (let i = stack.length - 2; i >= 0; i--) {
+        if (pointInRect(event.clientX, event.clientY, stack[i]!.getBoundingClientRect())) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          suppressNextClick = true;
+          popStackTo(i);
+          return;
+        }
+      }
+
+      // Outside all open cards: pop the top card one level back.
       event.preventDefault();
       event.stopImmediatePropagation();
       suppressNextClick = true;
-      closePopoverAnimated(open);
+      popTopPopover();
     },
     true,
   );
@@ -414,31 +946,40 @@ function initPopoverTransitions(): void {
     true,
   );
 
-  // Escape key closes the open `.psy-popover` with its reverse layout transition.
+  // Escape key pops the top card in the stack one level at a time.
   document.addEventListener(
     "keydown",
     (event) => {
       if (event.key !== "Escape") return;
-      const open = document.querySelector<HTMLElement>(".psy-popover:popover-open");
-      if (!open) return;
+      if (document.querySelector("[data-country-picker]:popover-open")) return;
+      if (!popTopPopover()) return;
       event.preventDefault();
       event.stopImmediatePropagation();
-      closePopoverAnimated(open);
     },
     true,
   );
 
-  // `toggle` does not bubble: capture phase catches every popover open.
+  // `toggle` does not bubble: capture phase catches every popover open/close.
   document.addEventListener(
     "toggle",
     (event) => {
       const popover = event.target;
       if (!(popover instanceof HTMLElement) || !popover.matches(".psy-popover")) return;
       if ((event as ToggleEvent).newState === "open") {
+        if (!popoverStack.includes(popover)) popoverStack.push(popover);
+        syncStackState();
         animatePopoverOpen(popover);
+        const deck = popover.closest<HTMLElement>(DECK);
+        const target = currentStackTarget(deck);
+        if (target.detailSlug) {
+          pushStackHistory(deck, target.detailSlug, target.effectId);
+        }
+        // Eagerly prefetch subjective effect descriptions as soon as Effects opens.
+        if (popover.hasAttribute("data-pop-effects")) {
+          void getEffectsCatalog();
+        }
       } else {
-        cancelPopoverMotion(popover);
-        delete popover.dataset.closing;
+        cleanupClosedPopover(popover);
       }
     },
     true,
@@ -462,6 +1003,8 @@ export function initSubstanceCards(): void {
   applyAll();
   observeDecks(document);
   onProfileChange(applyAll);
+  syncStackFromLocation();
+  window.addEventListener("popstate", syncStackFromLocation);
 
   new MutationObserver((changes) => {
     let added = false;
@@ -474,6 +1017,7 @@ export function initSubstanceCards(): void {
     if (added) {
       applyAll();
       observeDecks(document);
+      syncStackFromLocation();
     }
     syncDockVisibility();
   }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-open"] });

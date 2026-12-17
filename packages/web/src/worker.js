@@ -20,6 +20,34 @@ const PASSTHROUGH_SEGMENTS = new Set([
 	"sitemap-index.xml",
 	"sitemap.xml",
 ]);
+const RESERVED_TOP_SEGMENTS = new Set([
+	"about",
+	"admin",
+	"burning-mountain",
+	"cache",
+	"combos",
+	"guides",
+	"improvements",
+	"logo",
+	"preview",
+	"print",
+	"print-cards",
+	"sources",
+	"wheel",
+]);
+const DETAIL_SEGMENTS = new Set([
+	"about",
+	"body",
+	"doses",
+	"ld50",
+	"spacing",
+	"effects",
+	"combinations",
+	"dependence",
+	"help",
+	"emergency",
+	"legal",
+]);
 
 /** Root-level files that must not be prefixed with /burning-mountain on bm.psy.cards. */
 function isRootPassthroughAsset(pathname) {
@@ -81,19 +109,55 @@ function isSubstanceSlugSegment(segment) {
 	);
 }
 
+function isNestedDetailTail(rest) {
+	if (rest.length === 1) return DETAIL_SEGMENTS.has(rest[0]);
+	if (rest.length === 2) {
+		return rest[0] === "effects" && Boolean(rest[1]) && !rest[1].includes(".");
+	}
+	return false;
+}
+
+/**
+ * Maps nested client-routed substance card URLs (e.g. /lsd/effects,
+ * /lsd/effects/acuity-enhancement, /fr/lsd/ld50) back to the top-level
+ * substance HTML so SSR and OpenGraph stay on the substance card.
+ */
+function nestedSubstanceAssetPath(pathname) {
+	const segments = pathname.split("/").filter(Boolean);
+	if (segments.length < 2 || segments.length > 4) return null;
+
+	const hasLocale = LOCALES.has(segments[0]);
+	const substance = hasLocale ? segments[1] : segments[0];
+	const rest = segments.slice(hasLocale ? 2 : 1);
+
+	if (
+		!substance ||
+		!isSubstanceSlugSegment(substance) ||
+		RESERVED_TOP_SEGMENTS.has(substance) ||
+		!isNestedDetailTail(rest)
+	) {
+		return null;
+	}
+
+	return hasLocale ? `/${segments[0]}/${substance}/` : `/${substance}/`;
+}
+
 function burningMountainIndexAssetPath(canonicalPath) {
 	const segments = canonicalPath.split("/").filter(Boolean);
 	if (segments.length === 0) return ensureDirectorySlash(BURNING_MOUNTAIN_ROUTE);
 	if (segments.length === 1 && LOCALES.has(segments[0])) {
 		return ensureDirectorySlash(`/${segments[0]}${BURNING_MOUNTAIN_ROUTE}`);
 	}
-	if (segments.length === 1 && isSubstanceSlugSegment(segments[0])) {
+	if (
+		isSubstanceSlugSegment(segments[0]) &&
+		(segments.length === 1 || isNestedDetailTail(segments.slice(1)))
+	) {
 		return ensureDirectorySlash(BURNING_MOUNTAIN_ROUTE);
 	}
 	if (
-		segments.length === 2 &&
 		LOCALES.has(segments[0]) &&
-		isSubstanceSlugSegment(segments[1])
+		isSubstanceSlugSegment(segments[1]) &&
+		(segments.length === 2 || isNestedDetailTail(segments.slice(2)))
 	) {
 		return ensureDirectorySlash(`/${segments[0]}${BURNING_MOUNTAIN_ROUTE}`);
 	}
@@ -290,6 +354,11 @@ export default {
 
 		const card = url.pathname.match(CARD_PATH);
 		if (card) return cardOrUpdate(request, env, card[1] ?? "en");
+
+		const nestedSubstance = nestedSubstanceAssetPath(url.pathname);
+		if (nestedSubstance) {
+			return env.ASSETS.fetch(withPath(request, nestedSubstance));
+		}
 
 		return env.ASSETS.fetch(request);
 	},

@@ -6,6 +6,7 @@ import icon from '@twodft/astro-icon';
 import AstroPWA from '@vite-pwa/astro';
 
 import tailwindcss from '@tailwindcss/vite';
+import { parseCardRoute } from './src/lib/card-routes.ts';
 import {
   PWA_BACKGROUND_COLOR,
   PWA_GLOB_IGNORES,
@@ -79,6 +80,25 @@ export default defineConfig({
   },
 
   vite: {
-    plugins: [tailwindcss()],
+    plugins: [
+      tailwindcss(),
+      {
+        name: "psy-nested-card-routes",
+        configureServer(server) {
+          server.middlewares.use((req, _res, next) => {
+            if (!req.url || (req.method && req.method !== "GET" && req.method !== "HEAD")) {
+              next();
+              return;
+            }
+            const [pathname, search = ""] = req.url.split("?");
+            const parsed = parseCardRoute(pathname ?? "");
+            if (parsed?.detailSlug) {
+              req.url = `${parsed.substancePath}/${search ? `?${search}` : ""}`;
+            }
+            next();
+          });
+        },
+      },
+    ],
   },
 });

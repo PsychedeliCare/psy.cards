@@ -17,6 +17,11 @@ import SmilesCitation from "../SmilesCitation.astro";
 import CardContribute from "../CardContribute.astro";
 import { getRouteIcon, getRouteLabel } from "../../lib/dose-chart";
 import type { CardData } from "../../data/harm-reduction";
+import {
+  EFFECT_CATEGORY_ORDER,
+  type EffectCategory,
+  type SubstanceEffectPill,
+} from "../../data/subjective-effects";
 import type { Locale } from "../../i18n/locales";
 import { getUiMessages } from "../../i18n/load-locale";
 import { t, tFormat } from "../../i18n/ui";
@@ -32,7 +37,7 @@ interface Props {
   summary?: string;
   showClassFallback: boolean;
   links?: { experiences?: string; pihkal?: string; tihkal?: string };
-  pwEffectEntries: Array<[string, string]>;
+  pwEffects: SubstanceEffectPill[];
   hasStructure: boolean;
 }
 
@@ -46,7 +51,7 @@ const {
   summary,
   showClassFallback,
   links,
-  pwEffectEntries,
+  pwEffects,
   hasStructure,
 } = Astro.props;
 
@@ -63,6 +68,10 @@ const statusLabel =
       ? t(locale, ui, "review.statusPeerReviewed")
       : t(locale, ui, "review.statusUnreviewed");
 const level = Math.min(5, Math.max(1, data.dependence.level));
+const margin = data.margin;
+const marginText = margin
+  ? tFormat(locale, ui, margin.atLeast ? "card.marginAtLeast" : "card.marginLabel", { ratio: String(margin.ratio) })
+  : t(locale, ui, "card.marginUnknown");
 const spacing = data.content.spacing;
 const pattern = data.spacing.pattern ? [...data.spacing.pattern] : [];
 const spanUnit = data.spacing.unit ? t(locale, ui, `card.units.${data.spacing.unit}`) : "";
@@ -82,10 +91,19 @@ const allRoutes = [
 const hasDoseDetails = allRoutes.length > 0 || Boolean(data.doseNote);
 const hasExternalLinks = Boolean(links?.experiences || links?.pihkal || links?.tihkal);
 const curatedEffects = data.content.effects ?? [];
+const effectsByCategory = EFFECT_CATEGORY_ORDER
+  .map((category) => ({
+    category,
+    label: t(locale, ui, `effects.categories.${category}`),
+    items: pwEffects
+      .filter((effect) => effect.category === category)
+      .sort((a, b) => a.name.localeCompare(b.name, locale)),
+  }))
+  .filter((group) => group.items.length > 0);
 ---
 
 <!-- About, overview, aliases, links & sources -->
-<div class="psy-popover" id={`${uid}-pop-about`} popover="manual">
+<div class="psy-popover" id={`${uid}-pop-about`} popover="manual" data-popover-slug="about">
   <header class="psy-popover__head">
     <div class="psy-popover__titles">
       <p class="psy-popover__kicker">
@@ -198,7 +216,7 @@ const curatedEffects = data.content.effects ?? [];
 
 <!-- Doses & all routes -->
 {hasDoseDetails && (
-  <div class="psy-popover" id={`${uid}-pop-routes`} popover="manual">
+  <div class="psy-popover" id={`${uid}-pop-routes`} popover="manual" data-popover-slug="doses">
     <header class="psy-popover__head">
       <div class="psy-popover__titles">
         <p class="psy-popover__kicker">{displayName}</p>
@@ -256,8 +274,104 @@ const curatedEffects = data.content.effects ?? [];
   </div>
 )}
 
+<!-- Body configurator (sex, weight & country) -->
+<div class="psy-popover psy-popover--body" id={`${uid}-pop-body`} popover="manual" data-popover-slug="body" data-body-card>
+  <header class="psy-popover__head">
+    <div class="psy-popover__titles">
+      <p class="psy-popover__kicker">{displayName}</p>
+      <h3>{t(locale, ui, "body.title")}</h3>
+    </div>
+    <button type="button" class="psy-popover__close" popovertarget={`${uid}-pop-body`} popovertargetaction="hide" aria-label={closeLabel}>
+      <Icon name="ph:x-bold" aria-hidden="true" />
+    </button>
+  </header>
+
+  <div class="psy-popover__body">
+    <section class="psy-popover__tile">
+      <h4 class="psy-popover__subhead">{t(locale, ui, "body.sex")}</h4>
+      <div class="psy-body-sex" role="radiogroup" aria-label={t(locale, ui, "body.sex")}>
+        <button type="button" role="radio" aria-checked="false" data-body-sex="male">
+          <Icon name="ph:gender-male-bold" aria-hidden="true" />
+          <span>{t(locale, ui, "body.male")}</span>
+        </button>
+        <button type="button" role="radio" aria-checked="false" data-body-sex="female">
+          <Icon name="ph:gender-female-bold" aria-hidden="true" />
+          <span>{t(locale, ui, "body.female")}</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="psy-popover__tile">
+      <div class="psy-body-row__head">
+        <h4 class="psy-popover__subhead">{t(locale, ui, "body.weight")}</h4>
+        <button type="button" class="psy-body-unit" data-body-unit aria-label={`${t(locale, ui, "body.weight")}: kg`}>kg</button>
+      </div>
+      <div class="psy-body-weight" role="group" aria-label={t(locale, ui, "body.weight")}>
+        <button type="button" class="psy-body-weight__step" data-body-step="-1" aria-label={t(locale, ui, "body.decrease")}>
+          <Icon name="ph:minus-bold" aria-hidden="true" />
+        </button>
+        <div class="psy-body-weight__field">
+          <input
+            type="number"
+            inputmode="numeric"
+            min="30"
+            max="551"
+            step="1"
+            placeholder="—"
+            data-body-weight
+            aria-label={t(locale, ui, "body.weight")}
+          />
+          <span class="psy-body-weight__unit-label" data-body-unit-label aria-hidden="true">kg</span>
+        </div>
+        <button type="button" class="psy-body-weight__step" data-body-step="1" aria-label={t(locale, ui, "body.increase")}>
+          <Icon name="ph:plus-bold" aria-hidden="true" />
+        </button>
+      </div>
+    </section>
+
+    <section class="psy-popover__tile">
+      <div class="psy-body-row__head">
+        <h4 class="psy-popover__subhead">{t(locale, ui, "country.title")}</h4>
+        <button type="button" class="psy-country-btn" popovertarget="country-picker" data-country-button>
+          <span data-country-flag aria-hidden="true">🌍</span>
+          <span data-country-name>{t(locale, ui, "country.choose")}</span>
+          <Icon name="ph:caret-down-bold" aria-hidden="true" />
+        </button>
+      </div>
+      <p class="psy-popover__note">{t(locale, ui, "country.hint")}</p>
+    </section>
+
+    <section class="psy-popover__tile psy-body-privacy">
+      <div class="psy-body-row__head">
+        <button
+          type="button"
+          class="psy-body-save"
+          role="switch"
+          aria-checked="true"
+          data-body-remember
+        >
+          <span class="psy-body-switch" aria-hidden="true"></span>
+          <span>{t(locale, ui, "body.saveHint")}</span>
+        </button>
+        <button type="button" class="psy-body-clear" data-body-clear hidden>
+          {t(locale, ui, "body.clear")}
+        </button>
+      </div>
+      <p class="psy-popover__note">{t(locale, ui, "body.privacy")}</p>
+    </section>
+  </div>
+
+  <footer class="psy-popover__foot">
+    <span class="psy-foot__brand">
+      <img src="/favicon.png" alt="" width="14" height="14" />
+      {t(locale, ui, "card.brand")}
+    </span>
+    <span class="psy-popover__foot-meta">{t(locale, ui, "body.hint")}</span>
+  </footer>
+</div>
+
 <!-- Acute toxicity margin comparison -->
-<div class="psy-popover" id={`${uid}-pop-margin`} popover="manual">
+<div class="psy-popover" id={`${uid}-pop-margin`} popover="manual" data-popover-slug="ld50">
   <header class="psy-popover__head">
     <div class="psy-popover__titles">
       <p class="psy-popover__kicker">{displayName}</p>
@@ -269,6 +383,15 @@ const curatedEffects = data.content.effects ?? [];
   </header>
 
   <div class="psy-popover__body">
+    <section class:list={["psy-popover__tile psy-margin-summary", { "is-danger": data.marginDanger }]}>
+      <p class="psy-margin-summary__lead">
+        <Icon name={data.marginDanger ? "ph:warning-fill" : "ph:skull-fill"} aria-hidden="true" />
+        <span>
+          <strong>{marginText}</strong>
+          {!margin && data.content.marginNote && <span class="psy-margin-summary__note"> · {data.content.marginNote}</span>}
+        </span>
+      </p>
+    </section>
     <section class="psy-popover__tile">
       <MarginChart rows={data.gable} current={data.key} locale={locale} />
     </section>
@@ -289,7 +412,7 @@ const curatedEffects = data.content.effects ?? [];
 
 <!-- Spacing & tolerance -->
 {spacing && (
-  <div class="psy-popover" id={`${uid}-pop-spacing`} popover="manual">
+  <div class="psy-popover" id={`${uid}-pop-spacing`} popover="manual" data-popover-slug="spacing">
     <header class="psy-popover__head">
       <div class="psy-popover__titles">
         <p class="psy-popover__kicker">{displayName}</p>
@@ -338,9 +461,9 @@ const curatedEffects = data.content.effects ?? [];
   </div>
 )}
 
-<!-- Extended effects (PsychonautWiki) -->
-{pwEffectEntries.length > 0 && (
-  <div class="psy-popover" id={`${uid}-pop-effects`} popover="manual">
+<!-- Extended effects (PsychonautWiki subjective experiences) -->
+{pwEffects.length > 0 && (
+  <div class="psy-popover" id={`${uid}-pop-effects`} popover="manual" data-popover-slug="effects" data-pop-effects>
     <header class="psy-popover__head">
       <div class="psy-popover__titles">
         <p class="psy-popover__kicker">{displayName}</p>
@@ -362,8 +485,11 @@ const curatedEffects = data.content.effects ?? [];
         </section>
       )}
 
-      <section class="psy-popover__tile">
+      <section class="psy-popover__tile psy-popover__tile--fx-index">
         <div class="psy-popover__pw-head">
+          <span class="psy-popover__pw-title">
+            {t(locale, ui, "effects.subjectiveEffects")} ({pwEffects.length})
+          </span>
           <img
             src="/assets/psychonautwiki-logo.png"
             alt="PsychonautWiki"
@@ -371,15 +497,38 @@ const curatedEffects = data.content.effects ?? [];
             height="19"
             decoding="async"
           />
-          <span>{t(locale, ui, "substanceCard.pwEffects")} ({pwEffectEntries.length})</span>
         </div>
-        <ul class="psy-popover__pills psy-popover__pills--links">
-          {pwEffectEntries.map(([label, href]) => (
-            <li>
-              <a href={href} target="_blank" rel="noreferrer noopener">{label}</a>
-            </li>
+        <p class="psy-popover__fx-hint">{t(locale, ui, "effects.tapToExplore")}</p>
+        <div class="psy-fx-groups">
+          {effectsByCategory.map((group) => (
+            <div class="psy-fx-group">
+              <h4 class="psy-popover__subhead psy-fx-group__head">
+                <span>{group.label}</span>
+                <span class="psy-fx-group__count">{group.items.length}</span>
+              </h4>
+              <ul class="psy-popover__pills psy-popover__pills--effects">
+                {group.items.map((effect) => (
+                  <li>
+                    <a
+                      href={effect.url}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      class="psy-effect-pill"
+                      data-effect-card={effect.id}
+                      data-effect-name={effect.name}
+                      data-effect-category={effect.category}
+                      data-substance-key={data.key}
+                      data-substance-name={displayName}
+                    >
+                      <span>{effect.name}</span>
+                      <Icon name="ph:caret-right-bold" aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
-        </ul>
+        </div>
       </section>
     </div>
 
@@ -394,7 +543,7 @@ const curatedEffects = data.content.effects ?? [];
 )}
 
 <!-- All combinations (24 pairs grouped by risk) -->
-<div class="psy-popover" id={`${uid}-pop-combos`} popover="manual">
+<div class="psy-popover" id={`${uid}-pop-combos`} popover="manual" data-popover-slug="combinations">
   <header class="psy-popover__head">
     <div class="psy-popover__titles">
       <p class="psy-popover__kicker">{displayName}</p>
@@ -421,7 +570,7 @@ const curatedEffects = data.content.effects ?? [];
 </div>
 
 <!-- Dependence rating -->
-<div class="psy-popover" id={`${uid}-pop-dependence`} popover="manual">
+<div class="psy-popover" id={`${uid}-pop-dependence`} popover="manual" data-popover-slug="dependence">
   <header class="psy-popover__head">
     <div class="psy-popover__titles">
       <p class="psy-popover__kicker">{displayName}</p>
@@ -455,7 +604,7 @@ const curatedEffects = data.content.effects ?? [];
 </div>
 
 <!-- Local help & support -->
-<div class="psy-popover" id={`${uid}-pop-help`} popover="manual" data-local-help-popover>
+<div class="psy-popover" id={`${uid}-pop-help`} popover="manual" data-popover-slug="help" data-local-help-popover>
   <header class="psy-popover__head">
     <div class="psy-popover__titles">
       <p class="psy-popover__kicker">{displayName}</p>
@@ -480,7 +629,7 @@ const curatedEffects = data.content.effects ?? [];
 </div>
 
 <!-- Will police come? -->
-<div class="psy-popover" id={`${uid}-pop-calling`} popover="manual" data-local-calling-popover>
+<div class="psy-popover" id={`${uid}-pop-calling`} popover="manual" data-popover-slug="emergency" data-local-calling-popover>
   <header class="psy-popover__head">
     <div class="psy-popover__titles">
       <p class="psy-popover__kicker">{displayName}</p>
@@ -510,7 +659,7 @@ const curatedEffects = data.content.effects ?? [];
 </div>
 
 <!-- Legal status details -->
-<div class="psy-popover" id={`${uid}-pop-legal`} popover="manual" data-local-legal-popover>
+<div class="psy-popover" id={`${uid}-pop-legal`} popover="manual" data-popover-slug="legal" data-local-legal-popover>
   <header class="psy-popover__head">
     <div class="psy-popover__titles">
       <p class="psy-popover__kicker">{displayName}</p>

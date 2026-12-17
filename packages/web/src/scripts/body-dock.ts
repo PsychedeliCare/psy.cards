@@ -1,4 +1,5 @@
 import {
+  clearProfile,
   fromDisplayWeight,
   getProfile,
   MAX_WEIGHT_KG,
@@ -11,165 +12,205 @@ import {
 } from "./body-profile";
 import { getUiString } from "../i18n/client";
 
-const HIDDEN_KEY = "psy.cards:body-dock-hidden";
 const DEFAULT_KG = 70;
+const CARD = "[data-body-card]";
+const TRIGGER = "[data-body-trigger]";
 
 let initialised = false;
 
-function readHidden(): boolean {
-  try {
-    return window.localStorage.getItem(HIDDEN_KEY) === "1";
-  } catch {
-    return false;
-  }
-}
+function renderCard(card: HTMLElement, profile: BodyProfile): void {
+  const selected = profile.sex;
+  const sexButtons = [...card.querySelectorAll<HTMLButtonElement>("[data-body-sex]")];
+  sexButtons.forEach((button, index) => {
+    const on = button.dataset.bodySex === selected;
+    button.setAttribute("aria-checked", String(on));
+    button.tabIndex = on || (!selected && index === 0) ? 0 : -1;
+  });
 
-function writeHidden(hidden: boolean): void {
-  try {
-    if (hidden) window.localStorage.setItem(HIDDEN_KEY, "1");
-    else window.localStorage.removeItem(HIDDEN_KEY);
-  } catch {
-    // Preference only; ignore blocked storage.
-  }
-}
-
-export function initBodyDock(): void {
-  if (initialised) return;
-  const dock = document.querySelector<HTMLElement>("[data-body-dock]");
-  const fab = document.querySelector<HTMLButtonElement>("[data-body-show]");
-  if (!dock || !fab) return;
-  initialised = true;
-
-  const input = dock.querySelector<HTMLInputElement>("[data-body-weight]")!;
-  const unitButton = dock.querySelector<HTMLButtonElement>("[data-body-unit]")!;
-  const remember = dock.querySelector<HTMLButtonElement>("[data-body-remember]")!;
-  const sexButtons = [...dock.querySelectorAll<HTMLButtonElement>("[data-body-sex]")];
-  const summary = fab.querySelector<HTMLElement>("[data-body-summary]")!;
-  let userHidden = readHidden();
-  let cardVisible = document.documentElement.hasAttribute("data-card-visible");
-
-  const render = (profile: BodyProfile) => {
-    const selected = profile.sex;
-    sexButtons.forEach((button, index) => {
-      const on = button.dataset.bodySex === selected;
-      button.setAttribute("aria-checked", String(on));
-      button.tabIndex = on || (!selected && index === 0) ? 0 : -1;
-    });
+  const input = card.querySelector<HTMLInputElement>("[data-body-weight]");
+  if (input) {
     if (document.activeElement !== input) {
       input.value = profile.weightKg ? String(toDisplayWeight(profile.weightKg, profile.unit)) : "";
     }
     input.min = String(toDisplayWeight(MIN_WEIGHT_KG, profile.unit));
     input.max = String(toDisplayWeight(MAX_WEIGHT_KG, profile.unit));
+  }
+
+  const unitButton = card.querySelector<HTMLButtonElement>("[data-body-unit]");
+  if (unitButton) {
     unitButton.textContent = profile.unit;
     unitButton.setAttribute("aria-label", `${getUiString("body.weight", "Weight")}: ${profile.unit}`);
-    remember.setAttribute("aria-checked", String(profile.remember));
-    const sexMark = profile.sex === "male" ? "♂ " : profile.sex === "female" ? "♀ " : "";
-    summary.textContent = profile.weightKg
-      ? `${sexMark}${toDisplayWeight(profile.weightKg, profile.unit)} ${profile.unit}`
-      : getUiString("body.show", "Personalise doses");
-    dock.toggleAttribute("data-complete", Boolean(profile.sex && profile.weightKg));
-  };
+  }
+  const unitLabel = card.querySelector<HTMLElement>("[data-body-unit-label]");
+  if (unitLabel) unitLabel.textContent = profile.unit;
 
-  const syncVisibility = () => {
-    dock.hidden = !cardVisible || userHidden;
-    fab.hidden = !cardVisible || !userHidden;
-    document.documentElement.toggleAttribute("data-body-dock", cardVisible);
-  };
+  const remember = card.querySelector<HTMLButtonElement>("[data-body-remember]");
+  if (remember) remember.setAttribute("aria-checked", String(profile.remember));
 
-  const commitInput = () => {
-    const profile = getProfile();
-    const raw = input.value.trim();
-    if (!raw) {
-      if (profile.weightKg) setProfile({ weightKg: undefined });
-      return;
-    }
-    const kg = fromDisplayWeight(Number(raw), profile.unit);
-    if (Number.isFinite(kg) && kg >= MIN_WEIGHT_KG && kg <= MAX_WEIGHT_KG) {
-      setProfile({ weightKg: Math.round(kg * 10) / 10 });
-    } else {
-      render(profile);
-    }
-  };
+  const clearBtn = card.querySelector<HTMLButtonElement>("[data-body-clear]");
+  const hasAny = Boolean(profile.sex || profile.weightKg);
+  if (clearBtn) clearBtn.hidden = !hasAny;
 
-  const step = (delta: number) => {
-    const profile = getProfile();
-    const display = profile.weightKg ? toDisplayWeight(profile.weightKg, profile.unit) : toDisplayWeight(DEFAULT_KG, profile.unit) - delta;
-    const kg = fromDisplayWeight(display + delta, profile.unit);
-    setProfile({ weightKg: Math.min(MAX_WEIGHT_KG, Math.max(MIN_WEIGHT_KG, Math.round(kg * 10) / 10)) });
-  };
+  card.toggleAttribute("data-complete", Boolean(profile.sex && profile.weightKg));
+}
 
-  sexButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      const sex = button.dataset.bodySex as Sex;
-      setProfile({ sex: getProfile().sex === sex ? undefined : sex });
-    });
-    button.addEventListener("keydown", (event) => {
-      if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key)) return;
-      event.preventDefault();
-      const next = sexButtons[(sexButtons.indexOf(button) + 1) % sexButtons.length]!;
-      setProfile({ sex: next.dataset.bodySex as Sex });
-      next.focus();
-    });
+function renderTriggers(profile: BodyProfile, root: ParentNode = document): void {
+  const configured = Boolean(profile.sex || profile.weightKg);
+  const sexMark = profile.sex === "male" ? "♂" : profile.sex === "female" ? "♀" : "";
+  const weightText = profile.weightKg ? `${toDisplayWeight(profile.weightKg, profile.unit)} ${profile.unit}` : "";
+  const summary = [sexMark, weightText].filter(Boolean).join(" ");
+  const titleBase = getUiString("body.title", "Your body");
+  const tooltip = summary ? `${titleBase}: ${summary}` : getUiString("body.show", "Personalise doses");
+
+  root.querySelectorAll<HTMLButtonElement>(TRIGGER).forEach((button) => {
+    button.toggleAttribute("data-configured", configured);
+    button.title = tooltip;
+    button.setAttribute("aria-label", tooltip);
   });
+}
 
-  // Press and hold the steppers to change the weight quickly.
-  dock.querySelectorAll<HTMLButtonElement>("[data-body-step]").forEach((button) => {
-    const delta = Number(button.dataset.bodyStep);
-    let timer: number | undefined;
-    const stop = () => window.clearTimeout(timer);
+function renderAll(profile = getProfile(), root: ParentNode = document): void {
+  root.querySelectorAll<HTMLElement>(CARD).forEach((card) => renderCard(card, profile));
+  renderTriggers(profile, root);
+}
+
+function commitInput(input: HTMLInputElement): void {
+  const profile = getProfile();
+  const raw = input.value.trim();
+  if (!raw) {
+    if (profile.weightKg) setProfile({ weightKg: undefined });
+    return;
+  }
+  const kg = fromDisplayWeight(Number(raw), profile.unit);
+  if (Number.isFinite(kg) && kg >= MIN_WEIGHT_KG && kg <= MAX_WEIGHT_KG) {
+    setProfile({ weightKg: Math.round(kg * 10) / 10 });
+  } else {
+    renderAll(profile);
+  }
+}
+
+function stepWeight(delta: number): void {
+  const profile = getProfile();
+  const display = profile.weightKg
+    ? toDisplayWeight(profile.weightKg, profile.unit)
+    : toDisplayWeight(DEFAULT_KG, profile.unit) - delta;
+  const kg = fromDisplayWeight(display + delta, profile.unit);
+  setProfile({ weightKg: Math.min(MAX_WEIGHT_KG, Math.max(MIN_WEIGHT_KG, Math.round(kg * 10) / 10)) });
+}
+
+export function initBodyDock(): void {
+  if (initialised) return;
+  initialised = true;
+
+  // Press-and-hold repeat for weight steppers.
+  let repeatTimer: number | undefined;
+  const stopRepeat = () => {
+    if (repeatTimer !== undefined) {
+      window.clearTimeout(repeatTimer);
+      repeatTimer = undefined;
+    }
+  };
+
+  document.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0) return;
+    const target = event.target instanceof Element ? event.target : null;
+    const stepBtn = target?.closest<HTMLButtonElement>(`${CARD} [data-body-step]`);
+    if (!stepBtn) return;
+    const delta = Number(stepBtn.dataset.bodyStep);
+    if (!Number.isFinite(delta)) return;
+    stopRepeat();
     const repeat = (delay: number) => {
-      timer = window.setTimeout(() => {
-        step(delta);
+      repeatTimer = window.setTimeout(() => {
+        stepWeight(delta);
         repeat(Math.max(40, delay * 0.8));
       }, delay);
     };
-    button.addEventListener("pointerdown", (event) => {
-      if (event.button !== 0) return;
-      repeat(420);
-    });
-    button.addEventListener("pointerup", stop);
-    button.addEventListener("pointerleave", stop);
-    button.addEventListener("pointercancel", stop);
-    button.addEventListener("click", () => step(delta));
+    repeat(420);
   });
 
-  input.addEventListener("change", commitInput);
-  input.addEventListener("keydown", (event) => {
-    if (event.key === "Enter") {
-      commitInput();
-      input.blur();
+  document.addEventListener("pointerup", stopRepeat);
+  document.addEventListener("pointercancel", stopRepeat);
+
+  document.addEventListener("click", (event) => {
+    const target = event.target instanceof Element ? event.target : null;
+    if (!target) return;
+
+    const sexBtn = target.closest<HTMLButtonElement>(`${CARD} [data-body-sex]`);
+    if (sexBtn) {
+      const sex = sexBtn.dataset.bodySex as Sex;
+      setProfile({ sex: getProfile().sex === sex ? undefined : sex });
+      return;
+    }
+
+    const stepBtn = target.closest<HTMLButtonElement>(`${CARD} [data-body-step]`);
+    if (stepBtn) {
+      const delta = Number(stepBtn.dataset.bodyStep);
+      if (Number.isFinite(delta)) stepWeight(delta);
+      return;
+    }
+
+    if (target.closest(`${CARD} [data-body-unit]`)) {
+      const profile = getProfile();
+      setProfile({ unit: profile.unit === "kg" ? "lb" : "kg" });
+      return;
+    }
+
+    if (target.closest(`${CARD} [data-body-remember]`)) {
+      setProfile({ remember: !getProfile().remember });
+      return;
+    }
+
+    if (target.closest(`${CARD} [data-body-clear]`)) {
+      clearProfile();
     }
   });
 
-  unitButton.addEventListener("click", () => {
-    const profile = getProfile();
-    setProfile({ unit: profile.unit === "kg" ? "lb" : "kg" });
+  document.addEventListener("keydown", (event) => {
+    const target = event.target instanceof HTMLElement ? event.target : null;
+    if (!target) return;
+
+    if (target.matches(`${CARD} [data-body-sex]`)) {
+      if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key)) return;
+      const card = target.closest<HTMLElement>(CARD);
+      if (!card) return;
+      const buttons = [...card.querySelectorAll<HTMLButtonElement>("[data-body-sex]")];
+      const index = buttons.indexOf(target as HTMLButtonElement);
+      if (index === -1 || buttons.length < 2) return;
+      event.preventDefault();
+      const next = buttons[(index + 1) % buttons.length]!;
+      setProfile({ sex: next.dataset.bodySex as Sex });
+      next.focus();
+      return;
+    }
+
+    if (target.matches(`${CARD} [data-body-weight]`) && event.key === "Enter") {
+      commitInput(target as HTMLInputElement);
+      target.blur();
+    }
   });
 
-  remember.addEventListener("click", () => {
-    setProfile({ remember: !getProfile().remember });
+  document.addEventListener("change", (event) => {
+    const target = event.target;
+    if (target instanceof HTMLInputElement && target.matches(`${CARD} [data-body-weight]`)) {
+      commitInput(target);
+    }
   });
 
-  dock.querySelector<HTMLButtonElement>("[data-body-hide]")?.addEventListener("click", () => {
-    userHidden = true;
-    writeHidden(true);
-    syncVisibility();
-    fab.focus({ preventScroll: true });
-  });
+  onProfileChange((profile) => renderAll(profile));
+  renderAll();
 
-  fab.addEventListener("click", () => {
-    userHidden = false;
-    writeHidden(false);
-    syncVisibility();
-    (sexButtons.find((button) => button.tabIndex === 0) ?? input).focus({ preventScroll: true });
-  });
-
-  document.addEventListener("psy:card-visibility", (event) => {
-    cardVisible = Boolean((event as CustomEvent<boolean>).detail);
-    syncVisibility();
-  });
-
-  onProfileChange(render);
-  render(getProfile());
-  syncVisibility();
+  new MutationObserver((changes) => {
+    let added = false;
+    for (const change of changes) {
+      for (const node of change.addedNodes) {
+        if (!(node instanceof HTMLElement)) continue;
+        if (node.matches(`${CARD}, ${TRIGGER}`) || node.querySelector(`${CARD}, ${TRIGGER}`)) {
+          added = true;
+          break;
+        }
+      }
+      if (added) break;
+    }
+    if (added) renderAll();
+  }).observe(document.body, { childList: true, subtree: true });
 }

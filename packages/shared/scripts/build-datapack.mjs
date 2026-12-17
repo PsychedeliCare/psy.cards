@@ -675,6 +675,7 @@ function buildLocaleBundle(locale) {
       ...readSharedJsonIfExists(`i18n/content/${locale}/harm-reduction.json`, {}),
       ...readSharedJsonIfExists(`i18n/extensions/${locale}/harm-reduction.json`, {}),
     },
+    subjectiveEffects: readSharedJsonIfExists(`i18n/content/${locale}/subjective-effects.json`, {}),
   };
 }
 
@@ -794,7 +795,16 @@ function effectIconResolver() {
   };
 }
 
-function buildCards({ localeBundle, enBundle, columns, matrix, drugs, hr, substancesData, effectIcon, iconSet, extensions }) {
+function effectSlug(label) {
+  return label
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+function buildCards({ localeBundle, enBundle, columns, matrix, drugs, hr, substancesData, subjectiveEffectsMeta, effectIcon, iconSet, extensions }) {
   const { t } = localeBundle;
   const en = enBundle.harmReduction;
   const local = localeBundle.locale === "en" ? {} : localeBundle.harmReduction;
@@ -917,7 +927,18 @@ function buildCards({ localeBundle, enBundle, columns, matrix, drugs, hr, substa
         avoidText: props.avoid ?? null,
         testKits: props["test-kits"] ?? null,
         effects,
-        pwEffects: Object.entries(ownDrug?.pweffects ?? {}).map(([label, url]) => ({ label, url })),
+        pwEffects: Object.entries(ownDrug?.pweffects ?? {}).map(([rawLabel, url]) => {
+          const id = effectSlug(rawLabel);
+          const meta = subjectiveEffectsMeta[id];
+          const localCopy = localeBundle.subjectiveEffects[id] ?? enBundle.subjectiveEffects[id];
+          return {
+            id,
+            label: localCopy?.name ?? rawLabel,
+            url: meta?.url ?? url,
+            category: meta?.category ?? "cognitive",
+            description: localCopy?.description ?? null,
+          };
+        }),
         links: {
           experiences: ownDrug?.links?.experiences ?? null,
           pihkal: ownDrug?.links?.pihkal ?? null,
@@ -1084,6 +1105,7 @@ function main() {
   const comboDefs = readJson("drugs/combo_definitions.json");
   const baseSubstancesData = readSharedJson("data/substances.json");
   const baseHr = readSharedJson("data/harm-reduction.json");
+  const subjectiveEffectsMeta = readSharedJsonIfExists("data/subjective-effects.json", {});
   const extensions = loadExtensions();
 
   const drugs = { ...baseDrugs };
@@ -1154,7 +1176,7 @@ function main() {
       )
     );
     const { matrix, pairs, legend } = buildCombos(columns, combos, localeBundle, comboDefs, combogen, extensions);
-    const cards = buildCards({ localeBundle, enBundle, columns, matrix, drugs, hr, substancesData, effectIcon, iconSet, extensions });
+    const cards = buildCards({ localeBundle, enBundle, columns, matrix, drugs, hr, substancesData, subjectiveEffectsMeta, effectIcon, iconSet, extensions });
     const labelOf = Object.fromEntries(columns.map((column) => [column.key, column.label]));
 
     const files = {

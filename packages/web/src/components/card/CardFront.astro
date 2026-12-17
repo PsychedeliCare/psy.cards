@@ -55,6 +55,7 @@ const marginText = margin
   : t(locale, ui, "card.marginUnknown");
 
 const aboutPopover = `${uid}-pop-about`;
+const bodyPopover = `${uid}-pop-body`;
 const routesPopover = `${uid}-pop-routes`;
 const marginPopover = `${uid}-pop-margin`;
 const spacingPopover = `${uid}-pop-spacing`;
@@ -129,26 +130,48 @@ const pairCurve = Boolean(curve) && effects.length > 0;
             {primary && <span class="psy-route__unit" data-dose-unit>{primary.unit}</span>}
           </span>
         )}
-        {otherRoutes.length > 0 ? (
+        <div class="psy-dose-actions">
           <button
             type="button"
-            class="psy-chip-btn"
-            popovertarget={routesPopover}
-            aria-label={`${t(locale, ui, "card.otherRoutes")} (${otherRoutes.length})`}
+            class:list={["psy-chip-btn psy-dose__ld50", { "is-danger": data.marginDanger }]}
+            popovertarget={marginPopover}
+            title={marginText}
+            aria-label={`${marginText}${margin?.extrapolated ? `, ${t(locale, ui, "card.marginExtrapolated")}` : ""}. ${t(locale, ui, "card.marginCompare")}`}
           >
-            {tFormat(locale, ui, "card.otherRoutesCount", { count: String(otherRoutes.length) })}
-            <Icon name="ph:caret-down-bold" aria-hidden="true" />
+            <Icon name={data.marginDanger ? "ph:warning-fill" : "ph:skull-fill"} aria-hidden="true" />
+            <span>LD<sub>50</sub></span>
           </button>
-        ) : hasDoseDetails && (
           <button
             type="button"
-            class="psy-info-btn"
-            popovertarget={routesPopover}
-            aria-label={t(locale, ui, "doseChart.title")}
+            class="psy-info-btn psy-dose__body"
+            popovertarget={bodyPopover}
+            data-body-trigger
+            title={t(locale, ui, "body.show")}
+            aria-label={t(locale, ui, "body.title")}
           >
-            <Icon name="ph:info-bold" aria-hidden="true" />
+            <Icon name="ph:user-fill" aria-hidden="true" />
           </button>
-        )}
+          {otherRoutes.length > 0 ? (
+            <button
+              type="button"
+              class="psy-chip-btn"
+              popovertarget={routesPopover}
+              aria-label={`${t(locale, ui, "card.otherRoutes")} (${otherRoutes.length})`}
+            >
+              {tFormat(locale, ui, "card.otherRoutesCount", { count: String(otherRoutes.length) })}
+              <Icon name="ph:caret-down-bold" aria-hidden="true" />
+            </button>
+          ) : hasDoseDetails && (
+            <button
+              type="button"
+              class="psy-info-btn"
+              popovertarget={routesPopover}
+              aria-label={t(locale, ui, "doseChart.title")}
+            >
+              <Icon name="ph:info-bold" aria-hidden="true" />
+            </button>
+          )}
+        </div>
       </div>
       {primary ? (
         <DoseScale chart={primary} locale={locale} markerMgPerKg={mdmaMarker} widthEm={19.6} />
@@ -161,24 +184,11 @@ const pairCurve = Boolean(curve) && effects.length > 0;
       ) : (
         <p class="psy-tile__text psy-tile__text--lead">{c.dose}</p>
       )}
-      <button
-        type="button"
-        class:list={["psy-tox", { "is-danger": data.marginDanger }]}
-        popovertarget={marginPopover}
-        aria-label={`${marginText}${margin?.extrapolated ? `, ${t(locale, ui, "card.marginExtrapolated")}` : ""}. ${t(locale, ui, "card.marginCompare")}`}
-      >
-        <Icon name={data.marginDanger ? "ph:warning-fill" : "ph:skull-fill"} aria-hidden="true" />
-        <span class="psy-tox__text">
-          {marginText}
-          {!margin && c.marginNote && <span class="psy-tox__note"> · {c.marginNote}</span>}
-        </span>
-        <Icon name="ph:caret-right-bold" class="psy-tox__more" aria-hidden="true" />
-      </button>
     </section>
 
     {showSideTile && (
       <section
-        class:list={["psy-tile psy-tile--personal", span(pairPersonal, true)]}
+        class:list={["psy-tile psy-tile--personal", { "psy-tile--tap": Boolean(personal) }, span(pairPersonal, true)]}
         data-personal={personal?.kind}
         data-male={personal?.kind === "mgPerKg" ? personal.male : personal?.kind === "bac" ? personal.rMale : undefined}
         data-female={personal?.kind === "mgPerKg" ? personal.female : personal?.kind === "bac" ? personal.rFemale : undefined}
@@ -192,10 +202,22 @@ const pairCurve = Boolean(curve) && effects.length > 0;
         data-max-kg={personal?.kind === "perKgChart" ? commonSegment?.end : undefined}
         aria-live="polite"
       >
-        <h3>
-          <Icon name={personal ? "ph:user-fill" : "ph:sparkle-fill"} aria-hidden="true" />
-          {personal ? t(locale, ui, "card.forYou") : t(locale, ui, "card.startLow")}
-        </h3>
+        <div class="psy-tile__head">
+          <h3>
+            <Icon name={personal ? "ph:user-fill" : "ph:sparkle-fill"} aria-hidden="true" />
+            {personal ? t(locale, ui, "card.forYou") : t(locale, ui, "card.startLow")}
+          </h3>
+          {personal && (
+            <button
+              type="button"
+              class="psy-info-btn psy-tap"
+              popovertarget={bodyPopover}
+              aria-label={t(locale, ui, "body.title")}
+            >
+              <Icon name="ph:sliders-horizontal-bold" aria-hidden="true" />
+            </button>
+          )}
+        </div>
         {personal && personal.kind !== "referenceWeight" && (
           <div class="psy-personal" data-personal-result hidden>
             <p class="psy-personal__value"><output data-personal-value></output></p>

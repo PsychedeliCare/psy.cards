@@ -41,6 +41,7 @@ const NETWORK_TIMEOUT_MS = 3000;
 const FILL_CONCURRENCY = 6;
 
 const CONTENT_PATH = /^\/(?:(?:fr|de|it)\/)?(?:card|combo-data|data)\//;
+const NESTED_DETAIL_PATH = /^(\/(?:fr|de|it))?\/([a-z0-9-]+)\/(?:about|body|doses|ld50|spacing|effects|combinations|dependence|help|emergency|legal)(?:\/[a-z0-9-]+)?\/$/;
 const HASHED_PATH = /^\/_astro\//;
 /** Always left to the browser, so they work whatever state this worker is in. */
 const UNTOUCHED_PATH = /^\/(?:sw\.js|version\.json|cache(?:\/.*)?)$/;
@@ -84,6 +85,14 @@ function storable(response: Response, revision?: string): Response {
 async function findStored(path: string): Promise<Response | undefined> {
   const own = (await (await caches.open(OFFLINE_CACHE)).match(path)) ?? (await (await caches.open(CONTENT_CACHE)).match(path, { ignoreVary: true }));
   if (own) return own;
+  // Nested card routes (e.g. /lsd/effects/acuity-enhancement) resolve to the
+  // top-level substance page so deep links work offline too.
+  const nested = path.match(NESTED_DETAIL_PATH);
+  if (nested) {
+    const parentPath = `${nested[1] ?? ""}/${nested[2]}/`;
+    const parent = await (await caches.open(OFFLINE_CACHE)).match(parentPath);
+    if (parent) return parent;
+  }
   // Until our copy is complete, an earlier worker's still works offline.
   // Its keys carry a revision in the query and may spell out index.html.
   const spellings = path.endsWith("/") ? [path, `${path}index.html`] : [path];

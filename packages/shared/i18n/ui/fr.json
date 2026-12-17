@@ -274,8 +274,8 @@
     "startLow": "Commencer bas",
     "yourMax": "Votre limite haute",
     "yourRange": "Dose courante pour vous",
-    "setBody": "Indiquez sexe et poids en bas pour calculer.",
-    "setWeight": "Indiquez votre poids en bas pour calculer.",
+    "setBody": "Touche pour indiquer sexe et poids.",
+    "setWeight": "Touche pour indiquer ton poids.",
     "perUnit": "par unité",
     "unitsToLimit": "{count} unités ≈ {limit} ‰",
     "singleDose": "Dose unique",
@@ -411,5 +411,26 @@
     "originLabel": "Origine",
     "statusLabel": "Statut de vérification",
     "lastUpdatedLabel": "Dernière mise à jour"
+  },
+  "effects": {
+    "subjectiveExperience": "Expérience subjective",
+    "subjectiveEffects": "Expériences subjectives",
+    "tapToExplore": "Touche un effet pour ouvrir sa carte",
+    "reportedWith": "Aussi rapporté avec",
+    "readOnPw": "Lire sur PsychonautWiki",
+    "back": "Retour",
+    "backTo": "Retour à {title}",
+    "loading": "Chargement de la description…",
+    "error": "Impossible de charger cette description.",
+    "categories": {
+      "visual": "Visuel",
+      "cognitive": "Cognitif",
+      "physical": "Physique",
+      "auditory": "Auditif",
+      "tactile": "Tactile",
+      "disconnective": "Dissociatif",
+      "transpersonal": "Transpersonnel",
+      "multisensory": "Multisensoriel"
+    }
   }
 }

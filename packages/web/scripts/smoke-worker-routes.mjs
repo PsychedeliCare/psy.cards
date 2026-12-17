@@ -176,6 +176,52 @@ const checks = [
 		status: 200,
 		bodyIncludes: ["data-card-fragment", "PSY.CARDS se met à jour"],
 	},
+	// Nested client-routed card URLs serve the top-level substance HTML for SSR & OG.
+	{
+		url: "https://psy.cards/lsd/effects",
+		status: 200,
+		assetPath: "/lsd/",
+	},
+	{
+		url: "https://psy.cards/lsd/effects/acuity-enhancement",
+		status: 200,
+		assetPath: "/lsd/",
+	},
+	{
+		url: "https://psy.cards/fr/lsd/effects/acuity-enhancement",
+		status: 200,
+		assetPath: "/fr/lsd/",
+	},
+	{
+		url: "https://psy.cards/de/mdma/ld50",
+		status: 200,
+		assetPath: "/de/mdma/",
+	},
+	{
+		url: "https://psy.cards/it/ghb-gbl/body",
+		status: 200,
+		assetPath: "/it/ghb-gbl/",
+	},
+	{
+		url: "https://bm.psy.cards/lsd/effects/acuity-enhancement",
+		status: 200,
+		assetPath: "/burning-mountain/",
+	},
+	{
+		url: "https://bm.psy.cards/fr/lsd/effects/acuity-enhancement",
+		status: 200,
+		assetPath: "/fr/burning-mountain/",
+	},
+	{
+		url: "https://psy.cards/guides/chemsex",
+		status: 200,
+		assetPath: "/guides/chemsex",
+	},
+	{
+		url: "https://psy.cards/lsd/unknown-section",
+		status: 200,
+		assetPath: "/lsd/unknown-section",
+	},
 	// The Instagram preview: posts open on their profile's page, videos come
 	// from the bucket in the ranges Safari asks for.
 	{ url: "https://psy.cards/preview/instagram", status: 200, assetPath: "/preview/instagram/" },

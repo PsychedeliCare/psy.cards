@@ -14,6 +14,8 @@
 import { animateCardModal, clearCardMotionStyles } from "./card-motion";
 import { initStatusTooltips } from "./status-tooltip.ts";
 import { lockPageScroll, unlockPageScroll } from "./scroll-lock.ts";
+import { dismissCardStack } from "./substance-card.ts";
+import { parseCardRoute } from "../lib/card-routes";
 import { getPageI18n, getUiString } from "../i18n/client";
 import {
   getComboCardDataBySlug,
@@ -42,6 +44,7 @@ let navigationToken = 0;
 let closing = false;
 let backgroundElements: HTMLElement[] = [];
 let surfaceUrl = "";
+let surfaceTitle = "";
 let keepHash = false;
 
 function configureLocaleRoutes(): void {
@@ -172,40 +175,8 @@ function getSubstanceSlugFromPath(pathname: string): string | null {
   const path = toPublicPathname(normalizePathname(pathname));
   if (path === "/" || path === rootRoute) return null;
 
-  const segments = path.split("/").filter(Boolean);
-  if (segments.length === 0 || segments.at(-1) === "wheel") return null;
-
-  if (segments[0] === BURNING_MOUNTAIN_SEGMENT && segments.length === 2) {
-    const slug = segments[1];
-    return slug && isSafeSlug(slug) ? slug : null;
-  }
-
-  if (
-    segments.length === 3 &&
-    LOCALIZED_LOCALES.includes(segments[0] as (typeof LOCALIZED_LOCALES)[number]) &&
-    segments[1] === BURNING_MOUNTAIN_SEGMENT
-  ) {
-    const slug = segments[2];
-    return slug && isSafeSlug(slug) ? slug : null;
-  }
-
-  if (segments.length === 1) {
-    const slug = segments[0];
-    if (!slug || LOCALIZED_LOCALES.includes(slug as (typeof LOCALIZED_LOCALES)[number])) {
-      return null;
-    }
-    return isSafeSlug(slug) ? slug : null;
-  }
-
-  if (
-    segments.length === 2 &&
-    LOCALIZED_LOCALES.includes(segments[0] as (typeof LOCALIZED_LOCALES)[number])
-  ) {
-    const slug = segments[1];
-    return slug && isSafeSlug(slug) ? slug : null;
-  }
-
-  return null;
+  const parsed = parseCardRoute(path);
+  return parsed ? parsed.substanceSlug : null;
 }
 
 function getSubstanceTargetFromSlug(slug: string, path: string): ModalTarget {
@@ -719,10 +690,11 @@ function closeModal(root: HTMLElement) {
   ++navigationToken;
   if (closing || root.dataset.open !== "true") return;
   closing = true;
+  dismissCardStack();
   root.querySelectorAll<HTMLElement>("[popover]:popover-open").forEach((popover) => {
     popover.hidePopover();
-    popover.hidden = true;
   });
+  if (surfaceTitle) document.title = surfaceTitle;
   cancelMotion?.();
   cancelMotion = animateCardModal(root, false, modalOrigin, () => {
     root.setAttribute("data-open", "false");
@@ -747,8 +719,13 @@ async function navigateToModal(target: ModalTarget, push: boolean, origin?: HTML
   const token = ++navigationToken;
   const wasOpen = root.getAttribute("data-open") === "true";
   if (!wasOpen) {
-    if (push) surfaceUrl = window.location.pathname + window.location.search + currentHash();
-    else if (!surfaceUrl) surfaceUrl = rootRoute + currentHash();
+    if (push) {
+      surfaceUrl = window.location.pathname + window.location.search + currentHash();
+      surfaceTitle = document.title;
+    } else if (!surfaceUrl) {
+      surfaceUrl = rootRoute + currentHash();
+      surfaceTitle = getUiString("meta.combosTitle", "psy.cards");
+    }
     returnFocus = origin ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
     modalOrigin = origin?.closest("[data-list-card]") ?? origin ?? returnFocus;
   }
@@ -762,9 +739,9 @@ async function navigateToModal(target: ModalTarget, push: boolean, origin?: HTML
   cancelMotion = undefined;
   // Cross-links replace the current card so closing always returns to its source.
   if (push && !wasOpen) {
-    history.pushState({ psyModal: target.url, psyModalPushed: true }, "", target.url);
+    history.pushState({ psyModal: target.url, psyModalPushed: true, psyStackDepth: 0 }, "", target.url);
   } else if (push) {
-    history.replaceState({ ...history.state, psyModal: target.url }, "", target.url);
+    history.replaceState({ ...history.state, psyModal: target.url, psyStackDepth: 0 }, "", target.url);
   }
   content.replaceChildren(fragment);
   // A fragment can also be present in the wheel underneath this modal. Scope
@@ -800,6 +777,10 @@ async function navigateToModal(target: ModalTarget, push: boolean, origin?: HTML
       heading.id = "modal-card-heading";
       panel.setAttribute("aria-labelledby", heading.id);
       panel.removeAttribute("aria-label");
+      const label = heading.textContent?.trim();
+      if (label && target.kind === "substance") {
+        document.title = `${label} — psy.cards`;
+      }
     } else {
       panel.removeAttribute("aria-labelledby");
       panel.setAttribute("aria-label", content.querySelector(".pair")?.textContent?.trim() ?? "psy.cards");
@@ -833,7 +814,8 @@ function handleClose(): void {
     (currentPath !== rootRoute && currentPath !== "/");
   if (hasModalUrl) {
     if (history.state && history.state.psyModalPushed) {
-      history.back();
+      const stackDepth = Number(history.state.psyStackDepth) || 0;
+      history.go(-(stackDepth + 1));
     } else {
       history.replaceState(null, "", surfaceUrl || rootRoute);
     }
@@ -868,8 +850,7 @@ function handleDelegatedClick(event: MouseEvent): void {
   if (!target) return;
 
   event.preventDefault();
-  const openPopover = anchor.closest<HTMLElement>("[popover]:popover-open");
-  if (openPopover) openPopover.hidePopover();
+  dismissCardStack();
   void navigateToModal(target, true, anchor);
 }
 
@@ -879,6 +860,16 @@ function handlePopState(): void {
   const target = getInitialModalTarget();
   if (!target) {
     closeModal(root);
+    return;
+  }
+  // Navigating within the same substance's nested detail/experience stack
+  // (e.g. /lsd/effects/acuity-enhancement -> /lsd/effects -> /lsd) keeps the
+  // existing substance card mounted; substance-card.ts syncs the stack.
+  if (
+    target.kind === "substance" &&
+    root.getAttribute("data-open") === "true" &&
+    root.querySelector<HTMLElement>("[data-substance-slug]")?.dataset.substanceSlug === target.slug
+  ) {
     return;
   }
   void navigateToModal(target, false);
