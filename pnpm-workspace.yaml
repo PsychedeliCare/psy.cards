@@ -1,5 +1,7 @@
 packages:
   - 'packages/*'
+  # Video tooling with its own lockfile, so website deploys never install it.
+  - '!packages/social'
 
 # Cloudflare Workers Builds pins pnpm 10.11.1, which ignores `allowBuilds`.
 # `onlyBuiltDependencies` is the 10.11 allowlist; `allowBuilds` covers 10.26+.

@@ -12,6 +12,7 @@
 | `packages/ios` | Native SwiftUI iOS/iPadOS app |
 | `packages/android` | Native Jetpack Compose Android app |
 | `packages/shared` | Shared JSON datasets (`data/`, `i18n/`) + datapack generator |
+| `packages/social` | Instagram carousel videos made from the guides ([README](packages/social/README.md)) |
 | `drugs/`, `combogen/` | TripSit git submodules (shared by web + iOS) | 
 
 The goal is to make high-quality substance information easier to access, easier to translate, and easier to distribute responsibly across Europe.
