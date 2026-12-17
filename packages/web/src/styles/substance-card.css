@@ -810,6 +810,32 @@
   container-type: inline-size;
 }
 
+/* The narrowest tile: its heading ("Wirkungen") has to fit beside the count. */
+@container (max-width: 16em) {
+  .psy-tile--effects .psy-tile__head {
+    gap: 0.25em;
+  }
+
+  .psy-tile--effects .psy-tile__head h3 {
+    gap: 0.3em;
+    letter-spacing: 0.015em;
+  }
+
+  .psy-tile--effects .psy-chip-btn {
+    padding: 0 0.5em;
+  }
+
+  .psy-tile--effects .psy-chip-btn svg {
+    display: none;
+  }
+}
+
+@container (max-width: 8.5em) {
+  .psy-tile--effects .psy-tile__head h3 svg {
+    display: none;
+  }
+}
+
 .psy-effects {
   display: grid;
   align-content: start;

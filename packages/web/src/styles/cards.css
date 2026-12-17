@@ -62,6 +62,9 @@
 .modal-close {
   position: sticky;
   float: right;
+  /* Combo and guide card panels are flex columns, where float does nothing. */
+  flex: none;
+  align-self: flex-end;
   top: 12px;
   margin: 12px 12px -56px 0;
   display: inline-flex;
@@ -131,8 +134,14 @@
   flex-direction: column;
 }
 
+/* Never squeezed: on small screens a squeezed header let the text run over it. */
+.modal-panel:has(.combo-card) .combo-card,
+.modal-panel:has(.combo-card) .combo-card > :not(.molecule-figure) {
+  flex-shrink: 0;
+}
+
 .modal-panel:has(.combo-card) .combo-card {
-  flex: 1 1 auto;
+  flex: 1 0 auto;
   min-height: 100%;
   box-sizing: border-box;
   border-top: 0;

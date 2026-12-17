@@ -1,6 +1,7 @@
 import type { Locale } from "../i18n/locales";
 import {
   getColumnByKey,
+  getColumnBySlug,
   getColumns,
   sortPair,
   type GroupName,
@@ -65,8 +66,8 @@ export function getComboCardDataBySlug(
   const parsed = parsePairSlug(slug);
   if (!parsed) return null;
 
-  const colA = getColumnByKey(locale, parsed[0]);
-  const colB = getColumnByKey(locale, parsed[1]);
+  const colA = getColumnBySlug(locale, parsed[0]);
+  const colB = getColumnBySlug(locale, parsed[1]);
   if (!colA || !colB) return null;
 
   return getComboCardData(colA.key, colB.key, locale);
