@@ -13,7 +13,7 @@ import type { Intake } from "../lib/tools/log-model";
 import { isPersistent, listIntakes, lockState, saveIntake } from "../lib/private-store";
 import type { ComboCardData } from "../data/combo-card-data";
 import type { ToolSubstance } from "../data/tools-data";
-import { h, localeHref, spanText, substanceMap, ui } from "./tools/shared";
+import { clockTime, h, localeHref, spanText, substanceMap, ui } from "./tools/shared";
 import { showToast } from "./toast";
 
 export type NewIntake = Partial<Intake> & Pick<Intake, "substance" | "at">;
@@ -23,7 +23,10 @@ const CHECK_WINDOW_MS = 12 * 3_600_000;
 
 async function comboFor(a: string, b: string): Promise<ComboCardData | null> {
   const order = (getPageI18n()?.columns ?? []).map((column) => column.key);
-  const [first, second] = order.indexOf(a) <= order.indexOf(b) ? [a, b] : [b, a];
+  const indexA = order.indexOf(a);
+  const indexB = order.indexOf(b);
+  if (indexA === -1 || indexB === -1) return null;
+  const [first, second] = indexA <= indexB ? [a, b] : [b, a];
   const url = (x: string, y: string) => localeHref(`/combo-data/${keyToSlug(x)}~${keyToSlug(y)}.json`);
   for (const [x, y] of [[first, second], [second, first]] as const) {
     try {
@@ -38,13 +41,41 @@ async function comboFor(a: string, b: string): Promise<ComboCardData | null> {
 
 type Finding = { other: Intake; label: string; combo: ComboCardData | null };
 
-function confirmCombination(newLabel: string, findings: Finding[]): Promise<boolean> {
+function restoreFocus(target: Element | null): void {
+  if (target instanceof HTMLElement && target.isConnected) target.focus();
+}
+
+function showLockedDialog(): void {
+  const returnFocus = document.activeElement;
+  const dialog = h("dialog", { class: "psy-sheet", "aria-labelledby": "psy-intake-locked-title" });
+  const close = h("button", { type: "button", class: "psy-sheet__btn psy-sheet__btn--quiet", text: ui("layout.close", undefined, "Close") });
+  const open = h("a", { class: "psy-sheet__btn", href: localeHref("/tools/logbook"), text: ui("clock.unlock", undefined, "Unlock logbook") });
+  close.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener("close", () => {
+    dialog.remove();
+    restoreFocus(returnFocus);
+  });
+  dialog.append(
+    h("div", { class: "psy-sheet__body" }, h("h2", { id: "psy-intake-locked-title", text: ui("clock.title") }), h("p", { text: ui("clock.locked") })),
+    h("div", { class: "psy-sheet__actions" }, close, open),
+  );
+  document.body.append(dialog);
+  dialog.showModal();
+  open.focus();
+}
+
+function confirmCombination(newLabel: string, findings: Finding[], at: number): Promise<boolean> {
   return new Promise((resolve) => {
+    const returnFocus = document.activeElement;
     const dialog = h("dialog", { class: "psy-sheet", "aria-labelledby": "psy-intake-guard-title" });
     const comboRoute = getPageI18n()?.comboRoute ?? localeHref("/combos");
     const body = h("div", { class: "psy-sheet__body" });
     findings.forEach((finding, index) => {
       const definition = finding.combo?.definition;
+      const elapsed = finding.other.at <= at ? spanText(finding.other.at, at) : clockTime(finding.other.at);
       body.append(
         h(
           "section",
@@ -55,7 +86,7 @@ function confirmCombination(newLabel: string, findings: Finding[]): Promise<bool
           }),
           h("p", {
             class: "psy-sheet__mute",
-            text: ui("clock.comboBody", { span: spanText(finding.other.at), other: newLabel }),
+            text: ui("clock.comboBody", { span: elapsed, other: newLabel }),
           }),
           definition
             ? h("p", { class: "psy-sheet__status" }, h("span", { text: definition.label }))
@@ -64,6 +95,8 @@ function confirmCombination(newLabel: string, findings: Finding[]): Promise<bool
           finding.combo
             ? h("a", {
                 href: `${comboRoute}?combo=${encodeURIComponent(finding.combo.slug)}`,
+                target: "_blank",
+                rel: "noreferrer noopener",
                 text: ui("clock.comboOpen"),
               })
             : null,
@@ -80,8 +113,12 @@ function confirmCombination(newLabel: string, findings: Finding[]): Promise<bool
       dialog.close();
     });
     cancel.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
     dialog.addEventListener("close", () => {
       dialog.remove();
+      restoreFocus(returnFocus);
       resolve(answer);
     });
     document.body.append(dialog);
@@ -107,7 +144,11 @@ function activeOthers(intakes: Intake[], substances: Map<string, ToolSubstance>,
  */
 export async function logIntakeChecked(input: NewIntake): Promise<Intake | null> {
   if ((await lockState()) === "locked") {
-    showToast(ui("clock.locked"), { variant: "warning" });
+    if (document.querySelector(":popover-open, dialog[open]")) {
+      showLockedDialog();
+    } else {
+      showToast(ui("clock.locked"), { variant: "warning" });
+    }
     return null;
   }
 
@@ -123,13 +164,14 @@ export async function logIntakeChecked(input: NewIntake): Promise<Intake | null>
         })),
       );
       const newLabel = substances.get(input.substance)?.label ?? input.substance;
-      if (!(await confirmCombination(newLabel, findings))) return null;
+      if (!(await confirmCombination(newLabel, findings, input.at))) return null;
     }
   }
 
   const saved = await saveIntake(input);
-  showToast(ui((await isPersistent()) ? "clock.saved" : "clock.notSaved"), {
-    variant: (await isPersistent()) ? "success" : "warning",
+  const persistent = await isPersistent();
+  showToast(ui(persistent ? "clock.saved" : "clock.notSaved"), {
+    variant: persistent ? "success" : "warning",
   });
   return saved;
 }

@@ -40,9 +40,15 @@ export function ui(key: string, vars?: Vars, fallback = ""): string {
 let dataRequest: Promise<ToolsData | null> | undefined;
 
 export function toolsData(): Promise<ToolsData | null> {
-  dataRequest ??= fetch(`/data/tools/${pageLocale()}.json`)
-    .then((response) => (response.ok ? (response.json() as Promise<ToolsData>) : null))
-    .catch(() => null);
+  if (!dataRequest) {
+    const request = fetch(`/data/tools/${pageLocale()}.json`)
+      .then((response) => (response.ok ? (response.json() as Promise<ToolsData>) : null))
+      .catch(() => null);
+    dataRequest = request;
+    void request.then((value) => {
+      if (value === null && dataRequest === request) dataRequest = undefined;
+    });
+  }
   return dataRequest;
 }
 
@@ -57,19 +63,24 @@ export function localInfo(code: string | undefined): Promise<LocalInfo | null> {
   if (!code) return Promise.resolve(null);
   let request = localRequests.get(code);
   if (!request) {
-    request = fetch(`/data/local/${code.toLowerCase()}.json`)
+    const pending = fetch(`/data/local/${code.toLowerCase()}.json`)
       .then((response) => (response.ok ? (response.json() as Promise<LocalInfo>) : null))
       .catch(() => null);
+    request = pending;
     localRequests.set(code, request);
+    void pending.then((value) => {
+      if (value === null && localRequests.get(code) === pending) localRequests.delete(code);
+    });
   }
   return request;
 }
 
-export function countryName(code: string): string {
+export function countryName(code: string, fallback?: string): string {
   try {
-    return new Intl.DisplayNames([pageLocale()], { type: "region" }).of(code) ?? code;
+    const name = new Intl.DisplayNames([pageLocale()], { type: "region" }).of(code);
+    return name && name !== code ? name : (fallback ?? code);
   } catch {
-    return code;
+    return fallback ?? code;
   }
 }
 
@@ -106,7 +117,13 @@ export function dayTitle(time: number, now = Date.now()): string {
   const days = Math.round((start(now) - start(time)) / 86_400_000);
   if (days === 0) return tt("shell.today") || ui("timeline.now");
   if (days === 1 && tt("shell.yesterday")) return tt("shell.yesterday");
-  return new Intl.DateTimeFormat(formatLocale(), { weekday: "long", day: "numeric", month: "long" }).format(time);
+  const sameYear = new Date(time).getFullYear() === new Date(now).getFullYear();
+  return new Intl.DateTimeFormat(formatLocale(), {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    ...(sameYear ? {} : { year: "numeric" }),
+  }).format(time);
 }
 
 /** "2 h 10 min", "45 min" or "3 h". */
@@ -186,37 +203,61 @@ export function reducedMotion(): boolean {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
+let tabGroupCounter = 0;
+
 /** Roving selection for a `.tl-seg` tab row; panels are `[data-panel=<value>]`. */
-export function initTabs(root: ParentNode, onChange?: (value: string) => void): void {
+export function initTabs(root: ParentNode, onChange?: (value: string, isInitial: boolean) => void): void {
   root.querySelectorAll<HTMLElement>("[data-tabs]").forEach((tabs) => {
     const buttons = [...tabs.querySelectorAll<HTMLButtonElement>("button[data-tab]")];
     const scope = tabs.closest("[data-tabs-scope]") ?? document;
-    const select = (value: string, focus = false) => {
+    const tabValues = new Set(buttons.map((button) => button.dataset.tab).filter((value): value is string => Boolean(value)));
+    const panels = [...scope.querySelectorAll<HTMLElement>("[data-panel]")].filter(
+      (panel) => panel.dataset.panel && tabValues.has(panel.dataset.panel),
+    );
+    const groupId = `tl-tab-${++tabGroupCounter}`;
+    for (const button of buttons) {
+      const value = button.dataset.tab;
+      if (!value) continue;
+      const panel = panels.find((item) => item.dataset.panel === value);
+      if (!button.id) button.id = `${groupId}-${value}-tab`;
+      if (panel) {
+        if (!panel.id) panel.id = `${groupId}-${value}-panel`;
+        button.setAttribute("aria-controls", panel.id);
+        panel.setAttribute("aria-labelledby", button.id);
+      }
+    }
+
+    const select = (value: string, focus = false, isInitial = false) => {
       for (const button of buttons) {
         const active = button.dataset.tab === value;
         button.setAttribute("aria-selected", String(active));
         button.tabIndex = active ? 0 : -1;
         if (active && focus) button.focus();
       }
-      scope.querySelectorAll<HTMLElement>("[data-panel]").forEach((panel) => {
+      for (const panel of panels) {
         panel.hidden = panel.dataset.panel !== value;
-      });
-      onChange?.(value);
+      }
+      onChange?.(value, isInitial);
     };
     tabs.addEventListener("click", (event) => {
       const button = (event.target as Element).closest<HTMLButtonElement>("button[data-tab]");
       if (button?.dataset.tab) select(button.dataset.tab);
     });
     tabs.addEventListener("keydown", (event) => {
-      if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+      let nextIndex = -1;
       const index = buttons.findIndex((button) => button.getAttribute("aria-selected") === "true");
-      const next = buttons[(index + (event.key === "ArrowRight" ? 1 : buttons.length - 1)) % buttons.length];
+      if (event.key === "ArrowRight") nextIndex = (index + 1) % buttons.length;
+      else if (event.key === "ArrowLeft") nextIndex = (index + buttons.length - 1) % buttons.length;
+      else if (event.key === "Home") nextIndex = 0;
+      else if (event.key === "End") nextIndex = buttons.length - 1;
+      else return;
+      const next = buttons[nextIndex];
       if (next?.dataset.tab) {
         event.preventDefault();
         select(next.dataset.tab, true);
       }
     });
     const initial = buttons.find((button) => button.getAttribute("aria-selected") === "true") ?? buttons[0];
-    if (initial?.dataset.tab) select(initial.dataset.tab);
+    if (initial?.dataset.tab) select(initial.dataset.tab, false, true);
   });
 }

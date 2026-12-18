@@ -86,6 +86,7 @@ function guessCountry(available: Map<string, string>): string | undefined {
 
 /** The chosen country, or a guess; `chosen` tells whether the visitor picked it. */
 export function getCountry(): { code?: string; chosen: boolean } {
+  if (sessionCountry) return { code: sessionCountry, chosen: true };
   const available = availableCountries();
   let stored: string | null | undefined;
   try {
@@ -98,11 +99,11 @@ export function getCountry(): { code?: string; chosen: boolean } {
 }
 
 export function setCountry(code: string): void {
+  sessionCountry = code;
   try {
     storage()?.setItem(STORAGE_KEY, code);
   } catch {
-    // Blocked storage: the choice still applies to this page.
-    sessionCountry = code;
+    // Blocked storage: `sessionCountry` keeps the choice for this page.
   }
   document.dispatchEvent(new CustomEvent(CHANGE_EVENT, { detail: code }));
 }
@@ -120,12 +121,15 @@ function load(code: string): Promise<LocalInfo | null> {
       .then((response) => (response.ok ? (response.json() as Promise<LocalInfo>) : null))
       .catch(() => null);
     requests.set(code, request);
+    void request.then((value) => {
+      if (value === null && requests.get(code) === request) requests.delete(code);
+    });
   }
   return request;
 }
 
 function flag(code: string): string {
-  return [...code].map((char) => String.fromCodePoint(0x1f1e6 + char.charCodeAt(0) - 65)).join("");
+  return [...code.toUpperCase()].map((char) => String.fromCodePoint(0x1f1e6 + char.charCodeAt(0) - 65)).join("");
 }
 
 function fill(template: string, vars: Record<string, string>): string {
@@ -154,16 +158,15 @@ function setStatus(target: HTMLElement | null, status: LegalStatus): void {
 }
 
 /** Substance-specific services first; poison centres already sit in the emergency tile. */
-function pickOrganisations(info: LocalInfo, key: string): Organisation[] {
+function orderedOrganisations(info: LocalInfo, key: string): Organisation[] {
   const shown = info.organisations.filter((org) => !org.services.includes("poison-centre"));
   const specific = shown.filter((org) => org.substances.includes(key));
   const general = shown.filter((org) => org.substances.includes("all"));
-  const picked: Organisation[] = [];
-  for (const org of [...specific, ...general]) {
-    if (picked.length >= MAX_ORGS) break;
-    if (!picked.includes(org)) picked.push(org);
+  const ordered: Organisation[] = [];
+  for (const org of [...specific, ...general, ...shown]) {
+    if (!ordered.includes(org)) ordered.push(org);
   }
-  return picked;
+  return ordered;
 }
 
 function renderOrganisation(org: Organisation, locale: string): HTMLLIElement {
@@ -209,10 +212,13 @@ function renderOrganisation(org: Organisation, locale: string): HTMLLIElement {
   const knowdrugs = org.knowdrugs?.[locale as keyof Organisation["description"]] ?? org.knowdrugs?.en;
   if (knowdrugs) {
     // A plain link: nothing is loaded from knowdrugs.app.
-    const link = el("a", "psy-help__more", getUiString("card.knowdrugs", "On KnowDrugs"));
+    const label = getUiString("card.knowdrugs", "On KnowDrugs");
+    const link = el("a", "psy-help__more", label);
     link.href = knowdrugs;
     link.target = "_blank";
     link.rel = "noreferrer noopener";
+    link.setAttribute("aria-label", `${org.name} — ${label}`);
+    if (locale === "it" && !org.knowdrugs?.it) link.hreflang = "en";
     item.append(link);
   }
   return item;
@@ -282,8 +288,9 @@ function applyToCard(card: HTMLElement, info: LocalInfo | null, code: string | u
     text.textContent = info?.callingForHelp ?? "";
   });
 
-  // Local services: names on the card, descriptions and numbers in the popover.
-  const orgs = info ? pickOrganisations(info, key) : [];
+  // Local services: top matches on the card, all matching services in the popover.
+  const allOrgs = info ? orderedOrganisations(info, key) : [];
+  const orgs = allOrgs.slice(0, MAX_ORGS);
   card.querySelectorAll<HTMLElement>("[data-local-help]").forEach((tile) => {
     const names = tile.querySelector("[data-local-help-names]");
     const more = names?.querySelector(".psy-help-names__more");
@@ -291,7 +298,7 @@ function applyToCard(card: HTMLElement, info: LocalInfo | null, code: string | u
     tile.hidden = orgs.length === 0;
   });
   card.querySelectorAll<HTMLElement>("[data-local-help-popover]").forEach((popover) => {
-    popover.querySelector("[data-local-help-list]")?.replaceChildren(...orgs.map((org) => renderOrganisation(org, locale)));
+    popover.querySelector("[data-local-help-list]")?.replaceChildren(...allOrgs.map((org) => renderOrganisation(org, locale)));
     const title = popover.querySelector("[data-local-help-title]");
     if (title) title.textContent = `${getUiString("card.help", "Help & support")}${name ? ` · ${name}` : ""}`;
   });
@@ -330,39 +337,56 @@ function applyToCard(card: HTMLElement, info: LocalInfo | null, code: string | u
   });
 
   const popover = card.querySelector<HTMLElement>("[data-local-legal-popover]");
-  if (popover && legal && info) {
+  if (popover) {
     const title = popover.querySelector("[data-local-legal-title]");
-    if (title) title.textContent = `${getUiString("card.legal", "Legal status")} · ${name ?? info.name}`;
-    setStatus(popover.querySelector("[data-local-status]"), legal.status);
+    const status = popover.querySelector<HTMLElement>("[data-local-status]");
     const note = popover.querySelector("[data-local-note]");
-    if (note) note.textContent = legal.note ?? "";
     const asOf = popover.querySelector("[data-local-asof]");
-    if (asOf) asOf.textContent = `(${info.asOf})`;
     const summary = popover.querySelector("[data-local-summary]");
-    if (summary) summary.textContent = info.summary ?? "";
     const checking = popover.querySelector<HTMLElement>("[data-local-drug-checking]");
-    if (checking) {
-      checking.hidden = !info.drugChecking;
-      checking.textContent = info.drugChecking
-        ? `${getUiString("card.services.drug-checking", "Drug checking")}: ${info.drugChecking}`
-        : "";
-    }
     const sources = popover.querySelector("[data-local-sources]");
-    sources?.replaceChildren(
-      ...legal.sources.map((source) => {
-        const item = el("li");
-        if (source.url) {
-          const link = el("a", undefined, source.title);
-          link.href = source.url;
-          link.target = "_blank";
-          link.rel = "noreferrer noopener";
-          item.append(link);
-        } else {
-          item.textContent = source.title;
-        }
-        return item;
-      })
-    );
+    if (legal && info) {
+      if (title) title.textContent = `${getUiString("card.legal", "Legal status")} · ${name ?? info.name}`;
+      setStatus(status, legal.status);
+      if (note) note.textContent = legal.note ?? "";
+      if (asOf) asOf.textContent = `(${info.asOf})`;
+      if (summary) summary.textContent = info.summary ?? "";
+      if (checking) {
+        checking.hidden = !info.drugChecking;
+        checking.textContent = info.drugChecking
+          ? `${getUiString("card.services.drug-checking", "Drug checking")}: ${info.drugChecking}`
+          : "";
+      }
+      sources?.replaceChildren(
+        ...legal.sources.map((source) => {
+          const item = el("li");
+          if (source.url) {
+            const link = el("a", undefined, source.title);
+            link.href = source.url;
+            link.target = "_blank";
+            link.rel = "noreferrer noopener";
+            item.append(link);
+          } else {
+            item.textContent = source.title;
+          }
+          return item;
+        })
+      );
+    } else {
+      if (title) title.textContent = getUiString("card.legal", "Legal status");
+      if (status) {
+        status.textContent = "";
+        delete status.dataset.status;
+      }
+      if (note) note.textContent = "";
+      if (asOf) asOf.textContent = "";
+      if (summary) summary.textContent = "";
+      if (checking) {
+        checking.hidden = true;
+        checking.textContent = "";
+      }
+      sources?.replaceChildren();
+    }
   }
 }
 

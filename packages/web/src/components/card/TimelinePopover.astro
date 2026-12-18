@@ -141,11 +141,11 @@ const closeLabel = t(locale, ui, "layout.close");
 
     <div class="psy-popover__body">
       <section class="psy-time">
-        <div class="psy-time__plot" role="img" aria-label={t(locale, ui, "timeline.chartLabel")}>
-          <div class="psy-time__sky" data-timeline-sky></div>
-          <div class="psy-time__sun" data-timeline-sun></div>
+        <div class="psy-time__plot" aria-label={t(locale, ui, "timeline.chartLabel")}>
+          <div class="psy-time__sky" data-timeline-sky aria-hidden="true"></div>
+          <div class="psy-time__sun" data-timeline-sun aria-hidden="true"></div>
           <div class="psy-time__phases">
-            {timeline.phases.slice(1).map((phase) => <i style={`--x: ${round(phase.start)}%`} />)}
+            {timeline.phases.slice(1).map((phase) => <i style={`--x: ${round(phase.start)}%`} aria-hidden="true" />)}
             {labels.map(({ index, x }) => (
               <span style={`--x: ${round(x)}%`}>
                 {phaseLabel[timeline.phases[index]!.phase]}
@@ -153,7 +153,7 @@ const closeLabel = t(locale, ui, "layout.close");
               </span>
             ))}
           </div>
-          <div class="psy-time__bars">
+          <div class="psy-time__bars" aria-hidden="true">
             {timeline.bars.map((bar) => <span class={`is-${bar.phase}`} style={`--h: ${round(bar.height)}`} />)}
           </div>
           <div class="psy-time__now" data-timeline-now hidden><span>{t(locale, ui, "timeline.now")}</span></div>

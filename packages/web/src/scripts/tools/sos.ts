@@ -5,21 +5,65 @@
  */
 import { listIntakes, lockState, mayHaveRecords, onLogChange } from "../../lib/private-store";
 import { getCountry } from "../local-info";
-import { amountText, clockTime, countryName, h, localInfo, routeLabel, substanceMap, telHref } from "./shared";
+import {
+  amountText,
+  clockTime,
+  countryName,
+  dayTitle,
+  h,
+  localInfo,
+  routeLabel,
+  spanText,
+  substanceMap,
+  telHref,
+} from "./shared";
 
 const DAY = 86_400_000;
 
 let initialised = false;
 let root: HTMLElement;
+let countryGeneration = 0;
+let logGeneration = 0;
+let ticker: number | undefined;
 
 const MAX_LINES = 4;
 
 const find = <T extends HTMLElement>(name: string) => root.querySelector<T>(`[data-sos-${name}]`);
 
+function resetCountry(): void {
+  const call = find<HTMLAnchorElement>("call");
+  const label = find("call-label");
+  if (call && label) {
+    call.href = "tel:112";
+    label.textContent = (call.dataset.label ?? "{number}").replace("{number}", "112");
+  }
+  const country = find("country");
+  if (country) country.textContent = country.dataset.generic ?? "";
+  const poison = find<HTMLAnchorElement>("poison");
+  if (poison) {
+    poison.hidden = true;
+    poison.removeAttribute("href");
+  }
+  const poisonNote = find("poison-note");
+  if (poisonNote) {
+    poisonNote.hidden = true;
+    poisonNote.textContent = "";
+  }
+  const police = find("police");
+  if (police) police.hidden = true;
+  const lines = find("lines");
+  if (lines) lines.hidden = true;
+}
+
 async function renderCountry(): Promise<void> {
+  const gen = ++countryGeneration;
   const code = getCountry().code;
   const info = await localInfo(code);
-  if (!info || !code) return;
+  if (gen !== countryGeneration) return;
+  if (!info || !code) {
+    resetCountry();
+    return;
+  }
 
   const call = find<HTMLAnchorElement>("call");
   const label = find("call-label");
@@ -28,7 +72,7 @@ async function renderCountry(): Promise<void> {
     label.textContent = (call.dataset.label ?? "{number}").replace("{number}", info.emergency.number);
   }
   const country = find("country");
-  if (country) country.textContent = (country.dataset.template ?? "").replace("{country}", countryName(code));
+  if (country) country.textContent = (country.dataset.template ?? "").replace("{country}", countryName(code, info.name));
 
   const poison = find<HTMLAnchorElement>("poison");
   const poisonLabel = find("poison-label");
@@ -37,6 +81,9 @@ async function renderCountry(): Promise<void> {
     if (info.emergency.poison) {
       poison.href = telHref(info.emergency.poison.phone);
       poisonLabel.textContent = `${info.emergency.poison.name} · ${info.emergency.poison.phone}`;
+    } else {
+      poison.removeAttribute("href");
+      poisonLabel.textContent = "";
     }
   }
   const poisonNote = find("poison-note");
@@ -65,7 +112,7 @@ async function renderCountry(): Promise<void> {
       ...withPhone.map((org) =>
         h(
           "li",
-          {},
+          { class: org.logo ? "has-logo" : undefined },
           org.logo
             ? h("img", {
                 src: org.logo.src,
@@ -87,6 +134,7 @@ async function renderCountry(): Promise<void> {
 }
 
 async function renderLog(): Promise<void> {
+  const gen = ++logGeneration;
   const section = find("log");
   const list = find("log-list");
   if (!section || !list) return;
@@ -96,6 +144,7 @@ async function renderLog(): Promise<void> {
   }
   section.hidden = false;
   const locked = (await lockState()) === "locked";
+  if (gen !== logGeneration) return;
   find("log-locked")?.toggleAttribute("hidden", !locked);
   if (locked) {
     list.replaceChildren();
@@ -104,19 +153,32 @@ async function renderLog(): Promise<void> {
   }
   const now = Date.now();
   const [intakes, substances] = await Promise.all([listIntakes(), substanceMap()]);
+  if (gen !== logGeneration) return;
   const recent = intakes.filter((intake) => intake.at <= now && now - intake.at <= DAY);
   find("log-empty")?.toggleAttribute("hidden", recent.length > 0);
+  const sameDay = (a: number, b: number) => new Date(a).toDateString() === new Date(b).toDateString();
   list.replaceChildren(
-    ...recent.map((intake) =>
-      h(
+    ...recent.map((intake) => {
+      const when = sameDay(intake.at, now)
+        ? `${clockTime(intake.at)} (${spanText(intake.at, now)})`
+        : `${dayTitle(intake.at, now)}, ${clockTime(intake.at)} (${spanText(intake.at, now)})`;
+      const details = [amountText(intake), routeLabel(intake.route), intake.note].filter(Boolean).join(" · ");
+      return h(
         "li",
         {},
-        h("time", { datetime: new Date(intake.at).toISOString(), text: clockTime(intake.at) }),
+        h("time", { datetime: new Date(intake.at).toISOString(), text: when }),
         h("strong", { text: substances.get(intake.substance)?.label ?? intake.substance }),
-        h("span", { text: [amountText(intake), routeLabel(intake.route)].filter(Boolean).join(" · ") }),
-      ),
-    ),
+        details ? h("span", { text: details }) : null,
+      );
+    }),
   );
+}
+
+function schedule(): void {
+  window.clearInterval(ticker);
+  if (document.visibilityState === "visible" && mayHaveRecords()) {
+    ticker = window.setInterval(() => void renderLog(), 60_000);
+  }
 }
 
 export function initSos(): void {
@@ -127,6 +189,14 @@ export function initSos(): void {
   root = element;
   void renderCountry();
   void renderLog();
+  schedule();
   document.addEventListener("psy:country-change", () => void renderCountry());
-  onLogChange(() => void renderLog());
+  document.addEventListener("visibilitychange", () => {
+    schedule();
+    if (document.visibilityState === "visible") void renderLog();
+  });
+  onLogChange(() => {
+    schedule();
+    void renderLog();
+  });
 }

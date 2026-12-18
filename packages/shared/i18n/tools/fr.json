@@ -32,7 +32,8 @@
       "sublingual": "Sous la langue",
       "rectal": "Voie rectale",
       "injected": "Injecté"
-    }
+    },
+    "navLabel": "Navigation des outils"
   },
   "hub": {
     "title": "Outils",
@@ -47,6 +48,7 @@
       "buddy": "Carte binôme",
       "tolerance": "Tolérance",
       "powder": "Poudre et balance",
+      "mushrooms": "Convertisseur champignons",
       "market": "Marché et loi",
       "prompts": "Cartes d'intégration"
     },
@@ -57,9 +59,11 @@
       "buddy": "Un code QR dit à un·e ami·e ce que tu as pris et quand.",
       "tolerance": "Ce qu'il reste de ta tolérance au LSD ou à la psilocybine, et quand elle aura disparu.",
       "powder": "Vérifie ta balance, dose par volume, vois pourquoi doser à l'œil ne marche pas.",
+      "mushrooms": "Convertir frais et sec, équivalent psilocybine et puissance des variétés.",
       "market": "Prix et pureté officiels, et qui travaille à changer la loi.",
       "prompts": "Des questions pour avant, le lendemain et une semaine après."
-    }
+    },
+    "nearYouIn": "Services près de toi · {country}"
   },
   "sos": {
     "lead": "Quelqu'un est impossible à réveiller, ne respire pas normalement, fait des convulsions ou a une douleur dans la poitrine ? Appelle maintenant.",
@@ -100,7 +104,10 @@
     "logOpen": "Ouvrir le journal",
     "policeTitle": "La police viendra-t-elle ?",
     "linesTitle": "Lignes d'écoute",
-    "linesNote": "Pour des conseils et du soutien. En cas d'urgence, appelle le numéro tout en haut."
+    "linesNote": "Pour des conseils et du soutien. En cas d'urgence, appelle le numéro tout en haut.",
+    "calmTitle": "Panique ou malaise, mais respiration normale ?",
+    "calmLead": "Si personne n'est en danger physique, Calme aide à poser la respiration et à s'ancrer.",
+    "calmOpen": "Ouvrir Calme"
   },
   "logbook": {
     "lead": "Ce que tu as pris et quand. Ça t'aide à espacer les prises, à repérer des habitudes et à dire précisément aux secours ce qui s'est passé.",
@@ -162,7 +169,25 @@
     "unlockLead": "Saisis ta phrase secrète pour lire et ajouter des entrées.",
     "importReplace": "Les entrées qui ont le même identifiant sont remplacées. Rien d'autre n'est supprimé.",
     "backupTitle": "Copie et restauration",
-    "spacingUntil": "Espacement de la carte : à partir du {date}"
+    "spacingUntil": "Espacement de la carte : à partir du {date}",
+    "emptyHint": "Tu peux aussi noter une prise depuis la frise temporelle d'une carte.",
+    "importedOne": "1 entrée importée.",
+    "deleted": "Entrée supprimée.",
+    "exported": "Copie du journal téléchargée.",
+    "lockSaved": "Phrase secrète enregistrée.",
+    "lockRemoved": "Phrase secrète retirée.",
+    "changePassphrase": "Changer la phrase secrète",
+    "removePassphraseConfirm": "Retirer la phrase secrète et stocker les entrées non chiffrées sur cet appareil ?",
+    "showPassphrase": "Afficher la phrase secrète",
+    "hidePassphrase": "Masquer la phrase secrète",
+    "invalidOther": "Saisis un nom de substance.",
+    "invalidTime": "Saisis une date et une heure valides.",
+    "units": {
+      "week": "semaines",
+      "weekOne": "semaine",
+      "month": "mois",
+      "monthOne": "mois"
+    }
   },
   "calm": {
     "lead": "Un moment difficile, ça passe. Là, tout de suite, il n'y a rien à résoudre. Respire simplement avec le cercle.",
@@ -196,10 +221,10 @@
       "Tu peux demander à quelqu'un de rester avec toi."
     ],
     "easesTitle": "D'après ton journal",
-    "easesLine": "{name}, pris à {taken}. Les effets principaux s'atténuent en général vers {time}.",
-    "easesPast": "{name}, pris à {taken}. Les effets principaux se sont en général atténués à cette heure.",
+    "easesLine": "{name}, prise à {taken}. Les effets principaux s'atténuent en général vers {time}.",
+    "easesPast": "{name}, prise à {taken}. Les effets principaux se sont en général atténués à cette heure.",
     "urgentTitle": "C'est une urgence si",
-    "urgent": "il y a une douleur dans la poitrine, du mal à respirer, des convulsions, un corps très chaud, ou une personne impossible à réveiller.",
+    "urgent": "Il y a une douleur dans la poitrine, du mal à respirer, des convulsions, un corps très chaud, ou une personne impossible à réveiller.",
     "sitterTitle": "Accompagner quelqu'un",
     "sitter": [
       "D'abord, sécurise le cadre : un endroit plus calme, moins de lumière, moins de monde, de l'eau et de la chaleur.",
@@ -217,7 +242,8 @@
     ],
     "breatheStart": "Commencer la respiration",
     "breatheStop": "Arrêter",
-    "groundStart": "Commencer"
+    "groundStart": "Commencer",
+    "cycles": "{count} respirations"
   },
   "buddy": {
     "lead": "Un code QR dit à un·e ami·e ce que tu as pris et quand. Cette personne peut suivre l'horloge avec toi et savoir quoi faire.",
@@ -237,16 +263,22 @@
     "sharedBy": "{name} a partagé ceci avec toi",
     "sharedAnon": "Un·e ami·e a partagé ceci avec toi",
     "madeAt": "Créée le {time}",
-    "takenAt": "pris à {time}",
+    "takenAt": "prise à {time}",
     "expired": "Cette carte binôme a expiré. Demande-en une nouvelle.",
     "invalid": "Ce lien est incomplet. Demande à ton ami·e de te le renvoyer.",
     "safety": "Signes d'une dose trop forte",
     "whatToDo": "Si tu t'inquiètes",
     "whatToDoBody": "Reste avec la personne. Ouvre la vue urgence si elle est impossible à réveiller, respire mal ou fait des convulsions.",
-    "makeOwn": "Créer la tienne"
+    "makeOwn": "Créer la tienne",
+    "locked": "Ton journal est verrouillé. Déverrouille-le pour choisir des entrées.",
+    "selectedCount": "{count} / {max} sélectionnées",
+    "expiresAt": "expire : {time}",
+    "justNow": "à l'instant",
+    "staleNotice": "Modifié ci-dessus — recrée la carte pour mettre à jour ce code QR.",
+    "openCalm": "Guide pour accompagner"
   },
   "tolerance": {
-    "lead": "Le LSD et la psilocybine créent une tolérance en une journée, et chacun en crée aussi pour l'autre. En reprendre peu après pèse sur l'organisme plus que ça n'ajoute d'effet.",
+    "lead": "Le LSD et la psilocybine créent une tolérance en une journée, et cette tolérance est croisée entre les deux. En reprendre peu après pèse sur l'organisme plus que ça n'ajoute d'effet.",
     "lastTitle": "Dernière fois",
     "nextTitle": "Cette fois",
     "substance": "Substance",
@@ -263,7 +295,7 @@
     "baselineIn": "dans environ {days}",
     "baselineNow": "Tu y es",
     "baselineNote": "La courbe atteint zéro après {days} jours. Les études indiquent un délai plus court, voir ci-dessous.",
-    "feelsTitle": "La même dose aujourd'hui",
+    "feelsTitle": "Effet estimé aujourd'hui pour la dose prévue",
     "feelsLike": "{planned} ferait l'effet d'environ {feels}",
     "feelsNothing": "{planned} ne ferait presque rien",
     "neededTitle": "Ce que donne l'estimation pour l'effet habituel",
@@ -281,16 +313,18 @@
     "studies": [
       "Lors de prises plusieurs jours de suite, les effets étaient environ deux fois moins forts dès le deuxième jour.",
       "En prendre plus ne ramenait pas l'effet complet de façon fiable.",
-      "Le LSD, la psilocybine et la mescaline partagent cette tolérance. Celle qui venait de la psilocybine était plus faible.",
+      "Le LSD, la psilocybine et la mescaline partagent cette tolérance. Avec la psilocybine, elle était plus faible.",
       "L'essentiel avait disparu {largely} jours après la dernière prise, et il n'en restait plus rien après environ {low} à {high} jours."
     ],
-    "studiesNote": "Ces résultats viennent de petites études des années 1950 et 60, avec des prises quotidiennes en clinique. Personne ne l'a mesuré après une prise unique à la maison."
+    "studiesNote": "Ces résultats viennent de petites études des années 1950 et 60, avec des prises quotidiennes en clinique. Personne ne l'a mesurée après une prise unique à la maison.",
+    "sameDayNote": "Le même jour est ramené au jour 1 sur cette courbe.",
+    "sameDose": "Même dose que la dernière fois"
   },
   "powder": {
     "lead": "Ce sont les milligrammes qui décident de la soirée. Une balance que tu as vérifiée et un liquide mesuré valent toujours mieux qu'une estimation.",
-    "tabScale": "Vérifier ta balance",
-    "tabVolume": "Doser par volume",
-    "tabSize": "Pourquoi l'œil se trompe",
+    "tabScale": "Balance",
+    "tabVolume": "Par volume",
+    "tabSize": "À l'œil",
     "scaleLead": "Pèse une pièce propre et récente. Son poids officiel t'indique l'écart de ta balance à ce poids.",
     "coin": "Pièce",
     "coinGroups": {
@@ -323,14 +357,90 @@
     ],
     "sizeLead": "Le même poids peut faire un petit tas ou un gros. Ça dépend de la poudre, plus ou moins aérée.",
     "calibrate": "Ajuste le cadre à une carte bancaire",
-    "calibrateHint": "Tiens une carte contre l'écran et déplace le curseur jusqu'à ce que le cadre ait la même taille.",
+    "calibrateHint": "Tiens une carte bancaire à la verticale (portrait) contre l'écran et ajuste jusqu'à ce que le cadre ait la même taille.",
     "calibrated": "Les tailles ci-dessous sont en grandeur réelle sur cet écran.",
     "amountMg": "Quantité",
     "fluffy": "aérée",
     "medium": "moyenne",
     "dense": "dense",
     "sizeEach": "Chaque disque représente {mg} mg, étalés sur {height} mm d'épaisseur, à la densité d'une poudre pharmaceutique mesurée.",
-    "sizeConclusion": "Les trois pèsent le même poids. Un produit de coupe ou une autre forme cristalline change encore le résultat. Personne ne peut doser à l'œil."
+    "sizeConclusion": "Les trois ont le même poids. Un produit de coupe ou une autre forme cristalline change encore le résultat. Personne ne peut doser à l'œil.",
+    "recalibrate": "Recalibrer",
+    "checkUnitsHint": "Cette valeur est très élevée pour une pièce — vérifie que tu as saisi des grammes (g), pas des milligrammes.",
+    "doseExceedsTotal": "Cette dose dépasse la quantité totale dissoute.",
+    "tinyVolumeHint": "Moins de 0,1 ml est difficile à mesurer avec précision — ajoute du liquide.",
+    "lowTotalHint": "Peser moins de {threshold} mg sur une balance de poche peut manquer de précision.",
+    "amountLabel": "Quantité : {mg} mg"
+  },
+  "mushrooms": {
+    "lead": "Les champignons frais contiennent surtout de l'eau, et la teneur en psilocybine varie du simple au triple selon l'espèce ou la variété.",
+    "converterKicker": "Sec · Frais",
+    "converterTitle": "Poids et psilocybine",
+    "driedLabel": "Poids sec",
+    "freshLabel": "Poids frais",
+    "strainLabel": "Variété ou espèce",
+    "fromLog": "Depuis le journal",
+    "waterRangeDried": "Variation d'humidité naturelle (8–12\u00a0% sec)\u00a0: environ {low}–{high} g sec.",
+    "waterRangeFresh": "Variation d'humidité naturelle (8–12\u00a0% sec)\u00a0: environ {low}–{high} g frais.",
+    "ratioNote": "Les P. cubensis frais contiennent environ 90\u00a0% d'eau (soit un rapport d'environ 10\u00a0: 1).",
+    "psilocybinTitle": "Psilocybine estimée",
+    "psilocybinValue": "{low}–{high} mg",
+    "cubensisEquivTitle": "Équivalent P. cubensis standard",
+    "cubensisEquivValue": "{low}–{high} g sec",
+    "doseBandTitle": "Palier sur la carte",
+    "doseBandRange": "{from} – {to}",
+    "doseBands": {
+      "below": "Sous léger",
+      "light": "Léger",
+      "common": "Courant",
+      "strong": "Fort +"
+    },
+    "highVarianceNote": "Grande variabilité en laboratoire\u00a0: commence plus bas si ton lot n'a pas été analysé.",
+    "invalid": "Entre un poids sec ou frais pour calculer.",
+    "strainsKicker": "Puissance relative",
+    "strainsTitle": "Variétés et espèces comparées",
+    "strainsLead": "Multiplicateurs par rapport au P. cubensis standard (1×). Touche une ligne pour l'utiliser.",
+    "kind": {
+      "cultivar": "Variété de P. cubensis",
+      "species": "Espèce sauvage / distincte"
+    },
+    "multiplierSingle": "{value}×",
+    "multiplierRange": "{low}–{high}×",
+    "mgPerG": "{low}–{high} mg/g",
+    "strains": {
+      "cubensis": {
+        "name": "P. cubensis standard",
+        "note": "Golden Teacher, B+ (référence)"
+      },
+      "penis-envy": {
+        "name": "Penis Envy (PE)",
+        "note": "Chapeaux denses, souvent au-dessus de la référence"
+      },
+      "ape": {
+        "name": "Albino Penis Envy (APE)",
+        "note": "Petits spécimens pâles, forte densité d'alcaloïdes"
+      },
+      "enigma": {
+        "name": "Enigma",
+        "note": "Mutation Tidal Wave, très variable selon les lots"
+      },
+      "semilanceata": {
+        "name": "Psilocybe lancéolé",
+        "note": "Petit champignon européen des prairies"
+      },
+      "cyanescens": {
+        "name": "Psilocybe cyanescens",
+        "note": "Espèce lignicole, puissante même à faible poids"
+      },
+      "panaeolus-cyanescens": {
+        "name": "Panaeolus cyanescens",
+        "note": "Très riche en psilocybine et psilocine"
+      }
+    },
+    "variationTitle": "Pourquoi chaque lot varie",
+    "variationBody": "Les chapeaux peuvent contenir environ deux fois plus de psilocybine par gramme que les pieds, et la teneur varie selon la poussée, le séchage et la conservation.",
+    "openCard": "Carte Champignons",
+    "openTolerance": "Estimation tolérance"
   },
   "market": {
     "lead": "Ce que disent les relevés officiels sur les prix de rue et la pureté là où tu es, et qui travaille à changer la loi. psy.cards ne vend rien.",
@@ -356,7 +466,7 @@
     "lawTitle": "Statut légal",
     "lawLead": "Chaque carte indique le statut légal là où tu es, avec les sources.",
     "lawOpen": "Parcourir les cartes",
-    "reformTitle": "Ils travaillent à changer la loi",
+    "reformTitle": "Agir pour changer la loi",
     "reformLead": "Des organisations qui militent pour une réforme des politiques des drogues. Citées à titre d'information. psy.cards ne parle qu'en son propre nom.",
     "reformEurope": "Europe",
     "reformNone": "Aucune recensée pour le moment ({country}).",
@@ -368,6 +478,14 @@
       "harm-reduction-policy": "politique de réduction des risques",
       "human-rights": "droits humains",
       "users-rights": "droits des personnes qui consomment des drogues"
+    },
+    "sampleOne": "1 échantillon",
+    "statRange": "fourchette relevée",
+    "statMax": "limite haute",
+    "filterPlaceholder": "Filtrer une substance…",
+    "forms": {
+      "hydrochloride": "chlorhydrate",
+      "sulfate": "sulfate"
     }
   },
   "prompts": {
@@ -390,11 +508,11 @@
       "Qui sait ce que je prévois, et qui pourrais-je appeler ?",
       "Qu'est-ce qui me ferait renoncer aujourd'hui ?",
       "Qu'est-ce qui se passe dans ma vie en ce moment et qui pourrait remonter ?",
-      "Où serai-je, et qu'est-ce qui rendrait cet endroit plus rassurant ?",
+      "Où est-ce que je serai, et qu'est-ce qui rendrait cet endroit plus rassurant ?",
       "Qu'est-ce que je veux avoir prévu pour après : à manger, de l'eau, du calme, une journée libre ?",
       "Est-ce que j'espère que ça va régler quelque chose ? Qu'est-ce qui pourrait aider autrement ?",
-      "Comment saurai-je que j'en ai eu assez ?",
-      "Qu'ai-je appris la dernière fois, que je veux garder en tête maintenant ?",
+      "Comment est-ce que je saurai que j'en ai eu assez ?",
+      "Qu'est-ce que j'ai appris la dernière fois et que je veux garder en tête ?",
       "Qu'est-ce qui m'inquiète ? Que dirais-je à un·e ami·e qui aurait la même inquiétude ?",
       "Si ça devient difficile, quelle est la chose que je ferai ?"
     ],
@@ -416,7 +534,7 @@
       "Qu'est-ce qui m'est resté, une semaine après ?",
       "Est-ce que quelque chose a changé dans ma façon de me traiter ou de traiter les autres ?",
       "Quelle prise de conscience ai-je mise en pratique ? Laquelle n'est encore qu'une idée ?",
-      "Quelle petite habitude garderait ça vivant ?",
+      "Quelle petite habitude permettrait de garder ça présent ?",
       "Comment ont été mon sommeil, mon humeur et mon énergie cette semaine ?",
       "Est-ce que j'ai envie de recommencer bientôt ? D'où vient cette envie ?",
       "Que répondrais-je à un·e ami·e qui me demanderait si ça en valait la peine ?",
@@ -425,6 +543,12 @@
       "Qu'est-ce que j'évite depuis ?",
       "Combien de temps est-ce que je veux attendre avant la prochaine fois, et pourquoi ?",
       "Qu'est-ce que j'emporte avec moi, et qu'est-ce que je laisse derrière moi ?"
-    ]
+    ],
+    "cardRole": "carte",
+    "previous": "Précédente",
+    "answering": "En réponse à : « {prompt} »",
+    "switchPrompt": "Passer à la carte actuelle",
+    "reshuffled": "Fin du paquet — cartes remélangées.",
+    "saveError": "Impossible d'enregistrer la note."
   }
 }

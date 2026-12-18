@@ -11,7 +11,7 @@ import {
   sanitizeNote,
   spacingDays,
 } from "../src/lib/tools/log-model.ts";
-import { activeHours, elapsedParts, isActive, isInMainEffects, overlaps, phaseAt } from "../src/lib/tools/dose-phase.ts";
+import { activeHours, elapsedParts, isActive, isInMainEffects, overlaps, phaseAt, progress } from "../src/lib/tools/dose-phase.ts";
 import {
   baselineDays,
   estimateTolerance,
@@ -20,6 +20,7 @@ import {
   toleranceFactor,
 } from "../src/lib/tools/tolerance.ts";
 import { checkScale, concentration, discDiameterMm, doseBounds, volumeFor } from "../src/lib/tools/powder.ts";
+import { driedToFresh, freshToDried, mushroomDoseBands, psilocybinEquivalent } from "../src/lib/tools/mushrooms.ts";
 import {
   BUDDY_MAX_ENTRIES,
   BUDDY_MAX_PAYLOAD,
@@ -28,7 +29,7 @@ import {
   decodeBuddy,
   encodeBuddy,
 } from "../src/lib/tools/buddy.ts";
-import { formatMoney, formatPurity, mainStat, statRange } from "../src/lib/tools/market-format.ts";
+import { displayStat, formatMoney, formatMoneyRange, formatPurity, mainStat, statRange } from "../src/lib/tools/market-format.ts";
 import { readFileSync } from "node:fs";
 
 const HOUR = 3_600_000;
@@ -315,4 +316,83 @@ test("money and purity are written the local way", () => {
   assert.match(formatMoney(120, "EUR", "de-DE"), /120/);
   assert.equal(formatPurity(174, "mg/tablet", "en"), "174 mg");
   assert.equal(formatPurity(86.4, "%", "en"), "86 %");
+});
+
+test("dose progress guards non-positive durations", () => {
+  assert.equal(progress(NOW - HOUR, { onset: 0, peakEnd: 0, end: 0, endMax: 0 }, NOW), 1);
+});
+
+test("tolerance rejects overflow inputs and powder guards non-finite values", () => {
+  assert.equal(
+    estimateTolerance({ last: { kind: "lsd", amount: 1e6 }, planned: { kind: "lsd", amount: 100 }, days: 2 }, constants),
+    undefined,
+  );
+  assert.equal(concentration(Number.POSITIVE_INFINITY, 10), undefined);
+  assert.equal(volumeFor(10, Number.NaN), undefined);
+});
+
+test("buddy card preserves optional route while reading older cards without it", () => {
+  const withRoutes = encodeBuddy({
+    made: NOW,
+    entries: [
+      { substance: "mdma", at: NOW - HOUR, amount: 100, unit: "mg", route: "oral" },
+      { substance: "ketamine", at: NOW - HOUR / 2, route: "insufflated" },
+    ],
+  });
+  const decoded = decodeBuddy(withRoutes, NOW + 60_000);
+  assert.equal(decoded.status, "ok");
+  assert.equal(decoded.card.entries[0].route, "oral");
+  assert.equal(decoded.card.entries[1].route, "insufflated");
+  assert.equal(decoded.card.entries[1].amount, undefined);
+});
+
+test("market displayStat handles range-only and max-only rows and money ranges keep cents aligned", () => {
+  assert.deepEqual(displayStat({ min: 5, max: 10 }), { mode: "range", min: 5, max: 10 });
+  assert.deepEqual(displayStat({ max: 16.22 }), { mode: "max", max: 16.22 });
+  assert.equal(displayStat({}), undefined);
+  assert.match(formatMoneyRange(5.41, 10, "EUR", "en-IE"), /5\.41.*10\.00/);
+});
+
+/* ---------- Mushrooms ---------- */
+
+const mushroomConstants = JSON.parse(readFileSync(new URL("../../shared/data/tools.json", import.meta.url), "utf8")).mushrooms;
+
+test("fresh and dried weights invert cleanly at typical 10:1 water ratio", () => {
+  const dried = freshToDried(20, mushroomConstants.dryFraction);
+  assert.ok(dried);
+  assert.ok(Math.abs(dried.typical - 2) < 1e-9);
+  assert.ok(dried.low < dried.typical && dried.typical < dried.high);
+
+  const fresh = driedToFresh(2, mushroomConstants.dryFraction);
+  assert.ok(fresh);
+  assert.ok(Math.abs(fresh.typical - 20) < 1e-9);
+  assert.ok(fresh.low < fresh.typical && fresh.typical < fresh.high);
+
+  assert.equal(freshToDried(0, mushroomConstants.dryFraction), undefined);
+  assert.equal(driedToFresh(-1, mushroomConstants.dryFraction), undefined);
+});
+
+test("psilocybin and cubensis equivalents scale with strain potency", () => {
+  const cubensis = mushroomConstants.strains.find((s) => s.id === "cubensis");
+  const ape = mushroomConstants.strains.find((s) => s.id === "ape");
+  const enigma = mushroomConstants.strains.find((s) => s.id === "enigma");
+
+  const baseEq = psilocybinEquivalent(2, cubensis);
+  assert.deepEqual(baseEq, { psilocybinMg: { low: 12, high: 20 }, cubensisEquivG: { low: 2, high: 2 } });
+
+  const apeEq = psilocybinEquivalent(2, ape);
+  assert.deepEqual(apeEq, { psilocybinMg: { low: 22, high: 40 }, cubensisEquivG: { low: 3, high: 5 } });
+
+  const enigmaEq = psilocybinEquivalent(1.5, enigma);
+  assert.deepEqual(enigmaEq, { psilocybinMg: { low: 15, high: 37.5 }, cubensisEquivG: { low: 2.25, high: 4.5 } });
+
+  assert.equal(psilocybinEquivalent(0, cubensis), undefined);
+});
+
+test("mushroom dose bands use the Mushrooms card levels", () => {
+  const levels = { light: [0.5, 1.5], common: [1.5, 3.5], strong: [3.5, null] };
+  assert.deepEqual(mushroomDoseBands(0.2, 0.3, levels), { low: "below", high: "below" });
+  assert.deepEqual(mushroomDoseBands(1, 1.2, levels), { low: "light", high: "light" });
+  assert.deepEqual(mushroomDoseBands(2, 3, levels), { low: "common", high: "common" });
+  assert.deepEqual(mushroomDoseBands(3, 5, levels), { low: "common", high: "strong" });
 });

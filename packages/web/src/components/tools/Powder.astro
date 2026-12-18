@@ -1,4 +1,6 @@
 ---
+import { Icon } from "@twodft/astro-icon/components";
+import ToolCard from "./ToolCard.astro";
 import { toolConstants } from "../../data/tool-constants";
 import type { Locale } from "../../i18n/locales";
 import { toolT } from "../../i18n/tools";
@@ -16,10 +18,12 @@ const densities = [
   ["medium", powder.bulkDensityGPerCm3.medium],
   ["dense", powder.bulkDensityGPerCm3.dense],
 ] as const;
+const formatMass = (mass: number) =>
+  new Intl.NumberFormat(locale === "en" ? "en-GB" : locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(mass);
 ---
 
 <div
-  class="tl-stack"
+  class="tl-deck--solo"
   data-powder
   data-tabs-scope
   data-card-width={powder.card.widthMm}
@@ -27,15 +31,15 @@ const densities = [
   data-disc-height={powder.discHeightMm}
   data-volumetric-below={powder.volumetricBelowMg}
 >
-  <div class="tl-seg" role="tablist" data-tabs>
+  <div class="tl-seg" role="tablist" aria-label={tt.text("hub.names.powder")} data-tabs>
     <button type="button" role="tab" data-tab="scale" aria-selected="true">{tt.text("powder.tabScale")}</button>
     <button type="button" role="tab" data-tab="volume" aria-selected="false">{tt.text("powder.tabVolume")}</button>
     <button type="button" role="tab" data-tab="size" aria-selected="false">{tt.text("powder.tabSize")}</button>
   </div>
 
-  <section class="tl-card" data-panel="scale" role="tabpanel">
+  <ToolCard kicker={tt.text("hub.names.powder")} title={tt.text("powder.tabScale")} icon="scales-fill" meta="Swissmint · ECB" data-panel="scale" role="tabpanel">
     <p>{tt.text("powder.scaleLead")}</p>
-    <div class="tl-grid2">
+    <div class="tl-grid2 tl-tile">
       <label class="tl-field">
         <span>{tt.text("powder.coin")}</span>
         <select class="tl-input" data-pw-coin>
@@ -45,8 +49,8 @@ const densities = [
                 {powder.coins
                   .filter((coin) => coin.currency === currency)
                   .map((coin) => (
-                    <option value={coin.massG} data-currency={currency}>
-                      {coin.label} · {coin.massG} g
+                    <option value={coin.id} data-mass={coin.massG} data-currency={currency}>
+                      {coin.label} · {formatMass(coin.massG)} g
                     </option>
                   ))}
               </optgroup>
@@ -62,38 +66,39 @@ const densities = [
         </span>
       </label>
     </div>
-    <div class="tl-stack" data-pw-scale-result hidden aria-live="polite">
-      <p class="tl-stat__value tl-stat__value--small" data-pw-off></p>
-      <div class="tl-stack">
+    <p class="tl-warn" role="alert" data-pw-units-hint hidden>{tt.text("powder.checkUnitsHint")}</p>
+    <div class="tl-tile tl-tile--tint" data-pw-scale-result hidden>
+      <p class="tl-stat__value tl-stat__value--small" data-pw-off aria-live="polite"></p>
+      <div class="tl-stack" data-pw-doses-wrap>
         <h3 class="tl-title">{tt.text("powder.smallDoses")}</h3>
         <ul class="tl-bullets" data-pw-doses></ul>
       </div>
       <p class="tl-note" data-pw-limit></p>
     </div>
     <p class="tl-warn">{tt.text("powder.scaleAdvice", { threshold: powder.volumetricBelowMg })}</p>
-  </section>
+  </ToolCard>
 
-  <section class="tl-card" data-panel="volume" role="tabpanel" hidden>
+  <ToolCard kicker={tt.text("hub.names.powder")} title={tt.text("powder.tabVolume")} icon="drop-fill" meta="TripSit · DanceSafe" data-panel="volume" role="tabpanel" hidden>
     <p>{tt.text("powder.volumeLead")}</p>
-    <div class="tl-grid2">
+    <div class="tl-grid2 tl-tile">
       <label class="tl-field">
         <span>{tt.text("powder.total")}</span>
         <span class="tl-unit">
-          <input class="tl-input" type="number" min="0" step="any" inputmode="decimal" data-pw-total />
+          <input class="tl-input" type="number" min="0" step="any" inputmode="decimal" placeholder="100" data-pw-total />
           <span>mg</span>
         </span>
       </label>
       <label class="tl-field">
         <span>{tt.text("powder.liquid")}</span>
         <span class="tl-unit">
-          <input class="tl-input" type="number" min="0" step="any" inputmode="decimal" data-pw-liquid />
+          <input class="tl-input" type="number" min="0" step="any" inputmode="decimal" placeholder="10" data-pw-liquid />
           <span>ml</span>
         </span>
       </label>
       <label class="tl-field">
         <span>{tt.text("powder.dose")}</span>
         <span class="tl-unit">
-          <input class="tl-input" type="number" min="0" step="any" inputmode="decimal" data-pw-dose />
+          <input class="tl-input" type="number" min="0" step="any" inputmode="decimal" placeholder="10" data-pw-dose />
           <span>mg</span>
         </span>
       </label>
@@ -102,52 +107,79 @@ const densities = [
         <input class="tl-input" type="text" maxlength="30" autocomplete="off" data-pw-name />
       </label>
     </div>
-    <div class="tl-stack" data-pw-volume-result hidden aria-live="polite">
-      <div class="tl-grid2">
-        <p class="tl-stat">
-          <span class="tl-stat__value" data-pw-measure></span>
-          <span class="tl-stat__label" data-pw-concentration></span>
-        </p>
+    <div class="tl-tile tl-tile--tint" data-pw-volume-result hidden>
+      <div class="tl-stat" aria-live="polite" aria-atomic="true">
+        <span class="tl-stat__value" data-pw-measure hidden></span>
+        <span class="tl-stat__label tl-stat__label--unit" data-pw-concentration></span>
       </div>
+      <p class="tl-warn" role="alert" data-pw-volume-warn hidden></p>
       <div class="tl-stack">
-        <h3 class="tl-title">{tt.text("powder.labelTitle")}</h3>
+        <div class="tl-row tl-row--between">
+          <h3 class="tl-title">{tt.text("powder.labelTitle")}</h3>
+          <button
+            type="button"
+            class="tl-btn tl-btn--quiet"
+            data-pw-copy-label
+            data-copy={tt.text("shell.copy")}
+            data-done={tt.text("shell.copied")}
+          >
+            <Icon name="ph:copy-bold" aria-hidden="true" /><span>{tt.text("shell.copy")}</span>
+          </button>
+        </div>
         <p class="tl-pw-label" data-pw-label></p>
       </div>
     </div>
     <ul class="tl-bullets">
       {tt.list("powder.volumeTips").map((tip) => <li>{tip}</li>)}
     </ul>
-  </section>
+  </ToolCard>
 
-  <section class="tl-card" data-panel="size" role="tabpanel" hidden>
+  <ToolCard kicker={tt.text("hub.names.powder")} title={tt.text("powder.tabSize")} icon="eye-bold" meta="ISO/IEC 7810" data-panel="size" role="tabpanel" hidden>
     <p>{tt.text("powder.sizeLead")}</p>
-    <div class="tl-stack">
-      <h3 class="tl-title">{tt.text("powder.calibrate")}</h3>
-      <p class="tl-note">{tt.text("powder.calibrateHint")}</p>
-      <div class="tl-pw-cardbox"><div class="tl-pw-card" data-pw-card></div></div>
-      <input class="tl-range" type="range" min="120" max="460" step="1" value="204" aria-label={tt.text("powder.calibrate")} data-pw-calibrate />
-      <p class="tl-note" data-pw-calibrated hidden>{tt.text("powder.calibrated")}</p>
+    <div class="tl-tile">
+      <div class="tl-row tl-row--between">
+        <h3 class="tl-title">{tt.text("powder.calibrate")}</h3>
+        <button class="tl-btn tl-btn--quiet" type="button" data-pw-cal-toggle hidden>
+          {tt.text("powder.recalibrate")}
+        </button>
+      </div>
+      <div class="tl-stack" data-pw-cal-panel>
+        <p class="tl-note">{tt.text("powder.calibrateHint")}</p>
+        <div class="tl-pw-cardbox">
+          <div class="tl-pw-card" data-pw-card>
+            <span class="tl-pw-card__chip" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="tl-pw-calrow">
+          <button class="tl-btn tl-btn--quiet" type="button" aria-label="-2 px" data-pw-cal-step="-2">−</button>
+          <input class="tl-range" type="range" min="120" max="460" step="1" value="204" aria-label={tt.text("powder.calibrate")} data-pw-calibrate />
+          <button class="tl-btn tl-btn--quiet" type="button" aria-label="+2 px" data-pw-cal-step="2">+</button>
+        </div>
+        <p class="tl-note" data-pw-calibrated hidden>{tt.text("powder.calibrated")}</p>
+      </div>
     </div>
-    <label class="tl-field">
-      <span>{tt.text("powder.amountMg")}: <output data-pw-amount-out>100</output> mg</span>
-      <input class="tl-range" type="range" min="10" max="300" step="10" value="100" data-pw-amount />
-    </label>
-    <div class="tl-pw-discs" data-pw-discs>
-      {
-        densities.map(([name, density]) => (
-          <figure>
-            <div class="tl-pw-disc" data-pw-disc data-density={density}></div>
-            <figcaption>
-              {tt.text(`powder.${name}`)}
-              <span>{density} g/cm³</span>
-            </figcaption>
-          </figure>
-        ))
-      }
+    <div class="tl-tile tl-tile--tint">
+      <label class="tl-field">
+        <span>{tt.text("powder.amountLabel", { mg: "{mg}" }).split("{mg}")[0]}<output data-pw-amount-out>100</output> mg</span>
+        <input class="tl-range" type="range" min="10" max="300" step="10" value="100" data-pw-amount />
+      </label>
+      <div class="tl-pw-discs" data-pw-discs>
+        {
+          densities.map(([name, density]) => (
+            <figure>
+              <div class="tl-pw-disc" role="img" data-pw-disc data-name={tt.text(`powder.${name}`)} data-density={density}></div>
+              <figcaption>
+                {tt.text(`powder.${name}`)}
+                <span data-pw-disc-meta data-density={density}>{density} g/cm³</span>
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+      <p class="tl-note" data-pw-each data-template={tt.text("powder.sizeEach", { mg: "{mg}", height: powder.discHeightMm })}></p>
     </div>
-    <p class="tl-note" data-pw-each data-template={tt.text("powder.sizeEach", { mg: "{mg}", height: powder.discHeightMm })}></p>
     <p class="tl-warn">{tt.text("powder.sizeConclusion")}</p>
-  </section>
+  </ToolCard>
 </div>
 
 <script>

@@ -1,5 +1,6 @@
 ---
 import { Icon } from "@twodft/astro-icon/components";
+import ToolCard from "./ToolCard.astro";
 import { toolConstants } from "../../data/tool-constants";
 import type { Locale } from "../../i18n/locales";
 import { baselineDays } from "../../lib/tools/tolerance";
@@ -27,109 +28,143 @@ const baseline = Math.round(baselineDays(c));
     mushroomPsilocybinMgPerG: { low: c.mushroomPsilocybinMgPerG.low, high: c.mushroomPsilocybinMgPerG.high },
   })}
 >
-  <form class="tl-card" data-tol-form>
-    <div class="tl-stack">
-      <h2>{tt.text("tolerance.lastTitle")}</h2>
-      <div class="tl-grid2">
-        <label class="tl-field">
-          <span>{tt.text("tolerance.substance")}</span>
-          <select class="tl-input" name="lastKind">
-            {kinds.map((kind) => <option value={kind}>{tt.text(`tolerance.substances.${kind}`)}</option>)}
-          </select>
-        </label>
-        <label class="tl-field">
-          <span>{tt.text("tolerance.amount")}</span>
-          <span class="tl-unit">
-            <input class="tl-input" type="number" name="lastAmount" min="0" step="any" inputmode="decimal" />
-            <span data-tol-unit="last">µg</span>
-          </span>
-        </label>
-        <label class="tl-field">
-          <span>{tt.text("tolerance.daysAgo")}</span>
-          <input class="tl-input" type="number" name="days" min="0" max="60" step="1" inputmode="numeric" />
-        </label>
+  <div class="tl-deck">
+    <ToolCard
+      as="form"
+      kicker={tt.text("hub.names.tolerance")}
+      title={`${tt.text("tolerance.lastTitle")} · ${tt.text("tolerance.nextTitle")}`}
+      icon="hourglass-medium-fill"
+      meta={tt.text("shell.communityEstimate")}
+      data-tol-form
+    >
+      <fieldset class="tl-fieldset tl-tile">
+        <legend class="tl-title">{tt.text("tolerance.lastTitle")}</legend>
+        <div class="tl-grid2">
+          <label class="tl-field">
+            <span>{tt.text("tolerance.substance")}</span>
+            <select class="tl-input" name="lastKind">
+              {kinds.map((kind) => <option value={kind}>{tt.text(`tolerance.substances.${kind}`)}</option>)}
+            </select>
+          </label>
+          <label class="tl-field">
+            <span>{tt.text("tolerance.amount")}</span>
+            <span class="tl-unit">
+              <input class="tl-input" type="number" name="lastAmount" min="0" max="100000" step="any" inputmode="decimal" placeholder="100" />
+              <span data-tol-unit="last">µg</span>
+            </span>
+          </label>
+          <label class="tl-field">
+            <span>{tt.text("tolerance.daysAgo")}</span>
+            <input class="tl-input" type="number" name="days" min="0" max="60" step="1" inputmode="numeric" placeholder="3" />
+          </label>
+        </div>
+        <div class="tl-row">
+          {[1, 3, 7, 12].map((preset) => (
+            <button class="tl-pill tl-pill--preset" type="button" data-tol-day-preset={preset}>
+              {preset === 1 ? tt.text("shell.day") : tt.text("shell.days", { count: preset })}
+            </button>
+          ))}
+          <button class="tl-btn tl-btn--quiet" type="button" data-tol-log hidden>
+            <Icon name="ph:notebook-fill" aria-hidden="true" />{tt.text("tolerance.fromLog")}
+          </button>
+        </div>
+      </fieldset>
+      <fieldset class="tl-fieldset tl-tile">
+        <legend class="tl-title">{tt.text("tolerance.nextTitle")}</legend>
+        <div class="tl-grid2">
+          <label class="tl-field">
+            <span>{tt.text("tolerance.substance")}</span>
+            <select class="tl-input" name="nextKind">
+              {kinds.map((kind) => <option value={kind}>{tt.text(`tolerance.substances.${kind}`)}</option>)}
+            </select>
+          </label>
+          <label class="tl-field">
+            <span>{tt.text("tolerance.amount")}</span>
+            <span class="tl-unit">
+              <input class="tl-input" type="number" name="nextAmount" min="0" max="100000" step="any" inputmode="decimal" placeholder="100" />
+              <span data-tol-unit="next">µg</span>
+            </span>
+          </label>
+        </div>
+        <div class="tl-row">
+          <button class="tl-btn tl-btn--quiet" type="button" data-tol-same>{tt.text("tolerance.sameDose")}</button>
+        </div>
+      </fieldset>
+      <p class="tl-note" data-tol-invalid>{tt.text("tolerance.invalid")}</p>
+    </ToolCard>
+
+    <ToolCard
+      kicker={tt.text("shell.communityEstimate")}
+      title={tt.text("tolerance.baselineTitle")}
+      icon="chart-line-down-bold"
+      meta="Holze (2022)"
+      tint
+      data-tol-result
+      hidden
+    >
+      <div class="tl-tile tl-tile--tint">
+        <div class="tl-stat" aria-live="polite" aria-atomic="true">
+          <span class="tl-stat__label">{tt.text("tolerance.baselineTitle")}</span>
+          <span class="tl-stat__value" data-tol-baseline></span>
+        </div>
+        <div class="tl-stat">
+          <span class="tl-stat__label">{tt.text("tolerance.feelsTitle")}</span>
+          <span class="tl-stat__value tl-stat__value--small" data-tol-feels></span>
+        </div>
       </div>
-      <div class="tl-row">
-        <button class="tl-btn tl-btn--quiet" type="button" data-tol-log hidden>
-          <Icon name="ph:notebook-fill" aria-hidden="true" />{tt.text("tolerance.fromLog")}
-        </button>
+
+      <figure class="tl-tol-chart tl-tile">
+        <svg
+          viewBox="0 0 320 124"
+          role="img"
+          aria-label={tt.text("tolerance.chartLabel")}
+          data-chart-label={tt.text("tolerance.chartLabel")}
+          data-tol-chart
+        >
+          <path class="tl-tol-chart__area" data-tol-area></path>
+          <path class="tl-tol-chart__line" data-tol-line></path>
+          <g class="tl-tol-chart__marker" data-tol-marker>
+            <line class="tl-tol-chart__now" x1="0" x2="0" y1="14" y2="100"></line>
+            <text class="tl-tol-chart__today" x="0" y="10">{tt.text("tolerance.chartToday")}</text>
+            <circle class="tl-tol-chart__dot" cx="0" cy="0" r="5" data-tol-dot></circle>
+          </g>
+          <g class="tl-tol-chart__axis" data-tol-axis></g>
+        </svg>
+        <figcaption class="tl-note">{tt.text("tolerance.chartDays")}</figcaption>
+      </figure>
+
+      <div class="tl-tile">
+        <h3 class="tl-title">{tt.text("tolerance.neededTitle")}</h3>
+        <p data-tol-needed></p>
       </div>
-    </div>
-    <div class="tl-stack">
-      <h2>{tt.text("tolerance.nextTitle")}</h2>
-      <div class="tl-grid2">
-        <label class="tl-field">
-          <span>{tt.text("tolerance.substance")}</span>
-          <select class="tl-input" name="nextKind">
-            {kinds.map((kind) => <option value={kind}>{tt.text(`tolerance.substances.${kind}`)}</option>)}
-          </select>
-        </label>
-        <label class="tl-field">
-          <span>{tt.text("tolerance.amount")}</span>
-          <span class="tl-unit">
-            <input class="tl-input" type="number" name="nextAmount" min="0" step="any" inputmode="decimal" />
-            <span data-tol-unit="next">µg</span>
-          </span>
-        </label>
-      </div>
-    </div>
-  </form>
+      <p class="tl-note" data-tol-same-day hidden>{tt.text("tolerance.sameDayNote")}</p>
+      <p class="tl-note" data-tol-cross hidden></p>
+      <p class="tl-note" data-tol-mushroom hidden>
+        {tt.text("tolerance.mushroomNote", { low: c.mushroomPsilocybinMgPerG.low, high: c.mushroomPsilocybinMgPerG.high })}
+      </p>
+      <p class="tl-note">{tt.text("tolerance.baselineNote", { days: baseline })}</p>
+    </ToolCard>
 
-  <p class="tl-note" data-tol-invalid>{tt.text("tolerance.invalid")}</p>
+    <ToolCard kicker={tt.text("hub.names.tolerance")} title={tt.text("tolerance.studiesTitle")} icon="flask-fill" meta="Isbell · Buchborn">
+      <ul class="tl-bullets">
+        {
+          tt.list("tolerance.studies").map((line) => (
+            <li>
+              {line
+                .replace("{largely}", String(c.studies.largelyGoneDays))
+                .replace("{low}", String(c.studies.goneDays.low))
+                .replace("{high}", String(c.studies.goneDays.high))}
+            </li>
+          ))
+        }
+      </ul>
+      <p class="tl-note">{tt.text("tolerance.studiesNote")}</p>
+    </ToolCard>
 
-  <section class="tl-card tl-card--tint" data-tol-result hidden aria-live="polite">
-    <div class="tl-stat">
-      <span class="tl-stat__label">{tt.text("tolerance.baselineTitle")}</span>
-      <span class="tl-stat__value" data-tol-baseline></span>
-    </div>
-    <div class="tl-stat">
-      <span class="tl-stat__label">{tt.text("tolerance.feelsTitle")}</span>
-      <span class="tl-stat__value tl-stat__value--small" data-tol-feels></span>
-    </div>
-
-    <figure class="tl-tol-chart">
-      <svg viewBox="0 0 320 120" role="img" aria-label={tt.text("tolerance.chartLabel")} data-tol-chart>
-        <path class="tl-tol-chart__area" data-tol-area></path>
-        <path class="tl-tol-chart__line" data-tol-line></path>
-        <line class="tl-tol-chart__now" y1="6" y2="100" data-tol-now></line>
-        <circle class="tl-tol-chart__dot" r="5" data-tol-dot></circle>
-        <g class="tl-tol-chart__axis" data-tol-axis></g>
-      </svg>
-      <figcaption class="tl-note">{tt.text("tolerance.chartDays")}</figcaption>
-    </figure>
-
-    <div class="tl-stack">
-      <h3 class="tl-title">{tt.text("tolerance.neededTitle")}</h3>
-      <p data-tol-needed></p>
-    </div>
-    <p class="tl-note" data-tol-cross hidden></p>
-    <p class="tl-note" data-tol-mushroom hidden>
-      {tt.text("tolerance.mushroomNote", { low: c.mushroomPsilocybinMgPerG.low, high: c.mushroomPsilocybinMgPerG.high })}
-    </p>
-    <p class="tl-note">{tt.text("tolerance.baselineNote", { days: baseline })}</p>
-  </section>
-
-  <section class="tl-card">
-    <h2>{tt.text("tolerance.studiesTitle")}</h2>
-    <ul class="tl-bullets">
-      {
-        tt.list("tolerance.studies").map((line) => (
-          <li>
-            {line
-              .replace("{largely}", String(c.studies.largelyGoneDays))
-              .replace("{low}", String(c.studies.goneDays.low))
-              .replace("{high}", String(c.studies.goneDays.high))}
-          </li>
-        ))
-      }
-    </ul>
-    <p class="tl-note">{tt.text("tolerance.studiesNote")}</p>
-  </section>
-
-  <section class="tl-card">
-    <h2>{tt.text("tolerance.caveatTitle")}</h2>
-    <p>{tt.text("tolerance.caveat")}</p>
-  </section>
+    <ToolCard kicker={tt.text("hub.names.tolerance")} title={tt.text("tolerance.caveatTitle")} icon="info-fill">
+      <p>{tt.text("tolerance.caveat")}</p>
+    </ToolCard>
+  </div>
 </div>
 
 <script>

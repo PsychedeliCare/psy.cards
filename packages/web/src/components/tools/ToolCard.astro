@@ -1,0 +1,79 @@
+---
+/**
+ * Reusable psy.cards A6-inspired card frame for mini-apps: colored top band,
+ * card-stock face, hairline tiles inside, and the psy.cards + source footer.
+ */
+import { Icon } from "@twodft/astro-icon/components";
+
+interface Props {
+  as?: "section" | "article" | "form" | "div";
+  kicker?: string;
+  title?: string;
+  icon?: string;
+  meta?: string;
+  tint?: boolean;
+  wide?: boolean;
+  brand?: boolean;
+  class?: string;
+  [key: string]: unknown;
+}
+
+const {
+  as = "section",
+  kicker,
+  title,
+  icon,
+  meta,
+  tint = false,
+  wide = false,
+  brand = true,
+  class: className,
+  ...rest
+} = Astro.props;
+
+const Tag = as;
+const hasHead = Boolean(kicker || title || icon || Astro.slots.has("title") || Astro.slots.has("head-action"));
+const hasFoot = Boolean(brand || meta);
+---
+
+<Tag class:list={["tl-pcard", { "tl-pcard--tint": tint, "tl-pcard--wide": wide }, className]} {...rest}>
+  {
+    hasHead && (
+      <header class="tl-pcard__head">
+        <div class="tl-pcard__titles">
+          {kicker && <p class="tl-pcard__kicker">{kicker}</p>}
+          {Astro.slots.has("title") ? <slot name="title" /> : title && <h2>{title}</h2>}
+        </div>
+        {Astro.slots.has("head-action") ? (
+          <slot name="head-action" />
+        ) : (
+          icon && (
+            <span class="tl-pcard__icon" aria-hidden="true">
+              <Icon name={`ph:${icon}`} />
+            </span>
+          )
+        )}
+      </header>
+    )
+  }
+
+  <div class="tl-pcard__body">
+    <slot />
+  </div>
+
+  {
+    hasFoot && (
+      <footer class="tl-pcard__foot">
+        {
+          brand && (
+            <span class="tl-pcard__brand">
+              <img src="/favicon.png" alt="" width="14" height="14" />
+              psy.cards
+            </span>
+          )
+        }
+        {meta && <span class="tl-pcard__meta">{meta}</span>}
+      </footer>
+    )
+  }
+</Tag>

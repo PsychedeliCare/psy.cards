@@ -126,6 +126,26 @@
       "title": "TripSit wiki. Scales.",
       "url": "https://wiki.tripsit.me/wiki/Scales",
       "note": "Don't assume accuracy below 50 mg; dose by volume for anything active at lower amounts."
+    },
+    "gotvaldova2021": {
+      "title": "Gotvaldová K et al. (2021). Stability of psilocybin and its four analogs in the biomass of the psychotropic mushroom Psilocybe cubensis. Drug Testing and Analysis 13(2):439–446.",
+      "url": "https://doi.org/10.1002/dta.2950",
+      "note": "Fresh P. cubensis fruiting bodies are about 90% water (~10% dry matter); caps average roughly twice the alkaloid content of stipes."
+    },
+    "hyphae2022": {
+      "title": "Oakland Hyphae & Hyphae Labs (2022). Spring Psilocybin Cup HPLC results.",
+      "url": "https://oaklandhyphae.com/blogs/news/oakland-hyphae-hyphae-labs-present-the-spring-psilocybin-cup-2022-final-results",
+      "note": "Community laboratory HPLC potency comparisons across P. cubensis cultivars (Golden Teacher, Penis Envy, Albino Penis Envy, Enigma)."
+    },
+    "ohenoja1987": {
+      "title": "Ohenoja E et al. (1987). Psilocybin in Finnish Psilocybe semilanceata. Journal of Natural Products 50(4):741–744.",
+      "url": "https://doi.org/10.1021/np50052a030",
+      "note": "Wild P. semilanceata dry-weight psilocybin concentration (mean ~14 mg/g)."
+    },
+    "laussmann2010": {
+      "title": "Laussmann T & Meier-Giebing S (2010). Forensic analysis of hallucinogenic mushrooms and khat (Catha edulis FORSK) using cation-exchange liquid chromatography. Forensic Science International 195(1–3):160–164.",
+      "url": "https://doi.org/10.1016/j.forsciint.2009.12.013",
+      "note": "Forensic LC analysis of Panaeolus cyanescens reporting high psilocybin and psilocin content."
     }
   },
   "pages": {
@@ -164,6 +184,13 @@
       "kostelanska2022",
       "dancesafeScale",
       "tripsitScales"
+    ],
+    "mushrooms": [
+      "gotvaldova2021",
+      "gotvaldova2022",
+      "hyphae2022",
+      "ohenoja1987",
+      "laussmann2010"
     ],
     "market": [],
     "prompts": []
@@ -364,6 +391,125 @@
       "urmc2018",
       "zendo2025",
       "tripsitIrl"
+    ]
+  },
+  "mushrooms": {
+    "dryFraction": {
+      "typical": 0.1,
+      "low": 0.08,
+      "high": 0.12,
+      "source": "gotvaldova2021"
+    },
+    "strains": [
+      {
+        "id": "cubensis",
+        "species": "Psilocybe cubensis",
+        "kind": "cultivar",
+        "multiplier": {
+          "low": 1,
+          "high": 1
+        },
+        "psilocybinMgPerG": {
+          "low": 6,
+          "high": 10
+        },
+        "sources": [
+          "gotvaldova2021",
+          "gotvaldova2022"
+        ]
+      },
+      {
+        "id": "penis-envy",
+        "species": "Psilocybe cubensis",
+        "kind": "cultivar",
+        "multiplier": {
+          "low": 1.5,
+          "high": 2
+        },
+        "psilocybinMgPerG": {
+          "low": 10,
+          "high": 16
+        },
+        "source": "hyphae2022"
+      },
+      {
+        "id": "ape",
+        "species": "Psilocybe cubensis",
+        "kind": "cultivar",
+        "multiplier": {
+          "low": 1.5,
+          "high": 2.5
+        },
+        "psilocybinMgPerG": {
+          "low": 11,
+          "high": 20
+        },
+        "source": "hyphae2022"
+      },
+      {
+        "id": "enigma",
+        "species": "Psilocybe cubensis",
+        "kind": "cultivar",
+        "multiplier": {
+          "low": 1.5,
+          "high": 3
+        },
+        "psilocybinMgPerG": {
+          "low": 10,
+          "high": 25
+        },
+        "highVariance": true,
+        "source": "hyphae2022"
+      },
+      {
+        "id": "semilanceata",
+        "species": "Psilocybe semilanceata",
+        "kind": "species",
+        "multiplier": {
+          "low": 1.4,
+          "high": 2
+        },
+        "psilocybinMgPerG": {
+          "low": 10,
+          "high": 18
+        },
+        "source": "ohenoja1987"
+      },
+      {
+        "id": "cyanescens",
+        "species": "Psilocybe cyanescens",
+        "kind": "species",
+        "multiplier": {
+          "low": 1.5,
+          "high": 2.5
+        },
+        "psilocybinMgPerG": {
+          "low": 12,
+          "high": 22
+        },
+        "source": "gotvaldova2022"
+      },
+      {
+        "id": "panaeolus-cyanescens",
+        "species": "Panaeolus cyanescens",
+        "kind": "species",
+        "multiplier": {
+          "low": 2,
+          "high": 3.5
+        },
+        "psilocybinMgPerG": {
+          "low": 15,
+          "high": 30
+        },
+        "source": "laussmann2010"
+      }
+    ],
+    "sources": [
+      "gotvaldova2021",
+      "gotvaldova2022",
+      "hyphae2022",
+      "ohenoja1987",
+      "laussmann2010"
     ]
   }
 }

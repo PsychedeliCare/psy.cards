@@ -48,14 +48,15 @@
     "navCombos": "Combos",
     "closeCard": "Close card",
     "categoriesAria": "Substance categories",
-    "viewSwitchAria": "Switch between substances, combinations and tools",
+    "viewSwitchAria": "Switch between substances, combinations, tools and guides",
     "viewList": "List",
     "viewWheel": "Wheel",
     "browseSwitchAria": "Switch between wheel and list views",
     "tabUnreviewed": "Unreviewed",
     "unreviewedToggleTitle": "Show or hide substances awaiting peer review",
     "unreviewedToggleAria": "Show unreviewed substances",
-    "navTools": "Tools"
+    "navTools": "Tools",
+    "navGuides": "Guides"
   },
   "footer": {
     "projectBy": "A project by",
@@ -238,7 +239,7 @@
     "chartIssueLink": "psy.cards on GitHub"
   },
   "search": {
-    "placeholder": "Search substances and combinations…",
+    "placeholder": "Search substances, combos and tools…",
     "empty": "No results found.",
     "substance": "Substance",
     "combo": "Combo",
@@ -412,6 +413,26 @@
     },
     "sosOpen": "Emergency view",
     "toleranceOpen": "Tolerance estimate",
+    "powderOpen": "Scale & volume check",
+    "logOpen": "Log intake",
+    "promptsOpen": "Integration cards",
+    "calmOpen": "Calm companion",
+    "buddyOpen": "Buddy card",
+    "mushroomConverterOpen": "Fresh/dried & psilocybin converter",
+    "mushroomPotencyTitle": "Relative potency by strain or species",
+    "mushroomPotencyLead": "Estimated multiplier compared with standard dried P. cubensis (Golden Teacher, B+):",
+    "mushroomPotencyCaveat": "Batch potency varies widely (caps vs. stems, flush, drying). Start lower with strong cultivars or wild species.",
+    "mushroomMultSingle": "{value}×",
+    "mushroomMultRange": "{low}–{high}×",
+    "mushroomStrains": {
+      "cubensis": "Standard P. cubensis (Golden Teacher, B+)",
+      "penis-envy": "Penis Envy (PE)",
+      "ape": "Albino Penis Envy (APE)",
+      "enigma": "Enigma",
+      "semilanceata": "Liberty Caps",
+      "cyanescens": "Wavy Caps",
+      "panaeolus-cyanescens": "Blue Meanies"
+    },
     "cart": "Add to cart",
     "knowdrugs": "On KnowDrugs",
     "knowdrugsNote": "Warnings and drug checking results on knowdrugs.app"
@@ -508,7 +529,7 @@
     "more": "+{count}",
     "water": "Late night. Water and a snack?",
     "dismiss": "Dismiss",
-    "prompt": "Yesterday: {name}. Draw an integration card?",
+    "prompt": "After {name}: draw an integration card?",
     "promptOpen": "Draw a card",
     "comboTitle": "{name} may still be active",
     "comboBody": "Logged {span} ago. Together with {other}:",
@@ -547,7 +568,9 @@
       "mean": "mean",
       "median": "median",
       "typical": "typical",
-      "mode": "most common"
+      "mode": "most common",
+      "range": "range",
+      "max": "upper bound"
     },
     "products": {
       "herbalCannabis": "Herbal cannabis",
@@ -563,6 +586,9 @@
       "lsdUnit": "LSD",
       "ketamine": "Ketamine",
       "mushrooms": "Mushrooms"
-    }
+    },
+    "titleLegal": "Nothing for sale here",
+    "leadLegal": "psy.cards sells nothing. Here is the legal status and harm reduction context where you are.",
+    "moreRows": "+{count} more in Market & law"
   }
 }

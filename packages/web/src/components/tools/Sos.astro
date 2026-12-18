@@ -4,6 +4,7 @@
  * 112 and every instruction; the script only swaps in the local number.
  */
 import { Icon } from "@twodft/astro-icon/components";
+import ToolCard from "./ToolCard.astro";
 import type { Locale } from "../../i18n/locales";
 import { localePath } from "../../i18n/locales";
 import { toolT } from "../../i18n/tools";
@@ -36,7 +37,13 @@ const figures = [
   </a>
 
   <div class="tl-row">
-    <p class="tl-note" data-sos-country data-template={tt.text("sos.numbersFor", { country: "{country}" })}>
+    <p
+      class="tl-note"
+      aria-live="polite"
+      data-sos-country
+      data-template={tt.text("sos.numbersFor", { country: "{country}" })}
+      data-generic={tt.text("sos.numbersGeneric")}
+    >
       {tt.text("sos.numbersGeneric")}
     </p>
     <button class="tl-btn tl-btn--quiet" type="button" popovertarget="country-picker">
@@ -44,66 +51,76 @@ const figures = [
     </button>
   </div>
 
-  <a class="tl-btn tl-btn--block" href="tel:" data-sos-poison hidden>
+  <a class="tl-btn tl-btn--block tl-sos-poison" data-sos-poison hidden>
     <Icon name="ph:first-aid-kit-fill" aria-hidden="true" />
-    <span>{tt.text("sos.poison")}</span>
-    <strong data-sos-poison-label></strong>
+    <span class="tl-sos-poison__body">
+      <span>{tt.text("sos.poison")}</span>
+      <strong data-sos-poison-label></strong>
+    </span>
   </a>
   <p class="tl-note" data-sos-poison-note hidden></p>
 
-  <section class="tl-card tl-card--tint">
-    <h2>{tt.text("sos.whileWaiting")}</h2>
-    <ol class="tl-steps">
-      {tt.list("sos.steps").map((step) => <li>{step}</li>)}
-    </ol>
-  </section>
+  <div class="tl-deck">
+    <ToolCard kicker={tt.text("hub.names.sos")} title={tt.text("sos.whileWaiting")} icon="first-aid-fill" meta="ERC 2025" tint>
+      <ol class="tl-steps">
+        {tt.list("sos.steps").map((step) => <li>{step}</li>)}
+      </ol>
+    </ToolCard>
 
-  <section class="tl-card">
-    <h2>{tt.text("sos.recoveryTitle")}</h2>
-    <p class="tl-note">{tt.text("sos.recoveryLead")}</p>
-    <ol class="tl-recovery">
-      {
-        recovery.map((step, index) => (
-          <li>
-            <svg viewBox="8 8 104 58" aria-hidden="true">
-              <circle cx={index === 3 ? 21 : 22} cy={index === 3 ? 33 : 34} r="7.5" />
-              {figures[index]!.map((d) => <path d={d} />)}
-              {index === 2 && <path class="tl-recovery__arrow" d="M58 46Q66 62 80 56M80 56L73 54M80 56L78 63" />}
-            </svg>
-            <p><b>{index + 1}</b>{step}</p>
-          </li>
-        ))
-      }
-    </ol>
-  </section>
+    <ToolCard kicker={tt.text("hub.names.sos")} title={tt.text("sos.recoveryTitle")} icon="person-simple-bold" meta="ERC 2021">
+      <p class="tl-note">{tt.text("sos.recoveryLead")}</p>
+      <ol class="tl-recovery">
+        {
+          recovery.map((step, index) => (
+            <li>
+              <svg viewBox="8 8 104 58" aria-hidden="true">
+                <circle cx={index === 3 ? 21 : 22} cy={index === 3 ? 33 : 34} r="7.5" />
+                {figures[index]!.map((d) => <path d={d} />)}
+                {index === 2 && <path class="tl-recovery__arrow" d="M58 46Q66 62 80 56M80 56L73 54M80 56L78 63" />}
+              </svg>
+              <p><b aria-hidden="true">{index + 1}</b>{step}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </ToolCard>
 
-  <section class="tl-card">
-    <h2>{tt.text("sos.tellTitle")}</h2>
-    <ul class="tl-bullets">
-      {tt.list("sos.tell").map((item) => <li>{item}</li>)}
-    </ul>
-    <p class="tl-note">{tt.text("sos.tellNote")}</p>
-    <div class="tl-stack" data-sos-log hidden>
-      <h3 class="tl-title">{tt.text("sos.logTitle")}</h3>
-      <ul class="tl-sos-log" data-sos-log-list></ul>
-      <p class="tl-note" data-sos-log-empty hidden>{tt.text("sos.logEmpty")}</p>
-      <p class="tl-note" data-sos-log-locked hidden>
-        {tt.text("sos.logLocked")}
-        <a href={localePath(locale, "/tools/logbook")}>{tt.text("sos.logOpen")}</a>
-      </p>
+    <ToolCard kicker={tt.text("hub.names.sos")} title={tt.text("sos.tellTitle")} icon="clipboard-text-fill" meta="Tox Info 145">
+      <div class="tl-tile">
+        <ul class="tl-bullets">
+          {tt.list("sos.tell").map((item) => <li>{item}</li>)}
+        </ul>
+        <p class="tl-note">{tt.text("sos.tellNote")}</p>
+      </div>
+      <div class="tl-tile" data-sos-log hidden>
+        <h3 class="tl-title">{tt.text("sos.logTitle")}</h3>
+        <ul class="tl-sos-log" data-sos-log-list></ul>
+        <p class="tl-note" data-sos-log-empty hidden>{tt.text("sos.logEmpty")}</p>
+        <p class="tl-note" data-sos-log-locked hidden>
+          {tt.text("sos.logLocked")}
+          <a href={localePath(locale, "/tools/logbook")}>{tt.text("sos.logOpen")}</a>
+        </p>
+      </div>
+    </ToolCard>
+
+    <div class="tl-stack">
+      <ToolCard kicker={tt.text("hub.names.sos")} title={tt.text("sos.policeTitle")} icon="scales-fill" data-sos-police hidden>
+        <p data-sos-police-text></p>
+      </ToolCard>
+
+      <ToolCard kicker={tt.text("hub.names.sos")} title={tt.text("sos.linesTitle")} icon="phone-fill" data-sos-lines hidden>
+        <p class="tl-note">{tt.text("sos.linesNote")}</p>
+        <ul class="tl-sos-lines" data-sos-lines-list></ul>
+      </ToolCard>
+
+      <ToolCard kicker={tt.text("hub.names.calm")} title={tt.text("sos.calmTitle")} icon="wind-bold">
+        <p class="tl-note">{tt.text("sos.calmLead")}</p>
+        <a class="tl-btn" href={localePath(locale, "/tools/calm")}>
+          <Icon name="ph:wind-bold" aria-hidden="true" />{tt.text("sos.calmOpen")}
+        </a>
+      </ToolCard>
     </div>
-  </section>
-
-  <section class="tl-card" data-sos-police hidden>
-    <h2>{tt.text("sos.policeTitle")}</h2>
-    <p data-sos-police-text></p>
-  </section>
-
-  <section class="tl-card" data-sos-lines hidden>
-    <h2>{tt.text("sos.linesTitle")}</h2>
-    <p class="tl-note">{tt.text("sos.linesNote")}</p>
-    <ul class="tl-sos-lines" data-sos-lines-list></ul>
-  </section>
+  </div>
 </div>
 
 <script>

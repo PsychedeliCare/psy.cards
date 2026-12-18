@@ -10,6 +10,28 @@ export type ToolSource = { title: string; url?: string; note?: string };
 
 type Coin = { id: string; currency: "CHF" | "EUR"; label: string; massG: number; source: string };
 
+export type DryFraction = { typical: number; low: number; high: number; source: string };
+
+export type MushroomStrainId =
+  | "cubensis"
+  | "penis-envy"
+  | "ape"
+  | "enigma"
+  | "semilanceata"
+  | "cyanescens"
+  | "panaeolus-cyanescens";
+
+export type MushroomStrain = {
+  id: MushroomStrainId;
+  species: string;
+  kind: "cultivar" | "species";
+  multiplier: { low: number; high: number };
+  psilocybinMgPerG: { low: number; high: number };
+  highVariance?: boolean;
+  source?: string;
+  sources?: string[];
+};
+
 export type ToolConstants = {
   asOf: string;
   sources: Record<string, ToolSource>;
@@ -38,6 +60,11 @@ export type ToolConstants = {
   };
   calm: {
     breathing: { inhaleSeconds: number; exhaleSeconds: number; minutes: number; source: string };
+    sources: string[];
+  };
+  mushrooms: {
+    dryFraction: DryFraction;
+    strains: MushroomStrain[];
     sources: string[];
   };
 };

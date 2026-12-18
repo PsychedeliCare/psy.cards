@@ -81,7 +81,7 @@ export type ToleranceEstimate = {
 
 export function estimateTolerance(input: ToleranceInput, c: ToleranceConstants): ToleranceEstimate | undefined {
   const { last, planned, days } = input;
-  const valid = (value: number) => Number.isFinite(value) && value > 0;
+  const valid = (value: number) => Number.isFinite(value) && value > 0 && value <= 100_000;
   if (!valid(last.amount) || !valid(planned.amount) || !Number.isFinite(days) || days < 0) return undefined;
 
   const factor = toleranceFactor(days, c);
@@ -93,6 +93,8 @@ export function estimateTolerance(input: ToleranceInput, c: ToleranceConstants):
         return fromLsd(planned.kind, { low: lsd.low * factor, high: lsd.high * factor }, c);
       })()
     : { low: last.amount * factor, high: last.amount * factor };
+
+  if (!Number.isFinite(extra.low) || !Number.isFinite(extra.high)) return undefined;
 
   return {
     factor,

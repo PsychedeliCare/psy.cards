@@ -14,6 +14,7 @@ export type ToolId =
   | "buddy"
   | "tolerance"
   | "powder"
+  | "mushrooms"
   | "market"
   | "prompts";
 
@@ -35,6 +36,7 @@ export const tools: Tool[] = [
   { id: "buddy", slug: "buddy", icon: "qr-code-bold", hue: "group-empathogen", unreviewed: false },
   { id: "tolerance", slug: "tolerance", icon: "hourglass-medium-fill", hue: "group-psychedelic", unreviewed: true },
   { id: "powder", slug: "powder", icon: "scales-fill", hue: "group-stimulant", unreviewed: true },
+  { id: "mushrooms", slug: "mushrooms", icon: "plant-fill", hue: "group-psychedelic", unreviewed: true },
   { id: "market", slug: "market", icon: "shopping-cart-simple-fill", hue: "group-cannabinoid", unreviewed: false },
   { id: "prompts", slug: "prompts", icon: "cards-three-fill", hue: "group-opioid", unreviewed: false },
 ];

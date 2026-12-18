@@ -4,6 +4,7 @@
  * page, so they can be read with scripts off; the script deals one at a time.
  */
 import { Icon } from "@twodft/astro-icon/components";
+import ToolCard from "./ToolCard.astro";
 import type { Locale } from "../../i18n/locales";
 import { localePath } from "../../i18n/locales";
 import { toolT } from "../../i18n/tools";
@@ -17,8 +18,8 @@ const tt = toolT(locale);
 const decks = ["before", "dayAfter", "weekOn"] as const;
 ---
 
-<div class="tl-stack" data-prompts data-tabs-scope>
-  <div class="tl-seg" role="tablist" data-tabs>
+<div class="tl-deck--solo" data-prompts data-tabs-scope>
+  <div class="tl-seg" role="tablist" aria-label={tt.text("hub.names.prompts")} data-tabs>
     {
       decks.map((deck, index) => (
         <button type="button" role="tab" data-tab={deck} aria-selected={index === 1 ? "true" : "false"}>
@@ -32,12 +33,29 @@ const decks = ["before", "dayAfter", "weekOn"] as const;
     decks.map((deck, index) => (
       <section class="tl-stack" data-panel={deck} role="tabpanel" hidden={index !== 1}>
         <div class="tl-prompt" data-prompt-stage hidden>
-          <div class="tl-prompt__card" data-prompt-card tabindex="0" role="group" aria-roledescription="card" aria-live="polite">
+          <div
+            class="tl-prompt__card"
+            data-prompt-card
+            tabindex="0"
+            role="group"
+            aria-roledescription={tt.text("prompts.cardRole")}
+            aria-live="polite"
+            aria-atomic="true"
+          >
             <span class="tl-prompt__deck">{tt.text(`prompts.decks.${deck}`)}</span>
             <p class="tl-prompt__text" data-prompt-text></p>
-            <span class="tl-prompt__count" data-prompt-count></span>
+            <div class="tl-prompt__foot">
+              <span class="tl-pcard__brand">
+                <img src="/favicon.png" alt="" width="14" height="14" />
+                psy.cards
+              </span>
+              <span class="tl-prompt__count" data-prompt-count></span>
+            </div>
           </div>
-          <div class="tl-row tl-row--end">
+          <div class="tl-row tl-row--between">
+            <button class="tl-btn tl-btn--quiet" type="button" data-prompt-prev>
+              <Icon name="ph:arrow-left-bold" aria-hidden="true" />{tt.text("prompts.previous")}
+            </button>
             <button class="tl-btn tl-btn--primary" type="button" data-prompt-next>
               <Icon name="ph:cards-three-fill" aria-hidden="true" />{tt.text("prompts.another")}
             </button>
@@ -50,10 +68,13 @@ const decks = ["before", "dayAfter", "weekOn"] as const;
     ))
   }
 
-  <form class="tl-card" data-prompt-note hidden>
+  <ToolCard as="form" kicker={tt.text("hub.names.prompts")} title={tt.text("prompts.write")} icon="notebook-fill" data-prompt-note hidden>
+    <div class="tl-prompt__answering" data-prompt-answering hidden>
+      <p class="tl-note" data-prompt-answering-text></p>
+      <button type="button" class="tl-btn tl-btn--quiet" data-prompt-rebind hidden>{tt.text("prompts.switchPrompt")}</button>
+    </div>
     <label class="tl-field">
-      <span>{tt.text("prompts.write")}</span>
-      <textarea class="tl-input" name="text" rows="4" maxlength="2000" placeholder={tt.text("prompts.notePlaceholder")}></textarea>
+      <textarea class="tl-input" name="text" rows="4" maxlength="4000" placeholder={tt.text("prompts.notePlaceholder")} aria-label={tt.text("prompts.write")}></textarea>
     </label>
     <div class="tl-row tl-row--end">
       <a class="tl-btn tl-btn--quiet" href={localePath(locale, "/tools/logbook")} data-prompt-open hidden>
@@ -61,7 +82,7 @@ const decks = ["before", "dayAfter", "weekOn"] as const;
       </a>
       <button class="tl-btn" type="submit" disabled>{tt.text("prompts.saveNote")}</button>
     </div>
-  </form>
+  </ToolCard>
 </div>
 
 <script>

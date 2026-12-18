@@ -48,14 +48,15 @@
     "navCombos": "Combos",
     "closeCard": "Karte schließen",
     "categoriesAria": "Substanzkategorien",
-    "viewSwitchAria": "Zwischen Substanzen, Kombinationen und Tools wechseln",
+    "viewSwitchAria": "Zwischen Substanzen, Kombinationen, Tools und Guides wechseln",
     "viewList": "Liste",
     "viewWheel": "Rad",
     "browseSwitchAria": "Zwischen Rad- und Listenansicht wechseln",
     "tabUnreviewed": "Ungeprüft",
     "unreviewedToggleTitle": "Substanzen ein- oder ausblenden, die noch auf fachliche Prüfung warten",
     "unreviewedToggleAria": "Ungeprüfte Substanzen anzeigen",
-    "navTools": "Tools"
+    "navTools": "Tools",
+    "navGuides": "Guides"
   },
   "footer": {
     "projectBy": "Ein Projekt von",
@@ -238,7 +239,7 @@
     "chartIssueLink": "psy.cards auf GitHub"
   },
   "search": {
-    "placeholder": "Substanzen und Kombinationen suchen…",
+    "placeholder": "Substanzen, Kombis und Tools suchen…",
     "empty": "Keine Ergebnisse gefunden.",
     "substance": "Substanz",
     "combo": "Kombi",
@@ -412,6 +413,26 @@
     },
     "sosOpen": "Notfallansicht",
     "toleranceOpen": "Toleranz schätzen",
+    "powderOpen": "Waage & Volumendosierung",
+    "logOpen": "Einnahme notieren",
+    "promptsOpen": "Integrationskarten",
+    "calmOpen": "Ruhe-Begleiter",
+    "buddyOpen": "Buddy-Karte",
+    "mushroomConverterOpen": "Frisch/Trocken- & Psilocybin-Rechner",
+    "mushroomPotencyTitle": "Relative Potenz nach Sorte oder Art",
+    "mushroomPotencyLead": "Geschätzter Faktor gegenüber Standard-P. cubensis trocken (Golden Teacher, B+):",
+    "mushroomPotencyCaveat": "Die Stärke schwankt stark je nach Charge (Hüte/Stiele, Flush, Trocknung). Bei starken Züchtungen oder Wildarten niedriger beginnen.",
+    "mushroomMultSingle": "{value}×",
+    "mushroomMultRange": "{low}–{high}×",
+    "mushroomStrains": {
+      "cubensis": "Standard P. cubensis (Golden Teacher, B+)",
+      "penis-envy": "Penis Envy (PE)",
+      "ape": "Albino Penis Envy (APE)",
+      "enigma": "Enigma",
+      "semilanceata": "Spitzkegeliger Kahlkopf",
+      "cyanescens": "Blauender Kahlkopf",
+      "panaeolus-cyanescens": "Panaeolus cyanescens"
+    },
     "cart": "In den Warenkorb",
     "knowdrugs": "Auf KnowDrugs",
     "knowdrugsNote": "Warnungen und Drug-Checking-Ergebnisse auf knowdrugs.app"
@@ -496,7 +517,7 @@
       "peak": "Peak",
       "comedown": "Abklingen",
       "after": "Nachwirkungen",
-      "done": "vorbei"
+      "done": "Vorbei"
     },
     "eases": "Die Hauptwirkung lässt meist gegen {time} nach.",
     "eased": "Die Hauptwirkung hat inzwischen meist nachgelassen.",
@@ -508,7 +529,7 @@
     "more": "+{count}",
     "water": "Es ist spät. Wasser und ein Snack?",
     "dismiss": "Ausblenden",
-    "prompt": "Gestern: {name}. Eine Integrationskarte ziehen?",
+    "prompt": "Nach {name}: eine Integrationskarte ziehen?",
     "promptOpen": "Karte ziehen",
     "comboTitle": "{name} wirkt vielleicht noch",
     "comboBody": "Vor {span} notiert. Zusammen mit {other}:",
@@ -547,7 +568,9 @@
       "mean": "Mittelwert",
       "median": "Median",
       "typical": "typischer Wert",
-      "mode": "häufigster Wert"
+      "mode": "häufigster Wert",
+      "range": "Spanne",
+      "max": "Obergrenze"
     },
     "products": {
       "herbalCannabis": "Cannabisblüten",
@@ -563,6 +586,9 @@
       "lsdUnit": "LSD",
       "ketamine": "Ketamin",
       "mushrooms": "Pilze"
-    }
+    },
+    "titleLegal": "Hier gibt es nichts zu kaufen",
+    "leadLegal": "psy.cards verkauft nichts. Hier stehen Rechtslage und Risikominimierung für deinen Standort.",
+    "moreRows": "+{count} weitere unter Markt & Recht"
   }
 }

@@ -25,9 +25,9 @@ const tt = toolT(locale);
   headerView="tools"
 >
   <main class="tl-page tl-page--wide" data-tools-hub>
-    <header class="tl-head">
-      <h1 style="grid-column: 1 / -1">{tt.text("hub.title")}</h1>
-      <p class="tl-lead" style="grid-column: 1 / -1">{tt.text("hub.lede")}</p>
+    <header class="tl-head tl-head--plain">
+      <h1>{tt.text("hub.title")}</h1>
+      <p class="tl-lead">{tt.text("hub.lede")}</p>
     </header>
 
     <ul class="tl-hub">
@@ -43,6 +43,13 @@ const tt = toolT(locale);
               {tool.unreviewed && (
                 <span class="review-badge tl-tool__flag">{t(locale, ui, "review.badgeShort")}</span>
               )}
+              <span class="tl-tool__foot">
+                <span>
+                  <img src="/favicon.png" alt="" width="12" height="12" />
+                  {t(locale, ui, "card.brand")}
+                </span>
+                <Icon name="ph:arrow-right-bold" aria-hidden="true" />
+              </span>
             </a>
           </li>
         ))
@@ -50,7 +57,19 @@ const tt = toolT(locale);
     </ul>
 
     <section class="tl-orgs" data-tools-orgs hidden>
-      <h2 class="tl-title">{tt.text("hub.nearYou")}</h2>
+      <div class="tl-orgs__head">
+        <h2
+          class="tl-title"
+          data-tools-orgs-heading
+          data-template={tt.text("hub.nearYouIn", { country: "{country}" })}
+          data-fallback={tt.text("hub.nearYou")}
+        >
+          {tt.text("hub.nearYou")}
+        </h2>
+        <button class="tl-btn tl-btn--quiet" type="button" popovertarget="country-picker">
+          <Icon name="ph:globe-hemisphere-west-bold" aria-hidden="true" />{tt.text("sos.changeCountry")}
+        </button>
+      </div>
       <ul data-tools-orgs-list></ul>
       <p class="tl-note">{tt.text("hub.nearYouNote")}</p>
     </section>

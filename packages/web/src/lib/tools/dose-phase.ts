@@ -63,6 +63,7 @@ export function isInMainEffects(at: number, timing: ToolTiming | undefined, now 
 
 /** Share of the main effects that has passed, 0–1. */
 export function progress(at: number, timing: ToolTiming, now = Date.now()): number {
+  if (!(timing.endMax > 0)) return 1;
   return Math.min(1, Math.max(0, hoursSince(at, now) / timing.endMax));
 }
 

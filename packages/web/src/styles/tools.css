@@ -7,11 +7,25 @@
   --tl-raised: var(--color-ink-3);
   --tl-tint: color-mix(in oklab, var(--hue, var(--color-fg)) 16%, var(--color-ink-2));
   --tl-accent: color-mix(in oklab, var(--hue, var(--color-fg)) 78%, var(--color-fg));
+  --tl-face: color-mix(in oklab, var(--color-ink-2) 95%, var(--hue, #888) 5%);
+  --tl-tile: color-mix(in oklab, var(--color-fg) 5.5%, var(--tl-face));
+  --tl-tile-edge: color-mix(in oklab, var(--color-fg) 10%, transparent);
+  --tl-face-band: linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--hue, #888), black 10%),
+      var(--hue, #888) 40%,
+      color-mix(in oklab, var(--hue, #888), white 18%)
+    )
+    top / 100% 5px no-repeat border-box;
   max-width: 720px;
   margin: 0 auto;
   padding: 14px 14px 0;
   display: grid;
   gap: 14px;
+}
+
+.tl-page--deck {
+  max-width: 920px;
 }
 
 .tl-page--wide {
@@ -67,6 +81,10 @@
   gap: 4px 14px;
 }
 
+.tl-head--plain {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .tl-head__icon {
   grid-row: span 2;
   display: grid;
@@ -105,6 +123,171 @@
 }
 
 /* --- Surfaces ---------------------------------------------------------- */
+
+.tl-deck {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  align-items: start;
+  gap: 16px;
+}
+
+.tl-deck--solo {
+  width: 100%;
+  max-width: 520px;
+  margin-inline: auto;
+  display: grid;
+  gap: 14px;
+}
+
+.tl-pcard {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 18px 16px 12px;
+  overflow: hidden;
+  border: 1px solid color-mix(in oklab, var(--color-fg) 14%, transparent);
+  border-radius: 22px;
+  background:
+    var(--tl-face-band),
+    radial-gradient(95% 42% at 100% 0%, color-mix(in oklab, var(--hue, #888) 12%, transparent), transparent 62%),
+    var(--tl-face);
+  box-shadow:
+    0 1px 0 color-mix(in oklab, var(--color-fg) 6%, transparent) inset,
+    0 16px 36px -22px rgb(0 0 0 / 0.72);
+}
+
+.tl-pcard--tint {
+  border-color: color-mix(in oklab, var(--hue, #888) 38%, transparent);
+  background:
+    var(--tl-face-band),
+    radial-gradient(110% 60% at 100% 0%, color-mix(in oklab, var(--hue, #888) 20%, transparent), transparent 64%),
+    color-mix(in oklab, var(--hue, var(--color-fg)) 10%, var(--tl-face));
+}
+
+.tl-pcard--wide {
+  grid-column: 1 / -1;
+}
+
+html[data-color-scheme="light"] .tl-pcard {
+  border-color: color-mix(in oklab, var(--color-fg) 12%, transparent);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.7) inset,
+    0 16px 32px -22px rgb(0 0 0 / 0.22);
+}
+
+.tl-pcard__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid color-mix(in oklab, var(--color-fg) 9%, transparent);
+}
+
+.tl-pcard__titles {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.tl-pcard__kicker {
+  margin: 0;
+  color: var(--tl-accent);
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.tl-pcard__head h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 850;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.tl-pcard__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid color-mix(in oklab, var(--hue, var(--color-fg)) 32%, transparent);
+  border-radius: 10px;
+  background: color-mix(in oklab, var(--hue, var(--color-fg)) 18%, var(--tl-face));
+  color: var(--tl-accent);
+}
+
+.tl-pcard__icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.tl-pcard__body {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.tl-pcard__body > p {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.tl-pcard__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid color-mix(in oklab, var(--color-fg) 9%, transparent);
+  color: var(--color-fg-mute);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.tl-pcard__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 800;
+  color: color-mix(in oklab, var(--color-fg) 78%, transparent);
+}
+
+.tl-pcard__brand img {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+}
+
+.tl-pcard__meta {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.tl-tile {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px 13px;
+  border: 1px solid var(--tl-tile-edge);
+  border-radius: 14px;
+  background: var(--tl-tile);
+}
+
+.tl-tile--tint {
+  border-color: color-mix(in oklab, var(--hue, var(--color-fg)) 36%, transparent);
+  background: color-mix(in oklab, var(--hue, var(--color-fg)) 13%, var(--tl-face));
+}
+
+.tl-tile p {
+  margin: 0;
+  line-height: 1.45;
+}
 
 .tl-card {
   display: grid;
@@ -166,6 +349,89 @@
   justify-content: flex-end;
 }
 
+.tl-row--between {
+  justify-content: space-between;
+}
+
+.tl-sr-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.tl-btn--file:has(.tl-sr-input:focus-visible) {
+  outline: 2px solid var(--color-safe);
+  outline-offset: 2px;
+}
+
+.tl-password {
+  position: relative;
+  display: grid;
+}
+
+.tl-password .tl-input {
+  padding-right: 44px;
+}
+
+.tl-password__toggle {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--color-fg-mute);
+  cursor: pointer;
+}
+
+.tl-password__toggle:hover,
+.tl-password__toggle:focus-visible {
+  color: var(--color-fg);
+}
+
+.tl-password__toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+.tl-pill--preset {
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.tl-pill--preset.is-active {
+  border-color: var(--hue);
+  background: color-mix(in oklab, var(--hue) 22%, var(--color-ink-2));
+}
+
+.tl-fieldset {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.tl-fieldset + .tl-fieldset {
+  padding-top: 12px;
+  border-top: 1px solid var(--tl-line);
+}
+
+.tl-fieldset legend {
+  padding: 0;
+  margin-bottom: 6px;
+}
+
 .tl-grid2 {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -220,6 +486,18 @@
   border-color: transparent;
   background: var(--hue);
   color: var(--hue-ink, #0b0b0c);
+}
+
+.tl-btn--primary:hover {
+  border-color: transparent;
+  filter: brightness(1.06);
+}
+
+.tl-btn:focus-visible,
+.tl-pill:focus-visible,
+.tl-entry:focus-visible {
+  outline: 2px solid var(--color-safe);
+  outline-offset: 2px;
 }
 
 .tl-btn--danger {
@@ -312,6 +590,18 @@ textarea.tl-input {
   font-weight: 750;
   white-space: nowrap;
   cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.tl-seg button:hover {
+  color: var(--color-fg);
+}
+
+.tl-seg button:focus-visible {
+  outline: 2px solid var(--color-safe);
+  outline-offset: -2px;
 }
 
 .tl-seg button[aria-selected="true"] {
@@ -321,6 +611,7 @@ textarea.tl-input {
 
 .tl-range {
   width: 100%;
+  min-height: 44px;
   accent-color: var(--hue);
 }
 
@@ -389,6 +680,11 @@ textarea.tl-input {
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+.tl-stat__label--unit {
+  text-transform: none;
+  letter-spacing: 0.02em;
 }
 
 .tl-chip {
@@ -462,6 +758,25 @@ textarea.tl-input {
   background: rgb(0 0 0 / 0.66);
 }
 
+.tl-dialog[open] {
+  animation: tl-dialog-in 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes tl-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+html[data-color-scheme="light"] .tl-dialog {
+  box-shadow: 0 24px 60px -18px rgb(0 0 0 / 0.22);
+}
+
+html[data-color-scheme="light"] .tl-dialog::backdrop {
+  background: rgb(0 0 0 / 0.42);
+}
+
 .tl-dialog form,
 .tl-dialog > div {
   display: grid;
@@ -483,38 +798,65 @@ textarea.tl-input {
   margin: 0;
   padding: 0;
   list-style: none;
-  perspective: 1200px;
 }
 
 .tl-tool {
   position: relative;
   display: grid;
-  grid-template-rows: auto auto 1fr;
+  grid-template-rows: auto auto 1fr auto;
   gap: 8px;
   height: 100%;
-  min-height: 168px;
-  padding: 16px;
+  min-height: 196px;
+  padding: 18px 16px 12px;
   overflow: hidden;
   border: 1px solid color-mix(in oklab, var(--hue) 30%, transparent);
-  border-radius: 20px;
+  border-radius: 22px;
   background:
-    radial-gradient(120% 90% at 100% 0%, color-mix(in oklab, var(--hue) 26%, transparent), transparent 62%),
+    linear-gradient(
+        90deg,
+        color-mix(in oklab, var(--hue, #888), black 10%),
+        var(--hue, #888) 40%,
+        color-mix(in oklab, var(--hue, #888), white 18%)
+      )
+      top / 100% 4px no-repeat border-box,
+    radial-gradient(110% 90% at var(--tl-sx, 100%) var(--tl-sy, 0%), color-mix(in oklab, var(--hue) 26%, transparent), transparent 62%),
     var(--color-ink-2);
   color: var(--color-fg);
   text-decoration: none;
-  transform: rotateX(var(--tl-rx, 0deg)) rotateY(var(--tl-ry, 0deg)) translateZ(0);
+  box-shadow:
+    0 2px 0 color-mix(in oklab, var(--hue) 22%, var(--color-ink)),
+    0 12px 24px -18px rgb(0 0 0 / 0.65);
+  transform: perspective(900px) rotateX(var(--tl-rx, 0deg)) rotateY(var(--tl-ry, 0deg)) translateZ(0);
   transition:
-    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
     border-color 180ms ease,
     box-shadow 180ms ease;
   animation: tl-deal 420ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
   animation-delay: calc(var(--tl-index, 0) * 45ms);
 }
 
+html[data-color-scheme="light"] .tl-tool {
+  box-shadow:
+    0 2px 0 color-mix(in oklab, var(--hue) 18%, var(--color-ink)),
+    0 12px 24px -18px rgb(0 0 0 / 0.18);
+}
+
+.tl-tool[data-tilting] {
+  transition:
+    transform 60ms ease-out,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
 .tl-tool:hover,
 .tl-tool:focus-visible {
   border-color: color-mix(in oklab, var(--hue) 70%, transparent);
   box-shadow: 0 22px 40px -26px var(--hue);
+}
+
+.tl-tool:focus-visible {
+  outline: 2px solid var(--hue);
+  outline-offset: 2px;
 }
 
 .tl-tool__icon {
@@ -549,8 +891,44 @@ textarea.tl-input {
 
 .tl-tool__flag {
   position: absolute;
-  top: 12px;
+  top: 14px;
   right: 12px;
+}
+
+.tl-tool__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 9px;
+  border-top: 1px solid color-mix(in oklab, var(--color-fg) 9%, transparent);
+  color: var(--color-fg-mute);
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.tl-tool__foot span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tl-tool__foot img {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+}
+
+.tl-tool__foot svg {
+  width: 14px;
+  height: 14px;
+  color: var(--tl-accent);
+  transition: transform 160ms ease;
+}
+
+.tl-tool:hover .tl-tool__foot svg,
+.tl-tool:focus-visible .tl-tool__foot svg {
+  transform: translateX(2px);
 }
 
 @keyframes tl-deal {
@@ -563,6 +941,22 @@ textarea.tl-input {
 .tl-orgs {
   display: grid;
   gap: 10px;
+  animation: tl-orgs-in 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tl-orgs__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+}
+
+@keyframes tl-orgs-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
 }
 
 .tl-orgs ul {
@@ -602,7 +996,22 @@ textarea.tl-input {
 
 /* Dark artwork on a transparent ground would vanish on the dark page. */
 .tl-orgs img[data-tone="dark"] {
-  filter: grayscale(1) invert(1) brightness(1.5) contrast(0.9);
+  filter: grayscale(1) invert(1) brightness(1.15) contrast(1.1);
+  mix-blend-mode: screen;
+}
+
+html[data-color-scheme="light"] .tl-orgs img {
+  filter: grayscale(1) contrast(1.05);
+}
+
+html[data-color-scheme="light"] .tl-orgs img[data-tone="dark"] {
+  filter: grayscale(1) contrast(1.05);
+  mix-blend-mode: multiply;
+}
+
+html[data-color-scheme="light"] .tl-orgs img[data-tone="light"] {
+  filter: grayscale(1) invert(1) contrast(1.05);
+  mix-blend-mode: multiply;
 }
 
 .tl-orgs a:hover img,
@@ -611,7 +1020,9 @@ textarea.tl-input {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tl-tool {
+  .tl-tool,
+  .tl-orgs,
+  .tl-dialog[open] {
     animation: none;
     transform: none;
     transition: none;
@@ -702,6 +1113,13 @@ textarea.tl-input {
   font-size: 13px;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.tl-entry__edit {
+  color: var(--color-fg-mute);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
 }
 
 .tl-last li {
@@ -802,14 +1220,22 @@ textarea.tl-input {
 
 @keyframes tl-ring {
   0% {
-    opacity: 0.7;
-    transform: scale(1);
+    opacity: 0.75;
+    inset: -1px;
   }
   70%,
   100% {
     opacity: 0;
-    transform: scale(1.045, 1.22);
+    inset: -10px;
   }
+}
+
+.tl-sos-poison__body {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 8px;
+  text-align: center;
 }
 
 .tl-recovery {
@@ -967,6 +1393,15 @@ textarea.tl-input {
   overflow-wrap: anywhere;
 }
 
+[data-buddy-result] {
+  animation: tl-orgs-in 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 180ms ease;
+}
+
+[data-buddy-result][data-stale="true"] {
+  opacity: 0.72;
+}
+
 .tl-buddy-qr {
   justify-self: center;
   width: min(100%, 300px);
@@ -1002,23 +1437,42 @@ textarea.tl-input {
 }
 
 .tl-calm__ring,
-.tl-calm__orb {
+.tl-calm__orb,
+.tl-calm__arc {
   position: absolute;
   inset: 0;
   border-radius: 50%;
 }
 
+.tl-calm__arc {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  fill: none;
+}
+
+.tl-calm__arc-track {
+  stroke: color-mix(in oklab, var(--hue) 22%, transparent);
+  stroke-width: 2;
+}
+
+.tl-calm__arc-fill {
+  stroke: var(--hue);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
 .tl-calm__ring {
-  border: 1px solid color-mix(in oklab, var(--hue) 40%, transparent);
+  border: 1px solid color-mix(in oklab, var(--hue) 34%, transparent);
 }
 
 .tl-calm__orb {
   background: radial-gradient(
     circle at 38% 32%,
-    color-mix(in oklab, var(--hue) 70%, white 10%),
-    color-mix(in oklab, var(--hue) 60%, var(--color-ink)) 72%
+    color-mix(in oklab, var(--hue) 62%, var(--color-ink) 12%),
+    color-mix(in oklab, var(--hue) 52%, var(--color-ink)) 72%
   );
-  opacity: 0.72;
+  opacity: 0.78;
   transform: scale(0.52);
   transition: transform 0.6s cubic-bezier(0.45, 0, 0.55, 1);
 }
@@ -1037,7 +1491,7 @@ textarea.tl-input {
   font-size: 40px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
-  opacity: 0.9;
+  text-shadow: 0 2px 12px rgb(0 0 0 / 0.55);
 }
 
 .tl-calm__cue {
@@ -1062,6 +1516,12 @@ textarea.tl-input {
   line-height: 1.4;
 }
 
+.tl-calm__ground-stage.is-active {
+  display: grid;
+  align-items: center;
+  min-height: 112px;
+}
+
 .tl-calm__ground {
   display: grid;
   gap: 6px;
@@ -1082,6 +1542,7 @@ textarea.tl-input {
   font-size: 22px;
   font-weight: 800;
   text-align: center;
+  animation: tl-orgs-in 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .tl-calm__done {
@@ -1095,6 +1556,16 @@ textarea.tl-input {
   .tl-calm__orb {
     transition: none;
     transform: scale(0.8);
+  }
+
+  .tl-calm__pacer[data-phase="in"] .tl-calm__ring {
+    border-color: var(--hue);
+    border-width: 2px;
+  }
+
+  .tl-calm__ground li.is-current,
+  [data-buddy-result] {
+    animation: none;
   }
 }
 
@@ -1128,19 +1599,31 @@ textarea.tl-input {
   stroke-linecap: round;
 }
 
+.tl-tol-chart__marker {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .tl-tol-chart__now {
   stroke: var(--color-fg);
   stroke-width: 1.5;
   stroke-dasharray: 3 4;
   opacity: 0.6;
-  transition: all 300ms ease;
+}
+
+.tl-tol-chart__today {
+  fill: var(--color-fg-mute);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-anchor: middle;
+  text-transform: uppercase;
 }
 
 .tl-tol-chart__dot {
   fill: var(--color-fg);
   stroke: var(--color-ink-2);
   stroke-width: 2;
-  transition: all 300ms ease;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .tl-tol-chart__axis text {
@@ -1155,7 +1638,7 @@ textarea.tl-input {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tl-tol-chart__now,
+  .tl-tol-chart__marker,
   .tl-tol-chart__dot {
     transition: none;
   }
@@ -1175,19 +1658,38 @@ textarea.tl-input {
 
 .tl-pw-cardbox {
   display: grid;
-  justify-items: center;
+  justify-items: safe center;
   max-width: 100%;
   padding: 8px 0;
   overflow: auto;
 }
 
 .tl-pw-card {
+  position: relative;
   flex: none;
   border: 2px solid var(--hue);
   border-radius: 4.2% / 2.6%;
   background:
     linear-gradient(to right, transparent 12%, color-mix(in oklab, var(--color-fg) 26%, transparent) 12% 22%, transparent 22%),
     color-mix(in oklab, var(--hue) 14%, var(--color-ink));
+}
+
+.tl-pw-card__chip {
+  position: absolute;
+  top: 22%;
+  right: 16%;
+  width: 18%;
+  height: 14%;
+  border: 1px solid color-mix(in oklab, var(--color-fg) 35%, transparent);
+  border-radius: 4px;
+  background: color-mix(in oklab, var(--color-fg) 10%, transparent);
+}
+
+.tl-pw-calrow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
 }
 
 .tl-pw-discs {
@@ -1245,6 +1747,21 @@ textarea.tl-input {
 .tl-table-wrap {
   max-width: 100%;
   overflow-x: auto;
+  background:
+    linear-gradient(to right, var(--tl-face, var(--tl-surface)) 30%, transparent),
+    linear-gradient(to left, var(--tl-face, var(--tl-surface)) 30%, transparent) 100% 0,
+    radial-gradient(farthest-side at 0 50%, rgb(0 0 0 / 0.25), transparent),
+    radial-gradient(farthest-side at 100% 50%, rgb(0 0 0 / 0.25), transparent) 100% 0;
+  background-repeat: no-repeat;
+  background-size: 28px 100%, 28px 100%, 10px 100%, 10px 100%;
+  background-attachment: local, local, scroll, scroll;
+}
+
+.tl-mk-filter {
+  width: min(100%, 220px);
+  min-height: 36px;
+  padding: 5px 10px;
+  font-size: 14px;
 }
 
 .tl-table {
@@ -1294,19 +1811,28 @@ textarea.tl-input {
 }
 
 .tl-table__status {
+  --status-hue: var(--color-unknown);
   min-height: 0;
   padding: 1px 8px;
+  background: color-mix(in oklab, var(--status-hue) 20%, var(--color-ink-3));
   font-size: 11px;
   vertical-align: 1px;
 }
 
 .tl-table__status[data-status="illegal"] {
+  --status-hue: var(--color-dangerous);
   color: color-mix(in oklab, var(--color-dangerous) 60%, var(--color-fg));
+}
+
+.tl-table__status[data-status="grey"] {
+  --status-hue: var(--color-unsafe);
+  color: color-mix(in oklab, var(--color-unsafe) 60%, var(--color-fg));
 }
 
 .tl-table__status[data-status="legal"],
 .tl-table__status[data-status="medical"],
 .tl-table__status[data-status="decriminalised"] {
+  --status-hue: var(--color-safe);
   color: color-mix(in oklab, var(--color-safe) 60%, var(--color-fg));
 }
 
@@ -1380,13 +1906,15 @@ textarea.tl-input {
   display: grid;
   grid-template-rows: auto 1fr auto;
   gap: 14px;
-  min-height: min(52vh, 320px);
-  padding: 22px;
+  min-height: min(56vh, 360px);
+  padding: 20px 20px 14px;
+  overflow: hidden;
   border: 1px solid color-mix(in oklab, var(--hue) 46%, transparent);
   border-radius: 24px;
   background:
+    var(--tl-face-band),
     radial-gradient(120% 90% at 100% 0%, color-mix(in oklab, var(--hue) 26%, transparent), transparent 62%),
-    var(--tl-surface);
+    var(--tl-face);
   box-shadow:
     0 2px 0 color-mix(in oklab, var(--hue) 30%, var(--color-ink)),
     0 5px 0 -1px color-mix(in oklab, var(--hue) 18%, var(--color-ink)),
@@ -1396,9 +1924,168 @@ textarea.tl-input {
   user-select: none;
 }
 
+html[data-color-scheme="light"] .tl-prompt__card {
+  box-shadow:
+    0 2px 0 color-mix(in oklab, var(--hue) 22%, var(--color-ink)),
+    0 5px 0 -1px color-mix(in oklab, var(--hue) 12%, var(--color-ink)),
+    0 18px 34px -24px rgb(0 0 0 / 0.24);
+}
+
+.tl-prompt__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid color-mix(in oklab, var(--color-fg) 9%, transparent);
+}
+
+/* --- Mushrooms converter & strain potency ------------------------------- */
+
+.tl-mush-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;
+  gap: 8px;
+}
+
+.tl-mush-swap {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 44px;
+  color: var(--tl-accent);
+}
+
+.tl-mush-swap svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 440px) {
+  .tl-mush-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tl-mush-swap {
+    width: auto;
+    height: 20px;
+    transform: rotate(90deg);
+  }
+}
+
+.tl-mush-strains {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tl-mush-strain {
+  display: grid;
+  gap: 5px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--tl-tile-edge);
+  border-radius: 13px;
+  background: var(--tl-tile);
+  color: var(--color-fg);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+.tl-mush-strain:hover {
+  border-color: color-mix(in oklab, var(--hue) 48%, transparent);
+}
+
+.tl-mush-strain.is-active {
+  border-color: var(--hue);
+  background: color-mix(in oklab, var(--hue) 16%, var(--tl-face));
+}
+
+.tl-mush-strain:focus-visible {
+  outline: 2px solid var(--color-safe);
+  outline-offset: 2px;
+}
+
+.tl-mush-strain__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tl-mush-strain__name {
+  font-size: 14.5px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.tl-mush-strain__sub {
+  color: var(--color-fg-mute);
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+.tl-mush-strain__sub em {
+  font-style: italic;
+}
+
+.tl-mush-strain__meter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.tl-mush-bar {
+  position: relative;
+  height: 7px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--color-fg) 10%, transparent);
+}
+
+.tl-mush-bar > span {
+  position: absolute;
+  inset-block: 0;
+  left: var(--low, 0%);
+  width: max(8px, calc(var(--high, 30%) - var(--low, 0%)));
+  border-radius: inherit;
+  background: linear-gradient(90deg, color-mix(in oklab, var(--hue) 70%, var(--color-fg)), var(--hue));
+}
+
+.tl-mush-strain__mg {
+  color: var(--color-fg-mute);
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
 .tl-prompt__card:focus-visible {
   outline: 2px solid var(--hue);
   outline-offset: 3px;
+}
+
+.tl-prompt__card[data-dragging] {
+  cursor: grabbing;
+}
+
+.tl-prompt__answering {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  padding: 8px 10px;
+  border-left: 3px solid var(--hue);
+  border-radius: 8px;
+  background: var(--color-ink);
 }
 
 .tl-prompt__deck,
@@ -1446,12 +2133,16 @@ textarea.tl-input {
 
 .tl-sos-lines li {
   display: grid;
-  grid-template-columns: 64px minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 12px;
   min-height: 48px;
   padding: 6px 0;
   border-top: 1px solid var(--tl-line);
+}
+
+.tl-sos-lines li.has-logo {
+  grid-template-columns: 64px minmax(0, 1fr) auto;
 }
 
 .tl-sos-lines li:first-child {
@@ -1469,21 +2160,44 @@ textarea.tl-input {
 }
 
 .tl-sos-lines img[data-tone="dark"] {
-  filter: grayscale(1) invert(1) brightness(1.5) contrast(0.9);
+  filter: grayscale(1) invert(1) brightness(1.15) contrast(1.1);
+  mix-blend-mode: screen;
+}
+
+html[data-color-scheme="light"] .tl-sos-lines img {
+  filter: grayscale(1) contrast(1.05);
+}
+
+html[data-color-scheme="light"] .tl-sos-lines img[data-tone="dark"] {
+  filter: grayscale(1) contrast(1.05);
+  mix-blend-mode: multiply;
+}
+
+html[data-color-scheme="light"] .tl-sos-lines img[data-tone="light"] {
+  filter: grayscale(1) invert(1) contrast(1.05);
+  mix-blend-mode: multiply;
 }
 
 .tl-sos-lines__name {
-  grid-column: 2;
+  grid-column: 1;
   font-size: 15px;
   font-weight: 750;
   line-height: 1.25;
 }
 
+.tl-sos-lines li.has-logo .tl-sos-lines__name {
+  grid-column: 2;
+}
+
 .tl-sos-lines__phone {
-  grid-column: 3;
+  grid-column: 2;
   color: var(--color-fg);
   font-size: 16px;
   font-weight: 850;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+.tl-sos-lines li.has-logo .tl-sos-lines__phone {
+  grid-column: 3;
 }

@@ -72,7 +72,7 @@ test("a page lists every source its constants rely on", () => {
 });
 
 test("the constants stay in a sane range", () => {
-  const { tolerance, powder, calm, sos } = data;
+  const { tolerance, powder, calm, sos, mushrooms } = data;
   assert.ok(tolerance.a > 1 && tolerance.b < 0, "the tolerance curve must fall over time");
   assert.ok(tolerance.minDays >= 1, "days below 1 would divide towards infinity");
   assert.ok(tolerance.mushroomPsilocybinMgPerG.low < tolerance.mushroomPsilocybinMgPerG.high);
@@ -83,4 +83,21 @@ test("the constants stay in a sane range", () => {
   assert.ok(density.fluffy < density.medium && density.medium < density.dense);
   assert.ok(calm.breathing.inhaleSeconds >= 3 && calm.breathing.exhaleSeconds >= calm.breathing.inhaleSeconds);
   assert.deepEqual([sos.compressionsPerMinute.low, sos.compressionsPerMinute.high], [100, 120]);
+  assert.ok(
+    mushrooms.dryFraction.low > 0 &&
+      mushrooms.dryFraction.low < mushrooms.dryFraction.typical &&
+      mushrooms.dryFraction.typical < mushrooms.dryFraction.high &&
+      mushrooms.dryFraction.high < 0.5,
+  );
+  assert.ok(mushrooms.strains.length >= 6);
+  assert.equal(new Set(mushrooms.strains.map((strain) => strain.id)).size, mushrooms.strains.length, "duplicate strain id");
+  const baseline = mushrooms.strains.find((strain) => strain.id === "cubensis");
+  assert.ok(baseline && baseline.multiplier.low === 1 && baseline.multiplier.high === 1);
+  for (const strain of mushrooms.strains) {
+    assert.ok(strain.multiplier.low > 0 && strain.multiplier.low <= strain.multiplier.high, `${strain.id}: multiplier`);
+    assert.ok(
+      strain.psilocybinMgPerG.low > 0 && strain.psilocybinMgPerG.low <= strain.psilocybinMgPerG.high,
+      `${strain.id}: psilocybinMgPerG`,
+    );
+  }
 });

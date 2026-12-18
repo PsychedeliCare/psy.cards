@@ -32,7 +32,8 @@
       "sublingual": "Unter der Zunge",
       "rectal": "Rektal",
       "injected": "Gespritzt"
-    }
+    },
+    "navLabel": "Tool-Navigation"
   },
   "hub": {
     "title": "Tools",
@@ -47,6 +48,7 @@
       "buddy": "Buddy-Karte",
       "tolerance": "Toleranz",
       "powder": "Pulver & Waage",
+      "mushrooms": "Pilz-Umrechner",
       "market": "Markt & Recht",
       "prompts": "Integrationskarten"
     },
@@ -57,9 +59,11 @@
       "buddy": "Ein QR-Code zeigt einem Freund oder einer Freundin, was du genommen hast und wann.",
       "tolerance": "Wie viel Toleranz gegenüber LSD oder Psilocybin noch übrig ist und wann sie weg ist.",
       "powder": "Waage prüfen, nach Volumen dosieren und sehen, warum Augenmaß versagt.",
+      "mushrooms": "Frisch- und Trockengewicht, Psilocybin-Äquivalent und Sortenstärke umrechnen.",
       "market": "Offizielle Preise und Reinheit, und wer daran arbeitet, das Gesetz zu ändern.",
       "prompts": "Fragen für davor, den Tag danach und eine Woche später."
-    }
+    },
+    "nearYouIn": "Angebote in deiner Nähe · {country}"
   },
   "sos": {
     "lead": "Jemand lässt sich nicht wecken, atmet nicht normal, hat einen Krampfanfall oder Schmerzen in der Brust? Ruf jetzt an.",
@@ -74,7 +78,7 @@
       "Bewusstlos, atmet aber normal: Bring die Person in die stabile Seitenlage, siehe unten.",
       "Atmet nicht normal oder schnappt nur nach Luft: Sag das am Telefon, stell es auf Lautsprecher und beginne mit der Herzdruckmassage. In der Mitte des Brustkorbs, fest und schnell, etwa zweimal pro Sekunde drücken.",
       "Opioide im Spiel und Naloxon zur Hand: Gib es. Die Anzeichen sind langsame oder keine Atmung und sehr kleine Pupillen.",
-      "Gib nichts zu essen, nichts zu trinken und keine weiteren Drogen. Bring die Person nicht zum Erbrechen."
+      "Gib nichts zu essen, nichts zu trinken und keine weiteren Substanzen. Bring die Person nicht zum Erbrechen."
     ],
     "recoveryTitle": "Stabile Seitenlage",
     "recoveryLead": "Für eine Person, die bewusstlos ist und normal atmet. Nicht für eine Person, die nicht normal atmet: Dann ist eine Herzdruckmassage nötig.",
@@ -100,7 +104,10 @@
     "logOpen": "Logbuch öffnen",
     "policeTitle": "Kommt die Polizei?",
     "linesTitle": "Beratungstelefone",
-    "linesNote": "Für Beratung und Unterstützung. Im Notfall ruf die Nummer ganz oben an."
+    "linesNote": "Für Beratung und Unterstützung. Im Notfall ruf die Nummer ganz oben an.",
+    "calmTitle": "Panik oder Überforderung, aber normale Atmung?",
+    "calmLead": "Wenn keine körperliche Gefahr besteht, hilft Ruhe beim langsamen Atmen und Erden.",
+    "calmOpen": "Ruhe öffnen"
   },
   "logbook": {
     "lead": "Was du genommen hast und wann. Das hilft dir, Abstand zwischen den Dosen zu halten, Muster zu erkennen und dem Rettungsdienst genau zu sagen, was passiert ist.",
@@ -162,7 +169,25 @@
     "unlockLead": "Gib deine Passphrase ein, um Einträge zu lesen und hinzuzufügen.",
     "importReplace": "Einträge mit derselben ID werden ersetzt. Sonst wird nichts entfernt.",
     "backupTitle": "Kopie und Wiederherstellung",
-    "spacingUntil": "Abstand laut Karte: ab {date}"
+    "spacingUntil": "Abstand laut Karte: ab {date}",
+    "emptyHint": "Du kannst Einnahmen auch direkt über die Zeitachse einer Karte notieren.",
+    "importedOne": "1 Eintrag importiert.",
+    "deleted": "Eintrag gelöscht.",
+    "exported": "Logbuch-Kopie heruntergeladen.",
+    "lockSaved": "Passphrase gespeichert.",
+    "lockRemoved": "Passphrase entfernt.",
+    "changePassphrase": "Passphrase ändern",
+    "removePassphraseConfirm": "Passphrase entfernen und Einträge unverschlüsselt auf diesem Gerät speichern?",
+    "showPassphrase": "Passphrase anzeigen",
+    "hidePassphrase": "Passphrase verbergen",
+    "invalidOther": "Gib einen Substanznamen ein.",
+    "invalidTime": "Gib ein gültiges Datum mit Uhrzeit ein.",
+    "units": {
+      "week": "Wochen",
+      "weekOne": "Woche",
+      "month": "Monate",
+      "monthOne": "Monat"
+    }
   },
   "calm": {
     "lead": "Ein schwerer Moment geht vorbei. Gerade gibt es nichts zu lösen. Atme einfach mit dem Kreis.",
@@ -217,7 +242,8 @@
     ],
     "breatheStart": "Atemübung starten",
     "breatheStop": "Stoppen",
-    "groundStart": "Beginnen"
+    "groundStart": "Beginnen",
+    "cycles": "{count} Atemzüge"
   },
   "buddy": {
     "lead": "Ein QR-Code zeigt einem Freund oder einer Freundin, was du genommen hast und wann. So behält die Person mit dir die Uhr im Blick und weiß, was zu tun ist.",
@@ -243,10 +269,16 @@
     "safety": "Anzeichen für zu viel",
     "whatToDo": "Wenn du dir Sorgen machst",
     "whatToDoBody": "Bleib bei der Person. Öffne die Notfallansicht, wenn sie sich nicht wecken lässt, schlecht atmet oder einen Krampfanfall hat.",
-    "makeOwn": "Eigene Karte erstellen"
+    "makeOwn": "Eigene Karte erstellen",
+    "locked": "Dein Logbuch ist gesperrt. Entsperre es, um Einträge auszuwählen.",
+    "selectedCount": "{count} / {max} ausgewählt",
+    "expiresAt": "läuft ab: {time}",
+    "justNow": "gerade eben",
+    "staleNotice": "Oben geändert — erstelle die Karte neu, um diesen QR-Code zu aktualisieren.",
+    "openCalm": "Begleit-Leitfaden"
   },
   "tolerance": {
-    "lead": "LSD und Psilocybin bauen innerhalb eines Tages Toleranz auf, und jedes baut sie auch für das andere auf. Kurz danach mehr zu nehmen, erhöht eher die Belastung als die Wirkung.",
+    "lead": "LSD und Psilocybin bauen innerhalb eines Tages Toleranz auf, und zwischen beiden besteht eine Kreuztoleranz. Kurz danach mehr zu nehmen, erhöht eher die Belastung als die Wirkung.",
     "lastTitle": "Letztes Mal",
     "nextTitle": "Dieses Mal",
     "substance": "Substanz",
@@ -261,11 +293,11 @@
     "fromLogNone": "Kein Eintrag zu LSD oder Pilzen in deinem Logbuch.",
     "baselineTitle": "Zurück auf dem Ausgangsniveau, laut dieser Schätzung",
     "baselineIn": "noch etwa {days}",
-    "baselineNow": "Du bist schon dort",
+    "baselineNow": "Wieder bei null",
     "baselineNote": "Die Kurve erreicht nach {days} Tagen null. Studien deuten auf eine kürzere Zeit hin, siehe unten.",
-    "feelsTitle": "Dieselbe Dosis heute",
-    "feelsLike": "{planned}: würde sich etwa wie {feels} anfühlen",
-    "feelsNothing": "{planned}: würde sehr wenig bewirken",
+    "feelsTitle": "Geschätzte Wirkung deiner geplanten Dosis heute",
+    "feelsLike": "{planned} würden sich etwa wie {feels} anfühlen",
+    "feelsNothing": "{planned} würden sehr wenig bewirken",
     "neededTitle": "Was die Schätzung für die übliche Wirkung ergibt",
     "needed": "Etwa {needed} für die Wirkung von {planned}. Keine Studie stützt diese Zahl.",
     "waitInstead": "Das läge im starken Bereich der Karte. Warte stattdessen {days}: Zeit schafft, was eine höhere Dosis nicht kann.",
@@ -275,7 +307,7 @@
     "chartToday": "heute",
     "chartDays": "Tage seit der letzten Dosis",
     "caveatTitle": "Eine Community-Schätzung, kein Studienergebnis",
-    "caveat": "Die Kurve und die Mengen oben stammen aus einer Formel, die öffentliche Toleranzrechner gemeinsam verwenden. Niemand hat veröffentlicht, wie sie hergeleitet wurde, und sie nimmt eine langsamere Erholung an, als die Studien gefunden haben. Nutze sie, um über das Wann zu entscheiden, nicht über das Wie viel.",
+    "caveat": "Die Kurve und die Mengen oben stammen aus einer Formel, die öffentliche Toleranzrechner gemeinsam verwenden. Niemand hat veröffentlicht, wie sie hergeleitet wurde, und sie nimmt eine langsamere Erholung an, als die Studien gefunden haben. Nutze sie, um zu entscheiden, wann – nicht wie viel.",
     "invalid": "Gib beide Mengen ein, um die Schätzung zu sehen.",
     "studiesTitle": "Was Studien ergeben haben",
     "studies": [
@@ -284,13 +316,15 @@
       "LSD, Psilocybin und Meskalin teilen sich diese Toleranz. Nach Psilocybin war sie schwächer.",
       "Der größte Teil war {largely} Tage nach der letzten Dosis abgeklungen, und nach etwa {low} bis {high} Tagen war sie verschwunden."
     ],
-    "studiesNote": "Das stammt aus kleinen Studien der 1950er- und 60er-Jahre mit täglicher Gabe in einer Klinik. Niemand hat es nach einer einzelnen Dosis zu Hause gemessen."
+    "studiesNote": "Das stammt aus kleinen Studien der 1950er- und 60er-Jahre mit täglicher Gabe in einer Klinik. Niemand hat es nach einer einzelnen Dosis zu Hause gemessen.",
+    "sameDayNote": "Derselbe Tag wird auf dieser Kurve als Tag 1 gezählt.",
+    "sameDose": "Gleiche Dosis wie letztes Mal"
   },
   "powder": {
-    "lead": "Milligramm entscheiden über die Nacht. Eine Waage, die du geprüft hast, und eine abgemessene Flüssigkeit sind jedes Mal besser als eine Schätzung.",
-    "tabScale": "Waage prüfen",
-    "tabVolume": "Nach Volumen dosieren",
-    "tabSize": "Warum Augenmaß versagt",
+    "lead": "Milligramm machen den Unterschied. Eine Waage, die du geprüft hast, und eine abgemessene Flüssigkeit sind jedes Mal besser als eine Schätzung.",
+    "tabScale": "Waage",
+    "tabVolume": "Volumen",
+    "tabSize": "Augenmaß",
     "scaleLead": "Wiege eine saubere, neuere Münze. Ihr offizielles Gewicht zeigt dir, wie weit deine Waage bei diesem Gewicht danebenliegt.",
     "coin": "Münze",
     "coinGroups": {
@@ -299,14 +333,14 @@
     },
     "reading": "Deine Waage zeigt",
     "grams": "g",
-    "offBy": "Deine Waage zeigt bei {mass} g {mg} mg {direction} an ({percent} %).",
+    "offBy": "Bei {mass} g zeigt deine Waage {mg} mg {direction} an ({percent}%).",
     "directionHigh": "zu viel",
     "directionLow": "zu wenig",
     "spotOn": "Stimmt genau bei {mass} g.",
     "smallDoses": "Falls dieselbe Abweichung bei einer kleinen Dosis gilt",
     "smallDoseLine": "{dose} mg auf der Anzeige könnten alles zwischen {low} und {high} mg sein",
     "scaleLimit": "Eine Münze prüft die Waage nur im Bereich um {mass} g. Sie kann nicht belegen, dass die Waage bei {dose} mg stimmt, und genau dort sind Taschenwaagen am schwächsten.",
-    "scaleAdvice": "Unter etwa {threshold} mg: Wiege stattdessen eine größere Menge ab und dosiere nach Volumen.",
+    "scaleAdvice": "Unter etwa {threshold} mg lieber eine größere Menge abwiegen und nach Volumen dosieren.",
     "volumeLead": "Löse eine abgewogene Menge in einer abgemessenen Menge Flüssigkeit auf und miss die Dosen dann mit einer Spritze ab.",
     "total": "Abgewogene Substanz",
     "liquid": "Flüssigkeit",
@@ -323,14 +357,90 @@
     ],
     "sizeLead": "Dasselbe Gewicht kann ein kleines oder ein großes Häufchen ergeben. Es kommt darauf an, wie locker das Pulver ist.",
     "calibrate": "Rahmen an eine Bankkarte anpassen",
-    "calibrateHint": "Halte eine Karte an den Bildschirm und bewege den Regler, bis der Rahmen gleich groß ist.",
+    "calibrateHint": "Halte eine Bankkarte hochkant (Hochformat) an den Bildschirm und passe den Rahmen an ihre Größe an.",
     "calibrated": "Die Größen unten entsprechen auf diesem Bildschirm der echten Größe.",
     "amountMg": "Menge",
     "fluffy": "locker",
     "medium": "mittel",
     "dense": "dicht",
     "sizeEach": "Jede Scheibe steht für {mg} mg, {height} mm dick verteilt, mit der Dichte eines vermessenen pharmazeutischen Pulvers.",
-    "sizeConclusion": "Alle drei wiegen gleich viel. Ein Streckmittel oder eine andere Kristallform verändert es noch einmal. Niemand kann nach Augenmaß dosieren."
+    "sizeConclusion": "Alle drei wiegen gleich viel. Ein Streckmittel oder eine andere Kristallform verändert es noch einmal. Niemand kann nach Augenmaß dosieren.",
+    "recalibrate": "Neu kalibrieren",
+    "checkUnitsHint": "Dieser Wert ist sehr hoch für eine Münze — prüfe, ob du Gramm (g) statt Milligramm eingegeben hast.",
+    "doseExceedsTotal": "Diese Dosis ist größer als die insgesamt gelöste Menge.",
+    "tinyVolumeHint": "Unter 0,1 ml lässt sich kaum genau abmessen — löse in mehr Flüssigkeit.",
+    "lowTotalHint": "Unter {threshold} mg wiegen Taschenwaagen oft ungenau.",
+    "amountLabel": "Menge: {mg} mg"
+  },
+  "mushrooms": {
+    "lead": "Frische Pilze bestehen größtenteils aus Wasser, und Sorten unterscheiden sich um ein Mehrfaches im Psilocybingehalt.",
+    "converterKicker": "Trocken · Frisch",
+    "converterTitle": "Gewichts- & Psilocybin-Rechner",
+    "driedLabel": "Trockengewicht",
+    "freshLabel": "Frischgewicht",
+    "strainLabel": "Sorte oder Art",
+    "fromLog": "Aus dem Logbuch",
+    "waterRangeDried": "Natürliche Schwankung (8–12 % Trockenmasse): etwa {low}–{high} g trocken.",
+    "waterRangeFresh": "Natürliche Schwankung (8–12 % Trockenmasse): etwa {low}–{high} g frisch.",
+    "ratioNote": "Frische P. cubensis bestehen zu rund 90 % aus Wasser (etwa 10:1 nach Gewicht).",
+    "psilocybinTitle": "Geschätztes Psilocybin",
+    "psilocybinValue": "{low}–{high} mg",
+    "cubensisEquivTitle": "Entspricht Standard-P. cubensis",
+    "cubensisEquivValue": "{low}–{high} g trocken",
+    "doseBandTitle": "Karten-Dosisbereich",
+    "doseBandRange": "{from} – {to}",
+    "doseBands": {
+      "below": "Unter Leicht",
+      "light": "Leicht",
+      "common": "Mittel",
+      "strong": "Stark +"
+    },
+    "highVarianceNote": "Große Streuung im Labor: Bei ungetesteter Charge niedriger starten.",
+    "invalid": "Gib ein Trocken- oder Frischgewicht zum Berechnen ein.",
+    "strainsKicker": "Relative Potenz",
+    "strainsTitle": "Sorten & Arten im Vergleich",
+    "strainsLead": "Faktoren beziehen sich auf Standard-P. cubensis (1×). Zeile antippen, um damit zu rechnen.",
+    "kind": {
+      "cultivar": "P. cubensis-Züchtung",
+      "species": "Wilde / eigene Art"
+    },
+    "multiplierSingle": "{value}×",
+    "multiplierRange": "{low}–{high}×",
+    "mgPerG": "{low}–{high} mg/g",
+    "strains": {
+      "cubensis": {
+        "name": "Standard P. cubensis",
+        "note": "Golden Teacher, B+ (Referenz)"
+      },
+      "penis-envy": {
+        "name": "Penis Envy (PE)",
+        "note": "Dichte Hüte, durchweg über Referenz"
+      },
+      "ape": {
+        "name": "Albino Penis Envy (APE)",
+        "note": "Kleine helle Fruchtkörper, hohe Alkaloiddichte"
+      },
+      "enigma": {
+        "name": "Enigma",
+        "note": "Tidal-Wave-Mutation, sehr starke Streuung"
+      },
+      "semilanceata": {
+        "name": "Spitzkegeliger Kahlkopf",
+        "note": "Kleiner europäischer Wiesenpilz"
+      },
+      "cyanescens": {
+        "name": "Blauender Kahlkopf",
+        "note": "Holzbewohnend, schon bei kleinem Gewicht stark"
+      },
+      "panaeolus-cyanescens": {
+        "name": "Panaeolus cyanescens",
+        "note": "Sehr hoher Psilocybin- und Psilocingehalt"
+      }
+    },
+    "variationTitle": "Warum jede Charge schwankt",
+    "variationBody": "Hüte enthalten oft rund doppelt so viel Psilocybin pro Gramm wie Stiele; zudem ändern Flush, Trocknung und Lagerung die Stärke.",
+    "openCard": "Pilz-Karte öffnen",
+    "openTolerance": "Toleranz schätzen"
   },
   "market": {
     "lead": "Was das offizielle Monitoring über Straßenpreise und Reinheit bei dir vor Ort sagt und wer daran arbeitet, das Gesetz zu ändern. psy.cards verkauft nichts.",
@@ -368,6 +478,14 @@
       "harm-reduction-policy": "Politik zur Risikominimierung",
       "human-rights": "Menschenrechte",
       "users-rights": "Rechte von Konsumierenden"
+    },
+    "sampleOne": "1 Probe",
+    "statRange": "erfasste Spanne",
+    "statMax": "Obergrenze",
+    "filterPlaceholder": "Substanz filtern…",
+    "forms": {
+      "hydrochloride": "Hydrochlorid",
+      "sulfate": "Sulfat"
     }
   },
   "prompts": {
@@ -385,7 +503,7 @@
     "saved": "In deinem Logbuch gespeichert.",
     "counter": "{index} von {count}",
     "before": [
-      "Was hoffe ich zu finden? Und was wäre in Ordnung, wenn ich es nicht finde?",
+      "Was hoffe ich zu finden – und womit wäre ich auch ohne das zufrieden?",
       "Wie geht es mir heute wirklich, körperlich und von der Stimmung her?",
       "Wer weiß, was ich vorhabe, und wen könnte ich anrufen?",
       "Was würde mich dazu bringen, es heute sein zu lassen?",
@@ -408,7 +526,7 @@
       "Was hat sich letzte Nacht wahr angefühlt? Fühlt es sich heute Morgen immer noch wahr an?",
       "Was würde ich beim nächsten Mal genauso machen, und was würde ich ändern?",
       "Wofür bin ich heute dankbar?",
-      "Zieht es mich zu einer großen Entscheidung? Kann sie eine Woche warten?",
+      "Drängt es mich zu einer großen Entscheidung? Kann sie eine Woche warten?",
       "Was ist eine Sache, mit der ich mir heute etwas Gutes tun kann?",
       "Hat mich etwas daran beunruhigt, wie ich mich gefühlt oder verhalten habe? Mit wem könnte ich darüber sprechen?"
     ],
@@ -418,13 +536,19 @@
       "Welche Einsicht habe ich umgesetzt? Welche ist bisher nur eine Idee?",
       "Welche kleine Gewohnheit würde das lebendig halten?",
       "Wie waren mein Schlaf, meine Stimmung und meine Energie diese Woche?",
-      "Zieht es mich dahin, es bald wieder zu tun? Was steckt dahinter?",
+      "Habe ich den Impuls, es bald wieder zu tun? Was steckt dahinter?",
       "Was würde ich antworten, wenn mich ein Freund oder eine Freundin fragt, ob es das wert war?",
       "Ist etwas noch nicht zur Ruhe gekommen? Wer könnte mir dabei helfen?",
       "Was hat mir die Erfahrung gezeigt, das ich schon wusste?",
       "Wem oder was gehe ich seitdem aus dem Weg?",
       "Wie lange möchte ich bis zum nächsten Mal warten, und warum?",
       "Was nehme ich mit, und was lasse ich zurück?"
-    ]
+    ],
+    "cardRole": "Karte",
+    "previous": "Zurück",
+    "answering": "Antwort auf: „{prompt}“",
+    "switchPrompt": "Zur aktuellen Karte wechseln",
+    "reshuffled": "Ende des Stapels — neu gemischt.",
+    "saveError": "Notiz konnte nicht gespeichert werden."
   }
 }

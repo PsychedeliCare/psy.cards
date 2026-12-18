@@ -14,6 +14,7 @@ export type BuddyEntry = {
   at: number;
   amount?: number;
   unit?: string;
+  route?: string;
 };
 
 export type BuddyCard = {
@@ -39,12 +40,22 @@ export const BUDDY_MAX_PAYLOAD = 700;
 const MINUTE = 60_000;
 const KEY = /^[a-z0-9/-]{1,40}$/;
 
+const ROUTE_TO_CODE: Record<string, string> = {
+  oral: "o",
+  insufflated: "n",
+  smoked: "s",
+  sublingual: "l",
+  rectal: "r",
+  injected: "i",
+};
+const CODE_TO_ROUTE = Object.fromEntries(Object.entries(ROUTE_TO_CODE).map(([route, code]) => [code, route]));
+
 type Packed = {
   v: 1;
   t: number;
   n?: string;
   m?: string;
-  e: Array<[string, number] | [string, number, number, string]>;
+  e: Array<[string, number] | [string, number, number, string] | [string, number, number | null, string | null, string]>;
 };
 
 function toBase64Url(text: string): string {
@@ -74,11 +85,18 @@ export function encodeBuddy(card: BuddyCard): string {
     t: Math.round(card.made / MINUTE),
     ...(clean(card.name, BUDDY_MAX_NAME) ? { n: clean(card.name, BUDDY_MAX_NAME) } : {}),
     ...(clean(card.message, BUDDY_MAX_MESSAGE) ? { m: clean(card.message, BUDDY_MAX_MESSAGE) } : {}),
-    e: card.entries.slice(0, BUDDY_MAX_ENTRIES).map((entry) =>
-      entry.amount !== undefined && entry.unit
-        ? [entry.substance, Math.round(entry.at / MINUTE), entry.amount, entry.unit]
-        : [entry.substance, Math.round(entry.at / MINUTE)],
-    ),
+    e: card.entries.slice(0, BUDDY_MAX_ENTRIES).map((entry) => {
+      const r = entry.route ? ROUTE_TO_CODE[entry.route] : undefined;
+      const hasDose = entry.amount !== undefined && Boolean(entry.unit);
+      if (r) {
+        return hasDose
+          ? [entry.substance, Math.round(entry.at / MINUTE), entry.amount!, entry.unit!, r]
+          : [entry.substance, Math.round(entry.at / MINUTE), null, null, r];
+      }
+      return hasDose
+        ? [entry.substance, Math.round(entry.at / MINUTE), entry.amount!, entry.unit!]
+        : [entry.substance, Math.round(entry.at / MINUTE)];
+    }),
   };
   return toBase64Url(JSON.stringify(packed));
 }
@@ -100,7 +118,7 @@ export function decodeBuddy(payload: string, now = Date.now()): BuddyResult {
   const entries: BuddyEntry[] = [];
   for (const item of packed.e.slice(0, BUDDY_MAX_ENTRIES)) {
     if (!Array.isArray(item)) continue;
-    const [substance, minutes, amount, unit] = item as unknown[];
+    const [substance, minutes, amount, unit, routeCode] = item as unknown[];
     if (typeof substance !== "string" || !KEY.test(substance)) continue;
     if (typeof minutes !== "number" || !Number.isFinite(minutes)) continue;
     const at = minutes * MINUTE;
@@ -109,7 +127,8 @@ export function decodeBuddy(payload: string, now = Date.now()): BuddyResult {
       typeof amount === "number" && Number.isFinite(amount) && amount > 0 && amount < 1e6 && clean(unit, 12)
         ? { amount, unit: clean(unit, 12)! }
         : {};
-    entries.push({ substance, at, ...dose });
+    const route = typeof routeCode === "string" ? CODE_TO_ROUTE[routeCode] : undefined;
+    entries.push({ substance, at, ...dose, ...(route ? { route } : {}) });
   }
   if (entries.length === 0) return { status: "invalid" };
   return {

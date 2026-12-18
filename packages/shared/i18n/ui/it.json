@@ -48,14 +48,15 @@
     "navCombos": "Combo",
     "closeCard": "Chiudi scheda",
     "categoriesAria": "Categorie di sostanze",
-    "viewSwitchAria": "Passa tra sostanze, combinazioni e strumenti",
+    "viewSwitchAria": "Passa tra sostanze, combinazioni, strumenti e guide",
     "viewList": "Elenco",
     "viewWheel": "Ruota",
     "browseSwitchAria": "Passa tra vista ruota e elenco",
     "tabUnreviewed": "Non revisionati",
     "unreviewedToggleTitle": "Mostra o nascondi le sostanze in attesa di peer review",
     "unreviewedToggleAria": "Mostra le sostanze non revisionate",
-    "navTools": "Strumenti"
+    "navTools": "Strumenti",
+    "navGuides": "Guide"
   },
   "footer": {
     "projectBy": "Un progetto di",
@@ -238,7 +239,7 @@
     "chartIssueLink": "psy.cards su GitHub"
   },
   "search": {
-    "placeholder": "Cerca sostanze e combinazioni…",
+    "placeholder": "Cerca sostanze, combo e strumenti…",
     "empty": "Nessun risultato trovato.",
     "substance": "Sostanza",
     "combo": "Combo",
@@ -412,6 +413,26 @@
     },
     "sosOpen": "Vista emergenza",
     "toleranceOpen": "Stima della tolleranza",
+    "powderOpen": "Bilancia e dosaggio volumetrico",
+    "logOpen": "Registra assunzione",
+    "promptsOpen": "Carte d'integrazione",
+    "calmOpen": "Compagno calma",
+    "buddyOpen": "Carta amico",
+    "mushroomConverterOpen": "Convertitore fresco/secco e psilocibina",
+    "mushroomPotencyTitle": "Potenza relativa per varietà o specie",
+    "mushroomPotencyLead": "Fattore stimato rispetto al P. cubensis secco standard (Golden Teacher, B+):",
+    "mushroomPotencyCaveat": "La potenza varia molto tra i lotti (cappelli/gambi, raccolta, essiccazione). Inizia più basso con ceppi forti o specie selvatiche.",
+    "mushroomMultSingle": "{value}×",
+    "mushroomMultRange": "{low}–{high}×",
+    "mushroomStrains": {
+      "cubensis": "P. cubensis standard (Golden Teacher, B+)",
+      "penis-envy": "Penis Envy (PE)",
+      "ape": "Albino Penis Envy (APE)",
+      "enigma": "Enigma",
+      "semilanceata": "Psilocybe semilanceata",
+      "cyanescens": "Psilocybe cyanescens",
+      "panaeolus-cyanescens": "Panaeolus cyanescens"
+    },
     "cart": "Aggiungi al carrello",
     "knowdrugs": "Su KnowDrugs",
     "knowdrugsNote": "Allerte e risultati di drug checking su knowdrugs.app"
@@ -507,8 +528,8 @@
     "emergency": "Emergenza",
     "more": "+{count}",
     "water": "È tardi. Acqua e uno spuntino?",
-    "dismiss": "Ignora",
-    "prompt": "Ieri: {name}. Peschi una carta d'integrazione?",
+    "dismiss": "Chiudi",
+    "prompt": "Dopo {name}: pescare una carta di integrazione?",
     "promptOpen": "Pesca una carta",
     "comboTitle": "{name} potrebbe essere ancora attivo",
     "comboBody": "Annotato {span} fa. Insieme a {other}:",
@@ -530,7 +551,7 @@
     "purity": "Purezza",
     "noPrice": "Nessun dato ufficiale ({country}).",
     "priceSource": "{source}, {year}",
-    "checking": "Fallo analizzare",
+    "checking": "Falla analizzare",
     "noChecking": "Nessun servizio di drug checking registrato ({country}).",
     "reform": "Lavorano per cambiare la legge",
     "noReform": "Nessuna organizzazione registrata per ora ({country}).",
@@ -547,7 +568,9 @@
       "mean": "media",
       "median": "mediana",
       "typical": "valore tipico",
-      "mode": "valore più frequente"
+      "mode": "valore più frequente",
+      "range": "intervallo",
+      "max": "limite massimo"
     },
     "products": {
       "herbalCannabis": "Cannabis in erba",
@@ -563,6 +586,9 @@
       "lsdUnit": "LSD",
       "ketamine": "Ketamina",
       "mushrooms": "Funghi"
-    }
+    },
+    "titleLegal": "Qui non si vende nulla",
+    "leadLegal": "psy.cards non vende nulla. Ecco lo stato legale e le risorse di riduzione del rischio dove ti trovi.",
+    "moreRows": "+{count} altri in Mercato e legge"
   }
 }

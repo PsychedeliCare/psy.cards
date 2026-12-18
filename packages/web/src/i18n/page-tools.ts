@@ -12,6 +12,7 @@ export type PageTool = {
   title: string;
   subtitle: string;
   href: string;
+  hue: string;
   unreviewed: boolean;
 };
 
@@ -22,6 +23,7 @@ export function pageTools(locale: Locale): PageTool[] {
     title: tt.text(`hub.names.${tool.id}`),
     subtitle: tt.text(`hub.taglines.${tool.id}`),
     href: localePath(locale, toolPath(tool.slug)),
+    hue: tool.hue,
     unreviewed: tool.unreviewed,
   }));
 }

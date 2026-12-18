@@ -25,14 +25,16 @@ export function doseBounds(doseMg: number, offsetMg: number): { low: number; hig
 
 /** mg per ml of a solution. */
 export function concentration(totalMg: number, liquidMl: number): number | undefined {
-  if (!(totalMg > 0) || !(liquidMl > 0)) return undefined;
-  return totalMg / liquidMl;
+  if (!(totalMg > 0) || !(liquidMl > 0) || !Number.isFinite(totalMg) || !Number.isFinite(liquidMl)) return undefined;
+  const result = totalMg / liquidMl;
+  return Number.isFinite(result) ? result : undefined;
 }
 
 /** ml to measure for a dose. */
 export function volumeFor(doseMg: number, mgPerMl: number): number | undefined {
-  if (!(doseMg > 0) || !(mgPerMl > 0)) return undefined;
-  return doseMg / mgPerMl;
+  if (!(doseMg > 0) || !(mgPerMl > 0) || !Number.isFinite(doseMg) || !Number.isFinite(mgPerMl)) return undefined;
+  const result = doseMg / mgPerMl;
+  return Number.isFinite(result) ? result : undefined;
 }
 
 /**

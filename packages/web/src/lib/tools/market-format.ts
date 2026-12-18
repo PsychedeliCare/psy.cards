@@ -30,16 +30,41 @@ export function statRange(stats: StatValues | undefined): { min: number; max: nu
   return { min: stats.min, max: stats.max };
 }
 
-export function formatMoney(value: number, currency: string, locale: string): string {
+export type DisplayStat =
+  | { mode: "point"; kind: StatKind; value: number }
+  | { mode: "range"; min: number; max: number }
+  | { mode: "max"; max: number };
+
+/** Picks a headline statistic: point statistic first, else min–max range, else upper bound. */
+export function displayStat(stats: StatValues | undefined): DisplayStat | undefined {
+  const main = mainStat(stats);
+  if (main) return { mode: "point", ...main };
+  const range = statRange(stats);
+  if (range) return { mode: "range", ...range };
+  if (stats && typeof stats.max === "number" && Number.isFinite(stats.max)) {
+    return { mode: "max", max: stats.max };
+  }
+  return undefined;
+}
+
+export function formatMoney(value: number, currency: string, locale: string, decimals?: number): string {
+  const maximumFractionDigits = decimals ?? (value < 100 && !Number.isInteger(value) ? 2 : 0);
   try {
     return new Intl.NumberFormat(locale, {
       style: "currency",
       currency,
-      maximumFractionDigits: value < 100 && !Number.isInteger(value) ? 2 : 0,
+      minimumFractionDigits: maximumFractionDigits,
+      maximumFractionDigits,
     }).format(value);
   } catch {
     return `${value} ${currency}`;
   }
+}
+
+export function formatMoneyRange(min: number, max: number, currency: string, locale: string): string {
+  const needsCents = (min < 100 || max < 100) && (!Number.isInteger(min) || !Number.isInteger(max));
+  const decimals = needsCents ? 2 : 0;
+  return `${formatMoney(min, currency, locale, decimals)}–${formatMoney(max, currency, locale, decimals)}`;
 }
 
 /** A purity figure with its unit: "86 %", "174 mg", "79 µg", "14 % THC". */

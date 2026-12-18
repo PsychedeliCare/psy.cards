@@ -32,7 +32,8 @@
       "sublingual": "Sotto la lingua",
       "rectal": "Rettale",
       "injected": "Iniettato"
-    }
+    },
+    "navLabel": "Navigazione strumenti"
   },
   "hub": {
     "title": "Strumenti",
@@ -44,9 +45,10 @@
       "sos": "Emergenza",
       "logbook": "Diario",
       "calm": "Calma",
-      "buddy": "Carta per un amico",
+      "buddy": "Carta amico",
       "tolerance": "Tolleranza",
       "powder": "Polveri e bilance",
+      "mushrooms": "Convertitore funghi",
       "market": "Mercato e legge",
       "prompts": "Carte d'integrazione"
     },
@@ -57,9 +59,11 @@
       "buddy": "Un codice QR dice a un amico cosa hai preso e quando.",
       "tolerance": "Quanta tolleranza a LSD o psilocibina resta, e quando sarà sparita.",
       "powder": "Controlla la bilancia, dosa a volume, scopri perché a occhio non funziona.",
+      "mushrooms": "Converti peso fresco e secco, equivalente di psilocibina e potenza dei ceppi.",
       "market": "Dati ufficiali su prezzi e purezza, e chi lavora per cambiare la legge.",
       "prompts": "Domande per il prima, il giorno dopo e una settimana dopo."
-    }
+    },
+    "nearYouIn": "Servizi vicino a te · {country}"
   },
   "sos": {
     "lead": "Qualcuno non si sveglia, non respira normalmente, ha convulsioni o dolore al petto? Chiama subito.",
@@ -100,7 +104,10 @@
     "logOpen": "Apri il diario",
     "policeTitle": "Arriva la polizia?",
     "linesTitle": "Linee di ascolto",
-    "linesNote": "Per consigli e sostegno. In caso di emergenza, chiama il numero in alto."
+    "linesNote": "Per consigli e sostegno. In caso di emergenza, chiama il numero in alto.",
+    "calmTitle": "Panico o disagio, ma respiro normale?",
+    "calmLead": "Se nessuno è in pericolo fisico, Calma aiuta a rallentare il respiro e ritrovare orientamento.",
+    "calmOpen": "Apri Calma"
   },
   "logbook": {
     "lead": "Cosa hai preso e quando. Ti aiuta a distanziare le dosi, a notare ciò che si ripete e a dire ai soccorritori esattamente cosa è successo.",
@@ -162,7 +169,25 @@
     "unlockLead": "Inserisci la frase segreta per leggere e aggiungere voci.",
     "importReplace": "Le voci con lo stesso id vengono sostituite; nient'altro viene rimosso.",
     "backupTitle": "Copia e ripristino",
-    "spacingUntil": "Intervallo della carta: dal giorno {date}"
+    "spacingUntil": "Intervallo della carta: dal {date}",
+    "emptyHint": "Puoi anche annotare un'assunzione dalla linea del tempo di qualsiasi carta.",
+    "importedOne": "1 voce importata.",
+    "deleted": "Voce eliminata.",
+    "exported": "Copia del diario scaricata.",
+    "lockSaved": "Frase segreta salvata.",
+    "lockRemoved": "Frase segreta rimossa.",
+    "changePassphrase": "Cambia frase segreta",
+    "removePassphraseConfirm": "Rimuovere la frase segreta e salvare le voci in chiaro su questo dispositivo?",
+    "showPassphrase": "Mostra frase segreta",
+    "hidePassphrase": "Nascondi frase segreta",
+    "invalidOther": "Inserisci il nome di una sostanza.",
+    "invalidTime": "Inserisci data e ora valide.",
+    "units": {
+      "week": "settimane",
+      "weekOne": "settimana",
+      "month": "mesi",
+      "monthOne": "mese"
+    }
   },
   "calm": {
     "lead": "Un momento difficile passa. Adesso non c'è niente da risolvere. Respira e basta, seguendo il cerchio.",
@@ -199,7 +224,7 @@
     "easesLine": "{name}, assunzione alle {taken}. Gli effetti principali di solito calano verso le {time}.",
     "easesPast": "{name}, assunzione alle {taken}. Gli effetti principali di solito sono già calati a quest'ora.",
     "urgentTitle": "È un'emergenza se",
-    "urgent": "c'è dolore al petto, difficoltà a respirare, convulsioni, il corpo è molto caldo, oppure qualcuno non si sveglia.",
+    "urgent": "C'è dolore al petto, difficoltà a respirare, convulsioni, il corpo è molto caldo, oppure qualcuno non si sveglia.",
     "sitterTitle": "Stare accanto a qualcuno",
     "sitter": [
       "Per prima cosa rendi sicuro l'ambiente: un posto più tranquillo, meno luce, meno persone, acqua e calore.",
@@ -217,7 +242,8 @@
     ],
     "breatheStart": "Inizia la respirazione",
     "breatheStop": "Ferma",
-    "groundStart": "Inizia"
+    "groundStart": "Inizia",
+    "cycles": "{count} respiri"
   },
   "buddy": {
     "lead": "Un codice QR dice a un amico cosa hai preso e quando. Può tenere d'occhio l'orologio con te e sapere cosa fare.",
@@ -240,10 +266,16 @@
     "takenAt": "assunto alle {time}",
     "expired": "Questa carta è scaduta. Chiedine una nuova.",
     "invalid": "Questo link è incompleto. Chiedi a chi te l'ha mandato di inviarlo di nuovo.",
-    "safety": "Segnali che è troppo",
+    "safety": "Segnali d'allarme",
     "whatToDo": "Se sei in pensiero",
     "whatToDoBody": "Resta con la persona. Apri la vista emergenza se non si sveglia, respira male o ha convulsioni.",
-    "makeOwn": "Crea la tua"
+    "makeOwn": "Crea la tua",
+    "locked": "Il tuo diario è bloccato. Sbloccalo per scegliere le voci.",
+    "selectedCount": "{count} / {max} selezionate",
+    "expiresAt": "scade: {time}",
+    "justNow": "adesso",
+    "staleNotice": "Modificato sopra — ricrea la carta per aggiornare questo codice QR.",
+    "openCalm": "Guida per chi accompagna"
   },
   "tolerance": {
     "lead": "LSD e psilocibina creano tolleranza nel giro di un giorno, e ognuna delle due la crea anche per l'altra. Prenderne di più poco dopo aggiunge più fatica che effetto.",
@@ -261,9 +293,9 @@
     "fromLogNone": "Nessuna voce di LSD o funghi nel tuo diario.",
     "baselineTitle": "Ritorno al livello di base, secondo questa stima",
     "baselineIn": "tra circa {days}",
-    "baselineNow": "Ci sei",
+    "baselineNow": "Tolleranza azzerata",
     "baselineNote": "La curva arriva a zero dopo {days} giorni. Gli studi indicano un tempo più breve, vedi sotto.",
-    "feelsTitle": "La stessa dose oggi",
+    "feelsTitle": "Effetto stimato oggi per la dose prevista",
     "feelsLike": "Con {planned} sentiresti l'effetto di circa {feels}",
     "feelsNothing": "Con {planned} sentiresti ben poco",
     "neededTitle": "Cosa indica la stima per l'effetto abituale",
@@ -284,13 +316,15 @@
       "LSD, psilocibina e mescalina condividono questa tolleranza. Quella prodotta dalla psilocibina era più debole.",
       "Si era in gran parte attenuata {largely} giorni dopo l'ultima dose, ed era sparita dopo circa {low}–{high} giorni."
     ],
-    "studiesNote": "Questi risultati vengono da piccoli studi degli anni '50 e '60, con dosi quotidiane in clinica. Nessuno l'ha misurata dopo una dose singola a casa."
+    "studiesNote": "Questi risultati vengono da piccoli studi degli anni '50 e '60, con dosi quotidiane in clinica. Nessuno l'ha misurata dopo una dose singola a casa.",
+    "sameDayNote": "Lo stesso giorno viene calcolato come giorno 1 su questa curva.",
+    "sameDose": "Stessa dose dell'ultima volta"
   },
   "powder": {
     "lead": "I milligrammi decidono la serata. Una bilancia che hai controllato e un liquido misurato battono sempre una stima a occhio.",
-    "tabScale": "Controlla la bilancia",
-    "tabVolume": "Dosa a volume",
-    "tabSize": "Perché a occhio non funziona",
+    "tabScale": "Bilancia",
+    "tabVolume": "A volume",
+    "tabSize": "A occhio",
     "scaleLead": "Pesa una moneta pulita e recente. Il suo peso ufficiale ti dice di quanto sbaglia la tua bilancia a quel peso.",
     "coin": "Moneta",
     "coinGroups": {
@@ -299,7 +333,7 @@
     },
     "reading": "La tua bilancia indica",
     "grams": "g",
-    "offBy": "La tua bilancia segna {mg} mg {direction} a {mass} g ({percent} %).",
+    "offBy": "La tua bilancia segna {mg} mg {direction} a {mass} g ({percent}%).",
     "directionHigh": "in più",
     "directionLow": "in meno",
     "spotOn": "Precisa a {mass} g.",
@@ -314,7 +348,7 @@
     "concentration": "{value} mg per ml",
     "measure": "Misura {ml} ml",
     "labelTitle": "Scrivi sul flacone",
-    "label": "{name} · {value} mg/ml · preparazione: {date} · non è una bevanda",
+    "label": "{name} · {value} mg/ml · {date} · non bere",
     "labelName": "Che cos'è",
     "volumeTips": [
       "Usa una siringa per uso orale o una pipetta graduata, non un cucchiaio.",
@@ -323,14 +357,90 @@
     ],
     "sizeLead": "Lo stesso peso può formare un mucchietto piccolo o uno grande. Dipende da quanto è soffice la polvere.",
     "calibrate": "Fai coincidere il riquadro con una carta bancaria",
-    "calibrateHint": "Appoggia una carta sullo schermo e sposta il cursore finché il riquadro ha la stessa dimensione.",
+    "calibrateHint": "Appoggia una carta bancaria in verticale (ritratto) sullo schermo e regola fino a far coincidere il riquadro.",
     "calibrated": "Le dimensioni qui sotto sono a grandezza reale su questo schermo.",
     "amountMg": "Quantità",
     "fluffy": "soffice",
     "medium": "media",
     "dense": "densa",
     "sizeEach": "Ogni disco corrisponde a {mg} mg, stesi in uno strato di {height} mm, alla densità di una polvere farmaceutica misurata.",
-    "sizeConclusion": "Tutti e tre pesano uguale. Un taglio o una forma cristallina diversa cambiano ancora le cose. Nessuno può dosare a occhio."
+    "sizeConclusion": "Tutti e tre pesano uguale. Un taglio o una forma cristallina diversa cambiano ancora le cose. Nessuno può dosare a occhio.",
+    "recalibrate": "Ricalibra",
+    "checkUnitsHint": "Valore molto alto per una moneta — controlla di aver inserito i grammi (g), non i milligrammi.",
+    "doseExceedsTotal": "Questa dose supera la quantità totale sciolta.",
+    "tinyVolumeHint": "Meno di 0,1 ml è difficile da misurare con precisione — aggiungi più liquido.",
+    "lowTotalHint": "Pesare meno di {threshold} mg con una bilancia tascabile può essere impreciso.",
+    "amountLabel": "Quantità: {mg} mg"
+  },
+  "mushrooms": {
+    "lead": "I funghi freschi sono quasi tutta acqua e il contenuto di psilocibina cambia anche di tre volte tra varietà e specie.",
+    "converterKicker": "Secco · Fresco",
+    "converterTitle": "Peso e psilocibina",
+    "driedLabel": "Peso secco",
+    "freshLabel": "Peso fresco",
+    "strainLabel": "Varietà o specie",
+    "fromLog": "Dal diario",
+    "waterRangeDried": "Variazione naturale d'acqua (8–12% secco): circa {low}–{high} g secchi.",
+    "waterRangeFresh": "Variazione naturale d'acqua (8–12% secco): circa {low}–{high} g freschi.",
+    "ratioNote": "I P. cubensis freschi contengono circa il 90% d'acqua (rapporto circa 10:1 in peso).",
+    "psilocybinTitle": "Psilocibina stimata",
+    "psilocybinValue": "{low}–{high} mg",
+    "cubensisEquivTitle": "Equivalente P. cubensis standard",
+    "cubensisEquivValue": "{low}–{high} g secchi",
+    "doseBandTitle": "Fascia sulla scheda",
+    "doseBandRange": "{from} – {to}",
+    "doseBands": {
+      "below": "Sotto leggera",
+      "light": "Leggera",
+      "common": "Comune",
+      "strong": "Forte +"
+    },
+    "highVarianceNote": "Forte variabilità nei test di laboratorio: inizia più basso se il lotto non è stato testato.",
+    "invalid": "Inserisci un peso secco o fresco per calcolare.",
+    "strainsKicker": "Potenza relativa",
+    "strainsTitle": "Varietà e specie a confronto",
+    "strainsLead": "Moltiplicatori rispetto al P. cubensis standard (1×). Tocca una riga per calcolare con quella.",
+    "kind": {
+      "cultivar": "Varietà di P. cubensis",
+      "species": "Specie selvatica / distinta"
+    },
+    "multiplierSingle": "{value}×",
+    "multiplierRange": "{low}–{high}×",
+    "mgPerG": "{low}–{high} mg/g",
+    "strains": {
+      "cubensis": {
+        "name": "P. cubensis standard",
+        "note": "Golden Teacher, B+ (riferimento)"
+      },
+      "penis-envy": {
+        "name": "Penis Envy (PE)",
+        "note": "Cappelli densi, sempre sopra la media"
+      },
+      "ape": {
+        "name": "Albino Penis Envy (APE)",
+        "note": "Piccoli corpi chiari, alta densità di alcaloidi"
+      },
+      "enigma": {
+        "name": "Enigma",
+        "note": "Mutazione Tidal Wave, ampia variabilità tra lotti"
+      },
+      "semilanceata": {
+        "name": "Psilocybe semilanceata",
+        "note": "Piccolo fungo europeo da prato"
+      },
+      "cyanescens": {
+        "name": "Psilocybe cyanescens",
+        "note": "Specie lignicola, potente anche a basso peso"
+      },
+      "panaeolus-cyanescens": {
+        "name": "Panaeolus cyanescens",
+        "note": "Alti livelli di psilocibina e psilocina"
+      }
+    },
+    "variationTitle": "Perché ogni lotto varia",
+    "variationBody": "I cappelli possono contenere circa il doppio della psilocibina rispetto ai gambi, e la potenza cambia con raccolta, essiccazione e conservazione.",
+    "openCard": "Scheda Funghi",
+    "openTolerance": "Stima tolleranza"
   },
   "market": {
     "lead": "Cosa dice il monitoraggio ufficiale su prezzi di strada e purezza dove ti trovi, e chi lavora per cambiare la legge. psy.cards non vende nulla.",
@@ -351,7 +461,7 @@
     },
     "caveatTitle": "Da leggere con cautela",
     "caveatOwn": "Un prezzo non dice nulla su cosa c'è nella bustina. I dati di purezza sono medie di ciò che è stato sequestrato o consegnato: il prossimo campione può essere molto più forte, più debole o tutt'altra cosa. Solo un servizio di drug checking può dirlo.",
-    "snapshot": "Istantanea di {date}. Sono dati registrati da autorità e ricercatori. Non prezzi in tempo reale, non una raccomandazione.",
+    "snapshot": "Dati aggiornati a {date}. Sono cifre registrate da autorità e ricercatori. Non prezzi in tempo reale, non una raccomandazione.",
     "sourcesTitle": "Da dove vengono i dati",
     "lawTitle": "Stato legale",
     "lawLead": "Ogni carta mostra lo stato legale dove ti trovi, con le fonti.",
@@ -368,6 +478,14 @@
       "harm-reduction-policy": "politiche di riduzione del rischio",
       "human-rights": "diritti umani",
       "users-rights": "diritti delle persone che usano droghe"
+    },
+    "sampleOne": "1 campione",
+    "statRange": "intervallo rilevato",
+    "statMax": "limite massimo",
+    "filterPlaceholder": "Filtra sostanza…",
+    "forms": {
+      "hydrochloride": "cloridrato",
+      "sulfate": "solfato"
     }
   },
   "prompts": {
@@ -425,6 +543,12 @@
       "Cosa sto evitando da allora?",
       "Quanto voglio aspettare prima della prossima volta, e perché?",
       "Cosa porto con me, e cosa mi lascio alle spalle?"
-    ]
+    ],
+    "cardRole": "carta",
+    "previous": "Precedente",
+    "answering": "In risposta a: «{prompt}»",
+    "switchPrompt": "Passa alla carta attuale",
+    "reshuffled": "Fine del mazzo — carte rimescolate.",
+    "saveError": "Impossibile salvare la nota."
   }
 }

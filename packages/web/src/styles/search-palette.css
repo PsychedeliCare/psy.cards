@@ -233,7 +233,8 @@ html[data-color-scheme="light"] .search-palette__backdrop {
   color: var(--search-match-separator);
 }
 
-.search-review-badge {
+.search-review-badge,
+.search-palette__result-type {
   flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
@@ -247,6 +248,13 @@ html[data-color-scheme="light"] .search-palette__backdrop {
   line-height: 1.3;
   letter-spacing: 0.01em;
   white-space: nowrap;
+}
+
+.search-palette__result-type {
+  border-style: solid;
+  border-color: color-mix(in oklab, var(--color-fg) 16%, transparent);
+  background: color-mix(in oklab, var(--color-fg) 7%, transparent);
+  color: var(--color-fg-mute);
 }
 
 .search-palette__result[data-unreviewed="true"] .search-palette__result-border {

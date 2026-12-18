@@ -52,6 +52,8 @@ type Backend = {
   put(store: StoreName, value: unknown): Promise<void>;
   remove(store: StoreName, id: string): Promise<void>;
   clear(store: StoreName): Promise<void>;
+  count(store: StoreName): Promise<number>;
+  commitAll(records: { intakes: unknown[]; notes: unknown[] }, meta?: { put?: unknown; removeKey?: string }): Promise<void>;
 };
 
 function request<T>(req: IDBRequest<T>): Promise<T> {
@@ -72,7 +74,10 @@ function openDatabase(): Promise<IDBDatabase> {
     };
     open.onsuccess = () => {
       // Another tab upgrading or deleting the database must not be blocked.
-      open.result.onversionchange = () => open.result.close();
+      open.result.onversionchange = () => {
+        open.result.close();
+        backendPromise = undefined;
+      };
       resolve(open.result);
     };
     open.onerror = () => reject(open.error);
@@ -89,6 +94,21 @@ function indexedDbBackend(db: IDBDatabase): Backend {
     put: async (name, value) => void (await request(store(name, "readwrite").put(value))),
     remove: async (name, id) => void (await request(store(name, "readwrite").delete(id))),
     clear: async (name) => void (await request(store(name, "readwrite").clear())),
+    count: (name) => request(store(name, "readonly").count()),
+    commitAll: (records, meta) =>
+      new Promise((resolve, reject) => {
+        const tx = db.transaction(["intakes", "notes", "meta"], "readwrite");
+        const intakes = tx.objectStore("intakes");
+        const notes = tx.objectStore("notes");
+        const metaStore = tx.objectStore("meta");
+        for (const item of records.intakes) intakes.put(item);
+        for (const item of records.notes) notes.put(item);
+        if (meta?.put !== undefined) metaStore.put(meta.put);
+        if (meta?.removeKey !== undefined) metaStore.delete(meta.removeKey);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+        tx.onabort = () => reject(tx.error ?? new Error("aborted"));
+      }),
   };
 }
 
@@ -102,6 +122,13 @@ function memoryBackend(): Backend {
     put: async (name, value) => void stores[name].set(idOf(name, value), value),
     remove: async (name, id) => void stores[name].delete(id),
     clear: async (name) => stores[name].clear(),
+    count: async (name) => stores[name].size,
+    commitAll: async (records, meta) => {
+      for (const item of records.intakes) stores.intakes.set(idOf("intakes", item), item);
+      for (const item of records.notes) stores.notes.set(idOf("notes", item), item);
+      if (meta?.put !== undefined) stores.meta.set(idOf("meta", meta.put), meta.put);
+      if (meta?.removeKey !== undefined) stores.meta.delete(meta.removeKey);
+    },
   };
 }
 
@@ -157,7 +184,11 @@ export function setRecordsHint(present: boolean): void {
 
 /* ---------- Encryption ---------- */
 
-const toBase64 = (bytes: Uint8Array): string => btoa(String.fromCharCode(...bytes));
+const toBase64 = (bytes: Uint8Array): string => {
+  let binary = "";
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return btoa(binary);
+};
 const fromBase64 = (text: string): Uint8Array<ArrayBuffer> => {
   const binary = atob(text);
   const bytes = new Uint8Array(binary.length);
@@ -278,7 +309,7 @@ export async function unlock(passphrase: string): Promise<boolean> {
 
 export function lock(): void {
   forgetKey();
-  announce();
+  announce("lock");
 }
 
 /** Sets or changes the passphrase and encrypts everything stored so far. */
@@ -293,9 +324,9 @@ export async function setPassphrase(passphrase: string): Promise<void> {
     iterations: PBKDF2_ITERATIONS,
     check: await seal(key, CHECK_TEXT),
   };
-  await db.put("meta", meta);
+  const sealed = await encodeAll(records, key);
+  await db.commitAll(sealed, { put: meta });
   await rememberKey(key);
-  await writeAll(records, key);
   announce();
 }
 
@@ -303,9 +334,8 @@ export async function setPassphrase(passphrase: string): Promise<void> {
 export async function removePassphrase(): Promise<void> {
   const db = await backend();
   const records = await readAll();
-  await db.remove("meta", "lock");
+  await db.commitAll(records, { removeKey: "lock" });
   forgetKey();
-  await writeAll(records, null);
   announce();
 }
 
@@ -338,29 +368,50 @@ async function readAll(): Promise<{ intakes: Intake[]; notes: Note[] }> {
   };
 }
 
+async function encodeAll(records: { intakes: Intake[]; notes: Note[] }, key: CryptoKey | null): Promise<{ intakes: unknown[]; notes: unknown[] }> {
+  return {
+    intakes: await Promise.all(records.intakes.map((intake) => encode(key, intake))),
+    notes: await Promise.all(records.notes.map((note) => encode(key, note))),
+  };
+}
+
 async function writeAll(records: { intakes: Intake[]; notes: Note[] }, key: CryptoKey | null): Promise<void> {
   const db = await backend();
-  for (const intake of records.intakes) await db.put("intakes", await encode(key, intake));
-  for (const note of records.notes) await db.put("notes", await encode(key, note));
+  await db.commitAll(await encodeAll(records, key));
+}
+
+/** Whether IndexedDB / memory currently holds any intake or note (works while locked). */
+export async function hasStoredRecords(): Promise<boolean> {
+  try {
+    const db = await backend();
+    const [intakes, notes] = await Promise.all([db.count("intakes"), db.count("notes")]);
+    return intakes + notes > 0;
+  } catch {
+    return mayHaveRecords();
+  }
+}
+
+/** Reads both stores in a single decryption pass. Empty while locked. */
+export async function readAllRecords(): Promise<{ intakes: Intake[]; notes: Note[] }> {
+  try {
+    const { intakes, notes } = await readAll();
+    return {
+      intakes: intakes.sort((a, b) => b.at - a.at),
+      notes: notes.sort((a, b) => b.at - a.at),
+    };
+  } catch (error) {
+    if (error instanceof LockedError) return { intakes: [], notes: [] };
+    throw error;
+  }
 }
 
 /** Newest first. Empty while locked: check `lockState()` to tell the two apart. */
 export async function listIntakes(): Promise<Intake[]> {
-  try {
-    return (await readAll()).intakes.sort((a, b) => b.at - a.at);
-  } catch (error) {
-    if (error instanceof LockedError) return [];
-    throw error;
-  }
+  return (await readAllRecords()).intakes;
 }
 
 export async function listNotes(): Promise<Note[]> {
-  try {
-    return (await readAll()).notes.sort((a, b) => b.at - a.at);
-  } catch (error) {
-    if (error instanceof LockedError) return [];
-    throw error;
-  }
+  return (await readAllRecords()).notes;
 }
 
 export async function saveIntake(input: Partial<Intake> & Pick<Intake, "substance" | "at">): Promise<Intake> {
@@ -377,7 +428,9 @@ export async function saveIntake(input: Partial<Intake> & Pick<Intake, "substanc
 
 export async function deleteIntake(id: string): Promise<void> {
   await activeKey();
-  await (await backend()).remove("intakes", id);
+  const db = await backend();
+  await db.remove("intakes", id);
+  if ((await db.count("intakes")) + (await db.count("notes")) === 0) setRecordsHint(false);
   announce();
 }
 
@@ -395,7 +448,9 @@ export async function saveNote(input: Partial<Note> & Pick<Note, "text" | "at">)
 
 export async function deleteNote(id: string): Promise<void> {
   await activeKey();
-  await (await backend()).remove("notes", id);
+  const db = await backend();
+  await db.remove("notes", id);
+  if ((await db.count("intakes")) + (await db.count("notes")) === 0) setRecordsHint(false);
   announce();
 }
 
@@ -410,7 +465,7 @@ export async function exportLogbook(): Promise<ExportFile> {
 export async function importLogbook(json: string): Promise<{ intakes: number; notes: number }> {
   const records = parseExport(json);
   await writeAll(records, await activeKey());
-  setRecordsHint(true);
+  if (records.intakes.length + records.notes.length > 0) setRecordsHint(true);
   announce();
   return { intakes: records.intakes.length, notes: records.notes.length };
 }
@@ -430,12 +485,14 @@ let channel: BroadcastChannel | undefined;
 /** Tells this page's own messages apart from another tab's. */
 const PAGE_ID = Math.random().toString(36).slice(2);
 
-function announce(): void {
+type BroadcastPayload = { from: string; action: "change" | "lock" };
+
+function announce(action: BroadcastPayload["action"] = "change"): void {
   if (typeof document === "undefined") return;
   document.dispatchEvent(new CustomEvent(LOG_CHANGE_EVENT));
   try {
     channel ??= new BroadcastChannel(PRIVATE_DB);
-    channel.postMessage(PAGE_ID);
+    channel.postMessage({ from: PAGE_ID, action } satisfies BroadcastPayload);
   } catch {
     // No BroadcastChannel: other tabs see the change on their next load.
   }
@@ -448,7 +505,14 @@ export function onLogChange(callback: () => void): () => void {
   try {
     listener = new BroadcastChannel(PRIVATE_DB);
     listener.onmessage = (event) => {
-      if (event.data !== PAGE_ID) callback();
+      const payload = event.data as BroadcastPayload | string | undefined;
+      if (typeof payload === "string") {
+        if (payload !== PAGE_ID) callback();
+        return;
+      }
+      if (!payload || payload.from === PAGE_ID) return;
+      if (payload.action === "lock") forgetKey();
+      callback();
     };
   } catch {
     listener = undefined;

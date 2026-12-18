@@ -1,4 +1,4 @@
-import { PRIVATE_DB, mayHaveRecords, wipeLogbook } from "../lib/private-store";
+import { PRIVATE_DB, hasStoredRecords, mayHaveRecords, onLogChange, wipeLogbook } from "../lib/private-store";
 
 const SYNC_STORAGE_KEY = "psy-cards-offline-sync";
 const ENTRY_PREVIEW_LIMIT = 40;
@@ -188,10 +188,11 @@ async function refreshInventory(): Promise<void> {
     renderCaches(inventories);
 
     const lastSync = localStorage.getItem(SYNC_STORAGE_KEY);
+    const syncMs = lastSync ? Number(lastSync) : NaN;
     const syncEl = query<HTMLElement>("[data-cache-local]");
     if (syncEl) {
-      syncEl.textContent = lastSync
-        ? `Offline sync marker: ${new Date(Number(lastSync)).toLocaleString()}`
+      syncEl.textContent = Number.isFinite(syncMs) && syncMs > 0
+        ? `Offline sync marker: ${new Date(syncMs).toLocaleString()}`
         : "Offline sync marker: none";
     }
 
@@ -254,10 +255,10 @@ async function clearEverything(): Promise<void> {
   }
 }
 
-function showLogbookState(): void {
+async function showLogbookState(): Promise<void> {
   const state = query<HTMLElement>("[data-cache-logbook]");
   const button = query<HTMLButtonElement>("[data-cache-logbook-delete]");
-  const present = mayHaveRecords();
+  const present = mayHaveRecords() || (await hasStoredRecords());
   if (state) {
     state.textContent = present
       ? "This browser holds logbook entries. Clear everything leaves them alone."
@@ -278,7 +279,7 @@ async function deleteLogbook(): Promise<void> {
     console.error(error);
     setStatus("The logbook could not be deleted.", "warn");
   }
-  showLogbookState();
+  void showLogbookState();
 }
 
 export function initCacheDebugPage(): void {
@@ -305,7 +306,8 @@ export function initCacheDebugPage(): void {
       void deleteLogbook();
     }
   );
-  showLogbookState();
+  void showLogbookState();
+  onLogChange(() => void showLogbookState());
 
   const params = new URLSearchParams(window.location.search);
   if (params.has("cleared")) {
@@ -316,7 +318,9 @@ export function initCacheDebugPage(): void {
 }
 
 if (typeof window !== "undefined") {
-  window.addEventListener("DOMContentLoaded", () => {
+  if (document.readyState === "loading") {
+    window.addEventListener("DOMContentLoaded", () => initCacheDebugPage());
+  } else {
     initCacheDebugPage();
-  });
+  }
 }

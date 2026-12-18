@@ -10,6 +10,7 @@ import Calm from "../../components/tools/Calm.astro";
 import Buddy from "../../components/tools/Buddy.astro";
 import Tolerance from "../../components/tools/Tolerance.astro";
 import Powder from "../../components/tools/Powder.astro";
+import Mushrooms from "../../components/tools/Mushrooms.astro";
 import Market from "../../components/tools/Market.astro";
 import Prompts from "../../components/tools/Prompts.astro";
 import type { Tool, ToolId } from "../../data/tools";
@@ -31,12 +32,14 @@ const components = {
   buddy: Buddy,
   tolerance: Tolerance,
   powder: Powder,
+  mushrooms: Mushrooms,
   market: Market,
   prompts: Prompts,
 } satisfies Record<ToolId, unknown>;
 const Body = components[tool.id];
 const name = tt.text(`hub.names.${tool.id}`);
 const sources = toolSources(tool.id);
+const deckLayout = tool.id !== "powder" && tool.id !== "prompts";
 ---
 
 <Layout
@@ -45,8 +48,8 @@ const sources = toolSources(tool.id);
   description={tt.text(`hub.taglines.${tool.id}`)}
   headerView="tools"
 >
-  <main class:list={["tl-page", tool.hue]} data-tool={tool.id}>
-    <nav class="tl-crumbs" aria-label={tt.text("hub.title")}>
+  <main class:list={["tl-page", { "tl-page--deck": deckLayout }, tool.hue]} data-tool={tool.id}>
+    <nav class="tl-crumbs" aria-label={tt.text("shell.navLabel")}>
       <a class="tl-pill" href={localePath(locale, "/tools")}>
         <Icon name="ph:arrow-left-bold" aria-hidden="true" />
         {tt.text("shell.back")}

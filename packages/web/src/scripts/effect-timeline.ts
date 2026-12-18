@@ -11,6 +11,7 @@
 import { clockTicks, skyGradient, sunEvents, type SunAltitude } from "../lib/daylight";
 import { getTimezoneLocation } from "../lib/timezone-location";
 import { listIntakes, mayHaveRecords, onLogChange } from "../lib/private-store";
+import type { Intake } from "../lib/tools/log-model";
 import { logIntakeChecked } from "./intake-guard";
 
 const CARD = "[data-timeline]";
@@ -22,7 +23,7 @@ const HALF_DAY_MINUTES = 720;
 /** Minutes between now and intake, by substance; unset means "now". */
 const intakes = new Map<string, number>();
 /** The logbook entry behind the time shown, by substance. */
-const logged = new Map<string, { id: string; at: number }>();
+const logged = new Map<string, { at: number; intake: Intake }>();
 /** A time changed this soon after logging is a correction, not a second intake. */
 const CORRECTION_MS = 12 * 60 * 60_000;
 let initialised = false;
@@ -91,7 +92,10 @@ function renderClock(card: HTMLElement, start: number): void {
   const room = Math.max(3, Math.floor(axis.clientWidth / (parseFloat(getComputedStyle(axis).fontSize) * 5)));
   const offset = -new Date(start).getTimezoneOffset() * MINUTE;
   axis.replaceChildren(
-    ...clockTicks(start, end, offset, Math.min(room, 12)).map((time) => {
+    ...clockTicks(start, end, offset, Math.min(room, 12)).map((rawTime) => {
+      // Re-align across a DST transition so ticks stay on local wall-clock hours.
+      const shift = (new Date(start).getTimezoneOffset() - new Date(rawTime).getTimezoneOffset()) * MINUTE;
+      const time = rawTime - shift;
       const tick = document.createElement("span");
       tick.style.setProperty("--x", `${((time - start) / (end - start)) * 100}%`);
       const midnight = new Date(time).getHours() === 0 && new Date(time).getMinutes() === 0;
@@ -148,7 +152,7 @@ function render(card: HTMLElement): void {
   query(card, "controls")?.removeAttribute("hidden");
   const time = query<HTMLInputElement>(card, "time");
   const value = `${pad(date.getHours())}:${pad(date.getMinutes())}`;
-  if (time && time.value !== value) time.value = value;
+  if (time && document.activeElement !== time && time.value !== value) time.value = value;
   const shift = query<HTMLInputElement>(card, "shift");
   const relative = minutes === 0 ? (card.dataset.nowLabel ?? "") : relativeText(minutes, clockLocale(card));
   if (shift) {
@@ -193,31 +197,46 @@ function setIntake(card: HTMLElement, time: number | null): void {
 }
 
 /** Starts the timeline from a logged intake of this substance that is still running. */
-async function adoptLogged(card: HTMLElement): Promise<void> {
+async function adoptLogged(card: HTMLElement, force = false): Promise<void> {
   const key = card.dataset.timeline ?? "";
-  if (!mayHaveRecords() || intakes.has(key)) return;
+  if (!mayHaveRecords()) {
+    logged.delete(key);
+    if (force) render(card);
+    return;
+  }
   const now = Date.now();
   const span = Number(card.dataset.span) * HOUR;
   const latest = (await listIntakes()).find(
     (intake) => intake.substance === key && intake.at <= now && now - intake.at < span,
   );
-  if (!latest || intakes.has(key)) return;
-  logged.set(key, { id: latest.id, at: Math.floor(latest.at / MINUTE) * MINUTE });
-  setIntake(card, latest.at);
+  if (!latest) {
+    logged.delete(key);
+    if (force) render(card);
+    return;
+  }
+  logged.set(key, { at: Math.floor(latest.at / MINUTE) * MINUTE, intake: latest });
+  if (!intakes.has(key) || force) setIntake(card, latest.at);
 }
 
 async function logIntake(card: HTMLElement): Promise<void> {
   const key = card.dataset.timeline ?? "";
   const at = intakeTime(card);
   const known = logged.get(key);
-  const saved = await logIntakeChecked({
-    substance: key,
-    at,
-    ...(known && Math.abs(known.at - at) < CORRECTION_MS ? { id: known.id } : {}),
-  });
-  if (!saved) return;
-  logged.set(key, { id: saved.id, at });
-  setIntake(card, at);
+  const button = query<HTMLButtonElement>(card, "log");
+  if (button) button.disabled = true;
+  try {
+    const base = known && Math.abs(known.at - at) < CORRECTION_MS ? known.intake : undefined;
+    const saved = await logIntakeChecked({
+      ...(base ? { ...base } : {}),
+      substance: key,
+      at,
+    });
+    if (!saved) return;
+    logged.set(key, { at, intake: saved });
+    setIntake(card, at);
+  } finally {
+    if (button) button.disabled = logged.get(key)?.at === intakeTime(card);
+  }
 }
 
 const cardOf = (target: EventTarget | null) => (target instanceof Element ? target.closest<HTMLElement>(CARD) : null);
@@ -244,12 +263,11 @@ export function initEffectTimelines(): void {
     render(card);
     void adoptLogged(card);
   });
-  // Deleted or wiped in the logbook: stop calling the time "logged".
+  // Deleted, edited, or wiped in the logbook: keep logged state in sync.
   onLogChange(() => {
-    if (!mayHaveRecords()) {
-      logged.clear();
-      openCards().forEach(render);
-    }
+    logged.clear();
+    const cards = [...openCards()];
+    if (cards.length) cards.forEach((card) => void adoptLogged(card, true));
   });
 
   document.addEventListener("input", (event) => {
@@ -284,5 +302,16 @@ export function initEffectTimelines(): void {
     cancelAnimationFrame(resizeFrame);
     resizeFrame = requestAnimationFrame(() => openCards().forEach(render));
   });
-  window.setInterval(() => openCards().forEach(render), MINUTE);
+  let tickTimer: number | undefined;
+  const scheduleTick = () => {
+    window.clearInterval(tickTimer);
+    if (document.visibilityState === "visible") {
+      tickTimer = window.setInterval(() => openCards().forEach(render), MINUTE);
+    }
+  };
+  document.addEventListener("visibilitychange", () => {
+    scheduleTick();
+    if (document.visibilityState === "visible") openCards().forEach(render);
+  });
+  scheduleTick();
 }

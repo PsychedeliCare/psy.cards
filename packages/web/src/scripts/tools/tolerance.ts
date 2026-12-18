@@ -19,7 +19,8 @@ import type { ToolSubstance } from "../../data/tools-data";
 import { formatNumber, substanceMap, tt } from "./shared";
 
 const SVG = "http://www.w3.org/2000/svg";
-const CHART = { left: 8, right: 312, top: 8, bottom: 100 };
+const CHART = { left: 8, right: 312, top: 18, bottom: 100 };
+const PLACEHOLDERS: Record<ToleranceKind, string> = { lsd: "100", mushrooms: "2", psilocybin: "20" };
 
 let initialised = false;
 let root: HTMLElement;
@@ -32,6 +33,10 @@ function amount(kind: ToleranceKind, value: number): string {
   return `${formatNumber(roundAmount(kind, value), 1)} ${TOLERANCE_UNITS[kind]}`;
 }
 
+function rawAmount(kind: ToleranceKind, value: number): string {
+  return `${formatNumber(value, kind === "mushrooms" ? 2 : 1)} ${TOLERANCE_UNITS[kind]}`;
+}
+
 function rangeText(kind: ToleranceKind, range: Range): string {
   const low = roundAmount(kind, range.low);
   const high = roundAmount(kind, range.high);
@@ -41,7 +46,7 @@ function rangeText(kind: ToleranceKind, range: Range): string {
 }
 
 function daysText(days: number): string {
-  const whole = Math.max(1, Math.ceil(days));
+  const whole = Math.max(1, Math.round(days));
   return whole === 1 ? tt("shell.day") : tt("shell.days", { count: whole });
 }
 
@@ -66,19 +71,23 @@ function drawChart(days: number): void {
 
   const now = Math.min(end, Math.max(constants.minDays, days));
   const factor = Math.max(0, constants.a * now ** constants.b - 1);
-  const marker = find<SVGLineElement>("now");
-  marker?.setAttribute("x1", x(now).toFixed(1));
-  marker?.setAttribute("x2", x(now).toFixed(1));
+  const marker = find<SVGGElement>("marker");
+  if (marker) marker.style.transform = `translateX(${x(now).toFixed(1)}px)`;
   const dot = find<SVGCircleElement>("dot");
-  dot?.setAttribute("cx", x(now).toFixed(1));
-  dot?.setAttribute("cy", y(factor).toFixed(1));
+  if (dot) dot.style.transform = `translateY(${y(factor).toFixed(1)}px)`;
+
+  const chart = find<SVGSVGElement>("chart");
+  if (chart) {
+    const base = chart.dataset.chartLabel ?? "";
+    chart.setAttribute("aria-label", `${base} · ${daysText(days)} (+${Math.round(factor * 100)}%)`);
+  }
 
   const axis = find<SVGGElement>("axis");
   if (axis && axis.childElementCount === 0) {
     for (let day = constants.minDays; day <= end; day += day < 2 ? 2 : 3) {
       const label = document.createElementNS(SVG, "text");
       label.setAttribute("x", x(day).toFixed(1));
-      label.setAttribute("y", "116");
+      label.setAttribute("y", "118");
       label.textContent = String(day);
       axis.append(label);
     }
@@ -94,9 +103,17 @@ function update(): void {
   const nextKind = String(data.get("nextKind")) as ToleranceKind;
   root.querySelector('[data-tol-unit="last"]')!.textContent = TOLERANCE_UNITS[lastKind];
   root.querySelector('[data-tol-unit="next"]')!.textContent = TOLERANCE_UNITS[nextKind];
+  const lastInput = form.elements.namedItem("lastAmount");
+  const nextInput = form.elements.namedItem("nextAmount");
+  if (lastInput instanceof HTMLInputElement) lastInput.placeholder = PLACEHOLDERS[lastKind];
+  if (nextInput instanceof HTMLInputElement) nextInput.placeholder = PLACEHOLDERS[nextKind];
 
   const daysRaw = String(data.get("days") ?? "").trim();
   const days = number("days");
+  root.querySelectorAll<HTMLButtonElement>("[data-tol-day-preset]").forEach((button) => {
+    button.classList.toggle("is-active", daysRaw !== "" && Number(button.dataset.tolDayPreset) === days);
+  });
+
   const planned = { kind: nextKind, amount: number("nextAmount") };
   const estimate =
     daysRaw === "" ? undefined : estimateTolerance({ last: { kind: lastKind, amount: number("lastAmount") }, planned, days }, constants);
@@ -105,29 +122,40 @@ function update(): void {
   find<HTMLElement>("result")!.hidden = estimate === undefined;
   if (!estimate) return;
 
-  const atBaseline = estimate.daysToBaseline <= 0;
+  const remaining = Math.round(estimate.daysToBaseline);
+  const atBaseline = remaining <= 0;
   find("baseline")!.textContent = atBaseline
     ? tt("tolerance.baselineNow")
-    : tt("tolerance.baselineIn", { days: daysText(estimate.daysToBaseline) });
+    : tt("tolerance.baselineIn", { days: daysText(remaining) });
 
-  const plannedText = amount(planned.kind, planned.amount);
+  const plannedText = rawAmount(planned.kind, planned.amount);
   const nothing = roundAmount(planned.kind, estimate.feelsLike.high) <= 0;
   find("feels")!.textContent = nothing
     ? tt("tolerance.feelsNothing", { planned: plannedText })
     : tt("tolerance.feelsLike", { planned: plannedText, feels: rangeText(planned.kind, estimate.feelsLike) });
 
   const strong = strongFrom(planned.kind);
-  const tooMuch = !atBaseline && strong !== undefined && estimate.needed.high >= strong;
-  find("needed")!.textContent = tooMuch
-    ? tt("tolerance.waitInstead", { days: daysText(estimate.daysToBaseline) })
+  const tooMuch = !atBaseline && strong !== undefined && planned.amount < strong && estimate.needed.high >= strong;
+  const needed = find<HTMLElement>("needed")!;
+  needed.classList.toggle("tl-warn", tooMuch);
+  needed.textContent = tooMuch
+    ? tt("tolerance.waitInstead", { days: daysText(remaining) })
     : tt("tolerance.needed", { needed: rangeText(planned.kind, estimate.needed), planned: plannedText });
 
+  find<HTMLElement>("same-day")!.hidden = days >= constants.minDays;
+  const involvesLsdConversion =
+    (lastKind === "lsd" && nextKind !== "lsd") || (nextKind === "lsd" && lastKind !== "lsd");
   const cross = find<HTMLElement>("cross")!;
-  cross.hidden = !estimate.converted;
+  cross.hidden = !involvesLsdConversion;
   cross.textContent = tt("tolerance.crossNote", { lsd: 100, psilocybin: formatNumber(100 / constants.lsdUgPerPsilocybinMg) });
   find<HTMLElement>("mushroom")!.hidden = !(estimate.converted && (lastKind === "mushrooms" || nextKind === "mushrooms"));
 
   drawChart(days);
+}
+
+function normalizeUnit(unit: string | undefined): string {
+  const lower = (unit ?? "").trim().toLowerCase();
+  return lower === "ug" || lower === "mcg" ? "µg" : lower;
 }
 
 /** The latest LSD or mushroom entry of the logbook, as form values. */
@@ -143,10 +171,16 @@ async function fromLogbook(apply: boolean): Promise<boolean> {
   const fields = form.elements as unknown as Record<string, HTMLInputElement | HTMLSelectElement>;
   const kind: ToleranceKind = latest.substance === "lsd" ? "lsd" : "mushrooms";
   fields.lastKind!.value = kind;
-  if (latest.amount !== undefined && (!latest.unit || latest.unit === TOLERANCE_UNITS[kind])) {
+  if (latest.amount !== undefined && (!latest.unit || normalizeUnit(latest.unit) === TOLERANCE_UNITS[kind])) {
     fields.lastAmount!.value = String(latest.amount);
+  } else {
+    fields.lastAmount!.value = "";
   }
   fields.days!.value = String(daysBetween(latest.at, Date.now()));
+  if (!fields.nextAmount!.value.trim() && fields.lastAmount!.value) {
+    fields.nextKind!.value = kind;
+    fields.nextAmount!.value = fields.lastAmount!.value;
+  }
   update();
   return true;
 }
@@ -162,6 +196,22 @@ export function initTolerance(): void {
   const form = find<HTMLFormElement>("form");
   form?.addEventListener("input", update);
   form?.addEventListener("submit", (event) => event.preventDefault());
+  root.querySelectorAll<HTMLButtonElement>("[data-tol-day-preset]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const daysInput = form?.elements.namedItem("days");
+      if (daysInput instanceof HTMLInputElement) {
+        daysInput.value = button.dataset.tolDayPreset ?? "";
+        update();
+      }
+    });
+  });
+  find("same")?.addEventListener("click", () => {
+    if (!form) return;
+    const fields = form.elements as unknown as Record<string, HTMLInputElement | HTMLSelectElement>;
+    fields.nextKind!.value = fields.lastKind!.value;
+    fields.nextAmount!.value = fields.lastAmount!.value;
+    update();
+  });
   const logButton = find<HTMLButtonElement>("log");
   logButton?.addEventListener("click", () => void fromLogbook(true));
 

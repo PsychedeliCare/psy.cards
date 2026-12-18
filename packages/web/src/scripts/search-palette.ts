@@ -115,6 +115,7 @@ type SearchItem = {
   keywords: string[];
   statusKey?: string;
   group?: GroupName;
+  hue?: string;
   pairKeys?: [string, string];
   featured?: boolean;
   unreviewed?: boolean;
@@ -191,6 +192,17 @@ function createResultBorders(item: SearchItem): HTMLElement | null {
       stripe.className = `search-palette__result-border group-${group}`;
       wrap.appendChild(stripe);
     }
+    return wrap;
+  }
+
+  if (item.kind === "tool" && item.hue) {
+    const wrap = document.createElement("span");
+    wrap.className = "search-palette__result-borders";
+    wrap.setAttribute("aria-hidden", "true");
+
+    const stripe = document.createElement("span");
+    stripe.className = `search-palette__result-border ${item.hue}`;
+    wrap.appendChild(stripe);
     return wrap;
   }
 
@@ -571,6 +583,7 @@ function buildSearchItems(): SearchItem[] {
       typeLabel: getUiString("search.tool", "Tool"),
       aliases: [tool.id],
       keywords: uniqueStrings([tool.id, tool.title, tool.subtitle]),
+      hue: tool.hue,
       unreviewed: tool.unreviewed,
     });
   }
@@ -724,9 +737,8 @@ function setModKeyHint(): void {
   document.documentElement.dataset.modKey = isMac ? "cmd" : "ctrl";
 
   const shortcut = isMac ? "⌘F" : "Ctrl+F";
-  const title = isCoarsePointerDevice()
-    ? "Search substances and combinations"
-    : `Search substances and combinations (${shortcut})`;
+  const baseTitle = getUiString("search.placeholder", "Search substances, combos and tools");
+  const title = isCoarsePointerDevice() ? baseTitle : `${baseTitle} (${shortcut})`;
 
   document.querySelectorAll("[data-search-trigger]").forEach((trigger) => {
     if (trigger instanceof HTMLButtonElement) {
@@ -799,6 +811,13 @@ export function initSearchPalette(): void {
       link.className = getResultClass(item);
       link.href = item.href;
       link.dataset.searchResult = String(index);
+      if (item.kind === "tool") {
+        const typeBadge = document.createElement("span");
+        typeBadge.className = "search-palette__result-type";
+        typeBadge.textContent = item.typeLabel;
+        titleRow.appendChild(typeBadge);
+      }
+
       if (item.unreviewed) {
         link.dataset.unreviewed = "true";
       }
@@ -825,6 +844,13 @@ export function initSearchPalette(): void {
       name.className = "search-palette__result-name";
       name.textContent = getDisplayTitle(result);
       titleRow.appendChild(name);
+
+      if (item.kind === "tool") {
+        const typeBadge = document.createElement("span");
+        typeBadge.className = "search-palette__result-type";
+        typeBadge.textContent = item.typeLabel;
+        titleRow.appendChild(typeBadge);
+      }
 
       if (item.unreviewed) {
         const badge = document.createElement("span");

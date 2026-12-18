@@ -1,5 +1,6 @@
 ---
 import { Icon } from "@twodft/astro-icon/components";
+import ToolCard from "./ToolCard.astro";
 import type { Locale } from "../../i18n/locales";
 import { localePath } from "../../i18n/locales";
 import { BUDDY_MAX_ENTRIES, BUDDY_MAX_MESSAGE, BUDDY_MAX_NAME } from "../../lib/tools/buddy";
@@ -15,66 +16,85 @@ const tt = toolT(locale);
 
 <div class="tl-stack" data-buddy>
   <!-- What a friend sees when the link carries a card. -->
-  <section class="tl-card tl-card--tint" data-buddy-view hidden>
-    <h2 data-buddy-from></h2>
-    <p class="tl-note" data-buddy-made></p>
-    <p class="tl-buddy-message" data-buddy-message hidden></p>
-    <ul class="tl-buddy-list" data-buddy-entries></ul>
-    <div class="tl-stack">
-      <h3 class="tl-title">{tt.text("buddy.whatToDo")}</h3>
-      <p>{tt.text("buddy.whatToDoBody")}</p>
-      <a class="tl-btn tl-btn--danger tl-btn--block" href={localePath(locale, "/tools/sos")}>
-        <Icon name="ph:siren-fill" aria-hidden="true" />{tt.text("shell.emergency")}
-      </a>
-    </div>
-  </section>
-  <p class="tl-warn" data-buddy-problem hidden></p>
-  <a class="tl-btn" href={localePath(locale, "/tools/buddy")} data-buddy-own hidden>{tt.text("buddy.makeOwn")}</a>
+  <div class="tl-deck--solo">
+    <ToolCard kicker={tt.text("hub.names.buddy")} icon="qr-code-bold" meta="24 h" tint data-buddy-view hidden>
+      <h2 slot="title" data-buddy-from></h2>
+      <p class="tl-note" data-buddy-made></p>
+      <p class="tl-buddy-message" data-buddy-message hidden></p>
+      <ul class="tl-buddy-list" data-buddy-entries></ul>
+      <div class="tl-tile">
+        <h3 class="tl-title">{tt.text("buddy.whatToDo")}</h3>
+        <p>{tt.text("buddy.whatToDoBody")}</p>
+        <div class="tl-grid2">
+          <a class="tl-btn tl-btn--danger" href={localePath(locale, "/tools/sos")}>
+            <Icon name="ph:siren-fill" aria-hidden="true" />{tt.text("shell.emergency")}
+          </a>
+          <a class="tl-btn" href={`${localePath(locale, "/tools/calm")}#sitter`}>
+            <Icon name="ph:wind-bold" aria-hidden="true" />{tt.text("buddy.openCalm")}
+          </a>
+        </div>
+      </div>
+    </ToolCard>
+    <p class="tl-warn" role="alert" data-buddy-problem hidden></p>
+    <a class="tl-btn" href={localePath(locale, "/tools/buddy")} data-buddy-own hidden>{tt.text("buddy.makeOwn")}</a>
+  </div>
 
   <!-- Making a card. -->
-  <form class="tl-card" data-buddy-form hidden>
-    <div class="tl-stack">
-      <h2>{tt.text("buddy.pick")}</h2>
-      <p class="tl-note">{tt.text("buddy.pickHint", { max: BUDDY_MAX_ENTRIES })}</p>
-      <ul class="tl-buddy-pick" data-buddy-pick></ul>
-      <div class="tl-stack" data-buddy-empty hidden>
-        <p class="tl-note">{tt.text("buddy.pickEmpty")}</p>
-        <a class="tl-btn" href={`${localePath(locale, "/tools/logbook")}#add`}>
-          <Icon name="ph:plus-bold" aria-hidden="true" />{tt.text("buddy.pickLog")}
-        </a>
+  <div class="tl-deck">
+    <ToolCard as="form" kicker={tt.text("hub.names.buddy")} title={tt.text("buddy.pick")} icon="qr-code-bold" meta="24 h" data-buddy-form hidden>
+      <div class="tl-tile">
+        <div class="tl-row tl-row--between">
+          <span class="tl-note" id="buddy-pick-hint">{tt.text("buddy.pickHint", { max: BUDDY_MAX_ENTRIES })}</span>
+          <span class="tl-note" data-buddy-count></span>
+        </div>
+        <ul class="tl-buddy-pick" data-buddy-pick aria-describedby="buddy-pick-hint"></ul>
+        <div class="tl-stack" data-buddy-locked hidden>
+          <p class="tl-note">{tt.text("buddy.locked")}</p>
+          <a class="tl-btn" href={localePath(locale, "/tools/logbook")}>
+            <Icon name="ph:lock-key-open-fill" aria-hidden="true" />{tt.text("sos.logOpen")}
+          </a>
+        </div>
+        <div class="tl-stack" data-buddy-empty hidden>
+          <p class="tl-note">{tt.text("buddy.pickEmpty")}</p>
+          <a class="tl-btn" href={`${localePath(locale, "/tools/logbook")}#add`}>
+            <Icon name="ph:plus-bold" aria-hidden="true" />{tt.text("buddy.pickLog")}
+          </a>
+        </div>
       </div>
-    </div>
-    <div class="tl-grid2">
-      <label class="tl-field">
-        <span>{tt.text("buddy.yourName")} ({tt.text("buddy.optional")})</span>
-        <input class="tl-input" type="text" name="name" maxlength={BUDDY_MAX_NAME} autocomplete="given-name" />
-      </label>
-      <label class="tl-field">
-        <span>{tt.text("buddy.message")} ({tt.text("buddy.optional")})</span>
-        <input class="tl-input" type="text" name="message" maxlength={BUDDY_MAX_MESSAGE} placeholder={tt.text("buddy.messagePlaceholder")} />
-      </label>
-    </div>
-    <button class="tl-btn tl-btn--primary" type="submit" data-buddy-make disabled>
-      <Icon name="ph:qr-code-bold" aria-hidden="true" />{tt.text("buddy.make")}
-    </button>
-  </form>
+      <div class="tl-grid2">
+        <label class="tl-field">
+          <span>{tt.text("buddy.yourName")} ({tt.text("buddy.optional")})</span>
+          <input class="tl-input" type="text" name="name" maxlength={BUDDY_MAX_NAME} autocomplete="given-name" />
+        </label>
+        <label class="tl-field">
+          <span>{tt.text("buddy.message")} ({tt.text("buddy.optional")})</span>
+          <input class="tl-input" type="text" name="message" maxlength={BUDDY_MAX_MESSAGE} placeholder={tt.text("buddy.messagePlaceholder")} />
+        </label>
+      </div>
+      <button class="tl-btn tl-btn--primary" type="submit" data-buddy-make disabled>
+        <Icon name="ph:qr-code-bold" aria-hidden="true" />{tt.text("buddy.make")}
+      </button>
+    </ToolCard>
 
-  <section class="tl-card" data-buddy-result hidden>
-    <div class="tl-buddy-qr" data-buddy-qr role="img" aria-label={tt.text("buddy.qrAlt")}></div>
-    <label class="tl-field">
-      <span>{tt.text("buddy.linkLabel")}</span>
-      <input class="tl-input" type="text" readonly data-buddy-link />
-    </label>
-    <div class="tl-row">
-      <button class="tl-btn" type="button" data-buddy-copy data-done={tt.text("shell.copied")}>
-        <Icon name="ph:copy-bold" aria-hidden="true" /><span>{tt.text("shell.copy")}</span>
-      </button>
-      <button class="tl-btn" type="button" data-buddy-share hidden>
-        <Icon name="ph:share-network-bold" aria-hidden="true" />{tt.text("shell.share")}
-      </button>
-    </div>
-    <p class="tl-note">{tt.text("buddy.privacy")}</p>
-  </section>
+    <ToolCard kicker={tt.text("hub.names.buddy")} title={tt.text("buddy.linkLabel")} icon="share-network-bold" meta="24 h" data-buddy-result hidden>
+      <p class="tl-warn" data-buddy-stale hidden>{tt.text("buddy.staleNotice")}</p>
+      <div class="tl-buddy-qr" data-buddy-qr role="img" aria-label={tt.text("buddy.qrAlt")} hidden></div>
+      <label class="tl-field">
+        <span>{tt.text("buddy.linkLabel")}</span>
+        <input class="tl-input" type="text" readonly data-buddy-link />
+      </label>
+      <div class="tl-row">
+        <button class="tl-btn" type="button" data-buddy-copy data-copy={tt.text("shell.copy")} data-done={tt.text("shell.copied")}>
+          <Icon name="ph:copy-bold" aria-hidden="true" /><span>{tt.text("shell.copy")}</span>
+        </button>
+        <button class="tl-btn" type="button" data-buddy-share hidden>
+          <Icon name="ph:share-network-bold" aria-hidden="true" />{tt.text("shell.share")}
+        </button>
+        <span class="sr-only" role="status" data-buddy-copy-status></span>
+      </div>
+      <p class="tl-note">{tt.text("buddy.privacy")}</p>
+    </ToolCard>
+  </div>
 </div>
 
 <script>

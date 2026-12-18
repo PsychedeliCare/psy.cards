@@ -48,14 +48,15 @@
     "navCombos": "Combos",
     "closeCard": "Fermer la carte",
     "categoriesAria": "Catégories de substances",
-    "viewSwitchAria": "Basculer entre substances, combinaisons et outils",
+    "viewSwitchAria": "Basculer entre substances, combinaisons, outils et guides",
     "viewList": "Liste",
     "viewWheel": "Roue",
     "browseSwitchAria": "Basculer entre la roue et la liste",
     "tabUnreviewed": "Non révisés",
     "unreviewedToggleTitle": "Afficher ou masquer les substances en attente de révision par des pairs",
     "unreviewedToggleAria": "Afficher les substances non révisées",
-    "navTools": "Outils"
+    "navTools": "Outils",
+    "navGuides": "Guides"
   },
   "footer": {
     "projectBy": "Un projet de",
@@ -238,7 +239,7 @@
     "chartIssueLink": "psy.cards sur GitHub"
   },
   "search": {
-    "placeholder": "Rechercher des substances et des combinaisons…",
+    "placeholder": "Rechercher substances, combos et outils…",
     "empty": "Aucun résultat trouvé.",
     "substance": "Substance",
     "combo": "Combo",
@@ -412,6 +413,26 @@
     },
     "sosOpen": "Vue urgence",
     "toleranceOpen": "Estimation de la tolérance",
+    "powderOpen": "Balance et dosage volumétrique",
+    "logOpen": "Noter une prise",
+    "promptsOpen": "Cartes d'intégration",
+    "calmOpen": "Compagnon calme",
+    "buddyOpen": "Carte binôme",
+    "mushroomConverterOpen": "Convertisseur frais/sec et psilocybine",
+    "mushroomPotencyTitle": "Puissance relative selon la variété ou l'espèce",
+    "mushroomPotencyLead": "Facteur estimé par rapport au P. cubensis sec standard (Golden Teacher, B+)\u00a0:",
+    "mushroomPotencyCaveat": "La teneur varie fortement selon les lots (chapeaux/pieds, récolte, séchage). Commence plus bas avec les variétés puissantes.",
+    "mushroomMultSingle": "{value}×",
+    "mushroomMultRange": "{low}–{high}×",
+    "mushroomStrains": {
+      "cubensis": "P. cubensis standard (Golden Teacher, B+)",
+      "penis-envy": "Penis Envy (PE)",
+      "ape": "Albino Penis Envy (APE)",
+      "enigma": "Enigma",
+      "semilanceata": "Psilocybe lancéolé",
+      "cyanescens": "Psilocybe cyanescens",
+      "panaeolus-cyanescens": "Panaeolus cyanescens"
+    },
     "cart": "Ajouter au panier",
     "knowdrugs": "Sur KnowDrugs",
     "knowdrugsNote": "Alertes et résultats d'analyse sur knowdrugs.app"
@@ -486,7 +507,7 @@
     "title": "Horloge des prises",
     "open": "Ouvrir l'horloge des prises",
     "close": "Fermer l'horloge des prises",
-    "takenAt": "pris à {time}",
+    "takenAt": "prise à {time}",
     "ago": "il y a {span}",
     "minutes": "{minutes} min",
     "hours": "{hours} h",
@@ -507,22 +528,22 @@
     "emergency": "Urgence",
     "more": "+{count}",
     "water": "Il est tard. De l'eau et quelque chose à manger ?",
-    "dismiss": "Ignorer",
-    "prompt": "Hier : {name}. Tirer une carte d'intégration ?",
+    "dismiss": "Fermer",
+    "prompt": "Après {name} : tirer une carte d'intégration ?",
     "promptOpen": "Tirer une carte",
     "comboTitle": "{name} agit peut-être encore",
-    "comboBody": "Noté il y a {span}. Avec {other} :",
+    "comboBody": "Noté il y a {span}. Avec {other} :",
     "comboUnknown": "Cette paire n'est pas dans le tableau des combinaisons. Cela veut dire inconnu, pas sans risque.",
     "comboSave": "Noter quand même",
     "comboCancel": "Ne pas noter",
-    "comboOpen": "Lire sur cette combinaison",
+    "comboOpen": "En savoir plus sur cette combinaison",
     "locked": "Ton journal est verrouillé.",
     "unlock": "Le déverrouiller dans le journal",
     "saved": "Noté.",
-    "notSaved": "Noté pour cet onglet seulement : ce navigateur bloque le stockage."
+    "notSaved": "Noté pour cet onglet seulement : ce navigateur bloque le stockage."
   },
   "cart": {
-    "title": "Ton panier est vide : c'est la loi",
+    "title": "Ton panier est vide : c'est la loi",
     "lead": "psy.cards ne vend rien. Voici ce qui te sépare d'un produit légal et analysé.",
     "status": "Statut légal · {country}",
     "statusUnknown": "Pas encore renseigné ({country}).",
@@ -532,7 +553,7 @@
     "priceSource": "{source}, {year}",
     "checking": "Faire analyser",
     "noChecking": "Aucun service d'analyse de produits recensé ({country}).",
-    "reform": "Ils travaillent à changer la loi",
+    "reform": "Agir pour changer la loi",
     "noReform": "Aucune organisation recensée pour le moment ({country}).",
     "market": "Prix et loi en détail",
     "noCountry": "Choisis ton pays pour voir la loi, les prix et les services.",
@@ -547,7 +568,9 @@
       "mean": "moyenne",
       "median": "médiane",
       "typical": "valeur typique",
-      "mode": "valeur la plus fréquente"
+      "mode": "valeur la plus fréquente",
+      "range": "fourchette",
+      "max": "plafond"
     },
     "products": {
       "herbalCannabis": "Herbe de cannabis",
@@ -563,6 +586,9 @@
       "lsdUnit": "LSD",
       "ketamine": "Kétamine",
       "mushrooms": "Champignons"
-    }
+    },
+    "titleLegal": "Rien à vendre ici",
+    "leadLegal": "psy.cards ne vend rien. Voici le statut légal et les repères de réduction des risques là où tu es.",
+    "moreRows": "+{count} de plus dans Marché et loi"
   }
 }

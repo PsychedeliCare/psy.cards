@@ -32,7 +32,8 @@
       "sublingual": "Under the tongue",
       "rectal": "Rectal",
       "injected": "Injected"
-    }
+    },
+    "navLabel": "Tool navigation"
   },
   "hub": {
     "title": "Tools",
@@ -47,6 +48,7 @@
       "buddy": "Buddy card",
       "tolerance": "Tolerance",
       "powder": "Powder & scales",
+      "mushrooms": "Mushrooms converter",
       "market": "Market & law",
       "prompts": "Integration cards"
     },
@@ -57,9 +59,11 @@
       "buddy": "One QR code tells a friend what you took and when.",
       "tolerance": "How much LSD or psilocybin tolerance is left, and when it is gone.",
       "powder": "Check your scale, dose by volume, see why eyeballing fails.",
+      "mushrooms": "Convert fresh and dried weights, psilocybin equivalent and strain potency.",
       "market": "Official prices and purity, and who is working to change the law.",
       "prompts": "Questions for before, the day after and a week on."
-    }
+    },
+    "nearYouIn": "Services near you · {country}"
   },
   "sos": {
     "lead": "Someone can't be woken, isn't breathing normally, has a seizure or chest pain? Call now.",
@@ -100,7 +104,10 @@
     "logOpen": "Open the logbook",
     "policeTitle": "Will police come?",
     "linesTitle": "Helplines",
-    "linesNote": "For advice and support. In an emergency, call the number at the top."
+    "linesNote": "For advice and support. In an emergency, call the number at the top.",
+    "calmTitle": "Panic or overwhelmed, but breathing normally?",
+    "calmLead": "If nobody is in physical danger, Calm can help steady breathing and ground the moment.",
+    "calmOpen": "Open Calm"
   },
   "logbook": {
     "lead": "What you took and when. It helps you space doses, notice patterns, and tell paramedics exactly what happened.",
@@ -162,7 +169,25 @@
     "unlockLead": "Enter your passphrase to read and add entries.",
     "importReplace": "Entries with the same id are replaced; nothing else is removed.",
     "backupTitle": "Copy and restore",
-    "spacingUntil": "Card spacing: from {date}"
+    "spacingUntil": "Card spacing: from {date}",
+    "emptyHint": "You can also log directly from any substance card's timeline.",
+    "importedOne": "Imported 1 entry.",
+    "deleted": "Entry deleted.",
+    "exported": "Logbook copy downloaded.",
+    "lockSaved": "Passphrase saved.",
+    "lockRemoved": "Passphrase removed.",
+    "changePassphrase": "Change passphrase",
+    "removePassphraseConfirm": "Remove the passphrase and store entries unencrypted on this device?",
+    "showPassphrase": "Show passphrase",
+    "hidePassphrase": "Hide passphrase",
+    "invalidOther": "Enter a substance name.",
+    "invalidTime": "Enter a valid date and time.",
+    "units": {
+      "week": "weeks",
+      "weekOne": "week",
+      "month": "months",
+      "monthOne": "month"
+    }
   },
   "calm": {
     "lead": "A hard moment passes. Right now there is nothing to solve. Just breathe with the circle.",
@@ -199,7 +224,7 @@
     "easesLine": "{name}, taken at {taken}. The main effects usually ease around {time}.",
     "easesPast": "{name}, taken at {taken}. The main effects have usually eased by now.",
     "urgentTitle": "This is an emergency if",
-    "urgent": "there is chest pain, trouble breathing, a seizure, a very hot body, or someone can't be woken.",
+    "urgent": "There is chest pain, trouble breathing, a seizure, a very hot body, or someone can't be woken.",
     "sitterTitle": "Sitting with someone",
     "sitter": [
       "Make it safe first: a quieter place, less light, fewer people, water and warmth.",
@@ -217,7 +242,8 @@
     ],
     "breatheStart": "Start breathing",
     "breatheStop": "Stop",
-    "groundStart": "Begin"
+    "groundStart": "Begin",
+    "cycles": "{count} breaths"
   },
   "buddy": {
     "lead": "One QR code tells a friend what you took and when. They can watch the clock with you and know what to do.",
@@ -243,7 +269,13 @@
     "safety": "Signs of too much",
     "whatToDo": "If you're worried",
     "whatToDoBody": "Stay with them. Open the emergency view if they can't be woken, breathe badly or have a seizure.",
-    "makeOwn": "Make your own"
+    "makeOwn": "Make your own",
+    "locked": "Your logbook is locked. Unlock it to pick entries.",
+    "selectedCount": "{count} / {max} selected",
+    "expiresAt": "expires {time}",
+    "justNow": "just now",
+    "staleNotice": "Changed above — create the card again to update this QR code.",
+    "openCalm": "Guide for a friend"
   },
   "tolerance": {
     "lead": "LSD and psilocybin build tolerance within a day, and each builds it for the other. Taking more soon after adds strain more than effect.",
@@ -263,7 +295,7 @@
     "baselineIn": "in about {days}",
     "baselineNow": "You're there",
     "baselineNote": "The curve reaches zero after {days} days. Studies point to a shorter time, see below.",
-    "feelsTitle": "The same dose today",
+    "feelsTitle": "How your planned dose would feel today",
     "feelsLike": "{planned} would feel like about {feels}",
     "feelsNothing": "{planned} would do very little",
     "neededTitle": "What the estimate gives for the usual effect",
@@ -284,13 +316,15 @@
       "LSD, psilocybin and mescaline share this tolerance. From psilocybin it was weaker.",
       "Most of it had faded {largely} days after the last dose, and it was gone after about {low} to {high} days."
     ],
-    "studiesNote": "These come from small studies of the 1950s and 60s with daily dosing in a clinic. Nobody has measured it after a single dose at home."
+    "studiesNote": "These come from small studies of the 1950s and 60s with daily dosing in a clinic. Nobody has measured it after a single dose at home.",
+    "sameDayNote": "Same-day timing clamps to day 1 on this curve.",
+    "sameDose": "Same as last time"
   },
   "powder": {
     "lead": "Milligrams decide the night. A scale you have checked and a measured liquid beat a guess every time.",
-    "tabScale": "Check your scale",
-    "tabVolume": "Dose by volume",
-    "tabSize": "Why eyeballing fails",
+    "tabScale": "Scale check",
+    "tabVolume": "By volume",
+    "tabSize": "By eye",
     "scaleLead": "Weigh a clean, recent coin. Its official weight tells you how far off your scale is at that weight.",
     "coin": "Coin",
     "coinGroups": {
@@ -299,7 +333,7 @@
     },
     "reading": "Your scale shows",
     "grams": "g",
-    "offBy": "Your scale reads {mg} mg {direction} at {mass} g ({percent} %).",
+    "offBy": "Your scale reads {mg} mg {direction} at {mass} g ({percent}%).",
     "directionHigh": "too high",
     "directionLow": "too low",
     "spotOn": "Spot on at {mass} g.",
@@ -323,14 +357,90 @@
     ],
     "sizeLead": "The same weight can make a small pile or a large one. It depends on how fluffy the powder is.",
     "calibrate": "Match the box to a bank card",
-    "calibrateHint": "Hold a card against the screen and move the slider until the box is the same size.",
+    "calibrateHint": "Hold a bank card upright (portrait) against the screen and adjust until the box matches.",
     "calibrated": "Sizes below are true to life on this screen.",
     "amountMg": "Amount",
     "fluffy": "fluffy",
     "medium": "medium",
     "dense": "dense",
     "sizeEach": "Each disc is {mg} mg, spread {height} mm thick, at the density of a measured pharmaceutical powder.",
-    "sizeConclusion": "All three weigh the same. A cut or a different crystal form changes it again. Nobody can dose by eye."
+    "sizeConclusion": "All three weigh the same. A cut or a different crystal form changes it again. Nobody can dose by eye.",
+    "recalibrate": "Recalibrate",
+    "checkUnitsHint": "That reading is very high for a coin — check you entered grams (g), not milligrams.",
+    "doseExceedsTotal": "That dose is larger than the total substance dissolved.",
+    "tinyVolumeHint": "Under 0.1 ml is hard to measure reliably — dissolve in more liquid.",
+    "lowTotalHint": "Weighing under {threshold} mg on a pocket scale can be inaccurate.",
+    "amountLabel": "Amount: {mg} mg"
+  },
+  "mushrooms": {
+    "lead": "Fresh mushrooms are mostly water, and strains differ several-fold in psilocybin content. Convert weight and compare potency before dosing.",
+    "converterKicker": "Dried · Fresh",
+    "converterTitle": "Weight & psilocybin converter",
+    "driedLabel": "Dried weight",
+    "freshLabel": "Fresh weight",
+    "strainLabel": "Strain or species",
+    "fromLog": "Use my logbook",
+    "waterRangeDried": "Natural water variation (8–12% dry): about {low}–{high} g dried.",
+    "waterRangeFresh": "Natural water variation (8–12% dry): about {low}–{high} g fresh.",
+    "ratioNote": "Fresh P. cubensis mushrooms are roughly 90% water (about 10:1 by weight).",
+    "psilocybinTitle": "Estimated psilocybin",
+    "psilocybinValue": "{low}–{high} mg",
+    "cubensisEquivTitle": "Equivalent standard P. cubensis",
+    "cubensisEquivValue": "{low}–{high} g dried",
+    "doseBandTitle": "Card dose band",
+    "doseBandRange": "{from} – {to}",
+    "doseBands": {
+      "below": "Below light",
+      "light": "Light",
+      "common": "Common",
+      "strong": "Strong+"
+    },
+    "highVarianceNote": "Potency spans a wide range in lab tests: start lower if your batch has not been tested.",
+    "invalid": "Enter a dried or fresh weight to calculate.",
+    "strainsKicker": "Relative potency",
+    "strainsTitle": "Strains & species compared",
+    "strainsLead": "Multipliers are compared against standard P. cubensis (1×). Tap a row to calculate with it.",
+    "kind": {
+      "cultivar": "P. cubensis cultivar",
+      "species": "Wild / distinct species"
+    },
+    "multiplierSingle": "{value}×",
+    "multiplierRange": "{low}–{high}×",
+    "mgPerG": "{low}–{high} mg/g",
+    "strains": {
+      "cubensis": {
+        "name": "Standard P. cubensis",
+        "note": "Golden Teacher, B+ (baseline)"
+      },
+      "penis-envy": {
+        "name": "Penis Envy (PE)",
+        "note": "Dense caps, consistently above baseline"
+      },
+      "ape": {
+        "name": "Albino Penis Envy (APE)",
+        "note": "Small pale fruiting bodies, high alkaloid density"
+      },
+      "enigma": {
+        "name": "Enigma",
+        "note": "Tidal Wave mutation, wide batch-to-batch spread"
+      },
+      "semilanceata": {
+        "name": "Liberty Caps",
+        "note": "Small European grassland mushroom"
+      },
+      "cyanescens": {
+        "name": "Wavy Caps",
+        "note": "Wood-loving species, potent even in small weight"
+      },
+      "panaeolus-cyanescens": {
+        "name": "Blue Meanies (Panaeolus)",
+        "note": "High total psilocybin & psilocin"
+      }
+    },
+    "variationTitle": "Why every batch varies",
+    "variationBody": "Caps can hold roughly twice as much psilocybin per gram as stems, and potency shifts with flush, drying, and storage.",
+    "openCard": "Mushrooms card",
+    "openTolerance": "Tolerance estimate"
   },
   "market": {
     "lead": "What official monitoring says about street prices and purity where you are, and who is working to change the law. psy.cards sells nothing.",
@@ -368,6 +478,14 @@
       "harm-reduction-policy": "harm reduction policy",
       "human-rights": "human rights",
       "users-rights": "rights of people who use drugs"
+    },
+    "sampleOne": "1 sample",
+    "statRange": "recorded range",
+    "statMax": "upper bound",
+    "filterPlaceholder": "Filter substance…",
+    "forms": {
+      "hydrochloride": "hydrochloride",
+      "sulfate": "sulfate"
     }
   },
   "prompts": {
@@ -425,6 +543,12 @@
       "What have I been avoiding since?",
       "How long do I want to wait before next time, and why?",
       "What am I taking with me, and what am I leaving behind?"
-    ]
+    ],
+    "cardRole": "card",
+    "previous": "Previous",
+    "answering": "Answering: “{prompt}”",
+    "switchPrompt": "Switch to current card",
+    "reshuffled": "End of deck — shuffled again.",
+    "saveError": "Could not save note."
   }
 }

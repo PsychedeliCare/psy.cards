@@ -1,0 +1,204 @@
+---
+import { Icon } from "@twodft/astro-icon/components";
+import ToolCard from "./ToolCard.astro";
+import { toolConstants } from "../../data/tool-constants";
+import type { Locale } from "../../i18n/locales";
+import { localePath } from "../../i18n/locales";
+import { toolT } from "../../i18n/tools";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const tt = toolT(locale);
+const mushrooms = toolConstants.mushrooms;
+const MAX_MULTIPLIER = 3.5;
+const presets = [0.5, 1, 2, 3.5];
+
+const formatMult = (low: number, high: number) =>
+  low === high
+    ? tt.text("mushrooms.multiplierSingle", { value: low })
+    : tt.text("mushrooms.multiplierRange", { low, high });
+
+const pct = (value: number) => `${Math.min(100, Math.max(0, (value / MAX_MULTIPLIER) * 100)).toFixed(1)}%`;
+---
+
+<div
+  class="tl-deck"
+  data-mushrooms
+  data-constants={JSON.stringify({
+    dryFraction: mushrooms.dryFraction,
+    strains: mushrooms.strains.map((strain) => ({
+      id: strain.id,
+      multiplier: strain.multiplier,
+      psilocybinMgPerG: strain.psilocybinMgPerG,
+      highVariance: Boolean(strain.highVariance),
+    })),
+  })}
+>
+  <ToolCard
+    kicker={tt.text("mushrooms.converterKicker")}
+    title={tt.text("mushrooms.converterTitle")}
+    icon="plant-fill"
+    meta="Gotvaldová (2021)"
+  >
+    <div class="tl-tile">
+      <div class="tl-mush-pair">
+        <label class="tl-field">
+          <span>{tt.text("mushrooms.driedLabel")}</span>
+          <span class="tl-unit">
+            <input
+              class="tl-input"
+              type="number"
+              min="0"
+              max="10000"
+              step="any"
+              inputmode="decimal"
+              value="2"
+              data-mush-dried
+            />
+            <span>g</span>
+          </span>
+        </label>
+
+        <span class="tl-mush-swap" aria-hidden="true">
+          <Icon name="ph:arrows-left-right-fill" />
+        </span>
+
+        <label class="tl-field">
+          <span>{tt.text("mushrooms.freshLabel")}</span>
+          <span class="tl-unit">
+            <input
+              class="tl-input"
+              type="number"
+              min="0"
+              max="100000"
+              step="any"
+              inputmode="decimal"
+              value="20"
+              data-mush-fresh
+            />
+            <span>g</span>
+          </span>
+        </label>
+      </div>
+
+      <div class="tl-row">
+        {
+          presets.map((amount) => (
+            <button class="tl-pill tl-pill--preset" type="button" data-mush-preset={amount}>
+              {amount} g
+            </button>
+          ))
+        }
+        <button class="tl-btn tl-btn--quiet" type="button" data-mush-log hidden>
+          <Icon name="ph:notebook-fill" aria-hidden="true" />
+          {tt.text("mushrooms.fromLog")}
+        </button>
+      </div>
+
+      <p class="tl-note" data-mush-water-range></p>
+      <p class="tl-note">{tt.text("mushrooms.ratioNote")}</p>
+    </div>
+
+    <div class="tl-tile">
+      <label class="tl-field">
+        <span>{tt.text("mushrooms.strainLabel")}</span>
+        <select class="tl-input" data-mush-strain>
+          {
+            mushrooms.strains.map((strain) => (
+              <option value={strain.id}>
+                {tt.text(`mushrooms.strains.${strain.id}.name`)} · {formatMult(strain.multiplier.low, strain.multiplier.high)}
+              </option>
+            ))
+          }
+        </select>
+      </label>
+    </div>
+
+    <p class="tl-note" data-mush-invalid hidden>{tt.text("mushrooms.invalid")}</p>
+
+    <div class="tl-tile tl-tile--tint" data-mush-result aria-live="polite" aria-atomic="true">
+      <div class="tl-stat">
+        <span class="tl-stat__label">{tt.text("mushrooms.psilocybinTitle")}</span>
+        <span class="tl-stat__value" data-mush-psilocybin></span>
+      </div>
+
+      <div class="tl-stat" data-mush-equiv-wrap hidden>
+        <span class="tl-stat__label">{tt.text("mushrooms.cubensisEquivTitle")}</span>
+        <span class="tl-stat__value tl-stat__value--small" data-mush-equiv></span>
+      </div>
+
+      <div class="tl-row tl-row--between">
+        <span class="tl-label">{tt.text("mushrooms.doseBandTitle")}</span>
+        <span class="tl-chip" data-mush-band></span>
+      </div>
+
+      <p class="tl-warn" data-mush-variance hidden>{tt.text("mushrooms.highVarianceNote")}</p>
+    </div>
+  </ToolCard>
+
+  <ToolCard
+    kicker={tt.text("mushrooms.strainsKicker")}
+    title={tt.text("mushrooms.strainsTitle")}
+    icon="scales-fill"
+    meta="Hyphae Labs · Gotvaldová (2022)"
+  >
+    <p class="tl-note">{tt.text("mushrooms.strainsLead")}</p>
+
+    <ul class="tl-mush-strains" role="list">
+      {
+        mushrooms.strains.map((strain, index) => (
+          <li>
+            <button
+              type="button"
+              class:list={["tl-mush-strain", { "is-active": index === 0 }]}
+              data-mush-strain-pick={strain.id}
+              aria-pressed={index === 0 ? "true" : "false"}
+            >
+              <span class="tl-mush-strain__top">
+                <span class="tl-mush-strain__name">{tt.text(`mushrooms.strains.${strain.id}.name`)}</span>
+                <span class="tl-chip">{formatMult(strain.multiplier.low, strain.multiplier.high)}</span>
+              </span>
+              <span class="tl-mush-strain__sub">
+                <em>{strain.species}</em> · {tt.text(`mushrooms.kind.${strain.kind}`)} · {tt.text(`mushrooms.strains.${strain.id}.note`)}
+              </span>
+              <span class="tl-mush-strain__meter">
+                <span class="tl-mush-bar" aria-hidden="true">
+                  <span style={`--low: ${pct(strain.multiplier.low)}; --high: ${pct(strain.multiplier.high)}`}></span>
+                </span>
+                <span class="tl-mush-strain__mg">
+                  {tt.text("mushrooms.mgPerG", {
+                    low: strain.psilocybinMgPerG.low,
+                    high: strain.psilocybinMgPerG.high,
+                  })}
+                </span>
+              </span>
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="tl-tile">
+      <h3 class="tl-title">{tt.text("mushrooms.variationTitle")}</h3>
+      <p class="tl-note">{tt.text("mushrooms.variationBody")}</p>
+      <div class="tl-row">
+        <a class="tl-btn tl-btn--quiet" href={localePath(locale, "/mushrooms")}>
+          <Icon name="ph:cards-fill" aria-hidden="true" />
+          {tt.text("mushrooms.openCard")}
+        </a>
+        <a class="tl-btn tl-btn--quiet" href={`${localePath(locale, "/tools/tolerance")}#mushrooms`}>
+          <Icon name="ph:hourglass-medium-fill" aria-hidden="true" />
+          {tt.text("mushrooms.openTolerance")}
+        </a>
+      </div>
+    </div>
+  </ToolCard>
+</div>
+
+<script>
+  import { initMushrooms } from "../../scripts/tools/mushrooms.ts";
+  initMushrooms();
+</script>

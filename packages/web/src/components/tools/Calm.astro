@@ -4,6 +4,7 @@
  * script only runs the pacer, the grounding steps and the logbook line.
  */
 import { Icon } from "@twodft/astro-icon/components";
+import ToolCard from "./ToolCard.astro";
 import { toolConstants } from "../../data/tool-constants";
 import type { Locale } from "../../i18n/locales";
 import { localePath } from "../../i18n/locales";
@@ -20,15 +21,28 @@ const idle = tt.text("calm.breatheIdle", { inhale: inhaleSeconds, exhale: exhale
 ---
 
 <div class="tl-stack tl-calm" data-calm data-tabs-scope>
-  <div class="tl-seg" role="tablist" data-tabs>
+  <div class="tl-seg" role="tablist" aria-label={tt.text("hub.names.calm")} data-tabs>
     <button type="button" role="tab" data-tab="self" aria-selected="true">{tt.text("calm.tabSelf")}</button>
     <button type="button" role="tab" data-tab="sitter" aria-selected="false">{tt.text("calm.tabSitter")}</button>
   </div>
 
-  <div class="tl-stack" data-panel="self" role="tabpanel">
-    <section class="tl-card tl-calm__pacer" data-calm-pacer data-inhale={inhaleSeconds} data-exhale={exhaleSeconds}>
-      <h2>{tt.text("calm.breatheTitle")}</h2>
+  <div class="tl-deck" data-panel="self" role="tabpanel">
+    <ToolCard
+      class="tl-calm__pacer"
+      kicker={tt.text("calm.tabSelf")}
+      title={tt.text("calm.breatheTitle")}
+      icon="wind-bold"
+      meta="NHS · Zaccaro (2018)"
+      tint
+      data-calm-pacer
+      data-inhale={inhaleSeconds}
+      data-exhale={exhaleSeconds}
+    >
       <div class="tl-calm__stage" aria-hidden="true">
+        <svg class="tl-calm__arc" viewBox="0 0 100 100">
+          <circle class="tl-calm__arc-track" cx="50" cy="50" r="47" />
+          <circle class="tl-calm__arc-fill" cx="50" cy="50" r="47" data-calm-arc />
+        </svg>
         <div class="tl-calm__ring"></div>
         <div class="tl-calm__orb" data-calm-orb></div>
         <span class="tl-calm__count" data-calm-count></span>
@@ -43,6 +57,7 @@ const idle = tt.text("calm.breatheIdle", { inhale: inhaleSeconds, exhale: exhale
       >
         {idle}
       </p>
+      <p class="tl-note" data-calm-cycles data-template={tt.text("calm.cycles", { count: "{count}" })} hidden></p>
       <button
         class="tl-btn tl-btn--primary"
         type="button"
@@ -54,70 +69,75 @@ const idle = tt.text("calm.breatheIdle", { inhale: inhaleSeconds, exhale: exhale
         {tt.text("calm.breatheStart")}
       </button>
       <p class="tl-note" data-calm-awake hidden>{tt.text("calm.screenOn")}</p>
-    </section>
+    </ToolCard>
 
-    <section class="tl-card tl-card--tint" data-calm-eases hidden>
-      <h2>{tt.text("calm.easesTitle")}</h2>
-      <ul
-        class="tl-bullets"
-        data-calm-eases-list
-        data-line={tt.text("calm.easesLine", { name: "{name}", taken: "{taken}", time: "{time}" })}
-        data-past={tt.text("calm.easesPast", { name: "{name}", taken: "{taken}" })}
-      ></ul>
-    </section>
+    <div class="tl-stack">
+      <ToolCard kicker={tt.text("hub.names.logbook")} title={tt.text("calm.easesTitle")} icon="clock-fill" tint data-calm-eases hidden>
+        <ul
+          class="tl-bullets"
+          data-calm-eases-list
+          data-line={tt.text("calm.easesLine", { name: "{name}", taken: "{taken}", time: "{time}" })}
+          data-past={tt.text("calm.easesPast", { name: "{name}", taken: "{taken}" })}
+        ></ul>
+      </ToolCard>
 
-    <section class="tl-card">
-      <h2>{tt.text("calm.linesTitle")}</h2>
-      <ul class="tl-calm__lines">
-        {tt.list("calm.lines").map((line) => <li>{line}</li>)}
-      </ul>
-    </section>
+      <ToolCard kicker={tt.text("calm.tabSelf")} title={tt.text("calm.linesTitle")} icon="hand-heart-fill">
+        <ul class="tl-calm__lines">
+          {tt.list("calm.lines").map((line) => <li>{line}</li>)}
+        </ul>
+      </ToolCard>
 
-    <section class="tl-card" data-calm-ground>
-      <h2>{tt.text("calm.groundTitle")}</h2>
-      <p class="tl-note">{tt.text("calm.groundLead")}</p>
-      <ol class="tl-calm__ground" data-calm-ground-list>
-        {tt.list("calm.ground").map((step) => <li>{step}</li>)}
-      </ol>
-      <p class="tl-calm__done" data-calm-ground-done hidden>{tt.text("calm.groundDone")}</p>
-      <div class="tl-row">
-        <button
-          class="tl-btn"
-          type="button"
-          data-calm-ground-next
-          data-begin={tt.text("calm.groundStart")}
-          data-next={tt.text("shell.next")}
-          data-restart={tt.text("calm.groundRestart")}
-          hidden
-        >
-          {tt.text("calm.groundStart")}
-        </button>
-      </div>
-    </section>
+      <ToolCard kicker={tt.text("calm.tabSelf")} title={tt.text("calm.groundTitle")} icon="compass-fill" meta="URMC (2018)" data-calm-ground>
+        <div class="tl-row tl-row--between">
+          <p class="tl-note">{tt.text("calm.groundLead")}</p>
+          <span class="tl-note" data-calm-ground-step hidden></span>
+        </div>
+        <div class="tl-calm__ground-stage" data-calm-ground-stage>
+          <ol class="tl-calm__ground" data-calm-ground-list>
+            {tt.list("calm.ground").map((step) => <li>{step}</li>)}
+          </ol>
+          <p class="tl-calm__done" data-calm-ground-done hidden>{tt.text("calm.groundDone")}</p>
+        </div>
+        <p class="sr-only" aria-live="polite" data-calm-ground-live></p>
+        <div class="tl-row">
+          <button class="tl-btn tl-btn--quiet" type="button" data-calm-ground-prev hidden>
+            {tt.text("prompts.previous")}
+          </button>
+          <button
+            class="tl-btn"
+            type="button"
+            data-calm-ground-next
+            data-begin={tt.text("calm.groundStart")}
+            data-next={tt.text("shell.next")}
+            data-restart={tt.text("calm.groundRestart")}
+            hidden
+          >
+            {tt.text("calm.groundStart")}
+          </button>
+        </div>
+      </ToolCard>
+    </div>
   </div>
 
-  <div class="tl-stack" data-panel="sitter" role="tabpanel" hidden>
-    <section class="tl-card">
-      <h2>{tt.text("calm.sitterTitle")}</h2>
+  <div class="tl-deck" data-panel="sitter" role="tabpanel" hidden>
+    <ToolCard kicker={tt.text("calm.tabSitter")} title={tt.text("calm.sitterTitle")} icon="users-fill" meta="Zendo · TripSit">
       <ul class="tl-bullets">
         {tt.list("calm.sitter").map((line) => <li>{line}</li>)}
       </ul>
-    </section>
-    <section class="tl-card">
-      <h2>{tt.text("calm.sitterSay")}</h2>
+    </ToolCard>
+    <ToolCard kicker={tt.text("calm.tabSitter")} title={tt.text("calm.sitterSay")} icon="chat-circle-text-fill" tint>
       <ul class="tl-calm__lines">
         {tt.list("calm.sitterLines").map((line) => <li>{line}</li>)}
       </ul>
-    </section>
+    </ToolCard>
   </div>
 
-  <section class="tl-card">
-    <h2>{tt.text("calm.urgentTitle")}</h2>
+  <ToolCard kicker={tt.text("hub.names.sos")} title={tt.text("calm.urgentTitle")} icon="siren-fill">
     <p>{tt.text("calm.urgent")}</p>
     <a class="tl-btn tl-btn--danger" href={localePath(locale, "/tools/sos")}>
       <Icon name="ph:siren-fill" aria-hidden="true" />{tt.text("shell.emergency")}
     </a>
-  </section>
+  </ToolCard>
 </div>
 
 <script>

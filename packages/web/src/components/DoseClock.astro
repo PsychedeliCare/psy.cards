@@ -23,16 +23,17 @@ const ui = getUiMessages(locale);
     type="button"
     class="dc-pill"
     popovertarget="dose-clock-panel"
-    aria-label={t(locale, ui, "clock.open")}
+    aria-haspopup="dialog"
     data-dose-clock-pill
     hidden
   >
     <Icon name="ph:hourglass-medium-fill" aria-hidden="true" />
+    <span class="sr-only">{t(locale, ui, "clock.title")}: </span>
     <span class="dc-pill__text" data-dose-clock-summary></span>
   </button>
-  <div class="dc-panel" id="dose-clock-panel" popover data-dose-clock-panel>
+  <div class="dc-panel" id="dose-clock-panel" popover role="dialog" aria-labelledby="dose-clock-title" data-dose-clock-panel>
     <div class="dc-panel__head">
-      <h2>{t(locale, ui, "clock.title")}</h2>
+      <h2 id="dose-clock-title">{t(locale, ui, "clock.title")}</h2>
       <button
         type="button"
         class="dc-panel__close"

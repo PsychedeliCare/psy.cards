@@ -15,6 +15,7 @@ let initialised = false;
 let root: HTMLElement;
 const decks = new Map<string, Deck>();
 let current: Deck | undefined;
+let draftTarget: { promptId: string; text: string } | undefined;
 
 function shuffle(count: number): number[] {
   const order = Array.from({ length: count }, (_, index) => index);
@@ -25,18 +26,47 @@ function shuffle(count: number): number[] {
   return order;
 }
 
+function activePrompt(): { promptId: string; text: string } | undefined {
+  if (!current) return undefined;
+  const index = current.order[current.position]!;
+  return {
+    promptId: `prompts.${current.name}.${index}`,
+    text: current.prompts[index] ?? "",
+  };
+}
+
+function syncDraftPreview(): void {
+  const box = root.querySelector<HTMLElement>("[data-prompt-answering]");
+  const label = root.querySelector<HTMLElement>("[data-prompt-answering-text]");
+  const rebind = root.querySelector<HTMLButtonElement>("[data-prompt-rebind]");
+  if (!box || !label) return;
+  if (!draftTarget) {
+    box.hidden = true;
+    return;
+  }
+  const active = activePrompt();
+  const diverged = active !== undefined && active.promptId !== draftTarget.promptId;
+  box.hidden = false;
+  label.textContent = tt("prompts.answering", { prompt: draftTarget.text });
+  if (rebind) rebind.hidden = !diverged;
+}
+
 function render(deck: Deck, direction: 1 | -1 | 0): void {
   const card = deck.panel.querySelector<HTMLElement>("[data-prompt-card]");
   const text = deck.panel.querySelector<HTMLElement>("[data-prompt-text]");
   const count = deck.panel.querySelector<HTMLElement>("[data-prompt-count]");
+  const prev = deck.panel.querySelector<HTMLButtonElement>("[data-prompt-prev]");
   if (!card || !text) return;
   const index = deck.order[deck.position]!;
   text.textContent = deck.prompts[index] ?? "";
   if (count) count.textContent = tt("prompts.counter", { index: deck.position + 1, count: deck.prompts.length });
+  if (prev) prev.disabled = deck.position === 0;
+  syncDraftPreview();
   if (direction !== 0 && !reducedMotion()) {
+    card.getAnimations().forEach((anim) => anim.cancel());
     card.animate(
       [
-        { transform: `translateX(${direction * 26}px) rotate(${direction * 2.5}deg)`, opacity: 0 },
+        { transform: `translateX(${direction * 28}px) rotate(${direction * 2.5}deg)`, opacity: 0 },
         { transform: "none", opacity: 1 },
       ],
       { duration: 260, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
@@ -44,41 +74,110 @@ function render(deck: Deck, direction: 1 | -1 | 0): void {
   }
 }
 
+function haptic(): void {
+  if (!matchMedia("(pointer: coarse)").matches) return;
+  if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
+  navigator.vibrate?.(6);
+}
+
+function bounceEdge(card: HTMLElement): void {
+  if (reducedMotion()) return;
+  card.getAnimations().forEach((anim) => anim.cancel());
+  card.animate(
+    [
+      { transform: card.style.transform || "translateX(0)" },
+      { transform: "translateX(0)" },
+    ],
+    { duration: 220, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+  );
+  card.style.transform = "";
+  card.style.opacity = "";
+}
+
 function step(deck: Deck, direction: 1 | -1): void {
   const next = deck.position + direction;
+  let reshuffled = false;
   if (next >= deck.order.length) {
     // Through the whole deck: reshuffle, without repeating the last card first.
     const last = deck.order[deck.position];
     do deck.order = shuffle(deck.prompts.length);
     while (deck.order.length > 1 && deck.order[0] === last);
     deck.position = 0;
+    reshuffled = true;
   } else if (next >= 0) {
     deck.position = next;
   } else {
     return;
   }
   render(deck, direction);
-  if (matchMedia("(pointer: coarse)").matches) navigator.vibrate?.(6);
+  haptic();
+  if (reshuffled) showToast(tt("prompts.reshuffled"));
 }
 
 function bindSwipe(deck: Deck): void {
   const card = deck.panel.querySelector<HTMLElement>("[data-prompt-card]");
   if (!card) return;
-  let startX: number | undefined;
+  let pointerId: number | undefined;
+  let startX = 0;
   let startY = 0;
+  let horizontal: boolean | undefined;
+
+  const resetDrag = (animateBack: boolean) => {
+    pointerId = undefined;
+    horizontal = undefined;
+    delete card.dataset.dragging;
+    if (animateBack && card.style.transform) {
+      bounceEdge(card);
+    } else {
+      card.style.transform = "";
+      card.style.opacity = "";
+    }
+  };
+
   card.addEventListener("pointerdown", (event) => {
+    if (!event.isPrimary || event.button !== 0) return;
+    pointerId = event.pointerId;
     startX = event.clientX;
     startY = event.clientY;
+    horizontal = undefined;
+    try {
+      card.setPointerCapture(event.pointerId);
+    } catch {
+      // Ignore if capture is unsupported.
+    }
   });
-  card.addEventListener("pointerup", (event) => {
-    if (startX === undefined) return;
+  card.addEventListener("pointermove", (event) => {
+    if (pointerId !== event.pointerId) return;
     const dx = event.clientX - startX;
     const dy = event.clientY - startY;
-    startX = undefined;
-    if (Math.abs(dx) < SWIPE_PX || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-    step(deck, dx < 0 ? 1 : -1);
+    if (horizontal === undefined) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      horizontal = Math.abs(dx) > Math.abs(dy) * 1.4;
+      if (!horizontal) {
+        resetDrag(false);
+        return;
+      }
+      card.dataset.dragging = "";
+    }
+    if (reducedMotion()) return;
+    const atStart = dx > 0 && deck.position === 0;
+    const offset = atStart ? dx * 0.25 : dx;
+    card.style.transform = `translate3d(${offset.toFixed(1)}px, 0, 0) rotate(${(offset * 0.035).toFixed(2)}deg)`;
+    card.style.opacity = atStart ? "1" : String(Math.max(0.45, 1 - Math.abs(offset) / 260));
   });
-  card.addEventListener("pointercancel", () => (startX = undefined));
+  card.addEventListener("pointerup", (event) => {
+    if (pointerId !== event.pointerId) return;
+    const dx = event.clientX - startX;
+    const wasHorizontal = horizontal;
+    const committed = wasHorizontal && Math.abs(dx) >= SWIPE_PX && !(dx > 0 && deck.position === 0);
+    if (committed) {
+      resetDrag(false);
+      step(deck, dx < 0 ? 1 : -1);
+    } else {
+      resetDrag(Boolean(wasHorizontal));
+    }
+  });
+  card.addEventListener("pointercancel", () => resetDrag(true));
   card.addEventListener("keydown", (event) => {
     if (event.key === "ArrowRight" || event.key === " " || event.key === "Enter") {
       event.preventDefault();
@@ -92,27 +191,33 @@ function bindSwipe(deck: Deck): void {
 
 function select(name: string): void {
   current = decks.get(name) ?? current;
+  syncDraftPreview();
 }
 
 async function save(form: HTMLFormElement): Promise<void> {
   const field = form.elements.namedItem("text") as HTMLTextAreaElement;
   const text = field.value.trim();
-  if (!text || !current) return;
-  const index = current.order[current.position]!;
+  const target = draftTarget ?? activePrompt();
+  if (!text || !target) return;
+  const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+  if (submit) submit.disabled = true;
   try {
-    await saveNote({ text, at: Date.now(), promptId: `prompts.${current.name}.${index}` });
+    await saveNote({ text, at: Date.now(), promptId: target.promptId });
     field.value = "";
-    form.querySelector<HTMLButtonElement>('button[type="submit"]')!.disabled = true;
+    draftTarget = undefined;
+    syncDraftPreview();
     form.querySelector<HTMLElement>("[data-prompt-open]")?.removeAttribute("hidden");
-    showToast(tt("prompts.saved"));
+    showToast(tt("prompts.saved"), { variant: "success" });
   } catch (error) {
     // The only expected failure: the logbook is locked with a passphrase.
     if (error instanceof LockedError) {
       showToast(ui("clock.locked"), { variant: "warning" });
       form.querySelector<HTMLElement>("[data-prompt-open]")?.removeAttribute("hidden");
     } else {
-      throw error;
+      showToast(tt("prompts.saveError"), { variant: "warning" });
     }
+  } finally {
+    if (submit) submit.disabled = !field.value.trim();
   }
 }
 
@@ -133,24 +238,40 @@ export function initPrompts(): void {
     // With scripts on, the full list makes way for one card at a time.
     list?.setAttribute("hidden", "");
     panel.querySelector<HTMLElement>("[data-prompt-stage]")?.removeAttribute("hidden");
+    panel.querySelector("[data-prompt-prev]")?.addEventListener("click", () => step(deck, -1));
     panel.querySelector("[data-prompt-next]")?.addEventListener("click", () => step(deck, 1));
     bindSwipe(deck);
     render(deck, 0);
   });
 
-  initTabs(root, (name) => select(name));
-  // The dose clock links here with the deck in the address: /tools/prompts#dayAfter.
-  const wanted = location.hash.slice(1);
-  const initial = decks.has(wanted) ? wanted : "dayAfter";
-  root.querySelector<HTMLElement>(`[data-tab="${initial}"]`)?.click();
-  select(initial);
+  initTabs(root, (name, isInitial) => {
+    select(name);
+    if (!isInitial) history.replaceState(null, "", `#${name}`);
+  });
+  const applyHash = () => {
+    const wanted = location.hash.slice(1);
+    const initial = decks.has(wanted) ? wanted : "dayAfter";
+    root.querySelector<HTMLElement>(`[data-tab="${initial}"]`)?.click();
+    select(initial);
+  };
+  applyHash();
+  window.addEventListener("hashchange", applyHash);
 
   const form = root.querySelector<HTMLFormElement>("[data-prompt-note]");
   if (form) {
     form.hidden = false;
+    const field = form.elements.namedItem("text") as HTMLTextAreaElement;
     const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]');
     form.addEventListener("input", () => {
-      if (submit) submit.disabled = !(form.elements.namedItem("text") as HTMLTextAreaElement).value.trim();
+      const hasText = Boolean(field.value.trim());
+      if (submit) submit.disabled = !hasText;
+      if (hasText && !draftTarget) draftTarget = activePrompt();
+      else if (!hasText) draftTarget = undefined;
+      syncDraftPreview();
+    });
+    form.querySelector("[data-prompt-rebind]")?.addEventListener("click", () => {
+      draftTarget = activePrompt();
+      syncDraftPreview();
     });
     form.addEventListener("submit", (event) => {
       event.preventDefault();

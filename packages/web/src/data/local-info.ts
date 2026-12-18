@@ -164,7 +164,12 @@ function logoOf(id: string): OrganisationLogo | undefined {
   const entry = logos[id];
   if (!entry?.file || entry.permission === "declined") return undefined;
   const tone = entry.tone === "light" || entry.tone === "dark" ? entry.tone : "colour";
-  return { src: `/assets/orgs/${entry.file}`, width: entry.width, height: entry.height, tone };
+  return {
+    src: `/assets/orgs/${entry.file}`,
+    width: Math.round(entry.width),
+    height: Math.round(entry.height),
+    tone,
+  };
 }
 
 const organisations: Organisation[] = (Object.values(organisationModules)[0]?.organisations ?? []).map((org) => {
