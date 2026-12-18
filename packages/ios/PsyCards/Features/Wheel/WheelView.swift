@@ -585,8 +585,11 @@ struct WheelBrowserView: View {
                                             Text(current.label)
                                                 .font(.subheadline.weight(.bold))
                                                 .lineLimit(1)
+                                                .minimumScaleFactor(0.8)
+                                                .layoutPriority(1)
                                             if current.isUnreviewed {
-                                                UnreviewedBadge(compact: true)
+                                                PhIcon("flask-fill", size: 12)
+                                                    .foregroundStyle(PsyCardsColors.unreviewedBadgeFg)
                                             }
                                         }
                                         Image(systemName: "chevron.up.chevron.down")
@@ -598,7 +601,11 @@ struct WheelBrowserView: View {
                                     .frame(minHeight: 44)
                                     .glassEffect(.regular.interactive(), in: .capsule)
                                 }
-                                .accessibilityLabel(store.t("dial.choose"))
+                                .accessibilityLabel(
+                                    current?.isUnreviewed == true
+                                        ? "\(store.t("dial.choose")): \(current?.label ?? "") (\(store.t("review.badgeShort")))"
+                                        : store.t("dial.choose")
+                                )
 
                                 Button {
                                     stepSelection(in: layout, delta: 1)
@@ -612,6 +619,10 @@ struct WheelBrowserView: View {
                                 .accessibilityLabel(store.t("dial.next"))
                             }
                         }
+                    }
+
+                    if current?.isUnreviewed == true {
+                        UnreviewedBadge()
                     }
 
                     if let current, let onChoose {

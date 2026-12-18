@@ -18,6 +18,9 @@ final class CardTourUITests: XCTestCase {
         app.launchArguments += [
             "-psy.cards:locale", "en",
             "-psy.cards:body", "<>",
+            "-psy.cards:browseMode", "list",
+            "-psy.cards:showUnreviewed", "YES",
+            "-psy.cards:comboMode", "mostCommon",
         ]
         app.launch()
     }

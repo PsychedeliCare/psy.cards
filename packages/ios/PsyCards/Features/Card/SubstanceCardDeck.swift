@@ -73,10 +73,20 @@ struct SubstanceCardDeck: View {
             }
             .frame(height: 0)
             StackedFaces(visible: side == .front ? 0 : 1) {
-                CardSurface(card: card, side: .front) { front }
-                    .modifier(FlipFace(angle: angle + dragAngle, isBack: false, reduceMotion: reduceMotion))
-                CardSurface(card: card, side: .back) { back }
-                    .modifier(FlipFace(angle: angle + dragAngle, isBack: true, reduceMotion: reduceMotion))
+                CardSurface(card: card, side: .front, showsShadow: false) { front }
+                    .modifier(FlipFace(
+                        angle: angle + dragAngle,
+                        isBack: false,
+                        accentHue: edgeHue,
+                        reduceMotion: reduceMotion
+                    ))
+                CardSurface(card: card, side: .back, showsShadow: false) { back }
+                    .modifier(FlipFace(
+                        angle: angle + dragAngle,
+                        isBack: true,
+                        accentHue: edgeHue,
+                        reduceMotion: reduceMotion
+                    ))
             }
             .accessibilityIdentifier("card-deck")
             .gesture(swipeGesture)
@@ -86,6 +96,11 @@ struct SubstanceCardDeck: View {
             }
         }
         .onPreferenceChange(CardWidthKey.self) { cardWidth = $0 }
+    }
+
+    private var edgeHue: Color {
+        let base = PsyCardsColors.group(card.group)
+        return card.isUnreviewed ? PsyCardsColors.ink3.mix(with: base, by: 0.38, in: .perceptual) : base
     }
 
     private var front: some View {
@@ -180,11 +195,18 @@ private struct CardWidthKey: PreferenceKey {
     static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = nextValue() }
 }
 
-/// Shows one face of the card depending on the (animated) flip angle.
+/// Shows one face of the card depending on the (animated) flip angle, with
+/// subtle laminated cardstock thickness (~3pt) that emerges as the card turns
+/// edge-on near 90° and vanishes cleanly when flat at 0° / 180°.
 private struct FlipFace: ViewModifier, Animatable {
     var angle: Double
     let isBack: Bool
+    let accentHue: Color
     let reduceMotion: Bool
+
+    private static let thickness: CGFloat = 3.0
+    private static let sliceCount = 6
+    private static let perspective: CGFloat = 0.28
 
     nonisolated var animatableData: Double {
         get { angle }
@@ -192,18 +214,104 @@ private struct FlipFace: ViewModifier, Animatable {
     }
 
     private var faceAngle: Double { angle + (isBack ? 180 : 0) }
-    private var isVisible: Bool { cos(faceAngle * .pi / 180) > 0 }
+    private var faceRad: Double { faceAngle * .pi / 180 }
+    private var isVisible: Bool {
+        let c = cos(faceRad)
+        return isBack ? c > 0 : c >= 0
+    }
 
     func body(content: Content) -> some View {
+        let sinAngle = reduceMotion ? 0 : sin(faceRad)
+        let absSin = abs(sinAngle)
+        let halfT = Self.thickness / 2
+        let edgeOpacity = reduceMotion ? 0 : min(1, absSin * 6)
+        let showEdge = isVisible && edgeOpacity > 0.01
+
         content
             .rotation3DEffect(
                 .degrees(reduceMotion ? 0 : faceAngle),
                 axis: (x: 0, y: 1, z: 0),
-                perspective: 0.28
+                perspective: Self.perspective
             )
+            .offset(x: showEdge ? halfT * sinAngle : 0)
+            .background {
+                if showEdge {
+                    cardstockEdge(sinAngle: sinAngle, absSin: absSin, edgeOpacity: edgeOpacity)
+                }
+            }
+            .shadow(color: .black.opacity(0.5), radius: 22, y: 16)
+            .shadow(color: .black.opacity(0.3), radius: 5, y: 3)
             .opacity(isVisible ? 1 : 0)
             .allowsHitTesting(isVisible)
             .accessibilityHidden(!isVisible)
+    }
+
+    private func cardstockEdge(sinAngle: Double, absSin: Double, edgeOpacity: Double) -> some View {
+        let shape = RoundedRectangle(cornerRadius: CardSurface<EmptyView>.cornerRadius, style: .continuous)
+        let halfT = Self.thickness / 2
+        let step = Self.thickness / CGFloat(Self.sliceCount)
+
+        return ZStack {
+            // Paint back-to-front (from farthest rim slice to just behind the visible face).
+            ForEach((1...Self.sliceCount).reversed(), id: \.self) { index in
+                let depth = CGFloat(index) * step
+                let t = CGFloat(index) / CGFloat(Self.sliceCount)
+                let sliceColor = sliceFill(progress: t, edgeAngleAmount: absSin)
+                let rimStroke = sliceStroke(progress: t, edgeAngleAmount: absSin)
+
+                shape
+                    .fill(sliceColor)
+                    .overlay {
+                        shape.strokeBorder(rimStroke, lineWidth: 1.35)
+                    }
+                    .rotation3DEffect(
+                        .degrees(faceAngle),
+                        axis: (x: 0, y: 1, z: 0),
+                        perspective: Self.perspective
+                    )
+                    .offset(x: (halfT - depth) * sinAngle)
+            }
+        }
+        .opacity(edgeOpacity)
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+
+    /// Subtle laminated black-core cardstock shading with soft category-hue rim tint.
+    private func sliceFill(progress t: CGFloat, edgeAngleAmount: Double) -> LinearGradient {
+        let sheen = 0.06 * edgeAngleAmount
+        let isCore = abs(t - 0.5) < 0.22
+        let baseTop = isCore
+            ? Color(hex: 0x3A3A42).mix(with: accentHue, by: 0.14, in: .perceptual)
+            : Color(hex: 0x26262C).mix(with: accentHue, by: t > 0.8 ? 0.34 : 0.22, in: .perceptual)
+        let baseMid = isCore
+            ? Color(hex: 0x222227)
+            : Color(hex: 0x19191E).mix(with: accentHue, by: 0.12, in: .perceptual)
+        let baseBottom = Color(hex: 0x141418).mix(with: accentHue, by: 0.08, in: .perceptual)
+
+        return LinearGradient(
+            colors: [
+                baseTop.mix(with: .white, by: sheen, in: .perceptual),
+                baseMid,
+                baseBottom,
+            ],
+            startPoint: .top,
+            endPoint: .bottom
+        )
+    }
+
+    private func sliceStroke(progress t: CGFloat, edgeAngleAmount: Double) -> LinearGradient {
+        let rimLight = 0.18 + 0.26 * edgeAngleAmount
+        let topTint: Color = (t > 0.8 || t < 0.25)
+            ? accentHue.mix(with: .white, by: 0.25, in: .perceptual).opacity(rimLight)
+            : Color.white.opacity(0.14 + 0.16 * edgeAngleAmount)
+        let midTint = accentHue.opacity(0.18 + 0.16 * edgeAngleAmount)
+        let bottomTint = Color.white.opacity(0.08)
+        return LinearGradient(
+            colors: [topTint, midTint, bottomTint],
+            startPoint: .top,
+            endPoint: .bottom
+        )
     }
 }
 
@@ -239,14 +347,15 @@ private struct StackedFaces: Layout {
 struct CardSurface<Content: View>: View {
     let card: SubstanceCardData
     let side: CardSide
+    var showsShadow: Bool = true
     @ViewBuilder var content: Content
 
-    private static var radius: CGFloat { 26 }
+    static var cornerRadius: CGFloat { 26 }
 
     var body: some View {
         let rawHue = PsyCardsColors.group(card.group)
         let hue = card.isUnreviewed ? PsyCardsColors.ink3.mix(with: rawHue, by: 0.38, in: .perceptual) : rawHue
-        let shape = RoundedRectangle(cornerRadius: Self.radius, style: .continuous)
+        let shape = RoundedRectangle(cornerRadius: Self.cornerRadius, style: .continuous)
         content
             .background {
                 ZStack {
@@ -303,8 +412,8 @@ struct CardSurface<Content: View>: View {
                     )
                     .allowsHitTesting(false)
             }
-            .shadow(color: .black.opacity(0.5), radius: 22, y: 16)
-            .shadow(color: .black.opacity(0.3), radius: 5, y: 3)
+            .shadow(color: showsShadow ? .black.opacity(0.5) : .clear, radius: showsShadow ? 22 : 0, y: showsShadow ? 16 : 0)
+            .shadow(color: showsShadow ? .black.opacity(0.3) : .clear, radius: showsShadow ? 5 : 0, y: showsShadow ? 3 : 0)
             .accessibilityElement(children: .contain)
     }
 }
