@@ -13,6 +13,7 @@ import cards.psy.app.data.PreferencesStore
 import cards.psy.app.data.Sex
 import cards.psy.app.data.SupportedLocales
 import cards.psy.app.data.WeightUnit
+import cards.psy.app.ui.card.CardFlipGeometry
 import cards.psy.app.ui.card.SvgPathParser
 import cards.psy.app.ui.components.LabelLayout
 import cards.psy.app.ui.wheel.buildDial
@@ -315,5 +316,37 @@ class BodyProfileTest {
         assertEquals(Sex.male, body.sex)
         body.toggleSex(Sex.male)
         assertNull(body.sex)
+    }
+}
+
+class CardFlipGeometryTest {
+    @Test fun flatRestingCardsHaveZeroThicknessOffsetAndSlices() {
+        listOf(0f, 180f, -180f, 360f).forEach { angle ->
+            val faceAngle = CardFlipGeometry.visibleFaceAngle(angle)
+            assertEquals(0f, CardFlipGeometry.faceShiftPx(faceAngle, 9f, reduceMotion = false), 0.001f)
+            assertTrue(CardFlipGeometry.sliceShiftsPx(faceAngle, 9f).isEmpty())
+            assertEquals(0f, CardFlipGeometry.spineAlpha(faceAngle, reduceMotion = false), 0.001f)
+        }
+    }
+
+    @Test fun slabSpanIsContinuousAcrossNinetyDegreeHandoff() {
+        val thickness = 9f
+        val before = CardFlipGeometry.visibleFaceAngle(-89.5f)
+        val after = CardFlipGeometry.visibleFaceAngle(-90.5f)
+        val beforeMin = minOf(CardFlipGeometry.faceShiftPx(before, thickness, false), CardFlipGeometry.sliceShiftsPx(before, thickness).min())
+        val beforeMax = maxOf(CardFlipGeometry.faceShiftPx(before, thickness, false), CardFlipGeometry.sliceShiftsPx(before, thickness).max())
+        val afterMin = minOf(CardFlipGeometry.faceShiftPx(after, thickness, false), CardFlipGeometry.sliceShiftsPx(after, thickness).min())
+        val afterMax = maxOf(CardFlipGeometry.faceShiftPx(after, thickness, false), CardFlipGeometry.sliceShiftsPx(after, thickness).max())
+        assertEquals(beforeMin, afterMin, 0.05f)
+        assertEquals(beforeMax, afterMax, 0.05f)
+        assertTrue(CardFlipGeometry.spineAlpha(before, reduceMotion = false) > 0.9f)
+        assertTrue(CardFlipGeometry.spineAlpha(after, reduceMotion = false) > 0.9f)
+    }
+
+    @Test fun reduceMotionDisablesThicknessSlicesAndSpine() {
+        val faceAngle = CardFlipGeometry.visibleFaceAngle(-45f)
+        assertEquals(0f, CardFlipGeometry.faceShiftPx(faceAngle, 9f, reduceMotion = true), 0.0f)
+        assertTrue(CardFlipGeometry.sliceShiftsPx(faceAngle, 9f, reduceMotion = true).isEmpty())
+        assertEquals(0f, CardFlipGeometry.spineAlpha(faceAngle, reduceMotion = true), 0.0f)
     }
 }
