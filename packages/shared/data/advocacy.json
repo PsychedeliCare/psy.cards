@@ -1,0 +1,413 @@
+{
+  "$comment": "Organisations campaigning for drug policy reform. Shown when someone asks why they cannot buy a substance legally. Kept apart from organisations.json (help services).",
+  "asOf": "2026-12",
+  "organisations": [
+    {
+      "id": "psychedelicare",
+      "name": "PsychedeliCare",
+      "country": "EU",
+      "url": "https://psychedelicare.eu",
+      "focus": ["psychedelics", "regulation"],
+      "description": {
+        "en": "A Europe-wide movement that began as a European Citizens' Initiative calling on the European Commission to foster equitable, affordable, safe and legal access to psychedelic-assisted therapies, and that continues to work for access to psychedelic care.",
+        "fr": "Mouvement européen né d'une initiative citoyenne européenne qui demandait à la Commission européenne de favoriser un accès équitable, abordable, sûr et légal aux thérapies assistées par les psychédéliques, et qui continue d'œuvrer pour l'accès aux soins psychédéliques.",
+        "de": "Europaweite Bewegung, die als Europäische Bürgerinitiative begann und die Europäische Kommission aufforderte, einen gerechten, bezahlbaren, sicheren und legalen Zugang zu psychedelika-assistierten Therapien zu fördern, und die sich weiterhin für den Zugang zu psychedelischer Behandlung einsetzt.",
+        "it": "Movimento europeo nato come Iniziativa dei cittadini europei che chiedeva alla Commissione europea di favorire un accesso equo, economicamente sostenibile, sicuro e legale alle terapie assistite da psichedelici, e che continua a lavorare per l'accesso alle cure psichedeliche."
+      },
+      "sources": [
+        "https://psychedelicare.eu/",
+        "https://psychedelicare.eu/who-we-are",
+        "https://citizens-initiative.europa.eu/initiatives/details/2024/000011_en",
+        "https://register.eci.ec.europa.eu/core/api/register/details/2024/000011"
+      ],
+      "verified": "2026-12"
+    },
+    {
+      "id": "correlation-ehrn",
+      "name": "Correlation – European Harm Reduction Network (C-EHRN)",
+      "country": "EU",
+      "url": "https://correlation-net.org",
+      "focus": ["harm-reduction-policy"],
+      "description": {
+        "en": "A European civil society network working at the intersection of drug policy, harm reduction and social inclusion, combining research, advocacy and practice.",
+        "fr": "Réseau européen de la société civile actif à la croisée de la politique des drogues, de la réduction des risques et de l'inclusion sociale, qui associe recherche, plaidoyer et pratique.",
+        "de": "Europäisches zivilgesellschaftliches Netzwerk an der Schnittstelle von Drogenpolitik, Schadensminderung und sozialer Inklusion, das Forschung, politische Interessenvertretung und Praxis verbindet.",
+        "it": "Rete europea della società civile attiva all'incrocio tra politiche sulle droghe, riduzione del danno e inclusione sociale, che unisce ricerca, advocacy e pratica."
+      },
+      "sources": ["https://correlation-net.org/"],
+      "verified": "2026-12"
+    },
+    {
+      "id": "idpc",
+      "name": "International Drug Policy Consortium (IDPC)",
+      "country": "EU",
+      "url": "https://idpc.net",
+      "focus": ["human-rights", "decriminalisation", "harm-reduction-policy"],
+      "description": {
+        "en": "A global network of member organisations that promotes person-centred, rights-affirming drug policies at national, regional and international level.",
+        "fr": "Réseau mondial d'organisations membres qui promeut des politiques des drogues centrées sur la personne et respectueuses des droits, aux niveaux national, régional et international.",
+        "de": "Weltweites Netzwerk von Mitgliedsorganisationen, das sich auf nationaler, regionaler und internationaler Ebene für eine am Menschen ausgerichtete, die Rechte wahrende Drogenpolitik einsetzt.",
+        "it": "Rete mondiale di organizzazioni aderenti che promuove politiche sulle droghe centrate sulla persona e rispettose dei diritti, a livello nazionale, regionale e internazionale."
+      },
+      "sources": ["https://idpc.net/about"],
+      "verified": "2026-12"
+    },
+    {
+      "id": "euronpud",
+      "name": "European Network of People who Use Drugs (EuroNPUD)",
+      "country": "EU",
+      "url": "https://www.euronpud.net",
+      "focus": ["users-rights", "harm-reduction-policy", "human-rights"],
+      "description": {
+        "en": "A European network led by people who use drugs that states its mission as amplifying community voices, defending rights and advancing harm reduction.",
+        "fr": "Réseau européen dirigé par des personnes qui consomment des drogues, dont la mission déclarée est de faire entendre la voix de la communauté, de défendre ses droits et de faire progresser la réduction des risques.",
+        "de": "Europäisches Netzwerk, das von Drogen gebrauchenden Menschen geleitet wird und als seinen Auftrag nennt, die Stimmen der Community zu stärken, Rechte zu verteidigen und die Schadensminderung voranzubringen.",
+        "it": "Rete europea guidata da persone che usano droghe, la cui missione dichiarata è dare voce alla comunità, difenderne i diritti e far avanzare la riduzione del danno."
+      },
+      "sources": ["https://www.euronpud.net/about"],
+      "verified": "2026-12"
+    },
+    {
+      "id": "parea",
+      "name": "PAREA",
+      "country": "EU",
+      "url": "https://parea.eu",
+      "focus": ["psychedelics", "regulation"],
+      "description": {
+        "en": "A membership-based partnership that advises EU policymakers and advocates for more EU-funded research on psychedelic therapies and a coherent, harmonised EU policy and regulatory framework for them.",
+        "fr": "Partenariat fondé sur ses membres qui conseille les décideurs européens et plaide pour davantage de recherche financée par l'UE sur les thérapies psychédéliques ainsi que pour un cadre politique et réglementaire européen cohérent et harmonisé.",
+        "de": "Mitgliederbasierte Partnerschaft, die EU-Entscheidungsträger berät und sich für mehr EU-finanzierte Forschung zu psychedelischen Therapien sowie für einen kohärenten, harmonisierten politischen und regulatorischen Rahmen in der EU einsetzt.",
+        "it": "Partenariato basato sui propri membri che fornisce consulenza ai decisori dell'UE e chiede più ricerca finanziata dall'UE sulle terapie psichedeliche e un quadro politico e normativo europeo coerente e armonizzato."
+      },
+      "sources": ["https://parea.eu/about"],
+      "verified": "2026-12"
+    },
+    {
+      "id": "nas-cpa",
+      "name": "NAS-CPA – Nationale Arbeitsgemeinschaft Suchtpolitik / Coordination politique des addictions",
+      "country": "CH",
+      "url": "https://www.nas-cpa.ch",
+      "focus": ["regulation", "cannabis"],
+      "description": {
+        "en": "A national platform founded in 1996 that brings together organisations concerned with addiction and publishes joint positions on addiction policy, including on cannabis regulation and market regulation in drug policy.",
+        "fr": "Plateforme nationale fondée en 1996 qui réunit des organisations concernées par les addictions et publie des prises de position communes sur la politique des addictions, notamment sur la régulation du cannabis et la régulation du marché dans la politique des drogues.",
+        "de": "1996 gegründete nationale Plattform, die Organisationen aus dem Suchtbereich vereint und gemeinsame Positionen zur Suchtpolitik veröffentlicht, unter anderem zur Cannabisregulierung und zur Marktregulierung in der Drogenpolitik.",
+        "it": "Piattaforma nazionale fondata nel 1996 che riunisce organizzazioni attive nel campo delle dipendenze e pubblica posizioni comuni sulla politica delle dipendenze, tra cui la regolamentazione della cannabis e la regolamentazione del mercato nella politica sulle droghe."
+      },
+      "sources": [
+        "https://www.nas-cpa.ch/de/ueber-uns/",
+        "https://www.nas-cpa.ch/de/positionen/positionspapiere/"
+      ],
+      "verified": "2026-12"
+    },
+    {
+      "id": "legalize-it",
+      "name": "Verein Legalize it!",
+      "country": "CH",
+      "url": "https://hanflegal.ch",
+      "focus": ["cannabis", "regulation", "users-rights"],
+      "description": {
+        "en": "A Zurich-based association that advises people who use THC products on legal questions, follows Swiss hemp policy and states the full legalisation of hemp as its ultimate aim.",
+        "fr": "Association zurichoise qui conseille sur les questions juridiques les personnes consommant des produits contenant du THC, suit la politique suisse du chanvre et se donne pour but final la légalisation complète du chanvre.",
+        "de": "Zürcher Verein, der Menschen im Umgang mit THC-Produkten bei rechtlichen Fragen berät, die Schweizer Hanfpolitik verfolgt und als letztliches Ziel die vollständige Legalisierung von Hanf nennt.",
+        "it": "Associazione con sede a Zurigo che offre consulenza legale a chi usa prodotti contenenti THC, segue la politica svizzera sulla canapa e indica come obiettivo finale la legalizzazione completa della canapa."
+      },
+      "sources": ["https://hanflegal.ch/wiki/aktuelles/start"],
+      "verified": "2026-12"
+    },
+    {
+      "id": "grea",
+      "name": "GREA – Groupement Romand d'Études des Addictions",
+      "country": "CH",
+      "url": "https://grea.ch",
+      "focus": ["regulation", "human-rights"],
+      "description": {
+        "en": "An association of addiction professionals in French-speaking Switzerland that represents the field towards authorities and the public and argues for forms of market regulation specific to each substance.",
+        "fr": "Association de professionnels des addictions en Suisse romande qui représente le terrain auprès des autorités et du public et plaide pour des modes de régulation du marché spécifiques à chaque produit.",
+        "de": "Verband von Suchtfachleuten in der Westschweiz, der das Fachgebiet gegenüber Behörden und Öffentlichkeit vertritt und sich für eine auf jede Substanz abgestimmte Marktregulierung ausspricht.",
+        "it": "Associazione di professionisti delle dipendenze della Svizzera romanda che rappresenta il settore presso le autorità e il pubblico e sostiene forme di regolamentazione del mercato specifiche per ogni sostanza."
+      },
+      "sources": [
+        "https://grea.ch/a-propos/qui-sommes-nous/",
+        "https://grea.ch/dossier/politique-des-addictions/"
+      ],
+      "verified": "2026-12"
+    },
+    {
+      "id": "fachverband-sucht",
+      "name": "Fachverband Sucht",
+      "country": "CH",
+      "url": "https://fachverbandsucht.ch",
+      "focus": ["cannabis", "regulation"],
+      "description": {
+        "en": "The association of addiction prevention and addiction support organisations in German-speaking Switzerland, which represents them in politics and supports a new legal regulation of cannabis use, cultivation and trade.",
+        "fr": "Association des organisations de prévention et d'aide en matière d'addictions de Suisse alémanique, qui les représente sur le plan politique et soutient une nouvelle réglementation légale de la consommation, de la culture et du commerce de cannabis.",
+        "de": "Verband der Fachorganisationen der Suchtprävention und Suchthilfe in der Deutschschweiz, der ihre Interessen gegenüber der Politik vertritt und die gesetzliche Neu-Regulierung von Konsum, Anbau und Handel von Cannabis befürwortet.",
+        "it": "Associazione delle organizzazioni di prevenzione e di aiuto nel campo delle dipendenze della Svizzera tedesca, che le rappresenta sul piano politico e sostiene una nuova regolamentazione legale del consumo, della coltivazione e del commercio di cannabis."
+      },
+      "sources": [
+        "https://fachverbandsucht.ch/de/fachverband/portrait",
+        "https://fachverbandsucht.ch/de/politik-medien/politische-dossier/cannabispolitik"
+      ],
+      "verified": "2026-12"
+    },
+    {
+      "id": "saept",
+      "name": "SÄPT – Schweizerische Gesellschaft für Psychedelika-assistierte Therapie",
+      "country": "CH",
+      "url": "https://www.saept.ch",
+      "focus": ["psychedelics", "regulation"],
+      "description": {
+        "en": "An interdisciplinary professional society, in existence since 1986, that promotes psychedelic-assisted therapy and supports the 81c+ proposal to replace exceptional permits for the medical use of LSD, psilocybin and MDMA with ordinary medical prescription.",
+        "fr": "Société professionnelle interdisciplinaire, active depuis 1986, qui promeut la thérapie assistée par les psychédéliques et soutient la proposition 81c+ visant à remplacer les autorisations exceptionnelles pour l'usage médical du LSD, de la psilocybine et de la MDMA par une prescription médicale ordinaire.",
+        "de": "Seit 1986 bestehende interdisziplinäre Fachgesellschaft, die sich für die Psychedelika-assistierte Therapie einsetzt und den Vorschlag 81c+ unterstützt, die Ausnahmebewilligungen für die medizinische Anwendung von LSD, Psilocybin und MDMA durch die ordentliche ärztliche Verschreibung zu ersetzen.",
+        "it": "Società professionale interdisciplinare, attiva dal 1986, che promuove la terapia assistita da psichedelici e sostiene la proposta 81c+ volta a sostituire le autorizzazioni eccezionali per l'uso medico di LSD, psilocibina e MDMA con la normale prescrizione medica."
+      },
+      "sources": ["https://www.saept.ch/"],
+      "verified": "2026-12"
+    },
+    {
+      "id": "ig-hanf",
+      "name": "IG Hanf Schweiz",
+      "country": "CH",
+      "url": "https://ighanf.ch",
+      "focus": ["cannabis", "regulation"],
+      "description": {
+        "en": "The Swiss hemp industry association, which represents companies across the hemp value chain towards politics and authorities and works towards a regulated cannabis market.",
+        "fr": "Association de la branche suisse du chanvre, qui représente les entreprises de toute la chaîne de valeur du chanvre auprès du monde politique et des autorités et œuvre pour un marché du cannabis réglementé.",
+        "de": "Branchenverband der Schweizer Hanfwirtschaft, der Unternehmen entlang der gesamten Hanf-Wertschöpfungskette gegenüber Politik und Behörden vertritt und auf einen regulierten Cannabismarkt hinarbeitet.",
+        "it": "Associazione del settore svizzero della canapa, che rappresenta le imprese dell'intera filiera presso la politica e le autorità e lavora per un mercato della cannabis regolamentato."
+      },
+      "sources": ["https://ighanf.ch/"],
+      "verified": "2026-12"
+    },
+    {
+      "id": "deutscher-hanfverband",
+      "name": "DHV – Deutscher Hanfverband e.V.",
+      "country": "DE",
+      "url": "https://hanfverband.de",
+      "focus": ["cannabis", "regulation", "users-rights"],
+      "description": {
+        "en": "Represents the interests of cannabis consumers and supporters of legalisation in Germany and aims for a legal, consumer-friendly cannabis market, from production to sale in specialist shops for adults.",
+        "fr": "Représente les intérêts des consommateurs de cannabis et des partisans de la légalisation en Allemagne et vise un marché du cannabis légal et favorable aux consommateurs, de la production à la vente en magasins spécialisés pour adultes.",
+        "de": "Vertritt die Interessen der Cannabiskonsumenten und Legalisierungsbefürworter in Deutschland und strebt einen legalen, verbraucherfreundlichen Cannabismarkt an, von der Produktion bis zum Verkauf in Fachgeschäften für Erwachsene.",
+        "it": "Rappresenta gli interessi dei consumatori di cannabis e dei sostenitori della legalizzazione in Germania e punta a un mercato della cannabis legale e favorevole ai consumatori, dalla produzione alla vendita in negozi specializzati per adulti."
+      },
+      "sources": ["https://hanfverband.de/"],
+      "verified": "2026-12"
+    },
+    {
+      "id": "akzept",
+      "name": "akzept e.V. – Bundesverband für akzeptierende Drogenarbeit und humane Drogenpolitik",
+      "country": "DE",
+      "url": "https://www.akzept.eu",
+      "focus": ["harm-reduction-policy", "decriminalisation", "regulation"],
+      "description": {
+        "en": "The German federal association for acceptance-oriented drug work and humane drug policy, which campaigns for the decriminalisation and regulation of drug use.",
+        "fr": "Fédération allemande pour un travail d'accompagnement des usagers fondé sur l'acceptation et pour une politique des drogues humaine, qui milite pour la dépénalisation et la régulation de la consommation de drogues.",
+        "de": "Bundesverband für akzeptierende Drogenarbeit und humane Drogenpolitik, der sich für die Entkriminalisierung und Regulierung des Drogenkonsums einsetzt.",
+        "it": "Federazione tedesca per un lavoro con chi usa droghe basato sull'accettazione e per una politica sulle droghe umana, che si batte per la depenalizzazione e la regolamentazione del consumo di droghe."
+      },
+      "sources": ["https://www.akzept.eu/"],
+      "verified": "2026-12"
+    },
+    {
+      "id": "leap-deutschland",
+      "name": "LEAP Deutschland – Law Enforcement Against Prohibition Deutschland e.V.",
+      "country": "DE",
+      "url": "https://leap-deutschland.de",
+      "focus": ["regulation"],
+      "description": {
+        "en": "The German branch of Law Enforcement Against Prohibition, a network that draws attention to the harmful consequences of drug prohibition and points to legal alternatives to repressive drug policy.",
+        "fr": "Branche allemande de Law Enforcement Against Prohibition, réseau qui attire l'attention sur les conséquences néfastes de la prohibition des drogues et met en avant des alternatives légales à la politique répressive.",
+        "de": "Deutscher Zweig von Law Enforcement Against Prohibition, einem Netzwerk, das auf die schädlichen Folgen der Drogenprohibition aufmerksam macht und legale Alternativen zur repressiven Drogenpolitik aufzeigt.",
+        "it": "Sezione tedesca di Law Enforcement Against Prohibition, rete che richiama l'attenzione sulle conseguenze dannose del proibizionismo sulle droghe e indica alternative legali alla politica repressiva."
+      },
+      "sources": ["https://leap-deutschland.de/"],
+      "verified": "2026-12"
+    },
+    {
+      "id": "schildower-kreis",
+      "name": "Schildower Kreis",
+      "country": "DE",
+      "url": "https://schildower-kreis.de",
+      "focus": ["regulation"],
+      "description": {
+        "en": "A network of experts for drug policy reform that draws attention to the harmful consequences of drug prohibition, points to legal alternatives to repressive drug policy and calls for an alternative drug policy.",
+        "fr": "Réseau d'experts pour la réforme de la politique des drogues qui attire l'attention sur les conséquences néfastes de la prohibition, met en avant des alternatives légales à la politique répressive et réclame une autre politique des drogues.",
+        "de": "Fachnetzwerk für drogenpolitische Reformen, das auf die schädlichen Folgen der Drogenprohibition aufmerksam macht, legale Alternativen zur repressiven Drogenpolitik aufzeigt und eine alternative Drogenpolitik fordert.",
+        "it": "Rete di esperti per la riforma della politica sulle droghe che richiama l'attenzione sulle conseguenze dannose del proibizionismo, indica alternative legali alla politica repressiva e chiede una politica sulle droghe alternativa."
+      },
+      "sources": ["https://schildower-kreis.de/"],
+      "verified": "2026-12"
+    },
+    {
+      "id": "jes-bundesverband",
+      "name": "JES Bundesverband e.V. (Junkies, Ehemalige und Substituierte)",
+      "country": "DE",
+      "url": "https://www.jes-bundesverband.de",
+      "focus": ["users-rights", "human-rights"],
+      "description": {
+        "en": "A nationwide network of groups, associations, initiatives and individuals representing people who use drugs, former users and people in substitution treatment, whose stated main goal is a fundamental reorientation of German drug policy.",
+        "fr": "Réseau national de groupes, d'associations, d'initiatives et de particuliers représentant les personnes qui consomment des drogues, les anciens usagers et les personnes sous traitement de substitution, dont l'objectif principal déclaré est une réorientation fondamentale de la politique allemande des drogues.",
+        "de": "Bundesweites Netzwerk von Gruppen, Vereinen, Initiativen und Einzelpersonen, das Drogen gebrauchende Menschen, Ehemalige und Substituierte vertritt und als Hauptziel die grundsätzliche Neuorientierung der deutschen Drogenpolitik nennt.",
+        "it": "Rete nazionale di gruppi, associazioni, iniziative e singole persone che rappresenta chi usa droghe, ex consumatori e persone in trattamento sostitutivo, il cui obiettivo principale dichiarato è un riorientamento di fondo della politica tedesca sulle droghe."
+      },
+      "sources": ["https://www.jes-bundesverband.de/"],
+      "verified": "2026-12"
+    },
+    {
+      "id": "mind-foundation",
+      "name": "MIND Foundation",
+      "country": "DE",
+      "url": "https://mind-foundation.org",
+      "focus": ["psychedelics"],
+      "description": {
+        "en": "An organisation that runs research and training on psychedelics and states its mission as advancing psychedelic therapy in public healthcare.",
+        "fr": "Organisation qui mène des activités de recherche et de formation sur les psychédéliques et dont la mission déclarée est de faire progresser la thérapie psychédélique dans le système de santé public.",
+        "de": "Organisation, die Forschung und Weiterbildung zu Psychedelika betreibt und als ihre Mission nennt, psychedelische Therapie in der öffentlichen Gesundheitsversorgung voranzubringen.",
+        "it": "Organizzazione che svolge attività di ricerca e formazione sugli psichedelici e la cui missione dichiarata è far avanzare la terapia psichedelica nel sistema sanitario pubblico."
+      },
+      "sources": ["https://www.mind-foundation.org/about/who-we-are"],
+      "verified": "2026-12"
+    },
+    {
+      "id": "norml-france",
+      "name": "NORML France",
+      "country": "FR",
+      "url": "https://www.norml.fr",
+      "focus": ["cannabis", "regulation", "users-rights"],
+      "description": {
+        "en": "A non-profit association open to all citizens who want a reform of the laws on cannabis and other controlled drugs.",
+        "fr": "Association à but non lucratif ouverte à tous les citoyens qui souhaitent une réforme des lois sur le cannabis et les autres stupéfiants.",
+        "de": "Gemeinnütziger Verein, der allen Bürgerinnen und Bürgern offensteht, die eine Reform der Gesetze zu Cannabis und anderen Betäubungsmitteln wünschen.",
+        "it": "Associazione senza scopo di lucro aperta a tutti i cittadini che desiderano una riforma delle leggi sulla cannabis e sugli altri stupefacenti."
+      },
+      "sources": ["https://www.norml.fr/l-association/"],
+      "verified": "2026-12"
+    },
+    {
+      "id": "asud",
+      "name": "ASUD – Autosupport des usagers de drogues",
+      "country": "FR",
+      "url": "https://asud.org",
+      "focus": ["users-rights", "decriminalisation"],
+      "description": {
+        "en": "An association of people who use or have used drugs, created in 1992, which represents drug users and aims to change the law that penalises simple, private drug use by adults.",
+        "fr": "Association d'usagers et d'anciens usagers de drogues créée en 1992, qui représente les usagers et veut changer la loi qui pénalise l'usage simple et privé des adultes.",
+        "de": "1992 gegründeter Verein von Drogen gebrauchenden und ehemals gebrauchenden Menschen, der deren Interessen vertritt und das Gesetz ändern will, das den einfachen, privaten Konsum Erwachsener bestraft.",
+        "it": "Associazione di persone che usano o hanno usato droghe, creata nel 1992, che rappresenta i consumatori e vuole cambiare la legge che punisce l'uso semplice e privato da parte degli adulti."
+      },
+      "sources": ["https://asud.org/"],
+      "verified": "2026-12"
+    },
+    {
+      "id": "federation-addiction",
+      "name": "Fédération Addiction",
+      "country": "FR",
+      "url": "https://www.federationaddiction.fr",
+      "focus": ["decriminalisation", "regulation", "harm-reduction-policy"],
+      "description": {
+        "en": "A French network of addiction-care organisations and professionals that argues for a change of approach on drugs: regulated access to substances, decriminalisation and a full roll-out of harm reduction.",
+        "fr": "Réseau français d'associations et de professionnels de l'addictologie qui milite pour un changement de paradigme en matière de drogues : régulation de l'accès aux produits, dépénalisation et réel déploiement de la réduction des risques.",
+        "de": "Französisches Netzwerk von Einrichtungen und Fachleuten der Suchthilfe, das sich für einen Paradigmenwechsel in der Drogenpolitik einsetzt: regulierter Zugang zu Substanzen, Entkriminalisierung und ein wirklicher Ausbau der Schadensminderung.",
+        "it": "Rete francese di associazioni e professionisti delle dipendenze che si batte per un cambio di paradigma in materia di droghe: accesso regolamentato alle sostanze, depenalizzazione e piena attuazione della riduzione del danno."
+      },
+      "sources": ["https://www.federationaddiction.fr/qui-sommes-nous/"],
+      "verified": "2026-12"
+    },
+    {
+      "id": "societe-psychedelique-francaise",
+      "name": "Société psychédélique française",
+      "country": "FR",
+      "url": "https://societepsychedelique.fr",
+      "focus": ["psychedelics"],
+      "description": {
+        "en": "An association for scientific and cultural mediation on psychedelics, founded in 2017, which states that it is developing advocacy programmes for the reform of public policy.",
+        "fr": "Association de médiation scientifique et culturelle sur les psychédéliques, fondée en 2017, qui indique développer des programmes de plaidoyer pour la réforme des politiques publiques.",
+        "de": "2017 gegründeter Verein für wissenschaftliche und kulturelle Vermittlung zum Thema Psychedelika, der nach eigenen Angaben Advocacy-Programme für die Reform der öffentlichen Politik entwickelt.",
+        "it": "Associazione di mediazione scientifica e culturale sugli psichedelici, fondata nel 2017, che dichiara di sviluppare programmi di advocacy per la riforma delle politiche pubbliche."
+      },
+      "sources": ["https://societepsychedelique.fr/fr/qui-sommes-nous"],
+      "verified": "2026-12"
+    },
+    {
+      "id": "forum-droghe",
+      "name": "Forum Droghe",
+      "country": "IT",
+      "url": "https://www.fuoriluogo.it/forum-droghe/",
+      "focus": ["decriminalisation", "harm-reduction-policy", "cannabis"],
+      "description": {
+        "en": "A national association founded in 1995 that campaigns for the reform of public drug policies, aiming to limit the criminal-law approach in favour of a social one.",
+        "fr": "Association nationale fondée en 1995 qui milite pour la réforme des politiques publiques sur les drogues, en vue de limiter l'approche pénale au profit d'une approche sociale.",
+        "de": "1995 gegründeter nationaler Verein, der sich für die Reform der staatlichen Drogenpolitik einsetzt, um den strafrechtlichen Ansatz zugunsten eines sozialen Ansatzes zu begrenzen.",
+        "it": "Associazione nazionale fondata nel 1995 che si batte per la riforma delle politiche pubbliche sulle droghe, con l'obiettivo di limitare l'approccio penale a favore di un approccio sociale."
+      },
+      "sources": ["https://www.fuoriluogo.it/forum-droghe/chi-siamo/"],
+      "verified": "2026-12"
+    },
+    {
+      "id": "associazione-luca-coscioni",
+      "name": "Associazione Luca Coscioni per la libertà di ricerca scientifica",
+      "country": "IT",
+      "url": "https://www.associazionelucacoscioni.it",
+      "focus": ["cannabis", "regulation", "psychedelics"],
+      "description": {
+        "en": "An association for freedom of scientific research whose campaigns include anti-prohibitionism and cannabis legalisation in Italy, and psychedelic therapies.",
+        "fr": "Association pour la liberté de la recherche scientifique dont les campagnes portent notamment sur l'antiprohibitionnisme et la légalisation du cannabis en Italie, ainsi que sur les thérapies psychédéliques.",
+        "de": "Vereinigung für die Freiheit der wissenschaftlichen Forschung, zu deren Kampagnen der Antiprohibitionismus und die Legalisierung von Cannabis in Italien sowie psychedelische Therapien gehören.",
+        "it": "Associazione per la libertà di ricerca scientifica le cui campagne comprendono l'antiproibizionismo e la legalizzazione della cannabis in Italia e le terapie psichedeliche."
+      },
+      "sources": [
+        "https://www.associazionelucacoscioni.it/chi-siamo",
+        "https://www.associazionelucacoscioni.it/cosa-facciamo/antiproibizionismo-legalizzazione-cannabis-italia"
+      ],
+      "verified": "2026-12"
+    },
+    {
+      "id": "meglio-legale",
+      "name": "Meglio Legale",
+      "country": "IT",
+      "url": "https://megliolegale.it",
+      "focus": ["cannabis", "regulation", "decriminalisation"],
+      "description": {
+        "en": "An association that campaigns for the legalisation of cannabis and the decriminalisation of the use of other substances.",
+        "fr": "Association qui milite pour la légalisation du cannabis et la dépénalisation de l'usage des autres substances.",
+        "de": "Verein, der sich für die Legalisierung von Cannabis und die Entkriminalisierung des Konsums anderer Substanzen einsetzt.",
+        "it": "Associazione che si occupa di legalizzare la cannabis e della decriminalizzazione dell'uso delle altre sostanze."
+      },
+      "sources": ["https://megliolegale.it/"],
+      "verified": "2026-12"
+    },
+    {
+      "id": "itardd",
+      "name": "ITARDD – Rete Italiana Riduzione del Danno",
+      "country": "IT",
+      "url": "https://www.itardd.it",
+      "focus": ["harm-reduction-policy", "users-rights"],
+      "description": {
+        "en": "A network of practitioners, people who use drugs, associations and local authorities that promotes, supports and defends harm reduction in Italy and is engaged in political advocacy at local and national level.",
+        "fr": "Réseau de professionnels, de personnes qui consomment des drogues, d'associations et de collectivités locales qui promeut, soutient et défend la réduction des risques en Italie et porte des revendications politiques aux niveaux local et national.",
+        "de": "Netzwerk von Fachkräften, Drogen gebrauchenden Menschen, Vereinen und Kommunen, das die Schadensminderung in Italien fördert, unterstützt und verteidigt und auf lokaler und nationaler Ebene politische Forderungen vertritt.",
+        "it": "Rete di operatori e operatrici, persone che usano droghe, associazioni ed enti locali che promuove, sostiene e difende la riduzione del danno in Italia ed è impegnata in rivendicazioni politiche a livello locale e nazionale."
+      },
+      "sources": ["https://www.itardd.it/", "https://www.itardd.it/associazione/"],
+      "verified": "2026-12"
+    },
+    {
+      "id": "societa-della-ragione",
+      "name": "La Società della Ragione",
+      "country": "IT",
+      "url": "https://www.societadellaragione.it",
+      "focus": ["decriminalisation", "cannabis", "human-rights"],
+      "description": {
+        "en": "An association working on justice, criminal law and prisons that publishes the annual White Paper on Drugs and supports the complete decriminalisation of personal drug use and the legalisation of cannabis.",
+        "fr": "Association active sur les questions de justice, de droit pénal et de prison, qui publie chaque année le Livre blanc sur les drogues et soutient la dépénalisation complète de la consommation personnelle de drogues et la légalisation du cannabis.",
+        "de": "Vereinigung, die sich mit Justiz, Strafrecht und Strafvollzug befasst, jährlich das Weißbuch zu Drogen herausgibt und die vollständige Entkriminalisierung des persönlichen Drogenkonsums sowie die Legalisierung von Cannabis unterstützt.",
+        "it": "Associazione che si occupa di giustizia, diritto penale e carcere, pubblica ogni anno il Libro Bianco sulle Droghe e sostiene la depenalizzazione completa del consumo personale di droga e la legalizzazione della cannabis."
+      },
+      "sources": ["https://www.societadellaragione.it/chi-siamo/"],
+      "verified": "2026-12"
+    }
+  ]
+}

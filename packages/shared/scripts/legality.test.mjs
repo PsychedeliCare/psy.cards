@@ -4,7 +4,7 @@
  * an emergency card is worse than no data, so these run on every change.
  */
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { test } from "node:test";
 
 const dataDir = new URL("../data/", import.meta.url);
@@ -65,5 +65,39 @@ test("organisations use the shared vocabularies", () => {
     for (const key of org.substances) assert.ok(key === "all" || SUBSTANCES.includes(key), `${org.id}: substance ${key}`);
     assert.ok(org.description?.en, `${org.id}: English description`);
     if (org.phone) assert.ok(dialable(org.phone), `${org.id}: dialable phone`);
+  }
+});
+
+test("organisation logos: every file is listed, every listing has a file, and none is shown without a known permission", () => {
+  const { organisations } = readJson(new URL("organisations.json", dataDir));
+  const { logos } = readJson(new URL("organisation-logos.json", dataDir));
+  const logoDir = new URL("../../web/public/assets/orgs/", import.meta.url);
+  const ids = new Set(organisations.map((org) => org.id));
+  const listed = new Set();
+
+  for (const [id, logo] of Object.entries(logos)) {
+    assert.ok(ids.has(id), `logo for unknown organisation ${id}`);
+    assert.match(logo.file, /^[a-z0-9-]+\.(svg|png|webp)$/, `${id}: file name`);
+    assert.ok(!listed.has(logo.file), `${logo.file} is listed twice`);
+    listed.add(logo.file);
+    const file = new URL(logo.file, logoDir);
+    assert.ok(existsSync(file), `${id}: ${logo.file} is missing`);
+    assert.ok(statSync(file).size < 200_000, `${id}: ${logo.file} is larger than 200 kB`);
+    assert.ok(logo.width > 0 && logo.height > 0, `${id}: size`);
+    assert.ok(["light", "dark", "colour"].includes(logo.tone), `${id}: tone ${logo.tone}`);
+    assert.ok(["pending", "granted", "declined"].includes(logo.permission), `${id}: permission ${logo.permission}`);
+    // Where the file came from: the organisation's own site, for the permission request.
+    assert.match(logo.source, /^https?:\/\//, `${id}: source`);
+    assert.match(logo.page, /^https?:\/\//, `${id}: page`);
+    if (logo.file.endsWith(".svg")) {
+      // Shown with <img> only, where scripts cannot run; still refuse the obvious.
+      const svg = readFileSync(file, "utf8");
+      assert.ok(!/<script|<foreignObject|javascript:|\son[a-z]+\s*=/i.test(svg), `${id}: ${logo.file} carries script`);
+      assert.ok(!/(?:href|src)\s*=\s*["']https?:/i.test(svg), `${id}: ${logo.file} loads something from the network`);
+    }
+  }
+
+  for (const name of readdirSync(logoDir)) {
+    assert.ok(listed.has(name), `${name} is in public/assets/orgs but not in organisation-logos.json`);
   }
 });

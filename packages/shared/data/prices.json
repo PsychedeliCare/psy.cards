@@ -1,0 +1,4096 @@
+{
+  "$comment": "Official snapshots, not live prices. Every row cites a source. Rows without an official figure are simply absent.",
+  "asOf": "2026-12",
+  "caveat": {
+    "text": "Submitted questionnaires are not always comprehensive, and much of the data collected are subject to limitations and biases. These issues affect the reliability, quality and comparability of the information received.",
+    "source": "unodc-metadata-2026"
+  },
+  "sources": {
+    "unodc-wdr-2026": {
+      "title": "World Drug Report 2026, Statistical Annex, table 8.1: Prices and purities of drugs",
+      "publisher": "United Nations Office on Drugs and Crime (UNODC)",
+      "year": 2026,
+      "url": "https://www.unodc.org/documents/data-and-analysis/WDR_2026/Annex/8.1_Prices_and_purities_of_drugs.xlsx",
+      "page": "https://www.unodc.org/unodc/en/data-and-analysis/world-drug-report-2026-annex.html",
+      "licence": "© United Nations, June 2026. All rights reserved worldwide. This publication may be reproduced in whole or in part and in any form for educational or non-profit purposes without special permission from the copyright holder, provided acknowledgement of the source is made. No use of this publication may be made for resale or any other commercial purpose whatsoever without prior permission in writing from UNODC.",
+      "basis": "national-reports",
+      "note": "Typical, minimum and maximum retail values reported by national authorities through UNODC's annual report questionnaire. Prices were converted by UNODC from local currency into US dollars at official UN exchange rates for the year."
+    },
+    "unodc-metadata-2026": {
+      "title": "Data UNODC, Metadata Information: Drug Trafficking and Cultivation",
+      "publisher": "United Nations Office on Drugs and Crime (UNODC)",
+      "year": 2026,
+      "url": "https://data.unodc.org/sites/dataportal.unodc.org/files/2026-07/metadata_drug_trafficking_and_cultivation.pdf",
+      "licence": "not stated in the document",
+      "basis": "methodology"
+    },
+    "ch-ewsd-2024": {
+      "title": "Enquête Européenne en Ligne sur les Drogues : Principaux résultats de l'enquête suisse 2024 (Rapport de recherche N° 177)",
+      "publisher": "Addiction Suisse / Sucht Schweiz",
+      "year": 2025,
+      "url": "https://www.suchtschweiz.ch/wp-content/uploads/2025/02/20250221_EWS2024_Rapport.pdf",
+      "doi": "10.58758/rech177",
+      "licence": "© Addiction Suisse Lausanne 2025; no open licence stated",
+      "basis": "user-survey",
+      "note": "Prices reported by people who use drugs in an online survey (1,504 participants living in Switzerland, 2024). The report describes a convenience sample that is not representative of the general population."
+    },
+    "ch-sgrm-2025": {
+      "title": "Statistik 2025 Cocain und Heroin",
+      "publisher": "Schweizerische Gesellschaft für Rechtsmedizin (SGRM), Gruppe Forensische Chemie",
+      "year": 2026,
+      "url": "https://sgrm.ch/inhalte/Forensische-Chemie-und-Toxikologie/Fachgruppe_Chemie/Statistiken/Cocain_und_Heroin/Cocain_Heroin_Gehaltsstatistik_SGRM_2025.pdf",
+      "page": "https://sgrm.ch/de/forensische-chemie-und-toxikologie/fachgruppe-forensische-chemie/statistiken-kokain-und-heroin",
+      "licence": "not stated in the document",
+      "basis": "police-seizures",
+      "note": "Content of police seizures analysed by Swiss forensic laboratories in 2025; the figures used here are for single seizures under 1 g, expressed as hydrochloride."
+    },
+    "ch-sgrm-thc-2025": {
+      "title": "Statistik 2025 THC",
+      "publisher": "Schweizerische Gesellschaft für Rechtsmedizin (SGRM), Gruppe Forensische Chemie",
+      "year": 2026,
+      "url": "https://sgrm.ch/inhalte/Forensische-Chemie-und-Toxikologie/Fachgruppe_Chemie/Statistiken/THC/THC_Gehaltsstatistik_SGRM_2025.pdf",
+      "page": "https://sgrm.ch/de/forensische-chemie-und-toxikologie/fachgruppe-forensische-chemie/statistiken-thc",
+      "licence": "not stated in the document",
+      "basis": "police-seizures",
+      "note": "THC content of police seizures analysed by Swiss forensic laboratories in 2025, all seizure sizes."
+    },
+    "ch-diz-cocaine-2025": {
+      "title": "Kokain Auswertung 2025",
+      "publisher": "Stadt Zürich, Drogeninformationszentrum (DIZ) / saferparty.ch",
+      "year": 2026,
+      "url": "https://cdn.prod.website-files.com/610d1cd6f18c817c8ccc47f4/69f9a78b8609998efbeb39e1_Kokain_Auswertung_2025.pdf",
+      "page": "https://en.saferparty.ch/blog/kokain-auswertung-2025",
+      "licence": "not stated in the document",
+      "basis": "drug-checking",
+      "note": "Samples handed in for drug checking in the city of Zurich in 2025. The report states that the results are not representative of the whole substance market."
+    },
+    "ch-diz-mdma-2025": {
+      "title": "MDMA Auswertung 2025",
+      "publisher": "Stadt Zürich, Drogeninformationszentrum (DIZ) / saferparty.ch",
+      "year": 2026,
+      "url": "https://cdn.prod.website-files.com/610d1cd6f18c817c8ccc47f4/69f9a4c744c3885fb14c1a92_MDMA_Auswertung_2025.pdf",
+      "page": "https://en.saferparty.ch/blog/mdma-auswertung-2025",
+      "licence": "not stated in the document",
+      "basis": "drug-checking",
+      "note": "Samples handed in for drug checking in the city of Zurich in 2025. The report states that the results are not representative of the whole market."
+    },
+    "ch-diz-amphetamine-2025": {
+      "title": "Amphetamin Auswertung 2025",
+      "publisher": "Stadt Zürich, Drogeninformationszentrum (DIZ) / saferparty.ch",
+      "year": 2026,
+      "url": "https://cdn.prod.website-files.com/610d1cd6f18c817c8ccc47f4/69f9be56861ae8ee6d4e91b3_Amphetamin_Auswertung_2025.pdf",
+      "page": "https://en.saferparty.ch/blog/amphetamin-auswertung-2025",
+      "licence": "not stated in the document",
+      "basis": "drug-checking",
+      "note": "Samples handed in for drug checking in the city of Zurich in 2025; values are expressed as amphetamine sulfate. The report states that the results are not representative of the whole substance market."
+    },
+    "ch-diz-lsd-2025": {
+      "title": "LSD Auswertung 2025",
+      "publisher": "Stadt Zürich, Drogeninformationszentrum (DIZ) / saferparty.ch",
+      "year": 2026,
+      "url": "https://cdn.prod.website-files.com/610d1cd6f18c817c8ccc47f4/69fe306ddbc20b04133e94d2_LSD_Auswertung_2025.pdf",
+      "page": "https://en.saferparty.ch/blog/lsd-filze-auswertung-2025",
+      "licence": "not stated in the document",
+      "basis": "drug-checking",
+      "note": "LSD blotters and pills handed in for drug checking in the city of Zurich in 2025."
+    },
+    "ch-diz-cannabis-2025": {
+      "title": "Cannabis Auswertung 2025",
+      "publisher": "Stadt Zürich, Drogeninformationszentrum (DIZ) / saferparty.ch",
+      "year": 2026,
+      "url": "https://cdn.prod.website-files.com/610d1cd6f18c817c8ccc47f4/69f9f2e888abecefdd4e3770_Cannabis%20Auswertung%202025.pdf",
+      "page": "https://en.saferparty.ch/blog/cannabis-auswertung-2025",
+      "licence": "not stated in the document",
+      "basis": "drug-checking",
+      "note": "Cannabis samples handed in for drug checking in the city of Zurich in 2025, excluding CBD-type samples with less than 1 % THC. The report states that the results are not representative of the substance market in the city of Zurich."
+    },
+    "de-dbdd-2025": {
+      "title": "Bericht 2025 des nationalen REITOX-Knotenpunkts an die EUDA (Datenjahr 2024/2025). Deutschland, Workbook Drogenmärkte und Kriminalität",
+      "publisher": "Deutsche Beobachtungsstelle für Drogen und Drogensucht (DBDD) / IFT Institut für Therapieforschung",
+      "year": 2025,
+      "url": "https://zenodo.org/records/17572304",
+      "licence": "CC BY 4.0",
+      "basis": "national-reports",
+      "note": "Average German street prices for 2024 calculated by the Federal Criminal Police Office (BKA) from the reports of the state criminal police offices (Table 1). The report says the prices can only be understood as rough guide values."
+    },
+    "fr-ofdt-2026": {
+      "title": "L'offre de stupéfiants en France en 2024",
+      "publisher": "Observatoire français des drogues et des tendances addictives (OFDT)",
+      "year": 2026,
+      "url": "https://en.ofdt.fr/sites/ofdt/files/2026-02/note-offre-stupefiants-2024.pdf",
+      "page": "https://en.ofdt.fr/en/publication/2026/supply-illicit-drugs-france-2024-2656",
+      "licence": "not stated in the document",
+      "basis": "national-reports",
+      "note": "Retail prices are the mean prices collected by the anti-narcotics office (OFAST) from police and gendarmerie services; contents are mean values from the national forensic police service (SNPS), which do not distinguish wholesale from retail seizures."
+    },
+    "it-dpa-2026": {
+      "title": "Relazione al Parlamento sul fenomeno delle dipendenze in Italia 2026 (Doc. XXX, n. 4, Volume I)",
+      "publisher": "Presidenza del Consiglio dei Ministri, Dipartimento delle politiche contro la droga e le altre dipendenze",
+      "year": 2026,
+      "url": "https://www.camera.it/temiap/2026/06/24/OCD177-9062.pdf",
+      "licence": "not stated in the document",
+      "basis": "national-reports",
+      "note": "Mean retail (street dealing) prices for the first half of 2025, estimated by the Central Directorate for Anti-Drug Services (DCSA) from data collected in 13 sample cities."
+    }
+  },
+  "countries": {
+    "AD": {
+      "currency": "USD",
+      "items": [
+        {
+          "substance": "cannabis",
+          "product": "cannabis resin",
+          "unit": "g",
+          "price": {
+            "typical": 5.41,
+            "min": 5.41,
+            "max": 8.65
+          },
+          "year": 2023,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis resin (hashish)"
+        },
+        {
+          "substance": "cannabis",
+          "product": "herbal cannabis",
+          "unit": "g",
+          "price": {
+            "typical": 5.41,
+            "min": 5.41,
+            "max": 8.65
+          },
+          "year": 2023,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis herb (marijuana)"
+        },
+        {
+          "substance": "cocaine",
+          "product": "cocaine powder",
+          "unit": "g",
+          "price": {
+            "typical": 54.05,
+            "min": 54.05,
+            "max": 86.49
+          },
+          "year": 2023,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cocaine hydrochloride"
+        }
+      ]
+    },
+    "AM": {
+      "currency": "USD",
+      "items": [
+        {
+          "substance": "cannabis",
+          "product": "cannabis resin",
+          "unit": "g",
+          "price": {
+            "typical": 51.26,
+            "min": 43.57,
+            "max": 58.95
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis resin (hashish)"
+        },
+        {
+          "substance": "cannabis",
+          "product": "herbal cannabis",
+          "unit": "g",
+          "price": {
+            "typical": 38.44,
+            "min": 33.32,
+            "max": 51.26
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis herb (marijuana)"
+        },
+        {
+          "substance": "cocaine",
+          "product": "cocaine powder",
+          "unit": "g",
+          "price": {
+            "typical": 307.55,
+            "min": 281.92,
+            "max": 358.81
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cocaine hydrochloride"
+        },
+        {
+          "substance": "amphetamines",
+          "product": "amphetamine",
+          "unit": "g",
+          "price": {
+            "typical": 161.69,
+            "min": 150.14,
+            "max": 173.24
+          },
+          "year": 2022,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Amphetamine powder"
+        },
+        {
+          "substance": "mdma",
+          "product": "ecstasy tablet",
+          "unit": "tablet",
+          "price": {
+            "typical": 64.07,
+            "min": 58.95,
+            "max": 76.89
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "MDMA"
+        },
+        {
+          "substance": "opioids",
+          "product": "heroin",
+          "unit": "g",
+          "price": {
+            "typical": 102.52,
+            "min": 89.7,
+            "max": 115.33
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Heroin"
+        }
+      ]
+    },
+    "AT": {
+      "currency": "USD",
+      "items": [
+        {
+          "substance": "cannabis",
+          "product": "cannabis resin",
+          "unit": "g",
+          "price": {
+            "typical": 20,
+            "min": 7.57,
+            "max": 32.43
+          },
+          "purity": {
+            "unit": "% THC",
+            "typical": 26.55,
+            "min": 0.03,
+            "max": 54.72
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis resin (hashish)"
+        },
+        {
+          "substance": "cannabis",
+          "product": "herbal cannabis",
+          "unit": "g",
+          "price": {
+            "typical": 25.41,
+            "min": 7.57,
+            "max": 43.24
+          },
+          "purity": {
+            "unit": "% THC",
+            "typical": 11.64,
+            "min": 0.04,
+            "max": 22.51
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis herb (marijuana)"
+        },
+        {
+          "substance": "cocaine",
+          "product": "cocaine powder",
+          "unit": "g",
+          "price": {
+            "typical": 91.89,
+            "min": 54.05,
+            "max": 129.73
+          },
+          "purity": {
+            "unit": "%",
+            "typical": 70.32,
+            "min": 1.63,
+            "max": 88.23
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cocaine hydrochloride"
+        },
+        {
+          "substance": "amphetamines",
+          "product": "amphetamine",
+          "unit": "g",
+          "price": {
+            "typical": 32.43,
+            "min": 10.81,
+            "max": 54.05
+          },
+          "purity": {
+            "unit": "%",
+            "typical": 10.19,
+            "min": 0.44,
+            "max": 71.81
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Amphetamine powder"
+        },
+        {
+          "substance": "mdma",
+          "product": "ecstasy tablet",
+          "unit": "tablet",
+          "price": {
+            "typical": 10.81,
+            "min": 5.41,
+            "max": 16.22
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "MDMA"
+        },
+        {
+          "substance": "opioids",
+          "product": "heroin",
+          "unit": "g",
+          "price": {
+            "typical": 45.95,
+            "min": 10.81,
+            "max": 81.08
+          },
+          "purity": {
+            "unit": "%",
+            "typical": 6.2,
+            "min": 0.17,
+            "max": 47.59
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Heroin"
+        },
+        {
+          "substance": "lsd",
+          "product": "LSD unit",
+          "unit": "dose",
+          "price": {
+            "typical": 16.22,
+            "min": 10.81,
+            "max": 21.62
+          },
+          "year": 2023,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Lysergic acid diethylamide (LSD)"
+        }
+      ]
+    },
+    "BA": {
+      "currency": "USD",
+      "items": [
+        {
+          "substance": "cannabis",
+          "product": "herbal cannabis",
+          "unit": "g",
+          "price": {
+            "min": 5.41,
+            "max": 10.81
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis herb (marijuana)"
+        },
+        {
+          "substance": "cocaine",
+          "product": "cocaine powder",
+          "unit": "g",
+          "price": {
+            "min": 54.05,
+            "max": 108.11
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cocaine hydrochloride"
+        },
+        {
+          "substance": "amphetamines",
+          "product": "amphetamine",
+          "unit": "g",
+          "price": {
+            "max": 16.22
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Amphetamine powder"
+        },
+        {
+          "substance": "mdma",
+          "product": "ecstasy tablet",
+          "unit": "tablet",
+          "price": {
+            "max": 2.7
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "MDMA"
+        },
+        {
+          "substance": "opioids",
+          "product": "heroin",
+          "unit": "g",
+          "price": {
+            "min": 21.62,
+            "max": 43.24
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Heroin"
+        },
+        {
+          "substance": "lsd",
+          "product": "LSD unit",
+          "unit": "dose",
+          "price": {
+            "min": 2.77,
+            "max": 5.53
+          },
+          "year": 2023,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Lysergic acid diethylamide (LSD)"
+        }
+      ]
+    },
+    "BE": {
+      "currency": "USD",
+      "items": [
+        {
+          "substance": "cannabis",
+          "product": "cannabis resin",
+          "unit": "g",
+          "price": {
+            "typical": 10.81,
+            "min": 6.06,
+            "max": 16.22
+          },
+          "year": 2023,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis resin (hashish)"
+        },
+        {
+          "substance": "cannabis",
+          "product": "herbal cannabis",
+          "unit": "g",
+          "price": {
+            "typical": 10.81,
+            "min": 6.49,
+            "max": 13.51
+          },
+          "year": 2023,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis herb (marijuana)"
+        },
+        {
+          "substance": "cocaine",
+          "product": "cocaine powder",
+          "unit": "g",
+          "price": {
+            "typical": 54.05,
+            "min": 38.92,
+            "max": 86.49
+          },
+          "year": 2023,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cocaine hydrochloride"
+        },
+        {
+          "substance": "amphetamines",
+          "product": "amphetamine",
+          "unit": "g",
+          "price": {
+            "typical": 8.65,
+            "min": 3.24,
+            "max": 10.81
+          },
+          "year": 2023,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Amphetamine powder"
+        },
+        {
+          "substance": "mdma",
+          "product": "ecstasy tablet",
+          "unit": "tablet",
+          "price": {
+            "typical": 5.41,
+            "min": 2.7,
+            "max": 7.68
+          },
+          "year": 2023,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "MDMA"
+        },
+        {
+          "substance": "opioids",
+          "product": "heroin",
+          "unit": "g",
+          "price": {
+            "typical": 20,
+            "min": 10.81,
+            "max": 53.51
+          },
+          "year": 2023,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Heroin"
+        },
+        {
+          "substance": "lsd",
+          "product": "LSD unit",
+          "unit": "dose",
+          "price": {
+            "typical": 5.14,
+            "min": 1.84,
+            "max": 13.95
+          },
+          "year": 2023,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Lysergic acid diethylamide (LSD)"
+        },
+        {
+          "substance": "ketamine",
+          "product": "ketamine",
+          "unit": "g",
+          "price": {
+            "typical": 23.78,
+            "min": 10.27,
+            "max": 32.43
+          },
+          "year": 2023,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Ketamine and phencyclidine-type substances"
+        }
+      ]
+    },
+    "BG": {
+      "currency": "USD",
+      "items": [
+        {
+          "substance": "cannabis",
+          "product": "cannabis resin",
+          "unit": "g",
+          "price": {
+            "typical": 49.75,
+            "min": 44.22,
+            "max": 55.28
+          },
+          "purity": {
+            "unit": "% THC",
+            "typical": 70,
+            "min": 34,
+            "max": 74
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis resin (hashish)"
+        },
+        {
+          "substance": "cannabis",
+          "product": "herbal cannabis",
+          "unit": "g",
+          "price": {
+            "typical": 8.29,
+            "min": 5.53,
+            "max": 16.58
+          },
+          "purity": {
+            "unit": "% THC",
+            "typical": 14,
+            "min": 0.1,
+            "max": 24
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis herb (marijuana)"
+        },
+        {
+          "substance": "cocaine",
+          "product": "cocaine powder",
+          "unit": "g",
+          "price": {
+            "typical": 77.39,
+            "min": 66.33,
+            "max": 99.5
+          },
+          "purity": {
+            "unit": "%",
+            "typical": 70,
+            "min": 5,
+            "max": 89
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cocaine hydrochloride"
+        },
+        {
+          "substance": "amphetamines",
+          "product": "amphetamine",
+          "unit": "g",
+          "price": {
+            "typical": 8.29,
+            "min": 5.53,
+            "max": 11.06
+          },
+          "purity": {
+            "unit": "%",
+            "typical": 10,
+            "min": 0.9,
+            "max": 19
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Amphetamine powder"
+        },
+        {
+          "substance": "mdma",
+          "product": "ecstasy tablet",
+          "unit": "tablet",
+          "price": {
+            "typical": 8.29,
+            "min": 6.63,
+            "max": 11.06
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "MDMA"
+        },
+        {
+          "substance": "opioids",
+          "product": "heroin",
+          "unit": "g",
+          "price": {
+            "typical": 60.81,
+            "min": 55.28,
+            "max": 60.81
+          },
+          "purity": {
+            "unit": "%",
+            "min": 9,
+            "max": 32
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Heroin"
+        }
+      ]
+    },
+    "CH": {
+      "currency": "CHF",
+      "items": [
+        {
+          "substance": "cannabis",
+          "product": "herbal cannabis",
+          "unit": "g",
+          "price": {
+            "mean": 9.1
+          },
+          "year": 2024,
+          "source": "ch-ewsd-2024",
+          "sourceLabel": "Cannabis, herbe"
+        },
+        {
+          "substance": "cannabis",
+          "product": "cannabis resin",
+          "unit": "g",
+          "price": {
+            "mean": 8.6
+          },
+          "year": 2024,
+          "source": "ch-ewsd-2024",
+          "sourceLabel": "Cannabis, résine"
+        },
+        {
+          "substance": "cocaine",
+          "product": "cocaine powder",
+          "unit": "g",
+          "price": {
+            "mean": 89.1,
+            "median": 100
+          },
+          "year": 2024,
+          "source": "ch-ewsd-2024",
+          "sourceLabel": "Cocaïne en poudre"
+        },
+        {
+          "substance": "amphetamines",
+          "product": "amphetamine",
+          "unit": "g",
+          "price": {
+            "mean": 16.1
+          },
+          "year": 2024,
+          "source": "ch-ewsd-2024",
+          "sourceLabel": "Amphétamine"
+        },
+        {
+          "substance": "mdma",
+          "product": "ecstasy tablet",
+          "unit": "tablet",
+          "price": {
+            "mean": 16.7,
+            "min": 1,
+            "max": 30
+          },
+          "year": 2024,
+          "source": "ch-ewsd-2024",
+          "sourceLabel": "Ecstasy, comprimé"
+        },
+        {
+          "substance": "mdma",
+          "product": "MDMA powder",
+          "unit": "g",
+          "price": {
+            "mean": 61.8
+          },
+          "year": 2024,
+          "source": "ch-ewsd-2024",
+          "sourceLabel": "Ecstasy/MDMA, poudre"
+        },
+        {
+          "substance": "ketamine",
+          "product": "ketamine",
+          "unit": "g",
+          "price": {
+            "mean": 45.9,
+            "median": 40
+          },
+          "year": 2024,
+          "source": "ch-ewsd-2024",
+          "sourceLabel": "Kétamine"
+        },
+        {
+          "substance": "cocaine",
+          "product": "cocaine powder",
+          "unit": "g",
+          "purity": {
+            "unit": "%",
+            "mean": 86.2,
+            "median": 90.6,
+            "min": 21.3,
+            "max": 99.9,
+            "iqrLow": 84.5,
+            "iqrHigh": 93.5,
+            "n": 316,
+            "expressedAs": "hydrochloride"
+          },
+          "year": 2025,
+          "source": "ch-sgrm-2025",
+          "sourceLabel": "Cocain Hydrochlorid, Einzelkonfiskate < 1 g"
+        },
+        {
+          "substance": "opioids",
+          "product": "heroin",
+          "unit": "g",
+          "purity": {
+            "unit": "%",
+            "mean": 16.3,
+            "median": 9.7,
+            "min": 2.4,
+            "max": 39.9,
+            "iqrLow": 7.9,
+            "iqrHigh": 23.3,
+            "n": 20,
+            "expressedAs": "hydrochloride"
+          },
+          "year": 2025,
+          "source": "ch-sgrm-2025",
+          "sourceLabel": "Heroin Hydrochlorid, Einzelkonfiskate < 1 g"
+        },
+        {
+          "substance": "cannabis",
+          "product": "herbal cannabis",
+          "unit": "g",
+          "purity": {
+            "unit": "% THC",
+            "mean": 13.7,
+            "median": 14.8,
+            "min": 0.9,
+            "max": 23.4,
+            "iqrLow": 10.5,
+            "iqrHigh": 17.6,
+            "n": 476
+          },
+          "year": 2025,
+          "source": "ch-sgrm-thc-2025",
+          "sourceLabel": "Hanfblüten (Marihuana)"
+        },
+        {
+          "substance": "cannabis",
+          "product": "cannabis resin",
+          "unit": "g",
+          "purity": {
+            "unit": "% THC",
+            "mean": 21.2,
+            "median": 20.2,
+            "min": 0.4,
+            "max": 67.1,
+            "iqrLow": 6.8,
+            "iqrHigh": 35.5,
+            "n": 217
+          },
+          "year": 2025,
+          "source": "ch-sgrm-thc-2025",
+          "sourceLabel": "Haschisch"
+        },
+        {
+          "substance": "cocaine",
+          "product": "cocaine powder",
+          "unit": "g",
+          "purity": {
+            "unit": "%",
+            "mean": 87.3,
+            "n": 1703,
+            "expressedAs": "hydrochloride"
+          },
+          "year": 2025,
+          "source": "ch-diz-cocaine-2025",
+          "sourceLabel": "Kokain*HCl"
+        },
+        {
+          "substance": "mdma",
+          "product": "ecstasy tablet",
+          "unit": "tablet",
+          "purity": {
+            "unit": "mg/tablet",
+            "mean": 173.7,
+            "min": 52.0,
+            "max": 394.5,
+            "n": 293,
+            "expressedAs": "hydrochloride"
+          },
+          "year": 2025,
+          "source": "ch-diz-mdma-2025",
+          "sourceLabel": "MDMA-Pillen"
+        },
+        {
+          "substance": "amphetamines",
+          "product": "amphetamine",
+          "unit": "g",
+          "purity": {
+            "unit": "%",
+            "mean": 62.7,
+            "min": 0.2,
+            "max": 100,
+            "expressedAs": "sulfate"
+          },
+          "year": 2025,
+          "source": "ch-diz-amphetamine-2025",
+          "sourceLabel": "Amphetamin"
+        },
+        {
+          "substance": "lsd",
+          "product": "LSD unit",
+          "unit": "dose",
+          "purity": {
+            "unit": "µg/dose",
+            "mean": 78.6,
+            "min": 3.8,
+            "max": 391.6
+          },
+          "year": 2025,
+          "source": "ch-diz-lsd-2025",
+          "sourceLabel": "LSD-Filze und -Pillen"
+        },
+        {
+          "substance": "cannabis",
+          "product": "herbal cannabis",
+          "unit": "g",
+          "purity": {
+            "unit": "% THC",
+            "mean": 15.6,
+            "min": 1,
+            "max": 31.2
+          },
+          "year": 2025,
+          "source": "ch-diz-cannabis-2025",
+          "sourceLabel": "Cannabisblüten"
+        },
+        {
+          "substance": "cannabis",
+          "product": "cannabis resin",
+          "unit": "g",
+          "purity": {
+            "unit": "% THC",
+            "mean": 28.7,
+            "min": 1,
+            "max": 58.1
+          },
+          "year": 2025,
+          "source": "ch-diz-cannabis-2025",
+          "sourceLabel": "Haschisch"
+        }
+      ]
+    },
+    "CY": {
+      "currency": "USD",
+      "items": [
+        {
+          "substance": "cannabis",
+          "product": "herbal cannabis",
+          "unit": "g",
+          "price": {
+            "typical": 21.62,
+            "min": 1.29,
+            "max": 302.7
+          },
+          "purity": {
+            "unit": "% THC",
+            "min": 0.1,
+            "max": 32.73
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis herb (marijuana)"
+        },
+        {
+          "substance": "cocaine",
+          "product": "cocaine powder",
+          "unit": "g",
+          "price": {
+            "typical": 108.11,
+            "min": 6.97,
+            "max": 432.43
+          },
+          "purity": {
+            "unit": "%",
+            "min": 45,
+            "max": 98
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cocaine hydrochloride"
+        },
+        {
+          "substance": "opioids",
+          "product": "heroin",
+          "unit": "g",
+          "price": {
+            "typical": 86.49,
+            "min": 21.62,
+            "max": 216.22
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Heroin"
+        }
+      ]
+    },
+    "CZ": {
+      "currency": "USD",
+      "items": [
+        {
+          "substance": "cannabis",
+          "product": "cannabis resin",
+          "unit": "g",
+          "price": {
+            "min": 13.51
+          },
+          "purity": {
+            "unit": "% THC",
+            "typical": 27.7,
+            "min": 1.8,
+            "max": 56.9
+          },
+          "year": 2023,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis resin (hashish)"
+        },
+        {
+          "substance": "cannabis",
+          "product": "herbal cannabis",
+          "unit": "g",
+          "price": {
+            "typical": 7.14,
+            "min": 1.3,
+            "max": 38.7
+          },
+          "purity": {
+            "unit": "% THC",
+            "typical": 10.27,
+            "min": 0.34,
+            "max": 30.1
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis herb (marijuana)"
+        },
+        {
+          "substance": "cocaine",
+          "product": "cocaine powder",
+          "unit": "g",
+          "price": {
+            "typical": 95.46,
+            "min": 38.7,
+            "max": 128.86
+          },
+          "purity": {
+            "unit": "%",
+            "typical": 63.64,
+            "min": 7.4,
+            "max": 89.3
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cocaine hydrochloride"
+        },
+        {
+          "substance": "amphetamines",
+          "product": "amphetamine",
+          "unit": "g",
+          "price": {
+            "typical": 73.62,
+            "min": 25.73,
+            "max": 107.46
+          },
+          "purity": {
+            "unit": "%",
+            "typical": 39.2,
+            "min": 4.3,
+            "max": 79.12
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Amphetamine powder"
+        },
+        {
+          "substance": "mdma",
+          "product": "ecstasy tablet",
+          "unit": "tablet",
+          "price": {
+            "typical": 10.38,
+            "min": 4.32,
+            "max": 25.73
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "“Ecstasy”-type substances"
+        },
+        {
+          "substance": "opioids",
+          "product": "heroin",
+          "unit": "g",
+          "price": {
+            "typical": 115.46,
+            "min": 53.73,
+            "max": 257.73
+          },
+          "purity": {
+            "unit": "%",
+            "typical": 29.7,
+            "min": 4.5,
+            "max": 91.01
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Heroin"
+        },
+        {
+          "substance": "lsd",
+          "product": "LSD unit",
+          "unit": "dose",
+          "price": {
+            "min": 4.32,
+            "max": 12.86
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Lysergic acid diethylamide (LSD)"
+        }
+      ]
+    },
+    "DE": {
+      "currency": "EUR",
+      "items": [
+        {
+          "substance": "cannabis",
+          "product": "cannabis resin",
+          "unit": "g",
+          "price": {
+            "mean": 9.7
+          },
+          "year": 2024,
+          "source": "de-dbdd-2025",
+          "sourceLabel": "Cannabisharz"
+        },
+        {
+          "substance": "cannabis",
+          "product": "herbal cannabis",
+          "unit": "g",
+          "price": {
+            "mean": 10.0
+          },
+          "year": 2024,
+          "source": "de-dbdd-2025",
+          "sourceLabel": "Cannabiskraut"
+        },
+        {
+          "substance": "cocaine",
+          "product": "cocaine powder",
+          "unit": "g",
+          "price": {
+            "mean": 72.5
+          },
+          "year": 2024,
+          "source": "de-dbdd-2025",
+          "sourceLabel": "Kokain"
+        },
+        {
+          "substance": "amphetamines",
+          "product": "amphetamine",
+          "unit": "g",
+          "price": {
+            "mean": 10.1
+          },
+          "year": 2024,
+          "source": "de-dbdd-2025",
+          "sourceLabel": "Amfetamin"
+        },
+        {
+          "substance": "mdma",
+          "product": "ecstasy tablet",
+          "unit": "tablet",
+          "price": {
+            "mean": 7.4
+          },
+          "year": 2024,
+          "source": "de-dbdd-2025",
+          "sourceLabel": "Ecstasy Tablette"
+        },
+        {
+          "substance": "opioids",
+          "product": "heroin",
+          "unit": "g",
+          "price": {
+            "mean": 40.3
+          },
+          "year": 2024,
+          "source": "de-dbdd-2025",
+          "sourceLabel": "Heroin"
+        },
+        {
+          "substance": "lsd",
+          "product": "LSD unit",
+          "unit": "dose",
+          "price": {
+            "mean": 9.3
+          },
+          "year": 2024,
+          "source": "de-dbdd-2025",
+          "sourceLabel": "LSD Trip"
+        },
+        {
+          "substance": "ketamine",
+          "product": "ketamine",
+          "unit": "g",
+          "price": {
+            "mean": 21.1
+          },
+          "year": 2024,
+          "source": "de-dbdd-2025",
+          "sourceLabel": "Ketamin"
+        },
+        {
+          "substance": "mushrooms",
+          "product": "mushrooms",
+          "unit": "g",
+          "price": {
+            "mean": 9.8
+          },
+          "year": 2024,
+          "source": "de-dbdd-2025",
+          "sourceLabel": "Pilze"
+        },
+        {
+          "substance": "cannabis",
+          "product": "cannabis resin",
+          "unit": "g",
+          "purity": {
+            "unit": "% THC",
+            "typical": 26,
+            "min": 7.8,
+            "max": 38.9
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis resin (hashish)"
+        },
+        {
+          "substance": "cannabis",
+          "product": "herbal cannabis",
+          "unit": "g",
+          "purity": {
+            "unit": "% THC",
+            "typical": 14.8,
+            "min": 7.5,
+            "max": 18.8
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis herb (marijuana)"
+        },
+        {
+          "substance": "cocaine",
+          "product": "cocaine powder",
+          "unit": "g",
+          "purity": {
+            "unit": "%",
+            "typical": 77.2,
+            "min": 49,
+            "max": 84.9
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cocaine hydrochloride"
+        },
+        {
+          "substance": "amphetamines",
+          "product": "amphetamine",
+          "unit": "g",
+          "purity": {
+            "unit": "%",
+            "typical": 11.8,
+            "min": 4.3,
+            "max": 29.6
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Amphetamine powder"
+        },
+        {
+          "substance": "mdma",
+          "product": "ecstasy tablet",
+          "unit": "tablet",
+          "purity": {
+            "unit": "mg/tablet",
+            "typical": 128.1,
+            "min": 87.3,
+            "max": 175.8
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "MDMA"
+        },
+        {
+          "substance": "opioids",
+          "product": "heroin",
+          "unit": "g",
+          "purity": {
+            "unit": "%",
+            "typical": 13.3,
+            "min": 5,
+            "max": 30.7
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Heroin"
+        }
+      ]
+    },
+    "DK": {
+      "currency": "USD",
+      "items": [
+        {
+          "substance": "cannabis",
+          "product": "cannabis resin",
+          "unit": "g",
+          "price": {
+            "typical": 8.7,
+            "min": 5.8,
+            "max": 14.49
+          },
+          "purity": {
+            "unit": "% THC",
+            "typical": 29,
+            "min": 11,
+            "max": 45
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis resin (hashish)"
+        },
+        {
+          "substance": "cannabis",
+          "product": "herbal cannabis",
+          "unit": "g",
+          "price": {
+            "typical": 8.71,
+            "min": 7.26,
+            "max": 10.89
+          },
+          "year": 2023,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis herb (marijuana)"
+        },
+        {
+          "substance": "cocaine",
+          "product": "cocaine powder",
+          "unit": "g",
+          "price": {
+            "typical": 86.97,
+            "min": 57.98,
+            "max": 130.45
+          },
+          "purity": {
+            "unit": "%",
+            "typical": 53,
+            "min": 18,
+            "max": 85
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cocaine hydrochloride"
+        },
+        {
+          "substance": "amphetamines",
+          "product": "amphetamine",
+          "unit": "g",
+          "price": {
+            "typical": 10.87,
+            "min": 7.25,
+            "max": 21.74
+          },
+          "purity": {
+            "unit": "%",
+            "typical": 13,
+            "min": 10,
+            "max": 16
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Amphetamine powder"
+        },
+        {
+          "substance": "opioids",
+          "product": "heroin",
+          "unit": "g",
+          "price": {
+            "typical": 144.95,
+            "min": 115.96,
+            "max": 217.42
+          },
+          "purity": {
+            "unit": "%",
+            "typical": 32,
+            "min": 4,
+            "max": 68
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Heroin"
+        },
+        {
+          "substance": "lsd",
+          "product": "LSD unit",
+          "unit": "dose",
+          "price": {
+            "typical": 7.26
+          },
+          "year": 2023,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Lysergic acid diethylamide (LSD)"
+        }
+      ]
+    },
+    "EE": {
+      "currency": "USD",
+      "items": [
+        {
+          "substance": "cannabis",
+          "product": "cannabis resin",
+          "unit": "g",
+          "price": {
+            "typical": 21.62,
+            "min": 16.22,
+            "max": 64.86
+          },
+          "purity": {
+            "unit": "% THC",
+            "typical": 27,
+            "min": 4.5,
+            "max": 41
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis resin (hashish)"
+        },
+        {
+          "substance": "cannabis",
+          "product": "herbal cannabis",
+          "unit": "g",
+          "price": {
+            "typical": 21.62,
+            "min": 10.81,
+            "max": 64.86
+          },
+          "purity": {
+            "unit": "% THC",
+            "typical": 17,
+            "min": 0.4,
+            "max": 30
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis herb (marijuana)"
+        },
+        {
+          "substance": "cocaine",
+          "product": "cocaine powder",
+          "unit": "g",
+          "price": {
+            "typical": 129.73,
+            "min": 45.41,
+            "max": 162.16
+          },
+          "purity": {
+            "unit": "%",
+            "typical": 73,
+            "min": 1,
+            "max": 89
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cocaine hydrochloride"
+        },
+        {
+          "substance": "amphetamines",
+          "product": "amphetamine",
+          "unit": "g",
+          "price": {
+            "typical": 21.62,
+            "min": 8.65,
+            "max": 37.84
+          },
+          "purity": {
+            "unit": "%",
+            "typical": 17,
+            "min": 1,
+            "max": 73
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Amphetamine powder"
+        },
+        {
+          "substance": "mdma",
+          "product": "ecstasy tablet",
+          "unit": "tablet",
+          "price": {
+            "typical": 10.81,
+            "min": 5.41,
+            "max": 21.62
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "MDMA"
+        },
+        {
+          "substance": "opioids",
+          "product": "heroin",
+          "unit": "g",
+          "price": {
+            "typical": 47.42
+          },
+          "purity": {
+            "unit": "%",
+            "typical": 21,
+            "min": 20,
+            "max": 23
+          },
+          "year": 2022,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Heroin"
+        },
+        {
+          "substance": "lsd",
+          "product": "LSD unit",
+          "unit": "dose",
+          "price": {
+            "typical": 21.62,
+            "min": 10.81,
+            "max": 21.62
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Lysergic acid diethylamide (LSD)"
+        }
+      ]
+    },
+    "ES": {
+      "currency": "USD",
+      "items": [
+        {
+          "substance": "cannabis",
+          "product": "cannabis resin",
+          "unit": "g",
+          "price": {
+            "typical": 7.3
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis resin (hashish)"
+        },
+        {
+          "substance": "cannabis",
+          "product": "herbal cannabis",
+          "unit": "g",
+          "price": {
+            "typical": 6.82
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis herb (marijuana)"
+        },
+        {
+          "substance": "cocaine",
+          "product": "cocaine powder",
+          "unit": "g",
+          "price": {
+            "typical": 64.12
+          },
+          "purity": {
+            "unit": "%",
+            "typical": 46.5
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cocaine hydrochloride"
+        },
+        {
+          "substance": "amphetamines",
+          "product": "amphetamine",
+          "unit": "g",
+          "price": {
+            "typical": 32.31
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Amphetamine powder"
+        },
+        {
+          "substance": "opioids",
+          "product": "heroin",
+          "unit": "g",
+          "price": {
+            "typical": 62.15
+          },
+          "purity": {
+            "unit": "%",
+            "typical": 30.5
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Heroin"
+        },
+        {
+          "substance": "lsd",
+          "product": "LSD unit",
+          "unit": "dose",
+          "price": {
+            "typical": 12.1
+          },
+          "year": 2022,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Lysergic acid diethylamide (LSD)"
+        }
+      ]
+    },
+    "FI": {
+      "currency": "USD",
+      "items": [
+        {
+          "substance": "cannabis",
+          "product": "cannabis resin",
+          "unit": "g",
+          "price": {
+            "typical": 21.62,
+            "min": 8.65,
+            "max": 27.03
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis resin (hashish)"
+        },
+        {
+          "substance": "cannabis",
+          "product": "herbal cannabis",
+          "unit": "g",
+          "price": {
+            "typical": 21.62,
+            "min": 8.65,
+            "max": 27.03
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis herb (marijuana)"
+        },
+        {
+          "substance": "cocaine",
+          "product": "cocaine powder",
+          "unit": "g",
+          "price": {
+            "typical": 140.54,
+            "min": 129.73,
+            "max": 162.16
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cocaine hydrochloride"
+        },
+        {
+          "substance": "amphetamines",
+          "product": "amphetamine",
+          "unit": "g",
+          "price": {
+            "typical": 43.24,
+            "min": 16.22,
+            "max": 64.86
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Amphetamine powder"
+        },
+        {
+          "substance": "mdma",
+          "product": "ecstasy tablet",
+          "unit": "tablet",
+          "price": {
+            "typical": 21.62,
+            "min": 4.32,
+            "max": 32.43
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "MDMA"
+        },
+        {
+          "substance": "opioids",
+          "product": "heroin",
+          "unit": "g",
+          "price": {
+            "typical": 160,
+            "min": 140.54,
+            "max": 178.38
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Heroin"
+        },
+        {
+          "substance": "lsd",
+          "product": "LSD unit",
+          "unit": "dose",
+          "price": {
+            "typical": 16.22,
+            "min": 10.81,
+            "max": 32.43
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Lysergic acid diethylamide (LSD)"
+        },
+        {
+          "substance": "ketamine",
+          "product": "ketamine",
+          "unit": "g",
+          "price": {
+            "typical": 97.3,
+            "min": 32.43,
+            "max": 129.73
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Ketamine and phencyclidine-type substances"
+        }
+      ]
+    },
+    "FR": {
+      "currency": "EUR",
+      "items": [
+        {
+          "substance": "cannabis",
+          "product": "cannabis resin",
+          "unit": "g",
+          "price": {
+            "mean": 8,
+            "min": 7,
+            "max": 9
+          },
+          "purity": {
+            "unit": "% THC",
+            "mean": 29.6
+          },
+          "year": 2024,
+          "source": "fr-ofdt-2026",
+          "sourceLabel": "Résine de cannabis"
+        },
+        {
+          "substance": "cannabis",
+          "product": "herbal cannabis",
+          "unit": "g",
+          "price": {
+            "mean": 10,
+            "min": 8,
+            "max": 11
+          },
+          "purity": {
+            "unit": "% THC",
+            "mean": 14.3
+          },
+          "year": 2024,
+          "source": "fr-ofdt-2026",
+          "sourceLabel": "Herbe de cannabis"
+        },
+        {
+          "substance": "cocaine",
+          "product": "cocaine powder",
+          "unit": "g",
+          "price": {
+            "mean": 58
+          },
+          "purity": {
+            "unit": "%",
+            "mean": 74.3
+          },
+          "year": 2024,
+          "source": "fr-ofdt-2026",
+          "sourceLabel": "Cocaïne (chlorhydrate)"
+        },
+        {
+          "substance": "amphetamines",
+          "product": "amphetamine",
+          "unit": "g",
+          "price": {
+            "mean": 12
+          },
+          "purity": {
+            "unit": "%",
+            "mean": 28.3
+          },
+          "year": 2024,
+          "source": "fr-ofdt-2026",
+          "sourceLabel": "Amphétamine (poudre, pâte)"
+        },
+        {
+          "substance": "mdma",
+          "product": "ecstasy tablet",
+          "unit": "tablet",
+          "price": {
+            "mean": 9
+          },
+          "purity": {
+            "unit": "%",
+            "mean": 32.9
+          },
+          "year": 2024,
+          "source": "fr-ofdt-2026",
+          "sourceLabel": "MDMA/ecstasy (comprimés)"
+        },
+        {
+          "substance": "opioids",
+          "product": "heroin",
+          "unit": "g",
+          "price": {
+            "mean": 32
+          },
+          "purity": {
+            "unit": "%",
+            "mean": 12.7
+          },
+          "year": 2024,
+          "source": "fr-ofdt-2026",
+          "sourceLabel": "Héroïne"
+        }
+      ]
+    },
+    "GB": {
+      "currency": "USD",
+      "items": [
+        {
+          "substance": "cannabis",
+          "product": "cannabis resin",
+          "unit": "g",
+          "price": {
+            "typical": 6.39
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis resin (hashish)"
+        },
+        {
+          "substance": "cannabis",
+          "product": "herbal cannabis",
+          "unit": "g",
+          "price": {
+            "typical": 12.79
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis herb (marijuana)"
+        },
+        {
+          "substance": "cocaine",
+          "product": "cocaine powder",
+          "unit": "g",
+          "price": {
+            "typical": 102.3
+          },
+          "purity": {
+            "unit": "%",
+            "typical": 68
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cocaine hydrochloride"
+        },
+        {
+          "substance": "amphetamines",
+          "product": "amphetamine",
+          "unit": "g",
+          "price": {
+            "typical": 12.79,
+            "min": 6.39,
+            "max": 12.79
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Amphetamine powder"
+        },
+        {
+          "substance": "opioids",
+          "product": "heroin",
+          "unit": "g",
+          "price": {
+            "typical": 63.94
+          },
+          "purity": {
+            "unit": "%",
+            "typical": 27
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Heroin"
+        },
+        {
+          "substance": "lsd",
+          "product": "LSD unit",
+          "unit": "dose",
+          "price": {
+            "typical": 6.39,
+            "min": 6.39,
+            "max": 12.79
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Lysergic acid diethylamide (LSD)"
+        }
+      ]
+    },
+    "GE": {
+      "currency": "USD",
+      "items": [
+        {
+          "substance": "cannabis",
+          "product": "herbal cannabis",
+          "unit": "g",
+          "price": {
+            "typical": 85.78,
+            "min": 80.06,
+            "max": 91.5
+          },
+          "purity": {
+            "unit": "% THC",
+            "typical": 20,
+            "min": 9,
+            "max": 30
+          },
+          "year": 2023,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis herb (marijuana)"
+        },
+        {
+          "substance": "cocaine",
+          "product": "cocaine powder",
+          "unit": "g",
+          "price": {
+            "typical": 365.99,
+            "min": 343.12,
+            "max": 400.3
+          },
+          "purity": {
+            "unit": "%",
+            "typical": 25,
+            "min": 3.6,
+            "max": 45
+          },
+          "year": 2023,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cocaine hydrochloride"
+        },
+        {
+          "substance": "amphetamines",
+          "product": "amphetamine",
+          "unit": "g",
+          "price": {
+            "typical": 148.68,
+            "min": 137.25,
+            "max": 171.56
+          },
+          "year": 2023,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Amphetamine powder"
+        },
+        {
+          "substance": "mdma",
+          "product": "ecstasy tablet",
+          "unit": "tablet",
+          "price": {
+            "typical": 41.94,
+            "min": 34.31,
+            "max": 45.75
+          },
+          "year": 2023,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "MDMA"
+        },
+        {
+          "substance": "opioids",
+          "product": "heroin",
+          "unit": "g",
+          "price": {
+            "typical": 68.62,
+            "min": 57.19,
+            "max": 80.06
+          },
+          "purity": {
+            "unit": "%",
+            "typical": 12.3,
+            "min": 0.4,
+            "max": 31
+          },
+          "year": 2023,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Heroin"
+        }
+      ]
+    },
+    "GR": {
+      "currency": "USD",
+      "items": [
+        {
+          "substance": "cannabis",
+          "product": "cannabis resin",
+          "unit": "g",
+          "price": {
+            "typical": 27.03,
+            "min": 16.22,
+            "max": 37.84
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis resin (hashish)"
+        },
+        {
+          "substance": "cannabis",
+          "product": "herbal cannabis",
+          "unit": "g",
+          "price": {
+            "typical": 24.32,
+            "min": 16.22,
+            "max": 32.43
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis herb (marijuana)"
+        },
+        {
+          "substance": "cocaine",
+          "product": "cocaine powder",
+          "unit": "g",
+          "price": {
+            "typical": 81.08,
+            "min": 54.05,
+            "max": 108.11
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cocaine hydrochloride"
+        },
+        {
+          "substance": "amphetamines",
+          "product": "amphetamine",
+          "unit": "g",
+          "price": {
+            "typical": 10.81,
+            "min": 5.41,
+            "max": 16.22
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Amphetamine powder"
+        },
+        {
+          "substance": "mdma",
+          "product": "ecstasy tablet",
+          "unit": "tablet",
+          "price": {
+            "typical": 5.8,
+            "min": 3.16,
+            "max": 8.43
+          },
+          "year": 2022,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "“Ecstasy”-type substances"
+        },
+        {
+          "substance": "opioids",
+          "product": "heroin",
+          "unit": "g",
+          "price": {
+            "typical": 18.92,
+            "min": 12.97,
+            "max": 27.03
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Heroin"
+        },
+        {
+          "substance": "lsd",
+          "product": "LSD unit",
+          "unit": "dose",
+          "price": {
+            "typical": 10.81,
+            "min": 5.41,
+            "max": 16.22
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Lysergic acid diethylamide (LSD)"
+        }
+      ]
+    },
+    "HR": {
+      "currency": "USD",
+      "items": [
+        {
+          "substance": "cannabis",
+          "product": "cannabis resin",
+          "unit": "g",
+          "price": {
+            "typical": 4.32,
+            "min": 2.16,
+            "max": 10.81
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis resin (hashish)"
+        },
+        {
+          "substance": "cannabis",
+          "product": "herbal cannabis",
+          "unit": "g",
+          "price": {
+            "typical": 2.16,
+            "min": 2.16,
+            "max": 4.32
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis herb (marijuana)"
+        },
+        {
+          "substance": "cocaine",
+          "product": "cocaine powder",
+          "unit": "g",
+          "price": {
+            "typical": 56.22,
+            "min": 43.24,
+            "max": 86.49
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cocaine hydrochloride"
+        },
+        {
+          "substance": "amphetamines",
+          "product": "amphetamine",
+          "unit": "g",
+          "price": {
+            "typical": 12.97,
+            "min": 5.41,
+            "max": 18.38
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Amphetamine powder"
+        },
+        {
+          "substance": "mdma",
+          "product": "ecstasy tablet",
+          "unit": "tablet",
+          "price": {
+            "min": 7.38,
+            "max": 13.7
+          },
+          "year": 2022,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "MDMA"
+        },
+        {
+          "substance": "opioids",
+          "product": "heroin",
+          "unit": "g",
+          "price": {
+            "typical": 30.27,
+            "min": 21.62,
+            "max": 32.43
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Heroin"
+        },
+        {
+          "substance": "lsd",
+          "product": "LSD unit",
+          "unit": "dose",
+          "price": {
+            "min": 8.43,
+            "max": 12.64
+          },
+          "year": 2022,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Lysergic acid diethylamide (LSD)"
+        }
+      ]
+    },
+    "HU": {
+      "currency": "USD",
+      "items": [
+        {
+          "substance": "cannabis",
+          "product": "cannabis resin",
+          "unit": "g",
+          "price": {
+            "typical": 10.75,
+            "min": 7.53,
+            "max": 13.44
+          },
+          "purity": {
+            "unit": "% THC",
+            "typical": 24.9,
+            "min": 1,
+            "max": 40
+          },
+          "year": 2022,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis resin (hashish)"
+        },
+        {
+          "substance": "cannabis",
+          "product": "herbal cannabis",
+          "unit": "g",
+          "price": {
+            "typical": 9.55
+          },
+          "purity": {
+            "unit": "% THC",
+            "typical": 10,
+            "min": 0.1,
+            "max": 25
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis herb (marijuana)"
+        },
+        {
+          "substance": "cocaine",
+          "product": "cocaine powder",
+          "unit": "g",
+          "price": {
+            "typical": 68.22
+          },
+          "purity": {
+            "unit": "%",
+            "typical": 60,
+            "min": 10,
+            "max": 85
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cocaine hydrochloride"
+        },
+        {
+          "substance": "amphetamines",
+          "product": "amphetamine",
+          "unit": "g",
+          "price": {
+            "typical": 9.55
+          },
+          "purity": {
+            "unit": "%",
+            "typical": 20,
+            "min": 0.5,
+            "max": 75
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Amphetamine powder"
+        },
+        {
+          "substance": "mdma",
+          "product": "ecstasy tablet",
+          "unit": "tablet",
+          "price": {
+            "typical": 8.19
+          },
+          "purity": {
+            "unit": "mg/tablet",
+            "typical": 133,
+            "min": 50,
+            "max": 200
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "MDMA"
+        },
+        {
+          "substance": "opioids",
+          "product": "heroin",
+          "unit": "g",
+          "price": {
+            "typical": 27.29
+          },
+          "purity": {
+            "unit": "%",
+            "typical": 23,
+            "min": 5,
+            "max": 55
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Heroin"
+        },
+        {
+          "substance": "lsd",
+          "product": "LSD unit",
+          "unit": "dose",
+          "price": {
+            "typical": 2.73
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Lysergic acid diethylamide (LSD)"
+        }
+      ]
+    },
+    "IE": {
+      "currency": "USD",
+      "items": [
+        {
+          "substance": "cannabis",
+          "product": "cannabis resin",
+          "unit": "g",
+          "price": {
+            "typical": 6.49
+          },
+          "year": 2023,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis resin (hashish)"
+        },
+        {
+          "substance": "cannabis",
+          "product": "herbal cannabis",
+          "unit": "g",
+          "price": {
+            "typical": 21.62
+          },
+          "year": 2023,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis herb (marijuana)"
+        },
+        {
+          "substance": "cocaine",
+          "product": "cocaine powder",
+          "unit": "g",
+          "price": {
+            "typical": 75.68
+          },
+          "year": 2023,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cocaine hydrochloride"
+        },
+        {
+          "substance": "amphetamines",
+          "product": "amphetamine",
+          "unit": "g",
+          "price": {
+            "typical": 16.22
+          },
+          "year": 2023,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Amphetamine powder"
+        },
+        {
+          "substance": "mdma",
+          "product": "ecstasy tablet",
+          "unit": "tablet",
+          "price": {
+            "typical": 10.81
+          },
+          "year": 2023,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "“Ecstasy”-type substances"
+        },
+        {
+          "substance": "opioids",
+          "product": "heroin",
+          "unit": "g",
+          "price": {
+            "typical": 151.35
+          },
+          "year": 2023,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Heroin"
+        },
+        {
+          "substance": "lsd",
+          "product": "LSD unit",
+          "unit": "dose",
+          "price": {
+            "typical": 10.81
+          },
+          "year": 2023,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Lysergic acid diethylamide (LSD)"
+        }
+      ]
+    },
+    "IT": {
+      "currency": "EUR",
+      "items": [
+        {
+          "substance": "cannabis",
+          "product": "cannabis resin",
+          "unit": "g",
+          "price": {
+            "mean": 10.65
+          },
+          "year": 2025,
+          "period": "2025-H1",
+          "source": "it-dpa-2026",
+          "sourceLabel": "Hashish"
+        },
+        {
+          "substance": "cannabis",
+          "product": "herbal cannabis",
+          "unit": "g",
+          "price": {
+            "mean": 9.23
+          },
+          "year": 2025,
+          "period": "2025-H1",
+          "source": "it-dpa-2026",
+          "sourceLabel": "Marijuana"
+        },
+        {
+          "substance": "cocaine",
+          "product": "cocaine powder",
+          "unit": "g",
+          "price": {
+            "mean": 76.56
+          },
+          "year": 2025,
+          "period": "2025-H1",
+          "source": "it-dpa-2026",
+          "sourceLabel": "Cocaina"
+        },
+        {
+          "substance": "amphetamines",
+          "product": "amphetamine",
+          "unit": "dose",
+          "price": {
+            "mean": 19.2
+          },
+          "year": 2025,
+          "period": "2025-H1",
+          "source": "it-dpa-2026",
+          "sourceLabel": "Amfetamine"
+        },
+        {
+          "substance": "mdma",
+          "product": "ecstasy",
+          "unit": "dose",
+          "price": {
+            "mean": 20.85
+          },
+          "year": 2025,
+          "period": "2025-H1",
+          "source": "it-dpa-2026",
+          "sourceLabel": "Ecstasy"
+        },
+        {
+          "substance": "opioids",
+          "product": "heroin (brown)",
+          "unit": "g",
+          "price": {
+            "mean": 41.99
+          },
+          "year": 2025,
+          "period": "2025-H1",
+          "source": "it-dpa-2026",
+          "sourceLabel": "Eroina brown"
+        },
+        {
+          "substance": "opioids",
+          "product": "heroin (white)",
+          "unit": "g",
+          "price": {
+            "mean": 55.53
+          },
+          "year": 2025,
+          "period": "2025-H1",
+          "source": "it-dpa-2026",
+          "sourceLabel": "Eroina bianca"
+        },
+        {
+          "substance": "lsd",
+          "product": "LSD unit",
+          "unit": "dose",
+          "price": {
+            "mean": 22.72
+          },
+          "year": 2025,
+          "period": "2025-H1",
+          "source": "it-dpa-2026",
+          "sourceLabel": "LSD"
+        },
+        {
+          "substance": "cannabis",
+          "product": "cannabis resin",
+          "unit": "g",
+          "purity": {
+            "unit": "% THC",
+            "typical": 28.51,
+            "min": 0.61,
+            "max": 98.86
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis resin (hashish)"
+        },
+        {
+          "substance": "cannabis",
+          "product": "herbal cannabis",
+          "unit": "g",
+          "purity": {
+            "unit": "% THC",
+            "typical": 14.99,
+            "min": 0.6,
+            "max": 43.3
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis herb (marijuana)"
+        },
+        {
+          "substance": "cocaine",
+          "product": "cocaine powder",
+          "unit": "g",
+          "purity": {
+            "unit": "%",
+            "typical": 67.18,
+            "min": 0.2,
+            "max": 89
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cocaine hydrochloride"
+        },
+        {
+          "substance": "amphetamines",
+          "product": "amphetamine",
+          "unit": "g",
+          "purity": {
+            "unit": "%",
+            "typical": 18.85,
+            "min": 5.4,
+            "max": 73.3
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Amphetamine powder"
+        },
+        {
+          "substance": "opioids",
+          "product": "heroin",
+          "unit": "g",
+          "purity": {
+            "unit": "%",
+            "typical": 15.95,
+            "min": 0.06,
+            "max": 79.37
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Heroin"
+        }
+      ]
+    },
+    "LT": {
+      "currency": "USD",
+      "items": [
+        {
+          "substance": "cannabis",
+          "product": "cannabis resin",
+          "unit": "g",
+          "price": {
+            "typical": 12.65
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis resin (hashish)"
+        },
+        {
+          "substance": "cannabis",
+          "product": "herbal cannabis",
+          "unit": "g",
+          "price": {
+            "typical": 11.89
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis herb (marijuana)"
+        },
+        {
+          "substance": "cocaine",
+          "product": "cocaine powder",
+          "unit": "g",
+          "price": {
+            "typical": 97.3
+          },
+          "purity": {
+            "unit": "%",
+            "typical": 56.3,
+            "min": 0.03,
+            "max": 88.8
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cocaine hydrochloride"
+        },
+        {
+          "substance": "amphetamines",
+          "product": "amphetamine",
+          "unit": "g",
+          "price": {
+            "typical": 12.97
+          },
+          "purity": {
+            "unit": "%",
+            "typical": 13.7,
+            "min": 0.01,
+            "max": 78.3
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Amphetamine powder"
+        },
+        {
+          "substance": "mdma",
+          "product": "ecstasy tablet",
+          "unit": "tablet",
+          "price": {
+            "typical": 11.46
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "MDMA"
+        },
+        {
+          "substance": "opioids",
+          "product": "heroin",
+          "unit": "g",
+          "price": {
+            "typical": 91.89
+          },
+          "purity": {
+            "unit": "%",
+            "typical": 9.12,
+            "min": 0.8,
+            "max": 30.8
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Heroin"
+        }
+      ]
+    },
+    "LU": {
+      "currency": "USD",
+      "items": [
+        {
+          "substance": "cannabis",
+          "product": "cannabis resin",
+          "unit": "g",
+          "purity": {
+            "unit": "% THC",
+            "typical": 33.47,
+            "min": 1.12,
+            "max": 37.35
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis resin (hashish)"
+        },
+        {
+          "substance": "cannabis",
+          "product": "herbal cannabis",
+          "unit": "g",
+          "purity": {
+            "unit": "% THC",
+            "typical": 16.43,
+            "min": 1.18,
+            "max": 38.06
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis herb (marijuana)"
+        },
+        {
+          "substance": "cocaine",
+          "product": "cocaine powder",
+          "unit": "g",
+          "price": {
+            "typical": 83.29,
+            "min": 43.24,
+            "max": 118.92
+          },
+          "purity": {
+            "unit": "%",
+            "typical": 67.41,
+            "min": 0.98,
+            "max": 100
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cocaine hydrochloride"
+        },
+        {
+          "substance": "amphetamines",
+          "product": "amphetamine",
+          "unit": "g",
+          "purity": {
+            "unit": "%",
+            "typical": 42.04,
+            "min": 11.97,
+            "max": 98.25
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Amphetamine powder"
+        },
+        {
+          "substance": "opioids",
+          "product": "heroin",
+          "unit": "g",
+          "price": {
+            "typical": 71.68
+          },
+          "purity": {
+            "unit": "%",
+            "typical": 8.18,
+            "min": 0.35,
+            "max": 78.82
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Heroin"
+        },
+        {
+          "substance": "lsd",
+          "product": "LSD unit",
+          "unit": "dose",
+          "price": {
+            "typical": 10.09,
+            "min": 8.65,
+            "max": 10.81
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Lysergic acid diethylamide (LSD)"
+        },
+        {
+          "substance": "ketamine",
+          "product": "ketamine",
+          "unit": "g",
+          "price": {
+            "typical": 64.86,
+            "min": 64.86,
+            "max": 64.86
+          },
+          "year": 2023,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Ketamine and phencyclidine-type substances"
+        }
+      ]
+    },
+    "LV": {
+      "currency": "USD",
+      "items": [
+        {
+          "substance": "cannabis",
+          "product": "cannabis resin",
+          "unit": "g",
+          "price": {
+            "typical": 12.97,
+            "min": 10.81,
+            "max": 16.22
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis resin (hashish)"
+        },
+        {
+          "substance": "cannabis",
+          "product": "herbal cannabis",
+          "unit": "g",
+          "price": {
+            "typical": 12.97,
+            "min": 12.97,
+            "max": 16.22
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis herb (marijuana)"
+        },
+        {
+          "substance": "cocaine",
+          "product": "cocaine powder",
+          "unit": "g",
+          "price": {
+            "typical": 108.11,
+            "min": 86.49,
+            "max": 129.73
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cocaine hydrochloride"
+        },
+        {
+          "substance": "amphetamines",
+          "product": "amphetamine",
+          "unit": "g",
+          "price": {
+            "min": 10.81,
+            "max": 16.22
+          },
+          "purity": {
+            "unit": "%",
+            "min": 1,
+            "max": 65
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Amphetamine powder"
+        },
+        {
+          "substance": "mdma",
+          "product": "ecstasy tablet",
+          "unit": "tablet",
+          "price": {
+            "min": 4.32,
+            "max": 12.97
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "MDMA"
+        },
+        {
+          "substance": "opioids",
+          "product": "heroin",
+          "unit": "g",
+          "price": {
+            "min": 64.86,
+            "max": 75.68
+          },
+          "purity": {
+            "unit": "%",
+            "min": 2,
+            "max": 26
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Heroin"
+        },
+        {
+          "substance": "lsd",
+          "product": "LSD unit",
+          "unit": "dose",
+          "price": {
+            "min": 8.65,
+            "max": 16.22
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Lysergic acid diethylamide (LSD)"
+        }
+      ]
+    },
+    "ME": {
+      "currency": "USD",
+      "items": [
+        {
+          "substance": "cannabis",
+          "product": "cannabis resin",
+          "unit": "g",
+          "price": {
+            "typical": 16.22,
+            "min": 10.81,
+            "max": 32.43
+          },
+          "purity": {
+            "unit": "% THC",
+            "typical": 17.51,
+            "min": 0.28,
+            "max": 26.55
+          },
+          "year": 2023,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis resin (hashish)"
+        },
+        {
+          "substance": "cannabis",
+          "product": "herbal cannabis",
+          "unit": "g",
+          "price": {
+            "typical": 5.41,
+            "min": 5.41,
+            "max": 27.03
+          },
+          "purity": {
+            "unit": "% THC",
+            "typical": 8.76,
+            "min": 0.27,
+            "max": 22.85
+          },
+          "year": 2023,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis herb (marijuana)"
+        },
+        {
+          "substance": "cocaine",
+          "product": "cocaine powder",
+          "unit": "g",
+          "price": {
+            "typical": 64.86,
+            "min": 54.05,
+            "max": 108.11
+          },
+          "purity": {
+            "unit": "%",
+            "typical": 65.7,
+            "min": 0.17,
+            "max": 95.47
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cocaine hydrochloride"
+        },
+        {
+          "substance": "amphetamines",
+          "product": "amphetamine",
+          "unit": "g",
+          "price": {
+            "typical": 10.81,
+            "min": 5.41,
+            "max": 16.22
+          },
+          "purity": {
+            "unit": "%",
+            "typical": 8.01,
+            "min": 1.21,
+            "max": 28.35
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Amphetamine powder"
+        },
+        {
+          "substance": "mdma",
+          "product": "ecstasy tablet",
+          "unit": "tablet",
+          "price": {
+            "typical": 10.81,
+            "min": 5.41,
+            "max": 10.81
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "MDMA"
+        },
+        {
+          "substance": "opioids",
+          "product": "heroin",
+          "unit": "g",
+          "price": {
+            "typical": 16.22,
+            "min": 12.97,
+            "max": 21.62
+          },
+          "purity": {
+            "unit": "%",
+            "typical": 4.85,
+            "min": 0.03,
+            "max": 14.46
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Heroin"
+        }
+      ]
+    },
+    "MK": {
+      "currency": "USD",
+      "items": [
+        {
+          "substance": "cannabis",
+          "product": "herbal cannabis",
+          "unit": "g",
+          "price": {
+            "min": 3.69,
+            "max": 8.43
+          },
+          "year": 2022,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis herb (marijuana)"
+        },
+        {
+          "substance": "cocaine",
+          "product": "cocaine powder",
+          "unit": "g",
+          "price": {
+            "min": 52.69,
+            "max": 121.18
+          },
+          "year": 2022,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cocaine hydrochloride"
+        },
+        {
+          "substance": "mdma",
+          "product": "ecstasy tablet",
+          "unit": "tablet",
+          "price": {
+            "min": 5.27,
+            "max": 11.59
+          },
+          "year": 2022,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "MDMA"
+        },
+        {
+          "substance": "opioids",
+          "product": "heroin",
+          "unit": "g",
+          "price": {
+            "min": 21.07,
+            "max": 33.72
+          },
+          "year": 2022,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Heroin"
+        }
+      ]
+    },
+    "MT": {
+      "currency": "USD",
+      "items": [
+        {
+          "substance": "cannabis",
+          "product": "cannabis resin",
+          "unit": "g",
+          "purity": {
+            "unit": "% THC",
+            "typical": 15,
+            "min": 11,
+            "max": 18
+          },
+          "year": 2021,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis resin (hashish)"
+        },
+        {
+          "substance": "cannabis",
+          "product": "herbal cannabis",
+          "unit": "g",
+          "purity": {
+            "unit": "% THC",
+            "typical": 5,
+            "min": 0.2,
+            "max": 25
+          },
+          "year": 2022,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis herb (marijuana)"
+        },
+        {
+          "substance": "cocaine",
+          "product": "cocaine powder",
+          "unit": "g",
+          "purity": {
+            "unit": "%",
+            "typical": 28,
+            "min": 15,
+            "max": 80
+          },
+          "year": 2022,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cocaine hydrochloride"
+        },
+        {
+          "substance": "opioids",
+          "product": "heroin",
+          "unit": "g",
+          "purity": {
+            "unit": "%",
+            "typical": 22,
+            "min": 5,
+            "max": 45
+          },
+          "year": 2022,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Heroin"
+        }
+      ]
+    },
+    "NL": {
+      "currency": "USD",
+      "items": [
+        {
+          "substance": "cannabis",
+          "product": "cannabis resin",
+          "unit": "g",
+          "price": {
+            "typical": 11.41,
+            "max": 21.62
+          },
+          "purity": {
+            "unit": "% THC",
+            "typical": 26.8,
+            "min": 0.4,
+            "max": 61.3
+          },
+          "year": 2023,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis resin (hashish)"
+        },
+        {
+          "substance": "cannabis",
+          "product": "herbal cannabis",
+          "unit": "g",
+          "price": {
+            "typical": 12.08,
+            "max": 18.09
+          },
+          "purity": {
+            "unit": "% THC",
+            "typical": 17.2,
+            "min": 3.1,
+            "max": 25.1
+          },
+          "year": 2023,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis herb (marijuana)"
+        },
+        {
+          "substance": "cocaine",
+          "product": "cocaine powder",
+          "unit": "g",
+          "price": {
+            "typical": 55.89,
+            "min": 54.05,
+            "max": 64.86
+          },
+          "purity": {
+            "unit": "%",
+            "typical": 72
+          },
+          "year": 2023,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cocaine hydrochloride"
+        },
+        {
+          "substance": "amphetamines",
+          "product": "amphetamine",
+          "unit": "g",
+          "price": {
+            "typical": 10.05,
+            "min": 5.41,
+            "max": 10.81
+          },
+          "purity": {
+            "unit": "%",
+            "typical": 47.9
+          },
+          "year": 2023,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Amphetamine powder"
+        },
+        {
+          "substance": "mdma",
+          "product": "ecstasy tablet",
+          "unit": "tablet",
+          "price": {
+            "typical": 4.43,
+            "min": 4.32,
+            "max": 5.41
+          },
+          "purity": {
+            "unit": "mg/tablet",
+            "typical": 138,
+            "min": 117,
+            "max": 163
+          },
+          "year": 2023,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "MDMA"
+        },
+        {
+          "substance": "lsd",
+          "product": "LSD unit",
+          "unit": "dose",
+          "price": {
+            "typical": 7.09
+          },
+          "year": 2020,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Lysergic acid diethylamide (LSD)"
+        },
+        {
+          "substance": "ketamine",
+          "product": "ketamine",
+          "unit": "g",
+          "price": {
+            "typical": 24.11
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Ketamine and phencyclidine-type substances"
+        }
+      ]
+    },
+    "NO": {
+      "currency": "USD",
+      "items": [
+        {
+          "substance": "cannabis",
+          "product": "cannabis resin",
+          "unit": "g",
+          "price": {
+            "typical": 11.38,
+            "min": 9.48,
+            "max": 18.97
+          },
+          "purity": {
+            "unit": "% THC",
+            "typical": 29,
+            "min": 1,
+            "max": 42
+          },
+          "year": 2023,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis resin (hashish)"
+        },
+        {
+          "substance": "cannabis",
+          "product": "herbal cannabis",
+          "unit": "g",
+          "price": {
+            "typical": 21.34,
+            "min": 14.23,
+            "max": 28.45
+          },
+          "purity": {
+            "unit": "% THC",
+            "typical": 14,
+            "min": 1,
+            "max": 32
+          },
+          "year": 2023,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis herb (marijuana)"
+        },
+        {
+          "substance": "cocaine",
+          "product": "cocaine powder",
+          "unit": "g",
+          "price": {
+            "typical": 113.81,
+            "min": 75.87,
+            "max": 142.26
+          },
+          "purity": {
+            "unit": "%",
+            "typical": 83,
+            "min": 24,
+            "max": 94
+          },
+          "year": 2023,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cocaine hydrochloride"
+        },
+        {
+          "substance": "amphetamines",
+          "product": "amphetamine",
+          "unit": "g",
+          "price": {
+            "typical": 37.94,
+            "min": 18.97,
+            "max": 56.9
+          },
+          "purity": {
+            "unit": "%",
+            "typical": 20,
+            "min": 1,
+            "max": 65
+          },
+          "year": 2023,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Amphetamine powder"
+        },
+        {
+          "substance": "mdma",
+          "product": "ecstasy tablet",
+          "unit": "tablet",
+          "purity": {
+            "unit": "mg/tablet",
+            "typical": 136,
+            "min": 61,
+            "max": 196
+          },
+          "year": 2023,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "MDMA"
+        },
+        {
+          "substance": "opioids",
+          "product": "heroin",
+          "unit": "g",
+          "price": {
+            "typical": 165.97,
+            "min": 85.36,
+            "max": 237.1
+          },
+          "purity": {
+            "unit": "%",
+            "typical": 11,
+            "min": 4,
+            "max": 18
+          },
+          "year": 2023,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Heroin"
+        }
+      ]
+    },
+    "PL": {
+      "currency": "USD",
+      "items": [
+        {
+          "substance": "cannabis",
+          "product": "cannabis resin",
+          "unit": "g",
+          "price": {
+            "typical": 12.97,
+            "min": 6.49,
+            "max": 15.57
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis resin (hashish)"
+        },
+        {
+          "substance": "cannabis",
+          "product": "herbal cannabis",
+          "unit": "g",
+          "price": {
+            "typical": 12.97,
+            "min": 9.08,
+            "max": 15.57
+          },
+          "purity": {
+            "unit": "% THC",
+            "typical": 14.1,
+            "min": 0.3,
+            "max": 46.8
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis herb (marijuana)"
+        },
+        {
+          "substance": "cocaine",
+          "product": "cocaine powder",
+          "unit": "g",
+          "price": {
+            "typical": 90.81,
+            "min": 71.35,
+            "max": 110.27
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cocaine hydrochloride"
+        },
+        {
+          "substance": "amphetamines",
+          "product": "amphetamine",
+          "unit": "g",
+          "price": {
+            "typical": 10.38,
+            "min": 6.49,
+            "max": 14.27
+          },
+          "purity": {
+            "unit": "%",
+            "typical": 13.1,
+            "min": 0.1,
+            "max": 99
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Amphetamine powder"
+        },
+        {
+          "substance": "mdma",
+          "product": "ecstasy tablet",
+          "unit": "tablet",
+          "price": {
+            "typical": 4.99,
+            "min": 1.78,
+            "max": 9.51
+          },
+          "year": 2023,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "MDMA"
+        },
+        {
+          "substance": "opioids",
+          "product": "heroin",
+          "unit": "g",
+          "price": {
+            "typical": 51.89,
+            "min": 20.76,
+            "max": 129.73
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Heroin"
+        },
+        {
+          "substance": "lsd",
+          "product": "LSD unit",
+          "unit": "dose",
+          "price": {
+            "typical": 7.68,
+            "min": 3.24,
+            "max": 16.86
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Lysergic acid diethylamide (LSD)"
+        }
+      ]
+    },
+    "PT": {
+      "currency": "USD",
+      "items": [
+        {
+          "substance": "cannabis",
+          "product": "cannabis resin",
+          "unit": "g",
+          "price": {
+            "typical": 3.37
+          },
+          "purity": {
+            "unit": "% THC",
+            "typical": 29.1,
+            "min": 0.2,
+            "max": 78.1
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis resin (hashish)"
+        },
+        {
+          "substance": "cannabis",
+          "product": "herbal cannabis",
+          "unit": "g",
+          "price": {
+            "typical": 5.45
+          },
+          "purity": {
+            "unit": "% THC",
+            "typical": 10.8,
+            "min": 0.1,
+            "max": 32.5
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis herb (marijuana)"
+        },
+        {
+          "substance": "cocaine",
+          "product": "cocaine powder",
+          "unit": "g",
+          "price": {
+            "typical": 40.85
+          },
+          "purity": {
+            "unit": "%",
+            "typical": 59.6,
+            "min": 2.6,
+            "max": 99.6
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cocaine hydrochloride"
+        },
+        {
+          "substance": "amphetamines",
+          "product": "amphetamine",
+          "unit": "g",
+          "price": {
+            "typical": 13.25
+          },
+          "purity": {
+            "unit": "%",
+            "typical": 11.3,
+            "min": 0.5,
+            "max": 77.7
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Amphetamine powder"
+        },
+        {
+          "substance": "mdma",
+          "product": "ecstasy tablet",
+          "unit": "tablet",
+          "price": {
+            "typical": 6.48
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "MDMA"
+        },
+        {
+          "substance": "opioids",
+          "product": "heroin",
+          "unit": "g",
+          "price": {
+            "typical": 24.94
+          },
+          "purity": {
+            "unit": "%",
+            "typical": 10.8,
+            "min": 0.3,
+            "max": 45.6
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Heroin"
+        },
+        {
+          "substance": "lsd",
+          "product": "LSD unit",
+          "unit": "dose",
+          "price": {
+            "typical": 11.11
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Lysergic acid diethylamide (LSD)"
+        }
+      ]
+    },
+    "RO": {
+      "currency": "USD",
+      "items": [
+        {
+          "substance": "cannabis",
+          "product": "cannabis resin",
+          "unit": "g",
+          "price": {
+            "typical": 12.64,
+            "min": 12.64,
+            "max": 17.91
+          },
+          "year": 2022,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis resin (hashish)"
+        },
+        {
+          "substance": "cannabis",
+          "product": "herbal cannabis",
+          "unit": "g",
+          "price": {
+            "typical": 10.81,
+            "min": 8.65,
+            "max": 12.97
+          },
+          "purity": {
+            "unit": "% THC",
+            "min": 0.1,
+            "max": 24.25
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis herb (marijuana)"
+        },
+        {
+          "substance": "cocaine",
+          "product": "cocaine powder",
+          "unit": "g",
+          "price": {
+            "typical": 86.49,
+            "min": 64.86,
+            "max": 108.11
+          },
+          "purity": {
+            "unit": "%",
+            "min": 35.12,
+            "max": 79.63
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cocaine hydrochloride"
+        },
+        {
+          "substance": "amphetamines",
+          "product": "amphetamine",
+          "unit": "g",
+          "purity": {
+            "unit": "%",
+            "min": 2.86,
+            "max": 21.61
+          },
+          "year": 2021,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Amphetamine powder"
+        },
+        {
+          "substance": "mdma",
+          "product": "ecstasy tablet",
+          "unit": "tablet",
+          "price": {
+            "typical": 10.81,
+            "min": 8.65,
+            "max": 12.97
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "MDMA"
+        },
+        {
+          "substance": "opioids",
+          "product": "heroin",
+          "unit": "g",
+          "price": {
+            "min": 43.24,
+            "max": 55.14
+          },
+          "purity": {
+            "unit": "%",
+            "min": 17.21,
+            "max": 37.85
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Heroin"
+        },
+        {
+          "substance": "lsd",
+          "product": "LSD unit",
+          "unit": "dose",
+          "price": {
+            "min": 18.38,
+            "max": 33.51
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Lysergic acid diethylamide (LSD)"
+        }
+      ]
+    },
+    "RS": {
+      "currency": "USD",
+      "items": [
+        {
+          "substance": "amphetamines",
+          "product": "amphetamine",
+          "unit": "g",
+          "price": {
+            "min": 10.54,
+            "max": 15.81
+          },
+          "year": 2022,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Amphetamine powder"
+        },
+        {
+          "substance": "mdma",
+          "product": "ecstasy tablet",
+          "unit": "tablet",
+          "price": {
+            "min": 9.49,
+            "max": 11.86
+          },
+          "year": 2021,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "“Ecstasy”-type substances"
+        },
+        {
+          "substance": "opioids",
+          "product": "heroin",
+          "unit": "g",
+          "price": {
+            "min": 15.81,
+            "max": 21.07
+          },
+          "year": 2022,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Heroin"
+        }
+      ]
+    },
+    "RU": {
+      "currency": "USD",
+      "items": [
+        {
+          "substance": "cannabis",
+          "product": "herbal cannabis",
+          "unit": "g",
+          "price": {
+            "typical": 20.49
+          },
+          "year": 2020,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis herb (marijuana)"
+        },
+        {
+          "substance": "cocaine",
+          "product": "cocaine powder",
+          "unit": "g",
+          "price": {
+            "typical": 150.27
+          },
+          "year": 2020,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cocaine hydrochloride"
+        },
+        {
+          "substance": "amphetamines",
+          "product": "amphetamine",
+          "unit": "g",
+          "price": {
+            "typical": 30.05
+          },
+          "year": 2020,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Amphetamine powder"
+        },
+        {
+          "substance": "opioids",
+          "product": "heroin",
+          "unit": "g",
+          "price": {
+            "typical": 61.47
+          },
+          "year": 2020,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Heroin"
+        }
+      ]
+    },
+    "SE": {
+      "currency": "USD",
+      "items": [
+        {
+          "substance": "cannabis",
+          "product": "cannabis resin",
+          "unit": "g",
+          "price": {
+            "typical": 9.46,
+            "min": 6.15,
+            "max": 18.92
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis resin (hashish)"
+        },
+        {
+          "substance": "cannabis",
+          "product": "herbal cannabis",
+          "unit": "g",
+          "price": {
+            "typical": 11.35,
+            "min": 8.51,
+            "max": 18.92
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis herb (marijuana)"
+        },
+        {
+          "substance": "cocaine",
+          "product": "cocaine powder",
+          "unit": "g",
+          "price": {
+            "typical": 94.58,
+            "min": 47.29,
+            "max": 118.23
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cocaine hydrochloride"
+        },
+        {
+          "substance": "amphetamines",
+          "product": "amphetamine",
+          "unit": "g",
+          "price": {
+            "typical": 18.92,
+            "min": 10.4,
+            "max": 23.65
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Amphetamine powder"
+        },
+        {
+          "substance": "mdma",
+          "product": "ecstasy tablet",
+          "unit": "tablet",
+          "price": {
+            "typical": 9.46,
+            "min": 4.73,
+            "max": 23.65
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "MDMA"
+        },
+        {
+          "substance": "opioids",
+          "product": "heroin",
+          "unit": "g",
+          "price": {
+            "typical": 80.39,
+            "min": 18.92,
+            "max": 94.58
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Heroin"
+        },
+        {
+          "substance": "lsd",
+          "product": "LSD unit",
+          "unit": "dose",
+          "price": {
+            "typical": 14.19,
+            "min": 11.82,
+            "max": 28.37
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Lysergic acid diethylamide (LSD)"
+        }
+      ]
+    },
+    "SI": {
+      "currency": "USD",
+      "items": [
+        {
+          "substance": "cannabis",
+          "product": "cannabis resin",
+          "unit": "g",
+          "price": {
+            "min": 7.57,
+            "max": 10.81
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis resin (hashish)"
+        },
+        {
+          "substance": "cannabis",
+          "product": "herbal cannabis",
+          "unit": "g",
+          "price": {
+            "typical": 8.65,
+            "min": 5.41,
+            "max": 10.81
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis herb (marijuana)"
+        },
+        {
+          "substance": "cocaine",
+          "product": "cocaine powder",
+          "unit": "g",
+          "price": {
+            "min": 43.24,
+            "max": 108.11
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cocaine hydrochloride"
+        },
+        {
+          "substance": "amphetamines",
+          "product": "amphetamine",
+          "unit": "g",
+          "price": {
+            "typical": 21.62,
+            "min": 10.81,
+            "max": 32.43
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Amphetamine powder"
+        },
+        {
+          "substance": "mdma",
+          "product": "ecstasy tablet",
+          "unit": "tablet",
+          "price": {
+            "typical": 5.41,
+            "min": 3.24,
+            "max": 10.81
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "MDMA"
+        },
+        {
+          "substance": "opioids",
+          "product": "heroin",
+          "unit": "g",
+          "price": {
+            "min": 15.14,
+            "max": 21.62
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Heroin"
+        },
+        {
+          "substance": "lsd",
+          "product": "LSD unit",
+          "unit": "dose",
+          "price": {
+            "min": 2.86,
+            "max": 11.44
+          },
+          "year": 2020,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Lysergic acid diethylamide (LSD)"
+        }
+      ]
+    },
+    "SK": {
+      "currency": "USD",
+      "items": [
+        {
+          "substance": "cannabis",
+          "product": "cannabis resin",
+          "unit": "g",
+          "price": {
+            "typical": 10.81,
+            "min": 5.41,
+            "max": 21.62
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis resin (hashish)"
+        },
+        {
+          "substance": "cannabis",
+          "product": "herbal cannabis",
+          "unit": "g",
+          "price": {
+            "typical": 10.81,
+            "min": 5.41,
+            "max": 32.43
+          },
+          "year": 2023,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis herb (marijuana)"
+        },
+        {
+          "substance": "cocaine",
+          "product": "cocaine powder",
+          "unit": "g",
+          "price": {
+            "typical": 81.08,
+            "min": 64.86,
+            "max": 129.73
+          },
+          "purity": {
+            "unit": "%",
+            "typical": 30,
+            "min": 5,
+            "max": 50
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cocaine hydrochloride"
+        },
+        {
+          "substance": "amphetamines",
+          "product": "amphetamine",
+          "unit": "g",
+          "price": {
+            "typical": 75.68,
+            "min": 32.43,
+            "max": 108.11
+          },
+          "year": 2023,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Amphetamine powder"
+        },
+        {
+          "substance": "mdma",
+          "product": "ecstasy tablet",
+          "unit": "tablet",
+          "price": {
+            "typical": 10.81,
+            "min": 5.41,
+            "max": 16.22
+          },
+          "year": 2023,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "MDMA"
+        },
+        {
+          "substance": "opioids",
+          "product": "heroin",
+          "unit": "g",
+          "price": {
+            "typical": 43.24,
+            "min": 21.62,
+            "max": 54.05
+          },
+          "purity": {
+            "unit": "%",
+            "typical": 5,
+            "min": 1,
+            "max": 40
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Heroin"
+        },
+        {
+          "substance": "lsd",
+          "product": "LSD unit",
+          "unit": "dose",
+          "price": {
+            "typical": 10.81,
+            "min": 5.41,
+            "max": 17.3
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Lysergic acid diethylamide (LSD)"
+        }
+      ]
+    },
+    "TR": {
+      "currency": "USD",
+      "items": [
+        {
+          "substance": "cannabis",
+          "product": "cannabis resin",
+          "unit": "g",
+          "purity": {
+            "unit": "% THC",
+            "typical": 5.55,
+            "min": 0.13,
+            "max": 32.2
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis resin (hashish)"
+        },
+        {
+          "substance": "cannabis",
+          "product": "herbal cannabis",
+          "unit": "g",
+          "purity": {
+            "unit": "% THC",
+            "typical": 7.58,
+            "min": 0.04,
+            "max": 21.7
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Cannabis herb (marijuana)"
+        },
+        {
+          "substance": "amphetamines",
+          "product": "amphetamine",
+          "unit": "g",
+          "purity": {
+            "unit": "%",
+            "typical": 6.25,
+            "min": 0.94,
+            "max": 37.5
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Amphetamine powder"
+        },
+        {
+          "substance": "mdma",
+          "product": "ecstasy tablet",
+          "unit": "tablet",
+          "price": {
+            "typical": 3.01
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "MDMA"
+        },
+        {
+          "substance": "opioids",
+          "product": "heroin",
+          "unit": "g",
+          "price": {
+            "typical": 24.3
+          },
+          "purity": {
+            "unit": "%",
+            "typical": 10.8,
+            "min": 0.8,
+            "max": 45.3
+          },
+          "year": 2024,
+          "source": "unodc-wdr-2026",
+          "sourceLabel": "Heroin"
+        }
+      ]
+    }
+  }
+}
