@@ -372,7 +372,7 @@ export function animateCardPull(
   const animations: Animation[] = [];
   // Parts of the modal that are not the card itself come in once it has landed.
   const extras = [...panel.querySelectorAll<HTMLElement>(
-    ".modal-close, .psy-deck__tabs, .psy-face--back"
+    ".modal-close, .psy-deck__tabs, .psy-face--back, .psy-card__slice, .psy-card__edge"
   )];
   let frame = 0;
   let total = 0;

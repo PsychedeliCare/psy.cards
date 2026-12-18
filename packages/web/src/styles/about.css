@@ -543,10 +543,19 @@
 /* The pointer tilt and the turn are inline transforms (scripts/about-page.ts):
    custom properties set here would restyle the whole card on every frame. */
 .hc {
+  --hc-depth: 0px;
+  --hc-stock-outer: color-mix(in oklab, #1b1c22 80%, var(--hue, #888) 20%);
+  --hc-stock-core: color-mix(in oklab, #0a0a0d 88%, var(--hue, #888) 12%);
+  --hc-stock-rim: color-mix(in oklab, var(--hue, #888) 36%, color-mix(in oklab, var(--color-fg) 22%, #18181c));
+  --hc-stock-core-rim: color-mix(in oklab, var(--hue, #888) 24%, #2a2b32);
   position: relative;
   transform-style: preserve-3d;
   transform: none;
   transition: transform 0.7s var(--lp-ease);
+}
+
+[data-fly-flip] > .fly__body > .hc {
+  --hc-depth: 2.5px;
 }
 
 .hc[data-hover] {
@@ -554,8 +563,74 @@
 }
 
 .hc__inner {
+  position: relative;
   display: grid;
   transform-style: preserve-3d;
+  transform: translateZ(calc(var(--hc-depth) * -0.5));
+}
+
+.hc__slice {
+  position: absolute;
+  inset: 0.6px;
+  box-sizing: border-box;
+  border: 1px solid var(--hc-stock-rim);
+  border-radius: calc(var(--r) - 0.6px);
+  background: var(--hc-stock-outer);
+  pointer-events: none;
+  user-select: none;
+}
+
+.hc__slice--1 {
+  transform: translateZ(calc(var(--hc-depth) * 0.34));
+}
+
+.hc__slice--2 {
+  border-color: var(--hc-stock-core-rim);
+  background: var(--hc-stock-core);
+  transform: translateZ(0px);
+}
+
+.hc__slice--3 {
+  transform: translateZ(calc(var(--hc-depth) * -0.34));
+}
+
+.hc__edge {
+  position: absolute;
+  top: var(--r);
+  bottom: var(--r);
+  box-sizing: border-box;
+  width: calc(var(--hc-depth) - 0.3px);
+  border-radius: 1px;
+  pointer-events: none;
+  user-select: none;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--hue, #888) 28%, transparent) 0%,
+      rgb(255 255 255 / 0.08) 18%,
+      transparent 50%,
+      rgb(0 0 0 / 0.28) 100%
+    ),
+    linear-gradient(
+      90deg,
+      var(--hc-stock-rim) 0%,
+      var(--hc-stock-outer) 24%,
+      var(--hc-stock-core) 50%,
+      var(--hc-stock-outer) 76%,
+      var(--hc-stock-rim) 100%
+    );
+}
+
+.hc__edge--left {
+  left: 0.5px;
+  transform: translateX(-50%) rotateY(-90deg);
+}
+
+.hc__edge--right {
+  right: 0.5px;
+  transform: translateX(50%) rotateY(90deg);
 }
 
 .hc__face {
@@ -589,14 +664,21 @@
   pointer-events: none;
 }
 
+.hc__face--front {
+  transform: translateZ(calc(var(--hc-depth) * 0.5));
+}
+
 .hc__face--back {
-  transform: rotateY(180deg);
+  transform: rotateY(180deg) translateZ(calc(var(--hc-depth) * 0.5));
 }
 
 /* A real substance card fills the face at exactly A6: its type scales with
    the card (no 10px floor), so the printed layout holds at any width. */
-.hc--real .hc__face {
+.hc--real {
   --r: calc(var(--w) / 33 * 1.35);
+}
+
+.hc--real .hc__face {
   border: 0;
   background: none;
   box-shadow: 0 40px 70px -34px rgb(0 0 0 / 0.85);
@@ -619,8 +701,13 @@
   --card-w: var(--w);
   --card-em: 28.5;
   --card-ratio: calc(148 / 105);
+  --card-depth: 0px;
   font-size: calc(var(--card-w) / var(--card-em));
   transform: none !important;
+}
+
+.hc--real :is(.psy-card__slice, .psy-card__edge) {
+  display: none;
 }
 
 .hc--real .psy-face {
@@ -4936,5 +5023,23 @@ html:not(.lp-motion) .lp-logo__letters > span {
   .eu-landing__card,
   .lp-waves li {
     transition: none;
+  }
+
+  [data-fly-flip] > .fly__body > .hc {
+    --hc-depth: 0px;
+  }
+
+  .hc__inner {
+    transform: none;
+    transform-style: flat;
+  }
+
+  .hc__face--front {
+    transform: none;
+  }
+
+  .hc__slice,
+  .hc__edge {
+    display: none;
   }
 }

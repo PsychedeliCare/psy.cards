@@ -96,6 +96,19 @@
   --card-ratio: calc(148 / 105);
   --card-max-h-w: max(17rem, calc((100dvh - var(--deck-offset)) / var(--card-ratio)));
   --card-w: min(100cqi, 30rem, var(--card-max-h-w));
+  --face-radius: 1.35em;
+  --card-depth: 3px;
+  --card-stock-outer: color-mix(in oklab, #1b1c22 80%, var(--hue, #888) 20%);
+  --card-stock-core: color-mix(in oklab, #0a0a0d 88%, var(--hue, #888) 12%);
+  --card-stock-rim: color-mix(in oklab, var(--hue, #888) 36%, color-mix(in oklab, var(--color-fg) 22%, #18181c));
+  --card-stock-core-rim: color-mix(in oklab, var(--hue, #888) 24%, #2a2b32);
+  --card-edge-sheen: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--hue, #888) 28%, transparent) 0%,
+    rgb(255 255 255 / 0.08) 18%,
+    transparent 50%,
+    rgb(0 0 0 / 0.28) 100%
+  );
   --face: color-mix(in oklab, var(--color-ink-2) 95%, var(--hue, #888) 5%);
   --face-edge: color-mix(in oklab, var(--color-fg) 14%, transparent);
   --tile: color-mix(in oklab, var(--color-fg) 5.5%, var(--face));
@@ -149,13 +162,75 @@
   position: relative;
   display: grid;
   transform-style: preserve-3d;
-  /* --flip-angle is cumulative (set by JS) so the turn follows the gesture. */
-  transform: rotateY(var(--flip-angle, 0deg));
+  /* Pull back by half the card thickness so whichever face rests forward sits
+     on z = 0 with zero perspective scaling or text blur. --flip-angle is
+     cumulative (set by JS) so the turn follows the gesture. */
+  transform: translateZ(calc(var(--card-depth) * -0.5)) rotateY(var(--flip-angle, 0deg));
   transition: transform var(--flip-ms) cubic-bezier(0.45, 0.05, 0.2, 1);
 }
 
+/* Laminated cardstock thickness: three rounded inner plies follow the corner
+   radius seamlessly, while two straight side strips fill the edge-on 90° spine
+   without poking past the rounded corners or intersecting the slices. */
+.psy-card__slice {
+  position: absolute;
+  inset: 0.6px;
+  box-sizing: border-box;
+  border: 1px solid var(--card-stock-rim);
+  border-radius: calc(var(--face-radius) - 0.6px);
+  background: var(--card-stock-outer);
+  pointer-events: none;
+  user-select: none;
+}
+
+.psy-card__slice--1 {
+  transform: translateZ(calc(var(--card-depth) * 0.34));
+}
+
+.psy-card__slice--2 {
+  border-color: var(--card-stock-core-rim);
+  background: var(--card-stock-core);
+  transform: translateZ(0px);
+}
+
+.psy-card__slice--3 {
+  transform: translateZ(calc(var(--card-depth) * -0.34));
+}
+
+.psy-card__edge {
+  position: absolute;
+  top: var(--face-radius);
+  bottom: var(--face-radius);
+  box-sizing: border-box;
+  width: calc(var(--card-depth) - 0.3px);
+  border-radius: 1px;
+  pointer-events: none;
+  user-select: none;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  background:
+    var(--card-edge-sheen),
+    linear-gradient(
+      90deg,
+      var(--card-stock-rim) 0%,
+      var(--card-stock-outer) 24%,
+      var(--card-stock-core) 50%,
+      var(--card-stock-outer) 76%,
+      var(--card-stock-rim) 100%
+    );
+}
+
+.psy-card__edge--left {
+  left: 0.5px;
+  transform: translateX(-50%) rotateY(-90deg);
+}
+
+.psy-card__edge--right {
+  right: 0.5px;
+  transform: translateX(50%) rotateY(90deg);
+}
+
 .psy-face {
-  --face-radius: 1.35em;
   /* Category accent along the top edge. It is a background layer of the
      face rather than a clipped child: Safari stops clipping children to the
      rounded corners once the hologram canvas or the tilt composites them. */
@@ -197,6 +272,7 @@
 }
 
 .psy-face--front {
+  transform: translateZ(calc(var(--card-depth) * 0.5));
   background:
     var(--face-band),
     radial-gradient(95% 48% at 100% 0%, color-mix(in oklab, var(--hue, #888) 12%, transparent), transparent 62%),
@@ -206,7 +282,7 @@
 .psy-face--back {
   --face: color-mix(in oklab, #0c0c0e 96%, var(--hue, #888) 4%);
   --tile: color-mix(in oklab, var(--color-fg) 6%, var(--face));
-  transform: rotateY(180deg);
+  transform: rotateY(180deg) translateZ(calc(var(--card-depth) * 0.5));
   visibility: hidden;
   transition-delay: var(--flip-ms);
   background:
@@ -216,7 +292,7 @@
 }
 
 .psy-deck:has(.psy-deck__radio[value="back"]:checked) .psy-card__inner {
-  transform: rotateY(var(--flip-angle, 180deg));
+  transform: translateZ(calc(var(--card-depth) * -0.5)) rotateY(var(--flip-angle, 180deg));
 }
 
 .psy-deck:has(.psy-deck__radio[value="back"]:checked) .psy-face--front {
@@ -247,13 +323,20 @@
   touch-action: pan-y pinch-zoom;
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce), print {
   .psy-card__inner,
   .psy-deck:has(.psy-deck__radio[value="back"]:checked) .psy-card__inner {
     transform: none;
+    transform-style: flat;
     transition: none;
   }
 
+  .psy-card__slice,
+  .psy-card__edge {
+    display: none;
+  }
+
+  .psy-face--front,
   .psy-face--back {
     transform: none;
   }
@@ -2495,7 +2578,9 @@
   @container psy-deck (min-width: 46rem) {
     .psy-deck__tabs,
     .psy-deck__radio,
-    .psy-flip {
+    .psy-flip,
+    .psy-card__slice,
+    .psy-card__edge {
       display: none;
     }
 
@@ -3019,6 +3104,20 @@ html[data-color-scheme="light"] .psy-card,
 html[data-color-scheme="light"] .psy-popover {
   --face: color-mix(in oklab, #ffffff 94%, var(--hue, #888) 6%);
   --tile: color-mix(in oklab, color-mix(in oklab, var(--color-fg) 4%, var(--face)) 94%, transparent);
+}
+
+html[data-color-scheme="light"] .psy-card {
+  --card-stock-outer: color-mix(in oklab, #d6d7dd 84%, var(--hue, #888) 16%);
+  --card-stock-core: color-mix(in oklab, #bfc1c9 86%, var(--hue, #888) 14%);
+  --card-stock-rim: color-mix(in oklab, var(--hue, #888) 28%, #9fa1aa);
+  --card-stock-core-rim: color-mix(in oklab, var(--hue, #888) 22%, #8c8e98);
+  --card-edge-sheen: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--hue, #888) 22%, transparent) 0%,
+    rgb(255 255 255 / 0.22) 18%,
+    transparent 50%,
+    rgb(0 0 0 / 0.16) 100%
+  );
 }
 
 html[data-color-scheme="light"] .psy-deck[data-stack-depth="1"] > .psy-card,
@@ -3597,6 +3696,18 @@ a.psy-fx-sub-chip:focus-visible {
 }
 
 /* ---------- Unreviewed substance card & partner chips ---------- */
+
+.psy-card[data-unreviewed="true"] {
+  --card-stock-outer: color-mix(in oklab, #1b1c22 90%, var(--hue, #888) 10%);
+  --card-stock-rim: color-mix(in oklab, var(--hue, #888) 16%, color-mix(in oklab, var(--color-fg) 18%, #18181c));
+  --card-stock-core-rim: color-mix(in oklab, var(--hue, #888) 12%, #2a2b32);
+}
+
+html[data-color-scheme="light"] .psy-card[data-unreviewed="true"] {
+  --card-stock-outer: color-mix(in oklab, #d6d7dd 92%, var(--hue, #888) 8%);
+  --card-stock-rim: color-mix(in oklab, var(--hue, #888) 14%, #9fa1aa);
+  --card-stock-core-rim: color-mix(in oklab, var(--hue, #888) 10%, #8c8e98);
+}
 
 .psy-card[data-unreviewed="true"] .psy-face {
   --face-band: linear-gradient(

@@ -58,6 +58,17 @@ const {
   <div class="fly__body">
     <div class:list={["hc", real && "hc--real", matte && "hc--matte"]} data-tilt>
       <div class="hc__inner">
+        {
+          flip && (
+            <>
+              <span class="hc__slice hc__slice--1" aria-hidden="true" />
+              <span class="hc__slice hc__slice--2" aria-hidden="true" />
+              <span class="hc__slice hc__slice--3" aria-hidden="true" />
+              <span class="hc__edge hc__edge--left" aria-hidden="true" />
+              <span class="hc__edge hc__edge--right" aria-hidden="true" />
+            </>
+          )
+        }
         <div class="hc__face hc__face--front">
           <slot />
           {!real && !matte && <span class="hc__foil" aria-hidden="true" />}

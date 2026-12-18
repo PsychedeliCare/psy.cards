@@ -283,7 +283,7 @@ function initFlies(): { wake: () => void } {
     const rz = fly.rest + inv * (fly.vertical ? 6 : fly.dir * 18);
     setStyle(fly, "transform", fly.body, "transform", `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg)`);
     setStyle(fly, "opacity", fly.body, "opacity", clamp(p * 3.5).toFixed(3));
-    if (fly.flip) setStyle(fly, "flip", fly.inner, "transform", `rotateY(${((1 - easeInOut(p)) * 180 * (fly.dir || 1)).toFixed(2)}deg)`);
+    if (fly.flip) setStyle(fly, "flip", fly.inner, "transform", `translateZ(calc(var(--hc-depth) * -0.5)) rotateY(${((1 - easeInOut(p)) * 180 * (fly.dir || 1)).toFixed(2)}deg)`);
     if (fly.hover) return;
 
     // Subtle sheen as the card turns, kept faint so card copy stays crisp.

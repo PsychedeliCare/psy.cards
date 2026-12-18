@@ -76,6 +76,11 @@ const aliases = getAliases(substanceKey, locale);
       data-unreviewed={unreviewed ? "true" : undefined}
     >
       <div class="psy-card__inner">
+        <span class="psy-card__slice psy-card__slice--1" aria-hidden="true"></span>
+        <span class="psy-card__slice psy-card__slice--2" aria-hidden="true"></span>
+        <span class="psy-card__slice psy-card__slice--3" aria-hidden="true"></span>
+        <span class="psy-card__edge psy-card__edge--left" aria-hidden="true"></span>
+        <span class="psy-card__edge psy-card__edge--right" aria-hidden="true"></span>
         <CardFront
           data={cardData}
           locale={locale}
