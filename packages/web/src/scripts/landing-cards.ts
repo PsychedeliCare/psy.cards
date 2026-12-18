@@ -16,6 +16,7 @@ import {
 } from "animejs";
 import { getPageI18n, getUiString } from "../i18n/client";
 import { CARD_REQUEST_HEADERS } from "./card-request";
+import { CARD_PAGE_EVENT, hostCardPager, prefetchedCard, type CardPageDetail } from "./card-pager";
 
 const DESKTOP_MQ = "(min-width: 821px)";
 const CARD_UPDATE_DEBOUNCE_MS = 160;
@@ -39,6 +40,8 @@ let cardToken = 0;
 let cardTimer = 0;
 let cardRequest: AbortController | undefined;
 let cardAnimation: JSAnimation | undefined;
+/** The card a swipe or an arrow key asked for: card-pager.ts brings it in. */
+let pagedSlug = "";
 const cardCache = new Map<string, string>();
 
 function prefersReducedMotion(): boolean {
@@ -270,7 +273,8 @@ function pushSelection(slug: string): void {
   history.pushState({ psyList: slug }, "", next);
 }
 
-function scheduleCardUpdate(slug: string, push: boolean): void {
+function scheduleCardUpdate(slug: string, push: boolean, immediate = false): void {
+  if (!immediate) pagedSlug = "";
   requestedSlug = slug;
   setSelection(slug);
   ++cardToken;
@@ -282,6 +286,10 @@ function scheduleCardUpdate(slug: string, push: boolean): void {
     return;
   }
   scrollReadingToTop();
+  if (immediate) {
+    void updateCard(slug, push);
+    return;
+  }
   cardTimer = window.setTimeout(() => {
     void updateCard(slug, push);
   }, CARD_UPDATE_DEBOUNCE_MS);
@@ -298,6 +306,15 @@ async function updateCard(slug: string, push: boolean): Promise<void> {
   const localePrefix = locale === "en" ? "" : `/${locale}`;
   setCardStatus(getUiString("dial.loading", "Loading substance card…"));
   let html = cardCache.get(slug);
+  if (html === undefined) {
+    // Paging fetches the next card ahead of the swipe (card-pager.ts).
+    const ahead = await prefetchedCard(slug);
+    if (token !== cardToken) return;
+    if (ahead) {
+      html = ahead;
+      cardCache.set(slug, ahead);
+    }
+  }
   if (html === undefined) {
     cardRequest = new AbortController();
     try {
@@ -324,7 +341,10 @@ async function updateCard(slug: string, push: boolean): Promise<void> {
   scrollReadingToTop();
   setCardStatus();
   if (push) pushSelection(slug);
-  if (!reducedMotion) {
+  const paged = pagedSlug === slug;
+  pagedSlug = "";
+  // A paged card slides in from the side it came from instead.
+  if (!reducedMotion && !paged) {
     cardAnimation = animate(detailRoot, {
       opacity: [0, 1],
       y: [12, 0],
@@ -348,6 +368,27 @@ function handleListClick(event: MouseEvent): void {
   if (!slug) return;
   event.preventDefault();
   scheduleCardUpdate(slug, true);
+}
+
+/** The list as it shows: paging skips what the filters hide. */
+function visibleSlugs(): string[] {
+  return getCards()
+    .filter((card) => cardMatchesFilter(card, activeGroup))
+    .map((card) => card.dataset.slug ?? "")
+    .filter(Boolean);
+}
+
+/** A swipe or an arrow key on the detail card asks for the substance next to it. */
+function handleCardPage(event: Event): void {
+  const deck = event.target;
+  if (!detailRoot || !(deck instanceof Node) || !detailRoot.contains(deck)) return;
+  const slug = (event as CustomEvent<CardPageDetail>).detail?.slug;
+  const card = slug ? getCards().find((item) => item.dataset.slug === slug) : undefined;
+  if (!slug || !card) return;
+  event.preventDefault();
+  pagedSlug = slug;
+  scheduleCardUpdate(slug, true, true);
+  card.scrollIntoView({ block: "nearest" });
 }
 
 function slugFromLocation(): string | null {
@@ -422,6 +463,8 @@ export function initLandingCards(): void {
       }
     }
     window.addEventListener("popstate", handlePopState);
+    hostCardPager(detailRoot, { order: visibleSlugs });
+    document.addEventListener(CARD_PAGE_EVENT, handleCardPage);
   }
 
   const unreviewedToggle = document.querySelector<HTMLInputElement>(

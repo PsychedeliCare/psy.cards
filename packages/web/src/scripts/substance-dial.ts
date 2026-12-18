@@ -20,6 +20,7 @@ import {
 } from "../lib/dial-geometry";
 import { getPageI18n, getUiString } from "../i18n/client";
 import { CARD_REQUEST_HEADERS } from "./card-request";
+import { CARD_PAGE_EVENT, hostCardPager, prefetchedCard, type CardPageDetail } from "./card-pager";
 
 const SNAP_DURATION_MS = 280;
 const WHEEL_SNAP_DEBOUNCE_MS = 110;
@@ -142,6 +143,8 @@ export function initSubstanceDial(): void {
   let renderedCardSlug = initialCardSlug;
   let lastPushedSlug = "";
   let requestedCardSlug = initialCardSlug;
+  /** The card a swipe or an arrow key asked for: card-pager.ts brings it in. */
+  let pagedCardSlug = "";
   let cardAnimation: JSAnimation | undefined;
   let cardRequest: AbortController | undefined;
   const picker = document.querySelector<HTMLSelectElement>("[data-dial-select]");
@@ -252,7 +255,13 @@ export function initSubstanceDial(): void {
     cardRequest?.abort();
     window.clearTimeout(cardTimer);
     setCardStatus();
+    if (slug !== pagedCardSlug) pagedCardSlug = "";
     if (!cardContainer || slug === renderedCardSlug) return;
+    // The dial is only passing through other substances; a paged card is wanted now.
+    if (pagedCardSlug) {
+      void updateCard(slug);
+      return;
+    }
     cardTimer = window.setTimeout(() => void updateCard(slug), CARD_UPDATE_DEBOUNCE_MS);
   }
 
@@ -261,6 +270,15 @@ export function initSubstanceDial(): void {
     const token = ++cardToken;
     setCardStatus(getUiString("dial.loading", "Loading substance card…"));
     let html = cardCache.get(slug);
+    if (html === undefined) {
+      // Paging fetches the next card ahead of the swipe (card-pager.ts).
+      const ahead = await prefetchedCard(slug);
+      if (token !== cardToken) return;
+      if (ahead) {
+        html = ahead;
+        cardCache.set(slug, ahead);
+      }
+    }
     if (html === undefined) {
       cardRequest = new AbortController();
       try {
@@ -285,7 +303,10 @@ export function initSubstanceDial(): void {
     cardContainer.innerHTML = html;
     renderedCardSlug = slug;
     setCardStatus();
-    if (!reducedMotion.matches) {
+    const paged = pagedCardSlug === slug;
+    pagedCardSlug = "";
+    // A paged card slides in from the side it came from instead.
+    if (!reducedMotion.matches && !paged) {
       cardAnimation = animate(cardContainer, {
         opacity: [0, 1], y: [12, 0], duration: 320, ease: "outCubic",
         onComplete: (animation) => animation.revert(),
@@ -300,6 +321,19 @@ export function initSubstanceDial(): void {
   });
   document.querySelector("[data-dial-previous]")?.addEventListener("click", () => snapToIndex(activeIdx - 1));
   document.querySelector("[data-dial-next]")?.addEventListener("click", () => snapToIndex(activeIdx + 1));
+
+  // A swipe or an arrow key on the card turns the dial to the substance next to it.
+  hostCardPager(cardContainer, { wrap: true, order: () => substances.map((sub) => sub.slug) });
+  document.addEventListener(CARD_PAGE_EVENT, (event) => {
+    const deck = event.target;
+    if (!cardContainer || !(deck instanceof Node) || !cardContainer.contains(deck)) return;
+    const slug = (event as CustomEvent<CardPageDetail>).detail?.slug;
+    const index = substances.findIndex((sub) => sub.slug === slug);
+    if (index < 0) return;
+    event.preventDefault();
+    pagedCardSlug = substances[index]!.slug;
+    snapToIndex(index);
+  });
 
   // ---- snapping -----------------------------------------------------------
 

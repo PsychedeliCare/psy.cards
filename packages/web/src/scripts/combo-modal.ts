@@ -29,6 +29,7 @@ import {
 import type { IconName } from "../data/definitions";
 import { statusIcons } from "../data/status-icons";
 import { CARD_REQUEST_HEADERS } from "./card-request";
+import { CARD_PAGE_EVENT, hostCardPager, prefetchedCard, type CardPageDetail } from "./card-pager";
 
 const DEFAULT_ROOT_ROUTE = "/combos";
 const BURNING_MOUNTAIN_HOSTS = new Set(["bm.psy.cards", "burning-mountain.psy.cards"]);
@@ -259,6 +260,13 @@ function getModalTargetFromAnchor(anchor: HTMLAnchorElement): ModalTarget | null
 }
 
 async function fetchSubstanceCardFragment(slug: string): Promise<Node | null> {
+  // Paging fetches the next card ahead of the swipe (card-pager.ts).
+  const ahead = await prefetchedCard(slug);
+  if (ahead) {
+    const template = document.createElement("template");
+    template.innerHTML = ahead;
+    return template.content;
+  }
   try {
     const res = await fetch(`${cardRoutePrefix}/${slug}`, {
       headers: CARD_REQUEST_HEADERS,
@@ -862,6 +870,19 @@ function handleDelegatedClick(event: MouseEvent): void {
   void navigateToModal(target, true, anchor);
 }
 
+/** A swipe or an arrow key on the open card asks for the substance next to it. */
+function handleCardPage(event: Event): void {
+  const root = document.querySelector<HTMLElement>('[data-modal-root][data-open="true"]');
+  const deck = event.target;
+  if (!root || closing || !(deck instanceof Node) || !root.contains(deck)) return;
+  const slug = (event as CustomEvent<CardPageDetail>).detail?.slug;
+  if (!slug || slug.includes("~") || !isSafeSlug(slug)) return;
+  event.preventDefault();
+  dismissCardStack();
+  // Like a cross-link, the new card replaces this one: closing returns to the page.
+  void navigateToModal(getSubstanceTargetFromSlug(slug, `${substancePathPrefix}${slug}`), true);
+}
+
 function handlePopState(): void {
   const root = ensureModal();
   if (!root) return;
@@ -952,7 +973,9 @@ export function initComboModal(options: ComboModalOptions = {}): void {
   }
 
   initStatusTooltips();
+  hostCardPager(root?.querySelector<HTMLElement>("[data-modal-content]") ?? null);
 
+  document.addEventListener(CARD_PAGE_EVENT, handleCardPage);
   document.addEventListener("click", handleDelegatedClick);
   document.addEventListener("click", handleCloseClick);
   document.addEventListener("keydown", handleKeydown);

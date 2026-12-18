@@ -3791,3 +3791,746 @@ html[data-color-scheme="light"] .psy-card[data-unreviewed="true"] {
 .psy-meter--wide {
   width: 100%;
 }
+
+/* ==========================================================================
+   Feel: booklet paging, the card as an object, effects in motion.
+   Scripts: card-pager.ts, card-feel.ts and substance-card.ts.
+   All of it is decoration, off under reduced motion and in print. The
+   properties below are registered as non-inherited so the scripts can move a
+   card without restyling everything inside it.
+   ========================================================================== */
+
+@property --page-x {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --page-turn {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@property --tilt-ax {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --tilt-ay {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --tilt-a {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@property --sheen {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --sheen-x {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 50%;
+}
+
+@property --sheen-y {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 50%;
+}
+
+/* Where the pointer is over an effect illustration, -1 to 1 on each axis. */
+@property --fx-px {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --fx-py {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+/* ---------- Booklet paging (card-pager.ts) ---------- */
+
+/* The card follows the finger towards the next substance… */
+.psy-card[data-paging] {
+  transform: translate3d(var(--page-x), 0, 0) rotate(var(--page-turn));
+  transition: transform 60ms linear;
+  will-change: transform;
+}
+
+/* …and springs back when the swipe stops short. */
+.psy-card[data-paging="settle"] {
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* A card on the move may pass the edge of the page: no sideways scroll for
+   it. The pager sets this on the root for as long as one moves. */
+html[data-card-paging] {
+  overflow-x: clip;
+}
+
+/* A card that arrives showing its back is already turned: no flip to watch. */
+.psy-deck[data-page-arriving] .psy-card__inner,
+.psy-deck[data-page-arriving] .psy-face {
+  transition: none;
+}
+
+/* Touch screens: the edge of the neighbouring card peeks in beside this one,
+   in its category colour, on the side a swipe would bring it from. In booklet
+   order that is the previous substance beside a front and the next beside a
+   back. Narrow enough to stay inside the smallest gutter around a card. */
+@media (pointer: coarse) {
+  .psy-card[data-peek-prev],
+  .psy-card[data-peek-next] {
+    position: relative;
+  }
+
+  .psy-card[data-peek-prev]::before,
+  .psy-card[data-peek-next]::after {
+    content: "";
+    position: absolute;
+    top: 8%;
+    bottom: 8%;
+    width: 0.42em;
+    border: 1px solid var(--face-edge);
+    background:
+      linear-gradient(
+        180deg,
+        color-mix(in oklab, var(--peek-hue, #888) 62%, var(--face)) 0 0.32em,
+        color-mix(in oklab, var(--peek-hue, #888) 9%, var(--face)) 0.32em
+      );
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 260ms ease;
+  }
+
+  .psy-card[data-peek-prev]::before {
+    --peek-hue: var(--peek-prev);
+    right: calc(100% + 0.3em);
+    border-left: 0;
+    border-radius: 0 0.42em 0.42em 0;
+  }
+
+  .psy-card[data-peek-next]::after {
+    --peek-hue: var(--peek-next);
+    left: calc(100% + 0.3em);
+    border-right: 0;
+    border-radius: 0.42em 0 0 0.42em;
+  }
+
+  .psy-deck:has(.psy-deck__radio[value="front"]:checked) > .psy-card[data-peek-prev]::before,
+  .psy-deck:has(.psy-deck__radio[value="back"]:checked) > .psy-card[data-peek-next]::after {
+    opacity: 0.9;
+  }
+
+  /* Both sides showing: a swipe either way changes the substance. */
+  @media (min-height: 34rem) {
+    @container psy-deck (min-width: 46rem) {
+      .psy-card[data-peek-prev]::before,
+      .psy-card[data-peek-next]::after {
+        opacity: 0.9;
+      }
+    }
+  }
+}
+
+@media print {
+  .psy-card[data-peek-prev]::before,
+  .psy-card[data-peek-next]::after {
+    content: none;
+  }
+}
+
+/* ---------- Pointer tilt & edge light (card-feel.ts) ---------- */
+
+@media screen and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  /* One rotation about an axis in the card's plane, on the `rotate` property:
+     the flip keeps `transform` and its own transition to itself. */
+  .psy-card__inner[data-tilt] {
+    rotate: var(--tilt-ax) var(--tilt-ay) 0 var(--tilt-a);
+    transition:
+      transform var(--flip-ms) cubic-bezier(0.45, 0.05, 0.2, 1),
+      rotate 240ms ease-out;
+  }
+
+  /* A still pointer means reading: the card eases back flat. */
+  .psy-card__inner[data-tilt="rest"] {
+    transition:
+      transform var(--flip-ms) cubic-bezier(0.45, 0.05, 0.2, 1),
+      rotate 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Level while it turns, spins or sits behind a detail card. */
+  .psy-deck:is([data-flipping], [data-spinning], [data-stack-depth]) .psy-card__inner[data-tilt] {
+    rotate: none;
+  }
+
+  /* A soft light along the edge of the side under the pointer. */
+  .psy-face[data-tilt]::after {
+    --sheen: inherit;
+    --sheen-x: inherit;
+    --sheen-y: inherit;
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    padding: 1.5px;
+    border-radius: calc(var(--face-radius) - 1px);
+    background: radial-gradient(
+      12em circle at var(--sheen-x) var(--sheen-y),
+      color-mix(in oklab, #fff 72%, var(--hue, #fff)) 0%,
+      color-mix(in oklab, var(--hue, #fff) 50%, transparent) 36%,
+      transparent 72%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    opacity: calc(var(--sheen) * 0.7);
+    pointer-events: none;
+    transition: opacity 320ms ease;
+  }
+
+  html[data-color-scheme="light"] .psy-face[data-tilt]::after {
+    background: radial-gradient(
+      12em circle at var(--sheen-x) var(--sheen-y),
+      color-mix(in oklab, var(--hue, #000) 78%, black) 0%,
+      color-mix(in oklab, var(--hue, #000) 40%, transparent) 36%,
+      transparent 72%
+    );
+  }
+}
+
+/* Both sides showing: each leans on its own, in a shared perspective. */
+@media screen and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (min-height: 34rem) {
+  @container psy-deck (min-width: 46rem) {
+    .psy-card__inner:has(> .psy-face[data-tilt]) {
+      perspective: calc(var(--card-w) * 4.2);
+    }
+
+    .psy-deck .psy-card .psy-card__inner > .psy-face[data-tilt] {
+      rotate: var(--tilt-ax) var(--tilt-ay) 0 var(--tilt-a);
+      transition: rotate 240ms ease-out;
+    }
+
+    .psy-deck .psy-card .psy-card__inner > .psy-face[data-tilt="rest"] {
+      transition: rotate 650ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .psy-deck[data-stack-depth] .psy-card .psy-card__inner > .psy-face[data-tilt] {
+      rotate: none;
+    }
+  }
+}
+
+/* ---------- Long press on the brand mark: one full turn ---------- */
+
+.psy-face .psy-foot__sources {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.psy-face .psy-foot__sources img {
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .psy-deck[data-spinning] .psy-card__inner {
+    transition-duration: 1150ms;
+    transition-timing-function: cubic-bezier(0.3, 0, 0.15, 1);
+  }
+
+  /* Both sides are there for the turn, the hidden one at the card's size. */
+  .psy-deck[data-spinning] .psy-card .psy-card__inner > .psy-face {
+    bottom: 0;
+    visibility: visible;
+    transition: none;
+  }
+}
+
+/* ---------- Effect chips settle in, once (card-feel.ts) ---------- */
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* A ripple through the list. It starts and ends at rest, so nothing blinks
+     whenever the tile happens to be seen. */
+  .psy-tile--effects[data-settle] .psy-effects li {
+    animation: psy-chip-settle 520ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--chip, 0) * 55ms) 1;
+  }
+
+  .psy-tile--effects[data-settle] .psy-effects li:nth-child(2) { --chip: 1; }
+  .psy-tile--effects[data-settle] .psy-effects li:nth-child(3) { --chip: 2; }
+  .psy-tile--effects[data-settle] .psy-effects li:nth-child(4) { --chip: 3; }
+  .psy-tile--effects[data-settle] .psy-effects li:nth-child(5) { --chip: 4; }
+  .psy-tile--effects[data-settle] .psy-effects li:nth-child(6) { --chip: 5; }
+  .psy-tile--effects[data-settle] .psy-effects li:nth-child(7) { --chip: 6; }
+  .psy-tile--effects[data-settle] .psy-effects li:nth-child(n + 8) { --chip: 7; }
+
+  @keyframes psy-chip-settle {
+    0%,
+    100% {
+      opacity: 1;
+      translate: 0 0;
+      scale: 1;
+    }
+    28% {
+      opacity: 0.5;
+      translate: 0 0.36em;
+      scale: 0.97;
+    }
+  }
+}
+
+/* ---------- Bicycle Day (19 April), on the LSD card's curve ---------- */
+
+.psy-curve__bars[data-bike] {
+  position: relative;
+}
+
+.psy-curve__bike {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 1.2em;
+  height: 0.8em;
+  color: var(--color-fg);
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 0 0.07em rgb(0 0 0 / 0.75));
+  will-change: transform;
+}
+
+.psy-curve__bike svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  .psy-curve__bike {
+    display: none;
+  }
+}
+
+/* ---------- Effects in motion ----------
+   The line drawings of the Subjective Experience cards idle, each in the
+   manner of its effect (`data-fx` is the illustration key, set where the
+   card is built in substance-card.ts), and their layers sit at different
+   depths under the pointer.
+
+   Idle motion uses `scale`, `rotate` and (on shapes without a `transform`
+   attribute) `transform`; depth uses `translate`. They compose, and none of
+   them replaces a shape's own `transform` attribute. */
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  @keyframes psy-fx-crawl {
+    to { stroke-dashoffset: -24; }
+  }
+
+  @keyframes psy-fx-fade {
+    to { opacity: var(--fx-fade, 0.45); }
+  }
+
+  @keyframes psy-fx-swell {
+    to { scale: var(--fx-swell, 1.06); }
+  }
+
+  @keyframes psy-fx-turn {
+    to { rotate: var(--fx-turn, 360deg); }
+  }
+
+  @keyframes psy-fx-shift {
+    to { transform: translate(var(--fx-x, 0px), var(--fx-y, 0px)); }
+  }
+
+  /* For groups, which carry a `transform` attribute and no depth of their own. */
+  @keyframes psy-fx-slide {
+    to { translate: var(--fx-x, 0px) var(--fx-y, 0px); }
+  }
+
+  /* For shapes whose `transform` attribute is restated in CSS below. */
+  @keyframes psy-fx-twist {
+    to { transform: rotate(var(--fx-twist, 360deg)); }
+  }
+
+  @keyframes psy-fx-beat {
+    0%, 38%, 100% { scale: 1 1; }
+    8% { scale: 1 1.16; }
+    16% { scale: 1 0.97; }
+    25% { scale: 1 1.09; }
+  }
+
+  @keyframes psy-fx-flicker {
+    0%, 9%, 45%, 81%, 100% { opacity: 1; }
+    5% { opacity: 0.45; }
+    41% { opacity: 0.7; }
+    77% { opacity: 0.55; }
+  }
+
+  @keyframes psy-fx-blur {
+    to { filter: blur(0.9px); }
+  }
+
+  @keyframes psy-fx-hue {
+    to { filter: hue-rotate(360deg); }
+  }
+
+  /* Without a pointer to follow, the layers drift on their own. */
+  @keyframes psy-fx-float {
+    0% { --fx-px: -0.9; --fx-py: -0.5; }
+    45% { --fx-px: 0.3; --fx-py: 0.8; }
+    100% { --fx-px: 0.9; --fx-py: -0.3; }
+  }
+
+  /* Depth. */
+  .psy-fx-art__svg .fx-ghost { translate: calc(var(--fx-px, 0) * -3px) calc(var(--fx-py, 0) * -2px); }
+  .psy-fx-art__svg .fx-line { translate: calc(var(--fx-px, 0) * 1.5px) calc(var(--fx-py, 0) * 1px); }
+  .psy-fx-art__svg .fx-accent { translate: calc(var(--fx-px, 0) * 4px) calc(var(--fx-py, 0) * 2.6px); }
+  .psy-fx-art__svg .fx-dot { translate: calc(var(--fx-px, 0) * 5.5px) calc(var(--fx-py, 0) * 3.6px); }
+
+  @media (hover: hover) {
+    .psy-fx-art__svg :is(.fx-ghost, .fx-line, .fx-accent, .fx-dot) {
+      transition: translate 260ms ease-out;
+    }
+  }
+
+  @media (hover: none) {
+    .psy-fx-art {
+      animation: psy-fx-float 12s ease-in-out infinite alternate;
+    }
+  }
+
+  /* Shapes grow and turn about the middle of the drawing; circles and
+     ellipses about their own (the longer selector, so that it wins). Shapes
+     with a `transform` attribute are left alone: an origin would move them. */
+  .psy-fx-art__svg :is(.fx-line, .fx-accent, .fx-ghost):not([transform]) {
+    transform-origin: 140px 56px;
+  }
+
+  .psy-fx-art .psy-fx-art__svg :is(circle, ellipse):not([transform]) {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  /* Every drawing: construction lines crawl, node dots glow. */
+  .psy-fx-art__svg .fx-ghost {
+    animation: psy-fx-crawl 16s linear infinite;
+  }
+
+  .psy-fx-art__svg .fx-dot {
+    --fx-fade: 0.5;
+    animation: psy-fx-fade 2.6s ease-in-out infinite alternate;
+  }
+
+  .psy-fx-art__svg .fx-dot:nth-of-type(2n) { animation-delay: -1.1s; }
+  .psy-fx-art__svg .fx-dot:nth-of-type(3n) { animation-delay: -1.9s; }
+
+  /* Geometry: the hexagon and the star turn against each other, each by one
+     step of its own symmetry so the loop has no seam. */
+  .psy-fx-art[data-fx="geometry"] polygon.fx-accent { --fx-turn: 60deg; animation: psy-fx-turn 16s linear infinite; }
+  .psy-fx-art[data-fx="geometry"] polygon.fx-line { --fx-turn: -120deg; animation: psy-fx-turn 30s linear infinite; }
+
+  .psy-fx-art[data-fx="geometry-network"] path.fx-accent { --fx-fade: 0.35; animation: psy-fx-fade 3.4s ease-in-out infinite alternate; }
+  .psy-fx-art[data-fx="geometry-network"] path.fx-line { --fx-swell: 1.035; animation: psy-fx-swell 5s ease-in-out infinite alternate; }
+
+  /* Eyes: focus pulls, blur comes and goes, the double image parts. */
+  .psy-fx-art[data-fx="eye-sharp"] circle.fx-accent { --fx-swell: 1.1; animation: psy-fx-swell 3.2s ease-in-out infinite alternate; }
+  .psy-fx-art[data-fx="eye-sharp"] circle.fx-line { --fx-swell: 0.82; animation: psy-fx-swell 3.2s ease-in-out infinite alternate; }
+
+  .psy-fx-art[data-fx="eye-blur"] .fx-line { animation: psy-fx-blur 3.6s ease-in-out infinite alternate; }
+  .psy-fx-art[data-fx="eye-blur"] .fx-accent {
+    --fx-swell: 1.14;
+    animation:
+      psy-fx-blur 3.6s ease-in-out infinite alternate,
+      psy-fx-swell 3.6s ease-in-out infinite alternate;
+  }
+
+  .psy-fx-art[data-fx="double-vision"] g { animation: psy-fx-slide 4.2s ease-in-out infinite alternate; }
+  .psy-fx-art[data-fx="double-vision"] g:first-of-type { --fx-x: -4px; --fx-y: -1px; }
+  .psy-fx-art[data-fx="double-vision"] g:last-of-type { --fx-x: 4px; --fx-y: 1px; }
+
+  /* Tracers: the trail lights up one after-image at a time. */
+  .psy-fx-art[data-fx="tracers"] circle:not(.fx-dot) {
+    --fx-fade: 0.18;
+    animation:
+      psy-fx-fade 1.5s ease-in-out infinite alternate,
+      psy-fx-crawl 16s linear infinite;
+  }
+  .psy-fx-art[data-fx="tracers"] circle:nth-of-type(2) { animation-delay: -0.3s, 0s; }
+  .psy-fx-art[data-fx="tracers"] circle:nth-of-type(3) { animation-delay: -0.6s, 0s; }
+  .psy-fx-art[data-fx="tracers"] circle:nth-of-type(4) { animation-delay: -0.9s, 0s; }
+  .psy-fx-art[data-fx="tracers"] circle:nth-of-type(5) { animation-delay: -1.2s, 0s; }
+
+  .psy-fx-art[data-fx="drifting"] path { animation: psy-fx-shift 5.5s ease-in-out infinite alternate; }
+  .psy-fx-art[data-fx="drifting"] path:nth-of-type(odd) { --fx-x: 5px; }
+  .psy-fx-art[data-fx="drifting"] path:nth-of-type(even) { --fx-x: -5px; }
+
+  /* Light: the refracted ray runs through the colours, the sun glows. */
+  .psy-fx-art[data-fx="prism-colour"] path.fx-accent { animation: psy-fx-hue 7s linear infinite; }
+  .psy-fx-art[data-fx="prism-colour"] path:nth-of-type(3) { --fx-fade: 0.4; animation: psy-fx-fade 3.5s ease-in-out infinite alternate; }
+
+  .psy-fx-art[data-fx="brightness"] path.fx-accent {
+    --fx-swell: 1.1;
+    transform-origin: 140px 82px;
+    animation: psy-fx-swell 3.8s ease-in-out infinite alternate;
+  }
+  .psy-fx-art[data-fx="brightness"] path:nth-of-type(3) { --fx-fade: 0.35; animation: psy-fx-fade 1.9s ease-in-out infinite alternate; }
+
+  /* Space: frames pull apart, cubes shift, spheres roll. */
+  .psy-fx-art[data-fx="depth-perspective"] rect.fx-accent { --fx-swell: 0.82; animation: psy-fx-swell 4.4s ease-in-out infinite alternate; }
+  .psy-fx-art[data-fx="depth-perspective"] rect.fx-line { --fx-swell: 1.07; animation: psy-fx-swell 4.4s ease-in-out infinite alternate; }
+
+  .psy-fx-art[data-fx="cubism"] path { animation: psy-fx-shift 4.6s ease-in-out infinite alternate; }
+  .psy-fx-art[data-fx="cubism"] path.fx-line { --fx-y: -2px; }
+  .psy-fx-art[data-fx="cubism"] path.fx-accent { --fx-x: -3px; --fx-y: 2px; }
+  .psy-fx-art[data-fx="cubism"] path.fx-ghost { --fx-x: 3px; --fx-y: 2px; }
+
+  .psy-fx-art[data-fx="orbism"] ellipse { animation: psy-fx-swell 5s ease-in-out infinite alternate; }
+  .psy-fx-art[data-fx="orbism"] ellipse:nth-of-type(1) { --fx-swell: 1 0.25; }
+  .psy-fx-art[data-fx="orbism"] ellipse:nth-of-type(2) { --fx-swell: 0.3 1; animation-duration: 6.5s; }
+  .psy-fx-art[data-fx="orbism"] ellipse:nth-of-type(n + 3) { --fx-swell: 1 0.3; animation-duration: 3.6s; }
+
+  /* Patterns: breathe, come apart, turn in on themselves. */
+  .psy-fx-art[data-fx="symmetrical-pattern"] path { animation: psy-fx-swell 4.8s ease-in-out infinite alternate; }
+  .psy-fx-art[data-fx="symmetrical-pattern"] path:nth-of-type(1) { animation: psy-fx-crawl 16s linear infinite; }
+  .psy-fx-art[data-fx="symmetrical-pattern"] path:nth-of-type(2) { --fx-swell: 0.92; }
+  .psy-fx-art[data-fx="symmetrical-pattern"] path:nth-of-type(3) { --fx-swell: 1.06; }
+  .psy-fx-art[data-fx="symmetrical-pattern"] path:nth-of-type(4) { --fx-swell: 1.07 1; }
+
+  .psy-fx-art[data-fx="pattern-dissolve"] path.fx-accent { --fx-x: 2px; --fx-y: 1px; animation: psy-fx-shift 3.8s ease-in-out infinite alternate; }
+  .psy-fx-art[data-fx="pattern-dissolve"] :is(path.fx-ghost, circle.fx-dot) {
+    --fx-x: 7px;
+    --fx-y: -2px;
+    --fx-fade: 0.25;
+    animation:
+      psy-fx-shift 3.8s ease-in-out infinite alternate,
+      psy-fx-fade 3.8s ease-in-out infinite alternate;
+  }
+
+  /* The nested frames keep their `transform` attribute angles here, so they
+     can turn further in. */
+  .psy-fx-art[data-fx="recursion"] rect[transform] {
+    transform-origin: 140px 56px;
+    animation: psy-fx-twist 9s ease-in-out infinite alternate;
+  }
+  .psy-fx-art[data-fx="recursion"] rect:nth-of-type(2) { --fx-twist: 14deg; transform: rotate(6deg); }
+  .psy-fx-art[data-fx="recursion"] rect:nth-of-type(3) { --fx-twist: 28deg; transform: rotate(12deg); }
+  .psy-fx-art[data-fx="recursion"] rect:nth-of-type(4) { --fx-twist: 42deg; transform: rotate(18deg); }
+  .psy-fx-art[data-fx="recursion"] rect:nth-of-type(5) { --fx-twist: 56deg; transform: rotate(24deg); }
+
+  /* Scenes: the sun climbs, a presence breathes, gears mesh. */
+  .psy-fx-art[data-fx="landscape-portal"] circle.fx-accent { --fx-y: -3px; animation: psy-fx-shift 6s ease-in-out infinite alternate; }
+  .psy-fx-art[data-fx="landscape-portal"] path:nth-of-type(5) { --fx-x: 6px; animation: psy-fx-shift 7s ease-in-out infinite alternate; }
+
+  .psy-fx-art[data-fx="entities"] path.fx-accent {
+    --fx-swell: 1.05;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: psy-fx-swell 4.2s ease-in-out infinite alternate;
+  }
+  .psy-fx-art[data-fx="entities"] path:nth-of-type(4) { --fx-fade: 0.3; animation: psy-fx-fade 2.8s ease-in-out infinite alternate; }
+
+  /* Eight teeth: an eighth of a turn loops. */
+  .psy-fx-art[data-fx="machinescapes"] path.fx-line {
+    --fx-turn: 45deg;
+    transform-origin: 116px 56px;
+    animation: psy-fx-turn 4s linear infinite;
+  }
+  .psy-fx-art[data-fx="machinescapes"] circle.fx-ghost { animation: psy-fx-crawl 6s linear infinite reverse; }
+
+  /* Pupils. */
+  .psy-fx-art[data-fx="pupil-dilated"] circle.fx-accent { --fx-swell: 1.2; animation: psy-fx-swell 3.6s ease-in-out infinite alternate; }
+  .psy-fx-art[data-fx="pupil-dilated"] circle.fx-ghost {
+    --fx-swell: 1.3;
+    animation:
+      psy-fx-swell 3.6s ease-in-out infinite alternate,
+      psy-fx-crawl 16s linear infinite;
+  }
+  .psy-fx-art[data-fx="pupil-constricted"] circle.fx-accent { --fx-swell: 0.6; animation: psy-fx-swell 3.6s ease-in-out infinite alternate; }
+
+  /* Sound: louder, broken up, fading out. */
+  .psy-fx-art[data-fx="sound-enhance"] path.fx-accent { --fx-swell: 1 1.22; animation: psy-fx-swell 1.8s ease-in-out infinite alternate; }
+  .psy-fx-art[data-fx="sound-enhance"] path.fx-line { --fx-swell: 1 0.86; animation: psy-fx-swell 1.8s ease-in-out -0.9s infinite alternate; }
+
+  .psy-fx-art[data-fx="sound-distort"] path.fx-line { --fx-swell: 1.03 0.8; animation: psy-fx-swell 0.9s steps(3, jump-none) infinite alternate; }
+  .psy-fx-art[data-fx="sound-distort"] path.fx-accent { --fx-x: 3px; --fx-y: -1.5px; animation: psy-fx-shift 1.3s steps(4, jump-none) infinite alternate; }
+
+  .psy-fx-art[data-fx="sound-dampen"] path.fx-accent { --fx-swell: 1 0.45; animation: psy-fx-swell 4.5s ease-in-out infinite alternate; }
+
+  /* Touch. */
+  .psy-fx-art[data-fx="tactile-sparks"] path.fx-accent { animation: psy-fx-flicker 2.6s linear infinite; }
+  .psy-fx-art[data-fx="tactile-sparks"] circle.fx-line { --fx-swell: 1.07; animation: psy-fx-swell 2.2s ease-in-out infinite alternate; }
+  .psy-fx-art[data-fx="tactile-sparks"] circle.fx-ghost {
+    --fx-swell: 1.1;
+    animation:
+      psy-fx-swell 2.2s ease-in-out -0.5s infinite alternate,
+      psy-fx-crawl 16s linear infinite;
+  }
+
+  .psy-fx-art[data-fx="tactile-numb"] circle.fx-ghost {
+    --fx-fade: 0.3;
+    animation:
+      psy-fx-fade 4.5s ease-in-out infinite alternate,
+      psy-fx-crawl 30s linear infinite;
+  }
+  .psy-fx-art[data-fx="tactile-numb"] path.fx-accent { --fx-fade: 0.35; animation: psy-fx-fade 4.5s ease-in-out infinite alternate; }
+  .psy-fx-art[data-fx="tactile-numb"] path.fx-line { --fx-fade: 0.55; animation: psy-fx-fade 6s ease-in-out infinite alternate; }
+
+  /* Body: a pulse, vessels, breath. */
+  .psy-fx-art[data-fx="heartbeat"] path.fx-accent { transform-origin: 140px 62px; animation: psy-fx-beat 1.25s ease-in-out infinite; }
+  .psy-fx-art[data-fx="heartbeat"] circle.fx-dot { animation: psy-fx-fade 0.625s ease-in-out infinite alternate; }
+
+  .psy-fx-art[data-fx="vessel-narrow"] path.fx-line { animation: psy-fx-shift 3.4s ease-in-out infinite alternate; }
+  .psy-fx-art[data-fx="vessel-narrow"] path:nth-of-type(1) { --fx-y: 3px; }
+  .psy-fx-art[data-fx="vessel-narrow"] path:nth-of-type(2) { --fx-y: -3px; }
+
+  .psy-fx-art[data-fx="vessel-wide"] path.fx-line { animation: psy-fx-shift 3.4s ease-in-out infinite alternate; }
+  .psy-fx-art[data-fx="vessel-wide"] path:nth-of-type(1) { --fx-y: -3px; }
+  .psy-fx-art[data-fx="vessel-wide"] path:nth-of-type(2) { --fx-y: 3px; }
+  .psy-fx-art[data-fx="vessel-wide"] path.fx-accent { --fx-swell: 1 1.25; animation: psy-fx-swell 3.4s ease-in-out infinite alternate; }
+
+  .psy-fx-art[data-fx="breath"] path:is(:nth-of-type(2), :nth-of-type(3)) {
+    --fx-swell: 1.08;
+    transform-origin: 140px 44px;
+    animation: psy-fx-swell 4.2s ease-in-out infinite alternate;
+  }
+  .psy-fx-art[data-fx="breath"] path.fx-accent { --fx-fade: 0.25; animation: psy-fx-fade 4.2s ease-in-out infinite alternate; }
+
+  /* Weight and balance. */
+  .psy-fx-art[data-fx="gravity-light"] circle { --fx-y: -5px; animation: psy-fx-shift 4s ease-in-out infinite alternate; }
+  .psy-fx-art[data-fx="gravity-light"] path.fx-line { --fx-y: -2.5px; animation: psy-fx-shift 2s ease-in-out infinite alternate; }
+
+  .psy-fx-art[data-fx="gravity-heavy"] circle { --fx-y: 4px; animation: psy-fx-shift 4.4s ease-in-out infinite alternate; }
+  .psy-fx-art[data-fx="gravity-heavy"] path:nth-of-type(1) {
+    --fx-swell: 1 1.12;
+    transform-origin: 140px 58px;
+    animation: psy-fx-swell 4.4s ease-in-out infinite alternate;
+  }
+  .psy-fx-art[data-fx="gravity-heavy"] path:nth-of-type(3) { --fx-y: 2.5px; animation: psy-fx-shift 2.2s ease-in-out infinite alternate; }
+
+  /* The two orbits keep their `transform` attribute angles and go round;
+     an ellipse looks the same after half a turn. */
+  .psy-fx-art[data-fx="balance-spin"] ellipse { transform-origin: 140px 56px; }
+  .psy-fx-art[data-fx="balance-spin"] ellipse.fx-line { --fx-twist: 162deg; transform: rotate(-18deg); animation: psy-fx-twist 16s linear infinite; }
+  .psy-fx-art[data-fx="balance-spin"] ellipse.fx-accent { --fx-twist: -156deg; transform: rotate(24deg); animation: psy-fx-twist 11s linear infinite; }
+
+  .psy-fx-art[data-fx="spark-energy"] path.fx-accent { animation: psy-fx-flicker 3.1s linear infinite; }
+  .psy-fx-art[data-fx="spark-energy"] path.fx-ghost { animation: psy-fx-crawl 3s linear infinite; }
+
+  .psy-fx-art[data-fx="muscle-wave"] path.fx-accent { --fx-swell: 1 1.14; animation: psy-fx-swell 0.55s ease-in-out infinite alternate; }
+
+  .psy-fx-art[data-fx="stomach-spiral"] path.fx-accent { animation: psy-fx-turn 26s linear infinite; }
+
+  .psy-fx-art[data-fx="droplet-flow"] :is(path, circle.fx-dot) { --fx-y: 3px; animation: psy-fx-shift 2.6s ease-in infinite alternate; }
+  .psy-fx-art[data-fx="droplet-flow"] ellipse {
+    --fx-swell: 1.14;
+    animation:
+      psy-fx-swell 2.6s ease-out infinite alternate,
+      psy-fx-crawl 16s linear infinite;
+  }
+  .psy-fx-art[data-fx="droplet-flow"] ellipse:nth-of-type(2) { animation-delay: -0.6s, 0s; }
+
+  /* Time and thought. The orbit keeps its `transform` attribute angle and
+     rocks from it (a full turn would leave the drawing); the dot that sits
+     on it rocks along. */
+  .psy-fx-art[data-fx="time-hourglass"] ellipse {
+    --fx-twist: 12deg;
+    transform: rotate(-12deg);
+    transform-origin: 140px 56px;
+    animation:
+      psy-fx-twist 9s ease-in-out infinite alternate,
+      psy-fx-crawl 16s linear infinite;
+  }
+  .psy-fx-art[data-fx="time-hourglass"] circle.fx-dot:nth-of-type(2) {
+    --fx-turn: 24deg;
+    transform-box: view-box;
+    transform-origin: 140px 56px;
+    animation: psy-fx-turn 9s ease-in-out infinite alternate;
+  }
+  .psy-fx-art[data-fx="time-hourglass"] path.fx-accent { --fx-fade: 0.4; animation: psy-fx-fade 1.6s ease-in-out infinite alternate; }
+
+  .psy-fx-art[data-fx="thought-fast"] .fx-ghost { animation: psy-fx-crawl 2.4s linear infinite; }
+  .psy-fx-art[data-fx="thought-fast"] :is(path:nth-of-type(6), circle.fx-dot) { --fx-x: 4px; animation: psy-fx-shift 0.8s ease-in-out infinite alternate; }
+
+  .psy-fx-art[data-fx="thought-slow"] path.fx-accent { --fx-swell: 1 0.35; animation: psy-fx-swell 7s ease-in-out infinite alternate; }
+  .psy-fx-art[data-fx="thought-slow"] path.fx-ghost { animation: psy-fx-crawl 40s linear infinite; }
+  .psy-fx-art[data-fx="thought-slow"] circle.fx-dot { animation-duration: 5s; }
+
+  .psy-fx-art[data-fx="thought-loop"] path.fx-ghost { animation: psy-fx-crawl 5s linear infinite; }
+  .psy-fx-art[data-fx="thought-loop"] path.fx-accent { --fx-swell: 1.05; animation: psy-fx-swell 5s ease-in-out infinite alternate; }
+
+  .psy-fx-art[data-fx="thought-streams"] path.fx-line { animation: psy-fx-shift 4s ease-in-out infinite alternate; }
+  .psy-fx-art[data-fx="thought-streams"] path:nth-of-type(1) { --fx-y: 3px; }
+  .psy-fx-art[data-fx="thought-streams"] path:nth-of-type(3) { --fx-y: -3px; }
+  .psy-fx-art[data-fx="thought-streams"] path.fx-accent { --fx-swell: 1 1.4; animation: psy-fx-swell 4s ease-in-out infinite alternate; }
+  .psy-fx-art[data-fx="thought-streams"] circle:nth-of-type(2) { --fx-x: 8px; animation: psy-fx-shift 4s ease-in-out infinite alternate; }
+  .psy-fx-art[data-fx="thought-streams"] circle:nth-of-type(3) { --fx-x: -8px; animation: psy-fx-shift 4s ease-in-out infinite alternate; }
+
+  .psy-fx-art[data-fx="thought-scatter"] path.fx-accent { --fx-x: 2.5px; animation: psy-fx-shift 3.4s ease-in-out infinite alternate; }
+  .psy-fx-art[data-fx="thought-scatter"] path.fx-ghost {
+    --fx-x: 6px;
+    --fx-fade: 0.3;
+    animation:
+      psy-fx-shift 3.4s ease-out infinite alternate,
+      psy-fx-fade 3.4s ease-out infinite alternate;
+  }
+
+  .psy-fx-art[data-fx="memory-archive"] :is(rect, path, circle) { animation: psy-fx-shift 5s ease-in-out infinite alternate; }
+  .psy-fx-art[data-fx="memory-archive"] rect.fx-ghost { --fx-x: -4px; --fx-y: -3px; }
+  .psy-fx-art[data-fx="memory-archive"] :is(rect.fx-accent, path, circle) { --fx-x: 4px; --fx-y: 3px; }
+
+  /* Mood. */
+  .psy-fx-art[data-fx="euphoria-bloom"] path.fx-accent { --fx-swell: 1.1; animation: psy-fx-swell 3.8s ease-in-out infinite alternate; }
+  .psy-fx-art[data-fx="euphoria-bloom"] path.fx-line { --fx-turn: 9deg; animation: psy-fx-turn 3.8s ease-in-out infinite alternate; }
+  .psy-fx-art[data-fx="euphoria-bloom"] circle.fx-ghost {
+    --fx-swell: 1.08;
+    animation:
+      psy-fx-swell 3.8s ease-in-out infinite alternate,
+      psy-fx-crawl 16s linear infinite;
+  }
+
+  .psy-fx-art[data-fx="anxiety-tangle"] path.fx-accent {
+    --fx-turn: 5deg;
+    --fx-swell: 1.045;
+    animation:
+      psy-fx-turn 1.7s ease-in-out infinite alternate,
+      psy-fx-swell 1.1s ease-in-out infinite alternate;
+  }
+  .psy-fx-art[data-fx="anxiety-tangle"] path.fx-line { --fx-fade: 0.35; animation: psy-fx-fade 0.9s ease-in-out infinite alternate; }
+
+  .psy-fx-art[data-fx="calm-horizon"] circle { --fx-y: 2px; animation: psy-fx-shift 9s ease-in-out infinite alternate; }
+  .psy-fx-art[data-fx="calm-horizon"] path.fx-ghost {
+    --fx-fade: 0.5;
+    animation:
+      psy-fx-crawl 30s linear infinite,
+      psy-fx-fade 6s ease-in-out infinite alternate;
+  }
+
+  .psy-fx-art[data-fx="dissociation-float"] circle:is(:nth-of-type(2), :nth-of-type(3)) { --fx-x: 4px; --fx-y: -5px; animation: psy-fx-shift 6s ease-in-out infinite alternate; }
+  .psy-fx-art[data-fx="dissociation-float"] path.fx-line { --fx-fade: 0.2; animation: psy-fx-fade 6s ease-in-out infinite alternate; }
+
+  .psy-fx-art[data-fx="unity-web"] circle:not(.fx-ghost, .fx-dot) { animation: psy-fx-shift 5.5s ease-in-out infinite alternate; }
+  .psy-fx-art[data-fx="unity-web"] circle:nth-of-type(1) { --fx-x: 5px; }
+  .psy-fx-art[data-fx="unity-web"] circle:nth-of-type(2) { --fx-x: -5px; }
+  .psy-fx-art[data-fx="unity-web"] circle:nth-of-type(3) { --fx-y: 4px; }
+  .psy-fx-art[data-fx="unity-web"] circle:nth-of-type(4) { --fx-y: -4px; }
+}

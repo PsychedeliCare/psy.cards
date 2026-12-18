@@ -4,6 +4,8 @@
  *
  * - personalises dose tiles and scales from the body profile;
  * - flips with a direction that follows the gesture (swipe or side tabs);
+ * - reads like a booklet wherever something swaps the card: a swipe past the
+ *   back brings the next substance (card-pager.ts);
  * - shows the body dock only while a card is on screen.
  *
  * The flip itself is CSS-only (radio inputs), so cards work without JS.
@@ -11,7 +13,8 @@
 
 import { getPageI18n, getUiString } from "../i18n/client";
 import { buildCardRoute, parseCardRoute, type DetailSlug } from "../lib/card-routes";
-import { renderEffectIllustrationSvg } from "../lib/effect-illustrations";
+import { swipeCommits, swipeDirection } from "../lib/card-paging";
+import { getEffectIllustrationKey, renderEffectIllustrationSvg } from "../lib/effect-illustrations";
 import {
   bacPerUnit,
   caffeineSingleDoseMg,
@@ -21,10 +24,21 @@ import {
   upperLimitMg,
 } from "../lib/personal-dose";
 import { getProfile, onProfileChange, type BodyProfile } from "./body-profile";
+import { feelDecks, initCardFeel } from "./card-feel";
+import {
+  canPageCard,
+  cardPageStep,
+  dragCard,
+  hapticTick,
+  initCardPager,
+  releaseCard,
+  syncCardPagerDecks,
+  turnCardPage,
+  warmCardNeighbours,
+} from "./card-pager";
 import { initEffectTimelines } from "./effect-timeline";
 
 const DECK = "[data-psy-deck]";
-const SWIPE_MIN_PX = 48;
 let initialised = false;
 
 function format(value: number, digits = 0): string {
@@ -161,7 +175,7 @@ function applyAll(profile = getProfile()): void {
   document.querySelectorAll<HTMLElement>(DECK).forEach((deck) => applyToDeck(deck, profile));
 }
 
-/* ---------- Flip direction & swipe ---------- */
+/* ---------- Flip direction, swipe & booklet paging ---------- */
 
 const angles = new WeakMap<HTMLElement, number>();
 const pendingDirection = new WeakMap<HTMLElement, number>();
@@ -190,35 +204,151 @@ function handleSideChange(event: Event): void {
   const angle = (angles.get(deck) ?? (radio.value === "back" ? 0 : -180)) + direction * 180;
   angles.set(deck, angle);
   deck.style.setProperty("--flip-angle", `${angle}deg`);
+  // The tabs and the turn button tick on phones; a swipe ticks where it lands.
+  if (event.isTrusted) hapticTick();
 }
 
-let swipe: { deck: HTMLElement; x: number; y: number; id: number; horizontal?: boolean } | null = null;
+type Swipe = {
+  deck: HTMLElement;
+  x: number;
+  y: number;
+  id: number;
+  /** Both sides show: there is nothing to flip, only substances to page. */
+  spread: boolean;
+  /** Something on this page swaps the card, so swipes read like a booklet. */
+  paged: boolean;
+  horizontal?: boolean;
+};
+
+let swipe: Swipe | null = null;
 
 function handlePointerDown(event: PointerEvent): void {
   if (event.pointerType === "mouse" || !event.isPrimary) return;
   const target = event.target instanceof Element ? event.target : null;
   const deck = target?.closest<HTMLElement>(DECK);
-  if (!deck || !target?.closest(".psy-card") || target.closest("[popover]") || isSpread(deck)) return;
-  swipe = { deck, x: event.clientX, y: event.clientY, id: event.pointerId };
+  if (!deck || !target?.closest(".psy-card") || target.closest("[popover]")) return;
+  const spread = isSpread(deck);
+  const paged = canPageCard(deck);
+  if (spread && !paged) return;
+  swipe = { deck, x: event.clientX, y: event.clientY, id: event.pointerId, spread, paged };
 }
 
 function handlePointerMove(event: PointerEvent): void {
-  if (!swipe || event.pointerId !== swipe.id || swipe.horizontal !== undefined) return;
-  const dx = Math.abs(event.clientX - swipe.x);
-  const dy = Math.abs(event.clientY - swipe.y);
-  if (dx < 10 && dy < 10) return;
-  swipe.horizontal = dx > dy * 1.4;
-  if (!swipe.horizontal) swipe = null;
+  if (!swipe || event.pointerId !== swipe.id) return;
+  const dx = event.clientX - swipe.x;
+  if (swipe.horizontal === undefined) {
+    const dy = Math.abs(event.clientY - swipe.y);
+    if (Math.abs(dx) < 10 && dy < 10) return;
+    swipe.horizontal = Math.abs(dx) > dy * 1.4;
+    if (!swipe.horizontal) {
+      swipe = null;
+      return;
+    }
+    // The swipe shows where the reader is heading: fetch that card now.
+    if (swipe.paged) warmCardNeighbours(swipe.deck, swipeDirection(dx));
+  }
+  if (swipe.paged) dragCard(swipe.deck, dx, swipe.spread);
 }
 
 function handlePointerUp(event: PointerEvent): void {
   if (!swipe || event.pointerId !== swipe.id) return;
-  const { deck, x, horizontal } = swipe;
+  const { deck, x, horizontal, spread, paged } = swipe;
   swipe = null;
   const dx = event.clientX - x;
-  if (!horizontal || Math.abs(dx) < SWIPE_MIN_PX) return;
+  const committed = Boolean(horizontal) && swipeCommits(dx);
+  const direction = swipeDirection(dx);
+  if (!paged) {
+    // A card on a page of its own only has its two sides: either way turns it.
+    if (!committed) return;
+    const back = deck.querySelector<HTMLInputElement>('.psy-deck__radio[value="back"]');
+    hapticTick();
+    setSide(deck, back?.checked ? "front" : "back", direction);
+    return;
+  }
+  // Booklet: forward from the front turns the card, from the back brings the
+  // next substance; the way back retraces the same pages.
+  const step = committed ? cardPageStep(deck, direction, spread) : undefined;
+  if (step?.kind === "page") {
+    turnCardPage(deck, direction, spread);
+    return;
+  }
+  releaseCard(deck);
+  if (step?.kind === "flip") {
+    hapticTick();
+    setSide(deck, step.side, direction);
+  }
+}
+
+function handlePointerCancel(): void {
+  if (swipe?.paged) releaseCard(swipe.deck);
+  swipe = null;
+}
+
+/* ---------- Long press on the brand mark: one full turn ---------- */
+
+const SPIN_HOLD_MS = 480;
+const SPIN_MS = 1150;
+const BRAND_MARK = ".psy-face .psy-foot__sources";
+
+let hold: { timer: number; x: number; y: number; id: number } | null = null;
+/** The mark whose long press spun the card: the click that ends it opens nothing. */
+let heldMark: HTMLElement | null = null;
+
+/** Turns the card once through 360° so its edge shows, then rests where it was. */
+function spinCard(deck: HTMLElement): boolean {
+  if (deck.dataset.spinning !== undefined || deck.dataset.stackDepth || isSpread(deck)) return false;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
   const back = deck.querySelector<HTMLInputElement>('.psy-deck__radio[value="back"]');
-  setSide(deck, back?.checked ? "front" : "back", dx < 0 ? -1 : 1);
+  const angle = (angles.get(deck) ?? (back?.checked ? 180 : 0)) + 360;
+  angles.set(deck, angle);
+  // Both sides stay visible for the turn (substance-card.css).
+  deck.dataset.spinning = "";
+  deck.style.setProperty("--flip-angle", `${angle}deg`);
+  hapticTick();
+  window.setTimeout(() => delete deck.dataset.spinning, SPIN_MS + 60);
+  return true;
+}
+
+function cancelHold(): void {
+  if (hold) window.clearTimeout(hold.timer);
+  hold = null;
+}
+
+function handleHoldStart(event: PointerEvent): void {
+  heldMark = null;
+  cancelHold();
+  if (!event.isPrimary || event.button !== 0) return;
+  const target = event.target instanceof Element ? event.target : null;
+  const mark = target?.closest<HTMLElement>(BRAND_MARK);
+  const deck = mark?.closest<HTMLElement>(DECK);
+  if (!mark || !deck) return;
+  hold = {
+    id: event.pointerId,
+    x: event.clientX,
+    y: event.clientY,
+    timer: window.setTimeout(() => {
+      hold = null;
+      if (mark.isConnected && spinCard(deck)) heldMark = mark;
+    }, SPIN_HOLD_MS),
+  };
+}
+
+function handleHoldMove(event: PointerEvent): void {
+  if (!hold || event.pointerId !== hold.id) return;
+  if (Math.hypot(event.clientX - hold.x, event.clientY - hold.y) > 8) cancelHold();
+}
+
+/** A short tap still opens the sources; only the click that ends a spin is dropped. */
+function handleHeldClick(event: MouseEvent): void {
+  const mark = heldMark;
+  heldMark = null;
+  if (!mark || !(event.target instanceof Element) || event.target.closest(BRAND_MARK) !== mark) return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+}
+
+function handleHeldContextMenu(event: MouseEvent): void {
+  if ((hold || heldMark) && event.target instanceof Element && event.target.closest(BRAND_MARK)) event.preventDefault();
 }
 
 /* ---------- Body dock visibility ---------- */
@@ -245,6 +375,8 @@ function syncDockVisibility(): void {
 
 function observeDecks(root: ParentNode): void {
   root.querySelectorAll<HTMLElement>(DECK).forEach((deck) => deckObserver?.observe(deck));
+  syncCardPagerDecks(root);
+  feelDecks(root);
 }
 
 /* ---------- Subjective effects catalog (lazy-fetched per locale) ---------- */
@@ -307,6 +439,8 @@ function buildEffectCardElement(params: {
   const readOnPw = getUiString("effects.readOnPw", "Read on PsychonautWiki");
   const brand = getUiString("card.brand", "psy.cards");
   const svgMarkup = renderEffectIllustrationSvg(effectId, category);
+  // The illustration's idle motion is keyed on this in substance-card.css.
+  const fxKey = getEffectIllustrationKey(effectId, category);
 
   const popover = document.createElement("div");
   popover.className = "psy-popover psy-popover--effect";
@@ -329,7 +463,7 @@ function buildEffectCardElement(params: {
       </button>
     </header>
     <div class="psy-popover__body">
-      <figure class="psy-fx-art" aria-hidden="true">
+      <figure class="psy-fx-art" data-fx="${escapeHtml(fxKey)}" aria-hidden="true">
         ${svgMarkup}
       </figure>
       <section class="psy-popover__tile psy-fx-desc" data-fx-desc>
@@ -991,8 +1125,12 @@ export function initSubstanceCards(): void {
   if (initialised) return;
   initialised = true;
 
+  // Before the popover triggers: the click that ends a long press opens nothing.
+  document.addEventListener("click", handleHeldClick, true);
   initPopoverTransitions();
   initEffectTimelines();
+  initCardPager();
+  initCardFeel();
 
   deckObserver = new IntersectionObserver((entries) => {
     for (const entry of entries) {
@@ -1028,5 +1166,11 @@ export function initSubstanceCards(): void {
   document.addEventListener("pointerdown", handlePointerDown, { passive: true });
   document.addEventListener("pointermove", handlePointerMove, { passive: true });
   document.addEventListener("pointerup", handlePointerUp);
-  document.addEventListener("pointercancel", () => { swipe = null; });
+  document.addEventListener("pointercancel", handlePointerCancel);
+
+  document.addEventListener("pointerdown", handleHoldStart, { passive: true });
+  document.addEventListener("pointermove", handleHoldMove, { passive: true });
+  document.addEventListener("pointerup", cancelHold);
+  document.addEventListener("pointercancel", cancelHold);
+  document.addEventListener("contextmenu", handleHeldContextMenu);
 }
