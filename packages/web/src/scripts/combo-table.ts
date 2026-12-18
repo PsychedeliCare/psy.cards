@@ -102,7 +102,15 @@ function initComboTable(wrap: HTMLElement): void {
   initComboTooltips(wrap);
   initCardPulls(wrap);
 
-  const categoryNav = wrap.nextElementSibling;
+  const stage = wrap.closest<HTMLElement>(".table-stage");
+  const syncHeaderHeight = () => {
+    stage?.style.setProperty("--table-header-h", `${stickyHead.offsetHeight}px`);
+  };
+  syncHeaderHeight();
+
+  const categoryNav =
+    wrap.closest(".combo-table-block")?.querySelector<HTMLElement>(".category-nav") ??
+    wrap.nextElementSibling;
   const categoryControls =
     categoryNav instanceof HTMLElement
       ? elements<HTMLElement>(categoryNav, "[data-category]")
@@ -504,7 +512,10 @@ function initComboTable(wrap: HTMLElement): void {
     });
   }
 
-  const resizeObserver = new ResizeObserver(() => scheduleScrollSync(bodyScroll));
+  const resizeObserver = new ResizeObserver(() => {
+    syncHeaderHeight();
+    scheduleScrollSync(bodyScroll);
+  });
   resizeObserver.observe(wrap);
   window.addEventListener("resize", () => scheduleScrollSync(bodyScroll), { passive: true });
 

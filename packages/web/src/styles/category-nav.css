@@ -1,0 +1,374 @@
+.category-nav {
+  position: sticky;
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  z-index: 30;
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+  padding-inline: 10px;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.catnav-bar {
+  pointer-events: auto;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 5px 7px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--color-ink-2) 84%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  backdrop-filter: blur(18px) saturate(1.3);
+  border: 1px solid color-mix(in oklab, var(--color-fg) 12%, transparent);
+  box-shadow:
+    0 12px 32px -12px rgb(0 0 0 / 0.58),
+    0 0 0 1px rgb(0 0 0 / 0.16);
+}
+
+html[data-color-scheme="light"] .catnav-bar {
+  background: color-mix(in oklab, var(--color-ink-2) 88%, transparent);
+  box-shadow:
+    0 10px 28px -12px rgb(0 0 0 / 0.16),
+    0 0 0 1px rgb(23 24 19 / 0.06);
+}
+
+.catnav-controls {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.catnav-settings-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--color-fg) 7%, transparent);
+  color: var(--color-fg);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease;
+}
+
+.catnav-settings-btn:hover,
+.catnav-settings-btn:focus-visible {
+  background: color-mix(in oklab, var(--color-fg) 12%, transparent);
+}
+
+.catnav-settings-btn[aria-expanded="true"] {
+  background: color-mix(in oklab, var(--color-fg) 15%, transparent);
+  border-color: color-mix(in oklab, var(--color-fg) 22%, transparent);
+}
+
+.catnav-settings-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.catnav-segmented {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--color-fg) 7%, transparent);
+}
+
+.catnav-segmented .seg-btn {
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  min-height: 26px;
+  padding: 0 10px;
+  background: transparent;
+  color: var(--color-fg-mute);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease;
+}
+
+.catnav-segmented .seg-btn:hover,
+.catnav-segmented .seg-btn:focus-visible {
+  color: var(--color-fg);
+}
+
+.catnav-segmented .seg-btn.is-active {
+  background: var(--color-fg);
+  color: var(--color-ink);
+}
+
+.catnav-sep {
+  flex: 0 0 auto;
+  width: 1px;
+  height: 20px;
+  background: color-mix(in oklab, var(--color-fg) 14%, transparent);
+}
+
+.catnav-categories {
+  flex: 0 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.catnav-categories::-webkit-scrollbar {
+  display: none;
+}
+
+.catnav-item {
+  flex: 0 0 auto;
+  display: inline-flex;
+}
+
+.catnav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 0 10px;
+  border: 1px solid color-mix(in oklab, var(--hue, var(--color-fg)) 28%, transparent);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--hue, var(--color-fg)) 11%, transparent);
+  color: var(--color-fg);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease,
+    opacity 140ms ease;
+}
+
+.catnav-pill:hover,
+.catnav-pill:focus-visible {
+  background: color-mix(in oklab, var(--hue, var(--color-fg)) 19%, transparent);
+  border-color: color-mix(in oklab, var(--hue, var(--color-fg)) 46%, transparent);
+}
+
+.catnav-pill:focus-visible,
+.catnav-settings-btn:focus-visible,
+.catnav-segmented .seg-btn:focus-visible {
+  outline: 2px solid var(--color-fg);
+  outline-offset: 1px;
+}
+
+.catnav-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--hue, var(--color-fg));
+  border: 1.5px solid var(--hue, var(--color-fg));
+  box-sizing: border-box;
+  transition: background-color 140ms ease;
+}
+
+.catnav-pill[aria-pressed="false"] {
+  background: transparent;
+  border-color: color-mix(in oklab, var(--color-fg) 14%, transparent);
+  color: var(--color-fg-mute);
+  opacity: 0.72;
+}
+
+.catnav-pill[aria-pressed="false"] .catnav-dot {
+  background: transparent;
+}
+
+.catnav-pill[aria-pressed="false"] .catnav-label {
+  text-decoration: line-through;
+}
+
+.catnav-pill[aria-pressed="false"]:hover,
+.catnav-pill[aria-pressed="false"]:focus-visible {
+  opacity: 1;
+  border-color: color-mix(in oklab, var(--hue, var(--color-fg)) 36%, transparent);
+}
+
+.catnav-popover {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  min-width: 220px;
+  max-width: calc(100vw - 24px);
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: color-mix(in oklab, var(--color-ink-2) 94%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  backdrop-filter: blur(18px) saturate(1.3);
+  border: 1px solid color-mix(in oklab, var(--color-fg) 14%, transparent);
+  box-shadow: 0 16px 36px -12px rgb(0 0 0 / 0.65);
+}
+
+html[data-color-scheme="light"] .catnav-popover {
+  box-shadow: 0 14px 32px -12px rgb(0 0 0 / 0.18);
+}
+
+.catnav-popover[hidden] {
+  display: none;
+}
+
+.catnav-popover__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.catnav-popover__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-fg);
+}
+
+.catnav-popover__label {
+  line-height: 1.2;
+}
+
+.catnav-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 26px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--color-fg) 8%, transparent);
+  color: var(--color-fg);
+  cursor: pointer;
+  flex-shrink: 0;
+  touch-action: manipulation;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.catnav-toggle:hover {
+  background: color-mix(in oklab, var(--color-fg) 14%, transparent);
+}
+
+.catnav-toggle input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  width: 0;
+  height: 0;
+}
+
+.catnav-toggle .eye-icon {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+.catnav-toggle .eye-off,
+.catnav-toggle:has(input:not(:checked)) .eye-on {
+  display: none;
+}
+
+.catnav-toggle:has(input:not(:checked)) .eye-off {
+  display: inline-block;
+}
+
+.catnav-toggle:has(input:not(:checked)) {
+  color: var(--color-fg-mute);
+}
+
+.catnav-toggle input:focus-visible ~ .eye-icon {
+  outline: 2px solid var(--color-fg);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+@media (max-width: 640px) {
+  .category-nav {
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    padding-inline: 8px;
+  }
+
+  .catnav-bar {
+    gap: 5px;
+    padding: 4px 6px;
+  }
+
+  .catnav-controls {
+    gap: 4px;
+  }
+
+  .catnav-settings-btn {
+    width: 30px;
+    height: 30px;
+    min-height: 30px;
+    padding: 0;
+  }
+
+  .catnav-settings-label {
+    display: none;
+  }
+
+  .catnav-segmented .seg-btn {
+    min-height: 26px;
+    padding: 0 8px;
+    font-size: 11px;
+  }
+
+  .catnav-pill {
+    min-height: 28px;
+    padding: 0 9px;
+    font-size: 11px;
+    gap: 5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .catnav-pill,
+  .catnav-settings-btn,
+  .catnav-segmented .seg-btn,
+  .catnav-dot,
+  .catnav-toggle {
+    transition: none;
+  }
+}

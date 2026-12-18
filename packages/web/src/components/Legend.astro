@@ -1,4 +1,5 @@
 ---
+import "../styles/legend-rail.css";
 import Icon from "./Icon.astro";
 import { Icon as PhIcon } from "@twodft/astro-icon/components";
 import { getLegendDefinitions } from "../data/definitions";
@@ -13,94 +14,59 @@ interface Props {
 const { locale = "en" } = Astro.props;
 const ui = getUiMessages(locale);
 const legendDefinitions = getLegendDefinitions(locale);
+const unreviewedLabel = t(locale, ui, "review.legendLabel");
+const unreviewedDefinition = t(locale, ui, "review.legendDefinition");
 ---
 
-<aside class="legend" aria-label={t(locale, ui, "legend.ariaLabel")}>
-  <ul>
+<aside class="legend" aria-label={t(locale, ui, "legend.ariaLabel")} data-legend-rail>
+  <ul class="legend__rail">
     {
       legendDefinitions.map((def) => (
         <li class={`status-${def.statusKey}`}>
-          <Icon name={def.icon} size="2.35em" class="legend__icon" />
-          <span class="body">
-            <span class="label">{def.label}</span>
-            <span class="definition">{def.definition}</span>
-          </span>
+          <button
+            type="button"
+            class="legend__trigger"
+            data-legend-tooltip
+            data-legend-title={def.label}
+            data-legend-description={def.definition}
+            data-legend-status={def.statusKey}
+            aria-label={def.label}
+            aria-expanded="false"
+            title={`${def.label} — ${def.definition}`}
+          >
+            <Icon name={def.icon} size="1.55em" class="legend__icon" />
+            <span class="sr-only">
+              {def.label}: {def.definition}
+            </span>
+          </button>
         </li>
       ))
     }
     <li class="legend__item--unreviewed" data-unreviewed="true">
-      <span class="legend__swatch-unreviewed" aria-hidden="true">
-        <PhIcon name="ph:flask-fill" class="legend__swatch-icon" />
-      </span>
-      <span class="body">
-        <span class="label">{t(locale, ui, "review.legendLabel")}</span>
-        <span class="definition">{t(locale, ui, "review.legendDefinition")}</span>
-      </span>
+      <button
+        type="button"
+        class="legend__trigger"
+        data-legend-tooltip
+        data-legend-title={unreviewedLabel}
+        data-legend-description={unreviewedDefinition}
+        data-legend-unreviewed="true"
+        aria-label={unreviewedLabel}
+        aria-expanded="false"
+        title={`${unreviewedLabel} — ${unreviewedDefinition}`}
+      >
+        <span class="legend__swatch-unreviewed" aria-hidden="true">
+          <PhIcon name="ph:flask-fill" class="legend__swatch-icon" />
+        </span>
+        <span class="sr-only">
+          {unreviewedLabel}: {unreviewedDefinition}
+        </span>
+      </button>
     </li>
   </ul>
 </aside>
 
-<style>
-  .legend {
-    width: 100%;
-    padding: 18px 16px 6px;
-  }
+<script>
+  import { initLegendTooltips } from "../scripts/legend-tooltips";
 
-  .legend ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 10px 18px;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  }
-
-  .legend li {
-    display: flex;
-    gap: 10px;
-    align-items: flex-start;
-    font-size: 12px;
-    line-height: 1.45;
-    color: var(--color-fg);
-  }
-
-  .legend__swatch-unreviewed {
-    flex: 0 0 auto;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 28px;
-    height: 28px;
-    box-sizing: border-box;
-    border: 2px dashed var(--unreviewed-badge-border);
-    border-radius: 4px;
-    color: var(--unreviewed-badge-fg);
-    background-color: var(--unreviewed-badge-bg);
-    background-image: repeating-linear-gradient(
-      -45deg,
-      transparent 0 4px,
-      color-mix(in oklab, var(--unreviewed-badge-fg) 12%, transparent) 4px 5px
-    );
-  }
-
-  .legend__swatch-icon {
-    width: 15px;
-    height: 15px;
-  }
-
-  .body {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .label {
-    font-weight: 600;
-    color: var(--color-fg);
-  }
-
-  .definition {
-    color: var(--color-fg-mute);
-    font-size: 11.5px;
-  }
-</style>
+  initLegendTooltips();
+</script>

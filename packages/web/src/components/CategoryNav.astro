@@ -1,4 +1,5 @@
 ---
+import "../styles/category-nav.css";
 import { getGroupLabels, type GroupName } from "../data/config";
 import type { Locale } from "../i18n/locales";
 import { getUiMessages } from "../i18n/load-locale";
@@ -32,48 +33,84 @@ const eyeOffPath =
 ---
 
 <nav class="category-nav" aria-label={t(locale, ui, "categoryNav.ariaLabel")}>
-  <div class="category-strip">
-    <div class="category-card category-settings" data-settings>
-      <div class="category-header">
+  <div class="catnav-bar" data-catnav-bar>
+    <div class="catnav-controls">
+      <button
+        type="button"
+        class="catnav-settings-btn"
+        data-settings-toggle
+        aria-expanded="false"
+        aria-controls="category-settings-panel"
+        aria-haspopup="true"
+        aria-label={t(locale, ui, "categoryNav.settings")}
+        title={t(locale, ui, "categoryNav.settings")}
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <line x1="4" y1="6" x2="20" y2="6"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="18" x2="20" y2="18"></line>
+          <circle cx="8" cy="6" r="2" fill="currentColor" stroke="none"></circle>
+          <circle cx="16" cy="12" r="2" fill="currentColor" stroke="none"></circle>
+          <circle cx="10" cy="18" r="2" fill="currentColor" stroke="none"></circle>
+        </svg>
+        <span class="catnav-settings-label">{t(locale, ui, "categoryNav.settings")}</span>
+      </button>
+
+      <div class="catnav-segmented" role="group" aria-label={t(locale, ui, "categoryNav.view")}>
         <button
           type="button"
-          class="settings-collapse"
-          data-settings-collapse
-          aria-expanded="true"
-          aria-controls="category-settings-panel"
+          class:list={["seg-btn", isCommonInitial && "is-active"]}
+          data-view="common"
+          aria-pressed={isCommonInitial ? "true" : "false"}
         >
-          <span class="category-heading">{t(locale, ui, "categoryNav.settings")}</span>
-          <svg class="chevron-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M7 9.5l5 5 5-5"></path>
-          </svg>
+          {t(locale, ui, "categoryNav.mostCommon")}
+        </button>
+        <button
+          type="button"
+          class:list={["seg-btn", !isCommonInitial && "is-active"]}
+          data-view="full"
+          aria-pressed={isCommonInitial ? "false" : "true"}
+        >
+          {t(locale, ui, "categoryNav.all")}
         </button>
       </div>
-      <ul class="settings-list" id="category-settings-panel">
-        <li class="settings-row">
-          <span class="settings-label">{t(locale, ui, "categoryNav.view")}</span>
-          <div class="settings-segmented" role="group" aria-label={t(locale, ui, "categoryNav.view")}>
+    </div>
+
+    <span class="catnav-sep" aria-hidden="true"></span>
+
+    <div class="catnav-categories">
+      {
+        categorySummaries.map((category) => (
+          <span class={`catnav-item group-${category.group}`} data-category={category.group}>
             <button
               type="button"
-              class:list={["seg-btn", isCommonInitial && "is-active"]}
-              data-view="common"
-              aria-pressed={isCommonInitial ? "true" : "false"}
+              class="catnav-pill"
+              data-category-toggle={category.group}
+              aria-pressed="true"
+              title={`${groupLabels[category.group]} — ${category.text}`}
+              aria-label={tFormat(locale, ui, "categoryNav.toggleGroup", {
+                group: groupLabels[category.group],
+              })}
             >
-              {t(locale, ui, "categoryNav.mostCommon")}
+              <span class="catnav-dot" aria-hidden="true"></span>
+              <span class="catnav-label">{groupLabels[category.group]}</span>
             </button>
-            <button
-              type="button"
-              class:list={["seg-btn", !isCommonInitial && "is-active"]}
-              data-view="full"
-              aria-pressed={isCommonInitial ? "false" : "true"}
-            >
-              {t(locale, ui, "categoryNav.all")}
-            </button>
-          </div>
-        </li>
-        <li class="settings-row">
-          <span class="settings-label">{t(locale, ui, "categoryNav.medication")}</span>
-          <label class="settings-toggle" title={t(locale, ui, "categoryNav.medicationTitle")}>
-            <input type="checkbox" data-medication-toggle checked aria-label={t(locale, ui, "categoryNav.medicationAriaLabel")} />
+          </span>
+        ))
+      }
+    </div>
+
+    <div class="catnav-popover" id="category-settings-panel" hidden>
+      <ul class="catnav-popover__list">
+        <li class="catnav-popover__row">
+          <span class="catnav-popover__label">{t(locale, ui, "categoryNav.medication")}</span>
+          <label class="catnav-toggle" title={t(locale, ui, "categoryNav.medicationTitle")}>
+            <input
+              type="checkbox"
+              data-medication-toggle
+              checked
+              aria-label={t(locale, ui, "categoryNav.medicationAriaLabel")}
+            />
             <svg class="eye-icon eye-on" viewBox="0 0 24 24" aria-hidden="true">
               <path d={eyeOnPath}></path>
             </svg>
@@ -82,10 +119,15 @@ const eyeOffPath =
             </svg>
           </label>
         </li>
-        <li class="settings-row">
-          <span class="settings-label">{t(locale, ui, "categoryNav.unreviewed")}</span>
-          <label class="settings-toggle" title={t(locale, ui, "categoryNav.unreviewedTitle")}>
-            <input type="checkbox" data-unreviewed-toggle checked aria-label={t(locale, ui, "categoryNav.unreviewedAriaLabel")} />
+        <li class="catnav-popover__row">
+          <span class="catnav-popover__label">{t(locale, ui, "categoryNav.unreviewed")}</span>
+          <label class="catnav-toggle" title={t(locale, ui, "categoryNav.unreviewedTitle")}>
+            <input
+              type="checkbox"
+              data-unreviewed-toggle
+              checked
+              aria-label={t(locale, ui, "categoryNav.unreviewedAriaLabel")}
+            />
             <svg class="eye-icon eye-on" viewBox="0 0 24 24" aria-hidden="true">
               <path d={eyeOnPath}></path>
             </svg>
@@ -94,10 +136,14 @@ const eyeOffPath =
             </svg>
           </label>
         </li>
-        <li class="settings-row">
-          <span class="settings-label">{t(locale, ui, "categoryNav.highlightOnHover")}</span>
-          <label class="settings-toggle" title={t(locale, ui, "categoryNav.highlightTitle")}>
-            <input type="checkbox" data-highlight-toggle aria-label={t(locale, ui, "categoryNav.highlightOnHover")} />
+        <li class="catnav-popover__row">
+          <span class="catnav-popover__label">{t(locale, ui, "categoryNav.highlightOnHover")}</span>
+          <label class="catnav-toggle" title={t(locale, ui, "categoryNav.highlightTitle")}>
+            <input
+              type="checkbox"
+              data-highlight-toggle
+              aria-label={t(locale, ui, "categoryNav.highlightOnHover")}
+            />
             <svg class="eye-icon eye-on" viewBox="0 0 24 24" aria-hidden="true">
               <path d={eyeOnPath}></path>
             </svg>
@@ -108,448 +154,54 @@ const eyeOffPath =
         </li>
       </ul>
     </div>
-    {
-      categorySummaries.map((category) => (
-        <div class={`category-card group-${category.group} category-surface`} data-category={category.group}>
-          <div class="category-header">
-            <span class="category-heading">{groupLabels[category.group]}</span>
-            <button
-              type="button"
-              class="category-toggle"
-              data-category-toggle={category.group}
-              aria-pressed="true"
-              title={tFormat(locale, ui, "categoryNav.toggleGroup", { group: groupLabels[category.group] })}
-              aria-label={tFormat(locale, ui, "categoryNav.showGroup", { group: groupLabels[category.group] })}
-            >
-              <svg class="eye-icon eye-on" viewBox="0 0 24 24" aria-hidden="true">
-                <path d={eyeOnPath}></path>
-              </svg>
-              <svg class="eye-icon eye-off" viewBox="0 0 24 24" aria-hidden="true">
-                <path d={eyeOffPath}></path>
-              </svg>
-            </button>
-          </div>
-          <p>{category.text}</p>
-        </div>
-      ))
-    }
   </div>
 </nav>
 
-<style>
-  .category-nav {
-    position: fixed;
-    inset-inline: 0;
-    bottom: 0;
-    z-index: 30;
-    margin: 0;
-    padding: 0;
-    padding-bottom: env(safe-area-inset-bottom, 0);
-    user-select: none;
-    -webkit-user-select: none;
-    box-shadow:
-      0 -4px 16px rgba(0, 0, 0, 0.2),
-      0 -14px 32px rgba(0, 0, 0, 0.32);
-  }
-
-  .category-nav.is-docked {
-    position: absolute;
-  }
-
-  .category-strip {
-    display: grid;
-    grid-template-columns: repeat(8, minmax(0, 1fr));
-    gap: 0;
-    width: min(100%, 1600px);
-    margin: 0 auto;
-    overflow: hidden;
-  }
-
-  .category-card {
-    border: 0;
-    border-radius: 0;
-    min-height: 132px;
-    padding: clamp(10px, 1.2vw, 16px) clamp(8px, 1vw, 14px);
-    color: #fff;
-    cursor: pointer;
-    font: inherit;
-    text-align: left;
-    background-image: none;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55), 0 0 8px rgba(0, 0, 0, 0.35);
-    transition:
-      filter 350ms ease,
-      opacity 350ms ease,
-      transform 120ms ease;
-  }
-
-  .category-card:hover,
-  .category-card:focus-within {
-    filter: brightness(1.05) saturate(1.05);
-    transition-duration: 0ms;
-  }
-
-  .category-card:active {
-    transform: translateY(1px);
-  }
-
-  .category-card:has(.category-toggle[aria-pressed="false"]) {
-    filter: saturate(0.85) brightness(0.92);
-    opacity: 0.9;
-  }
-
-  .category-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-    min-height: 18px;
-    margin-bottom: 8px;
-  }
-
-  .category-toggle,
-  .settings-toggle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    flex-shrink: 0;
-    color: #fff;
-    touch-action: manipulation;
-  }
-
-  .category-toggle {
-    margin: -6px;
-    padding: 6px;
-    border: 0;
-    background: transparent;
-    font: inherit;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  .settings-toggle input {
-    position: absolute;
-    opacity: 0;
-    pointer-events: none;
-    width: 0;
-    height: 0;
-  }
-
-  .eye-icon {
-    width: 18px;
-    height: 18px;
-    fill: currentColor;
-    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
-    flex-shrink: 0;
-  }
-
-  .category-toggle .eye-off,
-  .settings-toggle .eye-off {
-    display: none;
-  }
-
-  .category-toggle[aria-pressed="false"] .eye-on,
-  .settings-toggle:has(input:not(:checked)) .eye-on {
-    display: none;
-  }
-
-  .category-toggle[aria-pressed="false"] .eye-off,
-  .settings-toggle:has(input:not(:checked)) .eye-off {
-    display: inline-block;
-  }
-
-  .category-toggle:focus-visible {
-    outline: 2px solid #fff;
-    outline-offset: 0;
-    border-radius: 2px;
-  }
-
-  .settings-toggle input:focus-visible ~ .eye-icon {
-    outline: 2px solid #fff;
-    outline-offset: 2px;
-    border-radius: 2px;
-  }
-
-  .settings-toggle {
-    color: var(--color-fg);
-  }
-
-  .settings-toggle .eye-icon {
-    filter: none;
-  }
-
-  .category-heading {
-    display: inline;
-    margin: 0;
-    color: #fff;
-    font-size: clamp(13px, 0.95vw, 16px);
-    font-weight: 800;
-    line-height: 1.05;
-  }
-
-  .category-card p {
-    margin: 0;
-    color: #fff;
-    font-size: clamp(10px, 0.72vw, 12px);
-    line-height: 1.22;
-  }
-
-  .category-settings {
-    background-color: color-mix(in oklab, var(--color-ink-2), transparent 28%);
-    background-image: none;
-    backdrop-filter: blur(16px) saturate(1.1);
-    -webkit-backdrop-filter: blur(16px) saturate(1.1);
-    cursor: default;
-    color: var(--color-fg);
-    text-shadow: none;
-  }
-
-  .category-card.category-surface {
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    background-color: color-mix(in oklab, var(--hue, var(--color-unknown)), transparent 35%);
-    background-image: linear-gradient(
-      180deg,
-      color-mix(in oklab, color-mix(in oklab, var(--hue, var(--color-unknown)), white 4%), transparent 35%) 0%,
-      color-mix(in oklab, var(--hue, var(--color-unknown)), transparent 35%) 60%,
-      color-mix(in oklab, color-mix(in oklab, var(--hue, var(--color-unknown)), black 10%), transparent 35%) 100%
-    );
-  }
-
-  .category-settings:hover {
-    filter: none;
-  }
-
-  .category-settings:active {
-    transform: none;
-  }
-
-  .category-settings .category-heading {
-    color: var(--color-fg);
-  }
-
-  .settings-collapse {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-    width: 100%;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: inherit;
-    font: inherit;
-    text-align: left;
-    cursor: pointer;
-  }
-
-  .settings-collapse:focus-visible {
-    outline: 2px solid var(--color-fg);
-    outline-offset: 2px;
-    border-radius: 2px;
-  }
-
-  .chevron-icon {
-    width: 18px;
-    height: 18px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2.25;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    flex-shrink: 0;
-    transition: transform 200ms ease;
-  }
-
-  .category-nav.is-collapsed .chevron-icon {
-    transform: rotate(-180deg);
-  }
-
-  .category-nav.is-collapsed .settings-list {
-    display: none;
-  }
-
-  .category-nav.is-collapsed .category-surface p {
-    display: none;
-  }
-
-  .category-nav.is-collapsed .category-card {
-    min-height: auto;
-    display: flex;
-    align-items: center;
-  }
-
-  .category-nav.is-collapsed .category-header {
-    width: 100%;
-    margin-bottom: 0;
-  }
-
-  .settings-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-  }
-
-  .settings-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    font-size: clamp(10px, 0.72vw, 12px);
-    color: var(--color-fg);
-  }
-
-  .settings-label {
-    line-height: 1.2;
-  }
-
-  .settings-segmented {
-    display: inline-flex;
-    background: rgba(255, 255, 255, 0.06);
-    border-radius: 3px;
-    padding: 2px;
-    gap: 2px;
-  }
-
-  .seg-btn {
-    appearance: none;
-    border: 0;
-    background: transparent;
-    color: var(--color-fg-mute);
-    font: inherit;
-    font-size: 10px;
-    font-weight: 600;
-    padding: 3px 7px;
-    cursor: pointer;
-    border-radius: 2px;
-    transition:
-      background 120ms ease,
-      color 120ms ease;
-  }
-
-  .seg-btn:hover {
-    color: var(--color-fg);
-  }
-
-  .seg-btn.is-active {
-    background: rgba(255, 255, 255, 0.14);
-    color: var(--color-fg);
-  }
-
-  @media (max-width: 1200px) and (min-width: 641px) {
-    .category-strip {
-      display: flex;
-      gap: 0;
-      overflow-x: auto;
-      overscroll-behavior-x: contain;
-      -webkit-overflow-scrolling: touch;
-      scroll-snap-type: x mandatory;
-    }
-
-    .category-card {
-      flex: 0 0 30%;
-      scroll-snap-align: start;
-    }
-  }
-
-  @media (max-width: 640px) {
-    .category-strip {
-      display: flex;
-      gap: 0;
-      padding: 0;
-      overflow-x: auto;
-      overscroll-behavior-x: contain;
-      scroll-snap-type: x mandatory;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .category-card {
-      flex: 0 0 90%;
-      min-height: 146px;
-      padding: 14px 12px;
-      scroll-snap-align: start;
-    }
-
-    .category-header {
-      min-height: 22px;
-    }
-
-    .category-heading {
-      font-size: 15px;
-    }
-
-    .eye-icon,
-    .chevron-icon {
-      width: 22px;
-      height: 22px;
-    }
-
-    .category-card p {
-      font-size: 12px;
-    }
-
-    .settings-row {
-      font-size: 13px;
-    }
-
-    .seg-btn {
-      font-size: 12px;
-      padding: 4px 8px;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .category-card {
-      transition: none !important;
-    }
-
-    .chevron-icon {
-      transition: none;
-    }
-  }
-</style>
-
 <script>
-  const nav = document.querySelector(".category-nav");
-  const block = nav?.closest(".combo-table-block");
-  const collapseBtn = nav?.querySelector("[data-settings-collapse]");
+  const nav = document.querySelector<HTMLElement>(".category-nav");
+  const block = nav?.closest<HTMLElement>(".combo-table-block");
+  const bar = nav?.querySelector<HTMLElement>("[data-catnav-bar]");
+  const toggleBtn = nav?.querySelector<HTMLButtonElement>("[data-settings-toggle]");
+  const popover = nav?.querySelector<HTMLElement>("#category-settings-panel");
 
   const syncNavHeight = () => {
-    if (!(block instanceof HTMLElement) || !(nav instanceof HTMLElement)) return;
-    block.style.setProperty("--category-nav-height", `${nav.offsetHeight}px`);
+    if (!block || !bar) return;
+    block.style.setProperty("--category-nav-height", `${bar.offsetHeight + 18}px`);
   };
 
-  const syncDock = () => {
-    if (!(block instanceof HTMLElement) || !(nav instanceof HTMLElement)) return;
-    const blockBottom = block.getBoundingClientRect().bottom;
-    nav.classList.toggle("is-docked", blockBottom <= window.innerHeight);
-  };
-
-  if (nav instanceof HTMLElement && block instanceof HTMLElement) {
+  if (bar && block) {
     syncNavHeight();
-    syncDock();
-
-    const resizeObserver = new ResizeObserver(() => {
-      syncNavHeight();
-      syncDock();
-    });
-    resizeObserver.observe(nav);
-
-    window.addEventListener("scroll", syncDock, { passive: true });
-    window.addEventListener("resize", () => {
-      syncNavHeight();
-      syncDock();
-    }, { passive: true });
+    new ResizeObserver(syncNavHeight).observe(bar);
+    window.addEventListener("resize", syncNavHeight, { passive: true });
   }
 
-  collapseBtn?.addEventListener("click", () => {
-    nav?.classList.toggle("is-collapsed");
-    const collapsed = nav?.classList.contains("is-collapsed") ?? false;
-    collapseBtn.setAttribute("aria-expanded", collapsed ? "false" : "true");
-    syncNavHeight();
-    syncDock();
+  const setOpen = (open: boolean) => {
+    if (!toggleBtn || !popover) return;
+    popover.hidden = !open;
+    toggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  };
+
+  toggleBtn?.addEventListener("click", () => {
+    if (!popover) return;
+    setOpen(popover.hidden);
+  });
+
+  document.addEventListener("pointerdown", (event) => {
+    if (!popover || popover.hidden) return;
+    const target = event.target;
+    if (
+      target instanceof Node &&
+      (popover.contains(target) || toggleBtn?.contains(target))
+    ) {
+      return;
+    }
+    setOpen(false);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && popover && !popover.hidden) {
+      setOpen(false);
+      toggleBtn?.focus();
+    }
   });
 </script>

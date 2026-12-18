@@ -386,7 +386,7 @@ html[data-color-scheme="light"] .pwa-banner__action:hover {
   font-size: 13px;
   line-height: 1.45;
   color: var(--color-fg);
-  background: color-mix(in oklab, var(--color-bg), white 6%);
+  background: var(--color-ink-2);
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 12px;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
@@ -621,6 +621,10 @@ html[data-color-scheme="light"] .toast {
   transform: translate3d(-50%, -3px, 0);
 }
 
+.combo-tooltip[data-placement="left"] {
+  transform: translate3d(calc(-100% + 3px), 0, 0);
+}
+
 .combo-tooltip[data-open="true"][data-positioned="true"] {
   opacity: 1;
   visibility: visible;
@@ -629,6 +633,10 @@ html[data-color-scheme="light"] .toast {
 
 .combo-tooltip[data-open="true"][data-positioned="true"][data-placement="bottom"] {
   transform: translate3d(-50%, 0, 0);
+}
+
+.combo-tooltip[data-open="true"][data-positioned="true"][data-placement="left"] {
+  transform: translate3d(-100%, 0, 0);
 }
 
 .combo-tooltip::after {
@@ -653,6 +661,16 @@ html[data-color-scheme="light"] .toast {
   transform: translate(-50%, 4px) rotate(45deg);
 }
 
+.combo-tooltip[data-placement="left"]::after {
+  left: 100%;
+  top: var(--tooltip-arrow-y, 50%);
+  bottom: auto;
+  border: 0;
+  border-top: 1px solid color-mix(in oklab, var(--tooltip-accent), transparent 28%);
+  border-right: 1px solid color-mix(in oklab, var(--tooltip-accent), transparent 28%);
+  transform: translate(-4px, -50%) rotate(45deg);
+}
+
 .combo-tooltip__title {
   color: var(--color-fg);
   font-size: 12px;
@@ -671,6 +689,16 @@ html[data-color-scheme="light"] .toast {
   text-shadow: none;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 4;
+}
+
+.combo-tooltip--legend {
+  max-width: min(280px, calc(100vw - 64px));
+}
+
+.combo-tooltip--legend .combo-tooltip__note {
+  display: block;
+  overflow: visible;
+  -webkit-line-clamp: unset;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -805,6 +833,7 @@ html[data-color-scheme="light"] .toast {
 }
 
 .combo-tooltip[data-unreviewed="true"] {
+  --tooltip-accent: var(--unreviewed-badge-border);
   border-style: dashed;
   border-color: var(--unreviewed-badge-border);
 }

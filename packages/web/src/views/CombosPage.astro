@@ -1,7 +1,6 @@
 ---
 import Layout from "../components/Layout.astro";
 import ComboTable from "../components/ComboTable.astro";
-import Legend from "../components/Legend.astro";
 import Footer from "../components/Footer.astro";
 import Disclaimer from "../components/Disclaimer.astro";
 import Acknowledgements from "../components/Acknowledgements.astro";
@@ -26,8 +25,6 @@ const comboRoute = localePath(locale, "/combos");
 >
   <main class="page">
     <ComboTable locale={locale} comboRoute={comboRoute} />
-
-    <Legend locale={locale} />
 
     <Disclaimer locale={locale} />
 

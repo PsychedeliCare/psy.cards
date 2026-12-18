@@ -1,0 +1,173 @@
+.legend {
+  --legend-rail-h: 316px;
+  flex: 0 0 auto;
+  align-self: stretch;
+  width: 48px;
+  box-sizing: border-box;
+  padding-top: var(--table-header-h, 62px);
+  background-color: var(--color-ink);
+  border-left: 1px solid color-mix(in oklab, var(--color-fg) 10%, transparent);
+  position: relative;
+  z-index: 6;
+}
+
+.legend__rail {
+  position: sticky;
+  top: max(
+    calc(var(--site-header-h, 0px) + var(--table-header-h, 62px) + 8px),
+    calc(
+      var(--site-header-h, 0px) + var(--table-header-h, 62px) +
+        (
+          100dvh - var(--site-header-h, 0px) - var(--table-header-h, 62px) -
+            var(--category-nav-height, 64px) - var(--legend-rail-h)
+        ) / 2
+    )
+  );
+  list-style: none;
+  margin: 0;
+  padding: 6px 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  max-height: calc(
+    100dvh - var(--site-header-h, 0px) - var(--table-header-h, 62px) -
+      var(--category-nav-height, 64px) - 16px
+  );
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.legend__rail::-webkit-scrollbar {
+  display: none;
+}
+
+.legend__rail li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.legend__trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    transform 120ms ease;
+}
+
+.legend__trigger:hover,
+.legend__trigger:focus-visible,
+.legend__trigger[aria-expanded="true"] {
+  background-color: color-mix(in oklab, var(--hue, var(--color-fg)) 14%, transparent);
+  border-color: color-mix(in oklab, var(--hue, var(--color-fg)) 42%, transparent);
+}
+
+.legend__trigger[data-legend-unreviewed="true"]:hover,
+.legend__trigger[data-legend-unreviewed="true"]:focus-visible,
+.legend__trigger[data-legend-unreviewed="true"][aria-expanded="true"] {
+  background-color: color-mix(in oklab, var(--unreviewed-badge-fg) 12%, transparent);
+  border-color: var(--unreviewed-badge-border);
+}
+
+.legend__trigger:active {
+  transform: scale(0.94);
+}
+
+.legend__trigger:focus-visible {
+  outline: 2px solid var(--color-fg);
+  outline-offset: 1px;
+}
+
+.legend__rail .legend__icon {
+  width: 24px;
+  height: 24px;
+}
+
+.legend__swatch-unreviewed {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  box-sizing: border-box;
+  border: 1.75px dashed var(--unreviewed-badge-border);
+  border-radius: 5px;
+  color: var(--unreviewed-badge-fg);
+  background-color: var(--unreviewed-badge-bg);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 4px,
+    color-mix(in oklab, var(--unreviewed-badge-fg) 12%, transparent) 4px 5px
+  );
+}
+
+.legend__swatch-icon {
+  width: 13px;
+  height: 13px;
+}
+
+@media (max-width: 640px) {
+  .legend {
+    --legend-rail-h: 274px;
+    width: 42px;
+    padding-top: var(--table-header-h, 52px);
+  }
+
+  .legend__rail {
+    top: max(
+      calc(var(--site-header-h, 0px) + var(--table-header-h, 52px) + 8px),
+      calc(
+        var(--site-header-h, 0px) + var(--table-header-h, 52px) +
+          (
+            100dvh - var(--site-header-h, 0px) - var(--table-header-h, 52px) -
+              var(--category-nav-height, 64px) - var(--legend-rail-h)
+          ) / 2
+      )
+    );
+    padding: 5px 4px;
+    gap: 4px;
+    max-height: calc(
+      100dvh - var(--site-header-h, 0px) - var(--table-header-h, 52px) -
+        var(--category-nav-height, 64px) - 16px
+    );
+  }
+
+  .legend__trigger {
+    width: 34px;
+    height: 34px;
+  }
+
+  .legend__rail .legend__icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .legend__swatch-unreviewed {
+    width: 22px;
+    height: 22px;
+  }
+
+  .legend__swatch-icon {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .legend__trigger {
+    transition: none;
+  }
+}
