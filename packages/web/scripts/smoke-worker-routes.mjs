@@ -111,6 +111,29 @@ const checks = [
 		status: 200,
 		assetPath: "/card/lsd/",
 	},
+	// Tools are the same pages on every host, never a substance or its detail.
+	{
+		url: "https://psy.cards/tools/sos",
+		status: 200,
+		assetPath: "/tools/sos",
+	},
+	{
+		url: "https://psy.cards/fr/tools/logbook/",
+		status: 200,
+		assetPath: "/fr/tools/logbook/",
+	},
+	{
+		// The event host writes paths without a trailing slash and asks the
+		// asset server for the directory form.
+		url: "https://bm.psy.cards/tools",
+		status: 200,
+		assetPath: "/tools/",
+	},
+	{
+		url: "https://bm.psy.cards/fr/tools/sos",
+		status: 200,
+		assetPath: "/fr/tools/sos/",
+	},
 	{
 		url: "https://bm.psy.cards/version.json",
 		status: 200,

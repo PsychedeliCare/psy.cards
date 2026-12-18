@@ -1,0 +1,681 @@
+/* Parts that live on every page but belong to the Tools section: the dose
+   clock pill (`dc-`), the sheets it and the cards open (`psy-sheet`), and the
+   few controls added inside the card's detail popovers (`psy-extra`). */
+
+/* --- Dose clock -------------------------------------------------------- */
+
+.dc {
+  position: fixed;
+  left: calc(12px + env(safe-area-inset-left, 0px));
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  z-index: 88;
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  max-width: min(320px, calc(100vw - 24px));
+}
+
+.dc[hidden] {
+  display: none;
+}
+
+/* The body dock sits bottom centre while a card is on screen. */
+html[data-body-dock] .dc {
+  bottom: calc(70px + env(safe-area-inset-bottom, 0px));
+}
+
+.dc-pill {
+  --p: 0;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0 14px 0 11px;
+  overflow: hidden;
+  border: 1px solid color-mix(in oklab, var(--hue, var(--color-fg)) 46%, transparent);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--color-ink-2) 84%, transparent);
+  color: var(--color-fg);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 750;
+  box-shadow: 0 14px 34px -14px rgb(0 0 0 / 0.7);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  cursor: pointer;
+  animation: dc-in 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dc-pill[hidden] {
+  display: none;
+}
+
+/* How far through the main effects, as a wash behind the label. */
+.dc-pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform-origin: left;
+  transform: scaleX(var(--p));
+  background: color-mix(in oklab, var(--hue, var(--color-fg)) 24%, transparent);
+  transition: transform 600ms ease;
+}
+
+.dc-pill > * {
+  position: relative;
+}
+
+.dc-pill svg {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  color: var(--hue, var(--color-fg));
+}
+
+.dc-pill.is-onset svg,
+.dc-pill.is-peak svg {
+  animation: dc-turn 6s ease-in-out infinite;
+}
+
+.dc-pill__text {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  min-width: 0;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.dc-pill__text strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 850;
+}
+
+.dc-pill__phase,
+.dc-pill__more {
+  color: var(--color-fg-mute);
+  font-weight: 700;
+}
+
+.dc-panel {
+  inset: auto auto calc(64px + env(safe-area-inset-bottom, 0px)) calc(12px + env(safe-area-inset-left, 0px));
+  width: min(340px, calc(100vw - 24px));
+  max-height: min(70dvh, 520px);
+  margin: 0;
+  padding: 14px;
+  overflow: auto;
+  border: 1px solid color-mix(in oklab, var(--color-fg) 14%, transparent);
+  border-radius: 20px;
+  background: var(--color-ink-2);
+  color: var(--color-fg);
+  box-shadow: 0 30px 70px -20px rgb(0 0 0 / 0.8);
+}
+
+.dc-panel:popover-open {
+  display: grid;
+  gap: 12px;
+}
+
+.dc-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dc-panel__head h2 {
+  margin: 0;
+  color: var(--color-fg-mute);
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.dc-panel__close {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-ink-3);
+  color: var(--color-fg);
+  cursor: pointer;
+}
+
+.dc-panel__close svg {
+  width: 15px;
+  height: 15px;
+}
+
+.dc-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dc-item {
+  display: grid;
+  gap: 6px;
+  padding: 11px 12px;
+  border: 1px solid color-mix(in oklab, var(--hue, var(--color-fg)) 30%, transparent);
+  border-radius: 14px;
+  background: color-mix(in oklab, var(--hue, var(--color-fg)) 9%, var(--color-ink-2));
+}
+
+.dc-item__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 16px;
+}
+
+.dc-item p {
+  margin: 0;
+}
+
+.dc-item__meta {
+  color: var(--color-fg-mute);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.dc-item__note {
+  font-size: 13.5px;
+  line-height: 1.38;
+}
+
+.dc-phase {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--hue, var(--color-fg));
+  color: var(--hue-ink, #0b0b0c);
+  font-size: 11.5px;
+  font-weight: 850;
+  white-space: nowrap;
+}
+
+.dc-phase.is-after,
+.dc-phase.is-done {
+  background: var(--color-ink-3);
+  color: var(--color-fg-mute);
+}
+
+/* Come-up, peak and comedown as three stretches; the fill is "now". */
+.dc-bar {
+  --p: 0;
+  --onset: 0.2;
+  --peak: 0.6;
+  position: relative;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    color-mix(in oklab, var(--hue) 30%, var(--color-ink-3)) calc(var(--onset) * 100%),
+    color-mix(in oklab, var(--hue) 55%, var(--color-ink-3)) calc(var(--onset) * 100%) calc(var(--peak) * 100%),
+    color-mix(in oklab, var(--hue) 22%, var(--color-ink-3)) calc(var(--peak) * 100%)
+  );
+}
+
+.dc-bar span {
+  position: absolute;
+  inset: 0;
+  transform-origin: left;
+  transform: scaleX(var(--p));
+  background: var(--hue, var(--color-fg));
+  border-radius: inherit;
+  transition: transform 600ms ease;
+}
+
+.dc-link {
+  justify-self: start;
+  font-size: 13px;
+  font-weight: 750;
+  text-underline-offset: 2px;
+}
+
+.dc-panel__links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.dc-panel__links a {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 9px 4px;
+  border-radius: 12px;
+  background: var(--color-ink-3);
+  font-size: 12px;
+  font-weight: 750;
+  text-align: center;
+  text-decoration: none;
+}
+
+.dc-panel__links a.is-sos {
+  background: color-mix(in oklab, var(--color-dangerous) 26%, var(--color-ink-2));
+}
+
+.dc-panel__links svg {
+  width: 18px;
+  height: 18px;
+}
+
+.dc-nudge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 8px 9px 13px;
+  border: 1px solid color-mix(in oklab, var(--color-fg) 14%, transparent);
+  border-radius: 14px;
+  background: var(--color-ink-2);
+  box-shadow: 0 14px 34px -14px rgb(0 0 0 / 0.7);
+  font-size: 13px;
+  line-height: 1.35;
+  animation: dc-in 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dc-nudge__action {
+  flex: none;
+  font-weight: 800;
+  text-underline-offset: 2px;
+}
+
+.dc-nudge__close {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-fg-mute);
+  font: inherit;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+@keyframes dc-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes dc-turn {
+  0%,
+  70% {
+    transform: rotate(0);
+  }
+  85%,
+  100% {
+    transform: rotate(180deg);
+  }
+}
+
+/* --- Sheets ------------------------------------------------------------ */
+
+.psy-sheet {
+  /* The page reset zeroes margins, which would pin a dialog to the corner. */
+  margin: auto;
+  width: min(440px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 18px;
+  overflow: auto;
+  border: 1px solid color-mix(in oklab, var(--color-fg) 16%, transparent);
+  border-radius: 22px;
+  background: var(--color-ink-2);
+  color: var(--color-fg);
+  box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.85);
+}
+
+.psy-sheet[open] {
+  display: grid;
+  gap: 14px;
+  animation: dc-in 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.psy-sheet::backdrop {
+  background: rgb(0 0 0 / 0.68);
+}
+
+.psy-sheet__body {
+  display: grid;
+  gap: 14px;
+}
+
+.psy-sheet h2,
+.psy-sheet h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 880;
+  line-height: 1.2;
+}
+
+.psy-sheet h3 {
+  font-size: 16px;
+}
+
+.psy-sheet p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.42;
+}
+
+.psy-sheet a {
+  font-size: 14px;
+  font-weight: 750;
+  text-underline-offset: 2px;
+}
+
+.psy-sheet__mute {
+  color: var(--color-fg-mute);
+}
+
+.psy-sheet__finding {
+  display: grid;
+  gap: 7px;
+  padding-left: 12px;
+  border-left: 4px solid var(--hue, var(--color-unknown));
+}
+
+.psy-sheet__status span {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--hue, var(--color-unknown));
+  color: var(--hue-ink, #fff);
+  font-size: 12.5px;
+  font-weight: 850;
+}
+
+.psy-sheet__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.psy-sheet__btn {
+  min-height: 44px;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 13px;
+  background: var(--color-fg);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.psy-sheet__btn--quiet {
+  border: 1px solid color-mix(in oklab, var(--color-fg) 20%, transparent);
+  background: transparent;
+  color: var(--color-fg);
+}
+
+.psy-sheet__close {
+  justify-self: end;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dc-pill,
+  .dc-nudge,
+  .psy-sheet[open],
+  .dc-pill.is-onset svg,
+  .dc-pill.is-peak svg {
+    animation: none;
+  }
+
+  .dc-pill::before,
+  .dc-bar span {
+    transition: none;
+  }
+}
+
+@media print {
+  .dc {
+    display: none;
+  }
+}
+
+/* --- Inside the card's detail popovers ----------------------------------- */
+
+.psy-extra-log {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4em 0.9em;
+}
+
+.psy-extra-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  min-height: 2.6em;
+  padding: 0 1em;
+  border: 1px solid var(--tile-edge, color-mix(in oklab, currentColor 18%, transparent));
+  border-radius: 999px;
+  background: var(--tile, transparent);
+  color: inherit;
+  font: inherit;
+  font-size: 0.82em;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.psy-extra-btn svg {
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+  color: var(--hue, currentColor);
+}
+
+.psy-extra-btn:disabled {
+  cursor: default;
+  opacity: 0.75;
+}
+
+.psy-extra-btn:focus-visible,
+.psy-extra-link:focus-visible {
+  outline: 2px solid var(--color-safe);
+  outline-offset: 2px;
+}
+
+.psy-extra-btn--sos svg {
+  color: var(--color-dangerous);
+}
+
+.psy-extra-link {
+  color: inherit;
+  font-size: 0.8em;
+  font-weight: 750;
+  text-underline-offset: 2px;
+}
+
+.psy-extra-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5em 0.8em;
+}
+
+.psy-extra-btn--cart svg {
+  transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.psy-extra-btn--cart:hover svg,
+.psy-extra-btn--cart:focus-visible svg {
+  transform: translateX(0.18em) rotate(-8deg);
+}
+
+.psy-extra-link--out {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+}
+
+.psy-extra-link--out svg {
+  flex: none;
+  width: 1.05em;
+  height: 1.05em;
+}
+
+/* Organisation logos in the help popover: the service's own mark, in grey
+   until hovered, like the partner logos. Dark artwork is inverted. */
+.psy-help__logo {
+  width: auto;
+  max-width: 6.4em;
+  height: 1.5em;
+  margin-bottom: 0.15em;
+  object-fit: contain;
+  object-position: left center;
+  filter: grayscale(1);
+  opacity: 0.82;
+  transition:
+    filter 160ms ease,
+    opacity 160ms ease;
+}
+
+.psy-help__logo[data-tone="dark"] {
+  filter: grayscale(1) invert(1) hue-rotate(180deg);
+}
+
+.psy-help__item:hover .psy-help__logo {
+  opacity: 1;
+}
+
+.psy-help__more {
+  justify-self: start;
+  color: var(--color-fg-mute);
+  font-size: 0.62em;
+  font-weight: 750;
+  text-underline-offset: 2px;
+}
+
+/* --- "Your cart is empty, by law" ---------------------------------------- */
+
+.psy-cart__kicker {
+  margin: 0 0 2px;
+  color: var(--color-fg-mute);
+  font-size: 11.5px !important;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.psy-cart__head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+
+.psy-cart__icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: color-mix(in oklab, var(--color-fg) 9%, transparent);
+  font-size: 26px;
+}
+
+.psy-cart__icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.psy-cart__icon::after {
+  content: "0";
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--color-dangerous);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 850;
+}
+
+.psy-sheet[open] .psy-cart__icon svg {
+  animation: psy-cart-roll 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes psy-cart-roll {
+  from {
+    transform: translateX(-26px) rotate(-14deg);
+    opacity: 0;
+  }
+}
+
+.psy-cart__rows {
+  display: grid;
+  gap: 0;
+  margin: 0;
+}
+
+.psy-cart__rows > div {
+  display: grid;
+  gap: 3px;
+  padding: 10px 0;
+  border-top: 1px solid color-mix(in oklab, var(--color-fg) 12%, transparent);
+}
+
+.psy-cart__rows dt {
+  color: var(--color-fg-mute);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.psy-cart__rows dd {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.psy-cart__rows dd small {
+  color: var(--color-fg-mute);
+  font-size: 12.5px;
+}
+
+.psy-cart__rows ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .psy-sheet[open] .psy-cart__icon svg {
+    animation: none;
+  }
+
+  .psy-extra-btn--cart svg,
+  .psy-help__logo {
+    transition: none;
+  }
+}

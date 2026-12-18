@@ -59,6 +59,8 @@ If a visitor still sees an old version:
 | One person | Send them `https://psy.cards/cache/reset`. It removes the service worker and caches, keeps their settings and opens the site (`?to=/mdma` opens a specific page). |
 | Everyone | Increase `OFFLINE_EPOCH` in `sw.ts` and deploy. On its next visit every browser reloads its open tabs and replaces its offline copy. |
 
+Neither action touches the logbook of the Tools section (IndexedDB `psy-cards-private`): it is the visitor's own data, and only "Delete my logbook" on `/cache` or the logbook's own delete button removes it.
+
 A redirect on Cloudflare can't do this: a service worker answers for the page before the request leaves the device. `/sw.js` is the one file browsers always ask the server for.
 
 ## Local Development

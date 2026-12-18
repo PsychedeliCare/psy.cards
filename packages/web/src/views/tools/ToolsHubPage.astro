@@ -1,0 +1,67 @@
+---
+import "../../styles/tools.css";
+import { Icon } from "@twodft/astro-icon/components";
+import Layout from "../../components/Layout.astro";
+import Footer from "../../components/Footer.astro";
+import { tools } from "../../data/tools";
+import { localePath, type Locale } from "../../i18n/locales";
+import { getUiMessages } from "../../i18n/load-locale";
+import { t } from "../../i18n/ui";
+import { toolT } from "../../i18n/tools";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props;
+const ui = getUiMessages(locale);
+const tt = toolT(locale);
+---
+
+<Layout
+  locale={locale}
+  title={`${tt.text("hub.title")} · psy.cards`}
+  description={tt.text("hub.metaDescription")}
+  headerView="tools"
+>
+  <main class="tl-page tl-page--wide" data-tools-hub>
+    <header class="tl-head">
+      <h1 style="grid-column: 1 / -1">{tt.text("hub.title")}</h1>
+      <p class="tl-lead" style="grid-column: 1 / -1">{tt.text("hub.lede")}</p>
+    </header>
+
+    <ul class="tl-hub">
+      {
+        tools.map((tool, index) => (
+          <li class={tool.hue} style={`--tl-index: ${index}`}>
+            <a class="tl-tool" href={localePath(locale, `/tools/${tool.slug}`)} data-tool-link={tool.id}>
+              <span class="tl-tool__icon">
+                <Icon name={`ph:${tool.icon}`} aria-hidden="true" />
+              </span>
+              <h2 class="tl-tool__name">{tt.text(`hub.names.${tool.id}`)}</h2>
+              <p class="tl-tool__tagline">{tt.text(`hub.taglines.${tool.id}`)}</p>
+              {tool.unreviewed && (
+                <span class="review-badge tl-tool__flag">{t(locale, ui, "review.badgeShort")}</span>
+              )}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <section class="tl-orgs" data-tools-orgs hidden>
+      <h2 class="tl-title">{tt.text("hub.nearYou")}</h2>
+      <ul data-tools-orgs-list></ul>
+      <p class="tl-note">{tt.text("hub.nearYouNote")}</p>
+    </section>
+
+    <p class="tl-foot">{tt.text("shell.privacy")} {tt.text("shell.notAdvice")}</p>
+  </main>
+
+  <Footer locale={locale} variant="wide" />
+
+  <script>
+    import { initToolsHub } from "../../scripts/tools/hub.ts";
+    initToolsHub();
+  </script>
+</Layout>

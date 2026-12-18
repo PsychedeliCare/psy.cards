@@ -1,0 +1,184 @@
+---
+import { Icon } from "@twodft/astro-icon/components";
+import type { Locale } from "../../i18n/locales";
+import { toolT } from "../../i18n/tools";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const tt = toolT(locale);
+const routes = ["oral", "insufflated", "smoked", "sublingual", "rectal", "injected"];
+---
+
+<div class="tl-stack" data-logbook>
+  <p class="tl-warn" data-log-unsaved hidden>{tt.text("logbook.notSaved")}</p>
+
+  <section class="tl-card tl-card--tint" data-log-locked hidden>
+    <h2>{tt.text("logbook.locked")}</h2>
+    <p>{tt.text("logbook.unlockLead")}</p>
+    <form class="tl-stack" data-log-unlock>
+      <label class="tl-field">
+        <span>{tt.text("logbook.passphrase")}</span>
+        <input class="tl-input" type="password" name="passphrase" autocomplete="current-password" required />
+      </label>
+      <p class="tl-warn" data-log-unlock-error hidden>{tt.text("logbook.wrongPassphrase")}</p>
+      <div class="tl-row">
+        <button class="tl-btn tl-btn--primary" type="submit">
+          <Icon name="ph:lock-key-open-fill" aria-hidden="true" />{tt.text("logbook.unlock")}
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <div class="tl-stack" data-log-open hidden>
+    <button class="tl-btn tl-btn--primary tl-btn--block" type="button" data-log-add>
+      <Icon name="ph:plus-bold" aria-hidden="true" />{tt.text("logbook.add")}
+    </button>
+
+    <section class="tl-card" data-log-last-section hidden>
+      <h2>{tt.text("logbook.lastTitle")}</h2>
+      <ul class="tl-last" data-log-last></ul>
+    </section>
+
+    <section class="tl-card">
+      <h2>{tt.text("logbook.entries")}</h2>
+      <p class="tl-note" data-log-empty>{tt.text("logbook.empty")}</p>
+      <div class="tl-days" data-log-days></div>
+    </section>
+
+    <section class="tl-card">
+      <h2>{tt.text("logbook.notesTitle")}</h2>
+      <form class="tl-stack" data-log-note-form>
+        <label class="tl-field">
+          <span class="tl-label">{tt.text("logbook.noteAdd")}</span>
+          <textarea class="tl-input" name="text" maxlength="4000" placeholder={tt.text("logbook.notePlaceholderLong")} required></textarea>
+        </label>
+        <div class="tl-row tl-row--end">
+          <button class="tl-btn" type="submit">{tt.text("shell.save")}</button>
+        </div>
+      </form>
+      <p class="tl-note" data-log-notes-empty>{tt.text("logbook.noteEmpty")}</p>
+      <ul class="tl-notes" data-log-notes></ul>
+    </section>
+  </div>
+
+  <section class="tl-card">
+    <h2>{tt.text("logbook.storageTitle")}</h2>
+    <ul class="tl-bullets">
+      {tt.list("logbook.storage").map((line) => <li>{line}</li>)}
+    </ul>
+    <p class="tl-note" data-log-persist data-on={tt.text("logbook.persistOn")} data-off={tt.text("logbook.persistOff")}></p>
+  </section>
+
+  <section class="tl-card" data-log-backup hidden>
+    <h2>{tt.text("logbook.backupTitle")}</h2>
+    <div class="tl-row">
+      <button class="tl-btn" type="button" data-log-export>
+        <Icon name="ph:download-simple-bold" aria-hidden="true" />{tt.text("logbook.export")}
+      </button>
+      <label class="tl-btn">
+        <Icon name="ph:upload-simple-bold" aria-hidden="true" />{tt.text("logbook.import")}
+        <input type="file" accept="application/json,.json" data-log-import hidden />
+      </label>
+    </div>
+    <p class="tl-note">{tt.text("logbook.exportNote")} {tt.text("logbook.importReplace")}</p>
+  </section>
+
+  <section class="tl-card" data-log-lock-section hidden>
+    <h2>{tt.text("logbook.lockTitle")}</h2>
+    <p class="tl-note" data-log-lock-lead>{tt.text("logbook.lockLead")}</p>
+    <form class="tl-stack" data-log-lock-form>
+      <div class="tl-grid2">
+        <label class="tl-field">
+          <span>{tt.text("logbook.passphrase")}</span>
+          <input class="tl-input" type="password" name="passphrase" autocomplete="new-password" minlength="8" required />
+        </label>
+        <label class="tl-field">
+          <span>{tt.text("logbook.passphraseRepeat")}</span>
+          <input class="tl-input" type="password" name="repeat" autocomplete="new-password" minlength="8" required />
+        </label>
+      </div>
+      <p class="tl-warn" data-log-lock-error hidden></p>
+      <div class="tl-row">
+        <button class="tl-btn" type="submit">
+          <Icon name="ph:lock-key-fill" aria-hidden="true" />{tt.text("logbook.lockSet")}
+        </button>
+      </div>
+    </form>
+    <div class="tl-stack" data-log-lock-set hidden>
+      <p>{tt.text("logbook.lockIsSet")}</p>
+      <div class="tl-row">
+        <button class="tl-btn" type="button" data-log-lock-now>
+          <Icon name="ph:lock-key-fill" aria-hidden="true" />{tt.text("logbook.lockNow")}
+        </button>
+        <button class="tl-btn tl-btn--quiet" type="button" data-log-lock-remove>{tt.text("logbook.lockRemove")}</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="tl-row">
+    <button class="tl-btn tl-btn--danger" type="button" data-log-wipe>
+      <Icon name="ph:trash-fill" aria-hidden="true" />{tt.text("logbook.wipe")}
+    </button>
+    <span class="tl-note" role="status" data-log-status></span>
+  </div>
+
+  <dialog class="tl-dialog" data-log-dialog aria-labelledby="log-dialog-title">
+    <form method="dialog" data-log-form>
+      <h2 id="log-dialog-title" data-log-dialog-title data-add={tt.text("logbook.add")} data-edit={tt.text("logbook.editTitle")}>
+        {tt.text("logbook.add")}
+      </h2>
+      <label class="tl-field">
+        <span>{tt.text("logbook.substance")}</span>
+        <select class="tl-input" name="substance" required data-log-substance>
+          <option value="">{tt.text("shell.loading")}</option>
+        </select>
+      </label>
+      <label class="tl-field" data-log-other hidden>
+        <span>{tt.text("logbook.substanceOther")}</span>
+        <input class="tl-input" type="text" name="other" maxlength="40" autocomplete="off" />
+      </label>
+      <div class="tl-grid2">
+        <label class="tl-field">
+          <span>{tt.text("logbook.amount")}</span>
+          <input class="tl-input" type="number" name="amount" min="0" step="any" inputmode="decimal" />
+        </label>
+        <label class="tl-field">
+          <span>{tt.text("logbook.unit")}</span>
+          <select class="tl-input" name="unit" data-log-unit></select>
+        </label>
+      </div>
+      <div class="tl-grid2">
+        <label class="tl-field">
+          <span>{tt.text("logbook.route")}</span>
+          <select class="tl-input" name="route">
+            <option value="">{tt.text("logbook.routeNone")}</option>
+            {routes.map((route) => <option value={route}>{tt.text(`shell.routes.${route}`)}</option>)}
+          </select>
+        </label>
+        <label class="tl-field">
+          <span>{tt.text("logbook.time")}</span>
+          <input class="tl-input" type="datetime-local" name="at" required />
+        </label>
+      </div>
+      <label class="tl-field">
+        <span>{tt.text("logbook.note")}</span>
+        <input class="tl-input" type="text" name="note" maxlength="200" placeholder={tt.text("logbook.notePlaceholder")} />
+      </label>
+      <div class="tl-row tl-row--end">
+        <button class="tl-btn tl-btn--danger" type="button" data-log-delete hidden style="margin-right: auto">
+          {tt.text("shell.delete")}
+        </button>
+        <button class="tl-btn" type="button" data-log-cancel>{tt.text("shell.cancel")}</button>
+        <button class="tl-btn tl-btn--primary" type="submit">{tt.text("shell.save")}</button>
+      </div>
+    </form>
+  </dialog>
+</div>
+
+<script>
+  import { initLogbook } from "../../scripts/tools/logbook.ts";
+  initLogbook();
+</script>

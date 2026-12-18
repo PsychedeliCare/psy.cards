@@ -1,0 +1,70 @@
+---
+/**
+ * Integration prompts: three small decks of questions. All of them are in the
+ * page, so they can be read with scripts off; the script deals one at a time.
+ */
+import { Icon } from "@twodft/astro-icon/components";
+import type { Locale } from "../../i18n/locales";
+import { localePath } from "../../i18n/locales";
+import { toolT } from "../../i18n/tools";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const tt = toolT(locale);
+const decks = ["before", "dayAfter", "weekOn"] as const;
+---
+
+<div class="tl-stack" data-prompts data-tabs-scope>
+  <div class="tl-seg" role="tablist" data-tabs>
+    {
+      decks.map((deck, index) => (
+        <button type="button" role="tab" data-tab={deck} aria-selected={index === 1 ? "true" : "false"}>
+          {tt.text(`prompts.decks.${deck}`)}
+        </button>
+      ))
+    }
+  </div>
+
+  {
+    decks.map((deck, index) => (
+      <section class="tl-stack" data-panel={deck} role="tabpanel" hidden={index !== 1}>
+        <div class="tl-prompt" data-prompt-stage hidden>
+          <div class="tl-prompt__card" data-prompt-card tabindex="0" role="group" aria-roledescription="card" aria-live="polite">
+            <span class="tl-prompt__deck">{tt.text(`prompts.decks.${deck}`)}</span>
+            <p class="tl-prompt__text" data-prompt-text></p>
+            <span class="tl-prompt__count" data-prompt-count></span>
+          </div>
+          <div class="tl-row tl-row--end">
+            <button class="tl-btn tl-btn--primary" type="button" data-prompt-next>
+              <Icon name="ph:cards-three-fill" aria-hidden="true" />{tt.text("prompts.another")}
+            </button>
+          </div>
+        </div>
+        <ol class="tl-prompt-list" data-prompt-list>
+          {tt.list(`prompts.${deck}`).map((prompt) => <li>{prompt}</li>)}
+        </ol>
+      </section>
+    ))
+  }
+
+  <form class="tl-card" data-prompt-note hidden>
+    <label class="tl-field">
+      <span>{tt.text("prompts.write")}</span>
+      <textarea class="tl-input" name="text" rows="4" maxlength="2000" placeholder={tt.text("prompts.notePlaceholder")}></textarea>
+    </label>
+    <div class="tl-row tl-row--end">
+      <a class="tl-btn tl-btn--quiet" href={localePath(locale, "/tools/logbook")} data-prompt-open hidden>
+        <Icon name="ph:notebook-fill" aria-hidden="true" />{tt.text("hub.names.logbook")}
+      </a>
+      <button class="tl-btn" type="submit" disabled>{tt.text("prompts.saveNote")}</button>
+    </div>
+  </form>
+</div>
+
+<script>
+  import { initPrompts } from "../../scripts/tools/prompts.ts";
+  initPrompts();
+</script>

@@ -7,6 +7,7 @@
  * Wide screens get a 16:9 stage (scripts/guide-deck.ts); small screens, print
  * and browsers without JavaScript get the same slides in a column.
  */
+import { pageTools } from "../i18n/page-tools";
 import "../styles/global.css";
 import "../styles/guide.css";
 import { Icon } from "@twodft/astro-icon/components";
@@ -49,6 +50,7 @@ const i18nPayload = JSON.stringify({
   columns: getColumns(locale),
   comboRoute: root,
   substanceBase: localePath(locale, "/"),
+  tools: pageTools(locale),
 });
 
 const fan: Array<{ target: string; molecule: string }> = [

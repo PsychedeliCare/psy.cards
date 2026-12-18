@@ -1,0 +1,126 @@
+---
+/**
+ * Calm companion. Readable with scripts off: every line is in the page; the
+ * script only runs the pacer, the grounding steps and the logbook line.
+ */
+import { Icon } from "@twodft/astro-icon/components";
+import { toolConstants } from "../../data/tool-constants";
+import type { Locale } from "../../i18n/locales";
+import { localePath } from "../../i18n/locales";
+import { toolT } from "../../i18n/tools";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const tt = toolT(locale);
+const { inhaleSeconds, exhaleSeconds, minutes } = toolConstants.calm.breathing;
+const idle = tt.text("calm.breatheIdle", { inhale: inhaleSeconds, exhale: exhaleSeconds, minutes });
+---
+
+<div class="tl-stack tl-calm" data-calm data-tabs-scope>
+  <div class="tl-seg" role="tablist" data-tabs>
+    <button type="button" role="tab" data-tab="self" aria-selected="true">{tt.text("calm.tabSelf")}</button>
+    <button type="button" role="tab" data-tab="sitter" aria-selected="false">{tt.text("calm.tabSitter")}</button>
+  </div>
+
+  <div class="tl-stack" data-panel="self" role="tabpanel">
+    <section class="tl-card tl-calm__pacer" data-calm-pacer data-inhale={inhaleSeconds} data-exhale={exhaleSeconds}>
+      <h2>{tt.text("calm.breatheTitle")}</h2>
+      <div class="tl-calm__stage" aria-hidden="true">
+        <div class="tl-calm__ring"></div>
+        <div class="tl-calm__orb" data-calm-orb></div>
+        <span class="tl-calm__count" data-calm-count></span>
+      </div>
+      <p
+        class="tl-calm__cue"
+        role="status"
+        data-calm-cue
+        data-in={tt.text("calm.breatheIn")}
+        data-out={tt.text("calm.breatheOut")}
+        data-idle={idle}
+      >
+        {idle}
+      </p>
+      <button
+        class="tl-btn tl-btn--primary"
+        type="button"
+        data-calm-toggle
+        data-start={tt.text("calm.breatheStart")}
+        data-stop={tt.text("calm.breatheStop")}
+        aria-pressed="false"
+      >
+        {tt.text("calm.breatheStart")}
+      </button>
+      <p class="tl-note" data-calm-awake hidden>{tt.text("calm.screenOn")}</p>
+    </section>
+
+    <section class="tl-card tl-card--tint" data-calm-eases hidden>
+      <h2>{tt.text("calm.easesTitle")}</h2>
+      <ul
+        class="tl-bullets"
+        data-calm-eases-list
+        data-line={tt.text("calm.easesLine", { name: "{name}", taken: "{taken}", time: "{time}" })}
+        data-past={tt.text("calm.easesPast", { name: "{name}", taken: "{taken}" })}
+      ></ul>
+    </section>
+
+    <section class="tl-card">
+      <h2>{tt.text("calm.linesTitle")}</h2>
+      <ul class="tl-calm__lines">
+        {tt.list("calm.lines").map((line) => <li>{line}</li>)}
+      </ul>
+    </section>
+
+    <section class="tl-card" data-calm-ground>
+      <h2>{tt.text("calm.groundTitle")}</h2>
+      <p class="tl-note">{tt.text("calm.groundLead")}</p>
+      <ol class="tl-calm__ground" data-calm-ground-list>
+        {tt.list("calm.ground").map((step) => <li>{step}</li>)}
+      </ol>
+      <p class="tl-calm__done" data-calm-ground-done hidden>{tt.text("calm.groundDone")}</p>
+      <div class="tl-row">
+        <button
+          class="tl-btn"
+          type="button"
+          data-calm-ground-next
+          data-begin={tt.text("calm.groundStart")}
+          data-next={tt.text("shell.next")}
+          data-restart={tt.text("calm.groundRestart")}
+          hidden
+        >
+          {tt.text("calm.groundStart")}
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <div class="tl-stack" data-panel="sitter" role="tabpanel" hidden>
+    <section class="tl-card">
+      <h2>{tt.text("calm.sitterTitle")}</h2>
+      <ul class="tl-bullets">
+        {tt.list("calm.sitter").map((line) => <li>{line}</li>)}
+      </ul>
+    </section>
+    <section class="tl-card">
+      <h2>{tt.text("calm.sitterSay")}</h2>
+      <ul class="tl-calm__lines">
+        {tt.list("calm.sitterLines").map((line) => <li>{line}</li>)}
+      </ul>
+    </section>
+  </div>
+
+  <section class="tl-card">
+    <h2>{tt.text("calm.urgentTitle")}</h2>
+    <p>{tt.text("calm.urgent")}</p>
+    <a class="tl-btn tl-btn--danger" href={localePath(locale, "/tools/sos")}>
+      <Icon name="ph:siren-fill" aria-hidden="true" />{tt.text("shell.emergency")}
+    </a>
+  </section>
+</div>
+
+<script>
+  import { initCalm } from "../../scripts/tools/calm.ts";
+  initCalm();
+</script>

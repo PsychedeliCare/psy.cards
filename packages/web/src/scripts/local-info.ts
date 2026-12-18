@@ -168,6 +168,18 @@ function pickOrganisations(info: LocalInfo, key: string): Organisation[] {
 
 function renderOrganisation(org: Organisation, locale: string): HTMLLIElement {
   const item = el("li", "psy-help__item");
+  if (org.logo) {
+    // The organisation's own mark, in grey like the partner logos.
+    const logo = el("img", "psy-help__logo");
+    logo.src = org.logo.src;
+    logo.width = org.logo.width;
+    logo.height = org.logo.height;
+    logo.alt = "";
+    logo.loading = "lazy";
+    logo.decoding = "async";
+    logo.dataset.tone = org.logo.tone;
+    item.append(logo);
+  }
   const head = el("p", "psy-help__name");
   if (org.url) {
     const link = el("a", undefined, org.name);
@@ -194,6 +206,15 @@ function renderOrganisation(org: Organisation, locale: string): HTMLLIElement {
     meta.append(phone);
   }
   item.append(meta);
+  const knowdrugs = org.knowdrugs?.[locale as keyof Organisation["description"]] ?? org.knowdrugs?.en;
+  if (knowdrugs) {
+    // A plain link: nothing is loaded from knowdrugs.app.
+    const link = el("a", "psy-help__more", getUiString("card.knowdrugs", "On KnowDrugs"));
+    link.href = knowdrugs;
+    link.target = "_blank";
+    link.rel = "noreferrer noopener";
+    item.append(link);
+  }
   return item;
 }
 

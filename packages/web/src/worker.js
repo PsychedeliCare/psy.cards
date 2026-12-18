@@ -19,6 +19,7 @@ const PASSTHROUGH_SEGMENTS = new Set([
 	"robots.txt",
 	"sitemap-index.xml",
 	"sitemap.xml",
+	"tools",
 ]);
 const RESERVED_TOP_SEGMENTS = new Set([
 	"about",
@@ -33,6 +34,7 @@ const RESERVED_TOP_SEGMENTS = new Set([
 	"print",
 	"print-cards",
 	"sources",
+	"tools",
 	"wheel",
 ]);
 const DETAIL_SEGMENTS = new Set([

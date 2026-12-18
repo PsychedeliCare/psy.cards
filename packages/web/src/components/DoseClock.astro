@@ -1,0 +1,59 @@
+---
+/**
+ * Dose clock pill (scripts/dose-clock.ts): hidden until the logbook holds an
+ * intake that is still active. On every page, through Layout.astro.
+ */
+import { Icon } from "@twodft/astro-icon/components";
+import type { Locale } from "../i18n/locales";
+import { localePath } from "../i18n/locales";
+import { getUiMessages } from "../i18n/load-locale";
+import { t } from "../i18n/ui";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props;
+const ui = getUiMessages(locale);
+---
+
+<div class="dc" data-dose-clock hidden>
+  <div class="dc-nudges" data-dose-clock-nudges></div>
+  <button
+    type="button"
+    class="dc-pill"
+    popovertarget="dose-clock-panel"
+    aria-label={t(locale, ui, "clock.open")}
+    data-dose-clock-pill
+    hidden
+  >
+    <Icon name="ph:hourglass-medium-fill" aria-hidden="true" />
+    <span class="dc-pill__text" data-dose-clock-summary></span>
+  </button>
+  <div class="dc-panel" id="dose-clock-panel" popover data-dose-clock-panel>
+    <div class="dc-panel__head">
+      <h2>{t(locale, ui, "clock.title")}</h2>
+      <button
+        type="button"
+        class="dc-panel__close"
+        popovertarget="dose-clock-panel"
+        popovertargetaction="hide"
+        aria-label={t(locale, ui, "clock.close")}
+      >
+        <Icon name="ph:x-bold" aria-hidden="true" />
+      </button>
+    </div>
+    <ul class="dc-list" data-dose-clock-list></ul>
+    <nav class="dc-panel__links" aria-label={t(locale, ui, "clock.title")}>
+      <a href={localePath(locale, "/tools/logbook")}>
+        <Icon name="ph:notebook-fill" aria-hidden="true" />{t(locale, ui, "clock.logbook")}
+      </a>
+      <a href={localePath(locale, "/tools/calm")}>
+        <Icon name="ph:wind-bold" aria-hidden="true" />{t(locale, ui, "clock.calm")}
+      </a>
+      <a class="is-sos" href={localePath(locale, "/tools/sos")}>
+        <Icon name="ph:siren-fill" aria-hidden="true" />{t(locale, ui, "clock.emergency")}
+      </a>
+    </nav>
+  </div>
+</div>

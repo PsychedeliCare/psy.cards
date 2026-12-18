@@ -48,6 +48,7 @@ const RESERVED_SEGMENTS = new Set([
   "print",
   "print-cards",
   "sources",
+  "tools",
   "wheel",
 ]);
 

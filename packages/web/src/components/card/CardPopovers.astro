@@ -23,7 +23,8 @@ import {
   type EffectCategory,
   type SubstanceEffectPill,
 } from "../../data/subjective-effects";
-import type { Locale } from "../../i18n/locales";
+import { localePath, type Locale } from "../../i18n/locales";
+import { knowdrugsSubstanceUrl } from "../../data/market";
 import { getUiMessages } from "../../i18n/load-locale";
 import { t, tFormat } from "../../i18n/ui";
 import { isUnreviewed } from "../../../../../packages/shared/lib/extension-types";
@@ -77,6 +78,10 @@ const spacing = data.content.spacing;
 const pattern = data.spacing.pattern ? [...data.spacing.pattern] : [];
 const spanUnit = data.spacing.unit ? t(locale, ui, `card.units.${data.spacing.unit}`) : "";
 const closeLabel = t(locale, ui, "layout.close");
+const knowdrugsUrl = knowdrugsSubstanceUrl(data.key, locale);
+// The tolerance estimate covers the two substances its curve was made for.
+const toleranceHref =
+  data.key === "lsd" || data.key === "mushrooms" ? `${localePath(locale, "/tools/tolerance")}#${data.key}` : undefined;
 const dependenceSource =
   data.dependence.nutt !== undefined
     ? tFormat(locale, ui, "card.nuttScore", {
@@ -199,6 +204,16 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
         ))}
       </ul>
     </section>
+
+    {knowdrugsUrl && (
+      <section class="psy-popover__tile">
+        <a class="psy-extra-link psy-extra-link--out" href={knowdrugsUrl} target="_blank" rel="noreferrer noopener">
+          <Icon name="ph:arrow-square-out-bold" aria-hidden="true" />
+          {displayName}: {t(locale, ui, "card.knowdrugs")}
+        </a>
+        <p class="psy-popover__note">{t(locale, ui, "card.knowdrugsNote")}</p>
+      </section>
+    )}
 
     <div class="psy-popover__meta-foot">
       {hasStructure && <SmilesCitation locale={locale} />}
@@ -450,6 +465,15 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
           <p>{data.content.prepare}</p>
         </section>
       )}
+
+      {toleranceHref && (
+        <div class="psy-extra-row">
+          <a class="psy-extra-btn" href={toleranceHref}>
+            <Icon name="ph:hourglass-medium-fill" aria-hidden="true" />
+            {t(locale, ui, "card.toleranceOpen")}
+          </a>
+        </div>
+      )}
     </div>
 
     <footer class="psy-popover__foot">
@@ -651,6 +675,12 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
     <section class="psy-popover__tile">
       <p class="psy-popover__note">{t(locale, ui, "card.legalDisclaimer")}</p>
     </section>
+    <div class="psy-extra-row">
+      <a class="psy-extra-btn psy-extra-btn--sos" href={localePath(locale, "/tools/sos")}>
+        <Icon name="ph:siren-fill" aria-hidden="true" />
+        {t(locale, ui, "card.sosOpen")}
+      </a>
+    </div>
   </div>
 
   <footer class="psy-popover__foot">
@@ -683,6 +713,13 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
       <p data-local-summary></p>
       <p data-local-drug-checking></p>
     </section>
+
+    <div class="psy-extra-row">
+      <button type="button" class="psy-extra-btn psy-extra-btn--cart" data-market-cart data-cart-name={displayName}>
+        <Icon name="ph:shopping-cart-simple-fill" aria-hidden="true" />
+        {t(locale, ui, "card.cart")}
+      </button>
+    </div>
 
     <section class="psy-popover__tile">
       <h4 class="psy-popover__subhead">{t(locale, ui, "card.legalSources")}</h4>

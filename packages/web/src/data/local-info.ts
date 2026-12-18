@@ -10,7 +10,16 @@
  * browser (scripts/local-info.ts). The native apps get the same payload in
  * their data pack.
  */
-import type { Locale } from "../i18n/locales";
+import { locales, type Locale } from "../i18n/locales";
+import {
+  advocacyFor,
+  knowdrugsServiceUrls,
+  marketCountry,
+  marketSource,
+  productKey,
+  type AdvocacyOrganisation,
+  type PriceRow,
+} from "./market";
 
 export type LegalStatus = "legal" | "medical" | "decriminalised" | "illegal" | "grey" | "unknown";
 export const LEGAL_STATUSES: LegalStatus[] = ["legal", "medical", "decriminalised", "grey", "illegal", "unknown"];
@@ -69,6 +78,20 @@ export type Organisation = {
   description: Partial<Record<Locale, string>>;
   sources?: string[];
   verified?: string;
+  /** Web only: the organisation's own logo (organisation-logos.json). */
+  logo?: OrganisationLogo;
+  /** Web only: the service's page on knowdrugs.app, per site language. */
+  knowdrugs?: Partial<Record<Locale, string>>;
+};
+
+/** `tone` says what the artwork needs: "dark" artwork is inverted on the dark page. */
+export type OrganisationLogo = { src: string; width: number; height: number; tone: "light" | "dark" | "colour" };
+
+type LogoManifest = {
+  logos: Record<
+    string,
+    { file: string; width: number; height: number; tone?: string; permission?: string; source?: string; page?: string }
+  >;
 };
 
 type OrganisationsFile = {
@@ -100,6 +123,18 @@ export type LocalInfo = {
   drugChecking?: string;
   substances: Record<string, LocalSubstance>;
   organisations: Organisation[];
+  /** Web only: official price and purity snapshots (prices.json). */
+  market?: { currency: string; items: LocalPrice[] };
+  /** Web only: who campaigns for drug policy reform here, then Europe-wide. */
+  advocacy?: AdvocacyOrganisation[];
+};
+
+export type LocalPrice = PriceRow & {
+  /** `cart.products.<productKey>` names the product in the page's language. */
+  productKey: string;
+  sourceTitle: string;
+  sourceUrl: string;
+  basis?: string;
 };
 
 const countryModules = import.meta.glob<CountryFile>(
@@ -117,7 +152,44 @@ const countries = new Map<string, CountryFile>(
     .map((file) => [file.country.toUpperCase(), file])
 );
 
-const organisations: Organisation[] = Object.values(organisationModules)[0]?.organisations ?? [];
+// A glob, so the site builds before the manifest exists. A logo whose owner
+// declined is never shown; "pending" ones are listed for review before deploy.
+const logoModules = import.meta.glob<LogoManifest>(
+  "../../../../packages/shared/data/organisation-logos.json",
+  { eager: true, import: "default" }
+);
+const logos = Object.values(logoModules)[0]?.logos ?? {};
+
+function logoOf(id: string): OrganisationLogo | undefined {
+  const entry = logos[id];
+  if (!entry?.file || entry.permission === "declined") return undefined;
+  const tone = entry.tone === "light" || entry.tone === "dark" ? entry.tone : "colour";
+  return { src: `/assets/orgs/${entry.file}`, width: entry.width, height: entry.height, tone };
+}
+
+const organisations: Organisation[] = (Object.values(organisationModules)[0]?.organisations ?? []).map((org) => {
+  const logo = logoOf(org.id);
+  const knowdrugs = knowdrugsServiceUrls(org.id, locales);
+  return { ...org, ...(logo ? { logo } : {}), ...(knowdrugs ? { knowdrugs } : {}) };
+});
+
+function localMarket(code: string): LocalInfo["market"] {
+  const market = marketCountry(code);
+  if (!market) return undefined;
+  return {
+    currency: market.currency,
+    items: market.items.map((row) => {
+      const source = marketSource(row.source);
+      return {
+        ...row,
+        productKey: productKey(row.product),
+        sourceTitle: source?.publisher ?? row.source,
+        sourceUrl: source?.page ?? source?.url ?? "",
+        basis: source?.basis,
+      };
+    }),
+  };
+}
 
 /** The first dialable number in a field like "112 or 999". */
 export function dialable(value: string | undefined): string | undefined {
@@ -195,6 +267,8 @@ export function getLocalInfo(code: string): LocalInfo | undefined {
     organisations: rankOrganisations(
       organisations.filter((org) => org.country.toUpperCase() === file.country.toUpperCase())
     ),
+    market: localMarket(file.country),
+    advocacy: (({ local, europe }) => [...local, ...europe])(advocacyFor(file.country)),
   };
 }
 

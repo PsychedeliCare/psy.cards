@@ -41,7 +41,7 @@ export const improvementGroups: ImprovementGroup[] = [
         where: "App + web, global",
         impact: "critical",
         effort: "M",
-        status: "proposed",
+        status: "started",
       },
       {
         id: "recovery-position",
@@ -52,7 +52,7 @@ export const improvementGroups: ImprovementGroup[] = [
         substances: ["ghb/gbl", "opioids", "tramadol", "benzodiazepines", "alcohol", "ketamine", "dxm"],
         impact: "critical",
         effort: "S",
-        status: "proposed",
+        status: "started",
       },
       {
         id: "naloxone",
@@ -84,7 +84,7 @@ export const improvementGroups: ImprovementGroup[] = [
         substances: ["ghb/gbl", "mdma", "ketamine", "cocaine", "amphetamines"],
         impact: "high",
         effort: "M",
-        status: "proposed",
+        status: "started",
       },
       {
         id: "crisis-lines",
@@ -105,7 +105,7 @@ export const improvementGroups: ImprovementGroup[] = [
         substances: ["lsd", "mushrooms", "dmt", "mescaline", "2c-x", "5-meo-xxt", "ketamine", "dxm", "cannabis"],
         impact: "high",
         effort: "S",
-        status: "proposed",
+        status: "started",
       },
     ],
   },
@@ -310,7 +310,7 @@ export const improvementGroups: ImprovementGroup[] = [
         where: "Card back · help tile",
         impact: "high",
         effort: "M",
-        status: "proposed",
+        status: "started",
       },
       {
         id: "regional-law",

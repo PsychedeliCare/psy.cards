@@ -9,8 +9,8 @@ interface Props {
   locale?: Locale;
   currentPath?: string;
   variant?: "default" | "event";
-  /** When set, show Substances / Combos switcher in the header center. */
-  activeView?: "list" | "combos";
+  /** When set, show the Substances / Combos / Tools switcher in the header center. */
+  activeView?: "list" | "combos" | "tools";
   showLanguageSwitcher?: boolean;
 }
 
@@ -24,6 +24,7 @@ const {
 const ui = getUiMessages(locale);
 const homeHref = localePath(locale, "/");
 const combosHref = localePath(locale, "/combos");
+const toolsHref = localePath(locale, "/tools");
 ---
 
 <header
@@ -63,6 +64,15 @@ const combosHref = localePath(locale, "/combos");
               aria-current={activeView === "combos" ? "page" : undefined}
             >
               {t(locale, ui, "landing.navCombos")}
+            </a>
+          </li>
+          <li>
+            <a
+              href={toolsHref}
+              class:list={["view-link", activeView === "tools" && "is-active"]}
+              aria-current={activeView === "tools" ? "page" : undefined}
+            >
+              {t(locale, ui, "landing.navTools")}
             </a>
           </li>
         </ul>

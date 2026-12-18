@@ -3,6 +3,7 @@ import "../styles/global.css";
 import PreviewBanner from "./PreviewBanner.astro";
 import PwaShell from "./PwaShell.astro";
 import BodyDock from "./BodyDock.astro";
+import DoseClock from "./DoseClock.astro";
 import SiteHeader from "./SiteHeader.astro";
 import { PWA_THEME_COLOR } from "../pwa-config";
 import { pwaInfo } from "virtual:pwa-info";
@@ -10,6 +11,7 @@ import type { Locale } from "../i18n/locales";
 import { getUiMessages } from "../i18n/load-locale";
 import { localePath } from "../i18n/locales";
 import { getColumns } from "../data/config";
+import { pageTools } from "../i18n/page-tools";
 import { stripLocalePrefix } from "../i18n/paths";
 
 interface Props {
@@ -18,8 +20,8 @@ interface Props {
   description?: string;
   colorScheme?: "dark" | "light" | "normal";
   headerVariant?: "default" | "event";
-  /** Show Substances / Combos switcher in the sticky header center. */
-  headerView?: "list" | "combos";
+  /** Show the Substances / Combos / Tools switcher in the sticky header center. */
+  headerView?: "list" | "combos" | "tools";
   showLanguageSwitcher?: boolean;
   comboRoute?: string;
   substanceBase?: string;
@@ -52,6 +54,7 @@ const i18nPayload = JSON.stringify({
   columns: getColumns(locale),
   comboRoute,
   substanceBase,
+  tools: pageTools(locale),
 });
 ---
 
@@ -99,17 +102,22 @@ const i18nPayload = JSON.stringify({
     <PreviewBanner locale={locale} />
     <PwaShell locale={locale} />
     <BodyDock locale={locale} />
+    <DoseClock locale={locale} />
     <script src="../scripts/pwa.ts"></script>
     <script>
       import { initSmilesDrawer } from "../scripts/smiles-drawer.ts";
       import { initSubstanceCards } from "../scripts/substance-card.ts";
       import { initBodyDock } from "../scripts/body-dock.ts";
       import { initLocalInfo } from "../scripts/local-info.ts";
+      import { initDoseClock } from "../scripts/dose-clock.ts";
+      import { initMarketCart } from "../scripts/market-cart.ts";
 
       initBodyDock();
       initLocalInfo();
       initSubstanceCards();
       initSmilesDrawer();
+      initDoseClock();
+      initMarketCart();
     </script>
   </body>
 </html>

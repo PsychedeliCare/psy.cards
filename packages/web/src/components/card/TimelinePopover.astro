@@ -10,7 +10,7 @@
 import { Icon } from "@twodft/astro-icon/components";
 import type { CardData } from "../../data/harm-reduction";
 import { shortCitation } from "../../data/neuroplasticity";
-import type { Locale } from "../../i18n/locales";
+import { localePath, type Locale } from "../../i18n/locales";
 import { getUiMessages } from "../../i18n/load-locale";
 import { t, tFormat } from "../../i18n/ui";
 import { buildEffectTimeline } from "../../lib/effect-curve";
@@ -179,6 +179,16 @@ const closeLabel = t(locale, ui, "layout.close");
           />
           <output class="psy-time__relative" data-timeline-relative></output>
           <button type="button" class="psy-time__reset" data-timeline-reset>{t(locale, ui, "timeline.now")}</button>
+          <div class="psy-extra-log">
+            <button type="button" class="psy-extra-btn" data-timeline-log>
+              <Icon name="ph:notebook-fill" aria-hidden="true" />
+              <span data-timeline-log-idle>{t(locale, ui, "timeline.log")}</span>
+              <span data-timeline-log-done hidden>{t(locale, ui, "timeline.logged")}</span>
+            </button>
+            <a class="psy-extra-link" href={localePath(locale, "/tools/logbook")} data-timeline-log-link hidden>
+              {t(locale, ui, "timeline.logOpen")}
+            </a>
+          </div>
         </div>
       </section>
 
@@ -240,9 +250,10 @@ const closeLabel = t(locale, ui, "layout.close");
       )}
 
       <p class="psy-popover__note psy-time__notes">
-        {t(locale, ui, "timeline.estimate")}
+        {t(locale, ui, "timeline.estimate")}{" "}
         <span data-timeline-daylight></span>
-        {t(locale, ui, "timeline.privacy")}
+        {t(locale, ui, "timeline.privacy")}{" "}
+        {t(locale, ui, "timeline.logPrivacy")}
       </p>
     </div>
 

@@ -1,0 +1,369 @@
+{
+  "$comment": "Constants of the web Tools section (packages/web/src/data/tool-constants.ts). Every number names a source id from `sources`; packages/web/scripts/tools-data.test.mjs checks it. `pages` lists the sources shown under each tool, in order. Notes say what a source supports; research notes with how each was read were compiled on 2026-12-18.",
+  "asOf": "2026-12",
+  "sources": {
+    "erc2025lay": {
+      "title": "European Resuscitation Council (2025). The ERC Guidelines 2025 on Resuscitation for Everyone.",
+      "url": "https://www.erc.edu/media/p5ymaeej/gl2025_layperson_book_ipdf-v11-e.pdf",
+      "note": "Check, call, CPR; chest compressions 100–120 a minute; recovery position; naloxone for a suspected opioid overdose."
+    },
+    "erc2021fa": {
+      "title": "Zideman DA et al. (2021). European Resuscitation Council Guidelines 2021: First aid. Resuscitation 161:270–290.",
+      "url": "https://doi.org/10.1016/j.resuscitation.2021.02.013",
+      "note": "The recovery position, step by step."
+    },
+    "erc2021bls": {
+      "title": "Olasveengen TM et al. (2021). European Resuscitation Council Guidelines 2021: Basic Life Support. Resuscitation 161:98–114.",
+      "url": "https://doi.org/10.1016/j.resuscitation.2021.02.009",
+      "note": "Unresponsive and not breathing normally, gasping included: call and start chest compressions."
+    },
+    "toxinfo145": {
+      "title": "Tox Info Suisse. Vergiftungsnotruf 145.",
+      "url": "https://www.toxinfo.ch/notruf-145",
+      "note": "What a poison centre asks: who, what, how, how much, when, what else. No vomiting, no fluids."
+    },
+    "frankEmergency": {
+      "title": "Talk to Frank. What to do in an emergency.",
+      "url": "https://www.talktofrank.com/get-help/what-to-do-in-an-emergency",
+      "note": "Stay with the person; unconscious but breathing means the recovery position."
+    },
+    "nhsPoisoning": {
+      "title": "NHS. Poisoning.",
+      "url": "https://www.nhs.uk/conditions/poisoning/"
+    },
+    "nhsBreathing": {
+      "title": "NHS. Breathing exercises for stress (reviewed June 2026).",
+      "url": "https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/breathing-exercises-for-stress/",
+      "note": "Count 1 to 5 in, 1 to 5 out, for at least 5 minutes."
+    },
+    "zaccaro2018": {
+      "title": "Zaccaro A et al. (2018). How Breath-Control Can Change Your Life: A Systematic Review on Psycho-Physiological Correlates of Slow Breathing. Frontiers in Human Neuroscience 12:353.",
+      "url": "https://doi.org/10.3389/fnhum.2018.00353",
+      "note": "Slow breathing, around 6 breaths a minute, in healthy adults. Modest evidence."
+    },
+    "urmc2018": {
+      "title": "Smith S (2018). 5-4-3-2-1 Coping Technique for Anxiety. University of Rochester Medical Center.",
+      "url": "https://www.urmc.rochester.edu/behavioral-health-partners/bhp-blog/april-2018/5-4-3-2-1-coping-technique-for-anxiety"
+    },
+    "zendo2025": {
+      "title": "Zendo Project (2025). Four Principles of Psychedelic Care.",
+      "url": "https://zendoproject.org/wp-content/uploads/2025/07/4-Principles-of-Psychedelic-Care.pdf",
+      "note": "Safe space; sitting, not guiding; through, not down; difficult is not necessarily bad."
+    },
+    "tripsitIrl": {
+      "title": "TripSit wiki (2015). How To Tripsit In Real Life.",
+      "url": "https://wiki.tripsit.me/wiki/How_To_Tripsit_In_Real_Life",
+      "note": "Community guidance on sitting with someone."
+    },
+    "isbell1961": {
+      "title": "Isbell H, Wolbach AB, Wikler A, Miner EJ (1961). Cross tolerance between LSD and psilocybin. Psychopharmacologia 2(3):147–159.",
+      "url": "https://doi.org/10.1007/BF00407974",
+      "note": "Tolerance crosses between LSD and psilocybin in both directions; largely gone three days after stopping."
+    },
+    "buchborn2016": {
+      "title": "Buchborn T, Grecksch G, Dieterich DC, Höllt V (2016). Tolerance to Lysergic Acid Diethylamide: Overview, Correlates, and Clinical Implications. In: Neuropathology of Drug Addictions and Substance Misuse, vol. 2, 846–858.",
+      "url": "https://doi.org/10.1016/B978-0-12-800212-4.00079-0",
+      "note": "Effects about halve by the second daily dose; about 5 days without to reverse fully; more LSD does not restore the effect."
+    },
+    "passie2008": {
+      "title": "Passie T et al. (2008). The Pharmacology of Lysergic Acid Diethylamide: A Review. CNS Neuroscience & Therapeutics 14(4):295–314.",
+      "url": "https://doi.org/10.1111/j.1755-5949.2008.00059.x"
+    },
+    "holze2022": {
+      "title": "Holze F et al. (2022). Direct comparison of the acute effects of lysergic acid diethylamide and psilocybin in a double-blind placebo-controlled study in healthy subjects. Neuropsychopharmacology 47(6):1180–1187.",
+      "url": "https://doi.org/10.1038/s41386-022-01297-2",
+      "note": "20 mg psilocybin is likely equivalent to 100 µg LSD base (interpolated from 15/30 mg and 100/200 µg)."
+    },
+    "tsujikawa2003": {
+      "title": "Tsujikawa K et al. (2003). Morphological and chemical analysis of magic mushrooms in Japan. Forensic Science International 138(1–3):85–90.",
+      "url": "https://doi.org/10.1016/j.forsciint.2003.08.009",
+      "note": "Psilocybin in dried Psilocybe cubensis: 0.37–1.30 % of dry weight (abstract)."
+    },
+    "gotvaldova2022": {
+      "title": "Gotvaldová K et al. (2022). Extensive Collection of Psychotropic Mushrooms with Determination of Their Tryptamine Alkaloids. International Journal of Molecular Sciences 23(22):14068.",
+      "url": "https://doi.org/10.3390/ijms232214068",
+      "note": "Some dried P. cubensis held far less psilocybin: 0.65–3.5 mg per gram."
+    },
+    "lsdcalc": {
+      "title": "LSD Tolerance Calculator (community project, 2020). Source of the curve; not a scientific source.",
+      "url": "https://lsdtolerancecalculator.github.io/",
+      "note": "extra = last dose × (2.80059565 × days^−0.412565956 − 1). No derivation has been published."
+    },
+    "trippingly2018": {
+      "title": "Trippingly (2018). LSD Tolerance Estimations. Not a scientific source.",
+      "url": "https://www.trippingly.net/lsd-studies/2018/6/22/lsd-tollerance-estimations",
+      "note": "Calls the formula a non-scientific estimate from users' reports."
+    },
+    "swissmint2024": {
+      "title": "Swissmint (2024). Technical data of legal tender Swiss coins.",
+      "url": "https://www.swissmint.ch/dam/en/sd-web/6gP7kfXScLTz/1-technisch-daten-chmuenzen-dfie.pdf",
+      "note": "Nominal weights; no tolerance is published."
+    },
+    "snbCoins": {
+      "title": "Swiss National Bank. Coins.",
+      "url": "https://www.snb.ch/en/the-snb/mandates-goals/cash/coins"
+    },
+    "ecbCoins": {
+      "title": "European Central Bank. Euro coins: common sides.",
+      "url": "https://www.ecb.europa.eu/euro/coins/common/html/index.en.html",
+      "note": "Nominal weights; the same in every country."
+    },
+    "iso7810_2003": {
+      "title": "ISO/IEC 7810:2003. Identification cards: physical characteristics (catalogue abstract). ID-1 is 85.60 × 53.98 mm.",
+      "url": "https://www.evs.ee/en/iso-iec-7810-2003"
+    },
+    "kostelanska2022": {
+      "title": "Kostelanská K et al. (2022). Comparative Study of Powder Carriers Physical and Structural Properties. Pharmaceutics 14(4):818.",
+      "url": "https://doi.org/10.3390/pharmaceutics14040818",
+      "note": "Bulk density of 14 pharmaceutical powders: 0.03 to 0.95 g/cm³ (Table 6). None is a street drug."
+    },
+    "dancesafeScale": {
+      "title": "DanceSafe. Milligram Scale (product page).",
+      "url": "https://dancesafe.org/product/milligram-scale/",
+      "note": "Advises against weighing less than about 50 mg."
+    },
+    "tripsitScales": {
+      "title": "TripSit wiki. Scales.",
+      "url": "https://wiki.tripsit.me/wiki/Scales",
+      "note": "Don't assume accuracy below 50 mg; dose by volume for anything active at lower amounts."
+    }
+  },
+  "pages": {
+    "sos": [
+      "erc2025lay",
+      "erc2021fa",
+      "erc2021bls",
+      "toxinfo145",
+      "frankEmergency",
+      "nhsPoisoning"
+    ],
+    "logbook": [],
+    "calm": [
+      "nhsBreathing",
+      "zaccaro2018",
+      "urmc2018",
+      "zendo2025",
+      "tripsitIrl"
+    ],
+    "buddy": [],
+    "tolerance": [
+      "isbell1961",
+      "buchborn2016",
+      "passie2008",
+      "holze2022",
+      "tsujikawa2003",
+      "gotvaldova2022",
+      "lsdcalc",
+      "trippingly2018"
+    ],
+    "powder": [
+      "swissmint2024",
+      "snbCoins",
+      "ecbCoins",
+      "iso7810_2003",
+      "kostelanska2022",
+      "dancesafeScale",
+      "tripsitScales"
+    ],
+    "market": [],
+    "prompts": []
+  },
+  "sos": {
+    "$comment": "Chest compressions per minute, for the wording 'about two pushes a second'.",
+    "compressionsPerMinute": {
+      "low": 100,
+      "high": 120
+    },
+    "sources": [
+      "erc2025lay",
+      "erc2021bls"
+    ]
+  },
+  "tolerance": {
+    "$comment": "extra = lastDose * (a * days^b - 1): the curve public LSD tolerance calculators share. No derivation has been published (sources lsdcalc, trippingly2018), so the page calls it a community estimate and prints what the human studies found next to it. `studies` are days without use.",
+    "a": 2.80059565,
+    "b": -0.412565956,
+    "minDays": 1,
+    "curveSources": [
+      "lsdcalc",
+      "trippingly2018"
+    ],
+    "lsdUgPerPsilocybinMg": 5,
+    "equivalenceSource": "holze2022",
+    "mushroomPsilocybinMgPerG": {
+      "low": 3.7,
+      "high": 13,
+      "source": "tsujikawa2003"
+    },
+    "studies": {
+      "largelyGoneDays": 3,
+      "goneDays": {
+        "low": 5,
+        "high": 6
+      },
+      "sources": [
+        "isbell1961",
+        "buchborn2016",
+        "passie2008"
+      ]
+    },
+    "sources": [
+      "isbell1961",
+      "buchborn2016",
+      "passie2008",
+      "holze2022",
+      "tsujikawa2003",
+      "lsdcalc"
+    ]
+  },
+  "powder": {
+    "card": {
+      "widthMm": 85.6,
+      "heightMm": 53.98,
+      "source": "iso7810_2003"
+    },
+    "coins": [
+      {
+        "id": "chf-0.05",
+        "currency": "CHF",
+        "label": "CHF 0.05",
+        "massG": 1.8,
+        "source": "swissmint2024"
+      },
+      {
+        "id": "chf-0.10",
+        "currency": "CHF",
+        "label": "CHF 0.10",
+        "massG": 3.0,
+        "source": "swissmint2024"
+      },
+      {
+        "id": "chf-0.20",
+        "currency": "CHF",
+        "label": "CHF 0.20",
+        "massG": 4.0,
+        "source": "swissmint2024"
+      },
+      {
+        "id": "chf-0.50",
+        "currency": "CHF",
+        "label": "CHF 0.50",
+        "massG": 2.2,
+        "source": "swissmint2024"
+      },
+      {
+        "id": "chf-1",
+        "currency": "CHF",
+        "label": "CHF 1",
+        "massG": 4.4,
+        "source": "swissmint2024"
+      },
+      {
+        "id": "chf-2",
+        "currency": "CHF",
+        "label": "CHF 2",
+        "massG": 8.8,
+        "source": "swissmint2024"
+      },
+      {
+        "id": "chf-5",
+        "currency": "CHF",
+        "label": "CHF 5",
+        "massG": 13.2,
+        "source": "swissmint2024"
+      },
+      {
+        "id": "eur-0.01",
+        "currency": "EUR",
+        "label": "€ 0.01",
+        "massG": 2.3,
+        "source": "ecbCoins"
+      },
+      {
+        "id": "eur-0.02",
+        "currency": "EUR",
+        "label": "€ 0.02",
+        "massG": 3.06,
+        "source": "ecbCoins"
+      },
+      {
+        "id": "eur-0.05",
+        "currency": "EUR",
+        "label": "€ 0.05",
+        "massG": 3.92,
+        "source": "ecbCoins"
+      },
+      {
+        "id": "eur-0.10",
+        "currency": "EUR",
+        "label": "€ 0.10",
+        "massG": 4.1,
+        "source": "ecbCoins"
+      },
+      {
+        "id": "eur-0.20",
+        "currency": "EUR",
+        "label": "€ 0.20",
+        "massG": 5.74,
+        "source": "ecbCoins"
+      },
+      {
+        "id": "eur-0.50",
+        "currency": "EUR",
+        "label": "€ 0.50",
+        "massG": 7.8,
+        "source": "ecbCoins"
+      },
+      {
+        "id": "eur-1",
+        "currency": "EUR",
+        "label": "€ 1",
+        "massG": 7.5,
+        "source": "ecbCoins"
+      },
+      {
+        "id": "eur-2",
+        "currency": "EUR",
+        "label": "€ 2",
+        "massG": 8.5,
+        "source": "ecbCoins"
+      }
+    ],
+    "bulkDensityGPerCm3": {
+      "$comment": "Three measured powders from Table 6: Neusilin UFL2, microcrystalline cellulose (Avicel PH 101), bentonite.",
+      "fluffy": 0.09,
+      "medium": 0.35,
+      "dense": 0.76,
+      "source": "kostelanska2022"
+    },
+    "discHeightMm": 1,
+    "volumetricBelowMg": 50,
+    "volumetricSources": [
+      "dancesafeScale",
+      "tripsitScales"
+    ],
+    "sources": [
+      "swissmint2024",
+      "ecbCoins",
+      "iso7810_2003",
+      "kostelanska2022",
+      "dancesafeScale",
+      "tripsitScales"
+    ]
+  },
+  "calm": {
+    "breathing": {
+      "inhaleSeconds": 5,
+      "exhaleSeconds": 5,
+      "minutes": 5,
+      "source": "nhsBreathing"
+    },
+    "sources": [
+      "nhsBreathing",
+      "zaccaro2018",
+      "urmc2018",
+      "zendo2025",
+      "tripsitIrl"
+    ]
+  }
+}

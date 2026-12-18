@@ -8,6 +8,7 @@
  * Every card on the page is A6 (105 × 148 mm), the size of the printed set.
  * The hero reuses the /logo three.js intro (scripts/logo/).
  */
+import { pageTools } from "../i18n/page-tools";
 import "../styles/global.css";
 import "../styles/about.css";
 import { Icon } from "@twodft/astro-icon/components";
@@ -70,6 +71,7 @@ const i18nPayload = JSON.stringify({
   columns,
   comboRoute: LINKS.combos,
   substanceBase: localePath(locale, "/"),
+  tools: pageTools(locale),
 });
 
 // Hero: the /logo fan, one card per category with its emblematic molecule.

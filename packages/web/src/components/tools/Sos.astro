@@ -1,0 +1,112 @@
+---
+/**
+ * Emergency view. Works without JavaScript and offline: the page ships with
+ * 112 and every instruction; the script only swaps in the local number.
+ */
+import { Icon } from "@twodft/astro-icon/components";
+import type { Locale } from "../../i18n/locales";
+import { localePath } from "../../i18n/locales";
+import { toolT } from "../../i18n/tools";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const tt = toolT(locale);
+const recovery = tt.list("sos.recovery");
+
+/** Top view, head to the left; the helper kneels at the bottom edge. */
+const figures = [
+  // On the back, near arm out at a right angle.
+  ["M30 34H66", "M66 33L104 29", "M66 35L104 39", "M35 36V53H24", "M35 32L58 26"],
+  // Far arm across the chest, hand at the near cheek.
+  ["M30 34H66", "M66 33L104 29", "M66 35L104 39", "M35 36V53H24", "M35 32L44 43L27 42"],
+  // Far knee up, then roll towards the helper.
+  ["M30 34H66", "M66 33L84 15L96 31", "M66 35L104 39", "M35 36V53H24", "M35 32L44 43L27 42"],
+  // On the side: top leg bent forward, head tilted back.
+  ["M30 36H66", "M66 36L82 53L101 51", "M66 36L104 34", "M35 38L37 55L25 57", "M35 36L30 44L22 43"],
+];
+---
+
+<div class="tl-stack" data-sos>
+  <a class="tl-call" href="tel:112" data-sos-call data-label={tt.text("sos.call", { number: "{number}" })}>
+    <Icon name="ph:phone-call-fill" aria-hidden="true" />
+    <span data-sos-call-label>{tt.text("sos.call", { number: "112" })}</span>
+  </a>
+
+  <div class="tl-row">
+    <p class="tl-note" data-sos-country data-template={tt.text("sos.numbersFor", { country: "{country}" })}>
+      {tt.text("sos.numbersGeneric")}
+    </p>
+    <button class="tl-btn tl-btn--quiet" type="button" popovertarget="country-picker">
+      <Icon name="ph:globe-hemisphere-west-bold" aria-hidden="true" />{tt.text("sos.changeCountry")}
+    </button>
+  </div>
+
+  <a class="tl-btn tl-btn--block" href="tel:" data-sos-poison hidden>
+    <Icon name="ph:first-aid-kit-fill" aria-hidden="true" />
+    <span>{tt.text("sos.poison")}</span>
+    <strong data-sos-poison-label></strong>
+  </a>
+  <p class="tl-note" data-sos-poison-note hidden></p>
+
+  <section class="tl-card tl-card--tint">
+    <h2>{tt.text("sos.whileWaiting")}</h2>
+    <ol class="tl-steps">
+      {tt.list("sos.steps").map((step) => <li>{step}</li>)}
+    </ol>
+  </section>
+
+  <section class="tl-card">
+    <h2>{tt.text("sos.recoveryTitle")}</h2>
+    <p class="tl-note">{tt.text("sos.recoveryLead")}</p>
+    <ol class="tl-recovery">
+      {
+        recovery.map((step, index) => (
+          <li>
+            <svg viewBox="8 8 104 58" aria-hidden="true">
+              <circle cx={index === 3 ? 21 : 22} cy={index === 3 ? 33 : 34} r="7.5" />
+              {figures[index]!.map((d) => <path d={d} />)}
+              {index === 2 && <path class="tl-recovery__arrow" d="M58 46Q66 62 80 56M80 56L73 54M80 56L78 63" />}
+            </svg>
+            <p><b>{index + 1}</b>{step}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="tl-card">
+    <h2>{tt.text("sos.tellTitle")}</h2>
+    <ul class="tl-bullets">
+      {tt.list("sos.tell").map((item) => <li>{item}</li>)}
+    </ul>
+    <p class="tl-note">{tt.text("sos.tellNote")}</p>
+    <div class="tl-stack" data-sos-log hidden>
+      <h3 class="tl-title">{tt.text("sos.logTitle")}</h3>
+      <ul class="tl-sos-log" data-sos-log-list></ul>
+      <p class="tl-note" data-sos-log-empty hidden>{tt.text("sos.logEmpty")}</p>
+      <p class="tl-note" data-sos-log-locked hidden>
+        {tt.text("sos.logLocked")}
+        <a href={localePath(locale, "/tools/logbook")}>{tt.text("sos.logOpen")}</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="tl-card" data-sos-police hidden>
+    <h2>{tt.text("sos.policeTitle")}</h2>
+    <p data-sos-police-text></p>
+  </section>
+
+  <section class="tl-card" data-sos-lines hidden>
+    <h2>{tt.text("sos.linesTitle")}</h2>
+    <p class="tl-note">{tt.text("sos.linesNote")}</p>
+    <ul class="tl-sos-lines" data-sos-lines-list></ul>
+  </section>
+</div>
+
+<script>
+  import { initSos } from "../../scripts/tools/sos.ts";
+  initSos();
+</script>

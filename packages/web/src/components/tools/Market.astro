@@ -1,0 +1,258 @@
+---
+/**
+ * Prices, purity and law reform per country. Everything is rendered at build
+ * time from prices.json and advocacy.json; the script only shows the section
+ * of the chosen country.
+ */
+import { getLocalInfo } from "../../data/local-info";
+import {
+  advocacyFor,
+  marketAsOf,
+  marketCaveat,
+  marketCountry,
+  marketCountryCodes,
+  productKey,
+  sourcesOf,
+  type AdvocacyOrganisation,
+  type PriceRow,
+} from "../../data/market";
+import { getColumns } from "../../data/config";
+import type { Locale } from "../../i18n/locales";
+import { localePath } from "../../i18n/locales";
+import { getUiMessages } from "../../i18n/load-locale";
+import { toolT } from "../../i18n/tools";
+import { t, tFormat } from "../../i18n/ui";
+import { formatMoney, formatPurity, mainStat, statRange } from "../../lib/tools/market-format";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const tt = toolT(locale);
+const ui = getUiMessages(locale);
+const regionNames = new Intl.DisplayNames([locale], { type: "region" });
+const order = getColumns(locale).map((column) => column.key);
+const rank = (key: string) => (order.indexOf(key) === -1 ? order.length : order.indexOf(key));
+const flag = (code: string) => [...code].map((char) => String.fromCodePoint(0x1f1e6 + char.charCodeAt(0) - 65)).join("");
+
+const countries = marketCountryCodes()
+  .map((code) => {
+    const market = marketCountry(code)!;
+    const local = getLocalInfo(code);
+    const items = [...market.items].sort(
+      (a, b) => rank(a.substance) - rank(b.substance) || a.product.localeCompare(b.product) || (a.price ? -1 : 1),
+    );
+    return {
+      code,
+      name: regionNames.of(code) ?? code,
+      currency: market.currency,
+      items,
+      status: (key: string) => local?.substances[key]?.status,
+      sources: sourcesOf(items),
+      reform: advocacyFor(code),
+    };
+  })
+  .sort((a, b) => a.name.localeCompare(b.name, locale));
+
+const europe = advocacyFor("EU").europe;
+const asOf = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }).format(new Date(`${marketAsOf}-01T12:00:00Z`));
+
+function priceText(row: PriceRow, currency: string) {
+  const main = mainStat(row.price);
+  if (!main) return undefined;
+  const range = statRange(row.price);
+  return {
+    value: `${formatMoney(main.value, currency, locale)} ${tFormat(locale, ui, "cart.per", { unit: t(locale, ui, `cart.units.${row.unit}`) })}`,
+    detail: [
+      t(locale, ui, `cart.stats.${main.kind}`),
+      range ? `${formatMoney(range.min, currency, locale)}–${formatMoney(range.max, currency, locale)}` : undefined,
+    ]
+      .filter(Boolean)
+      .join(" · "),
+  };
+}
+
+function purityText(row: PriceRow) {
+  const purity = row.purity;
+  const main = mainStat(purity);
+  if (!main || !purity) return undefined;
+  const range = statRange(purity);
+  return {
+    value: formatPurity(main.value, purity.unit, locale),
+    detail: [
+      t(locale, ui, `cart.stats.${main.kind}`),
+      range ? `${formatPurity(range.min, purity.unit, locale)}–${formatPurity(range.max, purity.unit, locale)}` : undefined,
+      purity.n ? tt.text("market.samples", { count: purity.n }) : undefined,
+    ]
+      .filter(Boolean)
+      .join(" · "),
+  };
+}
+
+const description = (org: AdvocacyOrganisation) => org.description[locale] ?? org.description.en ?? "";
+---
+
+<div class="tl-stack" data-market>
+  <label class="tl-field">
+    <span>{tt.text("market.country")}</span>
+    <select class="tl-input" data-market-select>
+      {countries.map((country) => <option value={country.code}>{flag(country.code)} {country.name}</option>)}
+    </select>
+  </label>
+  <p class="tl-note" data-market-none hidden>{tt.text("market.noCountry")}</p>
+
+  {
+    countries.map((country) => (
+      <section class="tl-stack" data-market-country={country.code} id={country.code.toLowerCase()} hidden>
+        <div class="tl-card">
+          <h2>
+            {flag(country.code)} {country.name}
+          </h2>
+          <div class="tl-table-wrap">
+            <table class="tl-table">
+              <thead>
+                <tr>
+                  <th scope="col">{tt.text("market.product")}</th>
+                  <th scope="col">{tt.text("market.price")}</th>
+                  <th scope="col">{tt.text("market.purity")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {country.items.map((row) => {
+                  const price = priceText(row, country.currency);
+                  const purity = purityText(row);
+                  const status = country.status(row.substance);
+                  const source = country.sources.find((entry) => entry.id === row.source);
+                  return (
+                    <tr>
+                      <th scope="row">
+                        <span class="tl-table__name">{t(locale, ui, `cart.products.${productKey(row.product)}`)}</span>
+                        {status && (
+                          <span class="tl-chip tl-table__status" data-status={status}>
+                            {t(locale, ui, `card.legalStatus.${status}`)}
+                          </span>
+                        )}
+                        <small>
+                          {row.period ?? row.year}
+                          {source?.basis && source.basis !== "methodology" && <> · {tt.text(`market.basis.${source.basis}`)}</>}
+                        </small>
+                      </th>
+                      <td>
+                        {price ? (
+                          <>
+                            <strong>{price.value}</strong>
+                            <small>{price.detail}</small>
+                          </>
+                        ) : (
+                          <small>{tt.text("market.noFigure")}</small>
+                        )}
+                      </td>
+                      <td>
+                        {purity ? (
+                          <>
+                            <strong>{purity.value}</strong>
+                            <small>{purity.detail}</small>
+                          </>
+                        ) : (
+                          <small>{tt.text("market.noFigure")}</small>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          {country.currency === "USD" && <p class="tl-note">{tt.text("market.usdNote")}</p>}
+        </div>
+
+        <div class="tl-card">
+          <h2>{tt.text("market.sourcesTitle")}</h2>
+          <ul class="tl-mk-sources">
+            {country.sources.map((source) => (
+              <li>
+                <a href={source.page ?? source.url} target="_blank" rel="noreferrer noopener">{source.title}</a>
+                <span>
+                  {source.publisher}, {source.year}
+                </span>
+                {source.note && <p class="tl-note">{source.note}</p>}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="tl-card">
+          <h2>{tt.text("market.reformTitle")}</h2>
+          <p class="tl-note">{tt.text("market.reformLead")}</p>
+          {country.reform.local.length === 0 && (
+            <p class="tl-note">{tt.text("market.reformNone", { country: country.name })}</p>
+          )}
+          <ul class="tl-mk-orgs">
+            {country.reform.local.map((org) => (
+              <li>
+                <a href={org.url} target="_blank" rel="noreferrer noopener">{org.name}</a>
+                <p>{description(org)}</p>
+                <p class="tl-mk-orgs__focus">
+                  {org.focus.map((focus) => <span class="tl-chip">{tt.text(`market.focus.${focus}`)}</span>)}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="tl-card">
+    <h2>{tt.text("market.reformTitle")} · {tt.text("market.reformEurope")}</h2>
+    <ul class="tl-mk-orgs">
+      {
+        europe.map((org) => (
+          <li>
+            <a href={org.url} target="_blank" rel="noreferrer noopener">{org.name}</a>
+            <p>{description(org)}</p>
+            <p class="tl-mk-orgs__focus">
+              {org.focus.map((focus) => <span class="tl-chip">{tt.text(`market.focus.${focus}`)}</span>)}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="tl-card tl-card--tint">
+    <h2>{tt.text("market.caveatTitle")}</h2>
+    <p>{tt.text("market.caveatOwn")}</p>
+    <blockquote class="tl-mk-quote" lang="en">
+      <p>“{marketCaveat.text}”</p>
+      {
+        marketCaveat.source && (
+          <footer>
+            <a href={marketCaveat.source.url} target="_blank" rel="noreferrer noopener">{marketCaveat.source.publisher}</a>
+          </footer>
+        )
+      }
+    </blockquote>
+    <p class="tl-note">{tt.text("market.snapshot", { date: asOf })}</p>
+  </section>
+
+  <section class="tl-card">
+    <h2>{tt.text("market.lawTitle")}</h2>
+    <p>{tt.text("market.lawLead")}</p>
+    <a class="tl-btn" href={localePath(locale, "/")}>{tt.text("market.lawOpen")}</a>
+  </section>
+</div>
+
+<noscript>
+  <style>
+    [data-market-country] {
+      display: grid !important;
+    }
+  </style>
+</noscript>
+
+<script>
+  import { initMarket } from "../../scripts/tools/market.ts";
+  initMarket();
+</script>

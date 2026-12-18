@@ -48,13 +48,14 @@
     "navCombos": "Combos",
     "closeCard": "Close card",
     "categoriesAria": "Substance categories",
-    "viewSwitchAria": "Switch between substances and combinations",
+    "viewSwitchAria": "Switch between substances, combinations and tools",
     "viewList": "List",
     "viewWheel": "Wheel",
     "browseSwitchAria": "Switch between wheel and list views",
     "tabUnreviewed": "Unreviewed",
     "unreviewedToggleTitle": "Show or hide substances awaiting peer review",
-    "unreviewedToggleAria": "Show unreviewed substances"
+    "unreviewedToggleAria": "Show unreviewed substances",
+    "navTools": "Tools"
   },
   "footer": {
     "projectBy": "A project by",
@@ -210,7 +211,11 @@
     "speciesInline": {
       "mouse": "mice",
       "rat": "rats"
-    }
+    },
+    "log": "Log this intake",
+    "logged": "In your logbook",
+    "logOpen": "Open the logbook",
+    "logPrivacy": "A logged intake stays in this browser only."
   },
   "timingChart": {
     "startTime": "Start time",
@@ -241,7 +246,8 @@
     "substanceCard": "Substance card",
     "navigate": "Navigate",
     "open": "Open",
-    "close": "Close"
+    "close": "Close",
+    "tool": "Tool"
   },
   "modal": {
     "noteOnPair": "Note on this pair",
@@ -403,7 +409,12 @@
       "info": "Information",
       "treatment": "Treatment",
       "poison-centre": "Poison centre"
-    }
+    },
+    "sosOpen": "Emergency view",
+    "toleranceOpen": "Tolerance estimate",
+    "cart": "Add to cart",
+    "knowdrugs": "On KnowDrugs",
+    "knowdrugsNote": "Warnings and drug checking results on knowdrugs.app"
   },
   "body": {
     "title": "Your body",
@@ -469,6 +480,89 @@
       "disconnective": "Disconnective",
       "transpersonal": "Transpersonal",
       "multisensory": "Multisensory"
+    }
+  },
+  "clock": {
+    "title": "Dose clock",
+    "open": "Open the dose clock",
+    "close": "Close the dose clock",
+    "takenAt": "taken at {time}",
+    "ago": "{span} ago",
+    "minutes": "{minutes} min",
+    "hours": "{hours} h",
+    "hoursMinutes": "{hours} h {minutes} min",
+    "phases": {
+      "onset": "coming up",
+      "peak": "peak",
+      "comedown": "coming down",
+      "after": "after-effects",
+      "done": "over"
+    },
+    "eases": "Main effects usually ease around {time}.",
+    "eased": "Main effects have usually eased by now.",
+    "noTiming": "No timing on the card for this one.",
+    "card": "Card",
+    "logbook": "Logbook",
+    "calm": "Calm",
+    "emergency": "Emergency",
+    "more": "+{count}",
+    "water": "Late night. Water and a snack?",
+    "dismiss": "Dismiss",
+    "prompt": "Yesterday: {name}. Draw an integration card?",
+    "promptOpen": "Draw a card",
+    "comboTitle": "{name} may still be active",
+    "comboBody": "Logged {span} ago. Together with {other}:",
+    "comboUnknown": "This pair is not in the combination chart. That means unknown, not safe.",
+    "comboSave": "Log it anyway",
+    "comboCancel": "Don't log",
+    "comboOpen": "Read about this combination",
+    "locked": "Your logbook is locked.",
+    "unlock": "Unlock it in the logbook",
+    "saved": "Logged.",
+    "notSaved": "Logged for this tab only: this browser is blocking storage."
+  },
+  "cart": {
+    "title": "Your cart is empty, by law",
+    "lead": "psy.cards sells nothing. This is what stands between you and a legal, tested supply.",
+    "status": "Legal status · {country}",
+    "statusUnknown": "Not recorded yet ({country}).",
+    "price": "Street price",
+    "purity": "Purity",
+    "noPrice": "No official figure ({country}).",
+    "priceSource": "{source}, {year}",
+    "checking": "Get it tested",
+    "noChecking": "No drug checking service on record ({country}).",
+    "reform": "Working to change the law",
+    "noReform": "No organisation on record yet ({country}).",
+    "market": "Prices and law in detail",
+    "noCountry": "Choose your country to see the law, prices and services.",
+    "chooseCountry": "Choose country",
+    "per": "per {unit}",
+    "units": {
+      "g": "g",
+      "tablet": "tablet",
+      "dose": "dose"
+    },
+    "stats": {
+      "mean": "mean",
+      "median": "median",
+      "typical": "typical",
+      "mode": "most common"
+    },
+    "products": {
+      "herbalCannabis": "Herbal cannabis",
+      "cannabisResin": "Cannabis resin",
+      "cocainePowder": "Cocaine powder",
+      "amphetamine": "Amphetamine",
+      "heroin": "Heroin",
+      "heroinBrown": "Heroin (brown)",
+      "heroinWhite": "Heroin (white)",
+      "ecstasyTablet": "Ecstasy tablet",
+      "ecstasy": "Ecstasy",
+      "mdmaPowder": "MDMA powder",
+      "lsdUnit": "LSD",
+      "ketamine": "Ketamine",
+      "mushrooms": "Mushrooms"
     }
   }
 }

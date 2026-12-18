@@ -2,6 +2,7 @@
 import OfflineCachePanel from "./OfflineCachePanel.astro";
 import PartnerLogos from "./PartnerLogos.astro";
 import type { Locale } from "../i18n/locales";
+import { localePath } from "../i18n/locales";
 import { getUiMessages } from "../i18n/load-locale";
 import { t } from "../i18n/ui";
 
@@ -68,6 +69,7 @@ const sourcesLabel = {
 
     <section class="footer-block credits" aria-label="Site credits">
       <p class="credit-links">
+        <a href={localePath(locale, "/tools")}>{t(locale, ui, "landing.navTools")}</a>
         <a href="https://psy.cards/sources" hreflang="en">{sourcesLabel}</a>
       </p>
       <p class="credit-links">

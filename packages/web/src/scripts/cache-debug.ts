@@ -1,3 +1,5 @@
+import { PRIVATE_DB, mayHaveRecords, wipeLogbook } from "../lib/private-store";
+
 const SYNC_STORAGE_KEY = "psy-cards-offline-sync";
 const ENTRY_PREVIEW_LIMIT = 40;
 
@@ -202,7 +204,7 @@ async function refreshInventory(): Promise<void> {
 
 async function clearEverything(): Promise<void> {
   const confirmed = window.confirm(
-    "Clear all service workers, Cache Storage entries, and offline sync data for psy.cards? The page will reload afterward."
+    "Clear all service workers, Cache Storage entries, and offline sync data for psy.cards? Your logbook is kept. The page will reload afterward."
   );
   if (!confirmed) return;
 
@@ -227,7 +229,9 @@ async function clearEverything(): Promise<void> {
       const databases = await indexedDB.databases();
       await Promise.all(
         databases.map((database) => {
-          if (!database.name) return Promise.resolve();
+          // The logbook is the visitor's own record, not a cache: it has its
+          // own button, and fixing a stale build must never cost it.
+          if (!database.name || database.name === PRIVATE_DB) return Promise.resolve();
           return new Promise<void>((resolve) => {
             const request = indexedDB.deleteDatabase(database.name!);
             request.onsuccess = () => resolve();
@@ -250,6 +254,33 @@ async function clearEverything(): Promise<void> {
   }
 }
 
+function showLogbookState(): void {
+  const state = query<HTMLElement>("[data-cache-logbook]");
+  const button = query<HTMLButtonElement>("[data-cache-logbook-delete]");
+  const present = mayHaveRecords();
+  if (state) {
+    state.textContent = present
+      ? "This browser holds logbook entries. Clear everything leaves them alone."
+      : "No logbook entries in this browser.";
+  }
+  if (button) button.disabled = !present;
+}
+
+async function deleteLogbook(): Promise<void> {
+  const confirmed = window.confirm(
+    "Delete every logbook entry, note and the passphrase from this browser? This cannot be undone."
+  );
+  if (!confirmed) return;
+  try {
+    await wipeLogbook();
+    setStatus("Logbook deleted.", "ok");
+  } catch (error) {
+    console.error(error);
+    setStatus("The logbook could not be deleted.", "warn");
+  }
+  showLogbookState();
+}
+
 export function initCacheDebugPage(): void {
   if (typeof window === "undefined") return;
   if (!query("[data-cache-page]")) return;
@@ -267,6 +298,14 @@ export function initCacheDebugPage(): void {
       void clearEverything();
     }
   );
+
+  query<HTMLButtonElement>("[data-cache-logbook-delete]")?.addEventListener(
+    "click",
+    () => {
+      void deleteLogbook();
+    }
+  );
+  showLogbookState();
 
   const params = new URLSearchParams(window.location.search);
   if (params.has("cleared")) {

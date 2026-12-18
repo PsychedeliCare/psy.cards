@@ -1,0 +1,100 @@
+---
+import "../../styles/tools.css";
+import { Icon } from "@twodft/astro-icon/components";
+import Layout from "../../components/Layout.astro";
+import Footer from "../../components/Footer.astro";
+import UnreviewedBanner from "../../components/UnreviewedBanner.astro";
+import Sos from "../../components/tools/Sos.astro";
+import Logbook from "../../components/tools/Logbook.astro";
+import Calm from "../../components/tools/Calm.astro";
+import Buddy from "../../components/tools/Buddy.astro";
+import Tolerance from "../../components/tools/Tolerance.astro";
+import Powder from "../../components/tools/Powder.astro";
+import Market from "../../components/tools/Market.astro";
+import Prompts from "../../components/tools/Prompts.astro";
+import type { Tool, ToolId } from "../../data/tools";
+import { toolSources } from "../../data/tool-constants";
+import { localePath, type Locale } from "../../i18n/locales";
+import { toolT } from "../../i18n/tools";
+
+interface Props {
+  locale?: Locale;
+  tool: Tool;
+}
+
+const { locale = "en", tool } = Astro.props;
+const tt = toolT(locale);
+const components = {
+  sos: Sos,
+  logbook: Logbook,
+  calm: Calm,
+  buddy: Buddy,
+  tolerance: Tolerance,
+  powder: Powder,
+  market: Market,
+  prompts: Prompts,
+} satisfies Record<ToolId, unknown>;
+const Body = components[tool.id];
+const name = tt.text(`hub.names.${tool.id}`);
+const sources = toolSources(tool.id);
+---
+
+<Layout
+  locale={locale}
+  title={`${name} · psy.cards`}
+  description={tt.text(`hub.taglines.${tool.id}`)}
+  headerView="tools"
+>
+  <main class:list={["tl-page", tool.hue]} data-tool={tool.id}>
+    <nav class="tl-crumbs" aria-label={tt.text("hub.title")}>
+      <a class="tl-pill" href={localePath(locale, "/tools")}>
+        <Icon name="ph:arrow-left-bold" aria-hidden="true" />
+        {tt.text("shell.back")}
+      </a>
+      {
+        tool.id !== "sos" && (
+          <a class="tl-pill tl-pill--sos" href={localePath(locale, "/tools/sos")}>
+            <Icon name="ph:siren-fill" aria-hidden="true" />
+            {tt.text("shell.emergency")}
+          </a>
+        )
+      }
+    </nav>
+
+    <header class="tl-head">
+      <span class="tl-head__icon"><Icon name={`ph:${tool.icon}`} aria-hidden="true" /></span>
+      <h1>{name}</h1>
+      <p class="tl-lead">{tt.text(`${tool.id}.lead`)}</p>
+    </header>
+
+    {tool.unreviewed && <UnreviewedBanner locale={locale} variant="compact" />}
+
+    <Body locale={locale} />
+
+    {
+      sources.length > 0 && (
+        <footer class="tl-sources">
+          <h2>{tt.text("shell.sources")}</h2>
+          <ol>
+            {sources.map((source) => (
+              <li>
+                {source.url ? (
+                  <a href={source.url} target="_blank" rel="noreferrer noopener">{source.title}</a>
+                ) : (
+                  source.title
+                )}
+                {source.note && <span class="tl-sources__note"> {source.note}</span>}
+              </li>
+            ))}
+          </ol>
+        </footer>
+      )
+    }
+
+    <p class="tl-foot">{tt.text("shell.privacy")} {tt.text("shell.notAdvice")}</p>
+  </main>
+
+  <Footer locale={locale} variant="narrow" />
+
+  <script is:inline id="psy-tools-i18n" type="application/json" set:html={tt.payload("hub", tool.id, ...(tool.id === "logbook" ? ["prompts"] : []))} />
+</Layout>

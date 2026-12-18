@@ -48,13 +48,14 @@
     "navCombos": "Combo",
     "closeCard": "Chiudi scheda",
     "categoriesAria": "Categorie di sostanze",
-    "viewSwitchAria": "Passa tra sostanze e combinazioni",
+    "viewSwitchAria": "Passa tra sostanze, combinazioni e strumenti",
     "viewList": "Elenco",
     "viewWheel": "Ruota",
     "browseSwitchAria": "Passa tra vista ruota e elenco",
     "tabUnreviewed": "Non revisionati",
     "unreviewedToggleTitle": "Mostra o nascondi le sostanze in attesa di peer review",
-    "unreviewedToggleAria": "Mostra le sostanze non revisionate"
+    "unreviewedToggleAria": "Mostra le sostanze non revisionate",
+    "navTools": "Strumenti"
   },
   "footer": {
     "projectBy": "Un progetto di",
@@ -210,7 +211,11 @@
     "speciesInline": {
       "mouse": "topi",
       "rat": "ratti"
-    }
+    },
+    "log": "Annota questa assunzione",
+    "logged": "Nel tuo diario",
+    "logOpen": "Apri il diario",
+    "logPrivacy": "Un'assunzione annotata resta solo in questo browser."
   },
   "timingChart": {
     "startTime": "Ora di inizio",
@@ -241,7 +246,8 @@
     "substanceCard": "Scheda sostanza",
     "navigate": "Naviga",
     "open": "Apri",
-    "close": "Chiudi"
+    "close": "Chiudi",
+    "tool": "Strumento"
   },
   "modal": {
     "noteOnPair": "Nota su questa coppia",
@@ -403,7 +409,12 @@
       "info": "Informazioni",
       "treatment": "Trattamento",
       "poison-centre": "Centro antiveleni"
-    }
+    },
+    "sosOpen": "Vista emergenza",
+    "toleranceOpen": "Stima della tolleranza",
+    "cart": "Aggiungi al carrello",
+    "knowdrugs": "Su KnowDrugs",
+    "knowdrugsNote": "Allerte e risultati di drug checking su knowdrugs.app"
   },
   "body": {
     "title": "Il tuo corpo",
@@ -469,6 +480,89 @@
       "disconnective": "Dissociativo",
       "transpersonal": "Transpersonale",
       "multisensory": "Multisensoriale"
+    }
+  },
+  "clock": {
+    "title": "Orologio delle assunzioni",
+    "open": "Apri l'orologio delle assunzioni",
+    "close": "Chiudi l'orologio delle assunzioni",
+    "takenAt": "assunto alle {time}",
+    "ago": "{span} fa",
+    "minutes": "{minutes} min",
+    "hours": "{hours} h",
+    "hoursMinutes": "{hours} h {minutes} min",
+    "phases": {
+      "onset": "salita",
+      "peak": "picco",
+      "comedown": "discesa",
+      "after": "effetti residui",
+      "done": "finito"
+    },
+    "eases": "Gli effetti principali di solito calano verso le {time}.",
+    "eased": "Gli effetti principali di solito sono già calati a quest'ora.",
+    "noTiming": "Nessuna durata sulla carta per questa sostanza.",
+    "card": "Carta",
+    "logbook": "Diario",
+    "calm": "Calma",
+    "emergency": "Emergenza",
+    "more": "+{count}",
+    "water": "È tardi. Acqua e uno spuntino?",
+    "dismiss": "Ignora",
+    "prompt": "Ieri: {name}. Peschi una carta d'integrazione?",
+    "promptOpen": "Pesca una carta",
+    "comboTitle": "{name} potrebbe essere ancora attivo",
+    "comboBody": "Annotato {span} fa. Insieme a {other}:",
+    "comboUnknown": "Questa coppia non è nella tabella delle combinazioni. Significa sconosciuto, non sicuro.",
+    "comboSave": "Annota comunque",
+    "comboCancel": "Non annotare",
+    "comboOpen": "Leggi su questa combinazione",
+    "locked": "Il tuo diario è bloccato.",
+    "unlock": "Sbloccalo nel diario",
+    "saved": "Annotato.",
+    "notSaved": "Annotato solo per questa scheda: questo browser blocca la memoria."
+  },
+  "cart": {
+    "title": "Il tuo carrello è vuoto, per legge",
+    "lead": "psy.cards non vende nulla. Ecco cosa ti separa da una sostanza legale e analizzata.",
+    "status": "Stato legale · {country}",
+    "statusUnknown": "Non ancora registrato ({country}).",
+    "price": "Prezzo di strada",
+    "purity": "Purezza",
+    "noPrice": "Nessun dato ufficiale ({country}).",
+    "priceSource": "{source}, {year}",
+    "checking": "Fallo analizzare",
+    "noChecking": "Nessun servizio di drug checking registrato ({country}).",
+    "reform": "Lavorano per cambiare la legge",
+    "noReform": "Nessuna organizzazione registrata per ora ({country}).",
+    "market": "Prezzi e legge in dettaglio",
+    "noCountry": "Scegli il tuo paese per vedere la legge, i prezzi e i servizi.",
+    "chooseCountry": "Scegli il paese",
+    "per": "per {unit}",
+    "units": {
+      "g": "g",
+      "tablet": "pastiglia",
+      "dose": "dose"
+    },
+    "stats": {
+      "mean": "media",
+      "median": "mediana",
+      "typical": "valore tipico",
+      "mode": "valore più frequente"
+    },
+    "products": {
+      "herbalCannabis": "Cannabis in erba",
+      "cannabisResin": "Hashish",
+      "cocainePowder": "Cocaina in polvere",
+      "amphetamine": "Amfetamina",
+      "heroin": "Eroina",
+      "heroinBrown": "Eroina (brown)",
+      "heroinWhite": "Eroina (bianca)",
+      "ecstasyTablet": "Pastiglia di ecstasy",
+      "ecstasy": "Ecstasy",
+      "mdmaPowder": "MDMA in polvere",
+      "lsdUnit": "LSD",
+      "ketamine": "Ketamina",
+      "mushrooms": "Funghi"
     }
   }
 }

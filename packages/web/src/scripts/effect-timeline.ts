@@ -4,10 +4,14 @@
  * time of intake.
  *
  * Daylight comes from the city the device's time zone is named after, so it
- * needs no location permission. The time of intake is kept in memory only.
+ * needs no location permission. The time of intake is kept in memory only,
+ * unless the visitor logs it: then it is in their logbook (in this browser),
+ * and the timeline starts from it the next time it opens.
  */
 import { clockTicks, skyGradient, sunEvents, type SunAltitude } from "../lib/daylight";
 import { getTimezoneLocation } from "../lib/timezone-location";
+import { listIntakes, mayHaveRecords, onLogChange } from "../lib/private-store";
+import { logIntakeChecked } from "./intake-guard";
 
 const CARD = "[data-timeline]";
 const MINUTE = 60_000;
@@ -17,6 +21,10 @@ const HALF_DAY_MINUTES = 720;
 
 /** Minutes between now and intake, by substance; unset means "now". */
 const intakes = new Map<string, number>();
+/** The logbook entry behind the time shown, by substance. */
+const logged = new Map<string, { id: string; at: number }>();
+/** A time changed this soon after logging is a correction, not a second intake. */
+const CORRECTION_MS = 12 * 60 * 60_000;
 let initialised = false;
 let altitudePromise: Promise<SunAltitude> | undefined;
 
@@ -151,6 +159,14 @@ function render(card: HTMLElement): void {
   if (output) output.textContent = relative;
   const reset = query<HTMLButtonElement>(card, "reset");
   if (reset) reset.disabled = minutes === 0;
+  const isLogged = logged.get(card.dataset.timeline ?? "")?.at === start;
+  const log = query<HTMLButtonElement>(card, "log");
+  if (log) {
+    log.disabled = isLogged;
+    query(card, "log-idle")?.toggleAttribute("hidden", isLogged);
+    query(card, "log-done")?.toggleAttribute("hidden", !isLogged);
+    query(card, "log-link")?.toggleAttribute("hidden", !isLogged);
+  }
 
   renderClock(card, start);
   renderNow(card, start);
@@ -176,6 +192,34 @@ function setIntake(card: HTMLElement, time: number | null): void {
   render(card);
 }
 
+/** Starts the timeline from a logged intake of this substance that is still running. */
+async function adoptLogged(card: HTMLElement): Promise<void> {
+  const key = card.dataset.timeline ?? "";
+  if (!mayHaveRecords() || intakes.has(key)) return;
+  const now = Date.now();
+  const span = Number(card.dataset.span) * HOUR;
+  const latest = (await listIntakes()).find(
+    (intake) => intake.substance === key && intake.at <= now && now - intake.at < span,
+  );
+  if (!latest || intakes.has(key)) return;
+  logged.set(key, { id: latest.id, at: Math.floor(latest.at / MINUTE) * MINUTE });
+  setIntake(card, latest.at);
+}
+
+async function logIntake(card: HTMLElement): Promise<void> {
+  const key = card.dataset.timeline ?? "";
+  const at = intakeTime(card);
+  const known = logged.get(key);
+  const saved = await logIntakeChecked({
+    substance: key,
+    at,
+    ...(known && Math.abs(known.at - at) < CORRECTION_MS ? { id: known.id } : {}),
+  });
+  if (!saved) return;
+  logged.set(key, { id: saved.id, at });
+  setIntake(card, at);
+}
+
 const cardOf = (target: EventTarget | null) => (target instanceof Element ? target.closest<HTMLElement>(CARD) : null);
 const openCards = () => document.querySelectorAll<HTMLElement>(`${CARD}:popover-open`);
 
@@ -188,12 +232,25 @@ export function initEffectTimelines(): void {
     "toggle",
     (event) => {
       const card = event.target;
-      if (card instanceof HTMLElement && card.matches(CARD) && (event as ToggleEvent).newState === "open") render(card);
+      if (card instanceof HTMLElement && card.matches(CARD) && (event as ToggleEvent).newState === "open") {
+        render(card);
+        void adoptLogged(card);
+      }
     },
     true,
   );
   // Opened by the URL before this script was ready.
-  openCards().forEach(render);
+  openCards().forEach((card) => {
+    render(card);
+    void adoptLogged(card);
+  });
+  // Deleted or wiped in the logbook: stop calling the time "logged".
+  onLogChange(() => {
+    if (!mayHaveRecords()) {
+      logged.clear();
+      openCards().forEach(render);
+    }
+  });
 
   document.addEventListener("input", (event) => {
     const card = cardOf(event.target);
@@ -215,9 +272,11 @@ export function initEffectTimelines(): void {
   });
 
   document.addEventListener("click", (event) => {
-    if (!(event.target instanceof Element) || !event.target.closest("[data-timeline-reset]")) return;
+    if (!(event.target instanceof Element)) return;
     const card = cardOf(event.target);
-    if (card) setIntake(card, null);
+    if (!card) return;
+    if (event.target.closest("[data-timeline-reset]")) setIntake(card, null);
+    else if (event.target.closest("[data-timeline-log]")) void logIntake(card);
   });
 
   let resizeFrame = 0;

@@ -1,0 +1,14 @@
+---
+import ToolsHubPage from "../../views/tools/ToolsHubPage.astro";
+import type { Locale } from "../../i18n/locales";
+
+export const prerender = true;
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props;
+---
+
+<ToolsHubPage locale={locale} />

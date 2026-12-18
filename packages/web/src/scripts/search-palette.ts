@@ -106,7 +106,7 @@ type ExtendedCombosData = {
 
 type SearchItem = {
   id: string;
-  kind: "substance" | "combo";
+  kind: "substance" | "combo" | "tool";
   title: string;
   subtitle: string;
   href: string;
@@ -153,6 +153,8 @@ function getResultClass(item: SearchItem): string {
     classes.push(`group-${item.group}`, "search-palette__result--substance");
   } else if (item.kind === "combo") {
     classes.push("search-palette__result--combo");
+  } else if (item.kind === "tool") {
+    classes.push("search-palette__result--tool");
   }
 
   return classes.join(" ");
@@ -259,6 +261,8 @@ function toSearchResult(item: SearchItem, query: string): SearchResult {
   if (matchedTerm && normalize(matchedTerm) === normalize(displayTitle)) {
     return { item, matchedTerm: undefined };
   }
+  // A tool's description is already its second line.
+  if (item.kind === "tool") return { item, matchedTerm: undefined };
 
   return { item, matchedTerm };
 }
@@ -556,6 +560,20 @@ function buildSearchItems(): SearchItem[] {
   }
 
   items.push(...aliasItems.values());
+
+  for (const tool of getPageI18n()?.tools ?? []) {
+    items.push({
+      id: `tool:${tool.id}`,
+      kind: "tool",
+      title: tool.title,
+      subtitle: tool.subtitle,
+      href: tool.href,
+      typeLabel: getUiString("search.tool", "Tool"),
+      aliases: [tool.id],
+      keywords: uniqueStrings([tool.id, tool.title, tool.subtitle]),
+      unreviewed: tool.unreviewed,
+    });
+  }
 
   return items;
 }
