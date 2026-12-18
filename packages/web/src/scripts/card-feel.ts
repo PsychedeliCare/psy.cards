@@ -129,12 +129,19 @@ function applyTilt(): void {
     // As on /about: the card gives way under the pointer.
     const rx = (0.5 - py) * 2 * max;
     const ry = (px - 0.5) * 2 * max * 1.2;
+    const angle = Math.hypot(rx, ry);
     wake(target);
     // One rotation about an axis in the card's plane (the `rotate` property),
     // so the flip's own `transform` and its transition stay untouched.
-    setProperty(target, "--tilt-ax", rx.toFixed(3));
-    setProperty(target, "--tilt-ay", ry.toFixed(3));
-    setProperty(target, "--tilt-a", `${Math.hypot(rx, ry).toFixed(2)}deg`);
+    if (angle < 0.01) {
+      setProperty(target, "--tilt-ax", "0");
+      setProperty(target, "--tilt-ay", "1");
+      setProperty(target, "--tilt-a", "0deg");
+    } else {
+      setProperty(target, "--tilt-ax", rx.toFixed(3));
+      setProperty(target, "--tilt-ay", ry.toFixed(3));
+      setProperty(target, "--tilt-a", `${angle.toFixed(2)}deg`);
+    }
   }
   if (face) {
     const rect = face.getBoundingClientRect();
@@ -271,6 +278,10 @@ function rideBicycle(bars: HTMLElement): void {
   const road = tops.map((point) => ({ x: point.x, y: Math.max(point.y, size.height) }));
   const start = road[0]!.x;
   const length = road.at(-1)!.x - start;
+  if (length <= 0) {
+    bike.remove();
+    return;
+  }
   const keyframes: Keyframe[] = road.map((point, index) => {
     const before = road[Math.max(0, index - 1)]!;
     const after = road[Math.min(road.length - 1, index + 1)]!;

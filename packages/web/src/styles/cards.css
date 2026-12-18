@@ -1784,13 +1784,35 @@ html[data-color-scheme="light"] .combo-card .status-tooltip {
 }
 
 .card-pull__card {
+  --pull-face: color-mix(in oklab, var(--color-ink-2) 95%, var(--hue, #888) 5%);
   position: absolute;
   top: 0;
   left: 0;
   overflow: hidden;
-  background-color: color-mix(in oklab, var(--hue), black 10%);
+  background:
+    radial-gradient(95% 48% at 100% 0%, color-mix(in oklab, var(--hue, #888) 12%, transparent), transparent 62%),
+    var(--pull-face);
   transform-origin: 0 0;
   will-change: transform;
+}
+
+html[data-color-scheme="light"] .card-pull__card {
+  --pull-face: color-mix(in oklab, #ffffff 94%, var(--hue, #888) 6%);
+}
+
+.card-pull__band {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  height: 1px;
+  transform-origin: 0 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--hue, #888), black 10%),
+    var(--hue, #888) 40%,
+    color-mix(in oklab, var(--hue, #888), white 18%)
+  );
 }
 
 .card-pull__label {

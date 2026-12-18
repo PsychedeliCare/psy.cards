@@ -3870,6 +3870,10 @@ html[data-color-scheme="light"] .psy-card[data-unreviewed="true"] {
   will-change: transform;
 }
 
+.psy-card[data-paging="drag"] {
+  transition: none;
+}
+
 /* …and springs back when the swipe stops short. */
 .psy-card[data-paging="settle"] {
   transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -3918,16 +3922,16 @@ html[data-card-paging] {
 
   .psy-card[data-peek-prev]::before {
     --peek-hue: var(--peek-prev);
-    right: calc(100% + 0.3em);
+    right: calc(100% + 0.2em);
     border-left: 0;
-    border-radius: 0 0.42em 0.42em 0;
+    border-radius: 0 0.36em 0.36em 0;
   }
 
   .psy-card[data-peek-next]::after {
     --peek-hue: var(--peek-next);
-    left: calc(100% + 0.3em);
+    left: calc(100% + 0.2em);
     border-right: 0;
-    border-radius: 0.42em 0 0 0.42em;
+    border-radius: 0.36em 0 0 0.36em;
   }
 
   .psy-deck:has(.psy-deck__radio[value="front"]:checked) > .psy-card[data-peek-prev]::before,
@@ -4083,16 +4087,15 @@ html[data-card-paging] {
   .psy-tile--effects[data-settle] .psy-effects li:nth-child(n + 8) { --chip: 7; }
 
   @keyframes psy-chip-settle {
-    0%,
-    100% {
+    from {
+      opacity: 0.72;
+      translate: 0 0.28em;
+      scale: 0.985;
+    }
+    to {
       opacity: 1;
       translate: 0 0;
       scale: 1;
-    }
-    28% {
-      opacity: 0.5;
-      translate: 0 0.36em;
-      scale: 0.97;
     }
   }
 }
@@ -4209,7 +4212,7 @@ html[data-card-paging] {
 
   @media (hover: hover) {
     .psy-fx-art__svg :is(.fx-ghost, .fx-line, .fx-accent, .fx-dot) {
-      transition: translate 260ms ease-out;
+      transition: translate 90ms ease-out;
     }
   }
 
@@ -4464,6 +4467,7 @@ html[data-card-paging] {
     --fx-turn: 24deg;
     transform-box: view-box;
     transform-origin: 140px 56px;
+    translate: calc(var(--fx-px, 0) * -3px) calc(var(--fx-py, 0) * -2px);
     animation: psy-fx-turn 9s ease-in-out infinite alternate;
   }
   .psy-fx-art[data-fx="time-hourglass"] path.fx-accent { --fx-fade: 0.4; animation: psy-fx-fade 1.6s ease-in-out infinite alternate; }

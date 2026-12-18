@@ -35,6 +35,8 @@ type Deck = {
   rect: Box;
   /** Corner radius of the deck's cards. */
   radius: number;
+  /** Top colored accent band height on the deck card, in px. */
+  band: number;
   /** Rows are covered from below, columns from the right. */
   isRow: boolean;
   /** The last card of a deck has nothing on top of it. */
@@ -55,6 +57,7 @@ type CardPull = {
   deck: Deck;
   layer: HTMLElement;
   card: HTMLElement;
+  band: HTMLElement;
   label: HTMLElement;
   shade: HTMLElement;
   lift: Animation | null;
@@ -157,7 +160,9 @@ function measureDeck(origin: HTMLElement): Deck | null {
     Math.min(height * (1 - TUCKED) - showing, rect.top - VIEWPORT_GUTTER)
   );
   const radius = Number.parseFloat(getComputedStyle(origin).borderTopLeftRadius) || 0;
-  return { origin, rect, radius, isRow, isLast: !next, travel, nextLeft, nextTop, edge, startLeft, startTop };
+  const heightPx = cell.height || 52;
+  const band = clamp(heightPx * 0.085, 3.5, 4.5);
+  return { origin, rect, radius, band, isRow, isLast: !next, travel, nextLeft, nextTop, edge, startLeft, startTop };
 }
 
 const LABEL_PROPS = [
@@ -220,23 +225,26 @@ function layerClip(deck: Deck, box: Box, { pull, morph }: Pose): string {
   return `polygon(${points.map(([x, y]) => `${x!.toFixed(2)}px ${y!.toFixed(2)}px`).join(", ")})`;
 }
 
-/** Lays the card out at `width`; its label and colours keep the deck's size at `scale`. */
-function layOut({ deck, card, label }: CardPull, width: number, height: number, scale: number): void {
-  const px = (value: number) => `${value / scale}px`;
+/** Lays the card out at `width`; its label and top band keep the deck's size at `scale`. */
+function layOut({ deck, card, band, label }: CardPull, width: number, height: number, scale: number): void {
   card.style.width = `${width}px`;
   card.style.height = `${height}px`;
-  card.style.backgroundImage = `linear-gradient(180deg, color-mix(in oklab, var(--hue), white 4%) 0, var(--hue) ${px(deck.rect.height * 0.6)}, color-mix(in oklab, var(--hue), black 10%) ${px(deck.rect.height)})`;
+  band.style.transform = `scaleY(${(deck.band / scale).toFixed(4)})`;
   label.style.transform = `scale(${1 / scale})`;
 }
 
 function surfaceKeyframe({ isRow }: Deck, pose: Pose, scale: number, radius: number): Keyframe {
-  // From the deck's own shadow to a deeper one as the card rises. Lengths are divided by the scale the
-  // card is drawn at, so they come out right on screen.
+  // From the deck's hairline border and overlap shadow to the modal card's deep shadow.
+  // Lengths are divided by the scale so borders stay crisp at 1px on screen.
   const height = Math.max(pose.pull * 0.6, between(pose.morph, 0, 0.5));
+  const light = document.documentElement.dataset.colorScheme === "light";
   const px = (value: number) => `${(value / scale).toFixed(2)}px`;
+  const edge = "color-mix(in oklab, var(--color-fg) 15%, transparent)";
+  const highlight = light ? "rgb(255 255 255 / 0.45)" : "rgb(255 255 255 / 0.14)";
+  const dropAlpha = light ? 0.22 : 0.58;
   return {
     borderRadius: `${radius.toFixed(2)}px`,
-    boxShadow: `inset ${px(isRow ? 0 : 1)} ${px(1)} 0 rgb(255 255 255 / 0.32), ${px(mix(isRow ? 0 : -2, 0, height))} ${px(mix(isRow ? -2 : 0, 18, height))} ${px(mix(5, 40, height))} ${px(mix(-1, -8, height))} rgb(0 0 0 / 0.5)`,
+    boxShadow: `inset 0 0 0 ${px(1)} ${edge}, inset ${px(isRow ? 0 : 1)} ${px(1)} 0 ${highlight}, ${px(mix(isRow ? 0 : -2, 0, height))} ${px(mix(isRow ? -2 : 0, 18, height))} ${px(mix(6, 40, height))} ${px(mix(-1, -8, height))} rgb(0 0 0 / ${dropAlpha})`,
   };
 }
 
@@ -248,12 +256,14 @@ function createPull(deck: Deck): CardPull {
   layer.setAttribute("aria-hidden", "true");
   const card = document.createElement("div");
   card.className = "card-pull__card";
-  card.style.setProperty("--hue", computed.getPropertyValue("--hue") || computed.backgroundColor);
+  card.style.setProperty("--hue", computed.getPropertyValue("--hue").trim() || computed.backgroundColor);
   card.style.filter = computed.filter;
+  const band = document.createElement("div");
+  band.className = "card-pull__band";
   const label = copyLabel(origin);
   label.style.width = `${rect.width}px`;
   label.style.height = `${rect.height}px`;
-  card.appendChild(label);
+  card.append(label, band);
 
   // The edge casts a soft shadow on the card behind it, as in the table.
   const shade = document.createElement("div");
@@ -267,7 +277,7 @@ function createPull(deck: Deck): CardPull {
   layer.append(card, shade);
   layer.style.clipPath = layerClip(deck, rect, { pull: 0, morph: 0 });
 
-  const pull: CardPull = { deck, layer, card, label, shade, lift: null, cancel: () => {} };
+  const pull: CardPull = { deck, layer, card, band, label, shade, lift: null, cancel: () => {} };
   layOut(pull, rect.width, rect.width * A6_RATIO, 1);
   return pull;
 }
@@ -367,7 +377,7 @@ export function animateCardPull(
     : { pull: 1, morph: 1 };
   interrupted = null;
 
-  const { deck, layer, card, label, shade, lift } = pull;
+  const { deck, layer, card, band, label, shade, lift } = pull;
   const { rect } = deck;
   const animations: Animation[] = [];
   // Parts of the modal that are not the card itself come in once it has landed.
@@ -425,7 +435,9 @@ export function animateCardPull(
     const target = surface.getBoundingClientRect();
     const scale = rect.width / target.width;
     const deckRadius = deck.radius / scale;
-    const targetRadius = Number.parseFloat(getComputedStyle(surface).borderTopLeftRadius) || 0;
+    const surfaceStyle = getComputedStyle(surface);
+    const targetRadius = Number.parseFloat(surfaceStyle.borderTopLeftRadius) || 0;
+    const targetBand = (Number.parseFloat(surfaceStyle.fontSize) || 14) * 0.32;
     layOut(pull, target.width, target.height, scale);
     panel.style.transformOrigin = `${target.left - panelBox.left}px ${target.top - panelBox.top}px`;
 
@@ -458,9 +470,12 @@ export function animateCardPull(
     run(card, poses.map(({ pose, size }) =>
       surfaceKeyframe(deck, pose, size, mix(deckRadius, targetRadius, pose.morph))
     ));
+    run(band, poses.map(({ pose, size }) => ({
+      transform: `scaleY(${(mix(deck.band, targetBand, pose.morph) / size).toFixed(4)})`,
+    })));
     run(layer, poses.map(({ pose, box }) => ({ clipPath: layerClip(deck, box, pose) })));
-    fade(panel, (morph) => between(morph, 0.08, 0.6));
-    fade(label, (morph) => 1 - between(morph, 0.04, 0.4));
+    fade(panel, (morph) => between(morph, 0.12, 0.55));
+    fade(label, (morph) => 1 - between(morph, 0.04, 0.35));
     fade(shade, (morph) => 1 - between(morph, 0, 0.12));
     // Covered by the modal's card by then: only its shadow is left to fade.
     fade(card, (morph) => 1 - between(morph, 0.8, 1));

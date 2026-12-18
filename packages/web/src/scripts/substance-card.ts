@@ -226,7 +226,7 @@ function handlePointerDown(event: PointerEvent): void {
   if (event.pointerType === "mouse" || !event.isPrimary) return;
   const target = event.target instanceof Element ? event.target : null;
   const deck = target?.closest<HTMLElement>(DECK);
-  if (!deck || !target?.closest(".psy-card") || target.closest("[popover]")) return;
+  if (!deck || deck.dataset.stackDepth !== undefined || !target?.closest(".psy-card") || target.closest("[popover]")) return;
   const spread = isSpread(deck);
   const paged = canPageCard(deck);
   if (spread && !paged) return;
@@ -1040,7 +1040,8 @@ function initPopoverTransitions(): void {
       const stack = activeStack().filter((el) => !closingPopovers.has(el));
       if (stack.length === 0) return;
 
-      // Allow interacting with the country picker popover opened from the body card.
+      // Allow interacting with modal dialogs (e.g. Cart / Intake guard) or the country picker.
+      if (document.querySelector("dialog[open]")) return;
       const countryPicker = document.querySelector<HTMLElement>("[data-country-picker]:popover-open");
       if (countryPicker && pointInRect(event.clientX, event.clientY, countryPicker.getBoundingClientRect())) {
         return;
@@ -1086,7 +1087,7 @@ function initPopoverTransitions(): void {
     "keydown",
     (event) => {
       if (event.key !== "Escape") return;
-      if (document.querySelector("[data-country-picker]:popover-open")) return;
+      if (document.querySelector("dialog[open], [data-country-picker]:popover-open")) return;
       if (!popTopPopover()) return;
       event.preventDefault();
       event.stopImmediatePropagation();

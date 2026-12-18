@@ -382,13 +382,14 @@ function leave(host: HTMLElement, deck: HTMLElement, direction: PageDirection): 
     return;
   }
   const from = new DOMMatrixReadOnly(getComputedStyle(card).transform).m41;
+  const turn = card.style.getPropertyValue("--page-turn") || "0deg";
   // Held until the new card has arrived, or is given up on.
   holdPage("turn");
   freePage("drag");
   arrival.leaving = card.animate(
     [
-      { transform: `translate3d(${from}px, 0, 0)`, opacity: 1 },
-      { transform: `translate3d(${from + direction * travel(deck, card)}px, 0, 0)`, opacity: 0 },
+      { transform: `translate3d(${from}px, 0, 0) rotate(${turn})`, opacity: 1 },
+      { transform: `translate3d(${from + direction * travel(deck, card)}px, 0, 0) rotate(${turn})`, opacity: 0 },
     ],
     { duration: 170, easing: "ease-in", fill: "forwards" }
   );
