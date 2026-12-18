@@ -1,0 +1,141 @@
+{
+  "title": "L'évaluation à l'arrivée",
+  "short": "Évaluation à l'arrivée",
+  "summary": "La première évaluation de toute personne qui pourrait avoir besoin d'aide, et quand faire appel à une aide médicale, psychiatrique ou à la sécurité.",
+  "lead": "Quand une personne qui pourrait avoir besoin d'aide arrive au dispositif, une première évaluation détermine le soutien adapté. Elle porte sur la sécurité, l'état médical de base, la stabilité mentale et émotionnelle, et le besoin d'une aide extérieure.",
+  "authors": ["Twilight"],
+  "takeaways": [
+    "Vérifie que les lieux sont sûrs avant d'approcher. En cas de violence ou d'arme, ta propre sécurité passe d'abord.",
+    "Pas de réaction, pas de pouls, voies aériennes obstruées, pas de respiration ou une blessure : **demande tout de suite une aide médicale**.",
+    "Idées suicidaires, risque de se faire du mal ou crise psychiatrique : appelle sans attendre du personnel qualifié et habilité.",
+    "Réévalue chaque personne accueillie au moins une fois par heure."
+  ],
+  "sections": [
+    {
+      "id": "protocol",
+      "title": "Le protocole",
+      "blocks": [
+        { "type": "list", "title": "Un dispositif de réassurance est fait pour", "items": [
+          "Les difficultés liées aux substances psychoactives, sans danger vital.",
+          "Les difficultés émotionnelles ou relationnelles, sans danger vital.",
+          "La dépression ou les états psychiques perturbés."
+        ] },
+        { "type": "p", "text": "L'équipe devrait élaborer et diffuser un protocole, et former tout le monde à le suivre pour évaluer, orienter et prendre en charge chaque personne qui se présente. Les accompagnant·es doivent déjà connaître les secours, l'équipe médicale, la sécurité et les forces de l'ordre présents sur l'événement. Voir [Travailler avec d'autres organisations](chapter:partners)." },
+        { "type": "steps", "title": "Les étapes de l'évaluation", "items": [
+          { "title": "Sécurité des lieux", "text": "Peut-on approcher sans danger ?" },
+          { "title": "Besoin médical immédiat", "text": "Réaction, pouls, voies aériennes, respiration, blessure." },
+          { "title": "Besoin psychiatrique immédiat", "text": "Suicide, automutilation, urgence psychiatrique." },
+          { "title": "Complications extérieures", "text": "Agression, violences conjugales ou sexuelles." },
+          { "title": "Le bon endroit pour accompagner", "text": "Les ami·es, un coin calme, l'espace de réassurance." },
+          { "title": "Suivi continu", "text": "Au moins une fois par heure." }
+        ] }
+      ]
+    },
+    {
+      "id": "safety",
+      "title": "Sécurité des lieux",
+      "blocks": [
+        { "type": "p", "text": "D'abord, observe l'endroit. Peux-tu approcher sans te mettre en danger, ni mettre la personne en danger ? Repère une structure qui risque de céder, un feu, la circulation, des fils électriques à nu, de l'eau qui s'écoule ou tout autre danger. S'il y en a, demande tout de suite de l'aide à l'organisation ou aux personnes désignées comme responsables. N'avance qu'une fois que c'est sûr." },
+        { "type": "callout", "tone": "danger", "title": "Violence ou armes",
+          "text": "Face à toute menace de violence, surtout s'il y a une arme, tu es d'abord et avant tout responsable de **ta propre sécurité**. Si tu te blesses en aidant une personne violente, ça fait un problème de plus. Même avec les meilleures intentions, n'ajoute pas ce problème-là." },
+        { "type": "p", "text": "Une fois en sécurité, aide à écarter la menace pour les autres personnes présentes, en général en appelant tout de suite la sécurité, l'équipe médicale ou les forces de l'ordre. Réfléchis bien avant de mettre d'autres festivalier·es à contribution, surtout si cette aide tarde à venir. Tout dispositif de réassurance doit se préparer à l'éventualité d'une personne psychiquement instable qui devient violente." }
+      ]
+    },
+    {
+      "id": "medical",
+      "title": "Besoin médical immédiat",
+      "blocks": [
+        { "type": "list", "title": "Évalue", "items": [
+          "La personne réagit-elle ?",
+          "A-t-elle un pouls ?",
+          "Ses voies aériennes sont-elles dégagées ?",
+          "Respire-t-elle ?",
+          "Présente-t-elle un signe de blessure, y compris un saignement, une fracture ou une brûlure ?"
+        ] },
+        { "type": "callout", "tone": "danger", "title": "Une aide médicale, tout de suite",
+          "text": "Un « non » à l'une des quatre premières questions, c'est une urgence : **demande immédiatement une aide médicale**. Si tu es formé·e, applique l'ABC des premiers secours ou, de préférence, le CAB (compressions thoraciques, contrôle des voies aériennes, respiration), avec réanimation cardio-pulmonaire si elle est indiquée. Au moindre signe de blessure : demande immédiatement une aide médicale. Voir [Urgence](tool:sos)." },
+        { "type": "p", "text": "À partir de là, la suite dépend des services présents sur l'événement." }
+      ]
+    },
+    {
+      "id": "psychiatric",
+      "title": "Besoin psychiatrique immédiat",
+      "blocks": [
+        { "type": "list", "title": "Demande-toi", "items": [
+          "La personne semble-t-elle suicidaire ?",
+          "Risque-t-elle de se faire du mal, volontairement ou par accident ?",
+          "Pourrait-il s'agir d'une urgence psychiatrique ou d'un trouble psychique important ?"
+        ] },
+        { "type": "callout", "tone": "danger", "title": "Besoin de soins psychiatriques",
+          "text": "Si du personnel qualifié et habilité est disponible, **demande son aide immédiatement**. S'il n'y en a pas, évalue avec soin ta capacité à gérer la situation et les moyens dont tu disposes." },
+        { "type": "terms", "items": [
+          { "term": "Automutilation en cours", "text": "La personne se frappe avec des objets durs, se coupe ou se mutile d'une autre façon. L'idéal est de la maîtriser sans danger, mais c'est difficile. Il est indispensable de l'emmener vers la structure médicale qualifiée la plus proche." },
+          { "term": "Arrêt d'un traitement antipsychotique", "text": "L'arrêt brutal d'antipsychotiques prescrits peut rendre très instable et agressif, et l'équipe ignore souvent pourquoi. Pas rare sur les longs festivals. Les substances peuvent en faire une crise dangereuse pour soi ou autrui. Prévois une contention éventuelle et le transport vers la structure médicale la plus proche." }
+        ] },
+        { "type": "callout", "tone": "warn", "title": "La contention est risquée",
+          "text": "Les accompagnant·es peuvent se blesser. Le matériel de contention peut être illégal là où se tient l'événement, sauf s'il est posé par du personnel habilité. Les forces de l'ordre peuvent voir dans une contention physique des coups et blessures. Mal posé, ce matériel peut gêner la circulation ou la respiration et causer **des blessures graves, voire la mort**. Chaque équipe doit décider au mieux de la conduite à tenir." }
+      ]
+    },
+    {
+      "id": "complications",
+      "title": "Complications extérieures",
+      "blocks": [
+        { "type": "list", "title": "À garder en tête", "items": [
+          "Une agression physique.",
+          "Des violences conjugales ou familiales liées à l'état de la personne.",
+          "Une agression sexuelle."
+        ] },
+        { "type": "callout", "tone": "danger", "title": "Demande de l'aide tout de suite",
+          "text": "Si tu soupçonnes l'une de ces situations, demande de l'aide sans attendre : il peut falloir une équipe de crise, l'équipe médicale de l'événement, la sécurité, les forces de l'ordre ou d'autres personnes désignées." },
+        { "type": "p", "text": "Demande-toi en particulier si la personne qui l'a amenée, ami·e ou partenaire par exemple, a pu y être pour quelque chose. Si elle montre de la peur ou de la colère envers quelqu'un qui était là peu avant, essaie de savoir pourquoi, auprès d'elle ou de qui l'accompagne." }
+      ]
+    },
+    {
+      "id": "setting",
+      "title": "Où accompagner",
+      "blocks": [
+        { "type": "p", "text": "L'espace de réassurance a un nombre limité de lits, de place et d'accompagnant·es. Avant d'y faire entrer une personne évaluée, envisage un autre endroit rassurant, où des accompagnant·es peuvent venir aider si besoin." },
+        { "type": "steps", "title": "Les options, dans l'ordre", "items": [
+          { "title": "Avec ses proches", "text": "Si c'est sûr et adapté : un endroit familier et confortable, avec des ami·es qui veulent aider, qui le peuvent et qui sont prêts, pour pouvoir leur passer le relais. Pas s'ils ne peuvent pas aider de façon fiable, ou s'ils ont déjà eu des conflits avec la personne." },
+          { "title": "Un coin calme à proximité", "text": "Sinon, si la personne tient debout ou peut marcher : une conversation assise dans un endroit proche, calme et plutôt dégagé." },
+          { "title": "L'espace de réassurance", "text": "Si aucune de ces options ne convient.Préviens l'espace avant d'arriver chaque fois que c'est possible : le trouver plein peut aggraver la détresse de la personne, même si elle ne peut pas parler." }
+        ] },
+        { "type": "callout", "tone": "note", "title": "Si elle refuse",
+          "text": "Une personne qui semble avoir besoin d'aide peut refuser de venir dans l'espace de réassurance. L'y forcer n'est en général pas justifié. Ça arrive souvent, il faut s'y attendre." },
+        { "type": "p", "text": "Si plusieurs accompagnant·es sont disponibles, choisis qui accompagne en tenant compte des sujets sensibles, de la nature du problème, de la substance apparemment en cause et des questions de genre, surtout quand des violences conjugales ou une agression peuvent être en jeu." }
+      ]
+    },
+    {
+      "id": "ongoing",
+      "title": "Évaluer en continu",
+      "blocks": [
+        { "type": "callout", "tone": "tip", "title": "Réévalue toutes les heures",
+          "text": "La situation évolue, surtout quand le séjour se prolonge. Fais régulièrement le point sur ce qui a changé depuis la dernière évaluation. Au minimum, l'équipe devrait en général réévaluer chaque situation une fois par heure, tant qu'elle accompagne la personne, et noter ce qu'elle constate." }
+      ]
+    },
+    {
+      "id": "assistance",
+      "title": "Les situations où il faut de l'aide",
+      "blocks": [
+        { "type": "callout", "tone": "danger", "title": "Urgence médicale",
+          "text": "Si, à un moment, tu penses qu'une personne est en situation d'urgence médicale, **préviens immédiatement l'équipe médicale de l'événement**. Reste calme, garde la personne en sécurité et continue de surveiller sa respiration et ses autres signes vitaux jusqu'à ce que l'équipe médicale prenne le relais. Un·e accompagnant·e reste avec elle. Donne à l'équipe médicale toutes les informations utiles, à l'aide de sa fiche." },
+        { "type": "list", "title": "Ce qu'il faut dire à l'équipe médicale", "items": [
+          "Où se trouve la personne.",
+          "Son âge approximatif.",
+          "Son genre.",
+          "Le problème principal, par exemple des plaies, une jambe cassée, une douleur dans la poitrine, des convulsions ou un saignement important.",
+          "Le type d'incident, par exemple une chute ou un problème de santé.",
+          "Consciente : oui ou non. Si oui, bien éveillée ?",
+          "Respire : oui ou non. Si oui, avec difficulté ?",
+          "**Pas son nom.** Essaie de le connaître, mais ne transmets jamais de nom par radio dans une situation médicale."
+        ] },
+        { "type": "callout", "tone": "warn", "title": "Troubles psychiques",
+          "text": "L'espace de réassurance ne peut pas prendre en charge efficacement une urgence psychiatrique masquée par des difficultés psychédéliques ou spirituelles. Si une personne semble en grande détresse psychique ou émotionnelle, au-delà de ce que tu peux lui apporter, ou semble faire un épisode psychotique, reprends le protocole d'évaluation et organise l'aide adaptée, y compris une éventuelle évacuation vers un hôpital." },
+        { "type": "p", "text": "Cela peut se voir vite, ou seulement après plusieurs heures sans amélioration. Certaines expériences avec des substances peuvent durer trente-six heures ou plus. Selon le protocole, interroge les personnes qui arrivent sur leur situation, leurs médicaments prescrits et habituels, et ce qu'elles ont pris pendant l'événement. Voir [Rôles de soutien](chapter:roles)." },
+        { "type": "callout", "tone": "danger", "title": "Comportement violent",
+          "text": "Si une personne est violente envers elle-même ou d'autres, mets-toi à distance avec les autres personnes accueillies et l'équipe. **N'interviens pas.** Appelle tout de suite la sécurité ou les forces de l'ordre, et l'équipe médicale si besoin. Demande aux proches présents d'aider à la calmer. Ton calme et ton assurance apaisent le mieux. On ne doit jamais demander ni attendre de quiconque dans l'équipe qu'il se mette en danger." },
+        { "type": "p", "text": "L'équipe médicale décide si une évaluation psychiatrique est nécessaire, et la suite relève de personnel médical habilité. Certains événements ont un protocole de sédation validé. Beaucoup d'approches de la thérapie psychédélique déconseillent la sédation, mais la décision revient entièrement à l'équipe médicale." }
+      ]
+    }
+  ]
+}

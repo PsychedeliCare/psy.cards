@@ -26,9 +26,10 @@ export const PWA_GLOB_IGNORES = [
   "about/**",
   "_astro/AboutPage.astro_*.js",
   "_astro/about.*.css",
-  // Guides are unlisted presentations: online only, like /about.
-  "guides/**",
-  "*/guides/**",
+  // The chemsex guide is an unlisted presentation: online only, like /about.
+  // The listed guides (/guides, /guides/maps) are part of the offline copy.
+  "guides/chemsex/**",
+  "*/guides/chemsex/**",
   "assets/guides/**",
   // Unlisted look at our Instagram posts; its videos need a connection anyway.
   "preview/**",

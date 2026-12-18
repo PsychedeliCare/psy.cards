@@ -1,0 +1,151 @@
+{
+  "title": "Suivre, évaluer et faire de la recherche",
+  "short": "Suivi et recherche",
+  "summary": "Ce qu'il faut noter sur chaque personne accueillie, comment demander son consentement, et comment évaluer si un dispositif a atteint ses objectifs.",
+  "lead": "L'accompagnement psychédélique a rarement été documenté de façon systématique. Pour les auteur·es, changer cela est le devoir de toutes les personnes qui font ce travail : suis ce que tu fais, compare-le à tes objectifs et partage les résultats. Leurs exemples viennent de KosmiCare au Boom Festival, en 2010.",
+  "authors": ["Maria Carmo Carvalho", "Mariana Pinto de Sousa"],
+  "takeaways": [
+    "Tiens **une fiche par personne accueillie**, de l'arrivée au départ, facile à lire sur le terrain.",
+    "Demande toutes les substances prises. Les personnes oublient souvent l'alcool et le cannabis.",
+    "Un consentement signé en état modifié de conscience peut ne pas être valable. Si une personne refuse, détruis ses données personnelles.",
+    "Évalue en trois temps : planification du programme, processus et résultats.",
+    "La recherche est facultative. Les auteur·es invitent vivement chaque projet à faire un minimum de suivi et d'évaluation."
+  ],
+  "sections": [
+    {
+      "id": "why",
+      "title": "Trois raisons de tenir des notes écrites",
+      "blocks": [
+        { "type": "terms", "items": [
+          { "term": "Retours et suivi", "text": "Les faits de base sur chaque personne et son séjour, pour guider ta réponse et la passation à l'équipe suivante ou à l'équipe médicale." },
+          { "term": "Évaluation", "text": "Fixer des objectifs et mesurer s'ils sont atteints, surtout pour les responsables du dispositif, l'organisation de l'événement et les autres partenaires." },
+          { "term": "Recherche", "text": "L'étude scientifique, là où la loi le permet, d'un public difficile à étudier ailleurs. Exigeante, et pas indispensable à un bon dispositif." }
+        ] },
+        { "type": "callout", "tone": "note", "title": "Vérifie d'abord la loi",
+          "text": "Examine la loi du lieu de l'événement avant de noter quoi que ce soit. Recueillir des données personnelles peut poser problème quand des substances illégales sont en jeu. Voir [Questions juridiques](chapter:legal). [Faire tourner le dispositif](chapter:running) et [Risques et amélioration](chapter:risk) traitent de sujets proches." }
+      ]
+    },
+    {
+      "id": "guest-record",
+      "title": "Une fiche par personne",
+      "blocks": [
+        { "type": "p", "text": "Ouvre une fiche par personne identifiée, et reprends-la si elle revient. Les auteur·es préfèrent cela à une fiche par passage : on voit comment la personne a réagi la dernière fois, même si suivre tout le monde est difficile sur les gros événements. Remplis l'arrivée tout de suite, l'intervention pendant l'accompagnement, et le départ quand la personne s'en va." },
+        { "type": "checklist", "id": "data-to-collect", "title": "Données à recueillir pour chaque personne", "items": [
+          "Nom ou surnom",
+          "Âge, réel ou estimé",
+          "Genre",
+          "Nationalité et langues parlées",
+          "Premier passage au dispositif, ou retour",
+          "Nombre de passages sur cet événement",
+          "Date et heure d'arrivée",
+          "Accompagnant·es qui se sont succédé auprès d'elle, dans l'ordre",
+          "Qui a amené la personne, et si des ami·es sont resté·es",
+          "État physique et psychologique à l'arrivée",
+          "Symptômes et leur gravité",
+          "Antécédents de santé physique et mentale utiles",
+          "Chaque substance : produit, quantité, jour, heure, contexte et mode de prise",
+          "Type de situation",
+          "Difficultés psychologiques pendant le séjour",
+          "États émotionnels, dans l'ordre",
+          "Stratégies qui ont aidé, et celles qui ont moins aidé",
+          "Chronologie des événements, des décisions et de leurs effets",
+          "Date et heure de départ, et nombre d'heures passées",
+          "Comment la personne est partie",
+          "État psychologique et physique au départ"
+        ] }
+      ]
+    },
+    {
+      "id": "using-the-data",
+      "title": "À quoi servent les données",
+      "blocks": [
+        { "type": "table", "title": "Pourquoi c'est important", "head": ["Élément", "Utilité"], "rows": [
+          ["Nom et nationalité", "Un prénom crée le lien. La nationalité indique quelle langue parler, idéalement celle de la personne."],
+          ["Qui l'a amenée", "Les ami·es savent parfois ce qui a été pris, combien et quand, et connaissent ses antécédents médicaux ou psychiatriques. Leur présence peut rassurer la personne : garde le contact."],
+          ["Date et heure", "Quand renforcer l'équipe. À Boom 2010, les pics sont venus juste après l'ouverture, juste avant la fin, et de 15 h à 23 h."],
+          ["Départ", "À Boom 2010, 52 % des personnes sont restées d'une à cinq heures, les autres au moins six. 67 % sont reparties par leurs propres moyens, ce qui indique en grande partie une réussite."]
+        ] },
+        { "type": "callout", "tone": "tip", "title": "Pose la question de l'alcool et du cannabis",
+          "text": "Les personnes sous-déclarent ce qui leur semble normal, surtout l'alcool et le [cannabis](substance:cannabis). Des stimulants pris avec de l'alcool, qui est un dépresseur, peuvent influer sur le choix des soins." },
+        { "type": "table", "title": "Les situations à Boom 2010, environ 120 personnes", "head": ["Type de situation", "Part"], "rows": [
+          ["Expérience difficile avec une substance prise volontairement", "76 %"],
+          ["Crise psychique avec consommation de substances", "8,3 %"],
+          ["Pas de crise : information, premiers secours", "7,4 %"],
+          ["Crise psychique (psychiatrique) sans consommation", "5 %"],
+          ["Expérience accidentelle avec une substance", "2,5 %"],
+          ["Crise personnelle sans lien avec des substances", "0,8 %"]
+        ] },
+        { "type": "callout", "tone": "warn", "title": "Situations psychiatriques",
+          "text": "Avec ou sans consommation, elles sont les plus exigeantes pour le dispositif. Ces personnes arrivent souvent tôt, restent plus longtemps et ont plus souvent besoin de médicaments prescrits. L'intervention échoue plus souvent, et finit parfois par un transfert vers une structure médicale ou psychiatrique. Sous évaluation et supervision médicales et psychiatriques, les auteur·es jugent pourtant le dispositif le meilleur endroit pour elles sur un événement. Un personnel qualifié est indispensable." }
+      ]
+    },
+    {
+      "id": "consent",
+      "title": "Consentement éclairé",
+      "blocks": [
+        { "type": "p", "text": "Demande un consentement signé chaque fois que tu recueilles des données qui permettent d'identifier quelqu'un. Le modèle de fiche des auteur·es promet la confidentialité, explique la recherche, propose de dire oui ou non à l'usage anonyme des données, et demande une adresse e-mail pour reprendre contact plus tard." },
+        { "type": "list", "items": [
+          "**Qui demande.** Idéalement, pas l'accompagnant·e de la personne.",
+          "**Réactions.** De la gratitude, l'envie de partir sans rien lire, ou un refus, parfois avec une méfiance intense.",
+          "**Consentement oral.** Précieux aussi, d'après l'expérience des auteur·es. Note ce qui s'est passé, pour savoir plus tard pourquoi la fiche n'est pas signée.",
+          "**Refus.** Si une personne refuse catégoriquement, les auteur·es recommandent de détruire toutes ses informations personnelles, noms et numéros de téléphone des ami·es compris, et de ne garder qu'une trace générale pour compter l'activité."
+        ] },
+        { "type": "callout", "tone": "warn", "title": "Le consentement en état modifié de conscience",
+          "text": "Une fiche signée par une personne en état modifié de conscience ou sous l'effet d'un produit peut ne pas être considérée comme valable ni juridiquement contraignante. Voir [Questions juridiques](chapter:legal)." }
+      ]
+    },
+    {
+      "id": "evaluation",
+      "title": "L'évaluation en trois temps",
+      "blocks": [
+        { "type": "p", "text": "L'évaluation cherche à savoir si les objectifs ont été atteints et comment améliorer le programme. La littérature conseille de combiner méthodes qualitatives et quantitatives. Il n'existe pas de façon de faire meilleure que les autres : construis-la autour des objectifs de ton propre projet." },
+        { "type": "steps", "items": [
+          { "title": "Planification du programme", "text": "Pose le problème, les objectifs, les méthodes, le public visé et les moyens avant l'événement." },
+          { "title": "Évaluation du processus", "text": "Étudie comment l'intervention s'est réellement déroulée : ce qui a marché, les obstacles rencontrés, les réactions des personnes accueillies et de l'équipe, les écarts entre la pratique et le plan." },
+          { "title": "Évaluation des résultats", "text": "Établis dans quelle mesure les objectifs de départ ont été atteints. Un avis cité : le sentiment des personnes d'avoir été aidées en dit plus sur la réussite que des objectifs mesurés." }
+        ] },
+        { "type": "checklist", "id": "programme-planning", "title": "Planification du programme : les tâches", "items": [
+          "Décrire le problème : nature, ampleur et lieu",
+          "Fixer des objectifs clairs, et la façon dont l'intervention doit y mener",
+          "Décider qui évalue : quelqu'un d'extérieur à l'accompagnement, ou un membre de l'équipe avec un rôle en plus",
+          "Choisir les méthodes d'intervention, et vérifier ce qui prouve leur efficacité",
+          "Décrire le public visé et le nombre de personnes attendu",
+          "S'assurer d'une équipe formée, d'un planning, d'un budget et de la logistique"
+        ] }
+      ]
+    },
+    {
+      "id": "instruments",
+      "title": "Les outils utilisés par les auteur·es",
+      "blocks": [
+        { "type": "table", "head": ["Outil", "Ce qu'il enregistre"], "rows": [
+          ["Grilles d'observation", "L'intervention reçue par chaque personne, notée par les accompagnant·es avec des assistant·es de recherche."],
+          ["Questionnaire de satisfaction des personnes accueillies", "Accord, sur une échelle en cinq points : la personne a été aidée, l'espace a répondu à ses besoins, l'équipe était préparée, attentionnée et disponible."],
+          ["Évaluation du résultat par l'accompagnant·e", "Si la personne a été aidée, sur une échelle en cinq points, avec des commentaires."],
+          ["Questionnaire de satisfaction de l'équipe", "Quatorze affirmations sur la formation, les conditions de travail, l'acceptation par les personnes accueillies, l'efficacité, le soutien de l'organisation et l'ambiance d'équipe, plus une analyse SWOT."],
+          ["Grille d'examen de l'état mental", "74 items en huit sous-échelles, de l'apparence et du discours au cours de la pensée, aux émotions et au fonctionnement physiologique. L'accompagnant·e de la personne les note à l'arrivée et au départ."]
+        ] },
+        { "type": "callout", "tone": "note", "title": "Pourquoi une nouvelle grille",
+          "text": "Un examen de l'état mental se fait normalement en entretien clinique, ce qui peut être impossible avec une personne sous l'effet d'un produit. Une grille remplie par une personne qui observe relève des signes à un moment donné, pas des diagnostics. Comme elle est nouvelle, sa fiabilité n'est pas démontrée. Les auteur·es étudiaient sa validité." },
+        { "type": "list", "title": "Quand tu discutes des résultats", "items": [
+          "Compare le plan, la pratique et les résultats, et explique les écarts.",
+          "Demande-toi ce qui pourrait expliquer autrement les résultats, y compris les négatifs.",
+          "Propose des changements pour la prochaine intervention et la prochaine évaluation."
+        ] }
+      ]
+    },
+    {
+      "id": "research",
+      "title": "La recherche, et un minimum pour tout le monde",
+      "blocks": [
+        { "type": "p", "text": "La recherche demande une longue formation et passe après le fonctionnement du dispositif. Les mêmes données peuvent pourtant servir de point de départ à une étude, par exemple un suivi sur la façon dont les personnes perçoivent ce que l'accompagnement leur a apporté. La grille des auteur·es est devenue un projet de recherche à part entière." },
+        { "type": "callout", "tone": "tip", "title": "Quelle que soit la taille de ton projet",
+          "text": "Fais toujours au moins un peu de suivi et d'évaluation, insistent les auteur·es. Les financeurs risquent de demander ces données, et c'est ainsi que la qualité de ton travail progresse." },
+        { "type": "links", "title": "Sources citées dans l'annexe", "items": [
+          { "label": "Crisis Intervention in Recreational Settings: Data From Kosmicare/Boom Festival 2010, Process Evaluation", "url": "http://tinyurl.com/khdhllp", "note": "Carvalho et ses collègues, 2011" },
+          { "label": "Guidelines for the Evaluation of Drug Prevention: A Manual for Programme-Planners and Evaluators", "url": "http://www.emcdda.europa.eu/attachements.cfm/att_78087_EN_manual1.pdf", "note": "Kröger, Winter et Shaw, EMCDDA, 1998" }
+        ] }
+      ]
+    }
+  ]
+}

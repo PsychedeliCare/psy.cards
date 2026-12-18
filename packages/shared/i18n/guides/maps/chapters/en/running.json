@@ -1,0 +1,123 @@
+{
+  "title": "Running the service",
+  "short": "Running the service",
+  "summary": "Life on site: gathering the team, receiving and documenting guests, shift handovers, other services, closing down.",
+  "lead": "This chapter covers the practical tasks that make the care space work for guests. It follows the service from the team's arrival on site, through the event, to the end of the project.",
+  "authors": ["Annie Oak"],
+  "takeaways": [
+    "Before opening, everyone knows where to be and when, and how guests are received, handed over and discharged.",
+    "A guest who asks for medical care, or clearly needs it, gets it promptly.",
+    "Keep written records: for medical staff first, then for the next shift.",
+    "Hand over face to face and on time, and debrief after every shift."
+  ],
+  "sections": [
+    {
+      "id": "gathering",
+      "title": "Gathering the team on site",
+      "blocks": [
+        { "type": "checklist", "id": "before-opening", "title": "Before the service opens", "items": [
+          "Site directions and arrival passes for those who come early to build the space",
+          "Parking and camping space for early arrivals",
+          "Meal plan or kitchen space for care givers",
+          "One or two people named to welcome arriving care givers",
+          "Supplies unpacked, organised and inventoried",
+          "List of missing materials for last-minute purchase",
+          "Shift roster circulated to the whole team",
+          "Team leads' schedules confirmed before the event and on arrival",
+          "Master contact list with phone numbers and camp locations",
+          "Time set for the daily meeting of leaders and team leads",
+          "Procedures for receiving, handing over and discharging guests reviewed with everyone"
+        ] },
+        { "type": "p", "text": "A service may want both genders, older and younger people and the languages spoken represented on each shift. Post any updated schedule in a central place." }
+      ]
+    },
+    {
+      "id": "receiving",
+      "title": "Receiving guests",
+      "blocks": [
+        { "type": "steps", "title": "When a guest arrives", "items": [
+          { "title": "Greet warmly", "text": "The team lead or a care giver welcomes the guest and asks their name. A single greeter can assign each guest to a compatible care giver." },
+          { "title": "Make them comfortable", "text": "Lead them, and any friends, to the area set aside for incoming guests, and offer water, herbal tea or another drink if appropriate. Someone who has trouble sitting can lie down, with a blanket if cold." },
+          { "title": "Ask why they came", "text": "Give them time to explain why they are there and what they are looking for: some want to talk, others only to rest and rehydrate. Friends get time to say what made them bring the guest." }
+        ] },
+        { "type": "p", "text": "Not every guest can talk. Some, often brought by medical or security services, are in meltdown and only need somewhere to lie down and basic physical care. Team leads must always know who is present, their basic situation and who is caring for them." },
+        { "type": "callout", "tone": "danger", "title": "Medical care",
+          "text": "If a guest asks for medical care, or clearly needs it, take them promptly to the nearest medical service or have a medical provider called swiftly. Give guests receiving medical care some privacy in the space if possible, for example with curtains." },
+        { "type": "callout", "tone": "warn", "title": "Agitated guests",
+          "text": "Rarely, a guest is highly agitated because of what they took, an underlying mental health problem, or both. They may take event security for the police and feel detained. The team lead must respond swiftly and, if necessary, enlist care givers or event security to restrain a physically aggressive guest. In extreme cases a doctor is consulted about medication. See [Supporting roles](chapter:roles)." }
+      ]
+    },
+    {
+      "id": "documenting",
+      "title": "Documenting guests",
+      "blocks": [
+        { "type": "list", "title": "Why keep records", "items": [
+          "**Medical care.** The most important reason. What a guest took, and any illness they have had, can be critical for quick and effective treatment.",
+          "**Continuity of care.** A face-to-face handover, ideally involving the guest, is best. Written records back it up, above all when the guest is asleep at the change.",
+          "**Research.** Data that show the service works help win support and funding. See [Risk management](chapter:risk) and [Monitoring and research](chapter:research)."
+        ] },
+        { "type": "list", "title": "What an intake form covers", "items": [
+          "Name or nickname, date and time of arrival.",
+          "Native language, at international events.",
+          "Who came with the guest, with a contact number, and known friends' names and numbers.",
+          "Where, and if possible with whom, the guest is camping or staying.",
+          "Substances and amounts taken, if known.",
+          "The guest's experience before arriving, in brief.",
+          "The care giver first assigned, and others who worked with the guest.",
+          "Any previous visit, and requests for medical or professional mental health care.",
+          "Changes during the stay: agitation, upset stomach, sleep, requests for food, messages for friends.",
+          "Departure, and the guest's state of mind on leaving."
+        ] },
+        { "type": "callout", "tone": "warn", "title": "Confidentiality",
+          "text": "Collect information without making the guest uncomfortable, and keep forms somewhere safe and secure. Information stays confidential unless there is a compelling reason to share it, such as informing the medical staff treating the guest. The care service leader decides if and when to share it with others who ask. Privacy laws vary between countries. See [Legal considerations](chapter:legal)." },
+        { "type": "p", "text": "Leaders may review the forms regularly for trends in requests, drugs taken and busy times of day, and share useful conclusions with the team." }
+      ]
+    },
+    {
+      "id": "handover",
+      "title": "Shift handover",
+      "blocks": [
+        { "type": "p", "text": "Some services open only for certain hours. Others run around the clock in four six-hour shifts. At every change the outgoing care givers must brief the incoming ones." },
+        { "type": "steps", "title": "Changing shifts", "items": [
+          { "title": "Arrive early", "text": "Wear a watch and be there at least a few minutes before your shift. Lateness is not acceptable." },
+          { "title": "Review every guest", "text": "Both shifts sit down together. The team lead runs the briefing and calls on each care giver for first-hand observations about their guests." },
+          { "title": "Pass on the forms", "text": "Go through each guest's intake form, which the incoming care givers keep updating. Mention friends or family still present, and their needs." },
+          { "title": "Introduce in person", "text": "Whenever possible, the care giver who worked most closely with a guest introduces the incoming one." },
+          { "title": "Match with care", "text": "The team lead matches guests with the incoming care givers who can best help them, watches how it goes and adjusts." },
+          { "title": "Debrief", "text": "Outgoing care givers get the chance to debrief together. Team leads check whether anyone needs to talk about a guest or has suggestions." }
+        ] },
+        { "type": "callout", "tone": "note", "title": "A guest uneasy with a new care giver",
+          "text": "Replace the care giver with another. It is rare, and nothing personal: only a mismatch amplified by the crisis the guest is in." },
+        { "type": "p", "text": "Some leaders pair care givers as buddies for the whole event, though communicative volunteers may not need it. Team leads can also form an advisory group for questions during and after the event. See [Team welfare](chapter:welfare)." }
+      ]
+    },
+    {
+      "id": "other-services",
+      "title": "Contacting other services",
+      "blocks": [
+        { "type": "list", "items": [
+          "**Plan ahead.** Before opening, have a plan for working with medical and security services and the organisers. See [Working with other organisations](chapter:partners).",
+          "**Medical and security.** Every care giver knows exactly where the nearest medical service is and how to contact it, and how event security works and can be reached. If medics want information on a guest, gather the basic data in writing.",
+          "**Referrals.** If a guest asks for medical, mental health or law enforcement staff, find the right person and introduce them, in a private place outside the care space if possible.",
+          "**Follow-up.** If a guest wants care after the event, suggest asking the professional counsellors on site for a referral."
+        ] },
+        { "type": "callout", "tone": "warn", "title": "If law enforcement arrives",
+          "text": "Tell them plainly that this is a safe space for people resting in a vulnerable state. Suggest that any law enforcement activity happen elsewhere, outside the care space. If they insist on coming in, hold your ground as best you can and ask them to talk to the festival organisers first." }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Shutting down the care service",
+      "blocks": [
+        { "type": "list", "items": [
+          "**Short-staffed.** If a shift cannot be filled, put a sign on the door saying the service is temporarily closed and when it reopens. Normal for some services, unacceptable for those that promised round-the-clock cover.",
+          "**Announce the end.** In the last few days, if possible, tell attendees when the service will close.",
+          "**Extreme weather.** Consider staying open as a shelter for people caught in a storm.",
+          "**Cleaning.** Name care givers to help clean daily, and expect every shift to tidy as it works.",
+          "**Break-down.** Well in advance, recruit a crew to pack up. See [Logistics](chapter:logistics).",
+          "**Afterwards.** Hold an after-party on site for care givers and volunteers before everyone leaves. Then ask the team for feedback: a written form is recommended."
+        ] }
+      ]
+    }
+  ]
+}

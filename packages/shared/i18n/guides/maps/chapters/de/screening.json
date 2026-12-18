@@ -1,0 +1,141 @@
+{
+  "title": "Ersteinschätzung",
+  "short": "Ersteinschätzung",
+  "summary": "Die erste Einschätzung aller, die Hilfe brauchen könnten, und wann die Sanität, psychiatrische Hilfe oder die Security dazukommen muss.",
+  "lead": "Kommt jemand zum Betreuungsangebot, der vielleicht Hilfe braucht, entscheidet eine erste Einschätzung, welche Unterstützung passt. Sie wägt ab: Sicherheit, medizinischer Grundzustand, psychische und emotionale Stabilität und ob Hilfe von außen nötig ist.",
+  "authors": ["Twilight"],
+  "takeaways": [
+    "Prüf, ob die Umgebung sicher ist, bevor du hingehst. Bei Gewalt oder Waffen geht deine eigene Sicherheit vor.",
+    "Keine Reaktion, kein Puls, Atemwege verlegt, keine Atmung oder eine Verletzung: **Hol sofort medizinische Hilfe**.",
+    "Suizidgefahr, Gefahr der Selbstverletzung oder psychiatrische Krise: Hol sofort qualifizierte Fachleute mit Zulassung dazu.",
+    "Schätz jeden Gast mindestens einmal pro Stunde neu ein."
+  ],
+  "sections": [
+    {
+      "id": "protocol",
+      "title": "Das Vorgehen",
+      "blocks": [
+        { "type": "list", "title": "Worauf Betreuungsangebote spezialisiert sind", "items": [
+          "Nicht lebensbedrohliche Probleme mit psychoaktiven Substanzen.",
+          "Nicht lebensbedrohliche emotionale oder zwischenmenschliche Probleme.",
+          "Depressive oder verstörte psychische Zustände."
+        ] },
+        { "type": "p", "text": "Das Team sollte ein festes Vorgehen ausarbeiten, schriftlich festhalten und alle darin schulen. Daran halten sich alle im Team, um jede Person, die kommt, einzuschätzen, weiterzuleiten und zu betreuen. Die Betreuenden müssen schon vorher wissen, was es auf der Veranstaltung an Notfalldiensten, Sanität, Security und Polizei gibt. Siehe [Zusammenarbeit mit anderen Organisationen](chapter:partners)." },
+        { "type": "steps", "title": "Die Schritte der Ersteinschätzung", "items": [
+          { "title": "Sicherheit vor Ort", "text": "Kannst du gefahrlos hingehen?" },
+          { "title": "Akuter medizinischer Bedarf", "text": "Reaktion, Puls, Atemwege, Atmung, Verletzungen." },
+          { "title": "Akuter psychiatrischer Bedarf", "text": "Suizid, Selbstverletzung, psychiatrischer Notfall." },
+          { "title": "Komplikationen von außen", "text": "Angriffe, häusliche oder sexualisierte Gewalt." },
+          { "title": "Der passende Ort für die Betreuung", "text": "Freunde, ein ruhiger Platz, der Betreuungsraum." },
+          { "title": "Laufende Beobachtung", "text": "Mindestens einmal pro Stunde." }
+        ] }
+      ]
+    },
+    {
+      "id": "safety",
+      "title": "Sicherheit vor Ort",
+      "blocks": [
+        { "type": "p", "text": "Schätz zuerst den Ort ein. Kannst du hingehen, ohne dich oder die Person in Gefahr zu bringen? Achte auf instabile Aufbauten, Feuer, Verkehr, offen liegende Stromkabel, fließendes Wasser oder andere Gefahren. Gibt es solche Gefahren, hol sofort Hilfe beim Veranstalter oder bei den Leuten, die dafür zuständig sind. Geh erst hin, wenn es sicher ist." },
+        { "type": "callout", "tone": "danger", "title": "Gewalt oder Waffen",
+          "text": "Bei jeder Gewaltdrohung, vor allem wenn eine Waffe im Spiel ist, bist du zuallererst für **deine eigene Sicherheit** verantwortlich. Wird eine Betreuungsperson verletzt, während sie einer gewalttätigen Person hilft, gibt es ein zweites Problem. Wie gut du es auch meinst: Mach die Lage nicht noch schlimmer." },
+        { "type": "p", "text": "Wenn du in Sicherheit bist, hilf dabei, die Gefahr für andere Anwesende zu beseitigen, meist indem du sofort Security, Sanität oder Polizei rufst. Überleg dir gut, ob du andere Anwesende um Hilfe bittest, vor allem wenn Security, Sanität oder Polizei auf sich warten lassen. Jedes Betreuungsangebot muss darauf vorbereitet sein, dass eine psychisch instabile Person gewalttätig werden kann." }
+      ]
+    },
+    {
+      "id": "medical",
+      "title": "Akuter medizinischer Bedarf",
+      "blocks": [
+        { "type": "list", "title": "Prüfe", "items": [
+          "Reagiert die Person?",
+          "Hat sie einen Puls?",
+          "Sind die Atemwege frei?",
+          "Atmet sie?",
+          "Gibt es Anzeichen einer Verletzung, etwa Blutungen, Knochenbrüche oder Verbrennungen?"
+        ] },
+        { "type": "callout", "tone": "danger", "title": "Jetzt medizinische Hilfe holen",
+          "text": "Ein \"Nein\" bei einer der ersten vier Fragen ist ein Notfall: **Hol sofort medizinische Hilfe**. Wenn du dafür ausgebildet bist, wende das ABC der Ersten Hilfe an oder besser das CAB (Herzdruckmassage, Atemwege prüfen, Atmung), wenn nötig mit Wiederbelebung. Bei jedem Anzeichen einer Verletzung: Hol sofort medizinische Hilfe. Siehe [Notfall](tool:sos)." },
+        { "type": "p", "text": "Was danach kommt, hängt davon ab, welche Dienste es auf der Veranstaltung gibt." }
+      ]
+    },
+    {
+      "id": "psychiatric",
+      "title": "Akuter psychiatrischer Bedarf",
+      "blocks": [
+        { "type": "list", "title": "Frag dich", "items": [
+          "Wirkt die Person suizidgefährdet?",
+          "Besteht die Gefahr, dass sie sich selbst verletzt, absichtlich oder aus Versehen?",
+          "Könnte das ein psychiatrischer Notfall oder ein ernstes psychisches Problem sein?"
+        ] },
+        { "type": "callout", "tone": "danger", "title": "Psychiatrische Hilfe nötig",
+          "text": "Wenn qualifizierte Fachleute mit Zulassung da sind, **bitte sofort um ihre Hilfe**. Gibt es keine, wäg sorgfältig ab, ob du der Situation gewachsen bist und welche Mittel du hast." },
+        { "type": "terms", "items": [
+          { "term": "Akute Selbstverletzung", "text": "Die Person schlägt sich mit harten Gegenständen, schneidet sich oder verletzt sich auf andere Weise. Am besten wäre es, sie sicher festzuhalten, aber das ist schwer. Sie muss unbedingt zur nächsten ärztlichen Versorgung gebracht werden." },
+          { "term": "Antipsychotika abgesetzt", "text": "Wer verordnete Antipsychotika abrupt absetzt, kann stark instabil und aggressiv werden, meist ohne dass Betreuende wissen, warum. Auf langen Festivals nicht selten. Substanzen können das zur Krise steigern, die ihm oder anderen schadet. Plane mögliches Festhalten und Transport zur nächsten ärztlichen Versorgung ein." }
+        ] },
+        { "type": "callout", "tone": "warn", "title": "Festhalten ist riskant",
+          "text": "Betreuende können verletzt werden. Fixiermittel können am Veranstaltungsort verboten sein, außer eine zugelassene Fachperson legt sie an. Die Polizei kann körperliches Festhalten als Körperverletzung werten. Falsch angelegt, können Fixiermittel Durchblutung oder Atmung behindern und **schwere Schäden oder den Tod** verursachen. Jedes Team sollte so gut wie möglich festlegen, wie es damit umgeht." }
+      ]
+    },
+    {
+      "id": "complications",
+      "title": "Komplikationen von außen",
+      "blocks": [
+        { "type": "list", "title": "Was dahinterstecken kann", "items": [
+          "Körperliche Angriffe.",
+          "Häusliche Gewalt, die mit dem Zustand der Person zu tun hat.",
+          "Sexuelle Übergriffe."
+        ] },
+        { "type": "callout", "tone": "danger", "title": "Sofort Hilfe anfordern",
+          "text": "Wenn du etwas davon vermutest, hol sofort Hilfe: Vielleicht braucht es ein Krisenteam, die Sanität der Veranstaltung, die Security, die Polizei oder andere zuständige Stellen." },
+        { "type": "p", "text": "Frag dich vor allem, ob die Begleitung, etwa Freunde oder die Partnerin oder der Partner, selbst in die Sache verwickelt sein könnte. Zeigt die Person Angst oder Wut gegenüber jemandem, der gerade noch da war, versuch herauszufinden, warum: bei ihr selbst oder bei ihrer Begleitung." }
+      ]
+    },
+    {
+      "id": "setting",
+      "title": "Wo betreut wird",
+      "blocks": [
+        { "type": "p", "text": "Der Betreuungsraum hat nur begrenzt Betten, Platz und Betreuende. Bevor du eine Person nach der Ersteinschätzung hereinbringst, überleg, ob es einen anderen geschützten Ort gibt, an den Betreuende bei Bedarf kommen können." },
+        { "type": "steps", "title": "Möglichkeiten, der Reihe nach", "items": [
+          { "title": "Bei den eigenen Leuten", "text": "Wenn es sicher ist und passt: ein vertrauter, angenehmer Ort mit Freunden, die helfen wollen, bereit sind und es können, sodass die Betreuung wieder an sie übergeht. Nicht, wenn sie nicht verlässlich helfen können oder schon Konflikte mit der Person hatten." },
+          { "title": "Ein ruhiger Platz in der Nähe", "text": "Sonst, wenn die Person stehen oder gehen kann: ein Gespräch im Sitzen an einem ruhigen, eher offenen Ort in der Nähe." },
+          { "title": "Der Betreuungsraum", "text": "Wenn beides nicht geht. Ruf wenn möglich vorher an: Einen vollen Raum vorzufinden, kann die Not der Person noch verstärken, auch wenn sie nicht sprechen kann." }
+        ] },
+        { "type": "callout", "tone": "note", "title": "Wenn die Person nicht will",
+          "text": "Wer Hilfe zu brauchen scheint, will vielleicht trotzdem nicht in den Betreuungsraum. Jemanden zu zwingen, ist in der Regel nicht gerechtfertigt. Das kommt oft vor: Rechne damit." },
+        { "type": "p", "text": "Sind mehrere Betreuende da, teil passend zu: nach Themen, die etwas auslösen könnten, nach der Art des Problems, nach der vermuteten Substanz und nach dem Geschlecht, besonders wenn häusliche Gewalt oder ein Übergriff im Spiel sein könnte." }
+      ]
+    },
+    {
+      "id": "ongoing",
+      "title": "Laufend neu einschätzen",
+      "blocks": [
+        { "type": "callout", "tone": "tip", "title": "Jede Stunde neu einschätzen",
+          "text": "Die Umstände ändern sich, vor allem bei längeren Aufenthalten. Schau regelmäßig, was sich seit der letzten Einschätzung verändert hat. Als Minimum sollte das Team jede Situation in der Regel einmal pro Stunde neu einschätzen, solange die Betreuung dauert, und aufschreiben, was es feststellt." }
+      ]
+    },
+    {
+      "id": "assistance",
+      "title": "Wann Hilfe von außen nötig ist",
+      "blocks": [
+        { "type": "callout", "tone": "danger", "title": "Medizinischer Notfall",
+          "text": "Wenn du zu irgendeinem Zeitpunkt glaubst, dass ein Gast einen medizinischen Notfall hat, **verständige sofort die Sanität der Veranstaltung**. Bleib ruhig, pass auf den Gast auf und beobachte weiter seine Atmung und die anderen Vitalzeichen, bis die Sanität übernimmt. Eine Betreuungsperson bleibt beim Gast. Gib der Sanität alle wichtigen Angaben und nutze dafür die Aufzeichnungen zum Gast." },
+        { "type": "list", "title": "Was du der Sanität sagst", "items": [
+          "Wo der Gast ist.",
+          "Ungefähres Alter.",
+          "Geschlecht.",
+          "Hauptproblem, etwa Schnittwunden, ein gebrochenes Bein, Brustschmerzen, Krampfanfälle oder starke Blutungen.",
+          "Art des Vorfalls, etwa ein Sturz oder eine Erkrankung.",
+          "Bei Bewusstsein, ja oder nein. Wenn ja, wach und klar?",
+          "Atmung, ja oder nein. Wenn ja, erschwert?",
+          "**Nicht den Namen.** Finde ihn heraus, wenn du kannst, aber gib bei medizinischen Situationen keine Namen über Funk durch."
+        ] },
+        { "type": "callout", "tone": "warn", "title": "Psychische Erkrankung",
+          "text": "Ein psychiatrischer Notfall kann wie eine psychedelische oder spirituelle Krise aussehen. Der Betreuungsraum kann ihn nicht wirksam behandeln. Scheint ein Gast in ernster seelischer oder emotionaler Not zu sein, die über eure Möglichkeiten hinausgeht, oder eine psychotische Episode zu haben, geh das Vorgehen der Ersteinschätzung noch einmal durch und organisiere passende Hilfe, bis hin zur Verlegung in ein Krankenhaus." },
+        { "type": "p", "text": "Das kann sich schnell zeigen, oder erst, wenn es nach mehreren Stunden oder länger nicht besser wird. Manche Substanzerfahrungen dauern sechsunddreißig Stunden oder mehr. Frag ankommende Gäste nach festem Ablauf nach ihrer Situation, nach verschriebenen und regelmäßig eingenommenen Medikamenten und danach, was sie auf der Veranstaltung genommen haben. Siehe [Unterstützende Rollen](chapter:roles)." },
+        { "type": "callout", "tone": "danger", "title": "Gewalttätiges Verhalten",
+          "text": "Ist ein Gast gewalttätig gegen sich oder andere, bring dich, andere Gäste und das Team auf sicheren Abstand. **Greif nicht ein.** Ruf sofort die Security oder die Polizei, und wenn nötig die Sanität. Bitte Freunde oder Angehörige, die da sind, die Person mit zu beruhigen. Deine Ruhe und Standfestigkeit deeskalieren am besten. Von niemandem im Team darf je verlangt oder erwartet werden, sich in Gefahr zu bringen." },
+        { "type": "p", "text": "Die Sanität entscheidet, ob eine psychiatrische Abklärung nötig ist. Alles Weitere ist Sache einer zugelassenen medizinischen Fachperson. Manche Veranstaltungen haben ein genehmigtes Vorgehen für Sedierung. Viele Ansätze der psychedelischen Therapie raten von Sedierung ab, aber die Entscheidung liegt ganz bei der Sanität." }
+      ]
+    }
+  ]
+}

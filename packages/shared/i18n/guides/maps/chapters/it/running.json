@@ -1,0 +1,123 @@
+{
+  "title": "Gestire il servizio",
+  "short": "Gestire il servizio",
+  "summary": "La vita sul posto: riunire la squadra, accogliere gli ospiti e tenerne traccia, passaggi di consegne, altri servizi, chiusura.",
+  "lead": "Questo capitolo parla dei compiti pratici che fanno funzionare lo spazio di cura per gli ospiti. Segue il servizio dall'arrivo della squadra sul posto, per tutta la durata dell'evento, fino alla fine del progetto.",
+  "authors": ["Annie Oak"],
+  "takeaways": [
+    "Prima dell'apertura tutti sanno dove essere e quando, e come funzionano accoglienza, passaggio di consegne e uscita degli ospiti.",
+    "Un ospite che chiede cure mediche, o ne ha chiaramente bisogno, le riceve subito.",
+    "Tieni appunti scritti: prima di tutto per il personale medico, poi per il turno successivo.",
+    "Passa le consegne di persona e in orario, e fai un debriefing dopo ogni turno."
+  ],
+  "sections": [
+    {
+      "id": "gathering",
+      "title": "Riunire la squadra sul posto",
+      "blocks": [
+        { "type": "checklist", "id": "before-opening", "title": "Prima che il servizio apra", "items": [
+          "Indicazioni per arrivare e pass d'ingresso per chi viene prima a montare lo spazio",
+          "Parcheggio e posto in campeggio per chi arriva in anticipo",
+          "Pasti organizzati o uno spazio cucina per gli operatori",
+          "Una o due persone incaricate di accogliere gli operatori in arrivo",
+          "Materiale disimballato, sistemato e inventariato",
+          "Lista di quello che manca, da comprare all'ultimo momento",
+          "Tabella dei turni fatta girare a tutta la squadra",
+          "Orari dei capisquadra confermati prima dell'evento e all'arrivo",
+          "Elenco generale dei contatti, con i numeri di telefono e dove è accampato ciascuno",
+          "Orario fissato per la riunione quotidiana di responsabili e capisquadra",
+          "Procedure di accoglienza, passaggio di consegne e uscita degli ospiti ripassate con tutti"
+        ] },
+        { "type": "p", "text": "Può essere utile avere in ogni turno uomini e donne, persone giovani e meno giovani, e qualcuno per ogni lingua parlata all'evento. Appendi in un punto centrale ogni versione aggiornata dei turni." }
+      ]
+    },
+    {
+      "id": "receiving",
+      "title": "Accogliere gli ospiti",
+      "blocks": [
+        { "type": "steps", "title": "Quando arriva un ospite", "items": [
+          { "title": "Accogli con calore", "text": "Il caposquadra o un operatore dà il benvenuto all'ospite e gli chiede come si chiama. Una sola persona all'accoglienza può affidare ogni ospite all'operatore più adatto a lui." },
+          { "title": "Mettilo a suo agio", "text": "Accompagnalo, con gli eventuali amici, nella zona riservata a chi arriva, e offri acqua, una tisana o un'altra bevanda, se è il caso. Chi fa fatica a stare seduto può sdraiarsi, con una coperta se ha freddo." },
+          { "title": "Chiedi perché è venuto", "text": "Dagli il tempo di spiegare perché è lì e che cosa cerca: c'è chi vuole parlare e chi solo riposare e reidratarsi. Lascia anche agli amici il tempo di dire che cosa li ha spinti a portarlo." }
+        ] },
+        { "type": "p", "text": "Non tutti gli ospiti riescono a parlare. Alcuni, spesso portati dal personale medico o dalla sicurezza, sono in piena crisi e hanno bisogno solo di un posto dove sdraiarsi e di cure fisiche di base. I capisquadra devono sapere sempre chi c'è, qual è a grandi linee la sua situazione e chi lo sta seguendo." },
+        { "type": "callout", "tone": "danger", "title": "Cure mediche",
+          "text": "Se un ospite chiede cure mediche, o ne ha chiaramente bisogno, accompagnalo subito al servizio medico più vicino o fai chiamare in fretta qualcuno del personale medico. A chi riceve cure mediche nello spazio dai, se possibile, un po' di riservatezza, per esempio con delle tende." },
+        { "type": "callout", "tone": "warn", "title": "Ospiti agitati",
+          "text": "Capita di rado che un ospite sia molto agitato per quello che ha preso, per un problema di salute mentale preesistente o per entrambi. Può scambiare la sicurezza per la polizia e sentirsi trattenuto. Il caposquadra deve reagire subito e, se serve, farsi aiutare da operatori o addetti alla sicurezza per contenere un ospite fisicamente aggressivo. Nei casi estremi si consulta un medico per i farmaci. Vedi [Ruoli di supporto](chapter:roles)." }
+      ]
+    },
+    {
+      "id": "documenting",
+      "title": "Tenere appunti sugli ospiti",
+      "blocks": [
+        { "type": "list", "title": "Perché tenere appunti scritti", "items": [
+          "**Cure mediche.** È il motivo più importante. Sapere che cosa ha preso un ospite, e quali malattie ha avuto, può essere decisivo per cure rapide ed efficaci.",
+          "**Continuità dell'assistenza.** La cosa migliore è un passaggio di consegne di persona, se possibile insieme all'ospite. Gli appunti scritti lo sostengono, soprattutto quando al cambio turno l'ospite dorme.",
+          "**Ricerca.** I dati che mostrano che il servizio funziona aiutano a ottenere sostegno e finanziamenti. Vedi [Rischi e miglioramento](chapter:risk) e [Monitoraggio e ricerca](chapter:research)."
+        ] },
+        { "type": "list", "title": "Che cosa contiene un modulo di accoglienza", "items": [
+          "Nome o soprannome, data e ora di arrivo.",
+          "Lingua madre, negli eventi internazionali.",
+          "Chi ha accompagnato l'ospite, con un numero di contatto, e nomi e numeri degli amici conosciuti.",
+          "Dove, e se possibile con chi, l'ospite è accampato o alloggia.",
+          "Sostanze prese e quantità, se si sanno.",
+          "In breve, com'è andata l'esperienza dell'ospite prima dell'arrivo.",
+          "Il primo operatore assegnato, e gli altri che hanno seguito l'ospite.",
+          "Eventuali visite precedenti, e richieste di cure mediche o di un professionista della salute mentale.",
+          "Cambiamenti durante la permanenza: agitazione, mal di stomaco, sonno, richieste di cibo, messaggi per gli amici.",
+          "L'uscita, e lo stato d'animo dell'ospite quando se ne va."
+        ] },
+        { "type": "callout", "tone": "warn", "title": "Riservatezza",
+          "text": "Raccogli le informazioni senza mettere a disagio l'ospite, e conserva i moduli in un posto sicuro e protetto. Le informazioni restano riservate, salvo un motivo serio per condividerle, come informare il personale medico che cura l'ospite. È il responsabile del servizio a decidere se e quando darle ad altri che le chiedono. Le leggi sulla privacy cambiano da paese a paese. Vedi [Aspetti legali](chapter:legal)." },
+        { "type": "p", "text": "I responsabili possono rileggere regolarmente i moduli per cogliere le tendenze nelle richieste, nelle sostanze prese e nelle ore di punta, e condividere con la squadra le conclusioni utili." }
+      ]
+    },
+    {
+      "id": "handover",
+      "title": "Il passaggio di consegne",
+      "blocks": [
+        { "type": "p", "text": "Alcuni servizi aprono solo in certi orari. Altri restano aperti giorno e notte, con quattro turni di sei ore. A ogni cambio, chi smonta deve aggiornare chi entra in turno." },
+        { "type": "steps", "title": "Il cambio turno", "items": [
+          { "title": "Arriva in anticipo", "text": "Porta un orologio e fatti trovare lì almeno qualche minuto prima del tuo turno. I ritardi non sono accettabili." },
+          { "title": "Fai il punto su ogni ospite", "text": "I due turni si siedono insieme. Il caposquadra conduce il briefing e chiede a ogni operatore le sue osservazioni dirette sugli ospiti che ha seguito." },
+          { "title": "Passa i moduli", "text": "Ripercorri il modulo di accoglienza di ogni ospite, che gli operatori in arrivo continueranno ad aggiornare. Segnala amici o familiari ancora presenti, e i loro bisogni." },
+          { "title": "Presenta di persona", "text": "Ogni volta che è possibile, l'operatore che ha seguito più da vicino un ospite gli presenta quello che subentra." },
+          { "title": "Abbina con cura", "text": "Il caposquadra affida ogni ospite all'operatore in arrivo che può aiutarlo meglio, osserva come va e corregge se serve." },
+          { "title": "Debriefing", "text": "Chi smonta ha la possibilità di fare un debriefing insieme agli altri. I capisquadra verificano se qualcuno ha bisogno di parlare di un ospite o ha suggerimenti." }
+        ] },
+        { "type": "callout", "tone": "note", "title": "Un ospite a disagio con un nuovo operatore",
+          "text": "Sostituisci l'operatore con un altro. Succede di rado, e non è niente di personale: solo un'incompatibilità amplificata dalla crisi che l'ospite sta vivendo." },
+        { "type": "p", "text": "Alcuni responsabili mettono gli operatori in coppia per tutto l'evento, anche se i volontari che comunicano bene possono non averne bisogno. I capisquadra possono anche formare un gruppo a cui rivolgersi per le domande che nascono durante e dopo l'evento. Vedi [Benessere della squadra](chapter:welfare)." }
+      ]
+    },
+    {
+      "id": "other-services",
+      "title": "Contattare gli altri servizi",
+      "blocks": [
+        { "type": "list", "items": [
+          "**Pensaci prima.** Prima di aprire, prepara un piano per lavorare con il servizio medico, la sicurezza e gli organizzatori. Vedi [Lavorare con altre organizzazioni](chapter:partners).",
+          "**Personale medico e sicurezza.** Ogni operatore sa esattamente dov'è il servizio medico più vicino e come contattarlo, come funziona la sicurezza e come raggiungerla. Se il personale medico chiede notizie di un ospite, raccogli per iscritto i dati essenziali.",
+          "**Invio ad altri servizi.** Se un ospite chiede del personale medico, di un professionista della salute mentale o delle forze dell'ordine, trova la persona giusta e presentagliela, se possibile in un posto riservato fuori dallo spazio di cura.",
+          "**Follow-up.** Se un ospite vuole essere seguito anche dopo l'evento, suggeriscigli di chiedere un contatto ai professionisti del sostegno psicologico presenti sul posto."
+        ] },
+        { "type": "callout", "tone": "warn", "title": "Se arrivano le forze dell'ordine",
+          "text": "Di' con chiarezza che questo è uno spazio sicuro per persone che riposano in uno stato vulnerabile. Proponi che qualsiasi intervento delle forze dell'ordine avvenga altrove, fuori dallo spazio di cura. Se insistono per entrare, tieni il punto come meglio puoi e chiedi loro di parlare prima con gli organizzatori del festival." }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Chiudere il servizio di cura",
+      "blocks": [
+        { "type": "list", "items": [
+          "**Pochi operatori.** Se non riesci a coprire un turno, metti sulla porta un cartello che dice che il servizio è temporaneamente chiuso e quando riapre. Per alcuni servizi è normale, per quelli che hanno promesso di esserci giorno e notte è inaccettabile.",
+          "**Annuncia la fine.** Negli ultimi giorni, se possibile, fai sapere ai partecipanti quando chiuderà il servizio.",
+          "**Maltempo estremo.** Valuta di restare aperto come riparo per chi è sorpreso da una tempesta.",
+          "**Pulizie.** Incarica alcuni operatori di dare una mano ogni giorno con le pulizie, e chiedi a ogni turno di tenere in ordine mentre lavora.",
+          "**Smontaggio.** Con largo anticipo, recluta una squadra per smontare e imballare tutto. Vedi [Logistica](chapter:logistics).",
+          "**Dopo.** Organizza sul posto una festa finale per operatori e volontari, prima che tutti partano. Poi chiedi alla squadra un riscontro: meglio con un modulo scritto."
+        ] }
+      ]
+    }
+  ]
+}

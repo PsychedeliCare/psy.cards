@@ -1,0 +1,130 @@
+{
+  "title": "Préparation et premiers pas d'un nouveau projet",
+  "short": "Préparation et premiers pas",
+  "summary": "D'une première idée à un espace de réassurance avec son équipe : soutien de la communauté, budget, organisation de l'événement, effectifs, recrutement, formation et planning.",
+  "lead": "Monter un dispositif de réassurance demande beaucoup de temps, à une personne seule comme à un petit noyau. Ce chapitre présente les premiers pas, de la vérification du soutien de ta communauté jusqu'au planning du travail.",
+  "authors": ["Annie Oak", "Svea Nielsen"],
+  "takeaways": [
+    "Avant d'approcher un événement, vérifie que tu peux réunir les bénévoles, l'argent et la main-d'œuvre.",
+    "Donne à chaque personne du noyau organisateur des tâches précises, et écris un budget avant de demander du soutien.",
+    "Obtiens par écrit chaque proposition de l'événement, y compris le matériel que tu gardes ensuite.",
+    "Quels que soient tes effectifs, mets-toi d'accord avec le service médical de l'événement sur la façon d'orienter les personnes et de déclencher les secours.",
+    "Planifie le montage, les services et le démontage pour que personne ne s'épuise."
+  ],
+  "sections": [
+    {
+      "id": "community",
+      "title": "Vérifier le soutien de la communauté",
+      "blocks": [
+        { "type": "p", "text": "Recruter des bénévoles, payer le matériel et monter l'espace demande beaucoup de travail. Avant de proposer un dispositif de réassurance à un événement, vérifie que tu peux réunir une communauté derrière lui, avec des mécènes prêts à donner et des personnes capables d'organiser des collectes de fonds. C'est plus facile là où aucun dispositif comparable n'existe." },
+        { "type": "list", "title": "Pour le noyau organisateur", "items": [
+          "Évalue honnêtement tes talents, ton temps et tes ressources.",
+          "Donne à chaque personne du noyau des tâches précises, par exemple être le contact principal avec l'organisation de l'événement, le service médical ou la sécurité.",
+          "Attends-toi au stress. Prends soin de ta santé et de ton réseau de soutien, et décidez ensemble de rester ami·es, quoi qu'il advienne du projet."
+        ] }
+      ]
+    },
+    {
+      "id": "budget",
+      "title": "Établir un budget",
+      "blocks": [
+        { "type": "p", "text": "Écris le budget avant de demander du soutien. Liste tout ce dont le dispositif aura besoin : [Logistique](chapter:logistics) et [L'espace de réassurance](chapter:care-space) donnent les listes." },
+        { "type": "checklist", "id": "planning-budget", "title": "Postes du budget", "items": [
+          "Structure pour l'espace de réassurance",
+          "Lits et literie",
+          "Éclairage, signalétique et chauffage",
+          "Coussins, mobilier et tapis",
+          "Réserves d'eau et autres fournitures",
+          "Transport du matériel jusqu'au site",
+          "Repas et autres besoins des accompagnant·es",
+          "Copies des supports de formation",
+          "Fête de fin pour remercier l'équipe"
+        ] },
+        { "type": "list", "title": "Comment réunir l'argent", "items": [
+          "Sollicite l'organisation du festival, des mécènes ou des associations, ou lance une campagne de financement participatif.",
+          "Organise des soirées de soutien, ou demande une participation par personne si l'espace de réassurance fait partie d'un grand camp.",
+          "Demande aux accompagnant·es de collecter de la literie propre, des en-cas et d'autres choses utiles."
+        ] },
+        { "type": "callout", "tone": "note", "title": "Combien réunir",
+          "text": "Pour un grand dispositif sur un événement de plus de 20 000 personnes, le manuel (2017) donne une estimation très approximative : 3 000 à 10 000 dollars américains à réunir. Fais un budget raisonnable, et prévois de réunir moins que ce qu'il te faut." }
+      ]
+    },
+    {
+      "id": "event-organisers",
+      "title": "Contacter l'organisation de l'événement",
+      "blocks": [
+        { "type": "steps", "items": [
+          { "title": "Envoie une description écrite", "text": "Une fois le soutien et un financement probable acquis, décris le dispositif par écrit. Précise s'il fait partie d'un camp plus grand ou d'un autre projet, comme un salon de thé." },
+          { "title": "Rencontre les équipes médicale, de santé mentale et de sécurité", "text": "Demande des contacts dans ces équipes et envoie-leur la description. Renseigne-toi sur leurs procédures d'urgence, intègre-les à tes supports de formation, et prévois de les rencontrer sur place avant l'événement. Voir [Travailler avec d'autres organisations](chapter:partners)." },
+          { "title": "Rends le dispositif facile à trouver", "text": "Fais-toi inscrire au programme de l'événement et donne au service communication une description claire et l'emplacement exact. Flyers, réseaux sociaux, radio du site et annonces sur scène aident, tout comme la signalétique et un bon éclairage la nuit." }
+        ] },
+        { "type": "checklist", "id": "planning-organiser-agreement", "title": "À convenir avec l'organisation de l'événement", "items": [
+          "Structures, matériel ou financement fournis par l'événement, par écrit",
+          "Matériel que tu remportes après, et celui que l'événement garde",
+          "Emplacement loin de la musique forte et près de toilettes bien entretenues",
+          "Toilettes mobiles fermées à clé, réservées à l'espace de réassurance, à une distance raisonnable",
+          "Billets gratuits pour les accompagnant·es, et la liste nominative demandée à l'entrée",
+          "Espace de camping pour l'équipe du dispositif, si vous campez ensemble"
+        ] }
+      ]
+    },
+    {
+      "id": "team-size",
+      "title": "Définir la taille de l'équipe",
+      "blocks": [
+        { "type": "p", "text": "Décide si l'espace est ouvert jour et nuit ou seulement à certaines heures. Pour un dispositif ouvert 24 h sur 24, compte les services à pourvoir : par exemple quatre services de six heures par jour. Idéalement, chaque service compte une personne qui a une formation professionnelle en santé mentale (psychiatrie, psychologie, relation d'aide) et une personne formée à l'urgence médicale. Voir [Les rôles de soutien](chapter:roles)." },
+        { "type": "table", "title": "Accompagnant·es par service", "head": ["Taille de l'événement", "Par service"], "rows": [
+          ["Très grand, environ 60 000 personnes", "5 à 10"],
+          ["Moyen à grand, environ 20 000", "4 à 8"],
+          ["Petit, moins de 5 000", "3"]
+        ] },
+        { "type": "callout", "tone": "warn", "title": "Toujours un plan médical",
+          "text": "Si des professionnel·les de santé ne peuvent pas couvrir chaque service, tu dois avoir un plan avec le service médical de l'événement pour y orienter les personnes, demander un examen ou déclencher les secours d'urgence. Prépare-le dans tous les cas. Explique aux accompagnant·es comment rejoindre l'hôpital local." }
+      ]
+    },
+    {
+      "id": "recruit",
+      "title": "Recruter des accompagnant·es",
+      "blocks": [
+        { "type": "p", "text": "Une fois le dispositif bien accueilli par l'événement, cherche des accompagnant·es auprès de tes ami·es, de professionnel·les de santé et d'organisations qui partagent tes valeurs, et donne-leur la description écrite. Confie le rôle de responsable d'équipe à des personnes expérimentées, qui gèrent les services et forment les autres. Voir [Recruter une équipe](chapter:recruiting)." },
+        { "type": "list", "items": [
+          "**Liste de diffusion.** Ajoute-y chaque nouvelle personne et envoie-y les nouvelles et les appels.",
+          "**Nom et logo.** Ils font connaître le dispositif. T-shirts, autocollants ou écussons remercient les accompagnant·es et en attirent d'autres.",
+          "**Arrivée.** Dis aux accompagnant·es où dormir et se garer, et comment passer l'entrée, et donne-leur le numéro d'une personne du noyau organisateur.",
+          "**Des moments ensemble.** Prévois des activités de groupe en dehors de l'espace de réassurance pour que l'équipe apprenne à se connaître."
+        ] }
+      ]
+    },
+    {
+      "id": "training-materials",
+      "title": "Réunir les supports de formation",
+      "blocks": [
+        { "type": "list", "items": [
+          "Garde les informations de formation concises et transmets-les aux accompagnant·es et à l'équipe de soutien, en ligne ou sur papier, selon un plan de formation. Voir [Constituer et former une équipe](chapter:training).",
+          "Encourage la certification aux premiers secours. Un budget plus important peut financer une formation certifiée sur place.",
+          "Ajoute des informations à jour sur les substances que le public risque de prendre pendant l'événement. Le manuel recommande la bibliothèque de substances d'Erowid."
+        ] }
+      ]
+    },
+    {
+      "id": "schedule",
+      "title": "Établir un planning de travail",
+      "blocks": [
+        { "type": "checklist", "id": "planning-work-schedule", "title": "Tâches à planifier", "items": [
+          "Rassembler, emballer et transporter le matériel",
+          "Négocier l'emplacement avec la production de l'événement",
+          "Obtenir les accès à l'entrée",
+          "Contacter les équipes médicale et de sécurité de l'événement",
+          "Monter la structure de l'espace de réassurance",
+          "Coordonner la logistique du camping",
+          "Assurer la formation",
+          "Gérer les services et garder l'espace de réassurance en ordre",
+          "Remballer, nettoyer le site et ranger le matériel",
+          "Collecter les fonds et organiser la fête de fin"
+        ] },
+        { "type": "callout", "tone": "tip", "title": "Répartis la charge",
+          "text": "Recrute des personnes qui arrivent tôt pour monter, et d'autres qui restent après pour démonter. Gère le planning pour éviter l'épuisement, et encourage l'équipe à bien manger, à se reposer et à profiter de l'événement. Voir [Le bien-être de l'équipe](chapter:welfare)." }
+      ]
+    }
+  ]
+}

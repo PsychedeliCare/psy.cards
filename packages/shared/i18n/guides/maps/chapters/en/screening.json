@@ -1,0 +1,141 @@
+{
+  "title": "Screening",
+  "short": "Screening",
+  "summary": "The first assessment of anyone who may need help, and when to call medical, psychiatric or security assistance.",
+  "lead": "When someone who may need help comes to the care service, an initial assessment decides what support fits. It weighs safety, basic medical state, mental and emotional stability, and the need for outside help.",
+  "authors": ["Twilight"],
+  "takeaways": [
+    "Check the scene is safe before approaching. With violence or weapons, your own safety comes first.",
+    "Unresponsive, no pulse, blocked airway, not breathing or injured: **get medical help immediately**.",
+    "Suicidal, at risk of self-harm or in psychiatric crisis: call qualified, licensed staff at once.",
+    "Re-assess every guest at least hourly."
+  ],
+  "sections": [
+    {
+      "id": "protocol",
+      "title": "The protocol",
+      "blocks": [
+        { "type": "list", "title": "Care services specialise in", "items": [
+          "Non-life-threatening psychoactive drug issues.",
+          "Non-life-threatening emotional or interpersonal issues.",
+          "Depression or disturbed mental states."
+        ] },
+        { "type": "p", "text": "The team should develop, publish and train a protocol that all staff follow to qualify, route and treat anyone who presents. Care givers must already know what emergency, medical, security and law enforcement support the event has. See [Working with other organisations](chapter:partners)." },
+        { "type": "steps", "title": "The screening sequence", "items": [
+          { "title": "Situation safety", "text": "Is it safe to approach?" },
+          { "title": "Immediate medical necessity", "text": "Responsiveness, pulse, airway, breathing, injury." },
+          { "title": "Immediate psychiatric necessity", "text": "Suicide, self-harm, psychiatric emergency." },
+          { "title": "External complications", "text": "Assault, domestic or sexual violence." },
+          { "title": "Appropriate care setting", "text": "Friends, a quiet spot, the care space." },
+          { "title": "Ongoing monitoring", "text": "At least hourly." }
+        ] }
+      ]
+    },
+    {
+      "id": "safety",
+      "title": "Situation safety",
+      "blocks": [
+        { "type": "p", "text": "First, assess the location. Can you approach without endangering yourself or the person? Look for structural failure, fire, traffic, exposed electrical wires, flowing water or other dangers. If there are any, seek immediate help from the organisers or designated responsible parties. Go ahead only once it is safe." },
+        { "type": "callout", "tone": "danger", "title": "Violence or weapons",
+          "text": "With any threat of violence, particularly if a weapon is involved, you are first and foremost responsible for **your own safety**. A care giver injured while helping a violent person is a second problem. Whatever your intentions, do not compound it." },
+        { "type": "p", "text": "Once you are safe, help remove the threat to other participants, typically by an immediate request to security, medical support or law enforcement. Consider carefully whether to enlist other participants, particularly if that help is not forthcoming. Any care service must prepare for a mentally unstable person who may turn violent." }
+      ]
+    },
+    {
+      "id": "medical",
+      "title": "Immediate medical necessity",
+      "blocks": [
+        { "type": "list", "title": "Evaluate", "items": [
+          "Are they responsive?",
+          "Is there a pulse?",
+          "Is the airway clear?",
+          "Are they breathing?",
+          "Do they show any sign of injury, including bleeding, broken bones or burns?"
+        ] },
+        { "type": "callout", "tone": "danger", "title": "Get medical help now",
+          "text": "A \"no\" to any of the first four is a crisis: **seek immediate medical assistance**. If qualified, apply the ABCs of first aid or, preferably, the CABs (chest compressions, airway check, breathing), including CPR if indicated. Any sign of injury: seek immediate medical assistance. See [SOS](tool:sos)." },
+        { "type": "p", "text": "From here on, the response depends on which services the event has." }
+      ]
+    },
+    {
+      "id": "psychiatric",
+      "title": "Immediate psychiatric necessity",
+      "blocks": [
+        { "type": "list", "title": "Ask yourself", "items": [
+          "Do they seem suicidal?",
+          "Are they in danger of harming themselves, on purpose or by accident?",
+          "Could this be a psychiatric emergency or a significant mental health issue?"
+        ] },
+        { "type": "callout", "tone": "danger", "title": "Psychiatric care needed",
+          "text": "If qualified, licensed staff are available, **request their help immediately**. If there are none, weigh carefully your ability to deal with the situation and the resources you have." },
+        { "type": "terms", "items": [
+          { "term": "Self-harm in progress", "text": "Striking themselves with hard objects, cutting or other self-mutilation. Safely restraining the person is the desired course, but hard to achieve. Transport to the nearest qualified healthcare provider is essential." },
+          { "term": "Antipsychotic medication stopped", "text": "Stopping prescribed antipsychotics suddenly can make someone severely unstable and combative, usually without care givers knowing why. Not uncommon at longer festivals. Drug use can compound it into a crisis harming them or others. Plan for possible restraint and transport to the nearest qualified healthcare provider." }
+        ] },
+        { "type": "callout", "tone": "warn", "title": "Restraint is risky",
+          "text": "Care givers can get hurt. Restraining devices may be illegal in the event's jurisdiction unless a licensed professional applies them. Law enforcement may deem physical restraint assault and battery. Improperly applied, the devices can reduce circulation or breathing and cause **serious harm or death**. Each team should determine as best it can how to handle this." }
+      ]
+    },
+    {
+      "id": "complications",
+      "title": "External complications",
+      "blocks": [
+        { "type": "list", "title": "Watch for possible", "items": [
+          "Physical assault.",
+          "Domestic violence linked to the person's condition.",
+          "Sexual assault."
+        ] },
+        { "type": "callout", "tone": "danger", "title": "Request immediate assistance",
+          "text": "If you suspect any of these, request help at once: a crisis team, event medical services, security, law enforcement or other designated parties may be needed." },
+        { "type": "p", "text": "Consider in particular whether whoever brought the person in, such as a friend or partner, may have been involved in an untoward way. If the person shows fear or anger towards someone recently present, try to find out why, from them or their companion." }
+      ]
+    },
+    {
+      "id": "setting",
+      "title": "Where to give care",
+      "blocks": [
+        { "type": "p", "text": "The care space has limited beds, room and care givers. Before bringing a screened person in, consider another supportive place, where care givers can come to help if needed." },
+        { "type": "steps", "title": "Options, in order", "items": [
+          { "title": "With their own people", "text": "If safe and appropriate: a familiar, comfortable place where friends are willing, ready and able to help, so care can pass back to them. Not if they cannot help reliably or have a history of conflict with the person." },
+          { "title": "A quiet spot nearby", "text": "If not, and the person can stand or walk: a seated conversation in a nearby space that is quiet and relatively open." },
+          { "title": "The care space", "text": "If neither works. Call ahead whenever possible: finding the space full can add to the person's distress, even if they cannot speak." }
+        ] },
+        { "type": "callout", "tone": "note", "title": "If they refuse",
+          "text": "Someone who seems to need help may refuse to go to the care space. Forcing them is typically not justified. It happens often: expect it." },
+        { "type": "p", "text": "With several care givers available, match on trigger issues, the nature of the problem, the apparent substance and gender concerns, especially where domestic violence or assault may be involved." }
+      ]
+    },
+    {
+      "id": "ongoing",
+      "title": "Ongoing assessments",
+      "blocks": [
+        { "type": "callout", "tone": "tip", "title": "Re-assess hourly",
+          "text": "Circumstances change, particularly over longer stays. Periodically review what has changed since the last assessment. As a minimum, the team should usually re-assess every situation once an hour for as long as it is helping, and write down what it finds." }
+      ]
+    },
+    {
+      "id": "assistance",
+      "title": "Situations requiring assistance",
+      "blocks": [
+        { "type": "callout", "tone": "danger", "title": "Medical emergency",
+          "text": "If at any time you believe a guest is having a medical emergency, **notify event medical services immediately**. Keep calm, keep the guest safe, and keep watching their breathing and other vital signs until the medics take over. One care giver stays with the guest. Give the medics all relevant information, using the guest's records." },
+        { "type": "list", "title": "What to tell medical staff", "items": [
+          "Their location.",
+          "Approximate age.",
+          "Gender.",
+          "Primary issue, such as lacerations, a broken leg, chest pain, seizures or severe bleeding.",
+          "Incident type, such as a fall or an illness.",
+          "Conscious, yes or no. If yes, alert?",
+          "Breathing, yes or no. If yes, with difficulty?",
+          "**Not the name.** Find it out if you can, but do not transmit names over the radio in medical situations."
+        ] },
+        { "type": "callout", "tone": "warn", "title": "Mental illness",
+          "text": "The care space cannot effectively treat a psychiatric emergency masked by psychedelic or spiritual difficulties. If a guest seems to be in serious mental or emotional distress beyond the care you can give, or to be having a psychotic episode, review the screening protocol and arrange appropriate help, including possible evacuation to a hospital." },
+        { "type": "p", "text": "This may show quickly, or after several hours or more without improvement. Some drug experiences can last thirty-six hours or more. Ask arriving guests, by protocol, about their situation, their prescribed and usual medication, and what they took at the event. See [Supporting roles](chapter:roles)." },
+        { "type": "callout", "tone": "danger", "title": "Violent behaviour",
+          "text": "If a guest is violent towards themselves or others, move yourself, other guests and staff to a safe distance. **Do not intervene.** Immediately contact event security or law enforcement, and the medical team if required. Enlist any friend or relative present to help calm the person. Your steadiness and calm de-escalate best. Nobody on the team may ever be asked or expected to put themselves in danger." },
+        { "type": "p", "text": "The medical team decides whether a mental health evaluation is needed, and further action is for a licensed medical professional. Some events have an approved sedation protocol. Many approaches to psychedelic therapy discourage sedation, but the decision lies entirely with medical staff." }
+      ]
+    }
+  ]
+}

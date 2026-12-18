@@ -1,0 +1,130 @@
+{
+  "title": "Planung und erste Schritte für ein neues Projekt",
+  "short": "Planung & erste Schritte",
+  "summary": "Von der ersten Idee zum besetzten Betreuungsraum: Rückhalt in der Community, Budget, Veranstalter, Teamgröße, Freiwillige finden, Schulungsmaterial und Arbeitsplan.",
+  "lead": "Ein Betreuungsangebot aufzubauen, kostet eine Person oder eine kleine Kerngruppe viel Zeit. Dieses Kapitel zeigt die ersten Schritte: von der Frage, ob deine Community das Angebot mitträgt, bis zur Planung der Arbeit.",
+  "authors": ["Annie Oak", "Svea Nielsen"],
+  "takeaways": [
+    "Bevor du auf eine Veranstaltung zugehst, prüf, ob du genug Freiwillige, Geld und Arbeitskraft zusammenbekommst.",
+    "Gib allen im Kernteam klare Aufgaben, und schreib ein Budget, bevor du um Unterstützung bittest.",
+    "Lass dir jedes Angebot der Veranstaltung schriftlich geben, auch welches Material ihr behalten dürft.",
+    "Egal wie dein Team besetzt ist: Vereinbare mit der Sanität der Veranstaltung, wie Gäste übergeben werden und wie ein Notfalleinsatz ausgelöst wird.",
+    "Plane Aufbau, Schichten und Abbau so, dass niemand ausbrennt."
+  ],
+  "sections": [
+    {
+      "id": "community",
+      "title": "Prüfen, ob die Community dahintersteht",
+      "blocks": [
+        { "type": "p", "text": "Freiwillige finden, Material bezahlen und den Raum aufbauen ist harte Arbeit. Bevor du einer Veranstaltung ein Betreuungsangebot vorschlägst, prüf, ob du eine Community dahinter versammeln kannst, auch Menschen, die Geld geben können, und solche, die Spendenaktionen organisieren. Leichter ist es dort, wo es noch kein vergleichbares Angebot gibt." },
+        { "type": "list", "title": "Für das Kernteam", "items": [
+          "Schätz deine Fähigkeiten, deine Zeit und deine Mittel ehrlich ein.",
+          "Gib allen im Kernteam klare Aufgaben, zum Beispiel als Hauptkontakt zum Veranstalter, zur Sanität oder zur Security.",
+          "Rechne mit Stress. Achte auf deine Gesundheit und deinen Rückhalt, und nehmt euch vor, Freunde zu bleiben, egal wie das Projekt ausgeht."
+        ] }
+      ]
+    },
+    {
+      "id": "budget",
+      "title": "Ein Budget erstellen",
+      "blocks": [
+        { "type": "p", "text": "Schreib das Budget, bevor du um Unterstützung bittest. Führ alles auf, was das Angebot brauchen wird: Die Listen stehen unter [Logistik](chapter:logistics) und [Der Betreuungsraum](chapter:care-space)." },
+        { "type": "checklist", "id": "planning-budget", "title": "Budgetposten", "items": [
+          "Zelt oder Bau für den Betreuungsraum",
+          "Betten und Bettzeug",
+          "Beleuchtung, Schilder und eine Heizung",
+          "Kissen, Möbel und Teppiche",
+          "Wasserbehälter und anderes Material",
+          "Transport des Materials aufs Gelände",
+          "Verpflegung und andere Unterstützung für die Betreuenden",
+          "Kopien des Schulungsmaterials",
+          "Afterparty als Dankeschön ans Team"
+        ] },
+        { "type": "list", "title": "Wie du das Geld zusammenbekommst", "items": [
+          "Frag den Festivalveranstalter, private Geldgebende oder gemeinnützige Organisationen, oder starte ein Crowdfunding.",
+          "Organisier Soli-Partys, oder verlang einen Beitrag pro Person, wenn der Betreuungsraum zu einem großen Camp gehört.",
+          "Lass die Betreuenden saubere Bettwäsche, Snacks und andere Sachen sammeln."
+        ] },
+        { "type": "callout", "tone": "note", "title": "Wie viel du brauchst",
+          "text": "Für ein großes Angebot auf einer Veranstaltung mit über 20 000 Menschen schätzt das Handbuch (2017) sehr grob, dass 3 000 bis 10 000 US-Dollar zusammenkommen müssen. Plane vernünftig, und rechne damit, dass du weniger zusammenbekommst, als du brauchst." }
+      ]
+    },
+    {
+      "id": "event-organisers",
+      "title": "Mit dem Veranstalter Kontakt aufnehmen",
+      "blocks": [
+        { "type": "steps", "items": [
+          { "title": "Eine schriftliche Beschreibung schicken", "text": "Sobald du Rückhalt und eine wahrscheinliche Finanzierung hast, beschreib das Angebot schriftlich. Sag, ob es zu einem größeren Camp oder einem anderen Projekt gehört, etwa einem Teehaus." },
+          { "title": "Sanität, psychiatrischen Dienst und Security treffen", "text": "Frag nach Ansprechpersonen in diesen Teams und schick ihnen die Beschreibung. Lerne ihre Notfallabläufe kennen, nimm sie in dein Schulungsmaterial auf und vereinbare ein Treffen vor Ort vor der Veranstaltung. Siehe [Zusammenarbeit mit anderen Organisationen](chapter:partners)." },
+          { "title": "Das Angebot auffindbar machen", "text": "Lass das Angebot ins Programm aufnehmen und gib den Verantwortlichen für die Kommunikation eine klare Beschreibung und den genauen Standort. Flyer, Social Media, Festivalradio und Ansagen auf der Bühne helfen, ebenso Schilder und gute Beleuchtung in der Nacht." }
+        ] },
+        { "type": "checklist", "id": "planning-organiser-agreement", "title": "Mit dem Veranstalter vereinbaren", "items": [
+          "Zelte, Material oder Geld, die die Veranstaltung stellt, schriftlich festgehalten",
+          "Material, das ihr danach mitnehmt, und Material, das die Veranstaltung behält",
+          "Standort weg von lauter Musik und nahe bei gepflegten Toiletten",
+          "Abschließbare mobile Toilette nur für den Betreuungsraum, in angemessener Entfernung",
+          "Freitickets für die Betreuenden und die Personalliste, die der Einlass braucht",
+          "Platz für ein Camp des Angebots, wenn ihr zusammen campt"
+        ] }
+      ]
+    },
+    {
+      "id": "team-size",
+      "title": "Die Teamgröße festlegen",
+      "blocks": [
+        { "type": "p", "text": "Entscheide, ob der Raum rund um die Uhr besetzt ist oder nur zu bestimmten Zeiten. Bei einem 24-Stunden-Angebot zähl die Schichten, die du besetzen musst: zum Beispiel vier Schichten zu je sechs Stunden pro Tag. Idealerweise ist in jeder Schicht eine Person mit Fachausbildung im psychischen Bereich dabei, etwa in Psychiatrie, Beratung oder Psychologie, und eine mit notfallmedizinischer Ausbildung. Siehe [Unterstützende Rollen](chapter:roles)." },
+        { "type": "table", "title": "Betreuende pro Schicht", "head": ["Größe der Veranstaltung", "Pro Schicht"], "rows": [
+          ["Sehr groß, etwa 60 000 Menschen", "5 bis 10"],
+          ["Mittel bis groß, etwa 20 000", "4 bis 8"],
+          ["Klein, unter 5 000", "3"]
+        ] },
+        { "type": "callout", "tone": "warn", "title": "Immer einen medizinischen Plan haben",
+          "text": "Können medizinische Fachleute nicht jede Schicht abdecken, brauchst du mit der Sanität der Veranstaltung einen Plan, um Gäste zu übergeben, eine Untersuchung anzufordern oder einen Notfalleinsatz auszulösen. Erarbeite so einen Plan in jedem Fall. Informiere die Betreuenden darüber, wie Gäste ins nächste Krankenhaus kommen." }
+      ]
+    },
+    {
+      "id": "recruit",
+      "title": "Betreuende finden",
+      "blocks": [
+        { "type": "p", "text": "Sobald das Angebot auf der Veranstaltung willkommen ist, such Betreuende über Freunde, medizinische Fachleute und Organisationen, die ähnlich denken, und gib ihnen die schriftliche Beschreibung. Ernenne erfahrene Betreuende zu Teamleitungen, die Schichten leiten und andere schulen. Siehe [Ein Team zusammenstellen](chapter:recruiting)." },
+        { "type": "list", "items": [
+          "**Mailingliste.** Nimm jedes neue Mitglied auf und schick Neuigkeiten und Aufrufe darüber.",
+          "**Name und Logo.** Sie machen das Angebot bekannt. T-Shirts, Sticker oder Aufnäher sind ein Dankeschön an die Betreuenden und ziehen neue an.",
+          "**Anreise.** Sag den Betreuenden, wo sie übernachten und parken und wie sie durch den Einlass kommen, und gib ihnen die Telefonnummer einer Person aus dem Kernteam.",
+          "**Gemeinsame Zeit.** Plane Aktivitäten außerhalb des Betreuungsraums, damit sich das Team kennenlernt."
+        ] }
+      ]
+    },
+    {
+      "id": "training-materials",
+      "title": "Schulungsmaterial sammeln",
+      "blocks": [
+        { "type": "list", "items": [
+          "Halte die Schulungsinformationen knapp und gib sie den Betreuenden und dem unterstützenden Personal nach einem Schulungsplan, online oder auf Papier. Siehe [Ein Team aufbauen und schulen](chapter:training).",
+          "Ermutige zu einem Erste-Hilfe-Kurs mit Zertifikat. Ein größeres Budget reicht vielleicht für zertifizierte Kursleitende vor Ort.",
+          "Füg aktuelle Informationen zu den Substanzen hinzu, die auf der Veranstaltung genommen werden könnten. Das Handbuch empfiehlt die Substanzbibliothek von Erowid."
+        ] }
+      ]
+    },
+    {
+      "id": "schedule",
+      "title": "Einen Arbeitsplan erstellen",
+      "blocks": [
+        { "type": "checklist", "id": "planning-work-schedule", "title": "Aufgaben, die eingeplant werden müssen", "items": [
+          "Material sammeln, packen und transportieren",
+          "Den Standort mit der Produktion der Veranstaltung aushandeln",
+          "Zugang am Einlass sichern",
+          "Sanität und Security der Veranstaltung kontaktieren",
+          "Zelt oder Bau für den Betreuungsraum aufstellen",
+          "Logistik fürs Camping koordinieren",
+          "Die Schulung durchführen",
+          "Schichten organisieren und den Betreuungsraum ordentlich halten",
+          "Einpacken, den Platz sauber machen und das Material zurück ins Lager bringen",
+          "Spenden sammeln und die Afterparty"
+        ] },
+        { "type": "callout", "tone": "tip", "title": "Die Last verteilen",
+          "text": "Such Leute, die früher kommen und aufbauen, und andere, die länger bleiben und abbauen. Plane so, dass niemand ausbrennt, und ermutige das Team, gut zu essen, sich auszuruhen und die Veranstaltung zu genießen. Siehe [Wohl des Teams](chapter:welfare)." }
+      ]
+    }
+  ]
+}

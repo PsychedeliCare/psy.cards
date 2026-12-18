@@ -1,0 +1,292 @@
+{
+  "hub": {
+    "title": "Guide",
+    "metaDescription": "Letture più lunghe di riduzione del rischio, ripensate per il telefono: apri un capitolo come scheda, spunta una lista, cerca un'informazione.",
+    "lede": "Letture più lunghe, ripensate per il telefono. Apri un capitolo come scheda, spunta una lista, cerca un'informazione.",
+    "open": "Apri la guida",
+    "foot": "Le guide sono adattamenti del lavoro di altri. Ognuna indica la sua fonte e la sua licenza.",
+    "guides": {
+      "maps": {
+        "title": "The Manual of Psychedelic Support",
+        "tagline": "Come allestire e gestire uno spazio di cura a un festival, e come stare accanto a qualcuno durante un'esperienza difficile.",
+        "source": "MAPS · 2ª edizione, 2017",
+        "facts": [
+          "{chapters} capitoli",
+          "{minutes} min di lettura",
+          "{checklists} liste di controllo"
+        ]
+      }
+    }
+  },
+  "meta": {
+    "title": "The Manual of Psychedelic Support, versione interattiva · psy.cards",
+    "description": "Un'edizione condensata e interattiva del Manual of Psychedelic Support di MAPS: capitoli come schede, liste da spuntare, casi da pescare e una ricerca dei nomi di strada."
+  },
+  "hero": {
+    "kicker": "Guida · adattata da MAPS",
+    "title": "The Manual of Psychedelic Support",
+    "sub": "Una guida pratica per allestire e gestire servizi di cura ai festival musicali e in altri eventi.",
+    "lead": "Il manuale pubblicato da MAPS nel 2017 ha quasi 400 pagine. Questa è un'edizione condensata per il lavoro sul campo: ogni capitolo si apre come scheda, le liste si possono spuntare e le sostanze rimandano alle loro carte.",
+    "start": "Inizia dai principi",
+    "resume": "Continua: {chapter}",
+    "original": "Il manuale originale",
+    "facts": [
+      "{chapters} capitoli",
+      "{minutes} min in tutto",
+      "{checklists} liste di controllo",
+      "{cases} casi"
+    ],
+    "progress": "{done} di {total} letti",
+    "attribution": "Adattato da The Manual of Psychedelic Support, 2ª edizione (MAPS, 2017), con licenza CC BY-NC 4.0."
+  },
+  "nav": {
+    "label": "Sezioni della guida",
+    "essentials": "L'essenziale",
+    "chapters": "Capitoli",
+    "toolkit": "Strumenti",
+    "credits": "Fonte"
+  },
+  "search": {
+    "label": "Cerca nella guida",
+    "placeholder": "Cerca nella guida: consegne, coperte, GHB…",
+    "empty": "Nessun risultato per \"{query}\".",
+    "count": "{count} passaggi",
+    "one": "1 passaggio"
+  },
+  "essentials": {
+    "kicker": "L'essenziale",
+    "title": "Otto cose da tenere a mente",
+    "lead": "Il cuore del manuale, per quando non c'è tempo di leggere. Apri una carta.",
+    "try": "Da fare",
+    "avoid": "Da evitare",
+    "more": "Leggi il capitolo",
+    "cards": [
+      {
+        "title": "Stai accanto, non guidare",
+        "line": "Sii presente. Non dirigere.",
+        "body": "Chi assiste è una presenza calma e informata, non una guida. Lo scopo non è mai imporre le proprie convinzioni o portare l'ospite verso un risultato. È esserci, ascoltare e proteggere mentre attraversa l'esperienza.",
+        "try": [
+          "Parla con l'ospite da pari a pari.",
+          "Tieni per te le tue esperienze e convinzioni, a meno che l'ospite non te le chieda chiaramente.",
+          "Ricorda che un ospite è libero di andarsene in qualsiasi momento, per qualsiasi motivo."
+        ],
+        "avoid": [
+          "Trattare un ospite con sufficienza o stargli troppo addosso.",
+          "Assistere qualcuno mentre sei tu stesso sotto l'effetto di una sostanza."
+        ]
+      },
+      {
+        "title": "Prima i bisogni semplici",
+        "line": "Acqua, ombra, calore, riposo.",
+        "body": "Il primo obiettivo sono i bisogni immediati dell'ospite. Soddisfarli spesso calma chi arriva agitato o in ansia, e gli mostra che sarà trattato con rispetto.",
+        "try": [
+          "Presenta una persona che resterà con l'ospite.",
+          "Offri acqua, e uno spuntino semplice se ha fame o nausea.",
+          "Trova un posto fresco e arieggiato, oppure coperte e vestiti caldi.",
+          "Indica dove sono i bagni."
+        ],
+        "avoid": [
+          "Lasciare solo un ospite perché sta fermo, sdraiato, con gli occhi chiusi. Potrebbe smettere di respirare, o vomitare e soffocare."
+        ]
+      },
+      {
+        "title": "Ascolta davvero",
+        "line": "Tutta la tua attenzione. Niente discussioni.",
+        "body": "Molti ospiti stanno meglio già dopo una conversazione tranquilla con qualcuno che ascolta davvero. Chi è in uno stato di coscienza espanso è molto sensibile alle tue reazioni, e può rifiutare altro aiuto se si sente liquidato.",
+        "try": [
+          "Rispondi a quello che l'ospite ti dice, e verifica di aver capito.",
+          "Chiedi come sarebbe, per lui, un buon esito.",
+          "Proponi respiri lenti e profondi, movimento, disegno o una passeggiata fuori."
+        ],
+        "avoid": [
+          "Fingere di ascoltare, o ascoltare a metà.",
+          "Ripetere le sue parole a pappagallo. Può sembrare una presa in giro.",
+          "Contestare affermazioni che suonano assurde."
+        ]
+      },
+      {
+        "title": "Difficile non vuol dire brutto",
+        "line": "Passerà. È la paura ad alimentarlo.",
+        "body": "Un'esperienza dura non è per forza una brutta esperienza, e può rivelarsi trasformativa. Il malessere nasce spesso dalla lotta per mantenere il controllo. È togliere paura e resistenza che sblocca le cose.",
+        "try": [
+          "\"Sei in un posto sicuro, e qui nessuno ti giudica.\"",
+          "\"Ti senti così per quello che hai preso.\"",
+          "\"È temporaneo. Molto probabilmente tra qualche ora starai bene.\""
+        ],
+        "avoid": [
+          "Promettere una soluzione rapida. Un'esperienza intensa di solito va attraversata."
+        ]
+      },
+      {
+        "title": "Nel dubbio, il personale medico",
+        "line": "Vie aeree, respiro, cuore, circolazione.",
+        "body": "I problemi medici e di salute mentale possono essere difficili da distinguere dagli effetti delle sostanze. Ogni dubbio su vie aeree, respiro, cuore o circolazione va subito al personale medico. Un ospite che dice di stare morendo va visitato, mai liquidato.",
+        "try": [
+          "Chiedi cosa ha preso, mangiato e bevuto, e cosa sente nel corpo.",
+          "Accompagnalo dal personale medico se si è creato un legame, e resta se puoi.",
+          "Chiedi subito aiuto a professionisti della salute mentale se un ospite può fare del male a sé o ad altri."
+        ],
+        "avoid": [
+          "Intralciare il personale medico, o decidere tu sui farmaci."
+        ]
+      },
+      {
+        "title": "Prima chiedi, poi taci",
+        "line": "Il permesso prima del contatto. Riservatezza sempre.",
+        "body": "Gli ospiti sono spesso vulnerabili e non sempre possono dare il consenso come farebbero di solito. Trattali con la cura che vorresti per la tua famiglia.",
+        "try": [
+          "Chiedi prima di toccare un ospite in qualsiasi modo.",
+          "Chiedi prima di usare una tecnica particolare, e accetta un no.",
+          "Tieni per te tutto quello che vedi e senti."
+        ],
+        "avoid": [
+          "Qualsiasi approccio sessuale verso un ospite. Se è l'ospite a farne uno, declinalo con tatto."
+        ]
+      },
+      {
+        "title": "Prenditi cura di te",
+        "line": "Passa il testimone prima di restare a secco.",
+        "body": "Questo lavoro è impegnativo. Non puoi essere davvero presente per gli altri se ignori i tuoi bisogni.",
+        "try": [
+          "Bevi acqua, mangia e fai stretching durante il turno.",
+          "Quando calma, pazienza o positività vengono meno, chiedi a qualcun altro di subentrare, e presentalo all'ospite prima di andare.",
+          "Scrivi quello che il turno successivo deve sapere."
+        ],
+        "avoid": [
+          "Provare ad applicare competenze che non hai."
+        ]
+      },
+      {
+        "title": "Quando stare accanto non basta più",
+        "line": "Con l'aggressività si chiede aiuto.",
+        "body": "Preparati ad accogliere quello che arriva e a lavorarci, finché la sicurezza di nessuno è a rischio.",
+        "try": [
+          "Con un ospite rumoroso o aggressivo a parole, resta calmo e sicuro. Chiedigli di abbassare la voce, o esci a camminare con lui.",
+          "Se un ospite diventa fisicamente aggressivo, chiedi subito aiuto agli altri operatori e segui il piano per chiamare assistenza esterna."
+        ],
+        "avoid": [
+          "Continuare come se niente fosse quando un ospite diventa violento. Serve un intervento."
+        ]
+      }
+    ]
+  },
+  "chapters": {
+    "kicker": "Il manuale",
+    "title": "Capitoli",
+    "lead": "Ognuno richiede pochi minuti. Si aprono come scheda, e la guida ricorda quali hai letto.",
+    "parts": {
+      "ground": {
+        "title": "Fondamenta",
+        "lead": "Da dove vengono i servizi di cura, che cosa difendono e quali leggi li riguardano."
+      },
+      "build": {
+        "title": "Allestimento",
+        "lead": "Dalla prima idea a una squadra formata e uno spazio pieno di materiale."
+      },
+      "run": {
+        "title": "Gestire il servizio",
+        "lead": "Turni, valutazione iniziale, lavoro con gli altri e benessere della squadra."
+      },
+      "learn": {
+        "title": "Casi e riferimenti",
+        "lead": "Storie dal campo, dove trovare aiuto, e le appendici."
+      }
+    },
+    "untranslated": "I capitoli non sono ancora tradotti. Sono mostrati in inglese."
+  },
+  "chapter": {
+    "number": "Capitolo {n}",
+    "appendix": "Appendice {letter}",
+    "pages": "Pagine {from}–{to} del manuale",
+    "by": "Di {authors}",
+    "minutes": "{n} min",
+    "takeaways": "Punti chiave",
+    "contents": "In questo capitolo",
+    "markRead": "Segna come letto",
+    "isRead": "Letto",
+    "previous": "Precedente",
+    "next": "Successivo",
+    "close": "Chiudi il capitolo",
+    "do": "Da fare",
+    "dont": "Da evitare",
+    "ticked": "{done} di {total}",
+    "clear": "Togli le spunte",
+    "situation": "Che cosa è successo",
+    "response": "Che cosa ha fatto la squadra",
+    "lesson": "Che cosa insegna",
+    "what": "Che cos'è",
+    "care": "Nello spazio di cura",
+    "risks": "Rischi principali",
+    "aka": "Detta anche",
+    "openCard": "Carta con dosi e tempi",
+    "noCard": "Ancora nessuna carta su psy.cards",
+    "external": "Come stampato nel 2017. Alcuni indirizzi possono essere cambiati.",
+    "readerLabel": "Capitolo del manuale"
+  },
+  "toolkit": {
+    "kicker": "Strumenti",
+    "title": "Da usare, non solo da leggere",
+    "lead": "Le parti del manuale che funzionano meglio come strumenti.",
+    "checklists": {
+      "title": "Liste di controllo",
+      "lead": "Tutte le liste del manuale, capitolo per capitolo. Le spunte restano su questo dispositivo.",
+      "open": "Apri la lista",
+      "reset": "Togli tutte le spunte",
+      "resetConfirm": "Togliere ogni spunta da tutte le liste?",
+      "done": "Fatto",
+      "one": "1 lista",
+      "count": "{count} liste"
+    },
+    "cases": {
+      "title": "Pesca un caso",
+      "lead": "{count} situazioni da veri spazi di cura. Leggi che cosa è successo, decidi che cosa faresti, poi confronta.",
+      "draw": "Pesca un caso",
+      "another": "Un altro caso",
+      "reveal": "Tu che cosa faresti? Poi apri qui.",
+      "kicker": "Caso {n} di {total}"
+    },
+    "names": {
+      "title": "Nomi di strada",
+      "lead": "Qualcuno dice \"Molly\" o \"Keta\". Scrivilo per vedere che cosa riporta l'appendice del manuale, in sei lingue.",
+      "placeholder": "Un nome di strada, o una sostanza",
+      "all": "Tutte",
+      "languages": {
+        "nl": "Olandese",
+        "en": "Inglese",
+        "fr": "Francese",
+        "de": "Tedesco",
+        "pt": "Portoghese",
+        "es": "Spagnolo"
+      },
+      "count": "{count} nomi",
+      "more": "Altri {count}. Continua a scrivere per restringere.",
+      "empty": "Non è nell'appendice.",
+      "note": "Un nome non dice nulla su che cosa contiene davvero una sostanza. Le liste sono del 2017, e il gergo cambia.",
+      "hint": "Scrivi almeno due lettere."
+    },
+    "emergency": {
+      "title": "Adesso",
+      "lead": "Questa guida serve a prepararsi. In un'emergenza, usa gli strumenti.",
+      "sos": "Emergenza",
+      "sosLine": "Il numero da chiamare, la posizione laterale di sicurezza, cosa dire ai soccorritori.",
+      "calm": "Calma",
+      "calmLine": "Respiro e radicamento per un momento difficile."
+    }
+  },
+  "credits": {
+    "kicker": "Fonte e licenza",
+    "title": "Da dove viene",
+    "source": "Questa guida è un adattamento di The Manual of Psychedelic Support: A Practical Guide to Establishing and Facilitating Care Services at Music Festivals and Other Events, seconda edizione, pubblicata nel 2017 dalla Multidisciplinary Association for Psychedelic Studies (MAPS).",
+    "licence": "Il testo del manuale è distribuito con licenza Creative Commons Attribuzione - Non commerciale 4.0 Internazionale. Questo adattamento è condiviso alle stesse condizioni e non può essere usato a fini commerciali.",
+    "licenceLink": "CC BY-NC 4.0",
+    "changes": "Che cosa è cambiato: il testo è stato condensato a circa un quarto della sua lunghezza, riscritto in frasi più brevi e riorganizzato in liste, passaggi e carte. Le dosi sono state omesse, perché psy.cards le mostra sulle proprie carte delle sostanze. Le illustrazioni e le fotografie del manuale non rientrano nella sua licenza e non sono mostrate.",
+    "review": "L'adattamento è stato realizzato da psy.cards e non è stato rivisto dagli autori del manuale né da MAPS. Dove differisce dal manuale, ha ragione il manuale.",
+    "translation": "Le traduzioni di questa guida sono fatte a partire dall'adattamento inglese con un aiuto automatico e non sono ancora state riviste.",
+    "disclaimer": "Sono informazioni, non una consulenza psicologica, medica o legale, né un modo per diagnosticare o curare qualcosa. Ogni situazione è diversa. Per un problema medico o di salute mentale, chiedi un aiuto professionale.",
+    "editors": "Curatori del manuale",
+    "authors": "Autori",
+    "originalLink": "Scarica il manuale completo",
+    "publisher": "MAPS",
+    "feedback": "Hai trovato un errore in questo adattamento? È nostro, non del manuale."
+  }
+}

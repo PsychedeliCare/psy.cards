@@ -1,0 +1,130 @@
+{
+  "title": "Pianificazione e primi passi per un nuovo progetto",
+  "short": "Pianificazione e primi passi",
+  "summary": "Dalla prima idea a uno spazio di cura operativo: sostegno della comunità, budget, organizzatori, dimensioni della squadra, reclutamento, formazione e calendario dei lavori.",
+  "lead": "Creare un servizio di cura è un progetto che chiede molto tempo a una persona sola o a un piccolo gruppo promotore. Questo capitolo descrive i primi passi, dal verificare che la tua comunità sosterrà il servizio fino a pianificare il lavoro.",
+  "authors": ["Annie Oak", "Svea Nielsen"],
+  "takeaways": [
+    "Prima di proporti a un evento, verifica di poter mettere insieme volontari, soldi e braccia.",
+    "Dai compiti precisi a ognuno del gruppo promotore, e scrivi un budget prima di chiedere sostegno.",
+    "Fatti mettere per iscritto ogni offerta dell'evento, compreso quali materiali puoi tenere.",
+    "Comunque sia composta la squadra, concorda con i servizi medici dell'evento come inviare gli ospiti e come far intervenire i soccorsi.",
+    "Pianifica allestimento, turni e smontaggio in modo che nessuno arrivi al burnout."
+  ],
+  "sections": [
+    {
+      "id": "community",
+      "title": "Verifica che la comunità ti sostenga",
+      "blocks": [
+        { "type": "p", "text": "Reclutare volontari, pagare i materiali e costruire lo spazio è un lavoro duro. Prima di offrire un servizio di cura a un evento, verifica di poter riunire una comunità che lo sostenga, compresi sostenitori che possono fare donazioni e persone capaci di organizzare raccolte fondi. È più facile dove non esiste un servizio simile." },
+        { "type": "list", "title": "Per il gruppo promotore", "items": [
+          "Valuta con onestà i tuoi talenti, il tuo tempo e le tue risorse.",
+          "Dai a ognuno compiti precisi, per esempio fare da referente principale per gli organizzatori dell'evento, per il servizio medico o per la sicurezza.",
+          "Aspettati dello stress. Prenditi cura della tua salute e della tua rete di sostegno, e tieni all'amicizia, comunque vada il progetto."
+        ] }
+      ]
+    },
+    {
+      "id": "budget",
+      "title": "Prepara un budget",
+      "blocks": [
+        { "type": "p", "text": "Scrivi il budget prima di chiedere sostegno. Elenca tutto quello che servirà al servizio: le liste sono in [Logistica](chapter:logistics) e in [Lo spazio di cura](chapter:care-space)." },
+        { "type": "checklist", "id": "planning-budget", "title": "Voci di budget", "items": [
+          "Struttura per lo spazio di cura",
+          "Letti e biancheria",
+          "Illuminazione, cartelli e una stufa",
+          "Cuscini, mobili e tappeti",
+          "Riserva d'acqua e altri materiali",
+          "Trasporto dei materiali sul posto",
+          "Pasti e altro supporto per gli operatori",
+          "Copie dei materiali di formazione",
+          "Festa finale per ringraziare la squadra"
+        ] },
+        { "type": "list", "title": "Come raccogliere i soldi", "items": [
+          "Chiedi agli organizzatori del festival, a filantropi o a organizzazioni non profit, oppure lancia un crowdfunding.",
+          "Organizza feste di raccolta fondi, o chiedi una quota a ogni partecipante se lo spazio di cura fa parte di un grande campo.",
+          "Chiedi agli operatori di raccogliere biancheria pulita, snack e altre cose."
+        ] },
+        { "type": "callout", "tone": "note", "title": "Quanto raccogliere",
+          "text": "Per un servizio grande, a un evento con più di 20.000 persone, il manuale (2017) stima molto a grandi linee una cifra da raccogliere tra 3.000 e 10.000 dollari USA. Fai un budget ragionevole, e preparati a raccogliere meno del necessario." }
+      ]
+    },
+    {
+      "id": "event-organisers",
+      "title": "Contatta gli organizzatori dell'evento",
+      "blocks": [
+        { "type": "steps", "items": [
+          { "title": "Invia una descrizione scritta", "text": "Quando hai il sostegno e probabili finanziamenti, descrivi il servizio per iscritto. Specifica se fa parte di un campo più grande o di un altro progetto, come una sala da tè." },
+          { "title": "Incontra personale medico, salute mentale e sicurezza", "text": "Chiedi i contatti di queste squadre e manda loro la descrizione. Impara le loro procedure d'emergenza, inseriscile nei tuoi materiali di formazione e fissa un incontro sul posto prima dell'evento. Vedi [Lavorare con altre organizzazioni](chapter:partners)." },
+          { "title": "Fai in modo che il servizio si trovi", "text": "Fatti inserire nel programma dell'evento e dai all'ufficio stampa una descrizione chiara e la posizione esatta. Aiutano volantini, social, la radio del festival e gli annunci dal palco, ma anche cartelli e una buona illuminazione di notte." }
+        ] },
+        { "type": "checklist", "id": "planning-organiser-agreement", "title": "Da concordare con gli organizzatori dell'evento", "items": [
+          "Strutture, materiali o fondi che l'evento fornirà, per iscritto",
+          "I materiali che porti via alla fine, e quelli che restano all'evento",
+          "Una posizione lontana dalla musica ad alto volume e vicina a bagni ben tenuti",
+          "Un bagno chimico chiuso a chiave, solo per lo spazio di cura, a una distanza ragionevole",
+          "Biglietti gratuiti per gli operatori, e la lista dello staff per l'ingresso",
+          "Spazio per un campeggio del servizio, se la squadra campeggia insieme"
+        ] }
+      ]
+    },
+    {
+      "id": "team-size",
+      "title": "Stabilisci le dimensioni della squadra",
+      "blocks": [
+        { "type": "p", "text": "Decidi se tenere aperto lo spazio giorno e notte o solo in certi orari. Per un servizio aperto 24 ore, conta i turni da coprire: per esempio quattro turni di sei ore al giorno. Idealmente ogni turno include una persona con una formazione professionale in salute mentale, come uno psichiatra, un counselor o uno psicologo, e una con una formazione in medicina d'urgenza. Vedi [Ruoli di supporto](chapter:roles)." },
+        { "type": "table", "title": "Operatori per turno", "head": ["Dimensioni dell'evento", "Per turno"], "rows": [
+          ["Molto grande, circa 60.000 persone", "Da 5 a 10"],
+          ["Da medio a grande, circa 20.000", "Da 4 a 8"],
+          ["Piccolo, meno di 5.000", "3"]
+        ] },
+        { "type": "callout", "tone": "warn", "title": "Abbi sempre un piano medico",
+          "text": "Se i professionisti sanitari non possono coprire ogni turno, devi avere un piano con i servizi medici dell'evento per inviare loro gli ospiti, chiedere una valutazione o far intervenire i soccorsi. Preparalo in ogni caso. Spiega agli operatori come funziona il trasporto all'ospedale più vicino." }
+      ]
+    },
+    {
+      "id": "recruit",
+      "title": "Recluta gli operatori",
+      "blocks": [
+        { "type": "p", "text": "Quando l'evento ha accolto il servizio, cerca operatori tramite amici, professionisti sanitari e organizzazioni affini, e dai loro la descrizione scritta. Nomina capisquadra gli operatori con esperienza, perché gestiscano i turni e formino gli altri. Vedi [Reclutare una squadra](chapter:recruiting)." },
+        { "type": "list", "items": [
+          "**Mailing list.** Aggiungi ogni nuovo membro e manda aggiornamenti e richieste di aiuto.",
+          "**Nome e logo.** Fanno girare la voce. Magliette, adesivi o toppe ringraziano gli operatori e ne attirano di nuovi.",
+          "**Arrivo.** Spiega agli operatori dove alloggiare e parcheggiare e come passare l'ingresso, e dai loro il numero di telefono di un organizzatore.",
+          "**Tempo insieme.** Organizza attività di gruppo fuori dallo spazio di cura, perché la squadra si conosca."
+        ] }
+      ]
+    },
+    {
+      "id": "training-materials",
+      "title": "Raccogli i materiali di formazione",
+      "blocks": [
+        { "type": "list", "items": [
+          "Tieni brevi le informazioni per la formazione e dalle a operatori e personale di supporto, online o su carta, seguendo un piano di formazione. Vedi [Costruire e formare una squadra](chapter:training).",
+          "Incoraggia a prendere un attestato di primo soccorso. Con un budget più grande puoi pagare istruttori certificati sul posto.",
+          "Aggiungi informazioni aggiornate sulle sostanze che si potrebbero prendere all'evento. Il manuale consiglia la biblioteca delle sostanze di Erowid."
+        ] }
+      ]
+    },
+    {
+      "id": "schedule",
+      "title": "Prepara un calendario dei lavori",
+      "blocks": [
+        { "type": "checklist", "id": "planning-work-schedule", "title": "Compiti da pianificare", "items": [
+          "Raccogliere, imballare e trasportare il materiale",
+          "Concordare lo spazio con la produzione dell'evento",
+          "Assicurarsi i pass per l'ingresso",
+          "Contattare il personale medico e la sicurezza dell'evento",
+          "Montare la struttura dello spazio di cura",
+          "Coordinare la logistica del campeggio",
+          "Tenere la formazione",
+          "Gestire i turni e tenere in ordine lo spazio di cura",
+          "Smontare, pulire l'area e riportare l'attrezzatura in magazzino",
+          "Raccolta fondi e festa finale"
+        ] },
+        { "type": "callout", "tone": "tip", "title": "Distribuisci il carico",
+          "text": "Trova alcune persone che arrivino prima per allestire, e altre che restino dopo per smontare. Gestisci il calendario per evitare il burnout, e incoraggia la squadra a mangiare bene, riposare e godersi l'evento. Vedi [Il benessere della squadra](chapter:welfare)." }
+      ]
+    }
+  ]
+}

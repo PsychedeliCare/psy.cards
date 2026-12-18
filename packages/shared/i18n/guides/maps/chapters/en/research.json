@@ -1,0 +1,151 @@
+{
+  "title": "Monitoring, evaluating and researching",
+  "short": "Monitoring & research",
+  "summary": "What to record about each guest, how to ask for consent, and how to evaluate whether a care service met its goals.",
+  "lead": "Psychedelic support has seldom been documented in a systematic way. The authors see it as the duty of everyone in this work to change that: monitor what you do, check it against your goals and share the results. Their examples come from KosmiCare at the Boom Festival in 2010.",
+  "authors": ["Maria Carmo Carvalho", "Mariana Pinto de Sousa"],
+  "takeaways": [
+    "Keep **one record per guest**, from arrival to departure, easy to read in the field.",
+    "Ask about every substance. Guests often leave out alcohol and cannabis.",
+    "Consent signed in an altered state may not be valid. If a guest refuses, destroy their personal details.",
+    "Evaluate in three stages: programme planning, process and outcome.",
+    "Research is optional. The authors urge every project to do some monitoring and evaluation."
+  ],
+  "sections": [
+    {
+      "id": "why",
+      "title": "Three reasons to keep records",
+      "blocks": [
+        { "type": "terms", "items": [
+          { "term": "Feedback and monitoring", "text": "Basic facts about each guest and their stay, to guide your response and the handover to the next shift or to medical staff." },
+          { "term": "Evaluation", "text": "Setting goals and measuring whether you reached them, mainly for the service's leaders, the event organisers and other partners." },
+          { "term": "Research", "text": "Scientific study, where the law allows, of guests who are hard to sample elsewhere. Demanding, and not essential to a good service." }
+        ] },
+        { "type": "callout", "tone": "note", "title": "Check the law first",
+          "text": "Examine the law where the event takes place before recording anything. Collecting personal data can be a concern where illegal substances are involved. See [Legal considerations](chapter:legal). [Running the service](chapter:running) and [Risk management](chapter:risk) cover related ground." }
+      ]
+    },
+    {
+      "id": "guest-record",
+      "title": "One record per guest",
+      "blocks": [
+        { "type": "p", "text": "Open one record per identified guest and reuse it if they return. The authors prefer this to a record per visit, as it shows how the guest responded last time, though tracking everyone is hard at larger events. Fill in arrival at once, the intervention during care, and departure when the guest leaves." },
+        { "type": "checklist", "id": "data-to-collect", "title": "Data to collect for each guest", "items": [
+          "Name or nickname",
+          "Age, actual or estimated",
+          "Gender",
+          "Nationality and languages spoken",
+          "First visit to the service, or a return",
+          "Number of times at this event",
+          "Date and time of arrival",
+          "Care givers assigned, in order",
+          "Who brought the guest in, and whether friends stayed",
+          "Physical and psychological condition on arrival",
+          "Symptoms and their severity",
+          "Relevant physical and mental health history",
+          "Each substance: product, quantity, day, time, context and method",
+          "Type of situation",
+          "Psychological issues during the stay",
+          "Emotional states, in order",
+          "Strategies that helped, and those that helped less",
+          "Timeline of events, decisions and their effect",
+          "Date and time of departure, and hours stayed",
+          "How the guest left",
+          "Psychological and physical condition on departure"
+        ] }
+      ]
+    },
+    {
+      "id": "using-the-data",
+      "title": "What the data is for",
+      "blocks": [
+        { "type": "table", "title": "Why it matters", "head": ["Item", "Use"], "rows": [
+          ["Name and nationality", "A name builds rapport. Nationality tells you which language to speak, ideally the guest's own."],
+          ["Who brought them", "Friends may know what was taken, how much and when, and any medical or psychiatric history. They can reassure the guest, so stay in touch."],
+          ["Date and time", "When to staff up. Boom 2010 peaked just after its start, just before its end, and from 15:00 to 23:00."],
+          ["Departure", "At Boom 2010, 52% of guests stayed one to five hours, the rest at least six. 67% left on their own, which largely indicates success."]
+        ] },
+        { "type": "callout", "tone": "tip", "title": "Ask about alcohol and cannabis",
+          "text": "Guests under-report what feels normal to them, mainly alcohol and [cannabis](substance:cannabis). Stimulants taken alongside alcohol, a depressant, can affect the choice of treatment." },
+        { "type": "table", "title": "Situations at Boom 2010, about 120 guests", "head": ["Type of situation", "Share"], "rows": [
+          ["Difficult intentional experience with a substance", "76%"],
+          ["Mental crisis with substance use", "8.3%"],
+          ["No crisis: information, first aid", "7.4%"],
+          ["Mental (psychiatric) crisis without substance use", "5%"],
+          ["Accidental experience with a substance", "2.5%"],
+          ["Personal crisis unrelated to substances", "0.8%"]
+        ] },
+        { "type": "callout", "tone": "warn", "title": "Psychiatric situations",
+          "text": "With or without substance use, these demand the most of a service. Such guests tend to arrive early, stay longer and more often need prescription drugs. Intervention fails more often, occasionally ending in a transfer to a medical or psychiatric facility. Given medical and psychiatric assessment and supervision, the authors still see the care service as the best place for them at an event. Qualified staff are essential." }
+      ]
+    },
+    {
+      "id": "consent",
+      "title": "Informed consent",
+      "blocks": [
+        { "type": "p", "text": "Ask for signed consent whenever you collect data that identifies a person. The authors' sample form promises confidentiality, explains the research, offers a yes or no to anonymous use of the data and asks for an email address for a later check-in." },
+        { "type": "list", "items": [
+          "**Who asks.** Ideally not the guest's own care giver.",
+          "**Reactions.** Gratitude, a wish to leave without reading anything, or refusal, sometimes with intense suspicion.",
+          "**Verbal consent.** Valuable too, in the authors' experience. Record what happened, so you know later why the form is unsigned.",
+          "**Refusal.** If a guest refuses outright, the authors recommend destroying all personal information, friends' names and phone numbers included, and keeping only a general record as a count of activity."
+        ] },
+        { "type": "callout", "tone": "warn", "title": "Consent in an altered state",
+          "text": "A form signed by someone altered or intoxicated may not be considered valid or legally binding. See [Legal considerations](chapter:legal)." }
+      ]
+    },
+    {
+      "id": "evaluation",
+      "title": "Evaluation in three stages",
+      "blocks": [
+        { "type": "p", "text": "Evaluation asks whether goals were achieved and how the programme could be improved. The literature suggests combining qualitative and quantitative methods. No single way is best: design it around your own project's goals." },
+        { "type": "steps", "items": [
+          { "title": "Programme planning", "text": "Set out the problem, goals, methods, target group and resources before the event." },
+          { "title": "Process evaluation", "text": "Study how the intervention was actually delivered: what worked, which obstacles arose, how guests and team reacted, where practice left the plan." },
+          { "title": "Outcome evaluation", "text": "Establish how far the original goals were reached. One cited view: guests' own sense of being helped says more about success than measured goals." }
+        ] },
+        { "type": "checklist", "id": "programme-planning", "title": "Programme planning tasks", "items": [
+          "Describe the problem: nature, scope and location",
+          "State clear goals, and how the intervention should produce them",
+          "Decide who evaluates: someone outside the care work, or a team member with an added role",
+          "Choose intervention methods, and check the evidence for them",
+          "Describe the target group and expected numbers",
+          "Secure a trained team, a work schedule, a budget and logistics"
+        ] }
+      ]
+    },
+    {
+      "id": "instruments",
+      "title": "Instruments the authors used",
+      "blocks": [
+        { "type": "table", "head": ["Instrument", "What it records"], "rows": [
+          ["Observation checklists", "The intervention each guest received, noted by care givers with research assistants."],
+          ["Guest satisfaction questionnaire", "Five-point agreement that the guest was helped, the space met their needs, and staff were prepared, caring and available."],
+          ["Care giver's assessment of outcome", "Whether the guest was helped, on a five-point scale, with comments."],
+          ["Team satisfaction questionnaire", "Fourteen statements on training, working conditions, guests' acceptance, effectiveness, organisers' support and team climate, plus a SWOT analysis."],
+          ["Mental State Exam Checklist", "74 items in eight sub-scales, from appearance and speech to thought process, emotions and physiological functioning. The guest's care giver rates them on arrival and on departure."]
+        ] },
+        { "type": "callout", "tone": "note", "title": "Why a new checklist",
+          "text": "A mental state exam is normally a clinical interview, which may be impossible for a guest under the influence. An observer checklist records signs at one moment, not diagnoses. Being new, its reliability is unproven. The authors were researching its validity." },
+        { "type": "list", "title": "When you discuss results", "items": [
+          "Compare plan, practice and results, and explain discrepancies.",
+          "Ask what else could explain the results, negative ones included.",
+          "Suggest changes for the next intervention and evaluation."
+        ] }
+      ]
+    },
+    {
+      "id": "research",
+      "title": "Research, and a minimum for everyone",
+      "blocks": [
+        { "type": "p", "text": "Research takes long training and comes after running the service. The same data can still start a study, such as a follow-up on how guests see the benefit of their care. The authors' checklist became a research project of its own." },
+        { "type": "callout", "tone": "tip", "title": "Whatever the size of your project",
+          "text": "Always do at least some monitoring and evaluation, the authors urge. Funders are likely to ask for such data, and it is how the quality of your work improves." },
+        { "type": "links", "title": "Sources named in the appendix", "items": [
+          { "label": "Crisis Intervention in Recreational Settings: Data From Kosmicare/Boom Festival 2010, Process Evaluation", "url": "http://tinyurl.com/khdhllp", "note": "Carvalho and colleagues, 2011" },
+          { "label": "Guidelines for the Evaluation of Drug Prevention: A Manual for Programme-Planners and Evaluators", "url": "http://www.emcdda.europa.eu/attachements.cfm/att_78087_EN_manual1.pdf", "note": "Kröger, Winter and Shaw, EMCDDA, 1998" }
+        ] }
+      ]
+    }
+  ]
+}

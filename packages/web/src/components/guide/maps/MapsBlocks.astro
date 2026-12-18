@@ -1,0 +1,228 @@
+---
+/**
+ * The blocks of one section of a chapter (shape: scripts/guide-maps-schema.mjs).
+ * Checklists and cases carry `data-mg-*` hooks for scripts/guide-maps.ts.
+ */
+import { Icon } from "@twodft/astro-icon/components";
+import type { Locale } from "../../../i18n/locales";
+import { fill, richHtml, substanceCard, type Block, type MapsCopy } from "../../../data/guides/maps";
+
+interface Props {
+  locale: Locale;
+  copy: MapsCopy;
+  chapter: string;
+  blocks: Block[];
+}
+
+const { locale, copy, chapter, blocks } = Astro.props;
+const rich = (text: string) => richHtml(locale, text);
+const c = copy.chapter;
+const calloutIcons = { tip: "ph:lightbulb-duotone", note: "ph:info-duotone", warn: "ph:warning-duotone", danger: "ph:warning-octagon-duotone" } as const;
+---
+
+{
+  blocks.map((block) => {
+    switch (block.type) {
+      case "p":
+        return <p class="mg-p" set:html={rich(block.text)} />;
+
+      case "list": {
+        const List = block.ordered ? "ol" : "ul";
+        return (
+          <div class="mg-block">
+            {block.title && <h4 class="mg-block__title">{block.title}</h4>}
+            <List class:list={["mg-list", block.ordered && "mg-list--ordered"]}>
+              {block.items.map((item) => <li set:html={rich(item)} />)}
+            </List>
+          </div>
+        );
+      }
+
+      case "steps":
+        return (
+          <div class="mg-block">
+            {block.title && <h4 class="mg-block__title">{block.title}</h4>}
+            <ol class="mg-steps">
+              {block.items.map((item) => (
+                <li>
+                  <strong>{item.title}</strong>
+                  <span set:html={rich(item.text)} />
+                </li>
+              ))}
+            </ol>
+          </div>
+        );
+
+      case "dodont":
+        return (
+          <div class="mg-dodont">
+            <section class="mg-dodont__side mg-dodont__side--do">
+              <h4><Icon name="ph:check-bold" aria-hidden="true" />{c.do}</h4>
+              <ul>{block.do.map((item) => <li set:html={rich(item)} />)}</ul>
+            </section>
+            <section class="mg-dodont__side mg-dodont__side--dont">
+              <h4><Icon name="ph:x-bold" aria-hidden="true" />{c.dont}</h4>
+              <ul>{block.dont.map((item) => <li set:html={rich(item)} />)}</ul>
+            </section>
+          </div>
+        );
+
+      case "checklist": {
+        const key = `${chapter}/${block.id}`;
+        return (
+          <fieldset class="mg-check" id={`${chapter}--list-${block.id}`} data-mg-checklist={key} data-mg-total={block.items.length}>
+            <legend>
+              <Icon name="ph:list-checks-duotone" aria-hidden="true" />
+              <span>{block.title}</span>
+            </legend>
+            <p class="mg-check__count" data-mg-count data-template={c.ticked}>
+              {fill(c.ticked, { done: 0, total: block.items.length })}
+            </p>
+            <ul>
+              {block.items.map((item, index) => (
+                <li>
+                  <label>
+                    <input type="checkbox" data-mg-item={index} />
+                    <span set:html={rich(item)} />
+                  </label>
+                </li>
+              ))}
+            </ul>
+            <button type="button" class="mg-check__clear" data-mg-clear hidden>{c.clear}</button>
+          </fieldset>
+        );
+      }
+
+      case "callout":
+        return (
+          <aside class={`mg-callout mg-callout--${block.tone}`}>
+            <Icon name={calloutIcons[block.tone]} aria-hidden="true" />
+            <div>
+              {block.title && <h4>{block.title}</h4>}
+              <p set:html={rich(block.text)} />
+            </div>
+          </aside>
+        );
+
+      case "terms":
+        return (
+          <dl class="mg-terms">
+            {block.items.map((item) => (
+              <div>
+                <dt>{item.term}</dt>
+                <dd set:html={rich(item.text)} />
+              </div>
+            ))}
+          </dl>
+        );
+
+      case "timeline":
+        return (
+          <ol class="mg-timeline">
+            {block.items.map((item) => (
+              <li>
+                <span class="mg-timeline__when">{item.when}</span>
+                <strong>{item.title}</strong>
+                <p set:html={rich(item.text)} />
+              </li>
+            ))}
+          </ol>
+        );
+
+      case "table":
+        return (
+          <div class="mg-table" tabindex="0" role="group" aria-label={block.title}>
+            <table>
+              {block.title && <caption>{block.title}</caption>}
+              <thead>
+                <tr>{block.head.map((cell) => <th scope="col">{cell}</th>)}</tr>
+              </thead>
+              <tbody>
+                {block.rows.map((row) => (
+                  <tr>{row.map((cell, index) => (index === 0 ? <th scope="row" set:html={rich(cell)} /> : <td set:html={rich(cell)} />))}</tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        );
+
+      case "cases":
+        return (
+          <ul class="mg-cases">
+            {block.items.map((item) => (
+              <li>
+                <details class="mg-case" data-mg-case>
+                  <summary>
+                    <span class="mg-case__context" set:html={rich(item.context)} />
+                    <strong>{item.title}</strong>
+                    <Icon name="ph:caret-right-bold" aria-hidden="true" />
+                  </summary>
+                  <div class="mg-case__body">
+                    <h4>{c.situation}</h4>
+                    <p data-mg-case-situation set:html={rich(item.situation)} />
+                    <div data-mg-case-answer>
+                      <h4>{c.response}</h4>
+                      <p set:html={rich(item.response)} />
+                      <h4>{c.lesson}</h4>
+                      <p class="mg-case__lesson" set:html={rich(item.lesson)} />
+                    </div>
+                  </div>
+                </details>
+              </li>
+            ))}
+          </ul>
+        );
+
+      case "substances":
+        return (
+          <ul class="mg-drugs">
+            {block.items.map((item) => {
+              const card = substanceCard(locale, item.slug);
+              return (
+                <li class:list={["mg-drug", card ? `group-${card.group}` : "mg-drug--plain"]}>
+                  <h4>{item.name}</h4>
+                  {item.aka && <p class="mg-drug__aka"><span class="mg-sr">{c.aka}: </span>{item.aka}</p>}
+                  <dl>
+                    <div><dt>{c.what}</dt><dd set:html={rich(item.what)} /></div>
+                    <div><dt>{c.care}</dt><dd set:html={rich(item.care)} /></div>
+                    {item.risks && <div class="mg-drug__risks"><dt>{c.risks}</dt><dd set:html={rich(item.risks)} /></div>}
+                  </dl>
+                  {card ? (
+                    <a class="mg-drug__card" href={card.href} data-substance={card.href}>
+                      <Icon name="ph:hexagon-duotone" aria-hidden="true" />
+                      <span>{card.label}: {c.openCard}</span>
+                      <Icon name="ph:arrow-right-bold" aria-hidden="true" />
+                    </a>
+                  ) : (
+                    <p class="mg-drug__none">{c.noCard}</p>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        );
+
+      case "links":
+        return (
+          <div class="mg-block">
+            {block.title && <h4 class="mg-block__title">{block.title}</h4>}
+            <ul class="mg-links">
+              {block.items.map((item) => (
+                <li>
+                  {item.url ? (
+                    <a href={item.url} target="_blank" rel="noreferrer noopener">
+                      <span>{item.label}</span>
+                      <Icon name="ph:arrow-up-right-bold" aria-hidden="true" />
+                    </a>
+                  ) : (
+                    <strong>{item.label}</strong>
+                  )}
+                  {item.note && <span class="mg-links__note" set:html={rich(item.note)} />}
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+    }
+  })
+}

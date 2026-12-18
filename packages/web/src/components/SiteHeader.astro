@@ -9,8 +9,8 @@ interface Props {
   locale?: Locale;
   currentPath?: string;
   variant?: "default" | "event";
-  /** When set, show the Substances / Combos / Tools switcher in the header center. */
-  activeView?: "list" | "combos" | "tools";
+  /** When set, show the Substances / Combos / Tools / Guides switcher in the header center. */
+  activeView?: "list" | "combos" | "tools" | "guides";
   showLanguageSwitcher?: boolean;
 }
 
@@ -25,6 +25,7 @@ const ui = getUiMessages(locale);
 const homeHref = localePath(locale, "/");
 const combosHref = localePath(locale, "/combos");
 const toolsHref = localePath(locale, "/tools");
+const guidesHref = localePath(locale, "/guides");
 ---
 
 <header
@@ -73,6 +74,15 @@ const toolsHref = localePath(locale, "/tools");
               aria-current={activeView === "tools" ? "page" : undefined}
             >
               {t(locale, ui, "landing.navTools")}
+            </a>
+          </li>
+          <li>
+            <a
+              href={guidesHref}
+              class:list={["view-link", activeView === "guides" && "is-active"]}
+              aria-current={activeView === "guides" ? "page" : undefined}
+            >
+              {t(locale, ui, "landing.navGuides")}
             </a>
           </li>
         </ul>
@@ -228,6 +238,7 @@ const toolsHref = localePath(locale, "/tools");
       min-height: 24px;
       padding: 3px 8px;
       font-size: 10px;
+      white-space: nowrap;
     }
 
     .site-header__actions {
@@ -235,7 +246,7 @@ const toolsHref = localePath(locale, "/tools");
     }
   }
 
-  @media (max-width: 420px) {
+  @media (max-width: 500px) {
     .site-header--with-view {
       display: flex;
       flex-wrap: wrap;
@@ -263,6 +274,12 @@ const toolsHref = localePath(locale, "/tools");
       justify-self: unset;
       position: relative;
       z-index: 1;
+    }
+
+    .site-header__view .view-link {
+      min-height: 32px;
+      padding: 5px 12px;
+      font-size: 12px;
     }
   }
 

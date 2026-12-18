@@ -1,0 +1,195 @@
+{
+  "title": "Guide to drug effects and interactions",
+  "short": "Drug effects & interactions",
+  "summary": "The combinations that can kill, the classes behind common medicines, and a quick reference to the drugs most often met at festivals.",
+  "lead": "This guide sums up the drug combinations that can threaten life, which cluster around alcohol, GHB and MAOIs. It then gives a quick reference to the substances most often met at music festivals: what each is, how long it lasts and what can go wrong.",
+  "authors": ["Timothy Bakas", "Vince Cakic", "Zevic Mishor", "Christopher J. Ward", "Gastone Zanette", "Jon Hanna"],
+  "takeaways": [
+    "The life-threatening combinations cluster around **CNS depressants**, above all alcohol and GHB, and around **MAOIs**.",
+    "Depressants are not combined with one another: together they depress breathing.",
+    "MAOIs with stimulants, MDMA-type drugs, 2C-x, DOx or SSRIs risk **serotonin toxicity**: agitation, tremors, rigid muscles, hyperthermia.",
+    "A guest may not have taken what they think: blotter sold as LSD can carry other drugs.",
+    "Consult a medic whenever a dangerous combination is suspected. The guide dates from 2017 and replaces no medical assessment."
+  ],
+  "sections": [
+    {
+      "id": "using-this-guide",
+      "title": "How to use this guide",
+      "blocks": [
+        { "type": "p", "text": "Each entry in the manual has a practical tier (duration, effects, adverse reactions, harm reduction) and a technical one for medical staff. This version keeps the first. Adverse reactions are graded common, less common, rare and life-threatening." },
+        { "type": "callout", "tone": "note", "title": "Know its limits",
+          "text": "Written in 2017, the guide does not cover every drug. Its authors accept no liability for errors or omissions, and it is no substitute for medical supervision. The manual's dose ranges are left out here: this site's cards carry their own." },
+        { "type": "callout", "tone": "warn", "title": "The name is not always the drug",
+          "text": "Blotter sold as LSD may carry DOx or NBOMe compounds. LSD is essentially non-toxic, but a few deaths have been associated with several of these. Analogues such as PMA are mistaken for MDMA, cocaine is commonly cut, and heroin purity varies. A guest may not have taken what they believe they took." }
+      ]
+    },
+    {
+      "id": "interactions",
+      "title": "Dangerous combinations",
+      "blocks": [
+        { "type": "p", "text": "Any drugs can interact, whether illegal, prescribed or over the counter. The guide concentrates on the life-threatening combinations, which cluster around **CNS depressants**, above all [alcohol](substance:alcohol) and [GHB](substance:ghb-gbl), and around monoamine oxidase inhibitors, or [MAOIs](substance:maois)." },
+        { "type": "table", "title": "High-risk interactions",
+          "head": ["Drug", "Life-threatening with", "What can happen"],
+          "rows": [
+            ["Alcohol", "First generation antihistamines, barbiturates, benzodiazepines, GHB, heroin, ketamine", "Heavy sedation, slow heart rate, low blood pressure, slurred speech, respiratory depression, coma, death"],
+            ["GHB", "First generation antihistamines, alcohol, barbiturates, benzodiazepines, heroin", "Drowsiness, respiratory depression, vomiting, confusion, twitching, rapid pulse, unconsciousness, rarely seizures"],
+            ["MAOIs", "2C-x, DOx, amphetamine, methamphetamine, cocaine, MDxx (MDMA and relatives), MDPV and α-PVP, mephedrone and similar, SSRIs, antihistamines", "Serotonin toxicity: agitation, sweating, tremors, rigid and twitching muscles, hyperthermia. Also severe headache, rapid heart rate, rising blood pressure"]
+          ] },
+        { "type": "callout", "tone": "danger", "title": "Get medical help immediately",
+          "text": "Seek medical assistance at once when a guest shows adverse effects from one of these combinations. Always consult a medic when a dangerous combination is suspected." },
+        { "type": "callout", "tone": "danger", "title": "Depressant on depressant",
+          "text": "As a general rule, CNS depressants are not combined with one another: alcohol, GHB, benzodiazepines, barbiturates, anaesthetics. Opioids, ketamine, nitrous oxide and sedating antihistamines on top can also have serious consequences. Most GHB-related deaths involved such a mix, and a GHB overdose needs immediate medical attention." },
+        { "type": "callout", "tone": "danger", "title": "MAOIs and serotonin toxicity",
+          "text": "MAOIs, often prescribed as antidepressants, slow the breakdown of serotonin and dopamine. Drugs that boost these must be strictly avoided with them. The risk is serotonin syndrome, a life-threatening condition, with bleeding inside the skull and acute heart failure at the extreme." },
+        { "type": "callout", "tone": "note", "title": "Ayahuasca and other plant MAOIs",
+          "text": "Syrian rue and the ayahuasca vine contain reversible MAOIs, taken with DMT or psilocybin mushrooms to activate or strengthen them. The risk of serotonin toxicity is then much lower than with stimulants, empathogens, or the DOx and 2C-x psychedelics, all strictly to be avoided with MAOIs." }
+      ]
+    },
+    {
+      "id": "medicine-classes",
+      "title": "Which class is this medicine?",
+      "blocks": [
+        { "type": "p", "text": "A guest's prescription or over-the-counter medicine may belong to a class with a high-risk interaction. Find its class here, then check the table of high-risk interactions. The lists are far from complete." },
+        { "type": "table", "title": "Common medicines by class",
+          "head": ["Class", "Examples"],
+          "rows": [
+            ["Barbiturates", "pentobarbital (Nembutal), phenobarbital (Luminal), secobarbital (Seconal)"],
+            ["[Benzodiazepines](substance:benzodiazepines) and hypnotics", "alprazolam (Xanax), diazepam (Valium), lorazepam (Ativan), zolpidem (Ambien)"],
+            ["[Opiates and opioids](substance:opioids)", "codeine, fentanyl (Duragesic), methadone, morphine, oxycodone (OxyContin), tramadol (Ultram)"],
+            ["First generation antihistamines", "diphenhydramine (Benadryl), doxylamine (Unisom SleepTabs), promethazine (Phenergan)"],
+            ["[SSRIs](substance:ssris) and SNRIs", "citalopram (Celexa), fluoxetine (Prozac), sertraline (Zoloft), venlafaxine (Effexor)"],
+            ["MAOIs", "moclobemide (Aurorix), selegiline (Eldepryl), tranylcypromine (Parnate), phenelzine (Nardil), harmaline"],
+            ["Prescription stimulants", "amphetamine (Adderall, Dexedrine), methylphenidate (Ritalin), lisdexamfetamine (Vyvanse)"]
+          ] },
+        { "type": "callout", "tone": "note", "title": "St John's wort",
+          "text": "Listed with the MAOIs, but an extremely weak one. Because it raises serotonin, it still should not be taken with SSRIs or with strong serotonin boosters such as MDMA or MDA. It may also make other drugs less effective." }
+      ]
+    },
+    {
+      "id": "psychedelics",
+      "title": "Psychedelics",
+      "blocks": [
+        { "type": "substances", "items": [
+          { "name": "LSD", "slug": "lsd", "aka": "Acid, blotter, hits, Lucy, tabs, trips",
+            "what": "The classic psychedelic, on blotter or as a liquid. Onset 20–60 minutes, plateau 3–6 hours, 6–12 hours in all.",
+            "care": "Anxiety, paranoia, panic and overwhelming feelings can build into a very difficult experience. Psychological effects occasionally persist for days, weeks or months. No vehicles or machinery.",
+            "risks": "No well-documented death from its own toxicity, though fatal accidents through erratic behaviour may have occurred. A massive overdose caused collapse, hyperthermia, coma and respiratory arrest; all recovered with supportive care. Lithium and tricyclic antidepressants may trigger a fugue state, and lithium is anecdotally linked to seizures." },
+          { "name": "Psilocybin", "slug": "mushrooms", "aka": "Magic mushrooms, mushies, shrooms, cubes",
+            "what": "A tryptamine in over 200 mushroom species, eaten fresh, dried or as tea. Onset 15–60 minutes, duration 3–6 hours, afterglow 1–3 hours.",
+            "care": "Common: anxiety, fear, overwhelming feelings, nausea. Less common: dizziness, confusion, paranoia. Rarely fainting. Ask whether the mushrooms were fresh or dried: weight for weight, fresh ones hold far less.",
+            "risks": "Nothing life-threatening reported. Can worsen latent or existing mental disorders. Misidentified wild mushrooms can be toxic, and deaths occur. MAOIs such as Syrian rue strengthen the effects considerably." },
+          { "name": "DMT", "slug": "dmt", "aka": "D, Dimitri, elf spice; ayahuasca or changa with an MAOI",
+            "what": "A powerful psychedelic tryptamine. Smoked: a radical shift in reality within seconds, over in about 20 minutes. As ayahuasca, with an MAOI: onset 20–60 minutes, plateau 1–3 hours, after-effects up to eight hours.",
+            "care": "Guests rarely arrive during the experience unless it is ayahuasca. They come afterwards for debriefing and psychological support. During it: anxiety, a feeling of not breathing or of dying, raised pulse and blood pressure, hyperthermia.",
+            "risks": "No fatal overdose from DMT alone is known. Psychosis in susceptible people. With ayahuasca, all MAOI precautions apply. [5-MeO-DMT](substance:5-meo-xxt) is more potent, with powerful and often difficult experiences." },
+          { "name": "2C-B", "slug": "2c-x", "aka": "Nexus, B, bees, Venus, Erox",
+            "what": "A psychedelic phenethylamine: a milder LSD with some of MDMA's empathy. Swallowed: onset 20–90 minutes, duration 3–5 hours, after-effects 2–4 hours.",
+            "care": "Common: nausea, raised heart rate and blood pressure. Less common: vomiting, anxiety, confusion, muscle twitches. Rarely seizures. Some 2C-x compounds take over three hours to come on, so people take more while waiting and end up in difficulty.",
+            "risks": "Nothing life-threatening reported, but sensitivity varies widely. MAOIs may raise the risk of hypertensive crisis. Hazardous with psychotic disorders or where high blood pressure is dangerous." },
+          { "name": "DOx (DOB, DOI, DOM)", "slug": "dox",
+            "what": "Psychedelic amphetamines, far more potent than the 2C-x series and often on blotter. They last very long, in some cases over thirty hours.",
+            "care": "A guest who took one believing it was LSD may grow anxious simply because they are still high long after they expected it to end.",
+            "risks": "More stimulant-type physical effects than the 2C-x series, and hard to measure correctly at this potency. Strictly never with MAOIs." },
+          { "name": "25I-NBOMe", "slug": "nbomes", "aka": "25I, N-bomb, smiles, wizard",
+            "what": "A highly potent 2C-I derivative on blotter, often passed off as LSD though it tastes more bitter. Under the tongue: onset 15–120 minutes, 6–10 hours in all, hangover a day or more.",
+            "care": "Reactions range from a racing heart, agitation, profuse sweating and hyperthermia to vasoconstriction, high blood pressure, cardiac ischaemia and seizures. Poor coordination has led to fatal falls: a sober sitter stays with the guest.",
+            "risks": "Far less forgiving than LSD, with fatal and non-fatal overdoses reported. Overdose shows as severe agitation, confusion and strong stimulation, thought to be serotonin syndrome. With an MAOI it may be fatal." }
+        ] }
+      ]
+    },
+    {
+      "id": "empathogens-stimulants",
+      "title": "Empathogens and stimulants",
+      "blocks": [
+        { "type": "callout", "tone": "danger", "title": "Suspected amphetamine overdose",
+          "text": "Get emergency medical treatment immediately. Seizure, cardiac arrest and stroke need monitoring of vital signs and emergency stabilisation. Keeping the person hydrated is extremely important. External cold packs may be applied to bring body temperature down, reducing hyperthermia and the risk of rhabdomyolysis and kidney failure." },
+        { "type": "substances", "items": [
+          { "name": "MDMA", "slug": "mdma", "aka": "Ecstasy, E, Molly, Mandy, pingers, XTC",
+            "what": "A stimulant and empathogen, as crystals, powder or pills. Swallowed: onset 20–60 minutes, duration 3–5 hours, after-effects up to 24 hours.",
+            "care": "Common: jaw clenching, racing heart, hot and cold flushes, nausea, vomiting, dizziness. Staying hydrated matters, above all when dancing somewhere hot. But far too much water without electrolytes causes hyponatraemia, which has killed. Heat adds to the toxicity: no hot tubs.",
+            "risks": "Life-threatening: dehydration, hyperthermia, hyponatraemia, serotonin toxicity (agitation, tremors, rigid muscles, seizures) and hypertensive crises ending in brain haemorrhage or heart failure. MAOIs can cause serotonin syndrome and death. Other stimulants raise blood pressure further. Ritonavir was involved in at least one death. Re-dosing increases adverse effects." },
+          { "name": "MDA",
+            "what": "A close relative of MDMA, somewhat more psychedelic. Onset 30–90 minutes, duration 5–8 hours. MDMA's risks apply.",
+            "care": "Overdose resembles acute amphetamine overdose: profuse sweating, hyperthermia, violent, irrational or compulsively repeated behaviour such as skin picking, seizures, coma. If several of these appear together, get medical attention.",
+            "risks": "Possibly more neurotoxic than MDMA. Deaths have occurred at very high doses." },
+          { "name": "PMA and other MDMA analogues",
+            "what": "Some MDMA analogues, such as PMA, PMMA, PMEA and 4-ETA, have a small margin: a slightly larger amount carries a much higher risk.",
+            "care": "A guest may have been sold one as MDMA, unaware of the danger. Watch for serotonin toxicity: agitation, sweating, tremors, rigid muscles, twitching, hyperthermia.",
+            "risks": "Much more likely than MDMA to produce serotonin syndrome, a life-threatening condition, as the amount goes up." },
+          { "name": "Amphetamine", "slug": "amphetamines", "aka": "Speed, bennies, crank, dexies, tweak",
+            "what": "The prototype stimulant, as powder or tablets. Swallowed: onset 30–40 minutes, duration 4–8 hours, after-effects 5–24 hours. Snorted: onset within 1–5 minutes.",
+            "care": "Common: anxiety, restlessness, agitation, raised temperature, heart rate and blood pressure, teeth grinding, tremor. Less common: aggression, paranoia, panic. Rarely psychosis or delirium. A suspected overdose needs emergency medical treatment immediately.",
+            "risks": "Life-threatening: seizures, cardiac arrest, brain haemorrhage, sudden death with heart defects, rhabdomyolysis and kidney failure. Responses vary widely between people. Never with an MAOI: serious hypertensive crises. Other stimulants and tricyclic antidepressants also raise blood pressure." },
+          { "name": "Methamphetamine", "slug": "amphetamines", "aka": "Meth, crank, crystal, ice, shabs, glass",
+            "what": "A close relative of amphetamine, as crystals that can be smoked. Smoked: onset within minutes, duration 1–4 hours, after-effects up to 24 hours.",
+            "care": "What the manual says of amphetamine's effects, adverse reactions and risks largely applies.",
+            "risks": "High addiction potential, above all smoked or injected. Neurotoxic in humans, with withdrawal that can persist for many months after chronic use." },
+          { "name": "Cocaine", "slug": "cocaine", "aka": "Coke, blow, Charlie, snow; crack when smoked",
+            "what": "A stimulant and local anaesthetic, snorted as powder or smoked as crack. Snorted: onset within minutes, lasting 40–60 minutes. Smoked: 5–15 minutes. The short effect invites repeated dosing.",
+            "care": "Common: anxiety, agitation, paranoia, fear, headache. Toxicity shows as hyperthermia, high blood pressure, chest pain, anxiety and agitation. Most cocaine deaths are due to hyperthermia.",
+            "risks": "Life-threatening: arrhythmia, heart attack, stroke, convulsions, respiratory failure. With alcohol the body forms cocaethylene, toxic to the heart, and the risk of fatal overdose rises more than twenty-fold. Opioids also raise overdose risk. Tramadol and bupropion lower the seizure threshold." },
+          { "name": "Mephedrone", "aka": "4-MMC, meow meow, M-CAT, drone",
+            "what": "A synthetic cathinone: stimulation like cocaine or amphetamine with some of MDMA's openness. Swallowed: onset 30–45 minutes, duration 2–5 hours. Snorted: 2–4 hours. Compulsive re-dosing is common.",
+            "care": "Common: insomnia, hyperthermia, teeth clenching. Overdose mostly shows as a fast heart, high blood pressure, agitation and psychosis, which medical staff usually treat with fluids, benzodiazepines or antipsychotics.",
+            "risks": "Life-threatening: cardiovascular problems and hyperthermia. Rarely rhabdomyolysis and hyponatraemia. Implicated in fatal overdoses. Serious risk of death with MAOIs. To be avoided with cocaine, amphetamines and MDMA. Injecting is extremely dangerous." },
+          { "name": "MDPV", "aka": "Bath salts, NRG-1",
+            "what": "An uncommon synthetic cathinone sold as \"bath salts\": a potent stimulant reminiscent of amphetamine and cocaine. Swallowed: onset 15–30 minutes, duration 2–7 hours, hangover 2–48 hours.",
+            "care": "Data are limited. Reported: racing heart, high blood pressure, anxiety, tremor, agitation, aggression, panic, self-harm, psychosis, rhabdomyolysis, acute kidney failure. Heat worsens the toxicity, and compulsive re-dosing lets it build up.",
+            "risks": "Hospital admissions and deaths are reported; the manual strongly advises abstaining from MDPV and related cathinones such as α-PVP (flakka). Serious risk of death with MAOIs. To be avoided with other stimulants and bupropion." }
+        ] }
+      ]
+    },
+    {
+      "id": "depressants-opioids",
+      "title": "Depressants and opioids",
+      "blocks": [
+        { "type": "callout", "tone": "danger", "title": "Unconscious, vomiting or barely breathing",
+          "text": "Turn an unconscious guest on their side in the [recovery position](tool:sos) until they come round, above all if they are vomiting, so the airway stays clear. A GHB overdose needs immediate medical attention. A heroin overdose can be reversed with naloxone where it is available." },
+        { "type": "substances", "items": [
+          { "name": "Alcohol", "slug": "alcohol", "aka": "Grog, booze, liquor, spirits, hooch",
+            "what": "A depressant with two phases: disinhibition at low levels, then sedation, confusion and loss of coordination. Tolerance and response vary considerably between people.",
+            "care": "Aggression and impulsivity are common, and confusion leads to risk-taking and injury. Stupor, lapses of consciousness and slowed breathing mean danger: someone unconscious can die from inhaling vomit. Water between drinks and food slow the rise in blood alcohol.",
+            "risks": "Death is often from coma and respiratory depression, or from inhaled vomit or a severely slowed heart. Avoid all other CNS depressants, and opioids, ketamine, nitrous oxide and antihistamines. Some antibiotics, such as metronidazole, cause flushing, breathlessness and vomiting with alcohol." },
+          { "name": "GHB", "slug": "ghb-gbl", "aka": "G, liquid E, liquid X, fantasy, GBH",
+            "what": "A depressant, usually a clear salty liquid, that feels like alcohol. Onset 10–20 minutes, duration 1–3 hours, after-effects 2–4 hours. The dose-response curve is steep. GBL and 1,4-butanediol become GHB in the body.",
+            "care": "Common: headache, nausea, vomiting, dizziness, unconsciousness. Less common: confusion, irrational behaviour, slurred speech, incontinence. Rare: very slow breathing, twitching or convulsions, slow heart rate, fixed pupils. Turn an unconscious guest on their side in the recovery position to keep the airway clear. Overdose needs immediate medical attention.",
+            "risks": "Unconsciousness with vomiting can lead to inhaled vomit, lung damage or suffocation. Mixing with alcohol or other depressants is extremely dangerous and is implicated in over a third of GHB-related deaths. Avoid with opioids and ketamine too." },
+          { "name": "Heroin", "slug": "opioids", "aka": "H, gear, horse, junk, smack",
+            "what": "A semi-synthetic opiate: euphoric indifference, relaxation, sedation, pain relief. Injected: a rush within seconds, then sedation, 4–5 hours in all. Smoked or snorted: about 3–4 hours.",
+            "care": "Common: nausea, vomiting, itching. Higher doses can cause loss of consciousness. Overdose is life-threatening but easily managed with prompt care: where available, naloxone reverses it quickly and reliably, injected into a muscle or as a nasal spray. Needles, spoons and tourniquets are never shared or re-used. Heroin should not be used alone.",
+            "risks": "Fatal respiratory depression. Alcohol and benzodiazepines strengthen its effect on breathing: depressants are implicated in about 40% of heroin-related deaths. Unexpected purity and tolerance lost after abstinence are major causes of overdose. Much of this applies to any opioid." }
+        ] }
+      ]
+    },
+    {
+      "id": "dissociatives-others",
+      "title": "Dissociatives, cannabis and deliriants",
+      "blocks": [
+        { "type": "callout", "tone": "danger", "title": "Datura, brugmansia and other tropanes",
+          "text": "Anyone under the effects of tropanes needs emergency medical help at once, with vital signs monitored at all times meanwhile. Toxic effects can appear long after the drug was taken, so treat any severe intoxication as an overdose. If the guest's behaviour puts them or others at risk of harm, the manual calls for some form of physical restraint, appropriately applied." },
+        { "type": "substances", "items": [
+          { "name": "Ketamine", "slug": "ketamine", "aka": "K, special K, vitamin K, kit-kat",
+            "what": "A dissociative anaesthetic: distorted senses, confusion, detachment and, at higher doses, the \"K-hole\". Snorted: onset 5–15 minutes, duration 45–60 minutes, hangover 1–3 hours. Swallowed: about 90 minutes.",
+            "care": "Common: loss of coordination, nausea, raised blood pressure and heart rate. Less common: stiff, jerking muscles that can resemble a seizure, low blood pressure, slow heart rate. Falls cause injuries. Greater risk of psychosis and delusional thinking than with other hallucinogens.",
+            "risks": "Life-threatening: severe respiratory depression at high doses, which needs medical treatment, and anaphylaxis. Alcohol and GHB deepen CNS and respiratory depression. Relatives such as [MXE](substance:mxe) and PCP differ greatly in strength and duration." },
+          { "name": "Nitrous oxide", "slug": "nitrous", "aka": "Laughing gas, nos, nangs, bulbs, hippy crack",
+            "what": "An anaesthetic gas, mostly from whipped cream chargers: euphoria, laughter, detachment, tingling. Effects are immediate and last up to several minutes.",
+            "care": "Motor control goes quickly, so it is never inhaled standing up. Less common: nausea, vomiting, headache, shortness of breath. Vomit can block the airway of someone who has passed out.",
+            "risks": "Hypoxia can kill in a very short time. Deaths involve bags over the head, masks that stay on the face and pure gas in confined spaces. Alcohol, benzodiazepines, opioids and ketamine add respiratory depression and asphyxiation. Long-term use may cause permanent nerve damage." },
+          { "name": "Salvia divinorum", "aka": "Diviner's sage, ska María Pastora, Sally D",
+            "what": "A plant containing the potent dissociative hallucinogen salvinorin A. Smoked: onset 30–180 seconds, lasting 2–20 minutes. Chewed: up to an hour and a half. More often unpleasant than classic psychedelics.",
+            "care": "Loss of balance and coordination, dysphoria, and in deep states unconsciousness, memory loss and sleepwalking. A sober sitter keeps the person seated or lying, on the ground floor, away from pools and traffic. Adverse reactions are mostly psychological and call for debriefing and counselling.",
+            "risks": "No fatal overdose is known. Psychosis in susceptible people. Other hallucinogens on top can make for a difficult experience." },
+          { "name": "Cannabis", "slug": "cannabis", "aka": "Weed, grass, pot, marijuana, hashish, dabs",
+            "what": "Smoked, vaporised or eaten. Smoked: onset in 20–90 seconds, lasting 2–4 hours. Eaten: onset 30–90 minutes, a plateau of up to five hours, after-effects for twelve hours or more.",
+            "care": "Anxiety, paranoia, confusion, a faster pulse, sometimes nausea or dizziness, rarely fainting. New users especially can have a bad psychological experience, but even high doses very rarely present physical danger. Smoking when already drunk predictably brings nausea, vomiting, dizziness and weakness.",
+            "risks": "No overdose and no dangerous interaction are known. Risk of psychosis in susceptible people. Extracts (dabs) are very potent. [Synthetic cannabinoids](substance:synthetic-cannabinoids) are unrelated chemicals that can cause seizures and severe withdrawal." },
+          { "name": "Scopolamine", "aka": "Devil's breath, hyoscine, scop, zombie drug",
+            "what": "A tropane alkaloid from Datura and Brugmansia, also in travel sickness tablets. A true deliriant: hallucinations, extreme disorientation and amnesia, lived as absolutely real. Onset 20–120 minutes, duration up to 15 hours, after-effects up to a day.",
+            "care": "Dilated pupils with flushed, dry skin, fever and no sweating may point to tropanes, though other states look alike. Also delirium and a racing heart. Get emergency medical help immediately and monitor vital signs meanwhile.",
+            "risks": "Overdose is life-threatening: coma, respiratory failure, cardiovascular collapse. Hyperthermia, respiratory depression and seizures occur. The gap between an active and a lethal amount is small. Antihistamines, tricyclic antidepressants, MAOIs and antipsychotics strengthen it." }
+        ] }
+      ]
+    }
+  ]
+}

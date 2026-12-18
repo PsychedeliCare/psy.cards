@@ -1,0 +1,195 @@
+{
+  "title": "Guide des effets et des interactions des substances",
+  "short": "Effets et interactions",
+  "summary": "Les mélanges qui peuvent tuer, les classes des médicaments courants, et un aide-mémoire des substances les plus présentes en festival.",
+  "lead": "Ce guide résume les mélanges de substances qui peuvent mettre la vie en danger : la plupart tournent autour de l'alcool, du GHB et des IMAO. Il donne ensuite un aide-mémoire des substances les plus présentes en festival de musique : ce que c'est, combien de temps ça dure et ce qui peut mal tourner.",
+  "authors": ["Timothy Bakas", "Vince Cakic", "Zevic Mishor", "Christopher J. Ward", "Gastone Zanette", "Jon Hanna"],
+  "takeaways": [
+    "Les mélanges qui mettent la vie en danger tournent autour des **dépresseurs du système nerveux central**, surtout l'alcool et le GHB, et des **IMAO**.",
+    "Ne mélange pas les dépresseurs entre eux : ensemble, ils provoquent une dépression respiratoire.",
+    "Les IMAO avec stimulants, produits de type MDMA, 2C-x, DOx ou ISRS exposent à une **toxicité sérotoninergique** : agitation, tremblements, muscles raides, hyperthermie.",
+    "La personne n'a peut-être pas pris ce qu'elle croit : un buvard vendu comme LSD peut contenir d'autres produits.",
+    "Consulte l'équipe médicale dès qu'un mélange dangereux est suspecté. Ce guide date de 2017 et ne remplace aucune évaluation médicale."
+  ],
+  "sections": [
+    {
+      "id": "using-this-guide",
+      "title": "Comment utiliser ce guide",
+      "blocks": [
+        { "type": "p", "text": "Dans le manuel, chaque fiche a un niveau pratique (durée, effets, réactions indésirables, réduction des risques) et un niveau technique pour l'équipe médicale. Cette version garde le premier. Les réactions indésirables y sont classées en fréquentes, moins fréquentes, rares et potentiellement mortelles." },
+        { "type": "callout", "tone": "note", "title": "Les limites de ce guide",
+          "text": "Rédigé en 2017, ce guide ne couvre pas toutes les substances. Ses auteur·es déclinent toute responsabilité en cas d'erreur ou d'omission, et il ne remplace pas une surveillance médicale. Les fourchettes de doses du manuel ne sont pas reprises ici : les cartes de ce site ont les leurs." },
+        { "type": "callout", "tone": "warn", "title": "Le nom n'est pas toujours le produit",
+          "text": "Un buvard vendu comme LSD peut contenir des DOx ou des NBOMe. Le LSD n'est pratiquement pas toxique, mais quelques décès ont été associés à plusieurs de ces composés. Des analogues comme la PMA sont pris pour de la MDMA, la cocaïne est souvent coupée, et la pureté de l'héroïne varie. La personne n'a peut-être pas pris ce qu'elle croit avoir pris." }
+      ]
+    },
+    {
+      "id": "interactions",
+      "title": "Les mélanges dangereux",
+      "blocks": [
+        { "type": "p", "text": "Toutes les substances peuvent interagir, qu'elles soient illégales, prescrites ou en vente libre. Le guide se concentre sur les mélanges qui mettent la vie en danger. Ils tournent autour des **dépresseurs du système nerveux central**, surtout l'[alcool](substance:alcohol) et le [GHB](substance:ghb-gbl), et des inhibiteurs de la monoamine oxydase, ou [IMAO](substance:maois)." },
+        { "type": "table", "title": "Interactions à haut risque",
+          "head": ["Substance", "Potentiellement mortel avec", "Ce qui peut arriver"],
+          "rows": [
+            ["Alcool", "Antihistaminiques de première génération, barbituriques, benzodiazépines, GHB, héroïne, kétamine", "Sédation profonde, cœur lent, tension basse, élocution pâteuse, dépression respiratoire, coma, décès"],
+            ["GHB", "Antihistaminiques de première génération, alcool, barbituriques, benzodiazépines, héroïne", "Somnolence, dépression respiratoire, vomissements, confusion, secousses musculaires, pouls rapide, perte de connaissance, rarement convulsions"],
+            ["IMAO", "2C-x, DOx, amphétamine, méthamphétamine, cocaïne, MDxx (MDMA et apparentés), MDPV et α-PVP, méphédrone et similaires, ISRS, antihistaminiques", "Toxicité sérotoninergique : agitation, sueurs, tremblements, rigidité et secousses musculaires, hyperthermie. Aussi maux de tête violents, cœur rapide, tension qui monte"]
+          ] },
+        { "type": "callout", "tone": "danger", "title": "Aide médicale immédiate",
+          "text": "Demande une aide médicale sans attendre quand une personne présente des effets indésirables liés à l'un de ces mélanges. Consulte toujours l'équipe médicale quand un mélange dangereux est suspecté." },
+        { "type": "callout", "tone": "danger", "title": "Dépresseur sur dépresseur",
+          "text": "En règle générale, on n'associe pas les dépresseurs du système nerveux central entre eux : alcool, GHB, benzodiazépines, barbituriques, anesthésiques. Y ajouter des opioïdes, de la kétamine, du protoxyde d'azote ou des antihistaminiques sédatifs peut aussi avoir de graves conséquences. La plupart des décès liés au GHB impliquaient un tel mélange, et une surdose de GHB exige une prise en charge médicale immédiate." },
+        { "type": "callout", "tone": "danger", "title": "IMAO et toxicité sérotoninergique",
+          "text": "Les IMAO, souvent prescrits comme antidépresseurs, ralentissent la dégradation de la sérotonine et de la dopamine. Les substances qui augmentent ces neurotransmetteurs sont à éviter strictement avec eux. Le risque est le syndrome sérotoninergique, potentiellement mortel, avec dans les cas extrêmes une hémorragie à l'intérieur du crâne et une insuffisance cardiaque aiguë." },
+        { "type": "callout", "tone": "note", "title": "Ayahuasca et autres IMAO végétaux",
+          "text": "La rue de Syrie et la liane de l'ayahuasca contiennent des IMAO réversibles, pris avec de la DMT ou des champignons à psilocybine pour les activer ou les renforcer. Le risque de toxicité sérotoninergique est alors bien plus faible qu'avec les stimulants, les empathogènes, ou les psychédéliques DOx et 2C-x, tous strictement à éviter avec des IMAO." }
+      ]
+    },
+    {
+      "id": "medicine-classes",
+      "title": "À quelle classe appartient ce médicament ?",
+      "blocks": [
+        { "type": "p", "text": "Un médicament que prend la personne, sur ordonnance ou en vente libre, peut appartenir à une classe concernée par une interaction à haut risque. Trouve sa classe ici, puis vérifie le tableau des interactions à haut risque. Les listes sont loin d'être complètes." },
+        { "type": "table", "title": "Médicaments courants par classe",
+          "head": ["Classe", "Exemples"],
+          "rows": [
+            ["Barbituriques", "pentobarbital (Nembutal), phénobarbital (Luminal), sécobarbital (Seconal)"],
+            ["[Benzodiazépines](substance:benzodiazepines) et hypnotiques", "alprazolam (Xanax), diazépam (Valium), lorazépam (Ativan), zolpidem (Ambien)"],
+            ["[Opiacés et opioïdes](substance:opioids)", "codéine, fentanyl (Duragesic), méthadone, morphine, oxycodone (OxyContin), tramadol (Ultram)"],
+            ["Antihistaminiques de première génération", "diphénhydramine (Benadryl), doxylamine (Unisom SleepTabs), prométhazine (Phenergan)"],
+            ["[ISRS](substance:ssris) et IRSN", "citalopram (Celexa), fluoxétine (Prozac), sertraline (Zoloft), venlafaxine (Effexor)"],
+            ["IMAO", "moclobémide (Aurorix), sélégiline (Eldepryl), tranylcypromine (Parnate), phénelzine (Nardil), harmaline"],
+            ["Stimulants sur ordonnance", "amphétamine (Adderall, Dexedrine), méthylphénidate (Ritalin), lisdexamfétamine (Vyvanse)"]
+          ] },
+        { "type": "callout", "tone": "note", "title": "Millepertuis",
+          "text": "Classé parmi les IMAO, mais c'en est un extrêmement faible. Comme il augmente la sérotonine, il ne doit pas être pris avec des ISRS ni avec de puissants stimulateurs de la sérotonine comme la MDMA ou la MDA. Il peut aussi rendre d'autres médicaments moins efficaces." }
+      ]
+    },
+    {
+      "id": "psychedelics",
+      "title": "Psychédéliques",
+      "blocks": [
+        { "type": "substances", "items": [
+          { "name": "LSD", "slug": "lsd", "aka": "Acid, blotter, hits, Lucy, tabs, trips",
+            "what": "Le psychédélique classique, sur buvard ou en liquide. Montée en 20–60 minutes, plateau de 3–6 heures, 6–12 heures en tout.",
+            "care": "Anxiété, paranoïa, panique et émotions envahissantes peuvent mener à une expérience très difficile. Les effets psychologiques persistent parfois des jours, des semaines ou des mois. Pas de véhicule ni de machine.",
+            "risks": "Aucun décès bien documenté par toxicité directe, mais peut-être des accidents mortels dus à un comportement erratique. Après une surdose massive (effondrement, hyperthermie, coma, arrêt respiratoire), tout le monde s'est rétabli avec des soins de soutien. Lithium et antidépresseurs tricycliques peuvent provoquer un état de fugue ; on rapporte aussi des convulsions avec le lithium." },
+          { "name": "Psilocybine", "slug": "mushrooms", "aka": "Magic mushrooms, mushies, shrooms, cubes",
+            "what": "Une tryptamine présente dans plus de 200 espèces de champignons, mangés frais, séchés ou en infusion. Montée en 15–60 minutes, durée de 3–6 heures, afterglow de 1–3 heures.",
+            "care": "Fréquent : anxiété, peur, émotions envahissantes, nausée. Moins fréquent : vertiges, confusion, paranoïa. Rarement, évanouissement. Demande si les champignons étaient frais ou séchés : à poids égal, les frais en contiennent beaucoup moins.",
+            "risks": "Rien de potentiellement mortel signalé. Peut aggraver des troubles psychiques latents ou existants. Des champignons sauvages mal identifiés peuvent être toxiques, et des décès surviennent. Les IMAO comme la rue de Syrie renforcent beaucoup les effets." },
+          { "name": "DMT", "slug": "dmt", "aka": "D, Dimitri, elf spice ; ayahuasca ou changa avec un IMAO",
+            "what": "Une tryptamine psychédélique puissante. Fumée : un basculement radical de la réalité en quelques secondes, terminé en 20 minutes environ. En ayahuasca, avec un IMAO : montée en 20–60 minutes, plateau de 1–3 heures, effets résiduels jusqu'à huit heures.",
+            "care": "Les personnes arrivent rarement pendant l'expérience, sauf avec l'ayahuasca. Elles viennent après, pour un débriefing et un soutien psychologique. Pendant : anxiété, sensation de ne plus respirer ou de mourir, hausse du pouls et de la tension, hyperthermie.",
+            "risks": "Aucune surdose mortelle connue avec la DMT seule. Psychose chez les personnes prédisposées. Avec l'ayahuasca, toutes les précautions liées aux IMAO s'appliquent. La [5-MeO-DMT](substance:5-meo-xxt) est plus puissante, avec des expériences intenses et souvent difficiles." },
+          { "name": "2C-B", "slug": "2c-x", "aka": "Nexus, B, bees, Venus, Erox",
+            "what": "Une phénéthylamine psychédélique : un LSD plus doux, avec un peu de l'empathie de la MDMA. Avalée : montée en 20–90 minutes, durée de 3–5 heures, effets résiduels de 2–4 heures.",
+            "care": "Fréquent : nausée, hausse du rythme cardiaque et de la tension. Moins fréquent : vomissements, anxiété, confusion, secousses musculaires. Rarement, convulsions. Certains 2C-x mettent plus de trois heures à monter : on en reprend en attendant, et on se retrouve en difficulté.",
+            "risks": "Rien de potentiellement mortel signalé, mais la sensibilité varie beaucoup. Les IMAO peuvent augmenter le risque de crise hypertensive. Risquée en cas de trouble psychotique, ou quand une tension élevée serait dangereuse." },
+          { "name": "DOx (DOB, DOI, DOM)", "slug": "dox",
+            "what": "Des amphétamines psychédéliques, bien plus puissantes que la série des 2C-x, souvent sur buvard. Elles durent très longtemps, parfois plus de trente heures.",
+            "care": "Une personne qui en a pris en croyant prendre du LSD peut devenir anxieuse simplement parce qu'elle est toujours sous effet, longtemps après la fin qu'elle attendait.",
+            "risks": "Plus d'effets physiques de type stimulant que la série des 2C-x, et difficiles à doser correctement à une telle puissance. Strictement jamais avec des IMAO." },
+          { "name": "25I-NBOMe", "slug": "nbomes", "aka": "25I, N-bomb, smiles, wizard",
+            "what": "Un dérivé très puissant de la 2C-I sur buvard, souvent vendu pour du LSD, même s'il a un goût plus amer. Sous la langue : montée en 15–120 minutes, 6–10 heures en tout, gueule de bois d'une journée ou plus.",
+            "care": "Les réactions vont du cœur qui s'emballe, de l'agitation, des sueurs abondantes et de l'hyperthermie jusqu'à la vasoconstriction, l'hypertension, l'ischémie cardiaque et les convulsions. Une mauvaise coordination a causé des chutes mortelles : un·e accompagnant·e sobre reste avec la personne.",
+            "risks": "Pardonne bien moins les erreurs que le LSD : des surdoses mortelles et non mortelles sont signalées. La surdose se manifeste par une forte agitation, de la confusion et une stimulation intense, sans doute un syndrome sérotoninergique. Avec un IMAO, elle peut être mortelle." }
+        ] }
+      ]
+    },
+    {
+      "id": "empathogens-stimulants",
+      "title": "Empathogènes et stimulants",
+      "blocks": [
+        { "type": "callout", "tone": "danger", "title": "Suspicion de surdose d'amphétamines",
+          "text": "Fais appel tout de suite aux secours médicaux. Convulsions, arrêt cardiaque et AVC exigent une surveillance des fonctions vitales et une stabilisation en urgence. Garder la personne hydratée est extrêmement important. Des poches de froid peuvent être appliquées sur le corps pour faire baisser la température, ce qui réduit l'hyperthermie et le risque de rhabdomyolyse et d'insuffisance rénale." },
+        { "type": "substances", "items": [
+          { "name": "MDMA", "slug": "mdma", "aka": "Ecstasy, E, Molly, Mandy, pingers, XTC",
+            "what": "Un stimulant et empathogène, en cristaux, en poudre ou en pilules. Avalée : montée en 20–60 minutes, durée de 3–5 heures, effets résiduels jusqu'à 24 heures.",
+            "care": "Fréquent : mâchoire serrée, cœur qui s'emballe, bouffées de chaleur et de froid, nausée, vomissements, vertiges. Bien s'hydrater compte, surtout en dansant dans la chaleur. Mais beaucoup trop d'eau sans électrolytes provoque une hyponatrémie, qui a déjà tué. La chaleur aggrave la toxicité : pas de jacuzzi.",
+            "risks": "Potentiellement mortel : déshydratation, hyperthermie, hyponatrémie, toxicité sérotoninergique (agitation, tremblements, raideur musculaire, convulsions) et crises hypertensives jusqu'à l'hémorragie cérébrale ou l'insuffisance cardiaque. Les IMAO peuvent causer un syndrome sérotoninergique mortel. Les autres stimulants font encore monter la tension. Le ritonavir est en cause dans au moins un décès. Reprendre une dose augmente les effets indésirables." },
+          { "name": "MDA",
+            "what": "Une proche parente de la MDMA, un peu plus psychédélique. Montée en 30–90 minutes, durée de 5–8 heures. Les risques de la MDMA s'appliquent.",
+            "care": "La surdose ressemble à une surdose aiguë d'amphétamines : sueurs abondantes, hyperthermie, comportement violent, irrationnel ou répété de façon compulsive, comme se gratter la peau, convulsions, coma. Si plusieurs de ces signes apparaissent ensemble, demande une aide médicale.",
+            "risks": "Peut-être plus neurotoxique que la MDMA. Des décès sont survenus à très fortes doses." },
+          { "name": "PMA et autres analogues de la MDMA",
+            "what": "Certains analogues de la MDMA, comme la PMA, la PMMA, la PMEA et le 4-ETA, ont une marge étroite : une quantité un peu plus grande entraîne un risque bien plus élevé.",
+            "care": "La personne a pu en acheter en croyant avoir de la MDMA, sans connaître le danger. Surveille les signes de toxicité sérotoninergique : agitation, sueurs, tremblements, raideur musculaire, secousses, hyperthermie.",
+            "risks": "Bien plus susceptibles que la MDMA de provoquer un syndrome sérotoninergique, potentiellement mortel, quand la quantité augmente." },
+          { "name": "Amphétamine", "slug": "amphetamines", "aka": "Speed, bennies, crank, dexies, tweak",
+            "what": "Le stimulant de référence, en poudre ou en comprimés. Avalée : montée en 30–40 minutes, durée de 4–8 heures, effets résiduels de 5–24 heures. Sniffée : montée en 1–5 minutes.",
+            "care": "Fréquent : anxiété, fébrilité, agitation, hausse de la température, du rythme cardiaque et de la tension, grincement de dents, tremblements. Moins fréquent : agressivité, paranoïa, panique. Rarement, psychose ou délire. Une suspicion de surdose exige tout de suite des soins médicaux d'urgence.",
+            "risks": "Potentiellement mortel : convulsions, arrêt cardiaque, hémorragie cérébrale, mort subite en cas de malformation cardiaque, rhabdomyolyse et insuffisance rénale. Les réactions varient beaucoup d'une personne à l'autre. Jamais avec un IMAO : crises hypertensives graves. Les autres stimulants et les antidépresseurs tricycliques font aussi monter la tension." },
+          { "name": "Méthamphétamine", "slug": "amphetamines", "aka": "Meth, crank, crystal, ice, shabs, glass",
+            "what": "Une proche parente de l'amphétamine, en cristaux qui peuvent se fumer. Fumée : montée en quelques minutes, durée de 1–4 heures, effets résiduels jusqu'à 24 heures.",
+            "care": "Ce que le manuel dit des effets, des réactions indésirables et des risques de l'amphétamine s'applique en grande partie.",
+            "risks": "Fort potentiel addictif, surtout fumée ou injectée. Neurotoxique chez l'être humain, avec un sevrage qui peut durer de longs mois après un usage chronique." },
+          { "name": "Cocaïne", "slug": "cocaine", "aka": "Coke, blow, Charlie, snow ; crack quand elle est fumée",
+            "what": "Un stimulant et anesthésique local, sniffé en poudre ou fumé sous forme de crack. Sniffée : montée en quelques minutes, effet pendant 40–60 minutes. Fumée : 5–15 minutes. La brièveté de l'effet pousse à reprendre.",
+            "care": "Fréquent : anxiété, agitation, paranoïa, peur, maux de tête. La toxicité se manifeste par une hyperthermie, une hypertension, une douleur dans la poitrine, de l'anxiété et de l'agitation. La plupart des décès liés à la cocaïne sont dus à l'hyperthermie.",
+            "risks": "Potentiellement mortel : arythmie, crise cardiaque, AVC, convulsions, insuffisance respiratoire. Avec l'alcool, le corps produit du cocaéthylène, toxique pour le cœur, et le risque de surdose mortelle est multiplié par plus de vingt. Les opioïdes augmentent aussi le risque de surdose. Le tramadol et le bupropion abaissent le seuil convulsif." },
+          { "name": "Méphédrone", "aka": "4-MMC, meow meow, M-CAT, drone",
+            "what": "Une cathinone de synthèse : une stimulation proche de la cocaïne ou de l'amphétamine, avec un peu de l'ouverture de la MDMA. Avalée : montée en 30–45 minutes, durée de 2–5 heures. Sniffée : 2–4 heures. Les reprises compulsives sont fréquentes.",
+            "care": "Fréquent : insomnie, hyperthermie, mâchoires serrées. La surdose se manifeste surtout par un cœur rapide, une hypertension, de l'agitation et une psychose, que l'équipe médicale traite en général par réhydratation, benzodiazépines ou antipsychotiques.",
+            "risks": "Potentiellement mortel : problèmes cardiovasculaires et hyperthermie. Rarement, rhabdomyolyse et hyponatrémie. Impliquée dans des surdoses mortelles. Risque sérieux de décès avec les IMAO. À éviter avec la cocaïne, les amphétamines et la MDMA. L'injection est extrêmement dangereuse." },
+          { "name": "MDPV", "aka": "Bath salts, NRG-1",
+            "what": "Une cathinone de synthèse peu courante, vendue comme « sels de bain » : un stimulant puissant qui rappelle l'amphétamine et la cocaïne. Avalée : montée en 15–30 minutes, durée de 2–7 heures, gueule de bois de 2–48 heures.",
+            "care": "Les données sont limitées. Signalé : cœur qui s'emballe, hypertension, anxiété, tremblements, agitation, agressivité, panique, automutilation, psychose, rhabdomyolyse, insuffisance rénale aiguë. La chaleur aggrave la toxicité, et les reprises compulsives la font s'accumuler.",
+            "risks": "Des hospitalisations et des décès sont signalés ; le manuel conseille vivement de s'abstenir de MDPV et des cathinones apparentées comme l'α-PVP (flakka). Risque sérieux de décès avec les IMAO. À éviter avec les autres stimulants et le bupropion." }
+        ] }
+      ]
+    },
+    {
+      "id": "depressants-opioids",
+      "title": "Dépresseurs et opioïdes",
+      "blocks": [
+        { "type": "callout", "tone": "danger", "title": "Inconscience, vomissements ou respiration faible",
+          "text": "Mets une personne inconsciente sur le côté, en [position latérale de sécurité](tool:sos), jusqu'à ce qu'elle reprenne connaissance, surtout si elle vomit, pour garder les voies aériennes dégagées. Une surdose de GHB exige une prise en charge médicale immédiate. Une surdose d'héroïne peut être inversée par la naloxone, là où elle est disponible." },
+        { "type": "substances", "items": [
+          { "name": "Alcool", "slug": "alcohol", "aka": "Grog, booze, liquor, spirits, hooch",
+            "what": "Un dépresseur en deux phases : désinhibition à faible niveau, puis sédation, confusion et perte de coordination. La tolérance et les réactions varient beaucoup d'une personne à l'autre.",
+            "care": "Agressivité et impulsivité sont fréquentes, et la confusion pousse à prendre des risques et à se blesser. Stupeur, pertes de conscience et respiration ralentie signalent un danger : une personne inconsciente peut mourir en inhalant son vomi. De l'eau entre les verres et de la nourriture ralentissent la montée du taux d'alcool dans le sang.",
+            "risks": "Le décès vient souvent du coma et de la dépression respiratoire, ou d'une inhalation de vomi ou d'un cœur très ralenti. Évite tout autre dépresseur du système nerveux central, ainsi que les opioïdes, la kétamine, le protoxyde d'azote et les antihistaminiques. Certains antibiotiques, comme le métronidazole, provoquent avec l'alcool rougeurs, essoufflement et vomissements." },
+          { "name": "GHB", "slug": "ghb-gbl", "aka": "G, liquid E, liquid X, fantasy, GBH",
+            "what": "Un dépresseur, en général un liquide clair et salé, aux effets proches de l'alcool. Montée en 10–20 minutes, durée de 1–3 heures, effets résiduels de 2–4 heures. La courbe dose-effet est raide. Le GBL et le 1,4-butanediol se transforment en GHB dans le corps.",
+            "care": "Fréquent : maux de tête, nausée, vomissements, vertiges, perte de connaissance. Moins fréquent : confusion, comportement irrationnel, élocution pâteuse, incontinence. Rare : respiration très lente, secousses ou convulsions, cœur lent, pupilles fixes. Mets une personne inconsciente en position latérale de sécurité (PLS) pour garder les voies aériennes dégagées. Une surdose exige des soins médicaux immédiats.",
+            "risks": "Une perte de connaissance avec vomissements peut mener à l'inhalation du vomi, à des lésions pulmonaires ou à l'asphyxie. Le mélange avec l'alcool ou d'autres dépresseurs est extrêmement dangereux, et en cause dans plus d'un tiers des décès liés au GHB. À éviter aussi avec les opioïdes et la kétamine." },
+          { "name": "Héroïne", "slug": "opioids", "aka": "H, gear, horse, junk, smack",
+            "what": "Un opiacé semi-synthétique : indifférence euphorique, détente, sédation, soulagement de la douleur. Injectée : un flash en quelques secondes, puis la sédation, 4–5 heures en tout. Fumée ou sniffée : environ 3–4 heures.",
+            "care": "Fréquent : nausée, vomissements, démangeaisons. À plus forte dose, perte de connaissance possible. La surdose met la vie en danger mais se gère facilement avec des soins rapides : la naloxone, si on en a, l'inverse vite et sûrement, en intramusculaire ou en spray nasal. Aiguilles, cuillères, garrots : jamais partagés ni réutilisés. Ne consomme pas d'héroïne seul·e.",
+            "risks": "Dépression respiratoire mortelle. L'alcool et les benzodiazépines renforcent son effet sur la respiration : des dépresseurs sont en cause dans environ 40 % des décès liés à l'héroïne. Une pureté inattendue et la tolérance perdue après une abstinence sont des causes majeures de surdose. Cela vaut en grande partie pour tous les opioïdes." }
+        ] }
+      ]
+    },
+    {
+      "id": "dissociatives-others",
+      "title": "Dissociatifs, cannabis et délirogènes",
+      "blocks": [
+        { "type": "callout", "tone": "danger", "title": "Datura, brugmansia et autres tropaniques",
+          "text": "Toute personne sous l'effet de tropaniques a besoin tout de suite d'une aide médicale d'urgence, avec une surveillance constante des fonctions vitales en attendant. Les effets toxiques peuvent apparaître longtemps après la prise : traite toute intoxication sévère comme une surdose. Si son comportement met la personne ou d'autres en danger, le manuel préconise une forme de contention physique, appliquée de façon adaptée." },
+        { "type": "substances", "items": [
+          { "name": "Kétamine", "slug": "ketamine", "aka": "K, special K, vitamin K, kit-kat",
+            "what": "Un anesthésique dissociatif : sens déformés, confusion, détachement et, à plus forte dose, le « K-hole ». Sniffée : montée en 5–15 minutes, durée de 45–60 minutes, gueule de bois de 1–3 heures. Avalée : environ 90 minutes.",
+            "care": "Fréquent : perte de coordination, nausée, hausse de la tension et du rythme cardiaque. Moins fréquent : muscles raides et secousses qui peuvent ressembler à une crise convulsive, tension basse, cœur lent. Les chutes causent des blessures. Risque de psychose et d'idées délirantes plus élevé qu'avec les autres hallucinogènes.",
+            "risks": "Potentiellement mortel : dépression respiratoire sévère à forte dose, qui exige un traitement médical, et anaphylaxie. L'alcool et le GHB aggravent la dépression du système nerveux central et de la respiration. Des substances apparentées comme la [MXE](substance:mxe) et la PCP diffèrent beaucoup en puissance et en durée." },
+          { "name": "Protoxyde d'azote", "slug": "nitrous", "aka": "Laughing gas, nos, nangs, bulbs, hippy crack",
+            "what": "Un gaz anesthésique, le plus souvent tiré de cartouches pour siphon à chantilly : euphorie, fous rires, détachement, picotements. Les effets sont immédiats et durent jusqu'à plusieurs minutes.",
+            "care": "Le contrôle moteur disparaît vite : on ne l'inhale jamais debout. Moins fréquent : nausée, vomissements, maux de tête, essoufflement. Le vomi peut bloquer les voies aériennes d'une personne qui a perdu connaissance.",
+            "risks": "L'hypoxie peut tuer en très peu de temps. Les décès sont liés à des sacs sur la tête, des masques restés sur le visage et du gaz pur en espace confiné. L'alcool, les benzodiazépines, les opioïdes et la kétamine ajoutent dépression respiratoire et asphyxie. Un usage prolongé peut causer des lésions nerveuses permanentes." },
+          { "name": "Salvia divinorum", "aka": "Diviner's sage, ska María Pastora, Sally D",
+            "what": "Une plante qui contient un hallucinogène dissociatif puissant, la salvinorine A. Fumée : montée en 30–180 secondes, pendant 2–20 minutes. Mâchée : jusqu'à une heure et demie. Plus souvent désagréable que les psychédéliques classiques.",
+            "care": "Perte d'équilibre et de coordination, dysphorie et, dans les états profonds, perte de connaissance, perte de mémoire et somnambulisme. Un·e accompagnant·e sobre garde la personne assise ou allongée, au rez-de-chaussée, loin des piscines et de la circulation. Les réactions indésirables sont surtout psychologiques et appellent un débriefing et une écoute.",
+            "risks": "Aucune surdose mortelle connue. Psychose chez les personnes prédisposées. D'autres hallucinogènes en plus peuvent rendre l'expérience difficile." },
+          { "name": "Cannabis", "slug": "cannabis", "aka": "Weed, grass, pot, marijuana, hashish, dabs",
+            "what": "Fumé, vaporisé ou mangé. Fumé : montée en 20–90 secondes, pendant 2–4 heures. Mangé : montée en 30–90 minutes, plateau jusqu'à cinq heures, effets résiduels pendant douze heures ou plus.",
+            "care": "Anxiété, paranoïa, confusion, pouls plus rapide, parfois nausée ou vertiges, rarement évanouissement. Les personnes qui débutent, surtout, peuvent faire un bad trip, mais même à forte dose, le danger physique est très rare. Fumer en étant déjà ivre entraîne, sans surprise, nausée, vomissements, vertiges et faiblesse.",
+            "risks": "Aucune surdose ni interaction dangereuse connue. Risque de psychose chez les personnes prédisposées. Les extraits (dabs) sont très puissants. Les [cannabinoïdes de synthèse](substance:synthetic-cannabinoids) sont des molécules sans lien avec le cannabis, qui peuvent provoquer des convulsions et un sevrage sévère." },
+          { "name": "Scopolamine", "aka": "Devil's breath, hyoscine, scop, zombie drug",
+            "what": "Un alcaloïde tropanique du datura et du brugmansia, présent aussi dans des médicaments contre le mal des transports. Un vrai délirogène : hallucinations, désorientation extrême et amnésie, vécues comme absolument réelles. Montée en 20–120 minutes, durée jusqu'à 15 heures, effets résiduels jusqu'à un jour.",
+            "care": "Pupilles dilatées, peau rouge et sèche, fièvre sans transpiration peuvent évoquer les tropaniques, même si d'autres états y ressemblent. Aussi : délire et cœur qui s'emballe. Demande immédiatement une aide médicale d'urgence et surveille les fonctions vitales en attendant.",
+            "risks": "La surdose met la vie en danger : coma, insuffisance respiratoire, collapsus cardiovasculaire. Hyperthermie, dépression respiratoire et convulsions surviennent. L'écart entre une quantité active et une quantité mortelle est faible. Les antihistaminiques, les antidépresseurs tricycliques, les IMAO et les antipsychotiques renforcent ses effets." }
+        ] }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,371 @@
+{
+  "title": "Logistik",
+  "short": "Logistik",
+  "summary": "Was ein Betreuungsangebot beschaffen, transportieren, aufbauen und abbauen muss, mit Materiallisten für Gelände, Team, Gäste, Erste Hilfe, Kommunikation und Essen.",
+  "lead": "Logistik heißt, materielle Ressourcen zu verwalten: Vorräte, Bauten, Ausrüstung und Menschen. Einkauf, Transport, Lagerung, Instandhaltung und Entsorgung brauchen alle Zeit, also fang früh an. Die Listen passen für alles, vom kleinen Campingtreffen bis zum Festival mit Zehntausenden. Mach daraus Checklisten für dein eigenes Projekt.",
+  "authors": ["Alicia Danforth", "Annie Oak", "Kaya", "Natacha Ribeiro", "Svea Nielsen"],
+  "takeaways": [
+    "Fang früh an. Generatoren, Transport, Genehmigungen und Freiwillige brauchen alle Vorlauf.",
+    "Wasser zuerst: jederzeit reichlich frisches, sauberes Wasser für Gäste und Betreuende.",
+    "Besteht auch nur die Frage nach medizinischem Bedarf, muss eine zugelassene Fachperson den Gast sofort untersuchen.",
+    "Verlass dich nicht nur auf das Handynetz, und geh davon aus, dass Funk abgehört wird."
+  ],
+  "sections": [
+    {
+      "id": "structures",
+      "title": "Bauten und Fläche",
+      "blocks": [
+        { "type": "p", "text": "Die meisten Angebote nutzen stabile temporäre Bauten: ein Kuppelzelt, ein Zelt, eine Jurte, ein Tipi, einen Carport, ein Wohnmobil oder einen Van. Ein bestehendes Gebäude geht auch, bei verlässlichem Wetter sogar der freie Himmel. Zusätzliche Bauten schaffen Privatsphäre, Lagerplatz, einen Bereich fürs Team oder einen überdachten Eingang. Leg früh fest, was der Standort bieten muss, zum Beispiel eine Zufahrt für Rettungsfahrzeuge, Ruhe oder Nähe zum Geschehen, Sanität und Security in der Nähe ([Der Betreuungsraum](chapter:care-space))." },
+        { "type": "checklist", "id": "site-footprint", "title": "Fläche des Standorts", "items": [
+          "Größe der Fläche mit dem Veranstalter abgesprochen",
+          "Fahnen, Absperrband oder Baustahl zum Markieren",
+          "Werkzeug zum Räumen, Ebnen oder Graben",
+          "Platz für den Betreuungsraum und vielleicht ein Teamcamp",
+          "Parkplätze für die Fahrzeuge des Angebots",
+          "Eigene mobile Toiletten",
+          "Eingang mit Wartebereich für Freunde und Familie",
+          "Zentrale für die Leitung des Angebots",
+          "Außenposten, etwa eine Präsenz an einem belebten Ort"
+        ] }
+      ]
+    },
+    {
+      "id": "power-and-people",
+      "title": "Strom, Klima und Menschen",
+      "blocks": [
+        { "type": "p", "text": "Plane für Tag und Nacht, Hitze, Kälte, Wind und Regen. Ein Raum, der schlecht beleuchtet ist oder sich nicht heizen oder kühlen lässt, kann schnell gefährlich oder unbrauchbar werden. Frag den Veranstalter, was es gibt, etwa Strom, und was verboten ist, etwa flüssige Brennstoffe." },
+        { "type": "checklist", "id": "care-space-infrastructure", "title": "Betreuungsraum: Strom, Licht, Klima und Boden", "items": [
+          "Generatoren, bei Miete Wochen im Voraus reserviert, mit Kabelschlössern",
+          "Stromkabel, Adapter und Steckdosen",
+          "Schmale Schaufel, um Kabel einzugraben, falls erlaubt",
+          "Beleuchtung: Grundlicht, Strahler, Deko-Licht",
+          "Heizgeräte",
+          "Ventilatoren, Sprühnebler oder andere Kühlung",
+          "Wassertanks und Pumpen",
+          "Treibstoff und Kanister",
+          "Insektennetze",
+          "Abfallbehälter",
+          "Wasserablauf und Entsorgung von Grauwasser",
+          "Bodenbelag, Planen, Bodenabdeckungen",
+          "Zusätzliche Schattendächer",
+          "Heringe oder Baustahl gegen Wind, die Stabenden abgedeckt",
+          "Draht, Seil oder Spanngurte für starken Wind"
+        ] },
+        { "type": "p", "text": "Menschen sind die wichtigste Ressource. Hol dir verbindliche Zusagen von zuverlässigen Leuten, die vor und nach der Veranstaltung einkaufen, laden, fahren, aufbauen, kochen und putzen. Für Abbau und Aufräumen findet man meist am schwersten Leute." },
+        { "type": "checklist", "id": "leader-bin", "title": "Die Kiste der Leitung", "items": [
+          "Kontaktlisten aller Freiwilligen, des Veranstalters und der anderen Bereichsleitungen",
+          "Programm und Geländeplan der Veranstaltung",
+          "Notfallkontakte auf der Veranstaltung und außerhalb",
+          "Karte zur nächsten medizinischen Notfalleinrichtung außerhalb",
+          "Klebeband: durchsichtiges und Gewebe- oder Gaffer-Tape",
+          "Kugelschreiber, Bleistifte und breite Marker für Schilder",
+          "Schere, Hefter und Heftklammern, Reißzwecken",
+          "Einfaches Werkzeug und ein Maßband",
+          "Leeres Papier und linierte Notizblöcke",
+          "Abschließbare Kassetten mit Ersatzschlüsseln",
+          "Taschentücher",
+          "Arbeits- und Latexhandschuhe",
+          "Ersatz-Ladegeräte für Handys"
+        ] }
+      ]
+    },
+    {
+      "id": "care-givers",
+      "title": "Material für die Betreuenden",
+      "blocks": [
+        { "type": "p", "text": "Gäste spüren die Stimmung um sie herum. Sorg also dafür, dass die Betreuenden satt und ausgeruht sind und es bequem haben. Leg fest, was das Angebot stellt und was sie selbst mitbringen." },
+        { "type": "checklist", "id": "care-giver-safety", "title": "Betreuende: Sicherheit", "items": [
+          "Feuerlöscher und Löschdecke",
+          "Notrufnummern und Kontakte",
+          "Erste-Hilfe-Koffer und Handbuch",
+          "Latex- oder Nitrilhandschuhe (manche Menschen sind gegen Latex allergisch)",
+          "Karte zur Sanität",
+          "Den Betreuenden in der Schulung gezeigt, wo das alles liegt"
+        ] },
+        { "type": "checklist", "id": "care-giver-identification", "title": "Betreuende: Erkennungszeichen", "items": [
+          "T-Shirts, Armbinden oder Hüte",
+          "Badges, Anstecker oder laminierte Ausweise, mit Umhängebändern oder Clips",
+          "Schablonen, Marker oder Stofffarbe für Logos",
+          "Erkennungszeichen rechtzeitig mit dem Veranstalter abgesprochen"
+        ] },
+        { "type": "checklist", "id": "care-giver-self-care", "title": "Betreuende: Selbstfürsorge", "items": [
+          "Zusätzliche Wasserflaschen",
+          "Eigene Medikamente, genug für eine lange Schicht",
+          "Snacks",
+          "Sonnencreme oder Lotion",
+          "Lippenbalsam",
+          "Insektenschutz"
+        ] },
+        { "type": "checklist", "id": "care-giver-hygiene", "title": "Betreuende: Hygiene", "items": [
+          "Händedesinfektion",
+          "Handschuhe, um jemandem außerhalb des Betreuungsraums zu helfen",
+          "Feuchttücher",
+          "Taschentücher",
+          "Pfefferminz, Atemspray oder Kaugummi"
+        ] },
+        { "type": "checklist", "id": "care-giver-practical", "title": "Betreuende: Praktisches", "items": [
+          "Taschenlampe und Ersatzbatterien",
+          "Schreibblock, Kugelschreiber und Bleistifte",
+          "Karten",
+          "Trillerpfeife, um draußen Hilfe zu rufen",
+          "Kleidung zum Wechseln",
+          "Uhr"
+        ] },
+        { "type": "checklist", "id": "housekeeping-supplies", "title": "Betreuungsraum: Haushalt", "items": [
+          "Wasserkocher",
+          "Heizlüfter und Ventilatoren",
+          "Besen, Kehrschaufel und Putzzeug",
+          "Teppiche, weicher Boden- oder Untergrundbelag",
+          "Desinfektionsspray oder Raumspray",
+          "Kühlschrank oder sichere Aufbewahrung für Essen",
+          "Mülleimer oder Müllsäcke"
+        ] }
+      ]
+    },
+    {
+      "id": "guests",
+      "title": "Material für die Gäste",
+      "blocks": [
+        { "type": "p", "text": "Gäste brauchen oft kaum mehr als Zuspruch und ein bisschen Komfort. Die körperlichen Grundbedürfnisse kommen zuerst." },
+        { "type": "checklist", "id": "guest-accommodation", "title": "Gäste: Liegen und Sitzen", "items": [
+          "Schlafplätze: Feldbetten oder Matten",
+          "Kissen, Laken und Decken",
+          "Sitzgelegenheiten",
+          "Stoff als Sichtschutz",
+          "Mobile Toiletten",
+          "Kleines Zelt für Gäste, die mehr Privatsphäre brauchen",
+          "Zusätzliche Schlafsäcke"
+        ] },
+        { "type": "checklist", "id": "guest-food-drink", "title": "Gäste: Essen und Trinken", "items": [
+          "Wasser, frisch, sauber und reichlich",
+          "Tee und Elektrolytpulver",
+          "Obst, Brot oder Cracker, Schokolade",
+          "Trockenfleisch (Jerky), zum Erden",
+          "Vegetarische, vegane und glutenfreie Optionen",
+          "Gäste vor dem Essen nach Lebensmittelallergien gefragt",
+          "Lebensmittelregeln und Genehmigungen mit dem Veranstalter geklärt"
+        ] },
+        { "type": "checklist", "id": "guest-hygiene", "title": "Gäste: Hygiene", "items": [
+          "Taschentücher und Feuchttücher",
+          "Eimer für Erbrochenes",
+          "Inkontinenzunterlagen oder andere saugfähige Einwegartikel",
+          "Wasserdichte Plastikfolien, bei Inkontinenz",
+          "Sonnencreme",
+          "Binden und Tampons",
+          "Raumspray",
+          "Verschlossene Lippenpflegestifte zum Verschenken, nie wiederverwendet"
+        ] },
+        { "type": "checklist", "id": "guest-comfort", "title": "Gäste: Wohlbefinden", "items": [
+          "Saubere, warme Kleidung, Mützen und Handschuhe zum Verschenken",
+          "Ohrstöpsel",
+          "Kuscheltiere oder andere Trostobjekte",
+          "Kleines Kuppelzelt zum Rückzug oder ein geschützter Bereich",
+          "Mobile Toilette nur fürs Angebot, abgeschlossen",
+          "Mal- und Bastelmaterial",
+          "Bücher und Zeitschriften",
+          "Infomaterial zu Substanzen, wenn es passt",
+          "Weitere Schlafsäcke für Freunde, bei Andrang oder als Ersatz für verschmutzte"
+        ] }
+      ]
+    },
+    {
+      "id": "transport",
+      "title": "Transport",
+      "blocks": [
+        { "type": "p", "text": "Plane, wie Menschen, Bauten und Material aufs Gelände und wieder weg kommen, und budgetiere Miete, Treibstoff und Parkplätze. Am meisten hilft ein Fahrzeug, das nur für das Angebot da ist. Fahrräder helfen auch." },
+        { "type": "list", "items": [
+          "**Team.** Welcher Eingang? Parkplätze und Pässe? Ein Shuttle zum Betreuungsraum? Weiterreise nach der Veranstaltung?",
+          "**Material.** Ein Lieferanteneingang, Parkplätze für große Fahrzeuge, ein Platz zum Be- und Entladen.",
+          "**Gäste.** Manchmal werden Betreuende gebeten, einen Gast irgendwo auf dem Gelände abzuholen. Ohne qualifizierte Leute am Steuer und ausgerüstete Fahrzeuge braucht es einen Plan B. Frag, ob Sanität oder Security helfen können."
+        ] },
+        { "type": "callout", "tone": "warn", "title": "Wann du einen Gast nicht fahren solltest",
+          "text": "Bring allen Betreuenden in der Schulung bei, wann es nicht angebracht ist, einen Gast zu transportieren. Die Gründe können medizinisch sein, die persönliche Sicherheit betreffen oder mit der Versicherung zu tun haben." }
+      ]
+    },
+    {
+      "id": "safety-and-first-aid",
+      "title": "Sicherheit und Erste Hilfe",
+      "blocks": [
+        { "type": "p", "text": "Wer medizinisch versorgen darf, ist von Land zu Land anders geregelt: Frag bei medizinischen Fachleuten vor Ort nach ([Rechtliches](chapter:legal), [Unterstützende Rollen](chapter:roles)). Die Leitung und im Idealfall die Teamleitungen sollten in Erster Hilfe ausgebildet sein, die Betreuenden zumindest kurz in der Versorgung kleiner Wunden und darin, sich vor Infektionskrankheiten zu schützen." },
+        { "type": "callout", "tone": "danger", "title": "Bei jedem Verdacht auf medizinischen Bedarf",
+          "text": "Bring allen Betreuenden bei: Besteht auch nur die geringste Frage nach einem möglichen medizinischen Bedarf, muss eine zugelassene Fachperson den Gast sofort untersuchen." },
+        { "type": "checklist", "id": "medical-safety-plan", "title": "Sicherheitsplan", "items": [
+          "Geklärt, ob die Veranstaltung eine Sanität vor Ort hat",
+          "Rechtliche und ethische Lage, falls ihr ohne Sanität arbeitet",
+          "Früher Kontakt zur Sanität der Veranstaltung",
+          "Zugelassenes medizinisches Personal vor Ort, wann immer möglich",
+          "Erste-Hilfe-Koffer für Schnitte, Schürfwunden, Sonnenbrand, Kopfweh und leichte Schmerzen",
+          "Nächste medizinische Einrichtung oder nächstes Krankenhaus außerhalb ausfindig gemacht",
+          "Medizinische Notrufnummer gut sichtbar ausgehängt",
+          "Gedruckte Wegbeschreibung zur nächsten medizinischen Versorgung",
+          "Fahrzeug vor Ort für Notfalltransporte, wenn möglich",
+          "Ablauf und Schulung, falls sich bei der ersten Triage etwas Ernstes oder Lebensbedrohliches zeigt",
+          "Häufiges Rechtsproblem besprochen: jemanden ohne Übergabe sich selbst überlassen",
+          "Plan B für dringende Fälle, falls das medizinische Material unten fehlt"
+        ] }
+      ]
+    },
+    {
+      "id": "medical-supplies",
+      "title": "Medizinisches Material",
+      "blocks": [
+        { "type": "checklist", "id": "first-aid-wounds", "title": "Erste Hilfe: kleine Wunden", "items": [
+          "Verbandsmaterial: Pflaster, elastische Binden, Mullbinden",
+          "Sterile Kompressen",
+          "Sterile Kochsalzlösung, zum Reinigen von Wunden und Spülen der Augen",
+          "Antibakterielle Seife",
+          "Desinfektionstücher, -spray oder -lösung",
+          "Hypoallergenes Heftpflaster"
+        ] },
+        { "type": "checklist", "id": "protective-equipment", "title": "Erste Hilfe: Schutzausrüstung", "items": [
+          "Sterile Einweghandschuhe",
+          "Schutzbrille, falls ein Gast spuckt",
+          "Beatmungsmaske oder Beatmungstuch für die Wiederbelebung",
+          "Händedesinfektion",
+          "Druckluftfanfare, als sehr lautes Signal"
+        ] },
+        { "type": "checklist", "id": "medical-instruments", "title": "Instrumente, nur für geschultes oder zugelassenes Personal", "items": [
+          "Kleiderschere oder Schere",
+          "Pinzette",
+          "Chirurgischer Rasierer oder Skalpell",
+          "Nahtset oder steriler Hautklammerer",
+          "Alkohol 70 %, zum Desinfizieren von Ausrüstung oder unverletzter Haut",
+          "Spülspritzen",
+          "Taschenlampe oder Pupillenleuchte",
+          "Sofort-Kältekompressen",
+          "Thermometer",
+          "Wattestäbchen",
+          "Blutdruckmessgerät",
+          "Stethoskop",
+          "Blutzuckermessgerät"
+        ] },
+        { "type": "callout", "tone": "note", "title": "Einfache Medikamente",
+          "text": "Gäste können sie meist selbst nehmen, oder eine Betreuungsperson ohne medizinische Ausbildung kann sie anbieten. In manchen Rechtsordnungen sollten sie nur für Gäste bereitliegen, die sie selbst nehmen wollen." },
+        { "type": "checklist", "id": "basic-medications", "title": "Einfache rezeptfreie Medikamente", "items": [
+          "Zucker",
+          "Aspirin",
+          "Paracetamol, Ibuprofen oder ähnliche Schmerzmittel",
+          "Mittel gegen Durchfall, etwa Loperamid",
+          "Orale Rehydrationssalze oder Elektrolytlösung",
+          "Mittel gegen Sodbrennen und andere Magenbeschwerden",
+          "Abschwellendes Nasenspray",
+          "Antiseptische oder antibiotische Salbe, Spray, Creme oder Tücher",
+          "Brandsalbe oder Aloe-vera-Gel",
+          "Mittel gegen Juckreiz",
+          "Reinigungs- und Pflegemittel gegen Gifteiche, Giftefeu und Giftsumach",
+          "Creme gegen Pilzinfektionen",
+          "Vaseline"
+        ] },
+        { "type": "callout", "tone": "warn", "title": "Weitergehende Medikamente",
+          "text": "Das Handbuch nennt auch weitergehende Medikamente, darunter einen Adrenalin-Autoinjektor, starke Schmerzmittel, Benzodiazepine, Salbutamol und Insulin. In vielen Ländern dürfen nur zugelassene medizinische Fachleute sie verschreiben und abgeben. Die Liste ist nur für Angebote mit solchem Personal gedacht und muss von einer zugelassenen medizinischen Fachperson zusammengestellt und geprüft werden." }
+      ]
+    },
+    {
+      "id": "communication",
+      "title": "Kommunikation",
+      "blocks": [
+        { "type": "p", "text": "Du musst andere zuverlässig erreichen können. Vereinbart auf einem großen Gelände Namen für bestimmte Bereiche. Verlass dich nicht nur auf das Handynetz: Der Empfang schwankt und kann unter dem Andrang zusammenbrechen. Funkgeräte, die das ganze Gelände abdecken, sind der Plan B." },
+        { "type": "checklist", "id": "wireless-equipment", "title": "Funk und Handy", "items": [
+          "Handyempfang lange vor der Veranstaltung vor Ort geprüft",
+          "Handys",
+          "Funkgeräte",
+          "Ohrhörer, Headsets, Halterungen und Zubehör für die Funkgeräte",
+          "Akkus und Ladegeräte",
+          "Team in Funkregeln und Akkukontrolle geschult"
+        ] },
+        { "type": "callout", "tone": "warn", "title": "Geh davon aus, dass jemand mithört",
+          "text": "Geh davon aus, dass elektronische Kommunikation, vor allem Funk, abgehört wird. In manchen Rechtsordnungen wird dringend davon abgeraten, illegalen Substanzkonsum über Funk zu erwähnen: Richte deine Regeln nach dem lokalen Recht. Die Leitung des Angebots legt fest, wie die Vertraulichkeit gegenüber Gästen gewahrt wird und wie heikle Informationen weitergegeben werden." },
+        { "type": "checklist", "id": "team-communication", "title": "Kommunikation im Team", "items": [
+          "Whiteboard und Marker im Betreuungsraum",
+          "Schichtpläne und Listen zum Eintragen",
+          "Pinnwand am Eingang",
+          "Kugelschreiber und Bleistifte",
+          "Sitzplätze für einen Bereich zur Nachbesprechung",
+          "Zusätzliche Karten und Schulungsunterlagen",
+          "Protokolle, Papier, Ordner und Klemmbretter zur Datenerfassung",
+          "Zeit zwischen den Schichten für die Übergabe"
+        ] },
+        { "type": "list", "title": "Über das Team hinaus", "items": [
+          "**Andere Teams der Veranstaltung.** Ein Kommunikationsplan mit Sanität, Security, Polizei und Behörden und dem Veranstalter kann sinnvoll oder vorgeschrieben sein. Stell das Angebot wenn möglich bei einer Teambesprechung der Veranstaltung vor.",
+          "**Das Publikum.** Ein farbiges Schild am Eingang, Flyer, wo Leute zusammenkommen, und ein Hinweis in den Infos des Veranstalters ([Andere Organisationen](chapter:partners))."
+        ] }
+      ]
+    },
+    {
+      "id": "food-water-weather",
+      "title": "Essen, Wasser und Wetter",
+      "blocks": [
+        { "type": "p", "text": "Wasser ist das Wichtigste. Gibt es vor Ort kein Leitungswasser, schätz den Verbrauch sorgfältig: Zu wenig ist offensichtlich ein Problem, viel zu viel kostet die Freiwilligen Zeit beim Laden, Transportieren und Lagern." },
+        { "type": "checklist", "id": "food-water-supplies", "title": "Essen und Wasser", "items": [
+          "Trinkwasser",
+          "Frische Lebensmittel, für kurze Veranstaltungen oder mit Kühlung",
+          "Haltbare Lebensmittel",
+          "Kühlschränke, Gefriertruhen oder Kühlboxen",
+          "Eis, Eismaschine oder Trockeneis",
+          "Vorratsbehälter",
+          "Kochzubehör",
+          "Teller, Becher und Besteck",
+          "Abwaschbecken, biologisch abbaubare Seife, Abtropfgestell, Geschirrtücher",
+          "Lagerung und Abtransport von Abfall",
+          "Abdeckungen gegen Ungeziefer",
+          "Picknickdecke oder Tisch zum Servieren"
+        ] },
+        { "type": "list", "items": [
+          "**Snacks.** Halte welche für Betreuende und Gäste gleichermaßen bereit. Ein bisschen tröstliches Essen kann einen aufgewühlten Gast beruhigen.",
+          "**Mahlzeiten.** Die meisten Angebote geben Gästen keine vollen Mahlzeiten. Achte darauf, dass die Betreuenden richtig essen und Essenspausen bekommen.",
+          "**Getränke.** Tee und Kaffee kommen gut an, aber zu viel [Koffein](substance:caffeine) kann entwässern."
+        ] },
+        { "type": "list", "title": "Wetter", "items": [
+          "**Regen und Kälte.** Mach den Unterstand wasserdicht und halte alles Elektrische jederzeit trocken. Halte Stroh gegen Schlamm bereit und saubere, gespendete Kleidung zum Verschenken: Menschen in einer Krise verlieren ihre manchmal.",
+          "**Hitze und Sonne.** Halte Lotion für leichten Sonnenbrand bereit und frag bei schweren Fällen die Sanität. Erklär allen Betreuenden die Anzeichen dafür, dass ein Hitzschlag oder etwas Ähnliches medizinisch versorgt werden muss.",
+          "**Wind.** Bind alles fest: Baustahl und Spanngurte an jeder Ecke, oder mit Wasser gefüllte Fässer auf Fels oder Asphalt. Ungeschützter Baustahl ist eine ernste Verletzungsgefahr, vor allem nachts. Deck die Enden ab und markiere sie mit LED-Lichtern."
+        ] }
+      ]
+    },
+    {
+      "id": "set-up-privacy-noise",
+      "title": "Aufbau, Abbau, Privatsphäre und Lärm",
+      "blocks": [
+        { "type": "checklist", "id": "set-up-break-down", "title": "Aufbau und Abbau", "items": [
+          "Werkzeug, um Gestrüpp zu entfernen und zu graben",
+          "Material und Transport, um Schutt wegzuräumen",
+          "Planen",
+          "Maßbänder, darunter ein langes",
+          "Baumaschinen: Kräne, Radlader",
+          "Montagewerkzeug: Schraubenschlüssel, Schraubenzieher, Hämmer, Sägen",
+          "Arbeitshandschuhe",
+          "Seil, Schnur, Kabelbinder, Bindfaden, Angelschnur",
+          "Klebeband: Gaffer-, Gewebe-, Isolier- und Reflexband",
+          "Klammern, Karabiner, Gummispanner",
+          "Baustahl, Heringe, Spanngurte",
+          "Besen, Putzzeug, reißfeste Müllsäcke",
+          "Leitern, Gerüste, Arbeitsleuchten",
+          "Dicke Stromkabel, Abzweiger, Mehrfachsteckdosen, Stromverteiler",
+          "Zelte als vorläufiger Unterstand",
+          "Stangen für Stützen, Schilder und Deko",
+          "Aufbewahrungskisten, Säcke, Schränke und Versandmaterial",
+          "Strohballen",
+          "Duschkabinen, Vorhänge oder Campingduschen",
+          "Grauwasser-Set: Verdunstungswannen, Teichfolie, Ventilatoren, Pumpen",
+          "Inventarlisten und Ordner",
+          "Material zum Kompostieren, falls ihr kompostiert"
+        ] },
+        { "type": "checklist", "id": "privacy-supplies", "title": "Betreuungsraum: Privatsphäre", "items": [
+          "Eingang vor Schaulustigen abgeschirmt",
+          "Stoff, Wandteppiche, Decken oder Laken für Trennwände",
+          "Schnüre, Pfosten, Stangen oder Rohre, um sie aufzuhängen",
+          "Schlafmasken und Sonnenbrillen",
+          "Sitzplätze vor dem Eingang für wartende Freunde",
+          "Kleine Zelte oder ein eigener Raum, um allein zu sein"
+        ] },
+        { "type": "list", "title": "Lärm gering halten", "items": [
+          "Frag früh nach Plänen der Bühnen und anderer Installationen, um den ruhigsten Platz zu finden.",
+          "Spiel leise Ambient-Musik und häng Schilder auf, die um Ruhe bitten.",
+          "Stell für die Gäste eine Liste mit anderen Chill-out-Bereichen und ruhigen Orten in der Nähe zusammen.",
+          "Nutz das Teamcamp als Lärmpuffer, wenn die Betreuenden dann noch schlafen können.",
+          "Stell Generatoren weit weg, hinter Strohballen oder eine andere Lärmschutzwand."
+        ] }
+      ]
+    }
+  ]
+}

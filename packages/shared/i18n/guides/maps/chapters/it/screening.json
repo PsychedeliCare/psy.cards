@@ -1,0 +1,141 @@
+{
+  "title": "La valutazione iniziale",
+  "short": "Valutazione iniziale",
+  "summary": "La prima valutazione di chiunque possa avere bisogno di aiuto, e quando chiamare il personale medico, un aiuto psichiatrico o la sicurezza.",
+  "lead": "Quando qualcuno che potrebbe avere bisogno di aiuto arriva al servizio di cura, una valutazione iniziale stabilisce quale supporto è adatto. Tiene conto della sicurezza, delle condizioni mediche di base, della stabilità mentale ed emotiva e del bisogno di un aiuto esterno.",
+  "authors": ["Twilight"],
+  "takeaways": [
+    "Prima di avvicinarti, controlla che il posto sia sicuro. Se ci sono violenza o armi, la tua sicurezza viene prima di tutto.",
+    "Non risponde, non ha polso, ha le vie aeree ostruite, non respira o è ferito: **chiama subito il personale medico**.",
+    "Rischio di suicidio, pericolo di farsi del male o crisi psichiatrica: chiama subito personale qualificato e abilitato.",
+    "Rivaluta ogni ospite almeno una volta all'ora."
+  ],
+  "sections": [
+    {
+      "id": "protocol",
+      "title": "Il protocollo",
+      "blocks": [
+        { "type": "list", "title": "I servizi di cura sono specializzati in", "items": [
+          "Problemi con sostanze psicoattive, quando la vita non è in pericolo.",
+          "Problemi emotivi o relazionali, quando la vita non è in pericolo.",
+          "Depressione o stati di turbamento mentale."
+        ] },
+        { "type": "p", "text": "La squadra dovrebbe definire un protocollo, farlo conoscere e allenarsi ad applicarlo: tutti lo seguono per valutare, indirizzare e assistere chiunque si presenti. Gli operatori devono sapere già su quali servizi di emergenza, medici, di sicurezza e delle forze dell'ordine può contare l'evento. Vedi [Lavorare con altre organizzazioni](chapter:partners)." },
+        { "type": "steps", "title": "La sequenza della valutazione iniziale", "items": [
+          { "title": "Sicurezza della situazione", "text": "Ci si può avvicinare senza pericolo?" },
+          { "title": "Bisogno immediato di cure mediche", "text": "Risposta agli stimoli, polso, vie aeree, respiro, lesioni." },
+          { "title": "Bisogno immediato di cure psichiatriche", "text": "Suicidio, autolesionismo, emergenza psichiatrica." },
+          { "title": "Complicazioni esterne", "text": "Aggressione, violenza domestica o sessuale." },
+          { "title": "Il posto giusto per l'assistenza", "text": "Gli amici, un angolo tranquillo, lo spazio di cura." },
+          { "title": "Monitoraggio continuo", "text": "Almeno una volta all'ora." }
+        ] }
+      ]
+    },
+    {
+      "id": "safety",
+      "title": "Sicurezza della situazione",
+      "blocks": [
+        { "type": "p", "text": "Per prima cosa, valuta il luogo. Puoi avvicinarti senza mettere in pericolo te o la persona? Controlla se ci sono strutture che cedono, fuoco, traffico, cavi elettrici scoperti, acqua che scorre o altri pericoli. Se ce ne sono, chiedi subito aiuto agli organizzatori o ai responsabili designati. Vai avanti solo quando è sicuro." },
+        { "type": "callout", "tone": "danger", "title": "Violenza o armi",
+          "text": "Davanti a qualsiasi minaccia di violenza, soprattutto se c'è di mezzo un'arma, sei responsabile prima di tutto della **tua sicurezza**. Un operatore ferito mentre aiuta una persona violenta è un secondo problema. Quali che siano le tue intenzioni, non aggravare la situazione." },
+        { "type": "p", "text": "Una volta al sicuro, aiuta a eliminare la minaccia per gli altri partecipanti, di solito chiedendo subito l'intervento della sicurezza, del personale medico o delle forze dell'ordine. Valuta con attenzione se coinvolgere altri partecipanti, soprattutto se quell'aiuto tarda ad arrivare. Ogni servizio di cura deve prepararsi al caso di una persona mentalmente instabile che può diventare violenta." }
+      ]
+    },
+    {
+      "id": "medical",
+      "title": "Bisogno immediato di cure mediche",
+      "blocks": [
+        { "type": "list", "title": "Valuta", "items": [
+          "Risponde agli stimoli?",
+          "C'è polso?",
+          "Le vie aeree sono libere?",
+          "Respira?",
+          "Ha segni di lesioni, come sanguinamenti, fratture o ustioni?"
+        ] },
+        { "type": "callout", "tone": "danger", "title": "Chiama subito il personale medico",
+          "text": "Un \"no\" a una qualsiasi delle prime quattro domande è una crisi: **chiedi subito assistenza medica**. Se sei formato per farlo, applica l'ABC del primo soccorso o, meglio, il CAB (compressioni toraciche, controllo delle vie aeree, respiro), compresa la rianimazione cardiopolmonare (RCP) se indicata. Qualsiasi segno di lesione: chiedi subito assistenza medica. Vedi [Emergenza](tool:sos)." },
+        { "type": "p", "text": "Da qui in poi, la risposta dipende dai servizi presenti all'evento." }
+      ]
+    },
+    {
+      "id": "psychiatric",
+      "title": "Bisogno immediato di cure psichiatriche",
+      "blocks": [
+        { "type": "list", "title": "Chiediti", "items": [
+          "Sembra a rischio di suicidio?",
+          "Rischia di farsi del male, di proposito o per sbaglio?",
+          "Potrebbe essere un'emergenza psichiatrica o un problema di salute mentale importante?"
+        ] },
+        { "type": "callout", "tone": "danger", "title": "Servono cure psichiatriche",
+          "text": "Se è disponibile personale qualificato e abilitato, **chiedi subito il suo aiuto**. Se non c'è, valuta con attenzione la tua capacità di affrontare la situazione e le risorse che hai." },
+        { "type": "terms", "items": [
+          { "term": "Autolesionismo in corso", "text": "Colpirsi con oggetti duri, tagliarsi o altre forme di automutilazione. La strada da seguire è contenere la persona in sicurezza, ma è difficile riuscirci. Il trasporto alla struttura sanitaria qualificata più vicina è indispensabile." },
+          { "term": "Antipsicotici sospesi", "text": "Smettere di colpo gli antipsicotici prescritti può rendere una persona molto instabile e aggressiva, e di solito chi assiste non sa perché. Non è raro nei festival lunghi. Con le sostanze può diventare una crisi pericolosa per sé o per altri. Prevedi di doverla contenere e portare alla struttura sanitaria più vicina." }
+        ] },
+        { "type": "callout", "tone": "warn", "title": "Contenere qualcuno è rischioso",
+          "text": "Gli operatori possono farsi male. I mezzi di contenzione possono essere illegali là dove si tiene l'evento, se non li applica un professionista abilitato. Le forze dell'ordine possono considerare la contenzione fisica un reato di aggressione e percosse. Applicati male, questi mezzi possono ridurre la circolazione o il respiro e causare **danni gravi o la morte**. Ogni squadra dovrebbe stabilire, come meglio può, come comportarsi." }
+      ]
+    },
+    {
+      "id": "complications",
+      "title": "Complicazioni esterne",
+      "blocks": [
+        { "type": "list", "title": "Fai attenzione a possibili", "items": [
+          "Aggressioni fisiche.",
+          "Violenze domestiche legate allo stato della persona.",
+          "Violenze sessuali."
+        ] },
+        { "type": "callout", "tone": "danger", "title": "Chiedi subito assistenza",
+          "text": "Se sospetti una di queste situazioni, chiedi subito aiuto: possono servire una squadra di crisi, il servizio medico dell'evento, la sicurezza, le forze dell'ordine o altri responsabili designati." },
+        { "type": "p", "text": "Chiediti in particolare se chi ha portato la persona, per esempio un amico o un partner, possa avere avuto un ruolo poco chiaro. Se la persona mostra paura o rabbia verso qualcuno che era lì poco prima, cerca di capire perché, da lei o da chi l'accompagna." }
+      ]
+    },
+    {
+      "id": "setting",
+      "title": "Dove assistere",
+      "blocks": [
+        { "type": "p", "text": "Lo spazio di cura ha letti, spazio e operatori limitati. Prima di portarci una persona dopo la valutazione iniziale, pensa a un altro posto accogliente, dove gli operatori possano venire ad aiutare se serve." },
+        { "type": "steps", "title": "Le opzioni, in ordine", "items": [
+          { "title": "Con i suoi", "text": "Se è sicuro e opportuno: un posto familiare e comodo, dove gli amici sono disposti, pronti e in grado di aiutare, così l'assistenza può tornare a loro. Non se non possono aiutare in modo affidabile o hanno alle spalle conflitti con la persona." },
+          { "title": "Un angolo tranquillo lì vicino", "text": "Altrimenti, se la persona riesce a stare in piedi o a camminare: una conversazione da seduti in un posto vicino, tranquillo e abbastanza aperto." },
+          { "title": "Lo spazio di cura", "text": "Se nessuna delle due funziona. Avvisa prima ogni volta che puoi: trovare lo spazio pieno può aumentare il malessere della persona, anche se non riesce a parlare." }
+        ] },
+        { "type": "callout", "tone": "note", "title": "Se rifiuta",
+          "text": "Chi sembra aver bisogno di aiuto può rifiutarsi di andare nello spazio di cura. Di norma, costringerlo non è giustificato. Succede spesso: mettilo in conto." },
+        { "type": "p", "text": "Quando ci sono più operatori disponibili, scegli chi affiancare alla persona in base ai temi che per un operatore sono un punto sensibile, alla natura del problema, alla sostanza che sembra in gioco e alle questioni di genere, soprattutto se possono esserci di mezzo violenza domestica o aggressioni." }
+      ]
+    },
+    {
+      "id": "ongoing",
+      "title": "Valutazioni continue",
+      "blocks": [
+        { "type": "callout", "tone": "tip", "title": "Rivaluta ogni ora",
+          "text": "Le circostanze cambiano, soprattutto nelle permanenze più lunghe. Ogni tanto verifica che cosa è cambiato dall'ultima valutazione. Come minimo, di solito la squadra dovrebbe rivalutare ogni situazione una volta all'ora per tutto il tempo in cui presta aiuto, e scrivere quello che osserva." }
+      ]
+    },
+    {
+      "id": "assistance",
+      "title": "Situazioni in cui serve aiuto",
+      "blocks": [
+        { "type": "callout", "tone": "danger", "title": "Emergenza medica",
+          "text": "Se in qualsiasi momento pensi che un ospite abbia un'emergenza medica, **avvisa subito il servizio medico dell'evento**. Resta calmo, tieni l'ospite al sicuro e continua a controllare il respiro e gli altri segni vitali finché non subentra il personale medico. Un operatore resta con l'ospite. Dai al personale medico tutte le informazioni utili, con l'aiuto degli appunti sull'ospite." },
+        { "type": "list", "title": "Cosa dire al personale medico", "items": [
+          "Dove si trova.",
+          "Età approssimativa.",
+          "Genere.",
+          "Problema principale, per esempio lacerazioni, una gamba rotta, dolore al petto, convulsioni o una forte emorragia.",
+          "Che cosa è successo, per esempio una caduta o un malore.",
+          "Cosciente, sì o no. Se sì, è vigile?",
+          "Respira, sì o no. Se sì, con difficoltà?",
+          "**Non il nome.** Se puoi, scoprilo, ma nelle situazioni mediche non trasmettere nomi via radio."
+        ] },
+        { "type": "callout", "tone": "warn", "title": "Malattia mentale",
+          "text": "Lo spazio di cura non può trattare in modo efficace un'emergenza psichiatrica nascosta dietro difficoltà psichedeliche o spirituali. Se un ospite sembra in una grave sofferenza mentale o emotiva, che va oltre l'assistenza che puoi dare, o sembra avere un episodio psicotico, riprendi il protocollo di valutazione iniziale e organizza l'aiuto adatto, compreso un eventuale trasferimento in ospedale." },
+        { "type": "p", "text": "Può emergere subito, oppure dopo diverse ore o più senza miglioramenti. Alcune esperienze con le sostanze possono durare trentasei ore o più. Per protocollo, chiedi agli ospiti che arrivano qual è la loro situazione, quali farmaci prendono, prescritti o abituali, e che cosa hanno preso all'evento. Vedi [Ruoli di supporto](chapter:roles)." },
+        { "type": "callout", "tone": "danger", "title": "Comportamento violento",
+          "text": "Se un ospite è violento verso sé o altri, mettiti a distanza di sicurezza, con gli altri ospiti e la squadra. **Non intervenire.** Contatta subito la sicurezza dell'evento o le forze dell'ordine, e il personale medico se serve. Fatti aiutare a calmarlo da amici o parenti presenti. La tua calma e fermezza smorzano la tensione meglio di tutto. Mai chiedere o pretendere che qualcuno della squadra si metta in pericolo." },
+        { "type": "p", "text": "È il personale medico a decidere se serve una valutazione della salute mentale, e i passi successivi spettano a un professionista sanitario abilitato. Alcuni eventi hanno un protocollo di sedazione approvato. Molti approcci alla terapia psichedelica sconsigliano la sedazione, ma la decisione spetta interamente al personale medico." }
+      ]
+    }
+  ]
+}

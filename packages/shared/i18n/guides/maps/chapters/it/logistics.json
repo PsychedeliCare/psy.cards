@@ -1,0 +1,371 @@
+{
+  "title": "Logistica",
+  "short": "Logistica",
+  "summary": "Che cosa un servizio di cura deve procurare, trasportare, montare e smontare, con le liste di materiale per sito, squadra, ospiti, primo soccorso, comunicazione e cibo.",
+  "lead": "La logistica è la gestione delle risorse materiali: forniture, strutture, attrezzature e persone. Acquisti, trasporto, stoccaggio, manutenzione e smaltimento richiedono tempo, quindi comincia presto. Le liste valgono per tutto, da un piccolo campeggio a un festival di decine di migliaia di persone. Adattale e trasformale nelle liste di controllo del tuo progetto.",
+  "authors": ["Alicia Danforth", "Annie Oak", "Kaya", "Natacha Ribeiro", "Svea Nielsen"],
+  "takeaways": [
+    "Comincia presto. Generatori, trasporti, permessi e volontari vanno tutti organizzati per tempo.",
+    "Prima di tutto l'acqua: sempre tanta acqua fresca e pulita per ospiti e operatori.",
+    "Al minimo dubbio di un bisogno medico, l'ospite va valutato subito da un professionista abilitato.",
+    "Non contare solo sulla rete mobile, e dai per scontato che le comunicazioni radio siano ascoltate."
+  ],
+  "sections": [
+    {
+      "id": "structures",
+      "title": "Strutture e area",
+      "blocks": [
+        { "type": "p", "text": "La maggior parte dei servizi usa strutture temporanee rigide: una cupola, una tenda, una yurta, un tepee, una tettoia, un camper o un furgone. Si può usare anche un edificio esistente o, se il tempo è stabile, stare all'aperto. Strutture secondarie aggiungono privacy, spazio per il materiale, un'area per la squadra o un ingresso coperto. Decidi presto che cosa deve offrire il sito, per esempio un accesso stradale per i mezzi di soccorso, la quiete o la vicinanza al cuore dell'evento, servizi medici e sicurezza a poca distanza ([Lo spazio di cura](chapter:care-space))." },
+        { "type": "checklist", "id": "site-footprint", "title": "L'area del sito", "items": [
+          "Dimensioni dell'area concordate con gli organizzatori",
+          "Bandierine, nastro o tondini di ferro per delimitarla",
+          "Attrezzi per sgomberare, livellare o scavare il terreno",
+          "Posto per lo spazio di cura ed eventualmente un campeggio della squadra",
+          "Parcheggio per i veicoli del servizio",
+          "Bagni chimici riservati",
+          "Ingresso con una zona d'attesa per amici e familiari",
+          "Postazione di coordinamento per il responsabile del servizio",
+          "Postazioni distaccate, per esempio una presenza in una zona molto frequentata"
+        ] }
+      ]
+    },
+    {
+      "id": "power-and-people",
+      "title": "Elettricità, clima e persone",
+      "blocks": [
+        { "type": "p", "text": "Preparati al giorno e alla notte, al caldo, al freddo, al vento e alla pioggia. Uno spazio poco illuminato, o che non si può riscaldare o rinfrescare, può diventare in fretta pericoloso o inutilizzabile. Chiedi agli organizzatori che cosa è disponibile, come l'elettricità, e che cosa è vietato, come i combustibili liquidi." },
+        { "type": "checklist", "id": "care-space-infrastructure", "title": "Spazio di cura: elettricità, luce, clima e terreno", "items": [
+          "Generatori, prenotati settimane prima se a noleggio, con cavi antifurto",
+          "Prolunghe, adattatori e prese",
+          "Pala stretta per interrare i cavi, se consentito",
+          "Illuminazione: di base, faretti, decorativa",
+          "Stufe",
+          "Ventilatori, nebulizzatori d'acqua o altri sistemi di raffrescamento",
+          "Serbatoi d'acqua e pompe",
+          "Carburante e taniche",
+          "Zanzariere",
+          "Contenitori per i rifiuti",
+          "Drenaggio dell'acqua e smaltimento delle acque grigie",
+          "Coperture per il terreno, teloni, rivestimenti per il pavimento",
+          "Strutture in più per fare ombra",
+          "Picchetti o tondini contro il vento, con le estremità dei tondini coperte",
+          "Fil di ferro, corde o cinghie a cricchetto per il vento forte"
+        ] },
+        { "type": "p", "text": "Le persone sono la risorsa più importante. Trova persone affidabili che si impegnino a fare la spesa, caricare, guidare, montare, cucinare e pulire, prima e dopo l'evento. Lo smontaggio e le pulizie sono in genere i compiti per cui è più difficile trovare gente." },
+        { "type": "checklist", "id": "leader-bin", "title": "La cassa del responsabile del servizio", "items": [
+          "Fogli con i contatti di tutti i volontari, degli organizzatori e dei responsabili degli altri reparti",
+          "Programma e mappa dell'evento",
+          "Contatti d'emergenza all'evento e fuori",
+          "Mappa per raggiungere la struttura medica d'emergenza esterna più vicina",
+          "Nastro adesivo: trasparente, e americano o gaffer",
+          "Penne, matite e pennarelli a punta larga per i cartelli",
+          "Forbici, spillatrice e punti, puntine",
+          "Attrezzi di base e un metro",
+          "Fogli bianchi e blocchi a righe",
+          "Cassette con lucchetto e chiavi di scorta",
+          "Fazzoletti",
+          "Guanti da lavoro e guanti in lattice",
+          "Caricabatterie di scorta per i telefoni"
+        ] }
+      ]
+    },
+    {
+      "id": "care-givers",
+      "title": "Il materiale per gli operatori",
+      "blocks": [
+        { "type": "p", "text": "Gli ospiti sentono l'atmosfera intorno a loro: fai in modo che gli operatori abbiano mangiato, siano riposati e a loro agio. Decidi che cosa fornisce il servizio e che cosa portano loro." },
+        { "type": "checklist", "id": "care-giver-safety", "title": "Operatori: sicurezza", "items": [
+          "Estintori e coperta antifiamma",
+          "Numeri di telefono e contatti d'emergenza",
+          "Cassetta e manuale di primo soccorso",
+          "Guanti in lattice o in gomma sintetica (alcune persone sono allergiche al lattice)",
+          "Mappa per raggiungere i servizi medici",
+          "Durante la formazione, mostra agli operatori dove si trova tutto questo"
+        ] },
+        { "type": "checklist", "id": "care-giver-identification", "title": "Operatori: riconoscibilità", "items": [
+          "Magliette, fasce da braccio o cappelli",
+          "Badge, spille o pass plastificati, con cordini o clip",
+          "Stencil, pennarelli o colori per tessuto per i loghi",
+          "Segni di riconoscimento concordati con gli organizzatori con largo anticipo"
+        ] },
+        { "type": "checklist", "id": "care-giver-self-care", "title": "Operatori: cura di sé", "items": [
+          "Bottiglie d'acqua in più",
+          "Farmaci personali, abbastanza per un turno prolungato",
+          "Spuntini",
+          "Crema solare o idratante",
+          "Burrocacao",
+          "Repellente per insetti"
+        ] },
+        { "type": "checklist", "id": "care-giver-hygiene", "title": "Operatori: igiene", "items": [
+          "Gel igienizzante per le mani",
+          "Guanti, per aiutare qualcuno fuori dallo spazio di cura",
+          "Salviette umidificate",
+          "Fazzoletti",
+          "Mentine, spray per l'alito o gomme da masticare"
+        ] },
+        { "type": "checklist", "id": "care-giver-practical", "title": "Operatori: oggetti pratici", "items": [
+          "Torcia e batterie di ricambio",
+          "Blocco per appunti, penne e matite",
+          "Mappe",
+          "Fischietto, per chiedere aiuto all'aperto",
+          "Un cambio di vestiti",
+          "Orologio"
+        ] },
+        { "type": "checklist", "id": "housekeeping-supplies", "title": "Spazio di cura: gestione quotidiana", "items": [
+          "Bollitore",
+          "Stufette e ventilatori",
+          "Scopa, paletta e prodotti per la pulizia",
+          "Tappeti, coperture morbide per il pavimento o il terreno",
+          "Spray disinfettante o deodorante per ambienti",
+          "Frigorifero o un posto sicuro per conservare il cibo",
+          "Bidoni o sacchi per la spazzatura"
+        ] }
+      ]
+    },
+    {
+      "id": "guests",
+      "title": "Il materiale per gli ospiti",
+      "blocks": [
+        { "type": "p", "text": "Spesso agli ospiti serve poco più di qualche rassicurazione e un po' di comfort. Prima vengono i bisogni fisici di base." },
+        { "type": "checklist", "id": "guest-accommodation", "title": "Ospiti: dove riposare", "items": [
+          "Giacigli: brande o materassini",
+          "Cuscini, lenzuola e coperte",
+          "Sedute",
+          "Tessuti per creare zone riservate",
+          "Bagni chimici",
+          "Una piccola tenda per gli ospiti che hanno bisogno di più privacy",
+          "Sacchi a pelo in più"
+        ] },
+        { "type": "checklist", "id": "guest-food-drink", "title": "Ospiti: cibo e bevande", "items": [
+          "Acqua fresca, pulita e in abbondanza",
+          "Tè e bustine di sali minerali",
+          "Frutta, pane o cracker, cioccolato",
+          "Carne essiccata (jerky), per il radicamento",
+          "Opzioni vegetariane, vegane e senza glutine",
+          "Chiedi agli ospiti se hanno allergie alimentari prima che mangino",
+          "Regole e permessi per il cibo verificati con gli organizzatori"
+        ] },
+        { "type": "checklist", "id": "guest-hygiene", "title": "Ospiti: igiene", "items": [
+          "Fazzoletti e salviette umidificate",
+          "Secchi per il vomito",
+          "Traverse salvaletto o altro materiale assorbente monouso",
+          "Teli di plastica impermeabili, per l'incontinenza",
+          "Crema solare",
+          "Assorbenti e tamponi",
+          "Deodorante per ambienti",
+          "Burrocacao sigillati da regalare, mai riutilizzati"
+        ] },
+        { "type": "checklist", "id": "guest-comfort", "title": "Ospiti: comfort", "items": [
+          "Vestiti puliti e caldi, cappelli e guanti da regalare",
+          "Tappi per le orecchie",
+          "Peluche o altri oggetti che danno conforto",
+          "Una piccola cupola appartata o una zona riservata",
+          "Un bagno chimico solo per il servizio, chiuso a chiave",
+          "Materiale per disegnare e dipingere",
+          "Libri e riviste",
+          "Materiale informativo sulle sostanze, quando è opportuno",
+          "Sacchi a pelo di scorta per gli amici, per quando i posti non bastano o per sostituire quelli sporchi"
+        ] }
+      ]
+    },
+    {
+      "id": "transport",
+      "title": "Trasporti",
+      "blocks": [
+        { "type": "p", "text": "Pianifica come persone, strutture e materiale arrivano sul sito e ripartono, e metti a budget noleggio, carburante e parcheggio. Un veicolo riservato al servizio di cura è l'aiuto più grande. Anche le biciclette sono utili." },
+        { "type": "list", "items": [
+          "**Squadra.** Da quale ingresso? Parcheggio e pass? Una navetta fino allo spazio di cura? Come si riparte dopo l'evento?",
+          "**Materiale.** Un ingresso per le consegne, parcheggio per i mezzi grandi, una zona di carico e scarico.",
+          "**Ospiti.** A volte agli operatori viene chiesto di andare a prendere un ospite in un'altra parte del sito. Se non ci sono autisti qualificati e veicoli attrezzati, prevedi un piano di riserva, e chiedi se il personale medico o la sicurezza possono aiutare."
+        ] },
+        { "type": "callout", "tone": "warn", "title": "Quando non trasportare un ospite",
+          "text": "Insegna a ogni operatore in quali casi non è opportuno trasportare un ospite. Ci possono essere ragioni mediche, di sicurezza personale o assicurative." }
+      ]
+    },
+    {
+      "id": "safety-and-first-aid",
+      "title": "Sicurezza e primo soccorso",
+      "blocks": [
+        { "type": "p", "text": "Le leggi su chi può prestare cure mediche cambiano da paese a paese: chiedi ai professionisti sanitari della tua zona ([Aspetti legali](chapter:legal), [Ruoli di supporto](chapter:roles)). I responsabili, e idealmente i capisquadra, dovrebbero avere una formazione in primo soccorso, e gli operatori almeno qualche nozione sulla cura delle piccole ferite e su come proteggersi dalle malattie infettive." },
+        { "type": "callout", "tone": "danger", "title": "Al minimo dubbio di un bisogno medico",
+          "text": "Insegnalo a ogni operatore: se c'è anche solo un dubbio su un possibile bisogno medico, l'ospite deve essere valutato subito da un professionista sanitario abilitato." },
+        { "type": "checklist", "id": "medical-safety-plan", "title": "Piano di sicurezza", "items": [
+          "Verifica se l'evento ha servizi medici sul posto",
+          "Posizione legale ed etica, se si opera senza servizi medici",
+          "Contatto anticipato con i servizi medici dell'evento",
+          "Personale medico abilitato sul posto, ogni volta che è possibile",
+          "Kit di primo soccorso per tagli, abrasioni, scottature solari, mal di testa e dolori lievi",
+          "Servizio medico o ospedale esterno più vicino individuato",
+          "Numero d'emergenza sanitaria esposto in un posto ben visibile",
+          "Mappa stampata del percorso fino ai servizi medici più vicini",
+          "Un veicolo sul posto per i trasporti d'emergenza, se possibile",
+          "Procedura e formazione per quando, al primo triage, il caso si rivela grave o mette in pericolo la vita",
+          "L'abbandono di una persona assistita, un problema legale frequente, discusso con la squadra",
+          "Un piano di riserva per le urgenze, se ti manca il materiale medico elencato sotto"
+        ] }
+      ]
+    },
+    {
+      "id": "medical-supplies",
+      "title": "Materiale medico",
+      "blocks": [
+        { "type": "checklist", "id": "first-aid-wounds", "title": "Primo soccorso: piccole ferite", "items": [
+          "Bendaggi: cerotti, bende elastiche, garza in rotolo",
+          "Garze sterili",
+          "Soluzione fisiologica sterile, per pulire le ferite e sciacquare gli occhi",
+          "Sapone antibatterico",
+          "Salviette, spray o soluzione antisettica",
+          "Cerotto ipoallergenico in rotolo"
+        ] },
+        { "type": "checklist", "id": "protective-equipment", "title": "Primo soccorso: dispositivi di protezione", "items": [
+          "Guanti sterili monouso",
+          "Occhiali protettivi, nel caso un ospite sputi",
+          "Maschera tascabile o schermo facciale per la rianimazione",
+          "Gel igienizzante per le mani",
+          "Tromba ad aria compressa, come segnale molto forte"
+        ] },
+        { "type": "checklist", "id": "medical-instruments", "title": "Strumenti, solo per personale formato o abilitato", "items": [
+          "Forbici da trauma o forbici",
+          "Pinzette",
+          "Rasoio chirurgico o bisturi",
+          "Kit di sutura o suturatrice chirurgica sterile",
+          "Alcol al 70%, per disinfettare l'attrezzatura o la pelle integra",
+          "Siringhe per irrigazione",
+          "Torcia o penna luminosa",
+          "Buste di ghiaccio istantaneo",
+          "Termometro",
+          "Bastoncini cotonati",
+          "Misuratore di pressione",
+          "Stetoscopio",
+          "Kit per misurare la glicemia"
+        ] },
+        { "type": "callout", "tone": "note", "title": "Farmaci di base",
+          "text": "Di solito gli ospiti possono prenderli da soli, oppure può offrirli un operatore senza formazione medica. In alcuni paesi dovrebbero essere a disposizione solo degli ospiti che scelgono di usarli." },
+        { "type": "checklist", "id": "basic-medications", "title": "Farmaci di base senza ricetta", "items": [
+          "Zucchero",
+          "Aspirina",
+          "Paracetamolo, ibuprofene o antidolorifici simili",
+          "Antidiarroici, come la loperamide",
+          "Sali per la reidratazione orale o soluzione di elettroliti",
+          "Antiacidi e altri rimedi per il mal di stomaco",
+          "Decongestionante nasale",
+          "Pomata, spray, crema o salviette antisettiche o antibiotiche",
+          "Pomata per le ustioni o gel di aloe vera",
+          "Prodotti contro il prurito",
+          "Detergenti e trattamenti per edera velenosa, quercia velenosa e sommacco",
+          "Crema antimicotica",
+          "Vaselina"
+        ] },
+        { "type": "callout", "tone": "warn", "title": "Farmaci avanzati",
+          "text": "Il manuale elenca anche farmaci avanzati, tra cui un autoiniettore di adrenalina, antidolorifici forti, benzodiazepine, salbutamolo e insulina. In molti paesi solo un medico abilitato può prescriverli e dispensarli. L'elenco è pensato solo per i servizi che hanno questo personale, e deve essere compilato e rivisto da un professionista sanitario abilitato." }
+      ]
+    },
+    {
+      "id": "communication",
+      "title": "Comunicazione",
+      "blocks": [
+        { "type": "p", "text": "Devi poter raggiungere gli altri in modo affidabile. Su un sito grande, concorda dei nomi per le varie zone. Non contare solo sulla rete mobile: la copertura varia e può crollare con la folla. Le radio che coprono tutto il sito sono il piano di riserva." },
+        { "type": "checklist", "id": "wireless-equipment", "title": "Comunicazione senza fili", "items": [
+          "Copertura mobile verificata sul posto con largo anticipo",
+          "Telefoni cellulari",
+          "Radio ricetrasmittenti",
+          "Auricolari, cuffie, custodie e accessori per le radio",
+          "Batterie e caricabatterie",
+          "Squadra formata sul protocollo radio e sul controllo delle batterie"
+        ] },
+        { "type": "callout", "tone": "warn", "title": "Dai per scontato che qualcuno ascolti",
+          "text": "Dai per scontato che le comunicazioni elettroniche, soprattutto via radio, siano ascoltate. In alcuni paesi è fortemente sconsigliato nominare via radio l'uso di sostanze illegali: decidi la tua linea in base alla legge locale. Il responsabile del servizio stabilisce le regole sulla riservatezza degli ospiti e sulla trasmissione di informazioni delicate." },
+        { "type": "checklist", "id": "team-communication", "title": "Comunicazione nella squadra", "items": [
+          "Lavagna bianca e pennarelli nello spazio di cura",
+          "Orari dei turni e fogli per iscriversi",
+          "Bacheca all'ingresso",
+          "Penne e matite",
+          "Sedute per una zona di debriefing",
+          "Mappe e materiali di formazione in più",
+          "Registri, fogli, raccoglitori e fermagli per la raccolta dei dati",
+          "Tempo tra un turno e l'altro per il passaggio di consegne"
+        ] },
+        { "type": "list", "title": "Oltre la squadra", "items": [
+          "**Altre squadre dell'evento.** Un piano di comunicazione con personale medico, sicurezza, forze dell'ordine e organizzatori può essere utile o obbligatorio. Se puoi, presenta il servizio a una riunione dello staff dell'evento.",
+          "**Il pubblico.** Un cartello colorato all'ingresso, volantini dove la gente si raduna, e una menzione nelle informazioni degli organizzatori ([Lavorare con altre organizzazioni](chapter:partners))."
+        ] }
+      ]
+    },
+    {
+      "id": "food-water-weather",
+      "title": "Cibo, acqua e meteo",
+      "blocks": [
+        { "type": "p", "text": "L'acqua è la cosa più importante da avere. Se sul sito non c'è acqua corrente, stima con cura i consumi: troppo poca è un problema evidente, molta più del necessario costa ai volontari tempo per caricarla, trasportarla e stoccarla." },
+        { "type": "checklist", "id": "food-water-supplies", "title": "Cibo e acqua", "items": [
+          "Acqua potabile",
+          "Alimenti deperibili, per eventi brevi o se c'è un frigorifero",
+          "Alimenti a lunga conservazione",
+          "Frigoriferi, congelatori, borse frigo o ghiacciaie",
+          "Ghiaccio, macchina del ghiaccio o ghiaccio secco",
+          "Contenitori per conservare",
+          "Materiale per preparare il cibo",
+          "Piatti, bicchieri e posate",
+          "Bacinelle per i piatti, sapone biodegradabile, scolapiatti, strofinacci",
+          "Raccolta e smaltimento dei rifiuti",
+          "Coperture contro animali e insetti",
+          "Tovaglia o tavolo per servire"
+        ] },
+        { "type": "list", "items": [
+          "**Spuntini.** Tienine per operatori e ospiti. Un po' di cibo che conforta può calmare un ospite agitato.",
+          "**Pasti.** La maggior parte dei servizi non dà pasti completi agli ospiti. Assicurati che gli operatori mangino bene e abbiano le pause per i pasti.",
+          "**Bevande.** Tè e caffè sono apprezzati, ma troppa [caffeina](substance:caffeine) può disidratare."
+        ] },
+        { "type": "list", "title": "Meteo", "items": [
+          "**Pioggia e freddo.** Rendi impermeabile il riparo e tieni sempre all'asciutto tutto ciò che è elettrico. Tieni della paglia per il fango, e vestiti puliti, raccolti in donazione, da regalare: chi è in crisi a volte perde i suoi.",
+          "**Caldo e sole.** Tieni una crema per le scottature leggere, e per i casi gravi rivolgiti al personale medico. Spiega a ogni operatore i segni per cui un colpo di calore o un problema simile richiede un intervento medico.",
+          "**Vento.** Fissa tutto: tondini e cinghie a cricchetto a ogni angolo, o bidoni pieni d'acqua su roccia o asfalto. I tondini scoperti possono causare ferite gravi, soprattutto di notte. Copri le estremità e segnalale con luci LED."
+        ] }
+      ]
+    },
+    {
+      "id": "set-up-privacy-noise",
+      "title": "Montaggio, smontaggio, privacy e rumore",
+      "blocks": [
+        { "type": "checklist", "id": "set-up-break-down", "title": "Montaggio e smontaggio", "items": [
+          "Attrezzi per togliere sterpaglie e scavare",
+          "Materiale e trasporto per portare via i detriti",
+          "Teloni",
+          "Metri a nastro, di cui uno lungo",
+          "Mezzi da cantiere: gru, pale caricatrici",
+          "Attrezzi per il montaggio: chiavi, cacciaviti, martelli, seghe",
+          "Guanti da lavoro",
+          "Corda, spago, fascette, filo, lenza da pesca",
+          "Nastro adesivo: gaffer, americano, isolante, riflettente",
+          "Clip, moschettoni, elastici con ganci",
+          "Tondini, picchetti, cinghie a cricchetto",
+          "Scopa, prodotti per la pulizia, sacchi della spazzatura resistenti",
+          "Scale, ponteggi, luci da lavoro",
+          "Cavi elettrici di grossa sezione, sdoppiatori, ciabatte, quadri di distribuzione",
+          "Tende come riparo temporaneo",
+          "Pali per sostegni, cartelli e decorazioni",
+          "Contenitori, sacchi, armadietti e materiale da imballaggio",
+          "Balle di fieno",
+          "Box doccia, tende o docce da campeggio",
+          "Kit per le acque grigie: vasche di evaporazione, teli da piscina, ventilatori, pompe",
+          "Inventari e raccoglitori",
+          "Materiale per il compostaggio, se fai compost"
+        ] },
+        { "type": "checklist", "id": "privacy-supplies", "title": "Spazio di cura: privacy", "items": [
+          "Ingresso al riparo dagli sguardi dei curiosi",
+          "Tessuti, arazzi, coperte o lenzuola per i divisori",
+          "Corde, paletti, pali o tubi per sostenerli",
+          "Mascherine per gli occhi e occhiali da sole",
+          "Sedute fuori dall'ingresso per gli amici in attesa",
+          "Piccole tende o uno spazio separato per chi vuole stare da solo"
+        ] },
+        { "type": "list", "title": "Ridurre il rumore", "items": [
+          "Chiedi presto le mappe dei palchi e delle altre installazioni, per scegliere il punto più tranquillo.",
+          "Metti musica ambient a basso volume e appendi cartelli che chiedono silenzio.",
+          "Fai un elenco di altre zone chill-out e di posti tranquilli nei dintorni per gli ospiti.",
+          "Usa il campo della squadra come barriera contro il rumore, se gli operatori riescono comunque a dormire.",
+          "Metti i generatori lontano, dietro balle di fieno o un'altra barriera antirumore."
+        ] }
+      ]
+    }
+  ]
+}

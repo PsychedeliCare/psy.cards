@@ -1,0 +1,123 @@
+{
+  "title": "Faire tourner le dispositif",
+  "short": "Faire tourner le dispositif",
+  "summary": "La vie sur le site : réunir l'équipe, accueillir les personnes et tenir leurs fiches, passer le relais, contacter les autres services, fermer le dispositif.",
+  "lead": "Ce chapitre passe en revue les tâches concrètes qui font que l'espace de réassurance fonctionne pour les personnes accueillies. Il suit le dispositif depuis l'arrivée de l'équipe sur le site, pendant l'événement, jusqu'à la fin du projet.",
+  "authors": ["Annie Oak"],
+  "takeaways": [
+    "Avant l'ouverture, tout le monde sait où et quand être là, et comment se passent l'accueil, la passation et le départ des personnes.",
+    "Une personne qui demande des soins médicaux, ou qui en a clairement besoin, les reçoit sans attendre.",
+    "Garde des notes écrites : pour l'équipe médicale d'abord, pour l'équipe suivante ensuite.",
+    "Passe le relais de vive voix et à l'heure, et fais un débriefing après chaque service."
+  ],
+  "sections": [
+    {
+      "id": "gathering",
+      "title": "Réunir l'équipe sur le site",
+      "blocks": [
+        { "type": "checklist", "id": "before-opening", "title": "Avant l'ouverture du dispositif", "items": [
+          "Plan d'accès au site et laissez-passer pour les personnes qui arrivent en avance monter l'espace",
+          "Parking et emplacement de camping pour les arrivées anticipées",
+          "Repas prévus ou coin cuisine pour les accompagnant·es",
+          "Une ou deux personnes désignées pour accueillir les accompagnant·es à leur arrivée",
+          "Matériel déballé, rangé et inventorié",
+          "Liste de ce qui manque, pour les achats de dernière minute",
+          "Planning des services diffusé à toute l'équipe",
+          "Horaires des responsables d'équipe confirmés avant l'événement et à l'arrivée",
+          "Liste générale des contacts, avec numéros de téléphone et emplacements de campement",
+          "Heure fixée pour la réunion quotidienne des responsables du dispositif et des responsables d'équipe",
+          "Procédures d'accueil, de passation et de départ des personnes revues avec tout le monde"
+        ] },
+        { "type": "p", "text": "Un dispositif peut vouloir que chaque service compte des femmes et des hommes, des personnes plus âgées et plus jeunes, et quelqu'un pour chaque langue parlée sur l'événement. Affiche toute mise à jour du planning à un endroit central." }
+      ]
+    },
+    {
+      "id": "receiving",
+      "title": "Accueillir les personnes",
+      "blocks": [
+        { "type": "steps", "title": "Quand une personne arrive", "items": [
+          { "title": "Accueille avec chaleur", "text": "Le ou la responsable d'équipe, ou un·e accompagnant·e, accueille la personne et lui demande son nom. Si une seule personne tient l'accueil, elle peut confier chaque arrivée à l'accompagnant·e qui lui conviendra le mieux." },
+          { "title": "Installe la personne", "text": "Conduis-la, avec ses ami·es s'il y en a, vers le coin réservé aux arrivées, et propose de l'eau, une tisane ou une autre boisson si c'est adapté. Si elle a du mal à rester assise, elle peut s'allonger, avec une couverture si elle a froid." },
+          { "title": "Demande ce qui l'amène", "text": "Laisse-lui le temps d'expliquer pourquoi elle est là et ce qu'elle cherche : certaines personnes veulent parler, d'autres seulement se reposer et se réhydrater. Laisse aussi à ses ami·es le temps d'expliquer pourquoi ils l'ont amenée." }
+        ] },
+        { "type": "p", "text": "Tout le monde n'est pas en état de parler. Certaines personnes, souvent amenées par l'équipe médicale ou la sécurité, sont en pleine crise et n'ont besoin que d'un endroit où s'allonger et d'un minimum de soins physiques. Les responsables d'équipe doivent savoir à tout moment qui est là, dans quel état, et qui s'en occupe." },
+        { "type": "callout", "tone": "danger", "title": "Soins médicaux",
+          "text": "Si une personne demande des soins médicaux, ou en a clairement besoin, emmène-la sans attendre au poste médical le plus proche ou fais vite appeler quelqu'un de l'équipe médicale. Si possible, offre un peu d'intimité aux personnes qui reçoivent des soins dans l'espace, par exemple avec des rideaux." },
+        { "type": "callout", "tone": "warn", "title": "Personnes agitées",
+          "text": "Rarement, une personne est très agitée à cause de ce qu'elle a pris, d'un trouble psychique sous-jacent, ou des deux. Elle peut prendre la sécurité pour la police et se sentir détenue. Les responsables d'équipe doivent réagir vite et, au besoin, mobiliser des accompagnant·es ou la sécurité pour maîtriser une personne physiquement agressive. Dans les cas extrêmes, on consulte un médecin au sujet d'un médicament. Voir [Rôles de soutien](chapter:roles)." }
+      ]
+    },
+    {
+      "id": "documenting",
+      "title": "Garder une trace écrite",
+      "blocks": [
+        { "type": "list", "title": "Pourquoi garder des notes écrites", "items": [
+          "**Les soins médicaux.** C'est la raison la plus importante. Ce qu'une personne a pris, et les maladies qu'elle a eues, peuvent être décisifs pour la soigner vite et bien.",
+          "**La continuité de l'accompagnement.** Le mieux est une passation de vive voix, si possible avec la personne. Les notes écrites la complètent, surtout quand la personne dort au moment du changement d'équipe.",
+          "**La recherche.** Des données qui montrent que le dispositif marche aident à obtenir des soutiens et des financements. Voir [Risques et amélioration](chapter:risk) et [Suivi et recherche](chapter:research)."
+        ] },
+        { "type": "list", "title": "Ce que contient une fiche d'accueil", "items": [
+          "Nom ou surnom, date et heure d'arrivée.",
+          "Langue maternelle, dans les événements internationaux.",
+          "Qui est venu avec la personne, avec un numéro de contact, et les noms et numéros des ami·es qu'on lui connaît.",
+          "Où la personne campe ou loge, et si possible avec qui.",
+          "Substances et quantités prises, si on les connaît.",
+          "Ce que la personne a vécu avant d'arriver, en bref.",
+          "Qui l'a accompagnée en premier, et qui d'autre dans l'équipe s'est occupé d'elle.",
+          "Ses passages précédents, et ses demandes de soins médicaux ou d'aide de professionnel·les de santé mentale.",
+          "Ce qui change pendant son séjour : agitation, maux de ventre, sommeil, demandes de nourriture, messages pour ses ami·es.",
+          "Son départ, et son état d'esprit à ce moment-là."
+        ] },
+        { "type": "callout", "tone": "warn", "title": "Confidentialité",
+          "text": "Recueille les informations sans mettre la personne mal à l'aise, et range les fiches en lieu sûr. Elles restent confidentielles, sauf raison impérieuse de les partager, par exemple pour informer l'équipe médicale qui soigne la personne. Le ou la responsable du dispositif décide si et quand les transmettre à d'autres qui les demandent. Les lois sur la vie privée varient selon les pays. Voir [Questions juridiques](chapter:legal)." },
+        { "type": "p", "text": "Les responsables peuvent relire régulièrement les fiches pour repérer des tendances dans les demandes, les substances prises et les heures d'affluence, et partager avec l'équipe ce qu'il est utile d'en retenir." }
+      ]
+    },
+    {
+      "id": "handover",
+      "title": "La passation entre équipes",
+      "blocks": [
+        { "type": "p", "text": "Certains dispositifs n'ouvrent qu'à certaines heures. D'autres tournent jour et nuit, avec quatre services de six heures. À chaque changement, l'équipe qui part doit mettre au courant celle qui arrive." },
+        { "type": "steps", "title": "Le changement d'équipe", "items": [
+          { "title": "Arrive en avance", "text": "Porte une montre et sois là au moins quelques minutes avant ton service. Les retards ne sont pas acceptables." },
+          { "title": "Fais le point sur chaque personne", "text": "Les deux équipes s'assoient ensemble. Le ou la responsable d'équipe mène le point et demande à chaque accompagnant·e ses observations directes sur les personnes suivies." },
+          { "title": "Transmets les fiches", "text": "Parcours la fiche d'accueil de chaque personne, que l'équipe qui arrive continue de tenir à jour. Signale les ami·es ou la famille encore sur place, et leurs besoins." },
+          { "title": "Fais les présentations", "text": "Chaque fois que c'est possible, l'accompagnant·e qui a été le plus proche d'une personne lui présente celle ou celui qui prend le relais." },
+          { "title": "Choisis bien qui accompagne qui", "text": "Le ou la responsable d'équipe confie chaque personne à l'accompagnant·e de la nouvelle équipe qui pourra le mieux l'aider, regarde comment ça se passe et ajuste." },
+          { "title": "Débriefe", "text": "L'équipe qui part a l'occasion de débriefer ensemble. Les responsables d'équipe vérifient si quelqu'un a besoin de parler d'une personne accueillie ou a des suggestions." }
+        ] },
+        { "type": "callout", "tone": "note", "title": "Si le courant ne passe pas avec la relève",
+          "text": "Remplace l'accompagnant·e par quelqu'un d'autre. C'est rare, et ça n'a rien de personnel : juste une incompatibilité, amplifiée par la crise que la personne traverse." },
+        { "type": "p", "text": "Certains dispositifs mettent les accompagnant·es en binôme pour tout l'événement, même si des bénévoles qui communiquent bien n'en ont pas forcément besoin. Les responsables d'équipe peuvent aussi former un groupe consultatif pour les questions qui se posent pendant et après l'événement. Voir [Bien-être de l'équipe](chapter:welfare)." }
+      ]
+    },
+    {
+      "id": "other-services",
+      "title": "Contacter les autres services",
+      "blocks": [
+        { "type": "list", "items": [
+          "**Anticipe.** Avant l'ouverture, prévois comment travailler avec l'équipe médicale, la sécurité et l'organisation. Voir [Travailler avec d'autres organisations](chapter:partners).",
+          "**Médical et sécurité.** Chaque accompagnant·e sait exactement où est le poste médical le plus proche, comment le joindre, comment fonctionne la sécurité et comment la contacter. Si l'équipe médicale veut des infos sur une personne, note l'essentiel par écrit.",
+          "**Orientation.** Si une personne demande à voir l'équipe médicale, un·e professionnel·le de santé mentale ou les forces de l'ordre, trouve la bonne personne et fais les présentations, si possible dans un endroit discret hors de l'espace de réassurance.",
+          "**Suivi.** Si une personne souhaite être suivie après l'événement, suggère-lui de demander une orientation aux thérapeutes professionnel·les sur place."
+        ] },
+        { "type": "callout", "tone": "warn", "title": "Si les forces de l'ordre arrivent",
+          "text": "Dis-leur clairement que c'est un lieu sûr pour des personnes qui se reposent dans un état vulnérable. Propose que toute intervention des forces de l'ordre se fasse ailleurs, hors de l'espace de réassurance. Si elles insistent pour entrer, tiens bon autant que tu peux et demande-leur de parler d'abord à l'organisation du festival." }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Fermer le dispositif",
+      "blocks": [
+        { "type": "list", "items": [
+          "**Pas assez de monde.** Si un service ne peut pas être assuré, mets à l'entrée un panneau disant que le dispositif est fermé temporairement et quand il rouvre. Normal pour certains dispositifs, inacceptable pour ceux qui ont promis une présence jour et nuit.",
+          "**Annonce la fin.** Dans les derniers jours, si possible, dis au public quand le dispositif fermera.",
+          "**Météo extrême.** Envisage de rester ouvert pour abriter les personnes surprises par une tempête.",
+          "**Ménage.** Désigne des accompagnant·es pour aider au ménage chaque jour, et attends de chaque équipe qu'elle range au fur et à mesure.",
+          "**Démontage.** Bien à l'avance, recrute une équipe pour tout remballer. Voir [Logistique](chapter:logistics).",
+          "**Après.** Organise sur place une fête de clôture pour les accompagnant·es et les bénévoles avant que tout le monde reparte. Recueille ensuite les retours de l'équipe, de préférence sur une fiche écrite."
+        ] }
+      ]
+    }
+  ]
+}

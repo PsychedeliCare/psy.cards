@@ -70,6 +70,9 @@ const sourcesLabel = {
     <section class="footer-block credits" aria-label="Site credits">
       <p class="credit-links">
         <a href={localePath(locale, "/tools")}>{t(locale, ui, "landing.navTools")}</a>
+        <span aria-hidden="true">/</span>
+        <a href={localePath(locale, "/guides")}>{t(locale, ui, "landing.navGuides")}</a>
+        <span aria-hidden="true">/</span>
         <a href="https://psy.cards/sources" hreflang="en">{sourcesLabel}</a>
       </p>
       <p class="credit-links">

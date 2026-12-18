@@ -1,0 +1,123 @@
+{
+  "title": "Das Betreuungsangebot betreiben",
+  "short": "Das Angebot betreiben",
+  "summary": "Der Alltag vor Ort: das Team versammeln, Gäste empfangen, Aufzeichnungen führen, Schichten übergeben, andere Dienste einbeziehen, das Angebot schließen.",
+  "lead": "Dieses Kapitel behandelt die praktischen Aufgaben, ohne die der Betreuungsraum für die Gäste nicht funktioniert. Es folgt dem Angebot von der Ankunft des Teams auf dem Gelände über die Veranstaltung bis zum Abschluss des Projekts.",
+  "authors": ["Annie Oak"],
+  "takeaways": [
+    "Vor der Eröffnung wissen alle, wann sie wo sein müssen und wie Gäste empfangen, übergeben und verabschiedet werden.",
+    "Ein Gast, der medizinische Hilfe verlangt oder sie eindeutig braucht, bekommt sie umgehend.",
+    "Führe schriftliche Aufzeichnungen: zuerst für die Sanität, dann für die nächste Schicht.",
+    "Übergib persönlich und pünktlich. Nach jeder Schicht gibt es eine Nachbesprechung."
+  ],
+  "sections": [
+    {
+      "id": "gathering",
+      "title": "Das Team vor Ort versammeln",
+      "blocks": [
+        { "type": "checklist", "id": "before-opening", "title": "Bevor das Angebot öffnet", "items": [
+          "Anfahrtsbeschreibung und Einlasspässe für alle, die früher kommen, um den Raum aufzubauen",
+          "Parkplätze und Platz zum Campen für alle, die früher anreisen",
+          "Verpflegungsplan oder Platz zum Kochen für die Betreuenden",
+          "Ein oder zwei Personen bestimmt, die ankommende Betreuende begrüßen",
+          "Material ausgepackt, geordnet und in einer Liste erfasst",
+          "Liste mit fehlendem Material für Einkäufe in letzter Minute",
+          "Schichtplan ans ganze Team verteilt",
+          "Einsatzzeiten der Teamleitungen vor der Veranstaltung und bei der Ankunft bestätigt",
+          "Zentrale Kontaktliste mit Telefonnummern und Standorten der Camps",
+          "Zeit für das tägliche Treffen von Leitung und Teamleitungen festgelegt",
+          "Abläufe für Empfang, Übergabe und Verabschiedung der Gäste mit allen durchgegangen"
+        ] },
+        { "type": "p", "text": "Ein Angebot kann darauf achten, dass in jeder Schicht Frauen und Männer, Ältere und Jüngere und die Sprachen der Veranstaltung vertreten sind. Häng jeden geänderten Plan an einem zentralen Ort aus." }
+      ]
+    },
+    {
+      "id": "receiving",
+      "title": "Gäste empfangen",
+      "blocks": [
+        { "type": "steps", "title": "Wenn ein Gast ankommt", "items": [
+          { "title": "Herzlich begrüßen", "text": "Die Teamleitung oder eine Betreuungsperson heißt den Gast willkommen und fragt nach seinem Namen. Gibt es eine feste Person für den Empfang, kann sie jedem Gast eine passende Betreuungsperson zuteilen." },
+          { "title": "Es dem Gast bequem machen", "text": "Führ den Gast und die Freunde, die ihn begleiten, in den Bereich für ankommende Gäste und biete Wasser, Kräutertee oder ein anderes Getränk an, wenn es passt. Wer nicht gut sitzen kann, darf sich hinlegen, mit einer Decke, falls ihm kalt ist." },
+          { "title": "Fragen, warum er gekommen ist", "text": "Gib dem Gast Zeit zu erklären, warum er da ist und was er sucht: Manche wollen reden, andere sich nur ausruhen und etwas trinken. Auch die Freunde bekommen Zeit zu sagen, warum sie ihn hergebracht haben." }
+        ] },
+        { "type": "p", "text": "Nicht jeder Gast kann reden. Manche, oft von Sanität oder Security gebracht, sind völlig aufgelöst und brauchen nur einen Platz zum Hinlegen und einfache körperliche Fürsorge. Die Teamleitungen müssen jederzeit wissen, wer da ist, was in groben Zügen los ist und wer sich um wen kümmert." },
+        { "type": "callout", "tone": "danger", "title": "Medizinische Hilfe",
+          "text": "Wenn ein Gast medizinische Hilfe verlangt oder sie eindeutig braucht, bring ihn umgehend zur nächsten Sanität oder lass schnell jemanden von der Sanität rufen. Gib Gästen, die im Raum medizinisch versorgt werden, wenn möglich etwas Privatsphäre, zum Beispiel mit Vorhängen." },
+        { "type": "callout", "tone": "warn", "title": "Stark aufgewühlte Gäste",
+          "text": "Selten ist ein Gast extrem aufgewühlt: wegen dem, was er genommen hat, wegen eines psychischen Problems, das dahintersteckt, oder wegen beidem. Er hält die Security vielleicht für die Polizei und fühlt sich festgehalten. Die Teamleitung muss schnell reagieren und wenn nötig Betreuende oder die Security dazuholen, um einen körperlich aggressiven Gast festzuhalten. Im Extremfall entscheidet eine Ärztin oder ein Arzt über Medikamente. Siehe [Unterstützende Rollen](chapter:roles)." }
+      ]
+    },
+    {
+      "id": "documenting",
+      "title": "Aufzeichnungen zu den Gästen",
+      "blocks": [
+        { "type": "list", "title": "Warum Aufzeichnungen führen", "items": [
+          "**Medizinische Versorgung.** Der wichtigste Grund. Was ein Gast genommen hat und welche Krankheiten er hatte, kann für eine schnelle und wirksame Behandlung entscheidend sein.",
+          "**Durchgehende Betreuung.** Am besten ist eine persönliche Übergabe, wenn möglich zusammen mit dem Gast. Schriftliche Aufzeichnungen sichern sie ab, vor allem wenn der Gast beim Schichtwechsel schläft.",
+          "**Forschung.** Daten, die zeigen, dass das Angebot wirkt, helfen dabei, Unterstützung und Geld zu bekommen. Siehe [Risiko & Verbesserung](chapter:risk) und [Monitoring & Forschung](chapter:research)."
+        ] },
+        { "type": "list", "title": "Was ins Aufnahmeformular gehört", "items": [
+          "Name oder Spitzname, Datum und Uhrzeit der Ankunft.",
+          "Muttersprache, bei internationalen Veranstaltungen.",
+          "Wer mit dem Gast gekommen ist, mit Telefonnummer, dazu Namen und Nummern bekannter Freunde.",
+          "Wo und wenn möglich mit wem der Gast campt oder untergebracht ist.",
+          "Substanzen und Mengen, soweit bekannt.",
+          "Kurz, was der Gast vor der Ankunft erlebt hat.",
+          "Die zuerst zugeteilte Betreuungsperson und alle anderen, die mit dem Gast gearbeitet haben.",
+          "Frühere Besuche und Bitten um medizinische, psychiatrische oder psychologische Hilfe.",
+          "Veränderungen während des Aufenthalts: Unruhe, Magenbeschwerden, Schlaf, Wunsch nach Essen, Nachrichten für Freunde.",
+          "Wann der Gast gegangen ist und in welcher Verfassung."
+        ] },
+        { "type": "callout", "tone": "warn", "title": "Vertraulichkeit",
+          "text": "Sammle Angaben so, dass sich der Gast dabei nicht unwohl fühlt, und bewahre die Formulare sicher auf. Die Angaben bleiben vertraulich, außer es gibt einen zwingenden Grund, sie weiterzugeben, etwa an die Sanität, die den Gast behandelt. Die Leitung des Angebots entscheidet, ob und wann andere, die danach fragen, etwas erfahren. Datenschutzgesetze sind von Land zu Land verschieden. Siehe [Rechtliche Fragen](chapter:legal)." },
+        { "type": "p", "text": "Die Leitung kann die Formulare regelmäßig durchsehen: Was wird gewünscht, welche Substanzen wurden genommen, zu welchen Tageszeiten ist am meisten los? Was dabei nützlich ist, gibt sie ans Team weiter." }
+      ]
+    },
+    {
+      "id": "handover",
+      "title": "Schichtübergabe",
+      "blocks": [
+        { "type": "p", "text": "Manche Angebote sind nur zu bestimmten Zeiten offen. Andere laufen rund um die Uhr, in vier Schichten zu sechs Stunden. Bei jedem Wechsel müssen die Betreuenden, die gehen, diejenigen informieren, die kommen." },
+        { "type": "steps", "title": "Der Schichtwechsel", "items": [
+          { "title": "Früh da sein", "text": "Trag eine Uhr und sei mindestens ein paar Minuten vor deiner Schicht da. Zu spät kommen geht nicht." },
+          { "title": "Jeden Gast durchgehen", "text": "Beide Schichten setzen sich zusammen. Die Teamleitung leitet die Besprechung und bittet alle Betreuenden, aus erster Hand von ihren Gästen zu berichten." },
+          { "title": "Die Formulare weitergeben", "text": "Geh das Aufnahmeformular jedes Gastes durch. Die neue Schicht führt es weiter. Erwähne Freunde oder Angehörige, die noch da sind, und was sie brauchen." },
+          { "title": "Persönlich vorstellen", "text": "Wenn es irgendwie geht, stellt die Person, die am engsten mit einem Gast gearbeitet hat, ihm ihre Nachfolge vor." },
+          { "title": "Sorgfältig zuteilen", "text": "Die Teamleitung teilt jedem Gast die neue Betreuungsperson zu, die ihm am besten helfen kann, beobachtet, wie es läuft, und ändert die Zuteilung, wenn nötig." },
+          { "title": "Nachbesprechen", "text": "Wer geht, bekommt Gelegenheit zu einer gemeinsamen Nachbesprechung. Die Teamleitungen fragen nach, ob jemand über einen Gast reden muss oder Vorschläge hat." }
+        ] },
+        { "type": "callout", "tone": "note", "title": "Ein Gast fühlt sich mit der neuen Betreuungsperson unwohl",
+          "text": "Tausch die Betreuungsperson aus. Das kommt selten vor und ist nichts Persönliches: Es passt einfach nicht, und die Krise, in der der Gast steckt, verstärkt das." },
+        { "type": "p", "text": "Manche Leitungen teilen die Betreuenden für die ganze Veranstaltung in Zweierteams ein, als Buddys füreinander. Freiwillige, die sich gut austauschen, brauchen das vielleicht nicht. Die Teamleitungen können auch eine Beratungsgruppe bilden, für Fragen während und nach der Veranstaltung. Siehe [Das Wohl des Teams](chapter:welfare)." }
+      ]
+    },
+    {
+      "id": "other-services",
+      "title": "Kontakt zu anderen Diensten",
+      "blocks": [
+        { "type": "list", "items": [
+          "**Vorausplanen.** Leg vor der Eröffnung fest, wie ihr mit Sanität, Security und Veranstalter zusammenarbeitet. Siehe [Zusammenarbeit mit anderen Organisationen](chapter:partners).",
+          "**Sanität und Security.** Alle Betreuenden wissen genau, wo die nächste Sanität ist und wie man sie erreicht, und wie die Security arbeitet und erreichbar ist. Will die Sanität Auskunft über einen Gast, stell die wichtigsten Angaben schriftlich zusammen.",
+          "**Weitervermitteln.** Fragt ein Gast nach der Sanität, nach psychiatrischen oder psychologischen Fachleuten oder nach der Polizei, such die richtige Person und stell sie vor, wenn möglich an einem ungestörten Ort außerhalb des Betreuungsraums.",
+          "**Nachsorge.** Will ein Gast nach der Veranstaltung weiter Hilfe, schlag vor, die Beratungsfachleute vor Ort nach einer Anlaufstelle zu fragen."
+        ] },
+        { "type": "callout", "tone": "warn", "title": "Wenn die Polizei kommt",
+          "text": "Sag ihr klar, dass das ein geschützter Raum für Menschen ist, die sich in einem verletzlichen Zustand ausruhen. Schlag vor, polizeiliche Maßnahmen woanders durchzuführen, außerhalb des Betreuungsraums. Besteht sie darauf hereinzukommen, bleib so standhaft, wie du kannst, und bitte sie, zuerst mit dem Veranstalter zu reden." }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Das Angebot schließen",
+      "blocks": [
+        { "type": "list", "items": [
+          "**Zu wenig Leute.** Lässt sich eine Schicht nicht besetzen, häng ein Schild an die Tür: vorübergehend geschlossen, und wann wieder offen ist. Für manche Angebote ist das normal. Für solche, die Betrieb rund um die Uhr zugesagt haben, ist es nicht akzeptabel.",
+          "**Das Ende ankündigen.** Sag dem Publikum wenn möglich in den letzten Tagen, wann das Angebot schließt.",
+          "**Extremes Wetter.** Überleg, ob ihr als Unterstand offen bleibt für Leute, die in ein Unwetter geraten sind.",
+          "**Putzen.** Bestimme Betreuende, die täglich beim Putzen helfen, und erwarte von jeder Schicht, dass sie beim Arbeiten Ordnung hält.",
+          "**Abbau.** Such weit im Voraus eine Crew, die zusammenpackt. Siehe [Logistik](chapter:logistics).",
+          "**Danach.** Mach vor Ort eine Abschlussparty für Betreuende und Freiwillige, bevor alle abreisen. Bitte das Team dann um Rückmeldungen, am besten mit einem schriftlichen Formular."
+        ] }
+      ]
+    }
+  ]
+}

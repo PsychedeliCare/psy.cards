@@ -1,0 +1,130 @@
+{
+  "title": "Planning and first steps for a new project",
+  "short": "Planning & first steps",
+  "summary": "From a first idea to a staffed care space: community support, budget, the event organisers, team size, recruiting, training materials and a work schedule.",
+  "lead": "Creating a care service is a time-intensive project for one person or a small core group. This chapter sets out the first steps, from checking that your community will back the service to scheduling the work.",
+  "authors": ["Annie Oak", "Svea Nielsen"],
+  "takeaways": [
+    "Before you approach an event, check that you can gather the volunteers, money and labour.",
+    "Give each organiser specific duties, and write a budget before asking for support.",
+    "Get every offer from the event in writing, including which materials you keep.",
+    "Whatever your staffing, agree with event medical services how to refer guests and summon an emergency response.",
+    "Schedule set-up, shifts and tear-down so that nobody burns out."
+  ],
+  "sections": [
+    {
+      "id": "community",
+      "title": "Check that the community supports it",
+      "blocks": [
+        { "type": "p", "text": "Recruiting volunteers, paying for materials and building the space is hard work. Before you offer a care service to an event, check that you can gather a community behind it, including patrons who can donate and people who can run fundraisers. It is easier where no comparable service exists." },
+        { "type": "list", "title": "For the core organisers", "items": [
+          "Assess your talents, time and resources honestly.",
+          "Give each organiser specific duties, such as main contact for the event organisers, the medical service or security.",
+          "Expect stress. Look after your own health and support, and resolve to stay friends however the project turns out."
+        ] }
+      ]
+    },
+    {
+      "id": "budget",
+      "title": "Create a budget",
+      "blocks": [
+        { "type": "p", "text": "Write the budget before you ask for support. List everything the service will need: [Logistics](chapter:logistics) and [The care space](chapter:care-space) have the lists." },
+        { "type": "checklist", "id": "planning-budget", "title": "Budget lines", "items": [
+          "Structure for the care space",
+          "Beds and bedding",
+          "Lighting, signs and a heater",
+          "Cushions, furniture and rugs",
+          "Water storage and other supplies",
+          "Transport of materials to the site",
+          "Meals and other support for care givers",
+          "Copies of the training materials",
+          "After-party to thank the team"
+        ] },
+        { "type": "list", "title": "Ways to raise the money", "items": [
+          "Ask the festival organisers, philanthropists or non-profit organisations, or run a crowdfunding campaign.",
+          "Hold fundraising parties, or charge a fee per participant if the care space is part of a large camp.",
+          "Have care givers collect clean bedding, snacks and other items."
+        ] },
+        { "type": "callout", "tone": "note", "title": "How much to raise",
+          "text": "For a large service at an event of over 20,000 people, the manual (2017) gives a very rough estimate of US $3,000 to $10,000 to raise. Budget reasonably, and plan for raising less than you need." }
+      ]
+    },
+    {
+      "id": "event-organisers",
+      "title": "Contact the event organisers",
+      "blocks": [
+        { "type": "steps", "items": [
+          { "title": "Send a written description", "text": "Once you have support and likely funding, describe the service in writing. Say if it is part of a larger camp or another project, such as a tea house." },
+          { "title": "Meet medical, mental health and security", "text": "Ask for contacts in those teams and send them the description. Learn their emergency procedures, reflect them in your training materials, and arrange to meet on site before the event. See [Working with other organisations](chapter:partners)." },
+          { "title": "Make the service findable", "text": "Get listed in the event's programme and give the publicist a clear description and the exact location. Flyers, social media, on-site radio and stage announcements help, as do signs and good lighting at night." }
+        ] },
+        { "type": "checklist", "id": "planning-organiser-agreement", "title": "Agree with the event organisers", "items": [
+          "Structures, materials or funding the event will provide, in writing",
+          "Materials you take away afterwards, and those the event keeps",
+          "Location away from loud music and near well-maintained toilets",
+          "Locked portable toilet for the care space only, a reasonable distance away",
+          "Free tickets for care givers, and the staff list the gate needs",
+          "Space for a care service camp, if you camp together"
+        ] }
+      ]
+    },
+    {
+      "id": "team-size",
+      "title": "Determine the team size",
+      "blocks": [
+        { "type": "p", "text": "Decide whether to staff the space around the clock or only at certain hours. For a 24-hour service, count the shifts to fill: for example four six-hour shifts a day. Ideally each shift includes one person with professional mental health training, such as a psychiatrist, counsellor or psychologist, and one with emergency medical training. See [Supporting roles](chapter:roles)." },
+        { "type": "table", "title": "Care givers per shift", "head": ["Event size", "Per shift"], "rows": [
+          ["Very large, about 60,000 people", "5 to 10"],
+          ["Medium to large, about 20,000", "4 to 8"],
+          ["Small, under 5,000", "3"]
+        ] },
+        { "type": "callout", "tone": "warn", "title": "Always have a medical plan",
+          "text": "If medical professionals cannot cover every shift, you must have a plan with event medical services to refer guests, request an evaluation or summon an emergency response. Work one out in any case. Brief care givers on transport to the local hospital." }
+      ]
+    },
+    {
+      "id": "recruit",
+      "title": "Recruit care givers",
+      "blocks": [
+        { "type": "p", "text": "Once the service is welcome at the event, ask for care givers through friends, medical professionals and like-minded organisations, and give them the written description. Name experienced care givers as team leads to run shifts and train others. See [Recruiting a team](chapter:recruiting)." },
+        { "type": "list", "items": [
+          "**Mailing list.** Add every new member and post updates and appeals.",
+          "**Name and logo.** They spread the word. T-shirts, stickers or patches thank care givers and attract new ones.",
+          "**Arrival.** Tell care givers where to stay and park and how to pass the gate, and give them an organiser's phone number.",
+          "**Time together.** Plan group activities outside the care space so the team gets to know each other."
+        ] }
+      ]
+    },
+    {
+      "id": "training-materials",
+      "title": "Collect training materials",
+      "blocks": [
+        { "type": "list", "items": [
+          "Keep training information concise and give it to care givers and support staff, online or on paper, following a training plan. See [Building and training a team](chapter:training).",
+          "Encourage first aid certification. A larger budget may pay for certified instructors on site.",
+          "Add current information on the drugs people may take at the event. The manual recommends the Erowid drug library."
+        ] }
+      ]
+    },
+    {
+      "id": "schedule",
+      "title": "Develop a work schedule",
+      "blocks": [
+        { "type": "checklist", "id": "planning-work-schedule", "title": "Tasks to schedule", "items": [
+          "Gather, pack and transport the supplies",
+          "Negotiate the site with the event producers",
+          "Secure gate access",
+          "Contact the event medical and security teams",
+          "Erect the care space structure",
+          "Coordinate camping logistics",
+          "Conduct the training",
+          "Manage the shifts and keep the care space tidy",
+          "Pack up, clean the site and return the gear to storage",
+          "Fundraising and the after-party"
+        ] },
+        { "type": "callout", "tone": "tip", "title": "Spread the load",
+          "text": "Recruit some people to arrive early and set up, and others to stay on and tear down. Manage the schedule to prevent burn-out, and encourage the team to eat well, rest and enjoy the event. See [Team welfare](chapter:welfare)." }
+      ]
+    }
+  ]
+}

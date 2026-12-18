@@ -1,0 +1,95 @@
+---
+/** One chapter of the manual, as the reader sheet shows it. */
+import { Icon } from "@twodft/astro-icon/components";
+import type { Locale } from "../../../i18n/locales";
+import { chapterAnchor, chapterLabel, fill, richHtml, type Chapter, type MapsCopy } from "../../../data/guides/maps";
+import MapsBlocks from "./MapsBlocks.astro";
+
+interface Props {
+  locale: Locale;
+  copy: MapsCopy;
+  chapter: Chapter;
+  previous?: Chapter;
+  next?: Chapter;
+}
+
+const { locale, copy, chapter, previous, next } = Astro.props;
+const c = copy.chapter;
+const list = new Intl.ListFormat(locale, { style: "long", type: "conjunction" });
+const hasLinks = chapter.sections.some((section) => section.blocks.some((block) => block.type === "links" && block.items.some((item) => item.url)));
+---
+
+<article
+  class:list={["mg-chapter", chapter.hue]}
+  id={chapter.id}
+  data-mg-chapter={chapter.id}
+  lang={chapter.translated ? undefined : "en"}
+  aria-labelledby={`${chapter.id}-title`}
+>
+  <header class="mg-chapter__head">
+    <p class="mg-chapter__kicker">
+      <span class="mg-chapter__icon"><Icon name={chapter.icon} aria-hidden="true" /></span>
+      <span>{chapterLabel(copy, chapter)}</span>
+      <span>{fill(c.minutes, { n: chapter.minutes })}</span>
+    </p>
+    <h2 id={`${chapter.id}-title`}>{chapter.title}</h2>
+    <p class="mg-chapter__lead" set:html={richHtml(locale, chapter.lead)} />
+    <p class="mg-chapter__meta">
+      {chapter.authors.length > 0 && <span>{fill(c.by, { authors: list.format(chapter.authors) })}</span>}
+      <span>{fill(c.pages, { from: chapter.pages[0], to: chapter.pages[1] })}</span>
+    </p>
+  </header>
+
+  <section class="mg-takeaways" aria-labelledby={`${chapter.id}-takeaways`}>
+    <h3 id={`${chapter.id}-takeaways`}>{c.takeaways}</h3>
+    <ul>
+      {chapter.takeaways.map((item) => <li set:html={richHtml(locale, item)} />)}
+    </ul>
+  </section>
+
+  <nav class="mg-toc" aria-label={c.contents}>
+    {
+      chapter.sections.map((section) => (
+        <a href={`#${chapterAnchor(chapter.id, section.id)}`} data-mg-open={chapterAnchor(chapter.id, section.id)}>
+          {section.title}
+        </a>
+      ))
+    }
+  </nav>
+
+  {
+    chapter.sections.map((section) => (
+      <section class="mg-section" id={chapterAnchor(chapter.id, section.id)} data-mg-section data-mg-title={section.title}>
+        <h3>{section.title}</h3>
+        <MapsBlocks locale={locale} copy={copy} chapter={chapter.id} blocks={section.blocks} />
+      </section>
+    ))
+  }
+
+  {hasLinks && <p class="mg-chapter__note">{c.external}</p>}
+
+  <footer class="mg-chapter__foot">
+    <button type="button" class="mg-readmark" data-mg-read={chapter.id} aria-pressed="false">
+      <Icon name="ph:check-circle-fill" aria-hidden="true" />
+      <span data-off={c.markRead} data-on={c.isRead}>{c.markRead}</span>
+    </button>
+    <nav class="mg-pager" aria-label={copy.chapters.title}>
+      {
+        previous && (
+          <a class="mg-pager__link" href={`#${previous.id}`} data-mg-open={previous.id}>
+            <Icon name="ph:arrow-left-bold" aria-hidden="true" />
+            <span><small>{c.previous}</small>{previous.short}</span>
+          </a>
+        )
+      }
+      {
+        next && (
+          <a class="mg-pager__link mg-pager__link--next" href={`#${next.id}`} data-mg-open={next.id}>
+            <span><small>{c.next}</small>{next.short}</span>
+            <Icon name="ph:arrow-right-bold" aria-hidden="true" />
+          </a>
+        )
+      }
+    </nav>
+  </footer>
+</article>

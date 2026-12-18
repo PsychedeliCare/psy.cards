@@ -1,0 +1,73 @@
+---
+/**
+ * /guides: the guides the site lists (data/guides/maps.ts `listedGuides`).
+ * The chemsex presentation at /guides/chemsex is unlisted on purpose.
+ */
+import "../../styles/tools.css";
+import "../../styles/guide-maps.css";
+import { Icon } from "@twodft/astro-icon/components";
+import Footer from "../../components/Footer.astro";
+import Layout from "../../components/Layout.astro";
+import { essentials, fill, getMapsCopy, getMapsTotals, listedGuides } from "../../data/guides/maps";
+import { localePath, type Locale } from "../../i18n/locales";
+import { toolT } from "../../i18n/tools";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props;
+const copy = getMapsCopy(locale);
+const tt = toolT(locale);
+const totals = getMapsTotals(locale);
+const facts = { chapters: totals.chapters, minutes: totals.minutes, checklists: totals.checklists, cases: totals.cases };
+---
+
+<Layout locale={locale} title={`${copy.hub.title} · psy.cards`} description={copy.hub.metaDescription} headerView="guides">
+  <main class="tl-page tl-page--wide mg-page" data-guides-hub>
+    <header class="tl-head tl-head--plain">
+      <h1>{copy.hub.title}</h1>
+      <p class="tl-lead">{copy.hub.lede}</p>
+    </header>
+
+    <ul class="mg-hub">
+      {
+        listedGuides.map((guide) => {
+          const text = copy.hub.guides[guide.id];
+          return (
+            <li class={guide.hue}>
+              <a class="mg-guide" href={localePath(locale, guide.path)} data-guide-link={guide.id}>
+                <span class="mg-guide__text">
+                  <span class="mg-guide__icon"><Icon name={guide.icon} aria-hidden="true" /></span>
+                  <span class="mg-kicker">{text.source}</span>
+                  <h2>{text.title}</h2>
+                  <p class="mg-guide__tagline">{text.tagline}</p>
+                  <ul class="mg-facts">
+                    {text.facts.map((fact) => <li>{fill(fact, facts)}</li>)}
+                  </ul>
+                  <span class="mg-guide__go">
+                    {copy.hub.open}
+                    <Icon name="ph:arrow-right-bold" aria-hidden="true" />
+                  </span>
+                </span>
+                <span class="mg-hero__fan" aria-hidden="true">
+                  {
+                    essentials.slice(0, 5).map((card, index) => (
+                      <span class={`mg-hero__card ${card.hue}`} style={`--i:${index}`}>
+                        <Icon name={card.icon} />
+                      </span>
+                    ))
+                  }
+                </span>
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+
+    <p class="tl-foot">{copy.hub.foot} {tt.text("shell.notAdvice")}</p>
+  </main>
+
+  <Footer locale={locale} variant="wide" />
+</Layout>

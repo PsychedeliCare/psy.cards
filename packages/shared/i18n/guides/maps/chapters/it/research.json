@@ -1,0 +1,151 @@
+{
+  "title": "Monitorare, valutare e fare ricerca",
+  "short": "Monitoraggio e ricerca",
+  "summary": "Che cosa annotare su ogni ospite, come chiedere il consenso e come valutare se un servizio di cura ha raggiunto i suoi obiettivi.",
+  "lead": "Il supporto psichedelico è stato documentato di rado in modo sistematico. Per gli autori, cambiare le cose è un dovere di chiunque faccia questo lavoro: monitora quello che fai, confrontalo con i tuoi obiettivi e condividi i risultati. I loro esempi vengono da KosmiCare al Boom Festival del 2010.",
+  "authors": ["Maria Carmo Carvalho", "Mariana Pinto de Sousa"],
+  "takeaways": [
+    "Tieni **una sola scheda per ospite**, dall'arrivo alla partenza, facile da leggere sul campo.",
+    "Chiedi di ogni sostanza. Gli ospiti spesso tralasciano alcol e cannabis.",
+    "Un consenso firmato in uno stato alterato di coscienza può non essere valido. Se un ospite rifiuta, distruggi i suoi dati personali.",
+    "Valuta in tre fasi: pianificazione del programma, processo e risultati.",
+    "La ricerca è facoltativa. Gli autori esortano ogni progetto a fare almeno un minimo di monitoraggio e di valutazione."
+  ],
+  "sections": [
+    {
+      "id": "why",
+      "title": "Tre motivi per tenere appunti scritti",
+      "blocks": [
+        { "type": "terms", "items": [
+          { "term": "Riscontro e monitoraggio", "text": "I dati di base su ogni ospite e sulla sua permanenza, per orientare il tuo intervento e il passaggio di consegne al turno successivo o al personale medico." },
+          { "term": "Valutazione", "text": "Fissare obiettivi e misurare se li hai raggiunti, soprattutto per i responsabili del servizio, gli organizzatori dell'evento e gli altri partner." },
+          { "term": "Ricerca", "text": "Lo studio scientifico, dove la legge lo consente, di ospiti che altrove è difficile includere in un campione. È impegnativa, e non è indispensabile per un buon servizio." }
+        ] },
+        { "type": "callout", "tone": "note", "title": "Prima controlla la legge",
+          "text": "Prima di annotare qualsiasi cosa, studia la legge del luogo in cui si svolge l'evento. Raccogliere dati personali può essere un problema quando ci sono di mezzo sostanze illegali. Vedi [Aspetti legali](chapter:legal). [Gestire il servizio](chapter:running) e [Gestione del rischio e miglioramento continuo](chapter:risk) trattano temi vicini." }
+      ]
+    },
+    {
+      "id": "guest-record",
+      "title": "Una scheda per ospite",
+      "blocks": [
+        { "type": "p", "text": "Apri una scheda per ogni ospite identificato e riusala se torna. Gli autori la preferiscono a una scheda per ogni visita, perché mostra come l'ospite ha reagito la volta precedente, anche se ai grandi eventi seguire tutti è difficile. Compila subito la parte sull'arrivo, quella sull'intervento durante l'assistenza, e quella sulla partenza quando l'ospite va via." },
+        { "type": "checklist", "id": "data-to-collect", "title": "Dati da raccogliere per ogni ospite", "items": [
+          "Nome o soprannome",
+          "Età, reale o stimata",
+          "Genere",
+          "Nazionalità e lingue parlate",
+          "Prima visita al servizio, o un ritorno",
+          "Quante volte ha partecipato a questo evento",
+          "Data e ora di arrivo",
+          "Operatori assegnati, in ordine",
+          "Chi ha accompagnato l'ospite, e se gli amici sono rimasti",
+          "Condizioni fisiche e psicologiche all'arrivo",
+          "Sintomi e loro gravità",
+          "Precedenti di salute fisica e mentale rilevanti",
+          "Ogni sostanza: prodotto, quantità, giorno, ora, contesto e via di assunzione",
+          "Tipo di situazione",
+          "Problemi psicologici durante la permanenza",
+          "Stati emotivi, in ordine",
+          "Strategie che hanno aiutato, e quelle che hanno aiutato meno",
+          "Cronologia di eventi e decisioni, e loro effetto",
+          "Data e ora di partenza, e ore di permanenza",
+          "Come l'ospite è andato via",
+          "Condizioni psicologiche e fisiche alla partenza"
+        ] }
+      ]
+    },
+    {
+      "id": "using-the-data",
+      "title": "A che cosa servono i dati",
+      "blocks": [
+        { "type": "table", "title": "Perché contano", "head": ["Voce", "Uso"], "rows": [
+          ["Nome e nazionalità", "Un nome crea un legame. La nazionalità ti dice in che lingua parlare, idealmente quella dell'ospite."],
+          ["Chi l'ha accompagnato", "Gli amici possono sapere che cosa è stato preso, quanto e quando, e conoscere eventuali precedenti medici o psichiatrici. Possono rassicurare l'ospite: resta in contatto con loro."],
+          ["Data e ora", "Quando servono più persone in turno. Al Boom 2010 i picchi sono stati subito dopo l'inizio, poco prima della fine, e dalle 15:00 alle 23:00."],
+          ["Partenza", "Al Boom 2010 il 52% degli ospiti è rimasto da una a cinque ore, gli altri almeno sei. Il 67% è andato via in autonomia, il che indica in gran parte un successo."]
+        ] },
+        { "type": "callout", "tone": "tip", "title": "Chiedi di alcol e cannabis",
+          "text": "Gli ospiti tendono a tacere quello che per loro è normale, soprattutto alcol e [cannabis](substance:cannabis). Gli stimolanti presi insieme all'alcol, che è un depressivo, possono influire sulla scelta del trattamento." },
+        { "type": "table", "title": "Le situazioni al Boom 2010, circa 120 ospiti", "head": ["Tipo di situazione", "Percentuale"], "rows": [
+          ["Esperienza difficile e intenzionale con una sostanza", "76%"],
+          ["Crisi psichica con uso di sostanze", "8,3%"],
+          ["Nessuna crisi: informazioni, primo soccorso", "7,4%"],
+          ["Crisi psichica (psichiatrica) senza uso di sostanze", "5%"],
+          ["Esperienza accidentale con una sostanza", "2,5%"],
+          ["Crisi personale non legata alle sostanze", "0,8%"]
+        ] },
+        { "type": "callout", "tone": "warn", "title": "Situazioni psichiatriche",
+          "text": "Con o senza sostanze, sono le più impegnative per un servizio. Questi ospiti in genere arrivano presto, restano più a lungo e hanno più spesso bisogno di farmaci su prescrizione. L'intervento fallisce più spesso, a volte con un trasferimento in strutture mediche o psichiatriche. Con valutazione e supervisione mediche e psichiatriche, per gli autori il servizio di cura resta il posto migliore per loro a un evento. Serve personale qualificato." }
+      ]
+    },
+    {
+      "id": "consent",
+      "title": "Consenso informato",
+      "blocks": [
+        { "type": "p", "text": "Chiedi un consenso firmato ogni volta che raccogli dati che identificano una persona. Il modulo di esempio degli autori promette riservatezza, spiega la ricerca, permette di accettare o rifiutare l'uso anonimo dei dati e chiede un indirizzo email per ricontattare l'ospite più avanti." },
+        { "type": "list", "items": [
+          "**Chi lo chiede.** Idealmente non l'operatore che segue l'ospite.",
+          "**Reazioni.** Gratitudine, voglia di andarsene senza leggere nulla, o un rifiuto, a volte con una forte diffidenza.",
+          "**Consenso verbale.** Prezioso anche questo, secondo l'esperienza degli autori. Annota che cosa è successo, così più avanti saprai perché il modulo non è firmato.",
+          "**Rifiuto.** Se un ospite rifiuta del tutto, gli autori consigliano di distruggere tutte le informazioni personali, compresi i nomi e i numeri di telefono degli amici, e di conservare solo una traccia generica, utile a contare l'attività svolta."
+        ] },
+        { "type": "callout", "tone": "warn", "title": "Il consenso in uno stato alterato",
+          "text": "Un modulo firmato da chi è in uno stato alterato o sotto l'effetto di sostanze può non essere considerato valido o legalmente vincolante. Vedi [Aspetti legali](chapter:legal)." }
+      ]
+    },
+    {
+      "id": "evaluation",
+      "title": "La valutazione in tre fasi",
+      "blocks": [
+        { "type": "p", "text": "La valutazione si chiede se gli obiettivi sono stati raggiunti e come si potrebbe migliorare il programma. La letteratura suggerisce di combinare metodi qualitativi e quantitativi. Non esiste un modo migliore in assoluto: costruiscila intorno agli obiettivi del tuo progetto." },
+        { "type": "steps", "items": [
+          { "title": "Pianificazione del programma", "text": "Prima dell'evento, definisci il problema, gli obiettivi, i metodi, il gruppo di destinatari e le risorse." },
+          { "title": "Valutazione del processo", "text": "Studia come l'intervento è stato realizzato davvero: che cosa ha funzionato, quali ostacoli sono emersi, come hanno reagito ospiti e squadra, dove la pratica si è allontanata dal piano." },
+          { "title": "Valutazione dei risultati", "text": "Stabilisci fino a che punto sono stati raggiunti gli obiettivi iniziali. Un parere citato: la sensazione degli ospiti di essere stati aiutati dice di più sul successo che non gli obiettivi misurati." }
+        ] },
+        { "type": "checklist", "id": "programme-planning", "title": "Compiti per la pianificazione del programma", "items": [
+          "Descrivi il problema: natura, portata e luogo",
+          "Fissa obiettivi chiari, e spiega come l'intervento dovrebbe raggiungerli",
+          "Decidi chi fa la valutazione: qualcuno esterno al lavoro di cura, o un membro della squadra con un ruolo in più",
+          "Scegli i metodi di intervento, e verifica le prove a loro sostegno",
+          "Descrivi il gruppo di destinatari e i numeri attesi",
+          "Assicurati una squadra formata, un piano dei turni, un budget e la logistica"
+        ] }
+      ]
+    },
+    {
+      "id": "instruments",
+      "title": "Gli strumenti usati dagli autori",
+      "blocks": [
+        { "type": "table", "head": ["Strumento", "Che cosa registra"], "rows": [
+          ["Liste di controllo per l'osservazione", "L'intervento ricevuto da ogni ospite, annotato dagli operatori insieme ad assistenti di ricerca."],
+          ["Questionario di soddisfazione degli ospiti", "Grado di accordo, su una scala a cinque punti: l'ospite è stato aiutato, lo spazio ha risposto ai suoi bisogni, il personale era preparato, premuroso e disponibile."],
+          ["Valutazione dell'esito da parte dell'operatore", "Se l'ospite è stato aiutato, su una scala a cinque punti, con commenti."],
+          ["Questionario di soddisfazione della squadra", "Quattordici affermazioni su formazione, condizioni di lavoro, accettazione da parte degli ospiti, efficacia, sostegno degli organizzatori e clima nella squadra, più un'analisi SWOT."],
+          ["Mental State Exam Checklist (esame dello stato mentale)", "74 voci in otto sottoscale, dall'aspetto e dall'eloquio al processo di pensiero, alle emozioni e alle funzioni fisiologiche. L'operatore che segue l'ospite le valuta all'arrivo e alla partenza."]
+        ] },
+        { "type": "callout", "tone": "note", "title": "Perché una nuova lista",
+          "text": "Un esame dello stato mentale è di solito un colloquio clinico, che con un ospite sotto l'effetto di sostanze può essere impossibile. Una lista compilata da un osservatore registra i segni presenti in un dato momento, non diagnosi. Essendo nuova, la sua affidabilità non è dimostrata. Gli autori ne stavano studiando la validità." },
+        { "type": "list", "title": "Quando discuti i risultati", "items": [
+          "Confronta piano, pratica e risultati, e spiega le differenze.",
+          "Chiediti che cos'altro potrebbe spiegare i risultati, compresi quelli negativi.",
+          "Proponi modifiche per il prossimo intervento e la prossima valutazione."
+        ] }
+      ]
+    },
+    {
+      "id": "research",
+      "title": "La ricerca, e un minimo per tutti",
+      "blocks": [
+        { "type": "p", "text": "La ricerca richiede una lunga formazione e viene dopo la gestione del servizio. Gli stessi dati possono comunque avviare uno studio, per esempio un follow-up su come gli ospiti vedono i benefici dell'assistenza ricevuta. La lista degli autori è diventata a sua volta un progetto di ricerca." },
+        { "type": "callout", "tone": "tip", "title": "Qualunque sia la dimensione del tuo progetto",
+          "text": "Fai sempre almeno un po' di monitoraggio e di valutazione, insistono gli autori. È probabile che i finanziatori ti chiedano questi dati, ed è così che la qualità del tuo lavoro migliora." },
+        { "type": "links", "title": "Fonti citate nell'appendice", "items": [
+          { "label": "Crisis Intervention in Recreational Settings: Data From Kosmicare/Boom Festival 2010, Process Evaluation", "url": "http://tinyurl.com/khdhllp", "note": "Carvalho e colleghi, 2011" },
+          { "label": "Guidelines for the Evaluation of Drug Prevention: A Manual for Programme-Planners and Evaluators", "url": "http://www.emcdda.europa.eu/attachements.cfm/att_78087_EN_manual1.pdf", "note": "Kröger, Winter e Shaw, EMCDDA, 1998" }
+        ] }
+      ]
+    }
+  ]
+}

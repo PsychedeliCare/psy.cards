@@ -1,0 +1,371 @@
+{
+  "title": "Logistique",
+  "short": "Logistique",
+  "summary": "Trouver, transporter, monter et démonter le matériel, avec des listes pour le site, l'équipe, les personnes accueillies, les premiers secours, la communication et les repas.",
+  "lead": "La logistique, c'est la gestion des ressources matérielles : fournitures, structures, équipement et personnes. Acheter, transporter, stocker, entretenir, se débarrasser du matériel : tout ça prend du temps, alors commence tôt. Les listes valent pour un petit campement comme pour un festival de plusieurs dizaines de milliers de personnes. Adapte-les en listes à cocher pour ton propre projet.",
+  "authors": ["Alicia Danforth", "Annie Oak", "Kaya", "Natacha Ribeiro", "Svea Nielsen"],
+  "takeaways": [
+    "Commence tôt. Groupes électrogènes, transport, autorisations et bénévoles : tout se prévoit longtemps à l'avance.",
+    "L'eau d'abord : de l'eau potable en abondance, en permanence, pour les personnes accueillies comme pour les accompagnant·es.",
+    "Au moindre doute sur un besoin médical, la personne est examinée sans attendre par du personnel médical habilité.",
+    "Ne compte pas uniquement sur le réseau mobile, et pars du principe que les échanges radio sont écoutés."
+  ],
+  "sections": [
+    {
+      "id": "structures",
+      "title": "Structures et emplacement",
+      "blocks": [
+        { "type": "p", "text": "La plupart des dispositifs utilisent des structures temporaires rigides : dôme, tente, yourte, tipi, barnum, camping-car ou fourgon. Un bâtiment existant ou, si la météo est fiable, le plein air font aussi l'affaire. Des structures secondaires apportent de l'intimité, du rangement, un coin pour l'équipe ou une entrée couverte. Décide tôt de ce que le site doit offrir, par exemple un accès pour les véhicules de secours, du calme ou au contraire la proximité de l'action, des services médicaux et de sécurité à côté ([L'espace de réassurance](chapter:care-space))." },
+        { "type": "checklist", "id": "site-footprint", "title": "Emplacement sur le site", "items": [
+          "Surface de l'emplacement convenue avec l'organisation",
+          "Fanions, rubalise ou fers à béton pour le délimiter",
+          "Outils pour dégager, niveler ou creuser le terrain",
+          "Place pour l'espace de réassurance, et peut-être un campement pour l'équipe",
+          "Parking pour les véhicules du dispositif",
+          "Toilettes mobiles réservées au dispositif",
+          "Entrée avec une zone d'attente pour les ami·es et la famille",
+          "QG du ou de la responsable du dispositif",
+          "Points avancés, par exemple une présence dans une zone très fréquentée"
+        ] }
+      ]
+    },
+    {
+      "id": "power-and-people",
+      "title": "Électricité, climat et équipe",
+      "blocks": [
+        { "type": "p", "text": "Prévois le jour et la nuit, la chaleur, le froid, le vent et la pluie. Un espace mal éclairé, impossible à chauffer ou à rafraîchir, peut vite devenir dangereux ou inutilisable. Demande à l'organisation ce qui est disponible, l'électricité par exemple, et ce qui est interdit, comme les combustibles liquides." },
+        { "type": "checklist", "id": "care-space-infrastructure", "title": "Espace de réassurance : électricité, éclairage, climat et sol", "items": [
+          "Groupes électrogènes, réservés des semaines à l'avance en cas de location, avec câbles antivol",
+          "Rallonges électriques, adaptateurs et prises",
+          "Pelle étroite pour enterrer les câbles, si c'est autorisé",
+          "Éclairage : de base, projecteurs, décoratif",
+          "Chauffages",
+          "Ventilateurs, brumisateurs ou autre climatisation",
+          "Citernes et pompes à eau",
+          "Carburant et jerricans",
+          "Moustiquaires",
+          "Conteneurs à déchets",
+          "Évacuation de l'eau et des eaux grises",
+          "Revêtement de sol, bâches, tapis de sol",
+          "Structures d'ombrage en plus",
+          "Piquets ou fers à béton contre le vent, avec un embout sur chaque fer",
+          "Fil de fer, corde ou sangles à cliquet pour les grands vents"
+        ] },
+        { "type": "p", "text": "Les personnes sont la ressource la plus précieuse. Obtiens l'engagement de gens fiables pour faire les courses, charger, conduire, monter, cuisiner et nettoyer, avant et après l'événement. C'est en général pour le démontage et le nettoyage qu'on trouve le moins de monde." },
+        { "type": "checklist", "id": "leader-bin", "title": "La caisse du ou de la responsable du dispositif", "items": [
+          "Fiches de contact de tous les bénévoles, de l'organisation et des autres responsables de pôle",
+          "Programme et plan de l'événement",
+          "Contacts d'urgence sur l'événement et à l'extérieur",
+          "Plan d'accès aux urgences médicales les plus proches hors du site",
+          "Ruban adhésif : transparent, et gaffer ou adhésif toilé",
+          "Stylos, crayons et gros feutres pour les panneaux",
+          "Ciseaux, agrafeuse et agrafes, punaises",
+          "Outils de base et mètre ruban",
+          "Papier blanc et blocs-notes lignés",
+          "Boîtes fermant à clé, avec des doubles des clés",
+          "Mouchoirs",
+          "Gants de chantier et gants en latex",
+          "Chargeurs de téléphone en plus"
+        ] }
+      ]
+    },
+    {
+      "id": "care-givers",
+      "title": "Matériel pour les accompagnant·es",
+      "blocks": [
+        { "type": "p", "text": "Les personnes accueillies sont sensibles à l'ambiance autour d'elles : veille à ce que les accompagnant·es mangent, se reposent et soient à l'aise. Décide de ce que le dispositif fournit et de ce que chacun·e apporte." },
+        { "type": "checklist", "id": "care-giver-safety", "title": "Accompagnant·es : sécurité", "items": [
+          "Extincteurs et couverture antifeu",
+          "Numéros et contacts d'urgence",
+          "Trousse et manuel de premiers secours",
+          "Gants en latex ou synthétiques (certaines personnes sont allergiques au latex)",
+          "Plan d'accès aux services médicaux",
+          "Emplacement de tout ce matériel montré à l'équipe pendant la formation"
+        ] },
+        { "type": "checklist", "id": "care-giver-identification", "title": "Accompagnant·es : signes distinctifs", "items": [
+          "T-shirts, brassards ou chapeaux",
+          "Badges, pin's ou cartes plastifiées, avec tours de cou ou pinces",
+          "Pochoirs, feutres ou peinture textile pour les logos",
+          "Signe distinctif convenu avec l'organisation bien à l'avance"
+        ] },
+        { "type": "checklist", "id": "care-giver-self-care", "title": "Accompagnant·es : prendre soin de soi", "items": [
+          "Gourdes en plus",
+          "Médicaments personnels, assez pour un service qui se prolonge",
+          "En-cas",
+          "Crème solaire ou lotion",
+          "Baume à lèvres",
+          "Répulsif anti-insectes"
+        ] },
+        { "type": "checklist", "id": "care-giver-hygiene", "title": "Accompagnant·es : hygiène", "items": [
+          "Gel hydroalcoolique",
+          "Gants, pour aider quelqu'un hors de l'espace de réassurance",
+          "Lingettes humides",
+          "Mouchoirs",
+          "Bonbons à la menthe, spray pour l'haleine ou chewing-gums"
+        ] },
+        { "type": "checklist", "id": "care-giver-practical", "title": "Accompagnant·es : côté pratique", "items": [
+          "Lampe de poche et piles de rechange",
+          "Bloc-notes, stylos et crayons",
+          "Plans",
+          "Sifflet, pour appeler à l'aide en extérieur",
+          "Vêtements de rechange",
+          "Montre"
+        ] },
+        { "type": "checklist", "id": "housekeeping-supplies", "title": "Espace de réassurance : entretien", "items": [
+          "Bouilloire",
+          "Chauffages d'appoint et ventilateurs",
+          "Balai, pelle et produits ménagers",
+          "Tapis, revêtement de sol doux",
+          "Spray désinfectant ou désodorisant",
+          "Réfrigérateur ou rangement sûr pour la nourriture",
+          "Poubelles ou sacs-poubelle"
+        ] }
+      ]
+    },
+    {
+      "id": "guests",
+      "title": "Matériel pour les personnes accueillies",
+      "blocks": [
+        { "type": "p", "text": "Les personnes accueillies ont souvent besoin de peu de chose : être rassurées, et un minimum de confort. Les besoins physiques de base passent en premier." },
+        { "type": "checklist", "id": "guest-accommodation", "title": "Personnes accueillies : installation", "items": [
+          "Couchage : lits de camp ou matelas",
+          "Oreillers, draps et couvertures",
+          "Sièges",
+          "Tissus pour faire des paravents",
+          "Toilettes mobiles",
+          "Petite tente pour les personnes qui ont besoin de plus d'intimité",
+          "Sacs de couchage en plus"
+        ] },
+        { "type": "checklist", "id": "guest-food-drink", "title": "Personnes accueillies : boire et manger", "items": [
+          "Eau potable, propre, en abondance",
+          "Thé et électrolytes en poudre à diluer",
+          "Fruits, pain ou crackers, chocolat",
+          "Viande séchée (jerky), pour l'ancrage",
+          "Options végétariennes, végétaliennes et sans gluten",
+          "Allergies alimentaires demandées avant de servir à manger",
+          "Règles et autorisations pour la nourriture vérifiées avec l'organisation"
+        ] },
+        { "type": "checklist", "id": "guest-hygiene", "title": "Personnes accueillies : hygiène", "items": [
+          "Mouchoirs et lingettes humides",
+          "Seaux pour vomir",
+          "Alèses jetables ou autres protections absorbantes",
+          "Bâches plastiques étanches, en cas d'incontinence",
+          "Crème solaire",
+          "Serviettes hygiéniques et tampons",
+          "Désodorisant",
+          "Sticks de baume à lèvres neufs à donner, jamais réutilisés"
+        ] },
+        { "type": "checklist", "id": "guest-comfort", "title": "Personnes accueillies : confort", "items": [
+          "Vêtements propres et chauds, bonnets et gants à donner",
+          "Bouchons d'oreilles",
+          "Peluches ou autres doudous",
+          "Petit dôme à l'écart ou coin à l'abri des regards",
+          "Toilettes mobiles réservées au dispositif, fermées à clé",
+          "Matériel pour dessiner et créer",
+          "Livres et magazines",
+          "Brochures d'information sur les substances, quand c'est adapté",
+          "Sacs de couchage en plus pour les ami·es, en cas d'afflux ou pour remplacer ceux qui sont souillés"
+        ] }
+      ]
+    },
+    {
+      "id": "transport",
+      "title": "Transport",
+      "blocks": [
+        { "type": "p", "text": "Prévois comment les personnes, les structures et le matériel arrivent sur le site et en repartent, et budgète la location, le carburant et le stationnement. Un véhicule réservé au dispositif est ce qui aide le plus. Les vélos aussi." },
+        { "type": "list", "items": [
+          "**Équipe.** Quelle entrée ? Parking et laissez-passer ? Une navette jusqu'à l'espace de réassurance ? Un moyen de repartir après l'événement ?",
+          "**Matériel.** Une entrée de livraison, du stationnement pour les gros véhicules, une zone de transit pour le chargement.",
+          "**Personnes accueillies.** On demande parfois aux accompagnant·es d'aller chercher une personne ailleurs sur le site. Sans personne qualifiée pour conduire ni véhicule équipé, prévois un plan B, et demande si l'équipe médicale ou la sécurité peuvent aider."
+        ] },
+        { "type": "callout", "tone": "warn", "title": "Quand ne pas transporter une personne",
+          "text": "Apprends à chaque accompagnant·e à reconnaître quand transporter une personne n'est pas approprié. Il peut y avoir des raisons médicales, de sécurité personnelle ou d'assurance." }
+      ]
+    },
+    {
+      "id": "safety-and-first-aid",
+      "title": "Sécurité et premiers secours",
+      "blocks": [
+        { "type": "p", "text": "Les lois sur qui peut donner des soins médicaux varient selon les pays : renseigne-toi auprès des professionnel·les de santé de ta région ([Questions juridiques](chapter:legal), [Rôles de soutien](chapter:roles)). Les responsables du dispositif, et idéalement les responsables d'équipe, devraient avoir une formation aux premiers secours, et les accompagnant·es au moins une initiation aux soins des petites plaies et à la protection contre les maladies infectieuses." },
+        { "type": "callout", "tone": "danger", "title": "Au moindre doute sur un besoin médical",
+          "text": "Apprends-le à chaque accompagnant·e : au moindre doute sur un éventuel besoin médical, la personne doit être examinée sans attendre par du personnel médical habilité." },
+        { "type": "checklist", "id": "medical-safety-plan", "title": "Plan de sécurité", "items": [
+          "Vérifier si l'événement a un service médical sur place",
+          "Position juridique et éthique définie, si le dispositif fonctionne sans",
+          "Contact pris tôt avec le service médical de l'événement",
+          "Personnel médical habilité sur place, chaque fois que possible",
+          "Trousse de premiers secours pour coupures, écorchures, coups de soleil, maux de tête et douleurs légères",
+          "Service médical ou hôpital le plus proche hors du site repéré",
+          "Numéro d'urgence médicale affiché bien en vue",
+          "Plan d'accès imprimé jusqu'aux services médicaux les plus proches",
+          "Véhicule sur place pour un transport d'urgence, si possible",
+          "Procédure et formation pour quand le premier tri révèle une situation grave ou une urgence vitale",
+          "Abandon de prise en charge (laisser une personne sans relais), un problème juridique fréquent, abordé en équipe",
+          "Plan B pour les besoins urgents s'il te manque le matériel médical ci-dessous"
+        ] }
+      ]
+    },
+    {
+      "id": "medical-supplies",
+      "title": "Matériel médical",
+      "blocks": [
+        { "type": "checklist", "id": "first-aid-wounds", "title": "Premiers secours : petites plaies", "items": [
+          "Pansements : adhésifs, bandes élastiques, bandes de gaze",
+          "Compresses stériles",
+          "Sérum physiologique stérile, pour nettoyer les plaies et rincer les yeux",
+          "Savon antibactérien",
+          "Antiseptique en lingettes, spray ou solution",
+          "Sparadrap hypoallergénique"
+        ] },
+        { "type": "checklist", "id": "protective-equipment", "title": "Premiers secours : équipement de protection", "items": [
+          "Gants stériles jetables",
+          "Lunettes de protection, au cas où une personne crache",
+          "Masque de poche ou écran facial pour le bouche-à-bouche",
+          "Gel hydroalcoolique",
+          "Corne de brume à air comprimé, comme signal très sonore"
+        ] },
+        { "type": "checklist", "id": "medical-instruments", "title": "Instruments, réservés au personnel formé ou habilité", "items": [
+          "Ciseaux de secours ou ciseaux classiques",
+          "Pince à épiler",
+          "Rasoir chirurgical ou scalpel",
+          "Kit de suture ou agrafeuse chirurgicale stérile",
+          "Alcool à 70 %, pour désinfecter le matériel ou la peau intacte",
+          "Seringues d'irrigation",
+          "Lampe de poche ou lampe stylo",
+          "Poches de froid instantané",
+          "Thermomètre",
+          "Cotons-tiges",
+          "Tensiomètre",
+          "Stéthoscope",
+          "Lecteur de glycémie"
+        ] },
+        { "type": "callout", "tone": "note", "title": "Médicaments de base",
+          "text": "Les personnes accueillies peuvent en général les prendre elles-mêmes, ou un·e accompagnant·e sans formation médicale peut les proposer. Dans certains pays, ils doivent seulement être mis à disposition, et c'est la personne qui choisit de les prendre." },
+        { "type": "checklist", "id": "basic-medications", "title": "Médicaments de base sans ordonnance", "items": [
+          "Sucre",
+          "Aspirine",
+          "Paracétamol, ibuprofène ou antidouleur équivalent",
+          "Antidiarrhéique, comme le lopéramide",
+          "Sels de réhydratation orale ou solution d'électrolytes",
+          "Antiacides et autres remèdes contre les maux d'estomac",
+          "Décongestionnant nasal",
+          "Antiseptique ou antibiotique en pommade, spray, crème ou lingettes",
+          "Pommade contre les brûlures ou gel d'aloe vera",
+          "Traitement contre les démangeaisons",
+          "Nettoyants et soins contre l'herbe à puce, le chêne et le sumac vénéneux",
+          "Crème antifongique",
+          "Vaseline"
+        ] },
+        { "type": "callout", "tone": "warn", "title": "Médicaments plus spécialisés",
+          "text": "Le manuel liste aussi des médicaments plus spécialisés, dont un stylo d'adrénaline auto-injectable, des antidouleurs puissants, des benzodiazépines, du salbutamol et de l'insuline. Dans beaucoup de pays, seul du personnel médical habilité peut les prescrire et les délivrer. Cette liste ne s'adresse qu'aux dispositifs qui ont ce personnel, et doit être établie et relue par du personnel médical habilité." }
+      ]
+    },
+    {
+      "id": "communication",
+      "title": "Communication",
+      "blocks": [
+        { "type": "p", "text": "Tu dois pouvoir joindre les autres de façon fiable. Sur un grand site, fixe des noms communs pour les différentes zones. Ne compte pas uniquement sur le réseau mobile : la couverture varie et peut s'effondrer avec la foule. Des talkies-walkies qui couvrent tout le site servent de solution de secours." },
+        { "type": "checklist", "id": "wireless-equipment", "title": "Communication sans fil", "items": [
+          "Couverture mobile vérifiée sur place bien avant l'événement",
+          "Téléphones portables",
+          "Talkies-walkies",
+          "Oreillettes, casques, étuis et accessoires radio",
+          "Piles, batteries et chargeurs",
+          "Équipe formée aux règles de communication radio et à la vérification des batteries"
+        ] },
+        { "type": "callout", "tone": "warn", "title": "Pars du principe qu'on t'écoute",
+          "text": "Pars du principe que les communications électroniques, la radio avant tout, sont surveillées. Dans certains pays, il est vivement déconseillé de parler sur les ondes d'usage de substances illégales : laisse le droit local guider tes règles. Le ou la responsable du dispositif fixe les règles de confidentialité concernant les personnes accueillies et la transmission des informations sensibles." },
+        { "type": "checklist", "id": "team-communication", "title": "Communication dans l'équipe", "items": [
+          "Tableau blanc et feutres dans l'espace de réassurance",
+          "Plannings des services et feuilles d'inscription",
+          "Panneau d'affichage à l'entrée",
+          "Stylos et crayons",
+          "Sièges pour un coin débriefing",
+          "Plans et supports de formation en plus",
+          "Registres, papier, classeurs et pinces pour la collecte de données",
+          "Du temps entre deux services pour la passation"
+        ] },
+        { "type": "list", "title": "Au-delà de l'équipe", "items": [
+          "**Autres équipes de l'événement.** Un plan de communication avec l'équipe médicale, la sécurité, les forces de l'ordre et l'organisation peut être souhaitable, voire obligatoire. Présente le dispositif lors d'une réunion du personnel de l'événement si tu peux.",
+          "**Le public.** Un panneau coloré à l'entrée, des flyers là où les gens se rassemblent, et une mention dans les supports d'information de l'organisation ([Travailler avec d'autres organisations](chapter:partners))."
+        ] }
+      ]
+    },
+    {
+      "id": "food-water-weather",
+      "title": "Nourriture, eau et météo",
+      "blocks": [
+        { "type": "p", "text": "L'eau, c'est ce qu'il faut avoir avant tout. S'il n'y a pas d'eau courante sur le site, estime bien la consommation : trop peu, c'est un problème évident, et beaucoup trop coûte du temps aux bénévoles pour le chargement, le transport et le stockage." },
+        { "type": "checklist", "id": "food-water-supplies", "title": "Nourriture et eau", "items": [
+          "Eau potable",
+          "Denrées périssables, pour les événements courts ou avec réfrigération",
+          "Denrées non périssables",
+          "Réfrigérateurs, congélateurs ou glacières",
+          "Glace, machine à glaçons ou carboglace",
+          "Boîtes de rangement",
+          "Matériel pour préparer les repas",
+          "Assiettes, gobelets et couverts",
+          "Bacs à vaisselle, savon biodégradable, égouttoir, torchons",
+          "Stockage et évacuation des déchets",
+          "Protections contre les nuisibles",
+          "Nappe ou table pour servir"
+        ] },
+        { "type": "list", "items": [
+          "**En-cas.** Prévois-en pour les accompagnant·es comme pour les personnes accueillies. Un peu de nourriture réconfortante peut calmer une personne agitée.",
+          "**Repas.** La plupart des dispositifs ne servent pas de vrais repas aux personnes accueillies. Veille à ce que les accompagnant·es mangent correctement et aient des pauses repas.",
+          "**Boissons.** Le thé et le café sont appréciés, mais trop de [caféine](substance:caffeine) peut déshydrater."
+        ] },
+        { "type": "list", "title": "Météo", "items": [
+          "**Pluie et froid.** Imperméabilise l'abri et garde tout ce qui est électrique au sec, en permanence. Prévois de la paille contre la boue, et des vêtements propres récupérés en dons, à distribuer : les personnes en crise perdent parfois les leurs.",
+          "**Chaleur et soleil.** Garde de la crème pour les coups de soleil légers, et vois avec l'équipe médicale pour les cas graves. Apprends à chaque accompagnant·e à reconnaître quand un coup de chaleur ou un problème proche demande des soins médicaux.",
+          "**Vent.** Attache tout : fers à béton et sangles à cliquet à chaque coin, ou fûts remplis d'eau sur la roche ou le bitume. Les fers à béton nus peuvent causer de graves blessures, surtout la nuit. Couvre les extrémités d'un embout et signale-les avec des LED."
+        ] }
+      ]
+    },
+    {
+      "id": "set-up-privacy-noise",
+      "title": "Montage, démontage, intimité et bruit",
+      "blocks": [
+        { "type": "checklist", "id": "set-up-break-down", "title": "Montage et démontage", "items": [
+          "Outils pour débroussailler et creuser",
+          "Matériel et transport pour évacuer les débris",
+          "Bâches",
+          "Mètres ruban, dont un long",
+          "Engins de chantier : grues, chargeuses",
+          "Outils de montage : clés, tournevis, marteaux, scies",
+          "Gants de travail",
+          "Corde, ficelle, colliers de serrage, cordelette, fil de pêche",
+          "Ruban adhésif : gaffer, toilé, électrique, réfléchissant",
+          "Pinces, mousquetons, sandows",
+          "Fers à béton, piquets, sangles à cliquet",
+          "Balai, produits ménagers, sacs-poubelle renforcés",
+          "Échelles, échafaudages, éclairage de chantier",
+          "Câbles électriques de forte section, répartiteurs, multiprises, coffrets de distribution",
+          "Tentes comme abri provisoire",
+          "Poteaux pour les supports, les panneaux et la déco",
+          "Bacs, sacs et caisses de rangement, matériel d'emballage",
+          "Bottes de foin",
+          "Cabines de douche, rideaux ou douches de camping",
+          "Kit eaux grises : bacs d'évaporation, bâches de piscine, ventilateurs, pompes",
+          "Listes d'inventaire et classeurs",
+          "Matériel de compostage, si tu fais du compost"
+        ] },
+        { "type": "checklist", "id": "privacy-supplies", "title": "Espace de réassurance : intimité", "items": [
+          "Entrée à l'abri des regards",
+          "Tissus, tentures, couvertures ou draps pour faire des cloisons",
+          "Cordes, poteaux, perches ou tubes pour les tenir",
+          "Masques pour les yeux et lunettes de soleil",
+          "Sièges devant l'entrée pour les ami·es qui attendent",
+          "Petites tentes ou espace séparé pour s'isoler"
+        ] },
+        { "type": "list", "title": "Limiter le bruit", "items": [
+          "Demande tôt les plans des scènes et des autres installations, pour choisir l'endroit le plus calme.",
+          "Passe une musique d'ambiance douce et affiche des panneaux qui demandent le calme.",
+          "Fais la liste des autres espaces de repos et coins tranquilles à proximité, pour les personnes accueillies.",
+          "Sers-toi du campement de l'équipe comme tampon contre le bruit, si les accompagnant·es peuvent encore y dormir.",
+          "Installe les groupes électrogènes loin, derrière des bottes de foin ou une autre barrière antibruit."
+        ] }
+      ]
+    }
+  ]
+}

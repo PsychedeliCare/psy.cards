@@ -1,0 +1,292 @@
+{
+  "hub": {
+    "title": "Guides",
+    "metaDescription": "Längere Texte zur Risikominimierung, fürs Handy neu gebaut: ein Kapitel als Blatt öffnen, eine Checkliste abhaken, etwas nachschlagen.",
+    "lede": "Längere Texte, fürs Handy neu gebaut. Öffne ein Kapitel als Blatt, hake eine Checkliste ab, schlag etwas nach.",
+    "open": "Guide öffnen",
+    "foot": "Die Guides sind Bearbeitungen der Arbeit anderer. Jeder nennt seine Quelle und seine Lizenz.",
+    "guides": {
+      "maps": {
+        "title": "The Manual of Psychedelic Support",
+        "tagline": "Wie man auf einem Festival einen Betreuungsraum aufbaut und betreibt, und wie man jemanden durch eine schwere Erfahrung begleitet.",
+        "source": "MAPS · 2. Auflage, 2017",
+        "facts": [
+          "{chapters} Kapitel",
+          "{minutes} Min. Lesezeit",
+          "{checklists} Checklisten"
+        ]
+      }
+    }
+  },
+  "meta": {
+    "title": "The Manual of Psychedelic Support, interaktiv · psy.cards",
+    "description": "Eine gekürzte, interaktive Ausgabe des Manual of Psychedelic Support von MAPS: Kapitel als Blätter, Checklisten zum Abhaken, Fallkarten und eine Suche nach Szenenamen."
+  },
+  "hero": {
+    "kicker": "Guide · nach MAPS",
+    "title": "The Manual of Psychedelic Support",
+    "sub": "Ein praktischer Leitfaden für den Aufbau und Betrieb von Betreuungsangeboten auf Musikfestivals und anderen Veranstaltungen.",
+    "lead": "Das Handbuch von MAPS aus dem Jahr 2017 hat fast 400 Seiten. Das hier ist eine gekürzte Ausgabe für den Einsatz: Jedes Kapitel öffnet sich als Blatt, die Listen lassen sich abhaken, und die Substanzen führen zu ihren Karten.",
+    "start": "Mit den Grundsätzen beginnen",
+    "resume": "Weiterlesen: {chapter}",
+    "original": "Das Original",
+    "facts": [
+      "{chapters} Kapitel",
+      "{minutes} Min. insgesamt",
+      "{checklists} Checklisten",
+      "{cases} Fälle"
+    ],
+    "progress": "{done} von {total} gelesen",
+    "attribution": "Nach The Manual of Psychedelic Support, 2. Auflage (MAPS, 2017), unter CC BY-NC 4.0."
+  },
+  "nav": {
+    "label": "Abschnitte des Guides",
+    "essentials": "Das Wichtigste",
+    "chapters": "Kapitel",
+    "toolkit": "Werkzeuge",
+    "credits": "Quelle"
+  },
+  "search": {
+    "label": "Im Guide suchen",
+    "placeholder": "Im Guide suchen: Übergabe, Decken, GHB…",
+    "empty": "Nichts gefunden für \"{query}\".",
+    "count": "{count} Stellen",
+    "one": "1 Stelle"
+  },
+  "essentials": {
+    "kicker": "Das Wichtigste",
+    "title": "Acht Dinge zum Festhalten",
+    "lead": "Der Kern des Handbuchs, wenn keine Zeit zum Lesen bleibt. Öffne eine Karte.",
+    "try": "Tun",
+    "avoid": "Vermeiden",
+    "more": "Kapitel lesen",
+    "cards": [
+      {
+        "title": "Begleiten, nicht führen",
+        "line": "Sei da. Lenke nicht.",
+        "body": "Wer betreut, ist eine ruhige, informierte Präsenz und kein Guide. Es geht nie darum, eigene Überzeugungen aufzudrängen oder einen Gast zu einem Ergebnis zu führen. Es geht darum, da zu sein, zuzuhören und zu schützen, während der Gast da durchgeht.",
+        "try": [
+          "Sprich mit dem Gast auf Augenhöhe.",
+          "Behalte deine eigenen Erfahrungen und Überzeugungen für dich, außer der Gast fragt klar danach.",
+          "Denk daran: Ein Gast darf jederzeit gehen, aus jedem Grund."
+        ],
+        "avoid": [
+          "Von oben herab mit einem Gast reden oder ihn bemuttern.",
+          "Betreuen, während du selbst berauscht bist."
+        ]
+      },
+      {
+        "title": "Zuerst die einfachen Bedürfnisse",
+        "line": "Wasser, Schatten, Wärme, Ruhe.",
+        "body": "Das erste Ziel sind die unmittelbaren Bedürfnisse des Gastes. Sie zu erfüllen beruhigt oft jemanden, der aufgewühlt oder ängstlich ankommt, und zeigt, dass er hier mit Respekt behandelt wird.",
+        "try": [
+          "Stell eine Betreuungsperson vor, die beim Gast bleibt.",
+          "Biete Wasser an, und einen einfachen Snack bei Hunger oder Übelkeit.",
+          "Such einen kühlen Platz mit Luftzug, oder Decken und warme Kleidung.",
+          "Sag, wo die Toiletten sind."
+        ],
+        "avoid": [
+          "Einen Gast allein lassen, weil er still und mit geschlossenen Augen daliegt. Er könnte aufhören zu atmen, oder erbrechen und daran ersticken."
+        ]
+      },
+      {
+        "title": "Wirklich zuhören",
+        "line": "Volle Aufmerksamkeit. Kein Streit.",
+        "body": "Vielen Gästen geht es schon durch ein ruhiges Gespräch mit jemandem besser, der wirklich zuhört. In einem erweiterten Zustand reagiert man sehr fein darauf, wie andere reagieren, und lehnt weitere Hilfe vielleicht ab, wenn man sich abgetan fühlt.",
+        "try": [
+          "Geh auf das ein, was der Gast dir sagt, und prüfe, ob du es richtig verstanden hast.",
+          "Frag, wie ein guter Ausgang für ihn aussehen würde.",
+          "Schlag langsames, tiefes Atmen vor, Bewegung, Zeichnen oder einen Spaziergang draußen."
+        ],
+        "avoid": [
+          "So tun, als würdest du zuhören, oder nur halb zuhören.",
+          "Die Worte des Gastes nachplappern. Das kann wie Spott klingen.",
+          "Über Aussagen streiten, die abwegig klingen."
+        ]
+      },
+      {
+        "title": "Schwierig heißt nicht schlecht",
+        "line": "Es geht vorbei. Die Angst nährt es.",
+        "body": "Eine schwere Erfahrung ist nicht unbedingt eine schlechte und kann sich als verändernd erweisen. Die Not kommt oft daher, dass jemand um Kontrolle kämpft. Wenn Angst und Widerstand wegfallen, bewegt sich etwas.",
+        "try": [
+          "\"Du bist an einem sicheren Ort, und niemand hier verurteilt dich.\"",
+          "\"Du fühlst dich so wegen dem, was du genommen hast.\"",
+          "\"Das ist vorübergehend. Sehr wahrscheinlich geht es dir in ein paar Stunden wieder gut.\""
+        ],
+        "avoid": [
+          "Eine schnelle Lösung versprechen. Eine intensive Erfahrung muss meist durchlebt werden."
+        ]
+      },
+      {
+        "title": "Im Zweifel zur Sanität",
+        "line": "Atemwege, Atmung, Herz, Kreislauf.",
+        "body": "Medizinische und psychische Probleme sind oft schwer von Substanzwirkungen zu unterscheiden. Jede Sorge um Atemwege, Atmung, Herz oder Kreislauf geht sofort an die Sanität. Ein Gast, der sagt, er stirbt, wird untersucht und nie abgewimmelt.",
+        "try": [
+          "Frag, was der Gast genommen, gegessen und getrunken hat, und was er im Körper spürt.",
+          "Geh mit zur Sanität, wenn ihr einen Draht zueinander habt, und bleib, wenn du kannst.",
+          "Hol sofort psychiatrische Fachleute dazu, wenn ein Gast sich oder andere gefährden könnte."
+        ],
+        "avoid": [
+          "Der Sanität im Weg stehen oder selbst über Medikamente entscheiden."
+        ]
+      },
+      {
+        "title": "Erst fragen, dann schweigen",
+        "line": "Erlaubnis vor Berührung. Vertraulichkeit immer.",
+        "body": "Gäste sind oft verletzlich und können nicht immer so einwilligen wie sonst. Behandle sie mit der Sorgfalt, die du dir für deine eigene Familie wünschst.",
+        "try": [
+          "Frag, bevor du einen Gast in irgendeiner Weise berührst.",
+          "Frag, bevor du eine besondere Technik anwendest, und akzeptiere ein Nein.",
+          "Behalte alles, was du siehst und hörst, für dich."
+        ],
+        "avoid": [
+          "Jede sexuelle Annäherung an einen Gast. Macht ein Gast eine, weise sie taktvoll ab."
+        ]
+      },
+      {
+        "title": "Achte auf dich",
+        "line": "Gib ab, bevor du leer bist.",
+        "body": "Diese Arbeit fordert viel. Du kannst nicht ganz für andere da sein, wenn du deine eigenen Bedürfnisse übergehst.",
+        "try": [
+          "Trink Wasser, iss und dehne dich während deiner Schicht.",
+          "Wenn deine Ruhe, Geduld oder Zuversicht nachlässt, bitte jemanden zu übernehmen, und stell diese Person dem Gast vor, bevor du gehst.",
+          "Schreib auf, was die nächste Schicht wissen muss."
+        ],
+        "avoid": [
+          "Fähigkeiten anwenden wollen, die du nicht hast."
+        ]
+      },
+      {
+        "title": "Wenn Begleiten nicht mehr reicht",
+        "line": "Bei Aggression: Hilfe holen.",
+        "body": "Sei bereit, anzunehmen, was kommt, und damit zu arbeiten, solange niemandes Sicherheit gefährdet ist.",
+        "try": [
+          "Bleib bei einem lauten oder verbal aggressiven Gast ruhig und sicher. Bitte ihn, leiser zu sprechen, oder geh mit ihm nach draußen.",
+          "Wird ein Gast körperlich aggressiv, hol sofort andere Betreuende dazu und folge dem Plan für Hilfe von außen."
+        ],
+        "avoid": [
+          "Einfach weiter begleiten, wenn ein Gast gewalttätig wird. Dann muss eingegriffen werden."
+        ]
+      }
+    ]
+  },
+  "chapters": {
+    "kicker": "Das Handbuch",
+    "title": "Kapitel",
+    "lead": "Jedes dauert ein paar Minuten. Sie öffnen sich als Blatt, und der Guide merkt sich, welche du gelesen hast.",
+    "parts": {
+      "ground": {
+        "title": "Grundlagen",
+        "lead": "Woher Betreuungsangebote kommen, wofür sie stehen und welches Recht für sie gilt."
+      },
+      "build": {
+        "title": "Aufbau",
+        "lead": "Von der ersten Idee bis zum geschulten Team und einem Raum voller Material."
+      },
+      "run": {
+        "title": "Im Betrieb",
+        "lead": "Schichten, Ersteinschätzung, Zusammenarbeit mit anderen und gesund bleiben."
+      },
+      "learn": {
+        "title": "Fälle und Nachschlagen",
+        "lead": "Geschichten aus der Praxis, wo es Hilfe gibt, und die Anhänge."
+      }
+    },
+    "untranslated": "Die Kapitel sind noch nicht übersetzt. Sie werden auf Englisch angezeigt."
+  },
+  "chapter": {
+    "number": "Kapitel {n}",
+    "appendix": "Anhang {letter}",
+    "pages": "Seiten {from}–{to} des Handbuchs",
+    "by": "Von {authors}",
+    "minutes": "{n} Min.",
+    "takeaways": "Kernpunkte",
+    "contents": "In diesem Kapitel",
+    "markRead": "Als gelesen markieren",
+    "isRead": "Gelesen",
+    "previous": "Zurück",
+    "next": "Weiter",
+    "close": "Kapitel schließen",
+    "do": "Tun",
+    "dont": "Vermeiden",
+    "ticked": "{done} von {total}",
+    "clear": "Haken entfernen",
+    "situation": "Was passiert ist",
+    "response": "Was das Team getan hat",
+    "lesson": "Was es zeigt",
+    "what": "Was es ist",
+    "care": "Im Betreuungsraum",
+    "risks": "Hauptrisiken",
+    "aka": "Auch genannt",
+    "openCard": "Karte mit Dosierung und Zeitverlauf",
+    "noCard": "Noch keine Karte auf psy.cards",
+    "external": "Wie 2017 gedruckt. Manche Adressen haben sich vielleicht geändert.",
+    "readerLabel": "Kapitel des Handbuchs"
+  },
+  "toolkit": {
+    "kicker": "Werkzeuge",
+    "title": "Zum Benutzen, nicht nur zum Lesen",
+    "lead": "Teile des Handbuchs, die als Werkzeug besser funktionieren.",
+    "checklists": {
+      "title": "Checklisten",
+      "lead": "Jede Liste des Handbuchs, Kapitel für Kapitel. Die Haken bleiben auf diesem Gerät.",
+      "open": "Liste öffnen",
+      "reset": "Alle Haken entfernen",
+      "resetConfirm": "Alle Haken in allen Listen entfernen?",
+      "done": "Fertig",
+      "one": "1 Liste",
+      "count": "{count} Listen"
+    },
+    "cases": {
+      "title": "Einen Fall ziehen",
+      "lead": "{count} Situationen aus echten Betreuungsräumen. Lies, was passiert ist, entscheide, was du tun würdest, und vergleiche dann.",
+      "draw": "Einen Fall ziehen",
+      "another": "Noch ein Fall",
+      "reveal": "Was würdest du tun? Dann öffne das hier.",
+      "kicker": "Fall {n} von {total}"
+    },
+    "names": {
+      "title": "Szenenamen",
+      "lead": "Jemand sagt \"Molly\" oder \"Keta\". Tipp es ein und sieh, was der Anhang des Handbuchs dazu aufführt, in sechs Sprachen.",
+      "placeholder": "Ein Szenename oder eine Substanz",
+      "all": "Alle",
+      "languages": {
+        "nl": "Niederländisch",
+        "en": "Englisch",
+        "fr": "Französisch",
+        "de": "Deutsch",
+        "pt": "Portugiesisch",
+        "es": "Spanisch"
+      },
+      "count": "{count} Namen",
+      "more": "{count} weitere. Tipp weiter, um einzugrenzen.",
+      "empty": "Nicht im Anhang.",
+      "note": "Ein Name sagt nichts darüber, was eine Substanz wirklich enthält. Die Listen sind von 2017, und Slang ändert sich.",
+      "hint": "Tipp mindestens zwei Buchstaben."
+    },
+    "emergency": {
+      "title": "Jetzt gerade",
+      "lead": "Dieser Guide ist zur Vorbereitung da. Im Notfall nutze die Tools.",
+      "sos": "Notfall",
+      "sosLine": "Die Notrufnummer, die stabile Seitenlage, was du dem Rettungsdienst sagst.",
+      "calm": "Ruhe",
+      "calmLine": "Atmen und Erden für einen schweren Moment."
+    }
+  },
+  "credits": {
+    "kicker": "Quelle und Lizenz",
+    "title": "Woher das kommt",
+    "source": "Dieser Guide ist eine Bearbeitung von The Manual of Psychedelic Support: A Practical Guide to Establishing and Facilitating Care Services at Music Festivals and Other Events, zweite Auflage, 2017 herausgegeben von der Multidisciplinary Association for Psychedelic Studies (MAPS).",
+    "licence": "Der Text des Handbuchs steht unter der Lizenz Creative Commons Namensnennung - Nicht kommerziell 4.0 International. Diese Bearbeitung wird unter denselben Bedingungen geteilt und darf nicht kommerziell genutzt werden.",
+    "licenceLink": "CC BY-NC 4.0",
+    "changes": "Was geändert wurde: Der Text wurde auf etwa ein Viertel seiner Länge gekürzt, in kürzeren Sätzen neu geschrieben und in Listen, Schritte und Karten gegliedert. Dosisangaben wurden weggelassen, weil psy.cards Dosierungen auf den eigenen Substanzkarten zeigt. Die Illustrationen und Fotos des Handbuchs fallen nicht unter seine Lizenz und werden nicht gezeigt.",
+    "review": "Die Bearbeitung stammt von psy.cards und wurde weder von den Autor:innen des Handbuchs noch von MAPS geprüft. Wo sie vom Handbuch abweicht, gilt das Handbuch.",
+    "translation": "Übersetzungen dieses Guides entstehen aus der englischen Bearbeitung mit maschineller Hilfe und wurden noch nicht geprüft.",
+    "disclaimer": "Das ist Information, keine psychologische, medizinische oder rechtliche Beratung und kein Mittel, um etwas zu diagnostizieren oder zu behandeln. Jede Situation ist anders. Hol dir bei einem medizinischen oder psychischen Problem professionelle Hilfe.",
+    "editors": "Herausgeber:innen des Handbuchs",
+    "authors": "Autor:innen",
+    "originalLink": "Das ganze Handbuch herunterladen",
+    "publisher": "MAPS",
+    "feedback": "Einen Fehler in dieser Bearbeitung gefunden? Er liegt bei uns, nicht beim Handbuch."
+  }
+}

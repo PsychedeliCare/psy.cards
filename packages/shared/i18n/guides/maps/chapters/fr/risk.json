@@ -1,0 +1,146 @@
+{
+  "title": "Gestion des risques et amélioration continue",
+  "short": "Risques et amélioration",
+  "summary": "Anticiper ce qui pourrait mal tourner avant un événement, y faire face quand ça arrive, et s'appuyer sur des chiffres simples pour faire mieux la fois suivante.",
+  "lead": "La gestion des risques est une démarche de bon sens pour rendre les issues graves moins probables, pour les personnes accueillies comme pour les accompagnant·es. C'est de la réduction des risques de base, des tout petits rassemblements aux grands festivals. Réfléchir aux situations à l'avance prépare l'équipe à faire ce qu'il faut le moment venu.",
+  "authors": ["Twilight"],
+  "takeaways": [
+    "**La prévention** rend un incident moins probable. **La limitation des dégâts** en réduit les conséquences une fois qu'il s'est produit.",
+    "Avant l'événement, dresse en équipe la liste de ce qui pourrait mal tourner, classe les risques, et décide comment gérer chacun.",
+    "En cas d'incident : évalue la situation, éloigne les badauds, fais vite venir une aide médicale, et note chaque étape par écrit.",
+    "Les chiffres font passer la question de l'efficacité du dispositif de l'opinion aux faits.",
+    "Note chaque réclamation par écrit et donne-lui suite pendant l'événement."
+  ],
+  "sections": [
+    {
+      "id": "fundamentals",
+      "title": "Les bases",
+      "blocks": [
+        { "type": "terms", "items": [
+          { "term": "Prévention", "text": "Que peut-on faire pour qu'un incident soit moins probable ? Demande-toi quels sont les risques, quelle est leur probabilité, quelles seraient les conséquences, comment les éviter, et ce qu'il faut mettre en place." },
+          { "term": "Limitation des dégâts", "text": "Quelque chose a mal tourné. Demande-toi ce qui améliore la situation tout de suite, ce qui l'améliore à plus long terme, et ce qui réduit le risque de poursuites." }
+        ] },
+        { "type": "p", "text": "L'exemple du chapitre est une grande structure artistique illuminée. La prévention consiste à voir à l'avance que des gens pourraient l'escalader et se blesser gravement, voire mourir, puis à agir : panneaux d'avertissement, gardes au pied de la structure, ou clôtures qui découragent l'escalade." }
+      ]
+    },
+    {
+      "id": "incident",
+      "title": "Quand quelque chose tourne mal",
+      "blocks": [
+        { "type": "p", "text": "Dans le même exemple, un groupe escalade la structure, une partie s'effondre, et une personne tombe et se casse la jambe. La limitation des dégâts commence tout de suite." },
+        { "type": "steps", "items": [
+          { "title": "Évalue", "text": "Les autres personnes sur la structure sont-elles en danger ? Peut-on approcher sans risque ? La structure peut-elle s'effondrer davantage, ou quelqu'un d'autre tomber ? Y a-t-il des fils électriques à nu ? Qui peut aider ? Quelle est la gravité de la blessure ?" },
+          { "title": "Éloigne les badauds", "text": "Établis un périmètre autour de la structure et de la personne blessée." },
+          { "title": "Fais venir une aide médicale", "text": "Fais venir rapidement une aide médicale qualifiée auprès de la personne blessée." },
+          { "title": "Mets les autres en sécurité", "text": "Aide les personnes encore sur la structure à descendre sans danger." },
+          { "title": "Stabilise et organise le transport", "text": "Stabilise la personne blessée et organise son transport vers une structure de soins adaptée." },
+          { "title": "Communique", "text": "Reste ouvert·e et honnête avec le public et, si nécessaire, avec les médias." },
+          { "title": "Note tout", "text": "Consigne soigneusement chaque étape de l'intervention et des soins donnés. Ça pourrait être très utile si des poursuites suivent." }
+        ] },
+        { "type": "callout", "tone": "tip",
+          "text": "Plus on a réfléchi à l'avance aux situations possibles, d'une personne désemparée à une catastrophe majeure, mieux l'équipe est préparée." }
+      ]
+    },
+    {
+      "id": "assessment",
+      "title": "Évaluer les risques avant l'événement",
+      "blocks": [
+        { "type": "steps", "title": "Un exercice en groupe", "items": [
+          { "title": "Liste", "text": "Demande à l'équipe de citer tout ce qui pourrait mal tourner, même en théorie." },
+          { "title": "Classe", "text": "Range les éléments selon leur probabilité, puis évalue la gravité de chacun. Attends-toi à une discussion animée." },
+          { "title": "Décide", "text": "Pour chaque risque que le groupe juge raisonnable d'envisager, choisis comment le gérer : l'éviter, le réduire, le partager ou l'accepter." },
+          { "title": "Planifie et forme", "text": "Pour les risques qui relèvent clairement de ton équipe, rédige un plan de limitation des dégâts qui liste les actions à mener, et forme les accompagnant·es à l'appliquer." }
+        ] },
+        { "type": "terms", "items": [
+          { "term": "Éviter", "text": "Peut-on supprimer le risque dès le départ ?" },
+          { "term": "Réduire", "text": "Qu'est-ce qui l'atténuerait ?" },
+          { "term": "Partager", "text": "Peut-on partager la responsabilité avec un autre acteur, comme le service médical de l'événement ?" },
+          { "term": "Accepter", "text": "Si rien de tout cela n'est possible, l'équipe a besoin d'un plan pour le gérer entièrement." }
+        ] },
+        { "type": "callout", "tone": "tip", "title": "S'entraîner sur des cas réels",
+          "text": "Les cas réels publiés aident : ce que le problème semblait être au départ, ce qui a été fait, ce qu'il s'est révélé être, comment il a été résolu, et ce qui aurait pu être mieux fait." }
+      ]
+    },
+    {
+      "id": "common-risks",
+      "title": "Les risques courants d'un événement",
+      "blocks": [
+        { "type": "p", "text": "Chaque événement a ses propres risques. Ceux-ci sont communs à la plupart, et devraient être traités en amont. Chaque ligne correspond au garde-fou contre un risque cité dans le chapitre." },
+        { "type": "checklist", "id": "service-risks", "title": "Le dispositif a", "items": [
+          "Un financement suffisant",
+          "Une organisation suffisante",
+          "Assez de monde pour couvrir les services et le nombre de personnes à accompagner",
+          "Le soutien de la direction de l'événement",
+          "Un accès à des secours médicaux formés à l'urgence",
+          "Des transports sûrs et rapides : de l'équipe vers le public, du public vers l'espace, des personnes accueillies vers une structure médicale agréée",
+          "Pas de relation conflictuelle avec les forces de l'ordre",
+          "Des fiches qui consignent les soins, pour les secours et pour d'éventuelles poursuites"
+        ] },
+        { "type": "checklist", "id": "care-giver-risks", "title": "L'équipe d'accompagnant·es est", "items": [
+          "Organisée, formée et préparée",
+          "Couverte par une assurance",
+          "Ni surmenée ni trop stressée",
+          "Nourrie et reposée",
+          "Capable de communiquer vite en situation difficile",
+          "Jamais dans un état modifié de conscience pendant son service",
+          "Dans les limites de ses diplômes et habilitations"
+        ] },
+        { "type": "checklist", "id": "site-risks", "title": "L'espace de réassurance a", "items": [
+          "Un emplacement pas trop bruyant",
+          "Un service médical et des véhicules de transport à proximité",
+          "Assez de matériel",
+          "Assez d'intimité",
+          "De quoi se réchauffer ou se rafraîchir",
+          "Assez de soutien pour gérer sans danger une personne qui devient violente ou agressive"
+        ] },
+        { "type": "callout", "tone": "note",
+          "text": "Aucune gestion des risques ne couvre tout. L'exercice apprend quand même à l'équipe à évaluer une situation qui évolue et à peser ses options." }
+      ]
+    },
+    {
+      "id": "performance",
+      "title": "Comment savoir si on fait du bon travail ?",
+      "blocks": [
+        { "type": "p", "text": "La réduction des risques commence souvent après un incident grave, ou une série d'incidents moins graves. La mettre en place ne fait pas disparaître les problèmes. Responsables, organisation, personnes accueillies et accompagnant·es jugeront chacun le dispositif à leur façon. Les **indicateurs**, ou indicateurs clés de performance, transforment la question en chiffres dont on peut rendre compte, qu'on peut projeter et défendre." },
+        { "type": "callout", "tone": "note",
+          "text": "Les indicateurs présentés ici sont un point de départ, pour illustrer. Ils peuvent convenir ou non à un événement donné. Le chapitre [Suivre, évaluer et faire de la recherche](chapter:research) traite le sujet en profondeur." }
+      ]
+    },
+    {
+      "id": "metrics",
+      "title": "Ce qu'il faut compter",
+      "blocks": [
+        { "type": "table", "head": ["Domaine", "À compter"], "rows": [
+          ["Effectifs", "Personnes formées, et personnes qui ont accompagné. Heures d'ouverture, heures et services effectués, services avec moins d'accompagnant·es que prévu."],
+          ["Activité", "Fréquentation de l'événement. Personnes accueillies, par jour et parfois par heure ou par service. Durée de chaque séjour."],
+          ["Dépenses", "Équipe, infrastructures, formation, équipement durable, consommables, transport, nourriture et boissons. Repas servis aux personnes accueillies. Transports en véhicule vers et depuis l'espace de réassurance."],
+          ["Accueil impossible", "Personnes refusées faute d'accompagnant·es, ou qui ont attendu plus de trente minutes, avec les jours et les heures."],
+          ["Incidents graves", "Épisodes violents dans l'espace de réassurance. Transferts urgents vers l'équipe médicale. Personnes accueillies qui vomissent. Personnes emmenées par les forces de l'ordre."],
+          ["Satisfaction", "Réclamations des personnes accueillies et des accompagnant·es, classées par catégorie. Notes des questionnaires."]
+        ] },
+        { "type": "p", "text": "Les chiffres d'effectifs et d'activité montrent quels services ont besoin de plus de monde, et ce qu'il faudrait pour un événement plus grand. Les indicateurs négatifs enregistrent ce qui ne devrait pas arriver : étudie-les et fixe des objectifs. Ne pas pouvoir accompagner une personne qui en a besoin est en soi un risque." },
+        { "type": "list", "title": "Réclamations et questionnaires", "items": [
+          "Note chaque réclamation par écrit et donne-lui suite.",
+          "Discutes-en pendant l'événement, au plus près de sa cause. Certaines peuvent être réglées avant que les gens repartent.",
+          "Limite un questionnaire de satisfaction à dix questions au maximum, notées chacune du meilleur au pire.",
+          "Termine par une note globale du dispositif, et laisse de la place pour des commentaires."
+        ] }
+      ]
+    },
+    {
+      "id": "ratios",
+      "title": "Ratios et graphiques",
+      "blocks": [
+        { "type": "p", "text": "Pour comparer les années, rapporte les chiffres à l'activité. Dans l'exemple du chapitre, un espace de réassurance accueille 60, puis 100, puis 150 personnes sur trois ans. Avec un public constant de 1 000 personnes, cela fait 6 %, 10 % et 15 % : un besoin croissant. Si l'événement avait doublé chaque année, les mêmes chiffres montreraient une baisse apparente." },
+        { "type": "list", "title": "Ratios utiles", "items": [
+          "Part du public de l'événement qui passe par l'espace de réassurance.",
+          "Temps moyen par personne : total des heures d'accueil divisé par le nombre de personnes accueillies.",
+          "Part des personnes accueillies qui ont besoin d'une aide médicale.",
+          "Part des personnes accueillies qui font une réclamation."
+        ] },
+        { "type": "callout", "tone": "tip", "title": "Montre-le en graphiques",
+          "text": "Rares sont les gens qui s'y retrouvent dans des pages de chiffres : les graphiques sont indispensables pour montrer l'évolution dans le temps. Trouve quelqu'un qui aime les tableurs et qui a envie de faire mieux. Les chiffres montrent aussi à l'organisation ce que fait le dispositif et comment il progresse." }
+      ]
+    }
+  ]
+}

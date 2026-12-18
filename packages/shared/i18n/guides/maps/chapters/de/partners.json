@@ -1,0 +1,115 @@
+{
+  "title": "Zusammenarbeit mit anderen Organisationen",
+  "short": "Andere Organisationen",
+  "summary": "Wie ein Betreuungsangebot auf Veranstalter zugeht, mit Sanität, Security, Polizei und Drug-Checking zusammenarbeitet und sich bekannt macht.",
+  "lead": "Ein Betreuungsangebot ist einer von mehreren Diensten auf einer Veranstaltung, und seine Leitung sollte gut mit den anderen vor Ort zusammenarbeiten: mit dem Veranstalter, der Sanität, der Security, der Polizei und dem Drug-Checking. Das Kapitel [Planung & erste Schritte](chapter:planning) behandelt teilweise dasselbe.",
+  "authors": ["Annie Oak", "Natacha Ribeiro"],
+  "takeaways": [
+    "Wende dich zuerst an den Veranstalter selbst und lass dich von dort weitervermitteln.",
+    "Kläre vor der Veranstaltung mit der Sanität, wer was übernimmt und wie Gäste übergeben werden.",
+    "Ohne medizinische Fachleute im Team **muss** eine Verbindung zur Sanität der Veranstaltung oder zu einem Krankenhaus Monate im Voraus geplant werden.",
+    "Security und Polizei sind oft erleichtert, wenn es einen Ort gibt, an den sie Besuchende in stark verändertem Zustand bringen können."
+  ],
+  "sections": [
+    {
+      "id": "organisers",
+      "title": "Auf Veranstalter zugehen",
+      "blocks": [
+        { "type": "steps", "title": "Der erste Kontakt", "items": [
+          { "title": "Die Veranstaltung kennenlernen", "text": "Schau dir an, welche Dienste schon geplant sind, und finde die wichtigsten Ansprechpersonen, um ein Betreuungsangebot vorzuschlagen." },
+          { "title": "Beim Veranstalter selbst anfangen", "text": "Sind medizinische oder psychosoziale Dienste an Externe vergeben, wende dich zuerst an den Veranstalter selbst und bitte ihn, dich weiterzuvermitteln." },
+          { "title": "Das Angebot vorstellen", "text": "Bring eine kurze Präsentation und schriftliches Material mit, mit den Namen und Qualifikationen eurer Ansprechpersonen." },
+          { "title": "Anpassen und informieren", "text": "Pass euer Angebot an die Kultur und die Erwartungen der Veranstaltung an. Hat der Veranstalter Interesse, erklär, wie ihr Leute auswählt und schult, nenn eure Ansprechpersonen und sag, ob ihr Hilfe bei der Besetzung braucht." }
+        ] },
+        { "type": "checklist", "id": "organiser-support", "title": "Unterstützung, nach der du den Veranstalter fragen kannst", "items": [
+          "Geld für einen Teil des Angebots oder das ganze",
+          "Freie Tickets, Unterkunft und Verpflegung für die Betreuenden",
+          "Eine bestehende Struktur für den Betreuungsraum, oder Hilfe bei den Kosten für einen Unterstand",
+          "Einen Platz, an dem das Team campen oder wohnen kann"
+        ] },
+        { "type": "p", "text": "Um die Kosten zu decken, kann das Angebot auf der Veranstaltung auch ein Produkt oder etwas zu essen verkaufen, oder mit dem Einverständnis des Veranstalters Sponsoren suchen oder Benefizpartys organisieren." }
+      ]
+    },
+    {
+      "id": "medical",
+      "title": "Die Sanität der Veranstaltung",
+      "blocks": [
+        { "type": "p", "text": "Wo es passt, erarbeite mit dem Veranstalter Abläufe, die die Sanität der Veranstaltung ergänzen. Sie müssen zu den medizinischen Abläufen des Betreuungsteams passen (siehe [Unterstützende Rollen](chapter:roles)), und die medizinischen Fachleute im eigenen Team sollten beim Schreiben helfen. Die Betreuenden könnten zum Beispiel lernen, **alle medizinischen Fragen und Notfälle** an die Sanität der Veranstaltung weiterzugeben." },
+        { "type": "checklist", "id": "medical-agreements", "title": "Mit der Sanität klären", "items": [
+          "Wo jedes Team seinen Standort hat",
+          "Wie beide Teams Gäste aufnehmen und dokumentieren",
+          "Welche Situationen welches Team übernimmt",
+          "Wie ein Gast zur medizinischen Versorgung kommt: zu Fuß begleitet, über einen Runner oder per Telefon oder Funk",
+          "Eine Checkliste der wichtigsten Angaben für die Übergabe eines Gastes",
+          "Die Sanität über das Betreuungsangebot informiert und geschult, Leute dorthin zu schicken",
+          "Abläufe für Verlegungen und Nachsorge",
+          "Gemeinsame Abläufe in den Schulungen beider Teams"
+        ] },
+        { "type": "callout", "tone": "warn", "title": "Keine medizinischen Fachleute im Team?",
+          "text": "Dann muss eine enge Verbindung zur Sanität der Veranstaltung, zum nächsten Krankenhaus oder zu beiden aufgebaut werden, Monate im Voraus, mit der Leitung des Krankenhauses und der Organisation der Veranstaltung. Klärt den medizinischen Transport im Voraus: vom Gelände bis zur nächsten Hauptstraße, und ins Krankenhaus und zurück." },
+        { "type": "p", "text": "Idealerweise treffen sich die beiden Teams ein oder zwei Tage vor der Eröffnung, vor allem bei kleinen Veranstaltungen. Die Sanität erklärt, worauf bei einem möglichen Notfall zu achten ist und was dann zu tun ist. Die Betreuenden erklären, wie sie mit schweren Erfahrungen umgehen, und wer eine Ausbildung in Erster Hilfe oder Notfallversorgung hat, gibt sich zu erkennen." },
+        { "type": "list", "title": "Was die Sanität erfahren sollte, am besten von euren Gesundheitsfachleuten", "items": [
+          "Eine Erkrankung zu behandeln ist etwas anderes, als jemanden durch eine schwere psychedelische Erfahrung zu begleiten.",
+          "Wie man eine solche Erfahrung erkennt und wie man sich beim ersten Kontakt verhält.",
+          "Wie verletzlich sich ein Mensch in diesem Zustand fühlt.",
+          "Aufmerksam bleiben für Erkrankungen, die das Bewusstsein verändern: Dehydrierung, Nieren- oder Leberprobleme, Infektionen, psychiatrische und neurologische Erkrankungen."
+        ] }
+      ]
+    },
+    {
+      "id": "security",
+      "title": "Security und Polizei",
+      "blocks": [
+        { "type": "p", "text": "Security und Polizei können Besuchende zum Betreuungsraum schicken und sind oft erleichtert, wenn es einen Ort gibt, an den sie Menschen in stark verändertem Zustand bringen können." },
+        { "type": "list", "items": [
+          "Nimm über den Veranstalter früh Kontakt zu den Verantwortlichen von Security und Polizei vor Ort auf.",
+          "Sag ihnen, was das Angebot bietet und wo es ist.",
+          "Tauscht Kontaktdaten aus, damit ihr während der Veranstaltung schnell miteinander reden könnt.",
+          "Frag nach ihren Abläufen, und führ jedes Gespräch mit ihnen an einem ungestörten Ort außerhalb des eigentlichen Betreuungsraums."
+        ] },
+        { "type": "callout", "tone": "warn", "title": "Wenn die Polizei feindselig sein könnte",
+          "text": "Kläre mit dem Veranstalter, welche Rechte die Betreuenden und ihre Gäste haben, und richte einen Weg ein, um Vermittlung oder rechtlichen Beistand anzufordern. Siehe [Rechtliche Fragen](chapter:legal)." }
+      ]
+    },
+    {
+      "id": "drug-testing",
+      "title": "Drug-Checking",
+      "blocks": [
+        { "type": "p", "text": "In manchen Ländern und Regionen kann das Publikum Substanzen vor Ort testen lassen. Die Ergebnisse können zeigen, dass gefährliche Substanzen im Umlauf sind." },
+        { "type": "list", "title": "Wo es Drug-Checking gibt, vereinbart", "items": [
+          "Ein Vorgehen, mit dem das Drug-Checking das Betreuungsangebot und die Sanität vor bestimmten gefährlichen Substanzen warnt und sagt, wie sie verteilt werden.",
+          "Ob Substanzen, die Gäste genommen haben, getestet werden können.",
+          "Bei Tests außerhalb des Geländes: schnelle Ergebnisse noch während der Veranstaltung.",
+          "Privatsphäre für die Besuchenden beim Testen.",
+          "Mit dem Veranstalter: wie Warnungen das ganze Publikum erreichen."
+        ] }
+      ]
+    },
+    {
+      "id": "publicity",
+      "title": "Das Angebot bekannt machen",
+      "blocks": [
+        { "type": "list", "title": "Wege, das Angebot bekannt zu machen", "items": [
+          "Die Werbung der Veranstaltung und ihr Programm, online oder gedruckt.",
+          "Plakate, Sticker und Flyer auf dem Gelände, auch auf den Toiletten.",
+          "Festivalradio, Infopoints und die Presse.",
+          "Durchsagen von der Bühne durch DJs und Acts.",
+          "Mundpropaganda."
+        ] },
+        { "type": "callout", "tone": "note", "title": "Wenn eine Veranstaltung zögert",
+          "text": "Manche Veranstaltungen fürchten, dass Werbung wie eine offizielle Billigung von Drogenkonsum wirkt. Informationen können trotzdem an die Dienste vor Ort gehen, die Besuchende in Not weiterschicken. Gibt es gar kein Betreuungsangebot, können die Betreiber von Chill-out-Bereichen ihr Personal mit Ideen aus dem Handbuch schulen." }
+      ]
+    },
+    {
+      "id": "learning",
+      "title": "Von anderen Organisationen lernen",
+      "blocks": [
+        { "type": "p", "text": "Sei offen für die Ansätze und bewährten Methoden von Gruppen, die ähnliche Arbeit machen. Bau Beziehungen zu ihnen auf und hol erfahrene Leute ins Team. Das Kapitel [Online-Ressourcen](chapter:resources) nennt solche Organisationen weltweit." },
+        { "type": "list", "items": [
+          "Haltet bei der Nachbesprechung fest, was die nächste Ausgabe verbessern oder anderen Betreuungsangeboten helfen könnte, und gebt es weiter.",
+          "Betreuende können neue Abläufe oder Techniken im Einsatz ausprobieren und danach berichten, wie nützlich sie waren."
+        ] }
+      ]
+    }
+  ]
+}

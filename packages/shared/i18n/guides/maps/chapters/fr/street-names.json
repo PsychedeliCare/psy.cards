@@ -1,0 +1,51 @@
+{
+  "title": "Noms de rue des substances psychoactives courantes",
+  "short": "Noms de rue",
+  "summary": "Six listes qui traduisent les noms de rue en noms usuels de substances, en néerlandais, anglais, français, allemand, portugais et espagnol.",
+  "lead": "Cette annexe est un aide-mémoire pour traduire les noms de rue des substances psychoactives courantes en noms usuels, comme cannabis, cocaïne ou LSD. Ses listes sont alphabétiques et couvrent six langues. Les auteur·es les présentent comme un travail en cours.",
+  "authors": [
+    "Zevic Mishor", "Christopher J. Ward", "Daniel Leuenberger", "Emma Metcalf", "Igor Domsac",
+    "Isla Camille Duporge", "Jacob Potkonyak", "João Gonçalves", "Kai Schulze", "Karin Silenzi de Stagni",
+    "Kim Penders", "Marc B. Aixalà", "Maria Carmo Carvalho", "Natacha Ribeiro", "Snu Voogelbreinder"
+  ],
+  "takeaways": [
+    "Chaque liste associe un nom de rue à la substance qu'il désigne, dans l'une des six langues.",
+    "L'argot évolue avec la langue de tous les jours : les listes ne sont jamais complètes. Le manuel date de 2017.",
+    "Un même mot peut désigner une autre substance dans un autre pays ou une autre langue. Lis les notes sur la région et la forme.",
+    "Plusieurs entrées signalent qu'une pilule vendue sous un nom de MDMA contient souvent des produits de coupe."
+  ],
+  "sections": [
+    {
+      "id": "lists",
+      "title": "Ce que contiennent les listes",
+      "blocks": [
+        { "type": "p", "text": "Il y a six listes : néerlandais, anglais, français, allemand, portugais et espagnol. Chaque ligne donne un nom de rue et la substance qu'il désigne. Quand c'était possible, les auteur·es ont gardé l'information régionale, par exemple si un terme relève de l'anglais australien ou américain, ou de l'espagnol d'Europe ou du Mexique." },
+        { "type": "list", "title": "Comment les entrées sont rédigées", "items": [
+          "**Noms courants.** Les termes très répandus sont écrits simplement : cannabis, champignons à psilocybine.",
+          "**Noms botaniques.** Utilisés quand il n'existe pas de terme plus courant, par exemple Salvia divinorum.",
+          "**Forme et région.** Une note précise la forme ou le lieu : buvard, pilule, cigarette, Québec, Australie.",
+          "**Plusieurs sens.** Quand un nom désigne plus d'une substance, chaque sens est donné."
+        ] }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "Les limites des listes",
+      "blocks": [
+        { "type": "callout", "tone": "note", "title": "Un travail en cours",
+          "text": "Les auteur·es soulignent que le savoir que ces listes tentent de saisir change sans cesse, comme la langue parlée de tous les jours. Ajouts et remarques étaient les bienvenus." },
+        { "type": "list", "title": "Un mot, plusieurs substances", "items": [
+          "**Crystal** désigne la méthamphétamine dans les listes anglaise et allemande. **Cristal** désigne la MDMA en portugais, et en espagnol la MDMA ou, au Mexique, la cocaïne basée.",
+          "**Liquid** désigne le GHB en néerlandais, et le LSD en solution liquide en anglais.",
+          "**Dope** désigne l'héroïne en anglais, où le mot sert aussi pour le cannabis, et le haschich en allemand.",
+          "**Base** et **Crack** désignent la cocaïne basée, mais des formes de méthamphétamine en Australie."
+        ] },
+        { "type": "callout", "tone": "warn", "title": "Les pilules et ce qu'elles contiennent",
+          "text": "Plusieurs entrées signalent qu'une pilule vendue comme [MDMA](substance:mdma) contient souvent des produits de coupe. La liste anglaise donne des noms de comprimés de rue qui contiennent de la kétamine, des amphétamines ou un composé 2C à la place de la MDMA." },
+        { "type": "links", "items": [
+          { "label": "psychsitter.com", "url": "http://www.psychsitter.com", "note": "Le site où les auteur·es recueillaient ajouts et remarques" }
+        ] }
+      ]
+    }
+  ]
+}
