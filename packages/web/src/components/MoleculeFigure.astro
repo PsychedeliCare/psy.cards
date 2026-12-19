@@ -13,6 +13,7 @@ const { substanceKey, substanceKeys } = Astro.props;
 const layout = substanceKeys ? "combo" : "single";
 const keys = substanceKeys ?? (substanceKey ? [substanceKey] : []);
 const dataAttr = keys.join("|");
+const smilesAttr = keys.map((key) => getSubstanceStructure(key)?.smiles ?? "").join("|");
 const hasStructure = keys.some((key) => getSubstanceStructure(key));
 ---
 
@@ -22,6 +23,7 @@ const hasStructure = keys.some((key) => getSubstanceStructure(key));
       class="molecule-figure"
       data-molecule-layout={layout}
       data-substance-keys={dataAttr}
+      data-smiles={smilesAttr}
       aria-hidden="true"
     >
       {layout === "combo" ? (

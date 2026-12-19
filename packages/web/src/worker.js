@@ -291,7 +291,7 @@ const RESET_PAGE = `<!doctype html><html lang="en"><head><meta charset="utf-8"><
 })();
 </script></body></html>`;
 
-const HASHED_ASSET_PATH = /^\/_astro\//;
+const HASHED_ASSET_PATH = /^\/(?:_astro|data)\//;
 // At most once every ten minutes per tab, so it can never become a loop.
 const MISSING_SCRIPT = `var k = "psy-recovered-at", last = 0;
 try { last = Number(sessionStorage.getItem(k)) || 0; } catch (e) {}
@@ -317,9 +317,12 @@ async function hashedAsset(request, env, pathname) {
 	// see the 404, or it would keep the recovery script under that name. The
 	// browser says which it is, or src/sw.ts when it passes a page's request on.
 	const runsIt = request.headers.get("sec-fetch-dest") === "script" || request.headers.has("x-psy-script");
-	if (runsIt && pathname.endsWith(".js")) return noStore(MISSING_SCRIPT, "text/javascript");
-	// public/_headers lets browsers keep everything under /_astro/ for a year,
-	// this 404 included; the file may only be a few seconds away in a deploy.
+	if (pathname.startsWith("/_astro/") && runsIt && pathname.endsWith(".js")) {
+		return noStore(MISSING_SCRIPT, "text/javascript");
+	}
+	// public/_headers lets browsers keep everything under /_astro/ and /data/
+	// for a year, this 404 included; the file may only be a few seconds away
+	// in a deploy.
 	return new Response(null, { status: 404, headers: { "cache-control": "no-store" } });
 }
 

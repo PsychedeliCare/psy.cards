@@ -1,5 +1,6 @@
 import { initComboTooltips } from "./combo-tooltips";
 import { createComboPicker, type PickerSubstance } from "./combo-picker";
+import { prefetchCombosPack } from "../lib/data-client";
 
 type CellIndex = Map<string, Set<HTMLElement>>;
 
@@ -99,6 +100,7 @@ function initComboTable(wrap: HTMLElement): void {
   if (!bodyScroll || !headScroll || !stickyHead) return;
 
   wrap.dataset.tableInit = "true";
+  prefetchCombosPack();
   initComboTooltips(wrap);
   initCardPulls(wrap);
 

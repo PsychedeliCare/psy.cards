@@ -1,26 +1,35 @@
-import type { Locale } from "../i18n/locales";
+import type { PageI18n } from "../i18n/client";
 import { localePath } from "../i18n/locales";
-import { getColumns } from "../data/config";
-import { listComboSlugs } from "../data/combo-card-data";
 
-/** Paths (not full URLs) that should be cached for offline use in a locale. */
-export function getOfflineCachePaths(locale: Locale): string[] {
-  const columns = getColumns(locale);
+/**
+ * Paths (not full URLs) that should be cached for offline use in the active
+ * locale. Uses `#psy-i18n` exclusively so this module pulls ZERO server data
+ * into client bundles.
+ */
+export function getOfflineCachePathsFromPage(
+  pageI18n: PageI18n,
+  countryCode?: string
+): string[] {
+  const { locale, columns, data, localHashes } = pageI18n;
   const localePrefix = locale === "en" ? "" : `/${locale}`;
   const paths: string[] = [
+    localePath(locale, "/"),
     localePath(locale, "/combos"),
+    localePath(locale, "/wheel"),
     localePath(locale, "/burning-mountain"),
-    `${localePrefix || ""}/data/substances.json`,
-    `/data/effects/${locale}.json`,
+    data.combos,
+    data.search,
+    data.effects,
+    data.tools,
   ];
+
+  const cc = countryCode?.toLowerCase();
+  if (cc && localHashes[cc]) {
+    paths.push(`/data/local/${cc}.${localHashes[cc]}.json`);
+  }
 
   for (const column of columns) {
     paths.push(`${localePrefix}/card/${column.slug}`);
-    paths.push(localePath(locale, `/${column.slug}`));
-  }
-
-  for (const slug of listComboSlugs(locale)) {
-    paths.push(`${localePrefix}/combo-data/${slug}.json`);
   }
 
   return paths;

@@ -3,13 +3,7 @@
  * Watches for dynamically injected modal content (combo + substance cards).
  */
 
-import { getAllSubstanceStructures, type SubstanceStructure } from "../data/substances";
-
 type SmilesDrawerModule = typeof import("smiles-drawer").default;
-
-type SubstanceEntry = SubstanceStructure;
-
-type SubstancesMap = Record<string, SubstanceEntry>;
 
 const DRAW_OPTIONS = {
   bondLength: 22,
@@ -57,7 +51,6 @@ const DRAW_OPTIONS = {
 } as const;
 
 let drawerModule: SmilesDrawerModule | null = null;
-let substancesMap: SubstancesMap | null = null;
 let themeObserver: MutationObserver | null = null;
 let contentObserver: MutationObserver | null = null;
 let initialised = false;
@@ -79,19 +72,9 @@ async function loadDrawer(): Promise<SmilesDrawerModule> {
   return drawerModule;
 }
 
-async function loadSubstances(): Promise<SubstancesMap> {
-  if (substancesMap) return substancesMap;
-  substancesMap = getAllSubstanceStructures();
-  return substancesMap;
-}
-
-function parseSubstanceKeys(root: HTMLElement): string[] {
-  const keys = root.dataset.substanceKeys;
-  if (keys) {
-    return keys.split("|").filter(Boolean);
-  }
-  const single = root.dataset.substanceKey;
-  return single ? [single] : [];
+function parseSmilesList(root: HTMLElement): string[] {
+  const smiles = root.dataset.smiles;
+  return smiles ? smiles.split("|") : [];
 }
 
 const DEFAULT_FRAME_SIZE = 224;
@@ -161,21 +144,19 @@ async function drawSmiles(
 async function renderMoleculeFigure(root: HTMLElement): Promise<void> {
   if (root.dataset.moleculeRendered === "true") return;
 
-  const keys = parseSubstanceKeys(root);
-  if (!keys.length) return;
+  const smilesList = parseSmilesList(root);
+  if (!smilesList.some(Boolean)) return;
 
   await waitForLayout(root);
 
-  const substances = await loadSubstances();
   const layout = root.dataset.moleculeLayout ?? "single";
   const slots = root.querySelectorAll<HTMLElement>("[data-molecule-slot]");
 
   if (layout === "combo" && slots.length >= 2) {
     await Promise.all(
       Array.from(slots).map(async (slot, index) => {
-        const key = keys[index];
-        const entry = key ? substances[key] : undefined;
-        if (!entry) return;
+        const smiles = smilesList[index];
+        if (!smiles) return;
         const frame = getDrawTarget(slot);
         const svg = frame.querySelector<SVGSVGElement>(".molecule-svg");
         if (!svg) return;
@@ -183,18 +164,17 @@ async function renderMoleculeFigure(root: HTMLElement): Promise<void> {
           frame,
           DEFAULT_COMBO_FRAME_SIZE
         );
-        await drawSmiles(svg, entry.smiles, width, height);
+        await drawSmiles(svg, smiles, width, height);
       })
     );
   } else {
-    const key = keys[0];
-    const entry = key ? substances[key] : undefined;
-    if (!entry) return;
+    const smiles = smilesList[0];
+    if (!smiles) return;
     const frame = getDrawTarget(root);
     const svg = frame.querySelector<SVGSVGElement>(".molecule-svg");
     if (!svg) return;
     const { width, height } = getSquareDrawSize(frame, DEFAULT_FRAME_SIZE);
-    await drawSmiles(svg, entry.smiles, width, height);
+    await drawSmiles(svg, smiles, width, height);
   }
 
   root.dataset.moleculeRendered = "true";

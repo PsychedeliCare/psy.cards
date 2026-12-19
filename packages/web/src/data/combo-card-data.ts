@@ -10,6 +10,7 @@ import {
 import { getInteraction, type Source } from "./combos";
 import type { Definition } from "./definitions";
 import { keyToSlug, pairSlug, parsePairSlug } from "./slug";
+import { getSubstanceStructure } from "./substances";
 
 export type ComboSubstanceData = {
   key: string;
@@ -17,6 +18,7 @@ export type ComboSubstanceData = {
   slug: string;
   group: GroupName;
   review: ReviewMeta;
+  smiles?: string;
 };
 
 export type ComboCardData = {
@@ -49,6 +51,7 @@ export function getComboCardData(
         slug: colA.slug ?? keyToSlug(a),
         group: colA.group,
         review: colA.review,
+        ...(getSubstanceStructure(a)?.smiles ? { smiles: getSubstanceStructure(a)!.smiles } : {}),
       },
       {
         key: b,
@@ -56,6 +59,7 @@ export function getComboCardData(
         slug: colB.slug ?? keyToSlug(b),
         group: colB.group,
         review: colB.review,
+        ...(getSubstanceStructure(b)?.smiles ? { smiles: getSubstanceStructure(b)!.smiles } : {}),
       },
     ],
     definition,

@@ -1,6 +1,7 @@
 import { getPageI18n, getUiString } from "../i18n/client";
 import { fillOfflineCopy } from "../lib/offline-copy";
-import { getOfflineCachePaths } from "../lib/offline-urls";
+import { getOfflineCachePathsFromPage } from "../lib/offline-urls";
+import { getCountry } from "./local-info";
 import { showToast } from "./toast";
 
 const SYNC_STORAGE_KEY = "psy-cards-offline-sync";
@@ -13,7 +14,7 @@ function query<T extends Element>(selector: string): T | null {
 function buildOfflineUrls(): string[] {
   const pageI18n = getPageI18n();
   if (!pageI18n) return [];
-  return getOfflineCachePaths(pageI18n.locale).map(
+  return getOfflineCachePathsFromPage(pageI18n, getCountry().code).map(
     (path) => new URL(path, window.location.origin).href
   );
 }

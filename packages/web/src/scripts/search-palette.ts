@@ -1,24 +1,16 @@
 import Fuse from "fuse.js";
-import extendedCombosData from "../../../../packages/shared/data/combos-extended.json";
-import {
-  isUnreviewed,
-  type ReviewMeta,
-} from "../../../../packages/shared/lib/extension-types";
 import { openModalFromHref } from "./combo-modal.ts";
 import { lockPageScroll, unlockPageScroll } from "./scroll-lock.ts";
 import { getPageI18n, getUiString } from "../i18n/client";
 import type { GroupName } from "../data/config";
-import { getInteraction } from "../data/combos";
-import { getMergedDrugsMap, getSearchAliases } from "../data/drugs";
-import { getSubstanceReviewMeta } from "../data/extensions";
-import { pairSlug } from "../data/slug";
+import { loadSearchPack, prefetchSearchPack } from "../lib/data-client";
+import type { SearchPackItem } from "../lib/data-pack-types";
 
 type PageColumn = {
   key: string;
   label: string;
   slug: string;
   group: GroupName;
-  review?: ReviewMeta;
 };
 
 function getPageColumns(): PageColumn[] {
@@ -34,75 +26,9 @@ function getSubstanceBase(): string {
   return base.endsWith("/") ? base : `${base}/`;
 }
 
-function getPageLocale(): string {
-  return getPageI18n()?.locale ?? "en";
-}
-
 function getColumnMap(): Map<string, PageColumn> {
   return new Map(getPageColumns().map((column) => [column.key, column]));
 }
-
-function sortPairKeys(keyA: string, keyB: string): [string, string] {
-  const pageColumns = getPageColumns();
-  const ia = pageColumns.findIndex((column) => column.key === keyA);
-  const ib = pageColumns.findIndex((column) => column.key === keyB);
-  if (ia === -1 || ib === -1) return [keyA, keyB];
-  return ia <= ib ? [keyA, keyB] : [keyB, keyA];
-}
-
-type DrugRecord = {
-  aliases?: string[];
-  categories?: string[];
-  name?: string;
-  pretty_name?: string;
-  properties?: {
-    aliases?: unknown;
-    categories?: unknown;
-    summary?: unknown;
-    [key: string]: unknown;
-  };
-};
-
-type ExtendedSearchDocument = {
-  id: string;
-  kind: string;
-  label: string;
-  normalized?: string;
-  entryId?: string;
-  tripSitKeys?: string[];
-  pairKeys?: string[];
-  sourceTermTripSitKeys?: string[];
-  combinationKey?: string;
-  resolutionStatus?: string;
-};
-
-type ExtendedEntry = {
-  id: string;
-  tripSitKeys?: string[];
-  pairKeys?: string[];
-  combinationKey?: string;
-  slang?: string[];
-  intoxicationNames?: string[];
-  comment?: string;
-  sourceSlots?: Array<{
-    plain?: string;
-    terms?: Array<{
-      source?: string;
-      normalized?: string;
-      matchedTerm?: string;
-      tripSitKeys?: string[];
-    }>;
-  }>;
-};
-
-type ExtendedCombosData = {
-  tripSit?: {
-    comboKeys?: string[];
-    comboKeyLabels?: Record<string, string>;
-  };
-  entriesById?: Record<string, ExtendedEntry>;
-  searchDocuments?: ExtendedSearchDocument[];
-};
 
 type SearchItem = {
   id: string;
@@ -126,25 +52,43 @@ type SearchResult = {
   matchedTerm?: string;
 };
 
-function getDefaultResults(): SearchItem[] {
-  const byId = new Map(getSearchItems().map((item) => [item.id, item]));
-  const commonKeys = [
-    "amphetamines",
-    "cocaine",
-    "caffeine",
-    "mdma",
-    "lsd",
-    "mushrooms",
-    "ketamine",
-    "alcohol",
-    "ghb/gbl",
-    "benzodiazepines",
-    "cannabis",
-  ];
+const COMMON_DEFAULT_KEYS = [
+  "amphetamines",
+  "cocaine",
+  "caffeine",
+  "mdma",
+  "lsd",
+  "mushrooms",
+  "ketamine",
+  "alcohol",
+  "ghb/gbl",
+  "benzodiazepines",
+  "cannabis",
+] as const;
 
-  return commonKeys
-    .map((key) => byId.get(`substance:${key}`))
-    .filter((item): item is SearchItem => item !== undefined);
+function getDefaultResults(): SearchItem[] {
+  const columnsByKey = getColumnMap();
+  const base = getSubstanceBase();
+  const subtitle = getUiString("search.substanceCard", "Substance card");
+  const typeLabel = getUiString("search.substance", "Substance");
+
+  return COMMON_DEFAULT_KEYS.flatMap((key) => {
+    const column = columnsByKey.get(key);
+    if (!column) return [];
+    return [
+      {
+        id: `substance:${column.key}`,
+        kind: "substance" as const,
+        title: column.label,
+        subtitle,
+        href: `${base}${column.slug}`,
+        typeLabel,
+        aliases: [],
+        keywords: [],
+        group: column.group,
+      },
+    ];
+  });
 }
 
 function getResultClass(item: SearchItem): string {
@@ -286,44 +230,14 @@ function getDisplayTitle(result: SearchResult): string {
   return result.item.title;
 }
 
-type PairMeta = {
-  pairKey: string;
-  slug: string;
-  title: string;
-  subtitle: string;
-  href: string;
-  statusKey: string;
-  keys: [string, string];
-  unreviewed: boolean;
-};
-
-const drugs = getMergedDrugsMap() as unknown as Record<string, DrugRecord>;
-const extendedCombos = extendedCombosData as ExtendedCombosData;
-
-const DRUG_KEY_ALIASES: Record<string, string> = {
-  dxm: "dextromethorphan",
-  "ghb/gbl": "ghb",
-};
-
-const FEATURED_COMBO_NAMES = new Set([
-  "candy flip",
-  "hippie flip",
-  "kitty flip",
-  "speedball",
-  "nexus flip",
-  "soul bombing",
-]);
-
 let fuse: Fuse<SearchItem> | null = null;
 let searchItems: SearchItem[] | null = null;
+let searchLoadPromise: Promise<void> | null = null;
+let searchLoadFailed = false;
 let initialized = false;
 
 function isNonEmptyString(value: unknown): value is string {
   return typeof value === "string" && value.trim().length > 0;
-}
-
-function stringArray(value: unknown): string[] {
-  return Array.isArray(value) ? value.filter(isNonEmptyString) : [];
 }
 
 function uniqueStrings(values: unknown[]): string[] {
@@ -353,264 +267,58 @@ function normalize(value: string): string {
     .trim();
 }
 
-function getDrugByComboKey(key: string): DrugRecord | undefined {
-  return drugs[key] ?? drugs[DRUG_KEY_ALIASES[key] ?? ""];
+function hydrateSearchItem(item: SearchPackItem): SearchItem {
+  let href = item.href ?? "/";
+  if (item.kind === "substance") {
+    href = `${getSubstanceBase()}${item.slug ?? ""}`;
+  } else if (item.kind === "combo") {
+    href = `${getComboRoute()}?combo=${encodeURIComponent(item.comboSlug ?? "")}`;
+  }
+
+  return {
+    id: item.id,
+    kind: item.kind,
+    title: item.title,
+    subtitle: item.subtitle,
+    href,
+    typeLabel: item.typeLabel,
+    aliases: item.aliases,
+    keywords: item.keywords,
+    statusKey: item.statusKey,
+    group: item.group,
+    hue: item.hue,
+    pairKeys: item.pairKeys,
+    featured: item.featured,
+    unreviewed: item.unreviewed,
+  };
 }
 
-function getPairKeyForExtendedIndex(keyA: string, keyB: string): string {
-  const order = extendedCombos.tripSit?.comboKeys ?? [];
-  const indexA = order.indexOf(keyA);
-  const indexB = order.indexOf(keyB);
-  const safeA = indexA === -1 ? Number.MAX_SAFE_INTEGER : indexA;
-  const safeB = indexB === -1 ? Number.MAX_SAFE_INTEGER : indexB;
-
-  return safeA <= safeB ? `${keyA}|${keyB}` : `${keyB}|${keyA}`;
-}
-
-function getRouteSlug(keyA: string, keyB: string): string {
-  const [a, b] = sortPairKeys(keyA, keyB);
-  return pairSlug(a, b);
-}
-
-function addToMapSet(map: Map<string, Set<string>>, key: string, values: unknown[]): void {
-  const cleanValues = uniqueStrings(values);
-  if (cleanValues.length === 0) return;
-
-  const set = map.get(key) ?? new Set<string>();
-  cleanValues.forEach((value) => set.add(value));
-  map.set(key, set);
-}
-
-function getEntryKeywords(entry: ExtendedEntry): string[] {
-  const sourceSlotTerms =
-    entry.sourceSlots?.flatMap((slot) => [
-      slot.plain,
-      ...(slot.terms?.flatMap((term) => [
-        term.source,
-        term.normalized,
-        term.matchedTerm,
-      ]) ?? []),
-    ]) ?? [];
-
-  return uniqueStrings([
-    entry.combinationKey,
-    entry.comment,
-    ...(entry.slang ?? []),
-    ...(entry.intoxicationNames ?? []),
-    ...sourceSlotTerms,
-  ]);
-}
-
-function buildPairMeta(): Map<string, PairMeta> {
-  const pairMeta = new Map<string, PairMeta>();
-  const pageColumns = getPageColumns();
-  const columnMap = getColumnMap();
-  const comboRoute = getComboRoute();
-  const locale = getPageLocale() as import("../i18n/locales").Locale;
-
-  for (let i = 0; i < pageColumns.length; i++) {
-    for (let j = i + 1; j < pageColumns.length; j++) {
-      const columnA = pageColumns[i];
-      const columnB = pageColumns[j];
-      if (!columnA || !columnB) continue;
-
-      const [routeKeyA, routeKeyB] = sortPairKeys(columnA.key, columnB.key);
-      const routeColumnA = columnMap.get(routeKeyA);
-      const routeColumnB = columnMap.get(routeKeyB);
-      if (!routeColumnA || !routeColumnB) continue;
-
-      const pairKey = getPairKeyForExtendedIndex(columnA.key, columnB.key);
-      const interaction = getInteraction(routeKeyA, routeKeyB, locale);
-      const title = `${routeColumnA.label} + ${routeColumnB.label}`;
-      const slug = getRouteSlug(routeKeyA, routeKeyB);
-
-      pairMeta.set(pairKey, {
-        pairKey,
-        slug,
-        title,
-        subtitle: interaction.definition.label,
-        href: `${comboRoute}?combo=${encodeURIComponent(slug)}`,
-        statusKey: interaction.definition.statusKey,
-        keys: [routeKeyA, routeKeyB],
-        unreviewed: isUnreviewed(interaction.review),
+function ensureSearchLoaded(onReady?: () => void): Promise<void> {
+  if (fuse) return Promise.resolve();
+  if (!searchLoadPromise) {
+    searchLoadFailed = false;
+    searchLoadPromise = loadSearchPack().then((pack) => {
+      if (!pack) {
+        searchLoadFailed = true;
+        searchLoadPromise = null;
+        return;
+      }
+      searchItems = pack.items.map(hydrateSearchItem);
+      fuse = new Fuse(searchItems, {
+        includeScore: true,
+        ignoreLocation: true,
+        threshold: 0.34,
+        keys: [
+          { name: "title", weight: 0.48 },
+          { name: "aliases", weight: 0.34 },
+          { name: "keywords", weight: 0.2 },
+          { name: "subtitle", weight: 0.08 },
+          { name: "typeLabel", weight: 0.05 },
+        ],
       });
-    }
-  }
-
-  return pairMeta;
-}
-
-function buildSearchItems(): SearchItem[] {
-  const pairMeta = buildPairMeta();
-  const substanceAliases = new Map<string, Set<string>>();
-  const comboAliases = new Map<string, Set<string>>();
-  const comboKeywords = new Map<string, Set<string>>();
-  const aliasItems = new Map<string, SearchItem>();
-
-  for (const entry of Object.values(extendedCombos.entriesById ?? {})) {
-    const labels = uniqueStrings([
-      ...(entry.slang ?? []),
-      ...(entry.intoxicationNames ?? []),
-    ]);
-    const keywords = getEntryKeywords(entry);
-
-    for (const pairKey of entry.pairKeys ?? []) {
-      const meta = pairMeta.get(pairKey);
-      if (!meta) continue;
-
-      addToMapSet(comboAliases, pairKey, labels);
-      addToMapSet(comboKeywords, pairKey, keywords);
-
-      for (const label of labels) {
-        const normalizedLabel = normalize(label);
-        const aliasId = `combo-name:${pairKey}:${normalizedLabel}`;
-        if (aliasItems.has(aliasId)) continue;
-
-        aliasItems.set(aliasId, {
-          id: aliasId,
-          kind: "combo",
-          title: label,
-          subtitle: meta.subtitle,
-          href: meta.href,
-          typeLabel: getUiString("search.comboName", "Combo name"),
-          aliases: [meta.title],
-          keywords: uniqueStrings([
-            ...keywords,
-            ...meta.keys,
-            meta.title,
-            meta.subtitle,
-          ]),
-          statusKey: meta.statusKey,
-          pairKeys: meta.keys,
-          featured: FEATURED_COMBO_NAMES.has(normalizedLabel),
-          unreviewed: meta.unreviewed,
-        });
-      }
-    }
-  }
-
-  for (const doc of extendedCombos.searchDocuments ?? []) {
-    const pairKeys = doc.pairKeys ?? [];
-    const values = [doc.label, doc.normalized, doc.combinationKey];
-
-    for (const pairKey of pairKeys) {
-      if (!pairMeta.has(pairKey)) continue;
-
-      if (doc.kind === "slang" || doc.kind === "intoxication-name") {
-        addToMapSet(comboAliases, pairKey, values);
-      } else {
-        addToMapSet(comboKeywords, pairKey, values);
-      }
-    }
-
-    const sourceKeys = doc.sourceTermTripSitKeys ?? [];
-    if (doc.kind === "source-term" && sourceKeys.length === 1) {
-      const key = sourceKeys[0];
-      if (key && getColumnMap().has(key)) {
-        addToMapSet(substanceAliases, key, values);
-      }
-    }
-  }
-
-  const items: SearchItem[] = getPageColumns().map((column) => {
-    const drug = getDrugByComboKey(column.key);
-    const aliases = uniqueStrings([
-      column.key,
-      drug?.name,
-      drug?.pretty_name,
-      ...getSearchAliases(column.key),
-      ...Array.from(substanceAliases.get(column.key) ?? []),
-    ]).filter((alias) => normalize(alias) !== normalize(column.label));
-
-    return {
-      id: `substance:${column.key}`,
-      kind: "substance",
-      title: column.label,
-      subtitle: getUiString("search.substanceCard", "Substance card"),
-      href: `${getSubstanceBase()}${column.slug}`,
-      typeLabel: getUiString("search.substance", "Substance"),
-      aliases,
-      keywords: uniqueStrings([
-        column.key,
-        column.label,
-        drug?.name,
-        drug?.pretty_name,
-        drug?.properties?.summary,
-        ...(drug?.categories ?? []),
-        ...stringArray(drug?.properties?.categories),
-        ...aliases,
-      ]),
-      group: column.group,
-      unreviewed: isUnreviewed(column.review ?? getSubstanceReviewMeta(column.key)),
-    };
-  });
-
-  for (const meta of pairMeta.values()) {
-    const aliases = Array.from(comboAliases.get(meta.pairKey) ?? []);
-    const keywords = Array.from(comboKeywords.get(meta.pairKey) ?? []);
-
-    items.push({
-      id: `combo:${meta.pairKey}`,
-      kind: "combo",
-      title: meta.title,
-      subtitle: meta.subtitle,
-      href: meta.href,
-      typeLabel: getUiString("search.combo", "Combo"),
-      aliases,
-      keywords: uniqueStrings([
-        ...meta.keys,
-        meta.title,
-        meta.subtitle,
-        ...aliases,
-        ...keywords,
-      ]),
-      statusKey: meta.statusKey,
-      pairKeys: meta.keys,
-      featured: false,
-      unreviewed: meta.unreviewed,
     });
   }
-
-  items.push(...aliasItems.values());
-
-  for (const tool of getPageI18n()?.tools ?? []) {
-    items.push({
-      id: `tool:${tool.id}`,
-      kind: "tool",
-      title: tool.title,
-      subtitle: tool.subtitle,
-      href: tool.href,
-      typeLabel: getUiString("search.tool", "Tool"),
-      aliases: [tool.id],
-      keywords: uniqueStrings([tool.id, tool.title, tool.subtitle]),
-      hue: tool.hue,
-      unreviewed: tool.unreviewed,
-    });
-  }
-
-  return items;
-}
-
-function getSearchItems(): SearchItem[] {
-  searchItems ??= buildSearchItems();
-  return searchItems;
-}
-
-function getFuse(): Fuse<SearchItem> {
-  fuse ??= new Fuse(getSearchItems(), {
-    includeScore: true,
-    ignoreLocation: true,
-    threshold: 0.34,
-    keys: [
-      { name: "title", weight: 0.48 },
-      { name: "aliases", weight: 0.34 },
-      { name: "keywords", weight: 0.2 },
-      { name: "subtitle", weight: 0.08 },
-      { name: "typeLabel", weight: 0.05 },
-    ],
-  });
-
-  return fuse;
+  return onReady ? searchLoadPromise.then(onReady) : searchLoadPromise;
 }
 
 function dedupeByHref(items: SearchItem[]): SearchItem[] {
@@ -626,15 +334,17 @@ function dedupeByHref(items: SearchItem[]): SearchItem[] {
   return out;
 }
 
-function search(query: string): SearchResult[] {
+function search(query: string): SearchResult[] | null {
   const trimmed = query.trim();
   if (!trimmed) {
     return getDefaultResults().map((item) => ({ item }));
   }
 
+  if (!fuse) return null;
+
   const normalizedQuery = normalize(trimmed);
   return dedupeByHref(
-    getFuse()
+    fuse
       .search(trimmed, { limit: 24 })
       .map((result) => result.item)
       .sort((a, b) => {
@@ -791,7 +501,25 @@ export function initSearchPalette(): void {
 
   const renderResults = () => {
     const { input, results } = ensurePalette();
-    currentResults = search(input.value);
+    const found = search(input.value);
+    if (found === null) {
+      currentResults = [];
+      activeIndex = 0;
+      results.replaceChildren();
+      const status = document.createElement("p");
+      status.className = "search-palette__empty";
+      status.textContent = searchLoadFailed
+        ? getUiString("dial.error", "Could not load search index.")
+        : getUiString("dial.loading", "Loading…");
+      results.appendChild(status);
+      input.removeAttribute("aria-activedescendant");
+      void ensureSearchLoaded(() => {
+        if (palette?.overlay.dataset.open === "true") renderResults();
+      });
+      return;
+    }
+
+    currentResults = found;
     activeIndex = 0;
     results.replaceChildren();
 
@@ -811,12 +539,6 @@ export function initSearchPalette(): void {
       link.className = getResultClass(item);
       link.href = item.href;
       link.dataset.searchResult = String(index);
-      if (item.kind === "tool") {
-        const typeBadge = document.createElement("span");
-        typeBadge.className = "search-palette__result-type";
-        typeBadge.textContent = item.typeLabel;
-        titleRow.appendChild(typeBadge);
-      }
 
       if (item.unreviewed) {
         link.dataset.unreviewed = "true";
@@ -908,6 +630,9 @@ export function initSearchPalette(): void {
     overlay.dataset.open = "true";
     document.documentElement.setAttribute("data-search-palette-open", "");
     input.value = initialQuery;
+    void ensureSearchLoaded(() => {
+      if (overlay.dataset.open === "true") renderResults();
+    });
     renderResults();
     // Focus synchronously so mobile browsers keep the user-gesture activation chain.
     focusSearchInput();
@@ -949,6 +674,8 @@ export function initSearchPalette(): void {
         open();
       };
 
+      trigger.addEventListener("pointerenter", () => prefetchSearchPack(), { passive: true });
+      trigger.addEventListener("focus", () => prefetchSearchPack(), { passive: true });
       trigger.addEventListener("pointerdown", (event) => {
         if (event.button !== 0) return;
         openFromTrigger(event);

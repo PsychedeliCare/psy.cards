@@ -1,6 +1,7 @@
 import type { Locale } from "./locales";
 import type { UiMessages } from "./ui";
 import type { GroupName } from "../data/config";
+import type { LocaleDataUrls } from "../lib/data-pack-types";
 
 export type PageI18n = {
   locale: Locale;
@@ -13,19 +14,26 @@ export type PageI18n = {
   }>;
   comboRoute: string;
   substanceBase: string;
-  /** The Tools section, for the search palette (i18n/page-tools.ts). */
-  tools?: Array<{ id: string; title: string; subtitle: string; href: string; unreviewed: boolean }>;
+  data: LocaleDataUrls;
+  localHashes: Record<string, string>;
 };
 
+let cachedPageI18n: PageI18n | null | undefined;
+
 export function getPageI18n(): PageI18n | null {
+  if (cachedPageI18n !== undefined) return cachedPageI18n;
   if (typeof document === "undefined") return null;
   const el = document.getElementById("psy-i18n");
-  if (!el?.textContent) return null;
-  try {
-    return JSON.parse(el.textContent) as PageI18n;
-  } catch {
+  if (!el?.textContent) {
+    cachedPageI18n = null;
     return null;
   }
+  try {
+    cachedPageI18n = JSON.parse(el.textContent) as PageI18n;
+  } catch {
+    cachedPageI18n = null;
+  }
+  return cachedPageI18n;
 }
 
 function lookup(messages: unknown, key: string): unknown {

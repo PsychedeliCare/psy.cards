@@ -37,9 +37,14 @@ const checks = [
 		assetPath: "/card/lsd/",
 	},
 	{
-		url: "https://bm.psy.cards/combo-data/lsd~mdma.json",
+		url: "https://bm.psy.cards/data/en/combos.abc12345.json",
 		status: 200,
-		assetPath: "/combo-data/lsd~mdma.json",
+		assetPath: "/data/en/combos.abc12345.json",
+	},
+	{
+		url: "https://psy.cards/data/en/gone.abc12345.json",
+		status: 404,
+		cacheControl: "no-store",
 	},
 	{
 		url: "https://bm.psy.cards/assets/burningmountain-logo.png",

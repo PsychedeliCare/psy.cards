@@ -31,18 +31,19 @@ const OFFLINE_EPOCH = 1;
 const OFFLINE_PREFIX = "psy-offline-";
 /** The site itself: exactly the files in the build manifest. */
 const OFFLINE_CACHE = `${OFFLINE_PREFIX}${OFFLINE_EPOCH}`;
-/** Content outside the manifest (combination data), kept as it is requested. */
-const CONTENT_CACHE = "psy-cards-content-v3";
-/** Filled cache-first by earlier workers, so their content can be wrong. */
-const DISCARDED_CACHES = ["psy-cards-content", "psy-cards-content-v2"];
+/** On-demand content outside the manifest (per-country data packs), kept by content hash. */
+const CONTENT_CACHE = "psy-cards-content-v4";
+/** Filled by earlier workers, discarded on activation. */
+const DISCARDED_CACHES = ["psy-cards-content", "psy-cards-content-v2", "psy-cards-content-v3"];
 
 const REVISION_HEADER = "x-psy-revision";
 const NETWORK_TIMEOUT_MS = 3000;
 const FILL_CONCURRENCY = 6;
 
-const CONTENT_PATH = /^\/(?:(?:fr|de|it)\/)?(?:card|combo-data|data)\//;
+const CONTENT_PATH = /^\/(?:(?:fr|de|it)\/)?card\//;
 const NESTED_DETAIL_PATH = /^(\/(?:fr|de|it))?\/([a-z0-9-]+)\/(?:about|body|doses|ld50|spacing|effects|combinations|dependence|help|emergency|legal)(?:\/[a-z0-9-]+)?\/$/;
-const HASHED_PATH = /^\/_astro\//;
+const HASHED_PATH = /^\/(?:_astro|data)\//;
+const LOCAL_PACK_PREFIX = /^(\/data\/local\/[a-z]{2}\.)/;
 /** Always left to the browser, so they work whatever state this worker is in. */
 const UNTOUCHED_PATH = /^\/(?:sw\.js|version\.json|cache(?:\/.*)?)$/;
 
@@ -67,7 +68,7 @@ function canonicalPath(pathname: string): string {
 }
 
 function localeOf(pathname: string): string | null {
-  return pathname.match(/^\/(fr|de|it)\//)?.[1] ?? null;
+  return pathname.match(/^\/(fr|de|it)\//)?.[1] ?? pathname.match(/^\/data\/(en|fr|de|it)\//)?.[1] ?? null;
 }
 
 /** Offline copies made by earlier workers, replaced once ours is complete. */
@@ -135,7 +136,7 @@ self.addEventListener("fetch", (event) => {
   if (CONTENT_PATH.test(path) || isPagePath(path)) {
     event.respondWith(networkFirst(event, path));
   } else if (HASHED_PATH.test(path) || MANIFEST.has(path)) {
-    event.respondWith(currentFile(request, path));
+    event.respondWith(currentFile(event, path));
   }
 });
 
@@ -154,11 +155,35 @@ async function networkFirst(event: FetchEvent, path: string): Promise<Response> 
   return (await findStored(path)) ?? network;
 }
 
-/** Scripts, styles, fonts, images: stored copies only if they are the right revision. */
-async function currentFile(request: Request, path: string): Promise<Response> {
+async function storeDataPack(path: string, response: Response): Promise<void> {
+  const cache = await caches.open(CONTENT_CACHE);
+  const localPrefix = path.match(LOCAL_PACK_PREFIX)?.[1];
+  if (localPrefix) {
+    const keys = await cache.keys();
+    await Promise.all(
+      keys
+        .filter((key) => {
+          const keyPath = new URL(key.url).pathname;
+          return keyPath.startsWith(localPrefix) && keyPath !== path;
+        })
+        .map((key) => cache.delete(key))
+    );
+  }
+  await cache.put(path, response);
+}
+
+/** Scripts, styles, fonts, images and content-hashed data packs. */
+async function currentFile(event: FetchEvent, path: string): Promise<Response> {
+  const { request } = event;
   if (HASHED_PATH.test(path)) {
-    const response = (await findStored(path)) ?? (await fetch(request));
-    if (response.status !== 404 || request.destination !== "script") return response;
+    const stored = await findStored(path);
+    if (stored) return stored;
+    const response = await fetch(request);
+    if (response.status === 200 && path.startsWith("/data/") && !MANIFEST.has(path)) {
+      const copy = storable(response.clone());
+      event.waitUntil(storeDataPack(path, copy).catch(() => {}));
+    }
+    if (response.status !== 404 || request.destination !== "script" || !path.startsWith("/_astro/")) return response;
     // A page from an earlier build. The server has a script for it that leads
     // to the current one, but can't see from here that a script was wanted.
     return fetch(request.url, { headers: { "X-Psy-Script": "1" } });

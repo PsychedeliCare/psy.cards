@@ -1,9 +1,9 @@
 /**
  * What the tool pages and the dose clock share in the browser: strings,
- * the per-substance data of `/data/tools/<locale>.json`, country data and a
- * few formatters.
+ * the per-substance tools pack, country data and a few formatters.
  */
 import { fillTemplate, getPageI18n, getToolList, getToolString, getUiString } from "../../i18n/client";
+import { loadLocalInfo, loadToolsData } from "../../lib/data-client";
 import type { ToolSubstance, ToolsData } from "../../data/tools-data";
 import type { LocalInfo } from "../../data/local-info";
 import { elapsedParts, hoursSince, phaseAt, type ClockPhase, type ToolTiming } from "../../lib/tools/dose-phase";
@@ -37,19 +37,8 @@ export function ui(key: string, vars?: Vars, fallback = ""): string {
   return vars ? fillTemplate(text, vars) : text;
 }
 
-let dataRequest: Promise<ToolsData | null> | undefined;
-
 export function toolsData(): Promise<ToolsData | null> {
-  if (!dataRequest) {
-    const request = fetch(`/data/tools/${pageLocale()}.json`)
-      .then((response) => (response.ok ? (response.json() as Promise<ToolsData>) : null))
-      .catch(() => null);
-    dataRequest = request;
-    void request.then((value) => {
-      if (value === null && dataRequest === request) dataRequest = undefined;
-    });
-  }
-  return dataRequest;
+  return loadToolsData();
 }
 
 export async function substanceMap(): Promise<Map<string, ToolSubstance>> {
@@ -57,22 +46,8 @@ export async function substanceMap(): Promise<Map<string, ToolSubstance>> {
   return new Map((data?.substances ?? []).map((substance) => [substance.key, substance]));
 }
 
-const localRequests = new Map<string, Promise<LocalInfo | null>>();
-
 export function localInfo(code: string | undefined): Promise<LocalInfo | null> {
-  if (!code) return Promise.resolve(null);
-  let request = localRequests.get(code);
-  if (!request) {
-    const pending = fetch(`/data/local/${code.toLowerCase()}.json`)
-      .then((response) => (response.ok ? (response.json() as Promise<LocalInfo>) : null))
-      .catch(() => null);
-    request = pending;
-    localRequests.set(code, request);
-    void pending.then((value) => {
-      if (value === null && localRequests.get(code) === pending) localRequests.delete(code);
-    });
-  }
-  return request;
+  return loadLocalInfo(code);
 }
 
 export function countryName(code: string, fallback?: string): string {

@@ -4,8 +4,8 @@
  * - Intercepts clicks on `[data-substance]` / `[data-combo]` anchors inside
  *   the table (and the card itself, for cross-links between cards).
  * - Substance cards are fetched from `/card/<slug>` pre-rendered fragments.
- * - Combo cards are loaded from static JSON at `/combo-data/<slug>.json` and
- *   rendered client-side so the build does not emit a page per combo.
+ * - Combo cards are loaded from the content-hashed combos pack under `/data/`
+ *   and rendered client-side so the build does not emit a page per combo.
  * - Supports direct static visits to `/combos?combo=a~b` and SSR visits to
  *   `/:substance`.
  * - Handles Escape, backdrop click, and popstate.
@@ -18,10 +18,8 @@ import { lockPageScroll, unlockPageScroll } from "./scroll-lock.ts";
 import { dismissCardStack } from "./substance-card.ts";
 import { parseCardRoute } from "../lib/card-routes";
 import { getPageI18n, getUiString } from "../i18n/client";
-import {
-  getComboCardDataBySlug,
-  type ComboCardData as BundledComboCardData,
-} from "../data/combo-card-data";
+import type { ComboCardData as BundledComboCardData } from "../data/combo-card-data";
+import { loadComboCard } from "../lib/data-client";
 import {
   isUnreviewed,
   type ReviewMeta,
@@ -37,7 +35,6 @@ const BURNING_MOUNTAIN_SEGMENT = "burning-mountain";
 const LOCALIZED_LOCALES = ["fr", "de", "it"] as const;
 let rootRoute = DEFAULT_ROOT_ROUTE;
 let cardRoutePrefix = "/card";
-let comboDataRoutePrefix = "/combo-data";
 let substancePathPrefix = "/";
 let returnFocus: HTMLElement | null = null;
 let modalOrigin: Element | null = null;
@@ -54,7 +51,6 @@ function configureLocaleRoutes(): void {
   const localePrefix =
     pageI18n && pageI18n.locale !== "en" ? `/${pageI18n.locale}` : "";
   cardRoutePrefix = `${localePrefix}/card`;
-  comboDataRoutePrefix = `${localePrefix}/combo-data`;
   substancePathPrefix = localePrefix ? `${localePrefix}/` : "/";
 }
 
@@ -287,19 +283,7 @@ async function fetchSubstanceCardFragment(slug: string): Promise<Node | null> {
 }
 
 async function fetchComboData(slug: string): Promise<ComboCardData | null> {
-  const locale = getPageI18n()?.locale ?? "en";
-  const bundled = getComboCardDataBySlug(slug, locale);
-  if (bundled) return bundled;
-
-  try {
-    const res = await fetch(`${comboDataRoutePrefix}/${slug}.json`, {
-      headers: { Accept: "application/json" },
-    });
-    if (!res.ok) return null;
-    return (await res.json()) as ComboCardData;
-  } catch {
-    return null;
-  }
+  return loadComboCard(slug);
 }
 
 function createSvgIcon(name: IconName): SVGSVGElement {
@@ -334,11 +318,12 @@ function createElement<K extends keyof HTMLElementTagNameMap>(
   return el;
 }
 
-function createMoleculeFigure(keys: [string, string]): HTMLElement {
+function createMoleculeFigure(keys: [string, string], smiles: [string, string]): HTMLElement {
   const figure = createElement("div", "molecule-figure");
   figure.setAttribute("aria-hidden", "true");
   figure.dataset.moleculeLayout = "combo";
   figure.dataset.substanceKeys = keys.join("|");
+  figure.dataset.smiles = smiles.join("|");
 
   for (let index = 0; index < 2; index++) {
     if (index > 0) {
@@ -499,7 +484,7 @@ function renderComboCard(data: ComboCardData): HTMLElement {
     article.dataset.unreviewed = "true";
   }
 
-  article.appendChild(createMoleculeFigure([a.key, b.key]));
+  article.appendChild(createMoleculeFigure([a.key, b.key], [a.smiles ?? "", b.smiles ?? ""]));
 
   const header = createElement("header", "card-header");
   const statusBar = createElement("div", "status-bar status-surface");
@@ -813,11 +798,20 @@ export async function openModalFromHref(href: string, push = true): Promise<bool
   return true;
 }
 
+function isStandaloneCardPage(): boolean {
+  return Boolean(document.querySelector("[data-modal-slot][data-standalone-card]"));
+}
+
 function handleClose(): void {
   const root = document.querySelector<HTMLElement>("[data-modal-root]");
   if (!root) return;
   const isOpen = root.getAttribute("data-open") === "true";
   if (!isOpen || closing) return;
+
+  if (isStandaloneCardPage()) {
+    window.location.assign(rootRoute);
+    return;
+  }
 
   closeModal(root);
 
@@ -888,6 +882,10 @@ function handlePopState(): void {
   if (!root) return;
   const target = getInitialModalTarget();
   if (!target) {
+    if (isStandaloneCardPage()) {
+      window.location.assign(rootRoute);
+      return;
+    }
     closeModal(root);
     return;
   }

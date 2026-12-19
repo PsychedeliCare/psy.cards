@@ -1,5 +1,4 @@
 ---
-import Icon from "./Icon.astro";
 import { getInteraction } from "../data/combos";
 import { pairSlug } from "../data/slug";
 import { sortPair } from "../data/config";
@@ -64,11 +63,16 @@ const tooltipTitle = `${rowLabel} + ${colLabel} = ${definition.label}`;
     data-col={colKey}
     aria-label={ariaLabel}
   >
-    <Icon
-      name={definition.icon}
-      size="1.72em"
+    <svg
+      viewBox="0 0 256 256"
+      width="1.72em"
+      height="1.72em"
       class="combo-cell__icon"
-    />
+      aria-hidden="true"
+      fill="currentColor"
+    >
+      <use href={`#psy-status-${definition.icon}`} />
+    </svg>
   </a>
 </div>
 

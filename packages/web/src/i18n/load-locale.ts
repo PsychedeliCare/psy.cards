@@ -163,6 +163,9 @@ function loadDrugOverlays(locale: Locale): Record<string, Record<string, unknown
 }
 
 const drugOverlaysCache = new Map<Locale, Record<string, Record<string, unknown>>>();
+const mergedComboNotesCache = new Map<Locale, Record<string, OverlayEntry>>();
+const mergedClassDescCache = new Map<Locale, Record<string, OverlayEntry>>();
+const localeBundleCache = new Map<Locale, LocaleBundle>();
 
 export function getDrugOverlays(locale: Locale): Record<string, Record<string, unknown>> {
   if (!drugOverlaysCache.has(locale)) {
@@ -172,42 +175,57 @@ export function getDrugOverlays(locale: Locale): Record<string, Record<string, u
 }
 
 function getMergedComboNotes(locale: Locale): Record<string, OverlayEntry> {
-  const ext = findLocaleGlob(
-    extComboNoteModules,
-    `/i18n/extensions/${locale}/combo-notes.json`
-  );
-  return ext ? { ...comboNotesByLocale[locale], ...ext } : comboNotesByLocale[locale];
+  if (!mergedComboNotesCache.has(locale)) {
+    const ext = findLocaleGlob(
+      extComboNoteModules,
+      `/i18n/extensions/${locale}/combo-notes.json`
+    );
+    mergedComboNotesCache.set(
+      locale,
+      ext ? { ...comboNotesByLocale[locale], ...ext } : comboNotesByLocale[locale]
+    );
+  }
+  return mergedComboNotesCache.get(locale)!;
 }
 
 function getMergedClassDescriptions(locale: Locale): Record<string, OverlayEntry> {
-  const ext = findLocaleGlob(
-    extClassDescModules,
-    `/i18n/extensions/${locale}/class-descriptions.json`
-  );
-  return ext ? { ...classDescByLocale[locale], ...ext } : classDescByLocale[locale];
+  if (!mergedClassDescCache.has(locale)) {
+    const ext = findLocaleGlob(
+      extClassDescModules,
+      `/i18n/extensions/${locale}/class-descriptions.json`
+    );
+    mergedClassDescCache.set(
+      locale,
+      ext ? { ...classDescByLocale[locale], ...ext } : classDescByLocale[locale]
+    );
+  }
+  return mergedClassDescCache.get(locale)!;
 }
 
 export function getLocaleBundle(locale: Locale): LocaleBundle {
-  const tripsit = tripsitByLocale[locale];
-  const extDrugLabels = findLocaleGlob(
-    extDrugLabelModules,
-    `/i18n/extensions/${locale}/drug-labels.json`
-  );
-  const drugLabels = mergeDrugLabels(tripsit.drugs, {
-    ...drugLabelsAugment[locale],
-    ...(extDrugLabels ?? {}),
-  });
+  if (!localeBundleCache.has(locale)) {
+    const tripsit = tripsitByLocale[locale];
+    const extDrugLabels = findLocaleGlob(
+      extDrugLabelModules,
+      `/i18n/extensions/${locale}/drug-labels.json`
+    );
+    const drugLabels = mergeDrugLabels(tripsit.drugs, {
+      ...drugLabelsAugment[locale],
+      ...(extDrugLabels ?? {}),
+    });
 
-  return {
-    locale,
-    ui: uiByLocale[locale],
-    tripsit,
-    drugLabels,
-    comboNotes: getMergedComboNotes(locale),
-    statusDefinitions: statusDefsByLocale[locale],
-    classDescriptions: getMergedClassDescriptions(locale),
-    drugOverlays: getDrugOverlays(locale),
-  };
+    localeBundleCache.set(locale, {
+      locale,
+      ui: uiByLocale[locale],
+      tripsit,
+      drugLabels,
+      comboNotes: getMergedComboNotes(locale),
+      statusDefinitions: statusDefsByLocale[locale],
+      classDescriptions: getMergedClassDescriptions(locale),
+      drugOverlays: getDrugOverlays(locale),
+    });
+  }
+  return localeBundleCache.get(locale)!;
 }
 
 export function getUiMessages(locale: Locale): UiMessages {

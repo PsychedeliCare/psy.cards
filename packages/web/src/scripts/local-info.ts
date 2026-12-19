@@ -4,10 +4,11 @@
  *
  * Cards are static HTML; the visitor's country (chosen in the country
  * picker, else guessed from the time zone / browser language) lives in this
- * browser only. Its data comes from `/data/local/<cc>.json`.
+ * browser only. Its data comes from the hashed `/data/local/<cc>.<hash>.json`.
  */
 
 import { getPageI18n, getUiString } from "../i18n/client";
+import { loadLocalInfo } from "../lib/data-client";
 import type { LegalStatus, LocalInfo, Organisation } from "../data/local-info";
 
 const STORAGE_KEY = "psy.cards:country";
@@ -50,7 +51,6 @@ const SERVICE_ICONS: Record<string, string> = {
 };
 
 let initialised = false;
-const requests = new Map<string, Promise<LocalInfo | null>>();
 
 function storage(): Storage | undefined {
   try {
@@ -115,17 +115,7 @@ function currentCode(): string | undefined {
 }
 
 function load(code: string): Promise<LocalInfo | null> {
-  let request = requests.get(code);
-  if (!request) {
-    request = fetch(`/data/local/${code.toLowerCase()}.json`)
-      .then((response) => (response.ok ? (response.json() as Promise<LocalInfo>) : null))
-      .catch(() => null);
-    requests.set(code, request);
-    void request.then((value) => {
-      if (value === null && requests.get(code) === request) requests.delete(code);
-    });
-  }
-  return request;
+  return loadLocalInfo(code);
 }
 
 function flag(code: string): string {

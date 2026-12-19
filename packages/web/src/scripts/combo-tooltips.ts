@@ -1,4 +1,6 @@
 import { getUiString } from "../i18n/client";
+import { getLoadedCombosPack, loadCombosPack } from "../lib/data-client";
+import { getComboNoteFromPack } from "../lib/data-pack-types";
 
 const TOOLTIP_GAP = 10;
 const VIEWPORT_GUTTER = 8;
@@ -9,17 +11,6 @@ function getTooltipCell(target: EventTarget | null): HTMLElement | null {
   if (!(target instanceof Element)) return null;
   const cell = target.closest<HTMLElement>("[data-combo-tooltip]");
   return cell instanceof HTMLElement ? cell : null;
-}
-
-function readTooltipNotes(root: HTMLElement): Record<string, string> {
-  const data = root.querySelector<HTMLScriptElement>("[data-combo-tooltip-notes]");
-  if (!data?.textContent) return {};
-
-  try {
-    return JSON.parse(data.textContent) as Record<string, string>;
-  } catch {
-    return {};
-  }
 }
 
 export function initComboTooltips(root: HTMLElement): void {
@@ -34,7 +25,6 @@ export function initComboTooltips(root: HTMLElement): void {
   let note: HTMLSpanElement | null = null;
   let hideTimer = 0;
   let positionFrame = 0;
-  const tooltipNotes = readTooltipNotes(root);
 
   const cancelHide = () => {
     window.clearTimeout(hideTimer);
@@ -126,7 +116,9 @@ export function initComboTooltips(root: HTMLElement): void {
       ? getUiString("review.bannerTitle", "Not yet peer-reviewed")
       : "";
     review.hidden = !isUnreviewedCell;
-    const noteText = tooltipNotes[cell.dataset.tooltipKey ?? ""] ?? "";
+    const tooltipKey = cell.dataset.tooltipKey ?? "";
+    const loadedPack = getLoadedCombosPack();
+    const noteText = loadedPack ? (getComboNoteFromPack(loadedPack, tooltipKey) ?? "") : "";
     note.textContent = noteText;
     note.hidden = !noteText;
     tooltip.className = `combo-tooltip status-${cell.dataset.tooltipStatus ?? "unknown"}`;
@@ -136,6 +128,17 @@ export function initComboTooltips(root: HTMLElement): void {
     tooltip.dataset.open = "true";
     tooltip.dataset.positioned = "false";
     schedulePosition();
+
+    if (!loadedPack && tooltipKey) {
+      void loadCombosPack().then((pack) => {
+        if (!pack || !note || activeCell !== cell || tooltip?.dataset.open !== "true") return;
+        const text = getComboNoteFromPack(pack, tooltipKey) ?? "";
+        if (!text) return;
+        note.textContent = text;
+        note.hidden = false;
+        schedulePosition();
+      });
+    }
   };
 
   root.addEventListener("pointerover", (event) => {

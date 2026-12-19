@@ -34,11 +34,10 @@ export const PWA_GLOB_IGNORES = [
   // Unlisted look at our Instagram posts; its videos need a connection anyway.
   "preview/**",
   "_astro/ChemsexGuidePage.*",
-  // Combination cards are built from data bundled with the page scripts; the
-  // JSON copies are a network fallback, and the "Download for offline use"
-  // panel caches them on request. Print layouts are for printing, online.
-  "combo-data/**",
-  "*/combo-data/**",
+  // Per-country legal/organisation packs are content-hashed and cached on
+  // demand as each visitor uses their country, rather than pre-downloading all
+  // 50 countries. Print layouts are for printing, online.
+  "data/local/**",
   "print/**",
   "*/print/**",
   "print-cards/**",

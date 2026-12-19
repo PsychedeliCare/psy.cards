@@ -11,7 +11,7 @@ import type { Locale } from "../i18n/locales";
 import { getUiMessages } from "../i18n/load-locale";
 import { localePath } from "../i18n/locales";
 import { getColumns } from "../data/config";
-import { pageTools } from "../i18n/page-tools";
+import { getLocaleDataUrls, getLocalHashes } from "../data/packs";
 import { stripLocalePrefix } from "../i18n/paths";
 
 interface Props {
@@ -48,14 +48,50 @@ const resolvedTitle = title ?? meta.siteTitle;
 const resolvedDescription = description ?? meta.siteDescription;
 const ogImage = new URL("/assets/opengraph.jpg", Astro.site ?? Astro.url.origin).href;
 const currentPath = stripLocalePrefix(Astro.url.pathname);
+const CLIENT_UI_KEYS = [
+  "body",
+  "card",
+  "cardContribute",
+  "cart",
+  "clock",
+  "comboCard",
+  "comboTable",
+  "country",
+  "dial",
+  "effects",
+  "footer",
+  "groups",
+  "layout",
+  "meta",
+  "offlineCache",
+  "review",
+  "search",
+  "smilesCitation",
+  "substanceCard",
+  "timeline",
+] as const;
+
+const clientUi: Record<string, unknown> = {};
+for (const key of CLIENT_UI_KEYS) {
+  if (key in ui) {
+    clientUi[key] = (ui as Record<string, unknown>)[key];
+  }
+}
+
 const i18nPayload = JSON.stringify({
   locale,
-  ui,
-  columns: getColumns(locale),
+  ui: clientUi,
+  columns: getColumns(locale).map(({ key, label, slug, group }) => ({
+    key,
+    label,
+    slug,
+    group,
+  })),
   comboRoute,
   substanceBase,
-  tools: pageTools(locale),
-});
+  data: getLocaleDataUrls(locale),
+  localHashes: getLocalHashes(),
+}).replaceAll("<", "\\u003c");
 ---
 
 <!doctype html>

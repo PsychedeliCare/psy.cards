@@ -12,6 +12,7 @@
  */
 
 import { getPageI18n, getUiString } from "../i18n/client";
+import { loadEffectsCatalog, type SubjectiveEffectsCatalog } from "../lib/data-client";
 import { buildCardRoute, parseCardRoute, type DetailSlug } from "../lib/card-routes";
 import { swipeCommits, swipeDirection } from "../lib/card-paging";
 import { getEffectIllustrationKey, renderEffectIllustrationSvg } from "../lib/effect-illustrations";
@@ -381,35 +382,8 @@ function observeDecks(root: ParentNode): void {
 
 /* ---------- Subjective effects catalog (lazy-fetched per locale) ---------- */
 
-type SubjectiveEffectEntry = {
-  id: string;
-  pwKey: string;
-  name: string;
-  description: string;
-  category: string;
-  url: string;
-  substances: Array<{
-    key: string;
-    slug: string;
-    label: string;
-    group: string;
-  }>;
-};
-
-type SubjectiveEffectsCatalog = Record<string, SubjectiveEffectEntry>;
-
-const effectsCatalogCache = new Map<string, Promise<SubjectiveEffectsCatalog | null>>();
-
-function getEffectsCatalog(locale?: string): Promise<SubjectiveEffectsCatalog | null> {
-  const lang = locale ?? getPageI18n()?.locale ?? "en";
-  let pending = effectsCatalogCache.get(lang);
-  if (!pending) {
-    pending = fetch(`/data/effects/${encodeURIComponent(lang)}.json`)
-      .then((res) => (res.ok ? (res.json() as Promise<SubjectiveEffectsCatalog>) : null))
-      .catch(() => null);
-    effectsCatalogCache.set(lang, pending);
-  }
-  return pending;
+function getEffectsCatalog(): Promise<SubjectiveEffectsCatalog | null> {
+  return loadEffectsCatalog();
 }
 
 function escapeHtml(value: string): string {

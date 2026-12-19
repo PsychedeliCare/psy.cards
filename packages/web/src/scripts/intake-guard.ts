@@ -1,13 +1,14 @@
 /**
  * Saving an intake to the logbook, with one question first when another
  * substance is still active: the pair's status from the combination chart
- * (`/combo-data/<a~b>.json`). Used by the timeline's "Log this intake" and by
- * the logbook, so the check can never be skipped by using the other door.
+ * (loaded from the hashed combos pack under `/data/`). Used by the timeline's
+ * "Log this intake" and by the logbook, so the check can never be skipped by
+ * using the other door.
  *
  * Nothing new is claimed here: the status, text and note are the chart's.
  */
 import { getPageI18n } from "../i18n/client";
-import { keyToSlug } from "../data/slug";
+import { loadComboCardByKeys } from "../lib/data-client";
 import { overlaps } from "../lib/tools/dose-phase";
 import type { Intake } from "../lib/tools/log-model";
 import { isPersistent, listIntakes, lockState, saveIntake } from "../lib/private-store";
@@ -22,21 +23,7 @@ export type NewIntake = Partial<Intake> & Pick<Intake, "substance" | "at">;
 const CHECK_WINDOW_MS = 12 * 3_600_000;
 
 async function comboFor(a: string, b: string): Promise<ComboCardData | null> {
-  const order = (getPageI18n()?.columns ?? []).map((column) => column.key);
-  const indexA = order.indexOf(a);
-  const indexB = order.indexOf(b);
-  if (indexA === -1 || indexB === -1) return null;
-  const [first, second] = indexA <= indexB ? [a, b] : [b, a];
-  const url = (x: string, y: string) => localeHref(`/combo-data/${keyToSlug(x)}~${keyToSlug(y)}.json`);
-  for (const [x, y] of [[first, second], [second, first]] as const) {
-    try {
-      const response = await fetch(url(x, y));
-      if (response.ok) return (await response.json()) as ComboCardData;
-    } catch {
-      // Offline without this pair in the offline copy.
-    }
-  }
-  return null;
+  return loadComboCardByKeys(a, b);
 }
 
 type Finding = { other: Intake; label: string; combo: ComboCardData | null };

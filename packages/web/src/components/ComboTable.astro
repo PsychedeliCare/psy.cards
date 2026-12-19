@@ -3,10 +3,9 @@ import CategoryNav from "./CategoryNav.astro";
 import ComboCell from "./ComboCell.astro";
 import Legend from "./Legend.astro";
 import type { Locale } from "../i18n/locales";
-import { getColumns, commonSubstanceKeySet, sortPair } from "../data/config";
-import { getInteraction } from "../data/combos";
+import { getColumns, commonSubstanceKeySet } from "../data/config";
 import { getSearchAliases } from "../data/drugs";
-import { pairSlug } from "../data/slug";
+import { statusIcons } from "../data/status-icons";
 import { getUiMessages } from "../i18n/load-locale";
 import { t, tFormat } from "../i18n/ui";
 import { localePath } from "../i18n/locales";
@@ -32,22 +31,8 @@ const unreviewedBadge = t(locale, ui, "review.badgeShort");
 const substanceBase = substanceBaseProp.endsWith("/")
   ? substanceBaseProp
   : `${substanceBaseProp}/`;
-const tooltipNotes: Record<string, string> = {};
-
-for (let rowIndex = 0; rowIndex < columns.length; rowIndex += 1) {
-  for (let colIndex = rowIndex + 1; colIndex < columns.length; colIndex += 1) {
-    const rowKey = columns[rowIndex]!.key;
-    const colKey = columns[colIndex]!.key;
-    const note = getInteraction(rowKey, colKey, locale).note;
-    if (!note) continue;
-
-    const [keyA, keyB] = sortPair(locale, rowKey, colKey);
-    tooltipNotes[pairSlug(keyA, keyB)] = note;
-  }
-}
 
 const toInlineJson = (value: unknown) => JSON.stringify(value).replaceAll("<", "\\u003c");
-const tooltipNotesJson = toInlineJson(tooltipNotes);
 
 const isCommonSubstance = (key: string) => commonSubstanceKeySet.has(key);
 const initialCount =
@@ -84,6 +69,16 @@ function getDisplayLabel(label: string) {
 ---
 
 <div class="combo-table-block">
+<svg class="combo-icon-sprite" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    {Object.entries(statusIcons).map(([name, icon]) => (
+      <symbol id={`psy-status-${name}`} viewBox="0 0 256 256">
+        <path d={icon.secondary} opacity="0.28" />
+        <path d={icon.primary} />
+      </symbol>
+    ))}
+  </defs>
+</svg>
 <div class="table-stage">
 <section
   class="table-wrap"
@@ -93,12 +88,6 @@ function getDisplayLabel(label: string) {
   data-hover-enabled="true"
   data-substance-set={initialSubstanceSet}
 >
-  <script
-    is:inline
-    type="application/json"
-    data-combo-tooltip-notes
-    set:html={tooltipNotesJson}
-  ></script>
   <script
     is:inline
     type="application/json"
