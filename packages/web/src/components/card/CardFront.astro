@@ -20,6 +20,7 @@ interface Props {
   groupLabel?: string;
   aliases: string[];
   hasStructure: boolean;
+  moleculeSlug?: string;
   pwEffectCount?: number;
 }
 
@@ -31,6 +32,7 @@ const {
   groupLabel,
   aliases,
   hasStructure,
+  moleculeSlug,
   pwEffectCount = 0,
 } = Astro.props;
 const ui = getUiMessages(locale);
@@ -76,9 +78,8 @@ const pairCurve = Boolean(curve) && effects.length > 0;
 ---
 
 <section class="psy-face psy-face--front" id={`${uid}-front`} aria-labelledby={`${uid}-title`}>
-  {hasStructure && <MoleculeFigure substanceKey={data.key} />}
-
   <header class="psy-head psy-head--tap">
+    {hasStructure && <MoleculeFigure substanceKey={data.key} />}
     <div class="psy-head__top">
       <h2 class:list={["psy-head__title", { "psy-head__title--long": displayName.length > 11 }]} id={`${uid}-title`}>{displayName}</h2>
       <button
@@ -90,6 +91,9 @@ const pairCurve = Boolean(curve) && effects.length > 0;
         <Icon name="ph:info-bold" aria-hidden="true" />
       </button>
     </div>
+  </header>
+
+  <div class="psy-face__sheet">
     {(groupLabel || aliases.length > 0) && (
       <p class="psy-head__meta">
         {groupLabel && <span class="psy-head__group category-surface cell-text">{groupLabel}</span>}
@@ -101,18 +105,17 @@ const pairCurve = Boolean(curve) && effects.length > 0;
         )}
       </p>
     )}
-  </header>
 
-  {unreviewed && (
-    <UnreviewedBanner
-      locale={locale}
-      variant="card"
-      verificationStatus={data.review.verificationStatus}
-      lastUpdated={data.review.lastUpdated}
-    />
-  )}
+    {unreviewed && (
+      <UnreviewedBanner
+        locale={locale}
+        variant="card"
+        verificationStatus={data.review.verificationStatus}
+        lastUpdated={data.review.lastUpdated}
+      />
+    )}
 
-  <div class="psy-bento">
+    <div class="psy-bento">
     <section class="psy-tile psy-tile--dose psy-span-12" aria-labelledby={`${uid}-dose`}>
       <div class="psy-tile__head">
         <h3 id={`${uid}-dose`}>
@@ -347,4 +350,10 @@ const pairCurve = Boolean(curve) && effects.length > 0;
       <Icon name="ph:arrows-clockwise-bold" aria-hidden="true" />
     </label>
   </footer>
+  </div>
+  {moleculeSlug && (
+    <span class="psy-holo" style={`--mask: url(/assets/molecules/${moleculeSlug}.png)`} aria-hidden="true">
+      <span class="psy-holo__beam"></span>
+    </span>
+  )}
 </section>

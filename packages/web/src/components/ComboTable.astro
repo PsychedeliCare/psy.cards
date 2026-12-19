@@ -138,11 +138,32 @@ function getDisplayLabel(label: string) {
                       href={`${substanceBase}${col.slug}`}
                       class="label-link col-link stack-card"
                       data-substance={`${substanceBase}${col.slug}`}
+                      data-molecule-slug={col.slug}
                       data-card-pull
                       title={colTitle}
                       aria-label={colTitle}
                     >
-                      <span class="label-text">{getDisplayLabel(col.label)}</span>
+                      <span class="stack-card__head">
+                        <span
+                          class="stack-card__molecule"
+                          style={`--mask: url(/assets/molecules/${col.slug}.png)`}
+                          aria-hidden="true"
+                        ></span>
+                        <span class="label-text">{getDisplayLabel(col.label)}</span>
+                      </span>
+                      <span class="stack-card__sheet" aria-hidden="true">
+                        <span class="stack-skel__meta">
+                          <i class="stack-skel__pill"></i>
+                          <i class="stack-skel__line"></i>
+                        </span>
+                        <span class="stack-skel__grid">
+                          <span class="stack-skel__tile stack-skel__tile--dose">
+                            <i class="stack-skel__bar"></i>
+                          </span>
+                          <span class="stack-skel__tile stack-skel__tile--wide"></span>
+                          <span class="stack-skel__tile stack-skel__tile--narrow"></span>
+                        </span>
+                      </span>
                     </a>
                     <button
                       type="button"
@@ -201,11 +222,32 @@ function getDisplayLabel(label: string) {
                     href={`${substanceBase}${row.slug}`}
                     class="label-link row-link stack-card"
                     data-substance={`${substanceBase}${row.slug}`}
+                    data-molecule-slug={row.slug}
                     data-card-pull
                     title={rowTitle}
                     aria-label={rowTitle}
                   >
-                    <span class="label-text">{getDisplayLabel(row.label)}</span>
+                    <span class="stack-card__head">
+                      <span
+                        class="stack-card__molecule"
+                        style={`--mask: url(/assets/molecules/${row.slug}.png)`}
+                        aria-hidden="true"
+                      ></span>
+                      <span class="label-text">{getDisplayLabel(row.label)}</span>
+                    </span>
+                    <span class="stack-card__sheet" aria-hidden="true">
+                      <span class="stack-skel__meta">
+                        <i class="stack-skel__pill"></i>
+                        <i class="stack-skel__line"></i>
+                      </span>
+                      <span class="stack-skel__grid">
+                        <span class="stack-skel__tile stack-skel__tile--dose">
+                          <i class="stack-skel__bar"></i>
+                        </span>
+                        <span class="stack-skel__tile stack-skel__tile--wide"></span>
+                        <span class="stack-skel__tile stack-skel__tile--narrow"></span>
+                      </span>
+                    </span>
                   </a>
                   <button
                     type="button"
@@ -340,6 +382,8 @@ function getDisplayLabel(label: string) {
     --cell-size: var(--table-cell-height);
     --row-head-size: var(--table-cell-width);
     --stack-radius: clamp(7px, calc(var(--table-cell-height) * 0.17), 10px);
+    --stack-frame: 2.5px;
+    --stack-headroom: 7px;
     --stack-band: clamp(3.5px, calc(var(--table-cell-height) * 0.085), 4.5px);
     --stack-face: color-mix(in oklab, var(--color-ink-2) 95%, var(--hue, #888) 5%);
     --stack-edge: color-mix(in oklab, var(--color-fg) 15%, transparent);
@@ -427,7 +471,7 @@ function getDisplayLabel(label: string) {
     position: absolute;
     top: var(--table-header-height);
     left: var(--row-head-size);
-    height: calc((var(--table-cell-height) + var(--cell-gap)) * var(--col-count, 10) + var(--stack-band) + 3px);
+    height: calc((var(--table-cell-height) + var(--cell-gap)) * var(--col-count, 10) + var(--stack-headroom));
     width: 14px;
     pointer-events: none;
     background: linear-gradient(90deg, rgba(0, 0, 0, 0.28), transparent);
@@ -443,7 +487,7 @@ function getDisplayLabel(label: string) {
   .table-scroll {
     position: relative;
     width: 100%;
-    padding-top: calc(var(--stack-band) + 3px);
+    padding-top: var(--stack-headroom);
     overflow-x: auto;
     overflow-y: visible;
     overscroll-behavior-x: contain;
@@ -685,72 +729,241 @@ function getDisplayLabel(label: string) {
   }
 
   .stack .stack-card {
+    --stack-frame-hue: color-mix(in oklab, var(--hue, #888), black 28%);
+    --stack-frame-bg: linear-gradient(
+      155deg,
+      color-mix(in oklab, var(--stack-frame-hue), black 5%) 0%,
+      var(--stack-frame-hue) 44%,
+      color-mix(in oklab, var(--stack-frame-hue), black 14%) 100%
+    );
     position: absolute;
     z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
     width: auto;
     height: auto;
+    padding: 0 var(--stack-frame) var(--stack-frame);
     border-radius: var(--stack-radius);
-    color: var(--color-fg);
+    overflow: hidden;
+    color: #fff;
     text-shadow: none;
-    background:
-      linear-gradient(
-          90deg,
-          color-mix(in oklab, var(--hue, #888), black 10%),
-          var(--hue, #888) 40%,
-          color-mix(in oklab, var(--hue, #888), white 18%)
-        )
-        top / 100% var(--stack-band) no-repeat border-box,
-      radial-gradient(95% 48% at 100% 0%, color-mix(in oklab, var(--hue, #888) 12%, transparent), transparent 62%),
-      var(--stack-face);
-    padding-top: calc(var(--label-pad) + var(--stack-band) - 1px);
+    background: var(--stack-frame-bg);
     transition:
       transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
       box-shadow 240ms ease,
       filter 160ms ease;
   }
 
-  /* Rows: the card runs down under the next row's card; its shadow falls
-     on the card above. Shifted up by --stack-band so the cells align with
-     the bottom of the colored band. */
+  @supports (color: oklch(from red l c h)) {
+    .stack .stack-card {
+      --stack-frame-hue: oklch(from var(--hue, #888) min(l, 0.56) calc(c * 1.06) h);
+    }
+  }
+
+  .stack-card__head {
+    position: relative;
+    flex: none;
+    display: flex;
+    align-items: center;
+    min-height: clamp(28px, calc(var(--table-cell-height) * 0.54), 32px);
+    padding: 4px 6px;
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+
+  .col-head.stack:not(.is-last) .stack-card__head {
+    padding-right: calc(var(--stack-overlap-x) + 4px);
+  }
+
+  .stack-card__head .label-text {
+    position: relative;
+    z-index: 1;
+    color: #fff;
+    text-shadow: 0 1px 2px rgb(0 0 0 / 0.22);
+  }
+
+  .stack-card__molecule {
+    position: absolute;
+    top: 50%;
+    right: 4px;
+    z-index: 0;
+    width: 26px;
+    height: 26px;
+    transform: translateY(-50%);
+    opacity: 0.62;
+    pointer-events: none;
+    filter:
+      drop-shadow(0 0 2px rgb(255 255 255 / 0.65))
+      drop-shadow(0 0 6px rgb(255 255 255 / 0.35));
+  }
+
+  .label-sm .stack-card__molecule,
+  .label-xs .stack-card__molecule {
+    opacity: 0.34;
+  }
+
+  .col-head.stack:not(.is-last) .stack-card__molecule {
+    right: calc(var(--stack-overlap-x) + 3px);
+  }
+
+  .stack-card__molecule::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #fff;
+    -webkit-mask: var(--mask) center / contain no-repeat;
+    mask: var(--mask) center / contain no-repeat;
+  }
+
+  .stack-card__sheet {
+    position: relative;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    min-height: 0;
+    padding: 3px 4px;
+    border: 1px solid rgb(0 0 0 / 0.24);
+    border-radius: calc(var(--stack-radius) - var(--stack-frame));
+    overflow: hidden;
+    background: var(--stack-face);
+    pointer-events: none;
+  }
+
+  :global(html[data-color-scheme="light"]) .stack-card__sheet {
+    border-color: rgb(0 0 0 / 0.1);
+  }
+
+  .col-head.stack:not(.is-last) .stack-card__sheet {
+    padding-right: calc(var(--stack-overlap-x) + 3px);
+  }
+
+  .stack-skel__meta {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    flex: none;
+  }
+
+  .stack-skel__pill {
+    display: block;
+    width: 28%;
+    height: 3px;
+    border-radius: 99px;
+    background: color-mix(in oklab, var(--color-fg) 13%, transparent);
+  }
+
+  .stack-skel__line {
+    display: block;
+    width: 42%;
+    height: 2.5px;
+    border-radius: 99px;
+    background: color-mix(in oklab, var(--color-fg) 8%, transparent);
+  }
+
+  .stack-skel__grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 2px;
+    flex: none;
+  }
+
+  .stack-skel__tile {
+    display: block;
+    min-width: 0;
+    border: 0.5px solid color-mix(in oklab, var(--color-fg) 7%, transparent);
+    border-radius: 3px;
+    background: color-mix(in oklab, var(--color-fg) 3.5%, var(--stack-face));
+  }
+
+  .stack-skel__tile--dose {
+    grid-column: span 12;
+    display: flex;
+    align-items: center;
+    height: 10px;
+    padding: 2px 3px;
+    box-sizing: border-box;
+  }
+
+  .stack-skel__bar {
+    display: block;
+    width: 78%;
+    height: 2.5px;
+    margin: 0 auto;
+    border-radius: 99px;
+    background: color-mix(in oklab, var(--color-fg) 12%, transparent);
+  }
+
+  .stack-skel__tile--wide {
+    grid-column: span 7;
+    height: 11px;
+  }
+
+  .stack-skel__tile--narrow {
+    grid-column: span 5;
+    height: 11px;
+  }
+
+  /* Rows: keep the rounded right border; cards run down under the next row's card. */
   .row-head.stack .stack-card {
-    inset: calc(-1 * var(--stack-band)) 0 calc(-1 * var(--stack-overlap-y)) 0;
-    padding-bottom: calc(var(--label-pad) + var(--stack-overlap-y) + var(--stack-band) - var(--cell-gap));
+    inset: 0 0 calc(-1 * var(--stack-overlap-y)) 0;
     box-shadow:
-      inset 0 0 0 1px var(--stack-edge),
+      inset 0 0 0 1px color-mix(in oklab, var(--stack-frame-hue), white 18%),
       inset 0 1px 0 rgb(255 255 255 / 0.14),
       0 -2px 6px -1px rgb(0 0 0 / 0.58);
   }
 
-  /* Columns: the card runs right under the next column's card and down
-     behind the table; its label stays centred on the part that shows. */
+  .row-head.stack:not(.is-last) .stack-card {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    padding-bottom: 0;
+  }
+
+  .row-head.stack:not(.is-last) .stack-card__sheet {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    border-bottom: 0;
+  }
+
+  /* Columns: keep the rounded top-right border so it shows on hover and pull-out;
+     only the bottom edge is tucked behind the table. */
   .col-head.stack .stack-card {
     inset: 5px calc(-1 * var(--stack-overlap-x)) calc(-1 * var(--stack-tuck)) 0;
-    padding-right: calc(var(--stack-overlap-x) + 4px);
-    padding-bottom: calc(var(--label-pad) + var(--stack-tuck));
+    padding-bottom: 0;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
     box-shadow:
-      inset 0 0 0 1px var(--stack-edge),
+      inset 0 0 0 1px color-mix(in oklab, var(--stack-frame-hue), white 18%),
       inset 1px 1px 0 rgb(255 255 255 / 0.14),
       -2px 0 6px -1px rgb(0 0 0 / 0.58);
   }
 
+  .col-head.stack .stack-card__sheet {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    border-bottom: 0;
+  }
+
   :global(html[data-color-scheme="light"]) .row-head.stack .stack-card {
     box-shadow:
-      inset 0 0 0 1px var(--stack-edge),
-      inset 0 1px 0 rgb(255 255 255 / 0.45),
+      inset 0 0 0 1px color-mix(in oklab, var(--stack-frame-hue), black 12%),
+      inset 0 1px 0 rgb(255 255 255 / 0.35),
       0 -2px 6px -1px rgb(0 0 0 / 0.18);
   }
 
   :global(html[data-color-scheme="light"]) .col-head.stack .stack-card {
     box-shadow:
-      inset 0 0 0 1px var(--stack-edge),
-      inset 1px 1px 0 rgb(255 255 255 / 0.45),
+      inset 0 0 0 1px color-mix(in oklab, var(--stack-frame-hue), black 12%),
+      inset 1px 1px 0 rgb(255 255 255 / 0.35),
       -2px 0 6px -1px rgb(0 0 0 / 0.18);
   }
 
   /* Nothing follows the last card of a deck, so it is not tucked under. */
   .row-head.stack.is-last .stack-card {
     bottom: 0;
-    padding-bottom: var(--label-pad);
   }
 
   /* Keeps cells sliding underneath from showing around its bottom corners. */
@@ -761,7 +974,6 @@ function getDisplayLabel(label: string) {
 
   .col-head.stack.is-last .stack-card {
     right: 0;
-    padding-right: var(--label-pad);
   }
 
   .col-head.stack.is-last[data-unreviewed="true"] .stack-card::after {
@@ -869,12 +1081,18 @@ function getDisplayLabel(label: string) {
 
   .col-head .stack-hide {
     top: 7px;
-    left: 2px;
+    right: 3px;
+    left: auto;
+  }
+
+  .col-head.stack.is-last .stack-hide {
+    right: 3px;
   }
 
   .row-head .stack-hide {
-    top: calc(-1 * var(--stack-band) + 2px);
-    left: 2px;
+    top: 3px;
+    right: 3px;
+    left: auto;
   }
 
   .stack-hide:hover {
@@ -1004,18 +1222,25 @@ function getDisplayLabel(label: string) {
     filter: brightness(0.42) saturate(0.7);
   }
 
-  /* Unreviewed extension headers: use filter + inset dashed outline (never
-     opacity, since stacked cards overlap each other). */
+  /* Unreviewed extension headers: use desaturated frame + inset dashed outline
+     (never opacity, since stacked cards overlap each other). */
   .stack[data-unreviewed="true"] .stack-card {
+    --stack-frame-hue: color-mix(in oklab, var(--hue, #888) 28%, #4d4e55);
     filter: saturate(0.32) brightness(0.84);
     outline: 1.5px dashed var(--unreviewed-badge-border);
     outline-offset: -3px;
   }
 
+  @supports (color: oklch(from red l c h)) {
+    .stack[data-unreviewed="true"] .stack-card {
+      --stack-frame-hue: oklch(from var(--hue, #888) min(l, 0.46) calc(c * 0.34) h);
+    }
+  }
+
   .stack[data-unreviewed="true"] .stack-card::after {
     content: "";
     position: absolute;
-    top: calc(var(--stack-band) + 4px);
+    top: 4px;
     right: 5px;
     width: 6px;
     height: 6px;
@@ -1074,7 +1299,7 @@ function getDisplayLabel(label: string) {
   .row-head .label-text {
     display: inline-block;
     font-weight: 800;
-    font-size: clamp(14px, calc(var(--table-cell-size) * 0.155), 20px);
+    font-size: clamp(12px, calc(var(--table-cell-size) * 0.13), 16px);
     letter-spacing: -0.02em;
     line-height: 1.02;
     text-align: left;
@@ -1171,16 +1396,16 @@ function getDisplayLabel(label: string) {
   }
 
   .label-xs .label-text {
-    font-size: clamp(11.5px, calc(var(--table-cell-size) * 0.115), 15px);
+    font-size: clamp(9.5px, calc(var(--table-cell-size) * 0.095), 11.5px);
     letter-spacing: 0;
   }
 
   .label-sm .label-text {
-    font-size: clamp(13px, calc(var(--table-cell-size) * 0.135), 17px);
+    font-size: clamp(11px, calc(var(--table-cell-size) * 0.112), 13.5px);
   }
 
   .label-md .label-text {
-    font-size: clamp(14px, calc(var(--table-cell-size) * 0.15), 19px);
+    font-size: clamp(11.5px, calc(var(--table-cell-size) * 0.12), 14.5px);
   }
 
   .cell-td {
@@ -1197,6 +1422,7 @@ function getDisplayLabel(label: string) {
       --fluid-cell-width: 80px;
       --table-cell-width: 80px;
       --table-cell-height: 44px;
+      --stack-frame: 2px;
     }
 
     .table-wrap[data-roomy="true"] {
@@ -1214,16 +1440,22 @@ function getDisplayLabel(label: string) {
       letter-spacing: -0.01em;
     }
 
-    .stack .stack-card {
-      padding-inline: 4px;
+    .stack-card__head {
+      min-height: 24px;
+      padding: 3px 5px;
+    }
+
+    .stack-card__molecule {
+      width: 22px;
+      height: 22px;
     }
 
     .label-sm .label-text {
-      font-size: 12px;
+      font-size: 10.5px;
     }
 
     .label-md .label-text {
-      font-size: 13.5px;
+      font-size: 11.5px;
     }
 
     .search-trigger {

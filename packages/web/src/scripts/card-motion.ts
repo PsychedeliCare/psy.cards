@@ -1,3 +1,4 @@
+import { isSpreadDeck } from "./card-pager";
 import { animateCardPull, isPullable, returnCard } from "./card-pull";
 
 type Rect = Pick<DOMRect, "left" | "top" | "width" | "height">;
@@ -5,6 +6,68 @@ type Rect = Pick<DOMRect, "left" | "top" | "width" | "height">;
 const EASE_OPEN = "cubic-bezier(0.22, 1, 0.36, 1)";
 const EASE_CLOSE = "cubic-bezier(0.65, 0, 0.35, 1)";
 const EASE_FADE = "cubic-bezier(0.33, 1, 0.68, 1)";
+
+export type SpreadShift = {
+  front: HTMLElement;
+  back: HTMLElement;
+  shiftX: number;
+};
+
+/** Returns the horizontal offset that centers the front face in spread view. */
+export function measureSpreadShift(panel: HTMLElement): SpreadShift | null {
+  const deck = panel.querySelector<HTMLElement>("[data-psy-deck]");
+  if (!deck || !isSpreadDeck(deck)) return null;
+  const front = deck.querySelector<HTMLElement>(".psy-face--front");
+  const back = deck.querySelector<HTMLElement>(".psy-face--back");
+  if (!front || !back) return null;
+  const shiftX = (back.getBoundingClientRect().left - front.getBoundingClientRect().left) / 2;
+  if (!(shiftX > 10)) return null;
+  return { front, back, shiftX };
+}
+
+/** Slides the front left from center while unfolding the back from behind it. */
+export function animateSpreadReveal(
+  front: HTMLElement,
+  back: HTMLElement,
+  shiftX: number,
+  duration = 480,
+  delay = 0,
+): { animations: Animation[]; cleanup: () => void } {
+  front.style.zIndex = "2";
+  back.style.zIndex = "1";
+  const frontAnim = front.animate(
+    [
+      { transform: `translate3d(${shiftX.toFixed(2)}px, 0, 0)` },
+      { transform: "translate3d(0, 0, 0)" },
+    ],
+    { duration, delay, easing: EASE_OPEN, fill: "both" },
+  );
+  const backAnim = back.animate(
+    [
+      {
+        offset: 0,
+        transform: `perspective(1400px) translate3d(${(-shiftX).toFixed(2)}px, 8px, 0) scale(0.955) rotateY(-14deg)`,
+        opacity: 0,
+      },
+      {
+        offset: 0.42,
+        transform: `perspective(1400px) translate3d(${(-shiftX * 0.48).toFixed(2)}px, 3px, 0) scale(0.985) rotateY(-5deg)`,
+        opacity: 0.94,
+      },
+      {
+        offset: 1,
+        transform: "perspective(1400px) translate3d(0, 0, 0) scale(1) rotateY(0deg)",
+        opacity: 1,
+      },
+    ],
+    { duration, delay: delay + 25, easing: EASE_OPEN, fill: "both" },
+  );
+  const cleanup = () => {
+    front.style.removeProperty("z-index");
+    back.style.removeProperty("z-index");
+  };
+  return { animations: [frontAnim, backAnim], cleanup };
+}
 
 function prefersReducedMotion(): boolean {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -104,6 +167,7 @@ export function animateCardModal(
     ? origin.getBoundingClientRect()
     : null;
   const animations: Animation[] = [];
+  let spreadCleanup: (() => void) | undefined;
   let cancelled = false;
   let finished = false;
   let ghost: HTMLElement | undefined;
@@ -112,6 +176,7 @@ export function animateCardModal(
     if (cancelled || finished) return;
     finished = true;
     cancelAnimations(animations);
+    spreadCleanup?.();
     ghost?.remove();
     setOriginHidden(origin, false);
     if (opening) clearCardMotionStyles(root);
@@ -135,6 +200,8 @@ export function animateCardModal(
     animations.push(animation);
   };
 
+  const spread = opening ? measureSpreadShift(panel) : null;
+
   if (!isVisibleRect(sourceRect)) {
     const duration = 220;
     const yFrom = opening ? 8 : 0;
@@ -148,13 +215,23 @@ export function animateCardModal(
         { duration, easing: EASE_FADE, fill: "forwards" },
       ),
     );
-    fade(backdrop, backdropFrom, opening ? 1 : 0, duration, 0, finish);
+    if (spread) {
+      fade(backdrop, backdropFrom, 1, duration, 0);
+      const reveal = animateSpreadReveal(spread.front, spread.back, spread.shiftX, 480, 90);
+      spreadCleanup = reveal.cleanup;
+      animations.push(...reveal.animations);
+      reveal.animations[1]!.onfinish = finish;
+    } else {
+      fade(backdrop, backdropFrom, opening ? 1 : 0, duration, 0, finish);
+    }
   } else {
     const radius = getComputedStyle(surface).borderRadius;
     const originSurface = origin?.querySelector(".list-card-shell") ?? origin;
     const sourceRadius = originSurface ? getComputedStyle(originSurface).borderRadius || radius : radius;
     const fromRect = opening ? sourceRect : panelRect;
-    const toRect = opening ? panelRect : sourceRect;
+    const toRect = opening
+      ? (spread ? { ...panelRect, left: panelRect.left + spread.shiftX } : panelRect)
+      : sourceRect;
     const fromRadius = opening ? sourceRadius : radius;
     const toRadius = opening ? radius : sourceRadius;
     ghost = document.createElement("div");
@@ -176,12 +253,21 @@ export function animateCardModal(
       ),
     );
     fade(panel, panelFrom, opening ? 1 : 0, opening ? 240 : 120, opening ? 160 : 0);
-    fade(backdrop, backdropFrom, opening ? 1 : 0, duration, 0, finish);
+    if (spread) {
+      fade(backdrop, backdropFrom, 1, duration, 0);
+      const reveal = animateSpreadReveal(spread.front, spread.back, spread.shiftX, 480, 360);
+      spreadCleanup = reveal.cleanup;
+      animations.push(...reveal.animations);
+      reveal.animations[1]!.onfinish = finish;
+    } else {
+      fade(backdrop, backdropFrom, opening ? 1 : 0, duration, 0, finish);
+    }
   }
 
   return () => {
     cancelled = true;
     cancelAnimations(animations);
+    spreadCleanup?.();
     ghost?.remove();
     setOriginHidden(origin, false);
   };

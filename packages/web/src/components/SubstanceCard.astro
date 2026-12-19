@@ -47,6 +47,7 @@ const showClassFallback = !drug && isDrugClass(substanceKey);
 const links = drug?.links ?? undefined;
 const pwEffects = getSubstanceEffectPills(drug?.pweffects, locale);
 const hasStructure = Boolean(getSubstanceStructure(substanceKey));
+const slug = column?.slug ?? substanceKey.replace(/\//g, "-");
 const aliases = getAliases(substanceKey, locale);
 ---
 
@@ -89,6 +90,7 @@ const aliases = getAliases(substanceKey, locale);
           groupLabel={groupLabel}
           aliases={aliases}
           hasStructure={hasStructure}
+          moleculeSlug={hasStructure ? slug : undefined}
           pwEffectCount={pwEffects.length}
         />
         <CardBack
@@ -96,6 +98,7 @@ const aliases = getAliases(substanceKey, locale);
           locale={locale}
           uid={uid}
           displayName={displayName}
+          moleculeSlug={hasStructure ? slug : undefined}
         />
       </div>
     </div>

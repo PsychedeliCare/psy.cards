@@ -88,7 +88,7 @@ function level(element: HTMLElement | null, lit: HTMLElement | null): void {
       item,
       window.setTimeout(() => {
         delete item.dataset.tilt;
-        for (const name of ["--tilt-ax", "--tilt-ay", "--tilt-a", "--sheen", "--sheen-x", "--sheen-y"]) {
+        for (const name of ["--tilt-ax", "--tilt-ay", "--tilt-a", "--sheen", "--sheen-x", "--sheen-y", "--holo-x", "--holo-y"]) {
           item.style.removeProperty(name);
         }
       }, TILT_CLEAR_MS)
@@ -152,6 +152,8 @@ function applyTilt(): void {
     wake(face);
     setProperty(face, "--sheen-x", `${(px * 100).toFixed(1)}%`);
     setProperty(face, "--sheen-y", `${(py * 100).toFixed(1)}%`);
+    setProperty(face, "--holo-x", `${(px * rect.width).toFixed(1)}px`);
+    setProperty(face, "--holo-y", `${(py * rect.height).toFixed(1)}px`);
     setProperty(face, "--sheen", "1");
   }
 }

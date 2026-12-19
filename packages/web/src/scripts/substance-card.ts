@@ -436,6 +436,7 @@ function buildEffectCardElement(params: {
         <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208.49 191.51a12 12 0 0 1-17 17L128 145l-63.51 63.49a12 12 0 0 1-17-17L111 128 47.51 64.49a12 12 0 0 1 17-17L128 111l63.51-63.52a12 12 0 0 1 17 17L145 128Z"/></svg>
       </button>
     </header>
+    <div class="psy-popover__sheet">
     <div class="psy-popover__body">
       <figure class="psy-fx-art" data-fx="${escapeHtml(fxKey)}" aria-hidden="true">
         ${svgMarkup}
@@ -455,6 +456,7 @@ function buildEffectCardElement(params: {
         <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M204 64v104a12 12 0 0 1-24 0V93L72.49 200.49a12 12 0 0 1-17-17L163 76H88a12 12 0 0 1 0-24h104a12 12 0 0 1 12 12Z"/></svg>
       </a>
     </footer>
+    </div>
   `;
 
   return popover;

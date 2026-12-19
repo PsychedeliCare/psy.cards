@@ -97,6 +97,9 @@
   --card-max-h-w: max(17rem, calc((100dvh - var(--deck-offset)) / var(--card-ratio)));
   --card-w: min(100cqi, 30rem, var(--card-max-h-w));
   --face-radius: 1.35em;
+  --frame-pad: 0.18em;
+  --inner-radius: calc(var(--face-radius) - var(--frame-pad));
+  --frame-hue: color-mix(in oklab, var(--hue, #888), black 28%);
   --card-depth: 3px;
   --card-stock-outer: color-mix(in oklab, #1b1c22 80%, var(--hue, #888) 20%);
   --card-stock-core: color-mix(in oklab, #0a0a0d 88%, var(--hue, #888) 12%);
@@ -231,30 +234,29 @@
 }
 
 .psy-face {
-  /* Category accent along the top edge. It is a background layer of the
-     face rather than a clipped child: Safari stops clipping children to the
-     rounded corners once the hologram canvas or the tilt composites them. */
-  --face-band: linear-gradient(
-      90deg,
-      color-mix(in oklab, var(--hue, #888), black 10%),
-      var(--hue, #888) 40%,
-      color-mix(in oklab, var(--hue, #888), white 18%)
-    )
-    top / 100% 0.32em no-repeat border-box;
+  /* Coloured outer frame wrapping all four sides; the card's main surface
+     sits inside `.psy-face__sheet` as a concentric rounded container.
+     Declare `--frame-bg` here so each face resolves it from its own `--frame-hue`. */
+  --frame-bg: linear-gradient(
+    155deg,
+    color-mix(in oklab, var(--frame-hue), black 5%) 0%,
+    var(--frame-hue) 44%,
+    color-mix(in oklab, var(--frame-hue), black 14%) 100%
+  );
   grid-area: 1 / 1;
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.5em;
+  gap: 0;
   min-width: 0;
   min-height: calc(var(--card-w) * var(--card-ratio));
-  padding: 0.9em 0.85em 0.62em;
-  border: 1px solid var(--face-edge);
+  padding: 0 var(--frame-pad) var(--frame-pad);
+  border: 1px solid color-mix(in oklab, var(--frame-hue), white 18%);
   border-radius: var(--face-radius);
   overflow: clip;
-  background: var(--face-band), var(--face);
+  background: var(--frame-bg);
   box-shadow:
-    0 0.1em 0 color-mix(in oklab, var(--color-fg) 6%, transparent) inset,
+    0 0.1em 0 rgb(255 255 255 / 0.14) inset,
     0 1.6em 3.2em -1.4em rgb(0 0 0 / 0.55),
     0 0.3em 0.8em -0.3em rgb(0 0 0 / 0.35);
   -webkit-backface-visibility: hidden;
@@ -266,27 +268,63 @@
   transition: visibility 0s linear 0s;
 }
 
-.psy-face > :not(.molecule-figure, [popover]) {
+.psy-face > .psy-head {
+  position: relative;
+  z-index: 1;
+}
+
+.psy-face__sheet {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.45em;
+  min-width: 0;
+  min-height: 0;
+  padding: 0.62em 0.66em 0.54em;
+  border: 1px solid rgb(0 0 0 / 0.28);
+  border-radius: var(--inner-radius);
+  overflow: clip;
+  background: var(--face);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.06) inset,
+    0 1px 4px rgb(0 0 0 / 0.25);
+}
+
+.psy-face__sheet > :not(.molecule-figure) {
   position: relative;
   z-index: 1;
 }
 
 .psy-face--front {
   transform: translateZ(calc(var(--card-depth) * 0.5));
+}
+
+.psy-face--front .psy-face__sheet {
   background:
-    var(--face-band),
     radial-gradient(95% 48% at 100% 0%, color-mix(in oklab, var(--hue, #888) 12%, transparent), transparent 62%),
     var(--face);
 }
 
 .psy-face--back {
+  --frame-hue: color-mix(in oklab, var(--hue, #888) 42%, #18181d);
+  --frame-bg: linear-gradient(
+    155deg,
+    color-mix(in oklab, var(--frame-hue), black 8%) 0%,
+    var(--frame-hue) 42%,
+    color-mix(in oklab, var(--frame-hue), black 18%) 100%
+  );
   --face: color-mix(in oklab, #0c0c0e 96%, var(--hue, #888) 4%);
   --tile: color-mix(in oklab, var(--color-fg) 6%, var(--face));
+  border-color: color-mix(in oklab, var(--frame-hue), white 14%);
   transform: rotateY(180deg) translateZ(calc(var(--card-depth) * 0.5));
   visibility: hidden;
   transition-delay: var(--flip-ms);
+}
+
+.psy-face--back .psy-face__sheet {
   background:
-    var(--face-band),
     radial-gradient(85% 45% at 0% 0%, color-mix(in oklab, var(--hue, #888) 8%, transparent), transparent 60%),
     var(--face);
 }
@@ -346,22 +384,26 @@
   }
 }
 
-/* ---------- Header ---------- */
+/* ---------- Header (in the coloured outer frame) ---------- */
 
 .psy-head {
   position: relative;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.28em;
+  justify-content: center;
+  gap: 0.12em;
   min-width: 0;
-  margin-top: 0.05em;
+  min-height: 3.1em;
+  margin: 0.1em 0 0.08em;
+  padding: 0.32em 0.54em;
+  border-radius: var(--inner-radius);
+  overflow: clip;
+  color: #fff;
 }
 
 .psy-head--tap {
-  margin: -0.2em -0.35em 0;
-  padding: 0.2em 0.35em;
-  border-radius: 0.65em;
   transition: background-color 140ms ease;
 }
 
@@ -370,11 +412,17 @@
   z-index: 2;
 }
 
+.psy-head--tap .psy-tap::after {
+  border-radius: var(--inner-radius);
+}
+
 .psy-head--tap:has(.psy-tap:hover) {
-  background: color-mix(in oklab, var(--color-fg) 4.5%, transparent);
+  background: rgb(255 255 255 / 0.12);
 }
 
 .psy-head__top {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   gap: 0.45em;
@@ -386,30 +434,41 @@
   flex: 1 1 auto;
   min-width: 0;
   margin: 0;
-  font-size: 2.15em;
+  color: #fff;
+  font-size: 1.88em;
   font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.04em;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.18);
   text-wrap: balance;
 }
 
-.psy-head__info {
+.psy-head .psy-head__info {
   margin-left: auto;
+  color: rgb(255 255 255 / 0.94);
+  background: rgb(255 255 255 / 0.18);
+  border-color: rgb(255 255 255 / 0.32);
+}
+
+.psy-head .psy-head__info:hover,
+.psy-head .psy-head__info:focus-visible {
+  color: #fff;
+  background: rgb(255 255 255 / 0.3);
 }
 
 .psy-head__title--long {
-  font-size: 1.75em;
-  letter-spacing: -0.03em;
+  font-size: 1.54em;
+  letter-spacing: -0.025em;
 }
 
-/* Category and street names share one line under the title. */
+/* Category and street names share one line at the top of the inner sheet. */
 .psy-head__meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.25em 0.5em;
   margin: 0;
-  padding-right: 5em;
+  padding-right: 0;
 }
 
 .psy-head__group {
@@ -432,35 +491,73 @@
 
 .psy-head--back {
   flex-direction: row;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 0.6em;
-  padding-right: 0;
 }
 
 .psy-head__kicker {
   margin: 0;
-  color: var(--hue, var(--color-fg-mute));
-  font-size: 0.66em;
+  color: rgb(255 255 255 / 0.84);
+  font-size: 0.62em;
   font-weight: 800;
   letter-spacing: 0.1em;
+  line-height: 1.15;
   text-transform: uppercase;
+  text-shadow: 0 1px 1px rgb(0 0 0 / 0.14);
 }
 
 .psy-head__title--back {
-  margin-top: 0.08em;
+  margin-top: 0.06em;
   padding-right: 0;
-  font-size: 1.35em;
+  color: #fff;
+  font-size: 1.24em;
+  line-height: 1.08;
   letter-spacing: -0.03em;
 }
 
-/* ---------- Molecule artwork (front, top right) ---------- */
+/* ---------- Molecule artwork (glowing white inside the coloured header) ---------- */
 
-.psy-face .molecule-figure {
-  --molecule-frame-size: 9.5em;
-  top: 6px;
-  right: 6px;
-  opacity: 0.14;
+.psy-head .molecule-figure,
+html[data-color-scheme="light"] .psy-head .molecule-figure {
+  --molecule-frame-size: 5em;
+  top: 50%;
+  right: 2.35em;
+  z-index: 0;
+  opacity: 0.9;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.psy-head .molecule-figure .molecule-frame {
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgb(255 255 255 / 0.24) 0%,
+    rgb(255 255 255 / 0.08) 44%,
+    transparent 72%
+  );
+}
+
+.psy-head .molecule-svg {
+  filter:
+    drop-shadow(0 0 2.5px rgb(255 255 255 / 0.72))
+    drop-shadow(0 0 9px rgb(255 255 255 / 0.4));
+}
+
+/* SmilesDrawer draws bonds as <line> and labels/wedges as text/tspan/polygon;
+   never stroke <circle> because SmilesDrawer uses circles as atom label masks. */
+.psy-head .molecule-svg line {
+  stroke: #fff;
+  stroke-width: 1.45px;
+  vector-effect: non-scaling-stroke;
+}
+
+.psy-head .molecule-svg :is(text, tspan, polygon) {
+  fill: #fff;
+}
+
+.psy-card[data-unreviewed="true"] .psy-head .molecule-figure {
+  opacity: 0.72;
 }
 
 /* ---------- Bento ---------- */
@@ -1948,34 +2045,34 @@
 .psy-popover {
   --pop-w: min(27.5rem, calc(100vw - 24px), calc((100dvh - 32px) * 105 / 148));
   --pop-h: calc(var(--pop-w) * 148 / 105);
+  --pop-radius: 1.3em;
+  --frame-pad: 0.18em;
+  --pop-inner-radius: calc(var(--pop-radius) - var(--frame-pad));
+  --frame-hue: color-mix(in oklab, var(--hue, #888), black 28%);
+  --frame-bg: linear-gradient(
+    155deg,
+    color-mix(in oklab, var(--frame-hue), black 5%) 0%,
+    var(--frame-hue) 44%,
+    color-mix(in oklab, var(--frame-hue), black 14%) 100%
+  );
   --face: color-mix(in oklab, var(--color-ink-2) 95%, var(--hue, #888) 5%);
   --tile: color-mix(in oklab, var(--color-fg) 5.5%, var(--face));
   --tile-edge: color-mix(in oklab, var(--color-fg) 10%, transparent);
   --ink-soft: color-mix(in oklab, var(--color-fg) 90%, transparent);
   --card-mute: color-mix(in oklab, var(--color-fg) 74%, transparent);
-  --face-band: linear-gradient(
-      90deg,
-      color-mix(in oklab, var(--hue, #888), black 10%),
-      var(--hue, #888) 40%,
-      color-mix(in oklab, var(--hue, #888), white 18%)
-    )
-    top / 100% 0.3em no-repeat border-box;
   font-size: max(12.5px, calc(var(--pop-w) / 26.5));
   width: var(--pop-w);
   height: var(--pop-h);
   max-height: calc(100dvh - 24px);
   margin: auto;
-  padding: 0.95em 0.9em 0.65em;
+  padding: 0 var(--frame-pad) var(--frame-pad);
   overflow: hidden;
-  color: var(--color-fg);
-  background:
-    var(--face-band),
-    radial-gradient(95% 42% at 100% 0%, color-mix(in oklab, var(--hue, #888) 12%, transparent), transparent 62%),
-    var(--face);
-  border: 1px solid color-mix(in oklab, var(--color-fg) 15%, transparent);
-  border-radius: 1.3em;
+  color: #fff;
+  background: var(--frame-bg);
+  border: 1px solid color-mix(in oklab, var(--frame-hue), white 18%);
+  border-radius: var(--pop-radius);
   box-shadow:
-    0 0.1em 0 color-mix(in oklab, var(--color-fg) 6%, transparent) inset,
+    0 0.1em 0 rgb(255 255 255 / 0.14) inset,
     0 2.2em 4.5em -1.2em rgb(0 0 0 / 0.72),
     0 0.5em 1.2em -0.3em rgb(0 0 0 / 0.45);
   overscroll-behavior: contain;
@@ -1985,6 +2082,17 @@
     filter 260ms ease,
     border-color 180ms ease,
     box-shadow 260ms ease;
+}
+
+@supports (color: oklch(from red l c h)) {
+  .psy-card,
+  .psy-popover {
+    --frame-hue: oklch(from var(--hue, #888) min(l, 0.56) calc(c * 1.06) h);
+  }
+
+  .psy-face--back {
+    --frame-hue: oklch(from var(--hue, #888) min(l, 0.38) calc(c * 0.78) h);
+  }
 }
 
 .psy-popover::backdrop {
@@ -2010,7 +2118,7 @@
 .psy-popover:popover-open {
   display: flex;
   flex-direction: column;
-  gap: 0.55em;
+  gap: 0;
 }
 
 /* ---------- Physical card stacking UI ---------- */
@@ -2072,8 +2180,8 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 0.65em;
-  padding-bottom: 0.4em;
-  border-bottom: 1px solid color-mix(in oklab, var(--color-fg) 9%, transparent);
+  padding: 0.52em 0.54em 0.46em;
+  color: #fff;
 }
 
 .psy-popover__titles {
@@ -2085,20 +2193,43 @@
 
 .psy-popover__kicker {
   margin: 0;
-  color: var(--hue, var(--color-fg-mute));
+  color: rgb(255 255 255 / 0.84);
   font-size: 0.65em !important;
   font-weight: 800;
   letter-spacing: 0.1em;
   line-height: 1.2 !important;
   text-transform: uppercase;
+  text-shadow: 0 1px 1px rgb(0 0 0 / 0.14);
 }
 
 .psy-popover__head h3 {
   margin: 0;
+  color: #fff;
   font-size: 1.15em;
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.025em;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.16);
+}
+
+.psy-popover__sheet {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.5em;
+  min-width: 0;
+  min-height: 0;
+  padding: 0.62em 0.66em 0.52em;
+  border: 1px solid rgb(0 0 0 / 0.28);
+  border-radius: var(--pop-inner-radius);
+  overflow: hidden;
+  color: var(--color-fg);
+  background:
+    radial-gradient(95% 42% at 100% 0%, color-mix(in oklab, var(--hue, #888) 12%, transparent), transparent 62%),
+    var(--face);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.06) inset,
+    0 1px 4px rgb(0 0 0 / 0.22);
 }
 
 .psy-popover__body {
@@ -2142,17 +2273,18 @@
   place-items: center;
   width: 2.1em;
   height: 2.1em;
-  border: 1px solid var(--tile-edge);
+  border: 1px solid rgb(255 255 255 / 0.28);
   border-radius: 50%;
-  color: var(--color-fg-mute);
-  background: color-mix(in oklab, var(--color-fg) 7%, transparent);
+  color: rgb(255 255 255 / 0.92);
+  background: rgb(255 255 255 / 0.16);
   cursor: pointer;
   transition: color 140ms ease, background-color 140ms ease;
 }
 
-.psy-popover__close:hover {
-  color: var(--color-fg);
-  background: color-mix(in oklab, var(--color-fg) 14%, transparent);
+.psy-popover__close:hover,
+.psy-popover__close:focus-visible {
+  color: #fff;
+  background: rgb(255 255 255 / 0.28);
 }
 
 .psy-popover__route {
@@ -2436,9 +2568,9 @@
    every tile feels intentional rather than leaving empty pockets at the bottom. */
 
 @container psy-deck (min-width: 28.01rem) {
-  .psy-face--front {
-    gap: 0.62em;
-    padding: 1em 0.95em 0.72em;
+  .psy-face--front .psy-face__sheet {
+    gap: 0.54em;
+    padding: 0.74em 0.76em 0.62em;
   }
 
   .psy-face--front .psy-bento {
@@ -2562,8 +2694,8 @@
    Larger type on a narrower card: a little less padding around it. */
 
 @container psy-deck (max-width: 28rem) {
-  .psy-face {
-    padding: 0.95em 0.8em 0.6em;
+  .psy-face__sheet {
+    padding: 0.56em 0.58em 0.5em;
   }
 
   .psy-tile {
@@ -2610,6 +2742,42 @@
       visibility: visible;
       transition: none;
     }
+
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes psy-spread-front {
+        from {
+          transform: translate3d(calc(50% + var(--deck-gap) * 0.5), 0, 0);
+        }
+        to {
+          transform: translate3d(0, 0, 0);
+        }
+      }
+
+      @keyframes psy-spread-back {
+        0% {
+          transform: perspective(1400px) translate3d(calc(-50% - var(--deck-gap) * 0.5), 8px, 0) scale(0.955) rotateY(-14deg);
+          opacity: 0;
+        }
+        42% {
+          transform: perspective(1400px) translate3d(calc(-24% - var(--deck-gap) * 0.24), 3px, 0) scale(0.985) rotateY(-5deg);
+          opacity: 0.94;
+        }
+        100% {
+          transform: perspective(1400px) translate3d(0, 0, 0) scale(1) rotateY(0deg);
+          opacity: 1;
+        }
+      }
+
+      [data-standalone-card] .psy-face--front {
+        z-index: 2;
+        animation: psy-spread-front 540ms cubic-bezier(0.22, 1, 0.36, 1) 120ms backwards;
+      }
+
+      [data-standalone-card] .psy-face--back {
+        z-index: 1;
+        animation: psy-spread-back 560ms cubic-bezier(0.22, 1, 0.36, 1) 145ms backwards;
+      }
+    }
   }
 }
 
@@ -2632,8 +2800,9 @@
 .psy-time__plot {
   position: relative;
   display: flex;
-  flex: 1 0 12em;
+  flex: 1 1 10.5em;
   flex-direction: column;
+  min-height: 9.5em;
   max-height: 32em;
   overflow: hidden;
   color: var(--plot-ink);
@@ -3106,6 +3275,28 @@ html[data-color-scheme="light"] .psy-popover {
   --tile: color-mix(in oklab, color-mix(in oklab, var(--color-fg) 4%, var(--face)) 94%, transparent);
 }
 
+html[data-color-scheme="light"] .psy-face--back {
+  --face: color-mix(in oklab, #f4f5f1 95%, var(--hue, #888) 5%);
+  --tile: color-mix(in oklab, var(--color-fg) 4.5%, var(--face));
+}
+
+html[data-color-scheme="light"] .psy-face,
+html[data-color-scheme="light"] .psy-popover {
+  border-color: color-mix(in oklab, var(--frame-hue), black 12%);
+}
+
+html[data-color-scheme="light"] .psy-face--back {
+  border-color: color-mix(in oklab, var(--frame-hue), black 14%);
+}
+
+html[data-color-scheme="light"] .psy-face__sheet,
+html[data-color-scheme="light"] .psy-popover__sheet {
+  border-color: rgb(0 0 0 / 0.1);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.8) inset,
+    0 1px 3px rgb(0 0 0 / 0.12);
+}
+
 html[data-color-scheme="light"] .psy-card {
   --card-stock-outer: color-mix(in oklab, #d6d7dd 84%, var(--hue, #888) 16%);
   --card-stock-core: color-mix(in oklab, #bfc1c9 86%, var(--hue, #888) 14%);
@@ -3245,10 +3436,10 @@ html[data-color-scheme="light"] .psy-popover[data-stack-offset="1"]:hover {
   place-items: center;
   width: 2.1em;
   height: 2.1em;
-  border: 1px solid var(--tile-edge);
+  border: 1px solid rgb(255 255 255 / 0.28);
   border-radius: 50%;
-  color: var(--color-fg);
-  background: color-mix(in oklab, var(--color-fg) 7%, transparent);
+  color: rgb(255 255 255 / 0.92);
+  background: rgb(255 255 255 / 0.16);
   cursor: pointer;
   transition:
     color 140ms ease,
@@ -3264,7 +3455,8 @@ html[data-color-scheme="light"] .psy-popover[data-stack-offset="1"]:hover {
 
 .psy-popover__back:hover,
 .psy-popover__back:focus-visible {
-  background: color-mix(in oklab, var(--color-fg) 15%, transparent);
+  color: #fff;
+  background: rgb(255 255 255 / 0.28);
   transform: translateX(-0.1em);
 }
 
@@ -3709,26 +3901,35 @@ html[data-color-scheme="light"] .psy-card[data-unreviewed="true"] {
   --card-stock-core-rim: color-mix(in oklab, var(--hue, #888) 10%, #8c8e98);
 }
 
-.psy-card[data-unreviewed="true"] .psy-face {
-  --face-band: linear-gradient(
-      90deg,
-      color-mix(in oklab, var(--hue, #888) 34%, var(--color-fg-mute)),
-      color-mix(in oklab, var(--hue, #888) 34%, var(--color-fg-mute))
-    )
-    top / 100% 0.32em no-repeat border-box;
+.psy-card[data-unreviewed="true"] .psy-face,
+.substance-card[data-unreviewed="true"] .psy-popover {
+  --frame-hue: color-mix(in oklab, var(--hue, #888) 28%, #4d4e55);
   border: 1px dashed var(--unreviewed-badge-border);
 }
 
-.psy-card[data-unreviewed="true"] .psy-face--front {
+.psy-card[data-unreviewed="true"] .psy-face--back {
+  --frame-hue: color-mix(in oklab, var(--hue, #888) 18%, #26272c);
+}
+
+@supports (color: oklch(from red l c h)) {
+  .psy-card[data-unreviewed="true"] .psy-face,
+  .substance-card[data-unreviewed="true"] .psy-popover {
+    --frame-hue: oklch(from var(--hue, #888) min(l, 0.46) calc(c * 0.34) h);
+  }
+
+  .psy-card[data-unreviewed="true"] .psy-face--back {
+    --frame-hue: oklch(from var(--hue, #888) min(l, 0.32) calc(c * 0.28) h);
+  }
+}
+
+.psy-card[data-unreviewed="true"] .psy-face--front .psy-face__sheet {
   background:
-    var(--face-band),
     radial-gradient(95% 48% at 100% 0%, color-mix(in oklab, var(--hue, #888) 6%, transparent), transparent 62%),
     var(--face);
 }
 
-.psy-card[data-unreviewed="true"] .psy-face--back {
+.psy-card[data-unreviewed="true"] .psy-face--back .psy-face__sheet {
   background:
-    var(--face-band),
     radial-gradient(85% 45% at 0% 0%, color-mix(in oklab, var(--hue, #888) 4%, transparent), transparent 60%),
     var(--face);
 }
@@ -3741,7 +3942,7 @@ html[data-color-scheme="light"] .psy-card[data-unreviewed="true"] {
 .psy-head--back-wrap {
   display: flex;
   flex-direction: column;
-  gap: 0.35em;
+  gap: 0.06em;
   width: 100%;
 }
 
@@ -3959,6 +4160,10 @@ html[data-card-paging] {
 
 /* ---------- Pointer tilt & edge light (card-feel.ts) ---------- */
 
+.psy-holo {
+  display: none;
+}
+
 @media screen and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   /* One rotation about an axis in the card's plane, on the `rotate` property:
      the flip keeps `transform` and its own transition to itself. */
@@ -4013,9 +4218,90 @@ html[data-card-paging] {
   html[data-color-scheme="light"] .psy-face[data-tilt]::after {
     background: radial-gradient(
       12em circle at var(--sheen-x) var(--sheen-y),
-      color-mix(in oklab, var(--hue, #000) 78%, black) 0%,
-      color-mix(in oklab, var(--hue, #000) 40%, transparent) 36%,
+      rgb(255 255 255 / 0.6) 0%,
+      rgb(255 255 255 / 0.25) 36%,
       transparent 72%
+    );
+  }
+
+  .psy-holo {
+    --sheen: inherit;
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border-radius: inherit;
+    overflow: hidden;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    -webkit-mask: var(--mask) center / 5.8em 5.8em repeat;
+    mask: var(--mask) center / 5.8em 5.8em repeat;
+    opacity: calc(var(--sheen, 0) * 0.17);
+    transition: opacity 420ms ease;
+  }
+
+  .psy-face--back .psy-holo {
+    opacity: calc(var(--sheen, 0) * 0.13);
+  }
+
+  .psy-deck:is([data-flipping], [data-spinning], [data-stack-depth]) .psy-holo {
+    opacity: 0;
+  }
+
+  .psy-holo__beam {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 26em;
+    height: 26em;
+    border-radius: 50%;
+    will-change: transform;
+    transform: translate3d(
+      calc(var(--holo-x, 50%) - 50%),
+      calc(var(--holo-y, 50%) - 50%),
+      0
+    );
+    background: conic-gradient(
+      from 18deg at 50% 50%,
+      color-mix(in oklab, var(--hue, #a78bfa) 60%, #7dd3fc),
+      #c4b5fd,
+      #f9a8d4,
+      #fde68a,
+      #86efac,
+      #7dd3fc,
+      color-mix(in oklab, var(--hue, #a78bfa) 60%, #7dd3fc)
+    );
+    -webkit-mask: radial-gradient(
+      circle,
+      #000 0%,
+      rgb(0 0 0 / 0.55) 34%,
+      rgb(0 0 0 / 0.15) 56%,
+      transparent 72%
+    );
+    mask: radial-gradient(
+      circle,
+      #000 0%,
+      rgb(0 0 0 / 0.55) 34%,
+      rgb(0 0 0 / 0.15) 56%,
+      transparent 72%
+    );
+  }
+
+  html[data-color-scheme="light"] .psy-holo {
+    mix-blend-mode: multiply;
+    opacity: calc(var(--sheen, 0) * 0.14);
+  }
+
+  html[data-color-scheme="light"] .psy-holo__beam {
+    background: conic-gradient(
+      from 18deg at 50% 50%,
+      color-mix(in oklab, var(--hue, #7c3aed) 65%, #0284c7),
+      #8b5cf6,
+      #ec4899,
+      #d97706,
+      #16a34a,
+      #0284c7,
+      color-mix(in oklab, var(--hue, #7c3aed) 65%, #0284c7)
     );
   }
 }

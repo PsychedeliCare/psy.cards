@@ -13,9 +13,10 @@ interface Props {
   locale: Locale;
   uid: string;
   displayName: string;
+  moleculeSlug?: string;
 }
 
-const { data, locale, uid, displayName } = Astro.props;
+const { data, locale, uid, displayName, moleculeSlug } = Astro.props;
 const ui = getUiMessages(locale);
 const c = data.content;
 const unreviewed = isUnreviewed(data.review);
@@ -46,18 +47,20 @@ const callingPopover = `${uid}-pop-calling`;
         <p class="psy-head__kicker">{displayName}</p>
         <h2 class="psy-head__title psy-head__title--back" id={`${uid}-back-title`}>{t(locale, ui, "card.flipToSafety")}</h2>
       </div>
-      {unreviewed && (
-        <UnreviewedBanner
-          locale={locale}
-          variant="compact"
-          verificationStatus={data.review.verificationStatus}
-          lastUpdated={data.review.lastUpdated}
-        />
-      )}
     </div>
   </header>
 
-  <div class="psy-bento psy-bento--back">
+  <div class="psy-face__sheet">
+    {unreviewed && (
+      <UnreviewedBanner
+        locale={locale}
+        variant="compact"
+        verificationStatus={data.review.verificationStatus}
+        lastUpdated={data.review.lastUpdated}
+      />
+    )}
+
+    <div class="psy-bento psy-bento--back">
     {c.risks && c.risks.length > 0 && (
       <section class="psy-tile psy-tile--risks psy-span-12" aria-labelledby={`${uid}-risks`}>
         <h3 id={`${uid}-risks`}>
@@ -249,4 +252,10 @@ const callingPopover = `${uid}-pop-calling`;
       {t(locale, ui, "card.faceDose")}
     </label>
   </footer>
+  </div>
+  {moleculeSlug && (
+    <span class="psy-holo" style={`--mask: url(/assets/molecules/${moleculeSlug}.png)`} aria-hidden="true">
+      <span class="psy-holo__beam"></span>
+    </span>
+  )}
 </section>

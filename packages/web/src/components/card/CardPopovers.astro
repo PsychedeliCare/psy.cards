@@ -138,6 +138,7 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
     </button>
   </header>
 
+  <div class="psy-popover__sheet">
   <div class="psy-popover__body">
     {summary && (
       <section class="psy-popover__tile">
@@ -250,6 +251,7 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
     </span>
     <span class="psy-popover__foot-meta">{displayName}</span>
   </footer>
+  </div>
 </div>
 
 <!-- Doses & all routes -->
@@ -265,6 +267,7 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
       </button>
     </header>
 
+    <div class="psy-popover__sheet">
     <div class="psy-popover__body">
       {allRoutes.map((chart, index) => (
         <section class="psy-popover__route">
@@ -357,6 +360,7 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
       </span>
       <span class="psy-popover__foot-meta">{t(locale, ui, "card.dose")}</span>
     </footer>
+    </div>
   </div>
 )}
 
@@ -372,6 +376,7 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
     </button>
   </header>
 
+  <div class="psy-popover__sheet">
   <div class="psy-popover__body">
     <section class="psy-popover__tile">
       <h4 class="psy-popover__subhead">{t(locale, ui, "body.sex")}</h4>
@@ -454,6 +459,7 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
     </span>
     <span class="psy-popover__foot-meta">{t(locale, ui, "body.hint")}</span>
   </footer>
+  </div>
 </div>
 
 <!-- Acute toxicity margin comparison -->
@@ -468,6 +474,7 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
     </button>
   </header>
 
+  <div class="psy-popover__sheet">
   <div class="psy-popover__body">
     <section class:list={["psy-popover__tile psy-margin-summary", { "is-danger": data.marginDanger }]}>
       <p class="psy-margin-summary__lead">
@@ -494,6 +501,7 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
     </span>
     <span class="psy-popover__foot-meta">Gable (2004)</span>
   </footer>
+  </div>
 </div>
 
 <!-- Spacing & tolerance -->
@@ -509,6 +517,7 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
       </button>
     </header>
 
+    <div class="psy-popover__sheet">
     <div class="psy-popover__body">
       <section class="psy-popover__tile">
         <p class="psy-spacing__value">
@@ -563,6 +572,7 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
       </span>
       <span class="psy-popover__foot-meta">{t(locale, ui, "card.spacing")}</span>
     </footer>
+    </div>
   </div>
 )}
 
@@ -582,6 +592,7 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
       </button>
     </header>
 
+    <div class="psy-popover__sheet">
     <div class="psy-popover__body">
       {curatedEffects.length > 0 && (
         <section class="psy-popover__tile">
@@ -647,6 +658,7 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
       </span>
       <span class="psy-popover__foot-meta">PsychonautWiki</span>
     </footer>
+    </div>
   </div>
 )}
 
@@ -662,6 +674,7 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
     </button>
   </header>
 
+  <div class="psy-popover__sheet">
   <div class="psy-popover__body psy-popover__body--combos">
     <SubstanceComboTable substanceKey={data.key} locale={locale} />
   </div>
@@ -675,6 +688,7 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
       {data.review.origin === "extension" ? originLabel : "TripSit"}
     </span>
   </footer>
+  </div>
 </div>
 
 <!-- Dependence rating -->
@@ -689,6 +703,7 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
     </button>
   </header>
 
+  <div class="psy-popover__sheet">
   <div class="psy-popover__body">
     <section class="psy-popover__tile">
       <div class="psy-meter psy-meter--wide" data-level={level} aria-hidden="true">
@@ -709,6 +724,7 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
     </span>
     <span class="psy-popover__foot-meta">{t(locale, ui, "card.dependence")}</span>
   </footer>
+  </div>
 </div>
 
 <!-- Local help & support -->
@@ -723,6 +739,7 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
     </button>
   </header>
 
+  <div class="psy-popover__sheet">
   <div class="psy-popover__body">
     <ul class="psy-help" data-local-help-list></ul>
   </div>
@@ -734,6 +751,7 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
     </span>
     <span class="psy-popover__foot-meta">{t(locale, ui, "card.help")}</span>
   </footer>
+  </div>
 </div>
 
 <!-- Will police come? -->
@@ -748,6 +766,7 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
     </button>
   </header>
 
+  <div class="psy-popover__sheet">
   <div class="psy-popover__body">
     <section class="psy-popover__tile">
       <p class="psy-popover__lead" data-local-calling-text></p>
@@ -778,6 +797,7 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
     </span>
     <span class="psy-popover__foot-meta">{t(locale, ui, "card.emergency")}</span>
   </footer>
+  </div>
 </div>
 
 <!-- Legal status details -->
@@ -792,6 +812,7 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
     </button>
   </header>
 
+  <div class="psy-popover__sheet">
   <div class="psy-popover__body">
     <section class="psy-popover__tile">
       <p class="psy-legal psy-legal--popover">
@@ -823,4 +844,5 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
     </span>
     <span class="psy-popover__foot-meta">{t(locale, ui, "card.legal")}</span>
   </footer>
+  </div>
 </div>
