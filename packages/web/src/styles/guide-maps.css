@@ -11,13 +11,23 @@
   --mg-accent: color-mix(in oklab, var(--hue, var(--color-fg)) 68%, var(--color-fg));
   --mg-tint: color-mix(in oklab, var(--hue, var(--color-fg)) 12%, var(--color-ink-2));
   --mg-edge: color-mix(in oklab, var(--hue, var(--color-fg)) 34%, transparent);
-  --mg-band: linear-gradient(
-      90deg,
-      color-mix(in oklab, var(--hue, #888), black 10%),
-      var(--hue, #888) 40%,
-      color-mix(in oklab, var(--hue, #888), white 18%)
-    )
-    top / 100% 4px no-repeat border-box;
+  --frame-hue: color-mix(in oklab, var(--hue, #888), black 28%);
+  --frame-bg: linear-gradient(
+    155deg,
+    color-mix(in oklab, var(--frame-hue), black 5%) 0%,
+    var(--frame-hue) 44%,
+    color-mix(in oklab, var(--frame-hue), black 14%) 100%
+  );
+}
+
+@supports (color: oklch(from red l c h)) {
+  .mg-page,
+  .mg-reader,
+  .mg-sheet,
+  .mg-card,
+  :is(.mg-page, .mg-reader, .mg-sheet) :is([class*="group-"], [class*="status-"]) {
+    --frame-hue: oklch(from var(--hue, #888) min(l, 0.56) calc(c * 1.06) h);
+  }
 }
 
 .mg-reader,
@@ -90,17 +100,29 @@
 
 .mg-hero {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 7px 1px 1px;
+  overflow: hidden;
+  border: 1px solid color-mix(in oklab, var(--frame-hue), white 18%);
+  border-radius: 26px;
+  background: var(--frame-bg);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.14) inset,
+    0 16px 36px -22px rgb(0 0 0 / 0.72);
+}
+
+.mg-hero__sheet {
   display: grid;
   gap: 18px;
-  padding: clamp(20px, 4.4vw, 40px);
-  overflow: hidden;
-  border: 1px solid var(--mg-edge);
-  border-radius: 28px;
+  padding: clamp(20px, 4.4vw, 38px);
+  border: 0;
+  border-radius: 25px;
   background:
-    var(--mg-band),
-    radial-gradient(90% 120% at 100% 0%, color-mix(in oklab, var(--hue) 26%, transparent), transparent 62%),
-    radial-gradient(70% 90% at 0% 100%, color-mix(in oklab, var(--color-dissociative) 14%, transparent), transparent 60%),
+    radial-gradient(90% 120% at 100% 0%, color-mix(in oklab, var(--hue) 22%, transparent), transparent 62%),
+    radial-gradient(70% 90% at 0% 100%, color-mix(in oklab, var(--color-dissociative) 12%, transparent), transparent 60%),
     var(--color-ink-2);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.06) inset;
 }
 
 .mg-hero__text {
@@ -225,7 +247,7 @@
 }
 
 @media (min-width: 860px) {
-  .mg-hero {
+  .mg-hero__sheet {
     grid-template-columns: minmax(0, 1.3fr) minmax(240px, 0.7fr);
     align-items: center;
   }
@@ -314,24 +336,20 @@
 
 .mg-ess {
   position: relative;
-  display: grid;
-  grid-template-rows: auto auto 1fr;
-  align-content: start;
-  gap: 8px;
-  height: 100%;
-  min-height: 196px;
-  padding: 18px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  aspect-ratio: var(--psy-card-aspect);
+  box-sizing: border-box;
+  padding: 7px 1px 1px;
   overflow: hidden;
-  border: 1px solid var(--mg-edge);
-  border-radius: 20px;
-  background:
-    var(--mg-band),
-    radial-gradient(110% 80% at 100% 0%, color-mix(in oklab, var(--hue) 24%, transparent), transparent 64%),
-    var(--color-ink-2);
+  border: 1px solid color-mix(in oklab, var(--frame-hue), white 18%);
+  border-radius: var(--psy-card-radius);
+  background: var(--frame-bg);
   color: var(--color-fg);
   text-decoration: none;
   box-shadow:
-    0 2px 0 color-mix(in oklab, var(--hue) 22%, var(--color-ink)),
+    0 1px 0 rgb(255 255 255 / 0.14) inset,
     0 12px 24px -18px rgb(0 0 0 / 0.65);
   transition:
     transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -339,6 +357,25 @@
     box-shadow 160ms ease;
   animation: mg-deal 460ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
   animation-delay: calc(var(--i, 0) * 40ms);
+}
+
+.mg-ess__sheet {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  align-content: start;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-height: 0;
+  box-sizing: border-box;
+  padding: 14px 13px 12px;
+  overflow: hidden;
+  border: 0;
+  border-radius: calc(var(--psy-card-radius) - 1px);
+  background:
+    radial-gradient(110% 80% at 100% 0%, color-mix(in oklab, var(--hue) 22%, transparent), transparent 64%),
+    var(--color-ink-2);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.06) inset;
 }
 
 .mg-deck li:nth-child(odd) .mg-ess:hover {
@@ -693,9 +730,26 @@
 }
 
 .mg-tool {
+  display: flex;
+  flex-direction: column;
+  padding: 7px 1px 1px;
+  border: 1px solid color-mix(in oklab, var(--frame-hue), white 18%);
+  border-radius: var(--psy-card-radius);
+  background: var(--frame-bg);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.14) inset,
+    0 14px 28px -20px rgb(0 0 0 / 0.65);
+}
+
+.mg-tool__sheet {
+  display: grid;
   grid-template-columns: minmax(0, 1fr);
-  border-color: color-mix(in oklab, var(--hue) 26%, transparent);
-  background: var(--mg-band), var(--color-ink-2);
+  gap: 12px;
+  padding: 15px 15px 14px;
+  border: 0;
+  border-radius: calc(var(--psy-card-radius) - 1px);
+  background: var(--color-ink-2);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.06) inset;
 }
 
 .mg-tool__head {
@@ -1891,12 +1945,21 @@ html:not(.mg-js) .mg-chapter + .mg-chapter {
 }
 
 .mg-drug {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 1px 1px;
+  border: 1px solid color-mix(in oklab, var(--frame-hue), white 18%);
+  border-radius: 17px;
+  background: var(--frame-bg);
+}
+
+.mg-drug__sheet {
   display: grid;
   gap: 8px;
-  padding: 15px 14px 12px;
-  border: 1px solid var(--mg-edge);
+  padding: 13px 13px 12px;
+  border: 0;
   border-radius: 16px;
-  background: var(--mg-band), var(--color-ink-2);
+  background: var(--color-ink-2);
 }
 
 .mg-drug--plain {
@@ -2224,36 +2287,63 @@ html:not(.mg-js) .mg-chapter + .mg-chapter {
 
 /* --- The essentials as cards in the site's card modal -------------------- */
 
-/* A card as wide as the site's others, and as tall as its text needs. */
+/* A6 card matching substance and combo cards. */
 .modal-panel:has(.mg-card) {
-  --card-w: min(28.5rem, calc(100vw - 24px));
   display: flex;
   flex-direction: column;
-  width: var(--card-w);
-  min-height: min(calc(var(--card-w) * 148 / 105), calc(100dvh - 24px));
+  width: var(--psy-card-w);
+  height: var(--psy-card-h);
   max-height: calc(100dvh - 24px);
-  border-radius: 20px;
+  border: 0;
+  border-radius: var(--psy-card-radius);
+  background: transparent;
+  box-shadow: none;
+  overflow: hidden;
 }
 
 .modal-panel:has(.mg-card) .modal-content {
   display: flex;
-  flex: 1 0 auto;
+  flex: 1 1 auto;
+  min-height: 0;
   flex-direction: column;
 }
 
 .mg-card {
   position: relative;
   display: flex;
-  flex: 1 0 auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+  box-sizing: border-box;
   flex-direction: column;
-  gap: 11px;
-  padding: 22px 20px 14px;
+  padding: 7px 1px 1px;
   font-size: 14.5px;
   line-height: 1.4;
+  border: 1px solid color-mix(in oklab, var(--frame-hue), white 18%);
+  border-radius: var(--psy-card-radius);
+  background: var(--frame-bg);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.14) inset,
+    0 24px 60px -20px rgb(0 0 0 / 0.65);
+}
+
+.mg-card__sheet {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  flex-direction: column;
+  gap: 11px;
+  padding: 20px 18px 14px;
+  border: 0;
+  border-radius: calc(var(--psy-card-radius) - 1px);
+  overflow-y: auto;
+  overflow-x: clip;
+  scrollbar-width: thin;
   background:
-    linear-gradient(90deg, color-mix(in oklab, var(--hue), black 10%), var(--hue) 40%, color-mix(in oklab, var(--hue), white 18%)) top / 100% 5px no-repeat,
-    radial-gradient(95% 42% at 100% 0%, color-mix(in oklab, var(--hue) 22%, transparent), transparent 70%),
+    radial-gradient(95% 42% at 100% 0%, color-mix(in oklab, var(--hue) 20%, transparent), transparent 70%),
     color-mix(in oklab, var(--color-ink-2) 95%, var(--hue) 5%);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.06) inset;
 }
 
 .mg-card :is(h2, h3, p, ul) {
@@ -2386,19 +2476,11 @@ html:not(.mg-js) .mg-chapter + .mg-chapter {
   background: var(--hue);
 }
 
-@media (max-width: 480px) {
-  .modal-panel:has(.mg-card) {
-    width: 100%;
-    min-height: 60dvh;
-    max-height: calc(100dvh - max(12px, env(safe-area-inset-top)));
-    border-radius: 22px 22px 0 0;
-  }
-}
-
 /* --- /guides: the hub -------------------------------------------------- */
 
 .mg-hub {
   display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
   gap: 14px;
   margin: 0;
   padding: 0;
@@ -2407,25 +2489,42 @@ html:not(.mg-js) .mg-chapter + .mg-chapter {
 
 .mg-guide {
   position: relative;
-  display: grid;
-  gap: 14px;
-  padding: clamp(18px, 4vw, 30px);
+  display: flex;
+  flex-direction: column;
+  padding: 7px 1px 1px;
   overflow: hidden;
-  border: 1px solid var(--mg-edge);
+  border: 1px solid color-mix(in oklab, var(--frame-hue), white 18%);
   border-radius: 26px;
-  background:
-    var(--mg-band),
-    radial-gradient(90% 120% at 100% 0%, color-mix(in oklab, var(--hue) 26%, transparent), transparent 62%),
-    var(--color-ink-2);
+  background: var(--frame-bg);
   color: var(--color-fg);
   text-decoration: none;
   box-shadow:
-    0 2px 0 color-mix(in oklab, var(--hue) 22%, var(--color-ink)),
+    0 1px 0 rgb(255 255 255 / 0.14) inset,
     0 14px 28px -20px rgb(0 0 0 / 0.65);
   transition:
     transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
     border-color 160ms ease,
     box-shadow 160ms ease;
+}
+
+@media (min-width: 760px) {
+  .mg-guide {
+    aspect-ratio: 148 / 105;
+  }
+}
+
+.mg-guide__sheet {
+  display: grid;
+  gap: 14px;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: clamp(18px, 4vw, 28px);
+  border: 0;
+  border-radius: 25px;
+  background:
+    radial-gradient(90% 120% at 100% 0%, color-mix(in oklab, var(--hue) 24%, transparent), transparent 62%),
+    var(--color-ink-2);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.06) inset;
 }
 
 .mg-guide:hover,
@@ -2498,7 +2597,7 @@ html:not(.mg-js) .mg-chapter + .mg-chapter {
 }
 
 @media (min-width: 860px) {
-  .mg-guide {
+  .mg-guide__sheet {
     grid-template-columns: minmax(0, 1.3fr) minmax(240px, 0.7fr);
     align-items: center;
   }
@@ -2506,10 +2605,16 @@ html:not(.mg-js) .mg-chapter + .mg-chapter {
 
 /* --- Light scheme, motion, print ---------------------------------------- */
 
-html[data-color-scheme="light"] :is(.mg-ess, .mg-guide) {
+html[data-color-scheme="light"] :is(.mg-hero, .mg-ess, .mg-guide, .mg-tool, .mg-drug, .mg-card) {
+  border-color: color-mix(in oklab, var(--frame-hue), black 12%);
   box-shadow:
-    0 2px 0 color-mix(in oklab, var(--hue) 18%, var(--color-ink)),
+    0 1px 0 rgb(255 255 255 / 0.35) inset,
     0 12px 24px -18px rgb(0 0 0 / 0.18);
+}
+
+html[data-color-scheme="light"] :is(.mg-hero__sheet, .mg-ess__sheet, .mg-guide__sheet, .mg-tool__sheet, .mg-drug__sheet, .mg-card__sheet) {
+  border-color: rgb(0 0 0 / 0.09);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.8) inset;
 }
 
 html[data-color-scheme="light"] .mg-hero__card {

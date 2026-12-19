@@ -57,23 +57,25 @@ const hasFoot = Boolean(brand || meta);
     )
   }
 
-  <div class="tl-pcard__body">
-    <slot />
-  </div>
+  <div class="tl-pcard__sheet">
+    <div class="tl-pcard__body">
+      <slot />
+    </div>
 
-  {
-    hasFoot && (
-      <footer class="tl-pcard__foot">
-        {
-          brand && (
-            <span class="tl-pcard__brand">
-              <img src="/favicon.png" alt="" width="14" height="14" />
-              psy.cards
-            </span>
-          )
-        }
-        {meta && <span class="tl-pcard__meta">{meta}</span>}
-      </footer>
-    )
-  }
+    {
+      hasFoot && (
+        <footer class="tl-pcard__foot">
+          {
+            brand && (
+              <span class="tl-pcard__brand">
+                <img src="/favicon.png" alt="" width="14" height="14" />
+                psy.cards
+              </span>
+            )
+          }
+          {meta && <span class="tl-pcard__meta">{meta}</span>}
+        </footer>
+      )
+    }
+  </div>
 </Tag>

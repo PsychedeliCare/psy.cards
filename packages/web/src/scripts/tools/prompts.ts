@@ -11,7 +11,7 @@ type Deck = { name: string; prompts: string[]; order: number[]; position: number
 
 const SWIPE_PX = 48;
 
-let initialised = false;
+const mounted = new WeakMap<HTMLElement, () => void>();
 let root: HTMLElement;
 const decks = new Map<string, Deck>();
 let current: Deck | undefined;
@@ -221,12 +221,16 @@ async function save(form: HTMLFormElement): Promise<void> {
   }
 }
 
-export function initPrompts(): void {
-  if (initialised) return;
-  const element = document.querySelector<HTMLElement>("[data-prompts]");
-  if (!element) return;
-  initialised = true;
+export function initPrompts(container: ParentNode = document): () => void {
+  const element = container.querySelector<HTMLElement>("[data-prompts]");
+  if (!element) return () => {};
+  const existing = mounted.get(element);
+  if (existing) return existing;
+
+  const ac = new AbortController();
+  const { signal } = ac;
   root = element;
+  decks.clear();
 
   root.querySelectorAll<HTMLElement>("[data-panel]").forEach((panel) => {
     const name = panel.dataset.panel ?? "";
@@ -238,24 +242,35 @@ export function initPrompts(): void {
     // With scripts on, the full list makes way for one card at a time.
     list?.setAttribute("hidden", "");
     panel.querySelector<HTMLElement>("[data-prompt-stage]")?.removeAttribute("hidden");
-    panel.querySelector("[data-prompt-prev]")?.addEventListener("click", () => step(deck, -1));
-    panel.querySelector("[data-prompt-next]")?.addEventListener("click", () => step(deck, 1));
+    panel.querySelector("[data-prompt-prev]")?.addEventListener("click", () => step(deck, -1), { signal });
+    panel.querySelector("[data-prompt-next]")?.addEventListener("click", () => step(deck, 1), { signal });
     bindSwipe(deck);
     render(deck, 0);
   });
 
-  initTabs(root, (name, isInitial) => {
-    select(name);
-    if (!isInitial) history.replaceState(null, "", `#${name}`);
-  });
+  initTabs(
+    root,
+    (name, isInitial) => {
+      select(name);
+      if (!isInitial && !root.closest("[data-tool-modal-dialog]")) {
+        history.replaceState(null, "", `#${name}`);
+      }
+    },
+    signal,
+  );
+  const selectTab = (name: string) => {
+    const tabsEl = root as HTMLElement & { api?: { select?: (v: string) => boolean } };
+    if (tabsEl.api?.select) tabsEl.api.select(name);
+    else root.querySelector<HTMLElement>(`[data-tab="${name}"]`)?.click();
+  };
   const applyHash = () => {
     const wanted = location.hash.slice(1);
     const initial = decks.has(wanted) ? wanted : "dayAfter";
-    root.querySelector<HTMLElement>(`[data-tab="${initial}"]`)?.click();
+    selectTab(initial);
     select(initial);
   };
   applyHash();
-  window.addEventListener("hashchange", applyHash);
+  window.addEventListener("hashchange", applyHash, { signal });
 
   const form = root.querySelector<HTMLFormElement>("[data-prompt-note]");
   if (form) {
@@ -268,14 +283,21 @@ export function initPrompts(): void {
       if (hasText && !draftTarget) draftTarget = activePrompt();
       else if (!hasText) draftTarget = undefined;
       syncDraftPreview();
-    });
+    }, { signal });
     form.querySelector("[data-prompt-rebind]")?.addEventListener("click", () => {
       draftTarget = activePrompt();
       syncDraftPreview();
-    });
+    }, { signal });
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       void save(form);
-    });
+    }, { signal });
   }
+
+  const cleanup = () => {
+    ac.abort();
+    mounted.delete(element);
+  };
+  mounted.set(element, cleanup);
+  return cleanup;
 }

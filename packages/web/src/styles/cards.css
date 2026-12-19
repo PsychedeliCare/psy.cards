@@ -118,11 +118,14 @@
 }
 
 .modal-panel:has(.combo-card) {
-  --combo-w: min(27.5rem, calc(100vw - 24px), calc((100dvh - 32px) * 105 / 148));
-  width: var(--combo-w);
-  height: calc(var(--combo-w) * 148 / 105);
+  width: var(--psy-card-w);
+  height: var(--psy-card-h);
   max-height: calc(100dvh - 24px);
-  border-radius: 20px;
+  border: 0;
+  border-radius: var(--psy-card-radius);
+  background: transparent;
+  box-shadow: none;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
 }
@@ -134,19 +137,19 @@
   flex-direction: column;
 }
 
-/* Never squeezed: on small screens a squeezed header let the text run over it. */
-.modal-panel:has(.combo-card) .combo-card,
-.modal-panel:has(.combo-card) .combo-card > :not(.molecule-figure) {
-  flex-shrink: 0;
+.modal-panel:is(:has(.combo-card), :has(.guide-card), :has(.mg-card)) .modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  margin: 0;
+  z-index: 4;
 }
 
 .modal-panel:has(.combo-card) .combo-card {
-  flex: 1 0 auto;
-  min-height: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
   box-sizing: border-box;
-  border-top: 0;
-  padding: 18px 18px 16px;
-  gap: 12px;
 }
 
 .modal-panel:has(.psy-deck) .modal-close {
@@ -163,7 +166,7 @@
 }
 
 .modal-content .psy-deck {
-  --deck-offset: 4.5rem;
+  --deck-offset: 5rem;
 }
 
 @media (max-width: 480px) {
@@ -172,8 +175,11 @@
     max-height: 100dvh;
     border-radius: 0;
   }
-  .modal-root { padding: max(12px, env(safe-area-inset-top)) 0 0; align-items: end; }
-  .modal-panel {
+  .modal-root:not(:has(.psy-deck)):not(:has(.combo-card)):not(:has(.guide-card)):not(:has(.mg-card)) {
+    padding: max(12px, env(safe-area-inset-top)) 0 0;
+    align-items: end;
+  }
+  .modal-panel:not(:has(.psy-deck)):not(:has(.combo-card)):not(:has(.guide-card)):not(:has(.mg-card)) {
     width: 100%;
     max-height: calc(100dvh - max(12px, env(safe-area-inset-top)));
     border-radius: 22px 22px 0 0;
@@ -191,7 +197,7 @@
 
 /* Keep all card content above the decorative molecule backdrop so the
    title/name partly covers the structure rather than the reverse. */
-.combo-card:has(.molecule-figure) > :not(.molecule-figure) {
+.combo-card__sheet:has(.molecule-figure) > :not(.molecule-figure) {
   position: relative;
   z-index: 1;
 }
@@ -1573,19 +1579,66 @@ html[data-color-scheme="light"] .psy-details .pw-effects-well {
 /* ---------- Combo card ---------- */
 
 .combo-card {
+  --frame-hue: color-mix(in oklab, var(--hue, #888), black 28%);
+  --frame-bg: linear-gradient(
+    155deg,
+    color-mix(in oklab, var(--frame-hue), black 5%) 0%,
+    var(--frame-hue) 44%,
+    color-mix(in oklab, var(--frame-hue), black 14%) 100%
+  );
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 7px 1px 1px;
   color: var(--color-fg);
-  background-color: var(--color-ink-2);
-  padding: 22px 22px 26px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid color-mix(in oklab, var(--frame-hue), white 18%);
+  border-radius: var(--psy-card-radius);
+  background: var(--frame-bg);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.14) inset,
+    0 24px 60px -20px rgb(0 0 0 / 0.65);
 }
 
-.combo-card .status-bar {
-  height: 3px;
-  width: 100%;
-  color: currentColor;
+@supports (color: oklch(from red l c h)) {
+  .combo-card {
+    --frame-hue: oklch(from var(--hue, #888) min(l, 0.56) calc(c * 1.06) h);
+  }
+}
+
+html[data-color-scheme="light"] .combo-card {
+  border-color: color-mix(in oklab, var(--frame-hue), black 12%);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.35) inset,
+    0 24px 60px -20px rgb(0 0 0 / 0.22);
+}
+
+.combo-card__sheet {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 18px 16px;
+  border: 0;
+  border-radius: calc(var(--psy-card-radius) - 1px);
+  overflow-y: auto;
+  overflow-x: clip;
+  background: var(--color-ink-2);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.06) inset;
+  scrollbar-width: thin;
+}
+
+.combo-card__sheet > :not(.molecule-figure) {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+}
+
+html[data-color-scheme="light"] .combo-card__sheet {
+  border-color: rgb(0 0 0 / 0.1);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.8) inset;
 }
 
 .combo-card .heading {
@@ -1594,6 +1647,7 @@ html[data-color-scheme="light"] .psy-details .pw-effects-well {
   justify-content: space-between;
   gap: 14px;
   flex-wrap: wrap;
+  padding-right: 48px;
 }
 
 .combo-card .pair {
@@ -2129,21 +2183,15 @@ html[data-color-scheme="light"] .combo-card .action-link {
 
 /* ---------- Unreviewed combo card & substance chips ---------- */
 
-.modal-panel:has(.combo-card[data-unreviewed="true"]) {
-  border-style: dashed;
-  border-color: var(--unreviewed-badge-border);
-}
-
 .combo-card[data-unreviewed="true"] {
+  --frame-hue: color-mix(in oklab, var(--hue, #888) 28%, #4d4e55);
   border: 1px dashed var(--unreviewed-badge-border);
 }
 
-.modal-panel:has(.combo-card) .combo-card[data-unreviewed="true"] {
-  border: 0;
-}
-
-.combo-card[data-unreviewed="true"] .status-bar {
-  filter: saturate(0.42);
+@supports (color: oklch(from red l c h)) {
+  .combo-card[data-unreviewed="true"] {
+    --frame-hue: oklch(from var(--hue, #888) min(l, 0.46) calc(c * 0.34) h);
+  }
 }
 
 .combo-card[data-unreviewed="true"] .status-chip {

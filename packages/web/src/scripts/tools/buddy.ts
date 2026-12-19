@@ -33,7 +33,7 @@ import {
 
 const DAY = 86_400_000;
 
-let initialised = false;
+const mounted = new WeakMap<HTMLElement, () => void>();
 let root: HTMLElement;
 let substances = new Map<string, ToolSubstance>();
 let recent: Intake[] = [];
@@ -325,23 +325,41 @@ function route(): void {
   schedule();
 }
 
-export function initBuddy(): void {
-  if (initialised) return;
-  const element = document.querySelector<HTMLElement>("[data-buddy]");
-  if (!element) return;
-  initialised = true;
+export function initBuddy(container: ParentNode = document): () => void {
+  const element = container.querySelector<HTMLElement>("[data-buddy]");
+  if (!element) return () => {};
+  const existing = mounted.get(element);
+  if (existing) return existing;
+
+  const ac = new AbortController();
+  const { signal } = ac;
   root = element;
   bind();
   void substanceMap().then((map) => {
+    if (signal.aborted) return;
     substances = map;
     route();
   });
-  window.addEventListener("hashchange", route);
-  document.addEventListener("visibilitychange", () => {
-    schedule();
-    if (shown && document.visibilityState === "visible") renderCard(shown);
-  });
-  onLogChange(() => {
+  window.addEventListener("hashchange", route, { signal });
+  document.addEventListener(
+    "visibilitychange",
+    () => {
+      schedule();
+      if (shown && document.visibilityState === "visible") renderCard(shown);
+    },
+    { signal },
+  );
+  const stopLog = onLogChange(() => {
     if (!shown) void loadRecent();
   });
+
+  const cleanup = () => {
+    ac.abort();
+    stopLog?.();
+    window.clearInterval(tickTimer);
+    window.clearTimeout(copyTimer);
+    mounted.delete(element);
+  };
+  mounted.set(element, cleanup);
+  return cleanup;
 }

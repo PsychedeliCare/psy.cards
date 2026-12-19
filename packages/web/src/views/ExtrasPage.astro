@@ -1,0 +1,253 @@
+---
+/**
+ * /extras: combines the mini-apps (formerly /tools) and guides (formerly
+ * /guides) into one public sandbox hub. Mini-apps open in-place as framed
+ * card modals via scripts/tool-modal.ts rather than navigating away.
+ */
+import "../styles/tools.css";
+import "../styles/guide-maps.css";
+import { Icon } from "@twodft/astro-icon/components";
+import Layout from "../components/Layout.astro";
+import Footer from "../components/Footer.astro";
+import { tools } from "../data/tools";
+import { fill, getMapsCopy, getMapsTotals, listedGuides } from "../data/guides/maps";
+import { papers as chemsexPapers, slides as chemsexSlides } from "../data/guides/chemsex";
+import { localePath, type Locale } from "../i18n/locales";
+import { getUiMessages } from "../i18n/load-locale";
+import { t } from "../i18n/ui";
+import { toolT } from "../i18n/tools";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props;
+const ui = getUiMessages(locale);
+const tt = toolT(locale);
+const copy = getMapsCopy(locale);
+const totals = getMapsTotals(locale);
+const facts = {
+  chapters: totals.chapters,
+  minutes: totals.minutes,
+  checklists: totals.checklists,
+  cases: totals.cases,
+  slides: chemsexSlides.length,
+  papers: chemsexPapers.length,
+};
+---
+
+<Layout
+  locale={locale}
+  title={`${t(locale, ui, "extras.title")} · psy.cards`}
+  description={t(locale, ui, "extras.metaDescription")}
+  headerView="extras"
+>
+  <main class="tl-page tl-page--wide ex-page" data-extras-hub data-tools-hub>
+    <header class="tl-head tl-head--plain">
+      <h1>{t(locale, ui, "extras.title")}</h1>
+      <p class="tl-lead">{t(locale, ui, "extras.lead")}</p>
+    </header>
+
+    <aside class="ex-banner" role="note">
+      <Icon name="ph:flask-fill" class="ex-banner__icon" aria-hidden="true" />
+      <div class="ex-banner__copy">
+        <strong>{t(locale, ui, "extras.disclaimerTitle")}</strong>
+        <p>{t(locale, ui, "extras.disclaimerBody")}</p>
+      </div>
+    </aside>
+
+    <section class="ex-section" aria-labelledby="extras-apps-heading">
+      <div class="ex-section__head">
+        <h2 id="extras-apps-heading">{t(locale, ui, "extras.appsHeading")}</h2>
+        <p>{t(locale, ui, "extras.appsLead")}</p>
+      </div>
+
+      <ul class="tl-hub">
+        {
+          tools.map((tool, index) => (
+            <li class={tool.hue} style={`--tl-index: ${index}`}>
+              <a
+                class="tl-tool"
+                href={localePath(locale, `/tools/${tool.slug}`)}
+                data-tool-link={tool.id}
+                data-tool-modal={tool.id}
+              >
+                <span class="tl-tool__sheet">
+                  <span class="tl-tool__icon">
+                    <Icon name={`ph:${tool.icon}`} aria-hidden="true" />
+                  </span>
+                  <h3 class="tl-tool__name">{tt.text(`hub.names.${tool.id}`)}</h3>
+                  <p class="tl-tool__tagline">{tt.text(`hub.taglines.${tool.id}`)}</p>
+                  <span class="tl-tool__foot">
+                    <span>
+                      <img src="/favicon.png" alt="" width="12" height="12" />
+                      {t(locale, ui, "card.brand")}
+                    </span>
+                    <Icon name="ph:arrow-up-right-bold" aria-hidden="true" />
+                  </span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="ex-section" aria-labelledby="extras-guides-heading">
+      <div class="ex-section__head">
+        <h2 id="extras-guides-heading">{t(locale, ui, "extras.guidesHeading")}</h2>
+        <p>{t(locale, ui, "extras.guidesLead")}</p>
+      </div>
+
+      <ul class="mg-hub">
+        {
+          listedGuides.map((guide) => {
+            const text = copy.hub.guides[guide.id];
+            return (
+              <li class={guide.hue}>
+                <a class="mg-guide" href={localePath(locale, guide.path)} data-guide-link={guide.id}>
+                  <span class="mg-guide__sheet">
+                    <span class="mg-guide__text">
+                      <span class="mg-guide__icon"><Icon name={guide.icon} aria-hidden="true" /></span>
+                      <span class="mg-kicker">{text.source}</span>
+                      <h3>{text.title}</h3>
+                      <p class="mg-guide__tagline">{text.tagline}</p>
+                      <ul class="mg-facts">
+                        {text.facts.map((fact) => <li>{fill(fact, facts)}</li>)}
+                      </ul>
+                      <span class="mg-guide__go">
+                        {copy.hub.open}
+                        <Icon name="ph:arrow-right-bold" aria-hidden="true" />
+                      </span>
+                    </span>
+                    <span class="mg-hero__fan" aria-hidden="true">
+                      {
+                        guide.fan.map((card, index) => (
+                          <span class={`mg-hero__card ${card.hue}`} style={`--i:${index}`}>
+                            <Icon name={card.icon} />
+                          </span>
+                        ))
+                      }
+                    </span>
+                  </span>
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </section>
+
+    <section class="tl-orgs" data-tools-orgs hidden>
+      <div class="tl-orgs__head">
+        <h2
+          class="tl-title"
+          data-tools-orgs-heading
+          data-template={tt.text("hub.nearYouIn", { country: "{country}" })}
+          data-fallback={tt.text("hub.nearYou")}
+        >
+          {tt.text("hub.nearYou")}
+        </h2>
+        <button class="tl-btn tl-btn--quiet" type="button" popovertarget="country-picker">
+          <Icon name="ph:globe-hemisphere-west-bold" aria-hidden="true" />{tt.text("sos.changeCountry")}
+        </button>
+      </div>
+      <ul data-tools-orgs-list></ul>
+      <p class="tl-note">{tt.text("hub.nearYouNote")}</p>
+    </section>
+
+    <p class="tl-foot">{tt.text("shell.privacy")} {tt.text("shell.notAdvice")}</p>
+  </main>
+
+  <Footer locale={locale} variant="wide" />
+
+  <script>
+    import { initToolsHub } from "../scripts/tools/hub.ts";
+    initToolsHub();
+  </script>
+</Layout>
+
+<style>
+  .ex-page {
+    gap: 24px;
+    padding-top: 22px;
+  }
+
+  .ex-banner {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 1px solid color-mix(in oklab, var(--color-caution) 46%, transparent);
+    border-radius: 16px;
+    background: color-mix(in oklab, var(--color-caution) 11%, var(--color-ink-2));
+    color: var(--color-fg);
+  }
+
+  .ex-banner__icon {
+    width: 22px;
+    height: 22px;
+    margin-top: 1px;
+    color: color-mix(in oklab, var(--color-caution) 85%, var(--color-fg));
+  }
+
+  .ex-banner__copy {
+    display: grid;
+    gap: 3px;
+  }
+
+  .ex-banner__copy strong {
+    font-size: 14.5px;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+
+  .ex-banner__copy p {
+    margin: 0;
+    color: var(--color-fg-mute);
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+
+  .ex-section {
+    display: grid;
+    gap: 14px;
+  }
+
+  .ex-section__head {
+    display: grid;
+    gap: 4px;
+  }
+
+  .ex-section__head h2 {
+    margin: 0;
+    font-size: clamp(20px, 3vw, 24px);
+    font-weight: 850;
+    letter-spacing: -0.02em;
+  }
+
+  .ex-section__head p {
+    margin: 0;
+    color: var(--color-fg-mute);
+    font-size: 14.5px;
+    line-height: 1.45;
+  }
+
+  .ex-page .mg-guide h3 {
+    margin: 0;
+    font-size: clamp(22px, 3vw, 28px);
+    font-weight: 850;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  html[data-color-scheme="light"] .ex-banner {
+    border-color: color-mix(in oklab, var(--color-unsafe) 42%, transparent);
+    background: color-mix(in oklab, var(--color-caution) 16%, var(--color-ink-2));
+  }
+
+  html[data-color-scheme="light"] .ex-banner__icon {
+    color: color-mix(in oklab, var(--color-unsafe) 72%, var(--color-fg));
+  }
+</style>

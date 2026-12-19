@@ -46,9 +46,9 @@ const statusTooltipId = `status-tooltip-${keyA}-${keyB}`;
   data-combo-keys={`${keyA}|${keyB}`}
   data-unreviewed={unreviewed ? "true" : undefined}
 >
+  <div class="combo-card__sheet">
   <MoleculeFigure substanceKeys={[keyA, keyB]} />
   <header class="card-header">
-    <div class="status-bar status-surface" aria-hidden="true"></div>
     <div class="heading">
       <div class="pair">
         <a
@@ -140,4 +140,5 @@ const statusTooltipId = `status-tooltip-${keyA}-${keyB}`;
   {hasStructure && <SmilesCitation locale={locale} />}
 
   <CardContribute locale={locale} origin={review.origin} />
+  </div>
 </article>

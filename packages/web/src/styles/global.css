@@ -1,3 +1,4 @@
+@import "@ui-sdk/core/layer.css";
 @import "tailwindcss";
 @import "../../public/fontshare/css/satoshi.css";
 @import "./cards.css";
@@ -6,6 +7,7 @@
 @import "./landing.css";
 @import "./search-palette.css";
 @import "./extras.css";
+@import "./ui-sdk.css";
 
 @theme {
   --color-stimulant: #f47a42;
@@ -51,6 +53,17 @@
   }
 
   :root {
+    --psy-card-ratio: calc(148 / 105);
+    --psy-card-aspect: 105 / 148;
+    --psy-card-max-w: 29rem;
+    --psy-card-w: min(
+      var(--psy-card-max-w),
+      calc(100vw - 24px),
+      calc((100dvh - 4.5rem) * 105 / 148)
+    );
+    --psy-card-h: calc(var(--psy-card-w) * var(--psy-card-ratio));
+    --psy-card-radius: 20px;
+    --psy-frame-pad: 3.5px;
     --unreviewed-saturate: 0.34;
     --unreviewed-cell-opacity: 0.62;
     --unreviewed-badge-bg: color-mix(in oklab, var(--color-caution) 13%, var(--color-ink-2));

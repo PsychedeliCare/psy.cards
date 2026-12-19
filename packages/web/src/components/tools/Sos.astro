@@ -31,6 +31,7 @@ const figures = [
 ---
 
 <div class="tl-stack" data-sos>
+  <div class="tl-stack" data-card-side="front">
   <a class="tl-call" href="tel:112" data-sos-call data-label={tt.text("sos.call", { number: "{number}" })}>
     <Icon name="ph:phone-call-fill" aria-hidden="true" />
     <span data-sos-call-label>{tt.text("sos.call", { number: "112" })}</span>
@@ -59,15 +60,16 @@ const figures = [
     </span>
   </a>
   <p class="tl-note" data-sos-poison-note hidden></p>
+  </div>
 
   <div class="tl-deck">
-    <ToolCard kicker={tt.text("hub.names.sos")} title={tt.text("sos.whileWaiting")} icon="first-aid-fill" meta="ERC 2025" tint>
+    <ToolCard kicker={tt.text("hub.names.sos")} title={tt.text("sos.whileWaiting")} icon="first-aid-fill" meta="ERC 2025" tint data-card-side="front">
       <ol class="tl-steps">
         {tt.list("sos.steps").map((step) => <li>{step}</li>)}
       </ol>
     </ToolCard>
 
-    <ToolCard kicker={tt.text("hub.names.sos")} title={tt.text("sos.recoveryTitle")} icon="person-simple-bold" meta="ERC 2021">
+    <ToolCard kicker={tt.text("hub.names.sos")} title={tt.text("sos.recoveryTitle")} icon="person-simple-bold" meta="ERC 2021" data-card-side="back">
       <p class="tl-note">{tt.text("sos.recoveryLead")}</p>
       <ol class="tl-recovery">
         {
@@ -85,7 +87,7 @@ const figures = [
       </ol>
     </ToolCard>
 
-    <ToolCard kicker={tt.text("hub.names.sos")} title={tt.text("sos.tellTitle")} icon="clipboard-text-fill" meta="Tox Info 145">
+    <ToolCard kicker={tt.text("hub.names.sos")} title={tt.text("sos.tellTitle")} icon="clipboard-text-fill" meta="Tox Info 145" data-card-side="back">
       <div class="tl-tile">
         <ul class="tl-bullets">
           {tt.list("sos.tell").map((item) => <li>{item}</li>)}
@@ -104,16 +106,16 @@ const figures = [
     </ToolCard>
 
     <div class="tl-stack">
-      <ToolCard kicker={tt.text("hub.names.sos")} title={tt.text("sos.policeTitle")} icon="scales-fill" data-sos-police hidden>
+      <ToolCard kicker={tt.text("hub.names.sos")} title={tt.text("sos.policeTitle")} icon="scales-fill" data-sos-police data-card-detail="police" data-detail-title={tt.text("sos.policeTitle")} hidden>
         <p data-sos-police-text></p>
       </ToolCard>
 
-      <ToolCard kicker={tt.text("hub.names.sos")} title={tt.text("sos.linesTitle")} icon="phone-fill" data-sos-lines hidden>
+      <ToolCard kicker={tt.text("hub.names.sos")} title={tt.text("sos.linesTitle")} icon="phone-fill" data-sos-lines data-card-detail="lines" data-detail-title={tt.text("sos.linesTitle")} hidden>
         <p class="tl-note">{tt.text("sos.linesNote")}</p>
         <ul class="tl-sos-lines" data-sos-lines-list></ul>
       </ToolCard>
 
-      <ToolCard kicker={tt.text("hub.names.calm")} title={tt.text("sos.calmTitle")} icon="wind-bold">
+      <ToolCard kicker={tt.text("hub.names.calm")} title={tt.text("sos.calmTitle")} icon="wind-bold" data-card-side="front">
         <p class="tl-note">{tt.text("sos.calmLead")}</p>
         <a class="tl-btn" href={localePath(locale, "/tools/calm")}>
           <Icon name="ph:wind-bold" aria-hidden="true" />{tt.text("sos.calmOpen")}

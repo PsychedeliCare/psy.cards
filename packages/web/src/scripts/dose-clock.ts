@@ -197,7 +197,7 @@ function render(
   const list = root.querySelector<HTMLElement>("[data-dose-clock-list]");
   const summary = root.querySelector<HTMLElement>("[data-dose-clock-summary]");
   const nudgeSlot = root.querySelector<HTMLElement>("[data-dose-clock-nudges]");
-  const panel = root.querySelector<HTMLElement>("[data-dose-clock-panel]");
+  const popover = root.querySelector<HTMLElement & { open?: boolean }>("[data-dose-clock-popover]");
   if (!pill || !list || !summary || !nudgeSlot) return;
 
   if (clearNudges) {
@@ -212,7 +212,7 @@ function render(
   syncRootVisibility();
   document.documentElement.toggleAttribute("data-dose-clock", Boolean(first));
   if (!first) {
-    if (panel?.matches(":popover-open")) panel.hidePopover();
+    if (popover?.open) popover.open = false;
     return;
   }
 

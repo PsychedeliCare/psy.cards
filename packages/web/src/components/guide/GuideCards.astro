@@ -44,41 +44,43 @@ const slideLabel = (id: SlideId) => fill(copy.ui.slideShort, { n: slideNumber(id
   substances.map(({ id, card, text, slide }) => (
     <template data-inline-card-template={id}>
       <article class={`guide-card hue-${card.hue}`}>
-        <GuideMolecule id={card.molecule} class="guide-card__molecule" />
-        <header class="guide-card__head">
-          <p class="guide-card__kind">{hueLabel(card.hue)}</p>
-          <h2>{text.name}</h2>
-          <p class="guide-card__sub">{text.aliases}</p>
-        </header>
-        {(card.onset || card.duration || card.halfLife) && (
-          <dl class="guide-card__facts">
-            {([["onset", card.onset], ["duration", card.duration]] as const).map(([key, timing]) => timing && (
-              <div>
-                <dt>{copy.card[key]}</dt>
-                {timing.times.map((time) => (
-                  <dd><strong>{time.value} {unit(timing.unit)}</strong>{time.route && <span>{copy.card.routes[time.route]}</span>}</dd>
-                ))}
-              </div>
-            ))}
-            {card.halfLife && <div><dt>{copy.card.halfLife}</dt><dd><strong>≈ {number.format(card.halfLife)} {copy.card.hours}</strong></dd></div>}
-          </dl>
-        )}
-        <section class="guide-card__block">
-          <h3><Icon is:inline name="ph:sparkle-duotone" aria-hidden="true" />{copy.card.effects}</h3>
-          <ul>{slide.effects.items.map((item) => <li><GuideRich locale={locale} text={item} /></li>)}</ul>
-        </section>
-        <section class="guide-card__block guide-card__block--risks">
-          <h3><Icon is:inline name="ph:warning-duotone" aria-hidden="true" />{copy.card.risks}</h3>
-          <ul>{slide.risks.items.map((item) => <li><GuideRich locale={locale} text={item} /></li>)}</ul>
-        </section>
-        <footer class="guide-card__foot">
-          <p class="guide-card__label">{copy.card.related}</p>
-          <div class="guide-card__chips">{card.related.map((target) => <GuideChip locale={locale} target={target} />)}</div>
-          <p class="guide-card__note">
-            <a href={`#${card.slide}`} data-guide-goto={card.slide}>{copy.card.citedOn}: {slideLabel(card.slide)}</a>
-            {card.onset && <span>{copy.card.timingSource}</span>}
-          </p>
-        </footer>
+        <div class="guide-card__sheet">
+          <GuideMolecule id={card.molecule} class="guide-card__molecule" />
+          <header class="guide-card__head">
+            <p class="guide-card__kind">{hueLabel(card.hue)}</p>
+            <h2>{text.name}</h2>
+            <p class="guide-card__sub">{text.aliases}</p>
+          </header>
+          {(card.onset || card.duration || card.halfLife) && (
+            <dl class="guide-card__facts">
+              {([["onset", card.onset], ["duration", card.duration]] as const).map(([key, timing]) => timing && (
+                <div>
+                  <dt>{copy.card[key]}</dt>
+                  {timing.times.map((time) => (
+                    <dd><strong>{time.value} {unit(timing.unit)}</strong>{time.route && <span>{copy.card.routes[time.route]}</span>}</dd>
+                  ))}
+                </div>
+              ))}
+              {card.halfLife && <div><dt>{copy.card.halfLife}</dt><dd><strong>≈ {number.format(card.halfLife)} {copy.card.hours}</strong></dd></div>}
+            </dl>
+          )}
+          <section class="guide-card__block">
+            <h3><Icon is:inline name="ph:sparkle-duotone" aria-hidden="true" />{copy.card.effects}</h3>
+            <ul>{slide.effects.items.map((item) => <li><GuideRich locale={locale} text={item} /></li>)}</ul>
+          </section>
+          <section class="guide-card__block guide-card__block--risks">
+            <h3><Icon is:inline name="ph:warning-duotone" aria-hidden="true" />{copy.card.risks}</h3>
+            <ul>{slide.risks.items.map((item) => <li><GuideRich locale={locale} text={item} /></li>)}</ul>
+          </section>
+          <footer class="guide-card__foot">
+            <p class="guide-card__label">{copy.card.related}</p>
+            <div class="guide-card__chips">{card.related.map((target) => <GuideChip locale={locale} target={target} />)}</div>
+            <p class="guide-card__note">
+              <a href={`#${card.slide}`} data-guide-goto={card.slide}>{copy.card.citedOn}: {slideLabel(card.slide)}</a>
+              {card.onset && <span>{copy.card.timingSource}</span>}
+            </p>
+          </footer>
+        </div>
       </article>
     </template>
   ))
@@ -88,31 +90,33 @@ const slideLabel = (id: SlideId) => fill(copy.ui.slideShort, { n: slideNumber(id
   combos.map(({ id, card, text }) => (
     <template data-inline-card-template={id}>
       <article class={`guide-card guide-card--combo status-${card.status}`}>
-        {card.molecules && (
-          <div class="guide-card__pair-art" aria-hidden="true">
-            {card.molecules.map((molecule, i) => <span class={`hue-${card.hues[i]}`}><GuideMolecule id={molecule} /></span>)}
-          </div>
-        )}
-        <header class="guide-card__head">
-          <h2 class="guide-card__pair"><span class={`hue-${card.hues[0]}`}>{text.a}</span><i>+</i><span class={`hue-${card.hues[1]}`}>{text.b}</span></h2>
-          <p class="guide-card__status"><StatusIcon name={card.status === "dangerous" ? "warning-octagon" : "warning"} size="1.15em" />{text.status}</p>
-        </header>
-        <p class="guide-card__lead">{text.lead}</p>
-        <section class="guide-card__block">
-          <h3>{copy.card.why}</h3>
-          <ul>{text.points.map((point) => <li>{point}</li>)}</ul>
-        </section>
-        <p class="guide-card__aside"><Icon is:inline name="ph:info-duotone" aria-hidden="true" /><span>{text.note}</span></p>
-        <footer class="guide-card__foot">
-          <div class="guide-card__chips">
-            {card.related.map((target) => <GuideChip locale={locale} target={target} />)}
-            {card.refs.map((ref) => <GuideChip locale={locale} target={`paper-${ref}`} />)}
-          </div>
-          <p class="guide-card__note">
-            <span>{copy.card.citedOn}: {slidesFor[id].map((slide) => <a href={`#${slide}`} data-guide-goto={slide}>{slideLabel(slide)}</a>)}</span>
-            <span>{copy.card.pairSource}</span>
-          </p>
-        </footer>
+        <div class="guide-card__sheet">
+          {card.molecules && (
+            <div class="guide-card__pair-art" aria-hidden="true">
+              {card.molecules.map((molecule, i) => <span class={`hue-${card.hues[i]}`}><GuideMolecule id={molecule} /></span>)}
+            </div>
+          )}
+          <header class="guide-card__head">
+            <h2 class="guide-card__pair"><span class={`hue-${card.hues[0]}`}>{text.a}</span><i>+</i><span class={`hue-${card.hues[1]}`}>{text.b}</span></h2>
+            <p class="guide-card__status"><StatusIcon name={card.status === "dangerous" ? "warning-octagon" : "warning"} size="1.15em" />{text.status}</p>
+          </header>
+          <p class="guide-card__lead">{text.lead}</p>
+          <section class="guide-card__block">
+            <h3>{copy.card.why}</h3>
+            <ul>{text.points.map((point) => <li>{point}</li>)}</ul>
+          </section>
+          <p class="guide-card__aside"><Icon is:inline name="ph:info-duotone" aria-hidden="true" /><span>{text.note}</span></p>
+          <footer class="guide-card__foot">
+            <div class="guide-card__chips">
+              {card.related.map((target) => <GuideChip locale={locale} target={target} />)}
+              {card.refs.map((ref) => <GuideChip locale={locale} target={`paper-${ref}`} />)}
+            </div>
+            <p class="guide-card__note">
+              <span>{copy.card.citedOn}: {slidesFor[id].map((slide) => <a href={`#${slide}`} data-guide-goto={slide}>{slideLabel(slide)}</a>)}</span>
+              <span>{copy.card.pairSource}</span>
+            </p>
+          </footer>
+        </div>
       </article>
     </template>
   ))
@@ -124,21 +128,23 @@ const slideLabel = (id: SlideId) => fill(copy.ui.slideShort, { n: slideNumber(id
     return (
       <template data-inline-card-template={`paper-${paper.id}`}>
         <article class={`guide-card guide-card--paper hue-${slides.find((slide) => slide.refs.includes(Number(paper.id)))?.hue ?? "neutral"}`}>
-          <header class="guide-card__head">
-            <p class="guide-card__kind">{copy.card.paperKinds[paper.kind]}{paper.year && ` · ${paper.year}`}</p>
-            <h2 lang="en">{paper.title}</h2>
-          </header>
-          <p class="guide-card__lead">{copy.papers[paper.id]}</p>
-          <dl class="guide-card__meta">
-            {paper.authors && <div><dt>{copy.card.authors}</dt><dd>{paper.authors}</dd></div>}
-            <div><dt>{copy.card.publisher}</dt><dd lang="en">{paper.publisher}</dd></div>
-            {paper.doi && <div><dt>DOI</dt><dd>{paper.doi}</dd></div>}
-          </dl>
-          {paper.people && <div class="guide-card__chips">{paper.people.map((person) => <GuideChip locale={locale} target={`person-${person}`} />)}</div>}
-          <footer class="guide-card__foot">
-            <p class="guide-card__note"><span>{copy.card.citedOn}: {slidesCiting(paper.id).map((slide) => <a href={`#${slide}`} data-guide-goto={slide}>{slideLabel(slide)}</a>)}</span></p>
-            <a class="guide-card__cta" href={href} target="_blank" rel="noreferrer noopener">{copy.card.readOriginal}<Icon is:inline name="ph:arrow-up-right-bold" aria-hidden="true" /></a>
-          </footer>
+          <div class="guide-card__sheet">
+            <header class="guide-card__head">
+              <p class="guide-card__kind">{copy.card.paperKinds[paper.kind]}{paper.year && ` · ${paper.year}`}</p>
+              <h2 lang="en">{paper.title}</h2>
+            </header>
+            <p class="guide-card__lead">{copy.papers[paper.id]}</p>
+            <dl class="guide-card__meta">
+              {paper.authors && <div><dt>{copy.card.authors}</dt><dd>{paper.authors}</dd></div>}
+              <div><dt>{copy.card.publisher}</dt><dd lang="en">{paper.publisher}</dd></div>
+              {paper.doi && <div><dt>DOI</dt><dd>{paper.doi}</dd></div>}
+            </dl>
+            {paper.people && <div class="guide-card__chips">{paper.people.map((person) => <GuideChip locale={locale} target={`person-${person}`} />)}</div>}
+            <footer class="guide-card__foot">
+              <p class="guide-card__note"><span>{copy.card.citedOn}: {slidesCiting(paper.id).map((slide) => <a href={`#${slide}`} data-guide-goto={slide}>{slideLabel(slide)}</a>)}</span></p>
+              <a class="guide-card__cta" href={href} target="_blank" rel="noreferrer noopener">{copy.card.readOriginal}<Icon is:inline name="ph:arrow-up-right-bold" aria-hidden="true" /></a>
+            </footer>
+          </div>
         </article>
       </template>
     );
@@ -151,34 +157,36 @@ const slideLabel = (id: SlideId) => fill(copy.ui.slideShort, { n: slideNumber(id
     return (
       <template data-inline-card-template={`person-${person.id}`}>
         <article class={`guide-card guide-card--person hue-${person.hue}`}>
-          <div class="guide-card__avatar" aria-hidden="true"><span>{person.initials}</span></div>
-          <header class="guide-card__head">
-            <p class="guide-card__kind">{person.speaker ? copy.card.speaker : copy.card.author}</p>
-            <h2>{person.name}</h2>
-            {person.speaker && <p class="guide-card__sub">{copy.people.muehlan.role}</p>}
-          </header>
-          {person.speaker && <p class="guide-card__lead">{copy.people.muehlan.text}</p>}
-          <dl class="guide-card__meta">
-            <div><dt>{person.speaker ? copy.card.affiliation : copy.card.affiliationThen}</dt><dd>{person.affiliation}</dd></div>
-          </dl>
-          {work.length > 0 && (
-            <section class="guide-card__block">
-              <h3>{copy.card.papers}</h3>
-              <div class="guide-card__works">
-                {work.map((paper) => (
-                  <a href={`?card=paper-${paper.id}`} data-inline-card={`paper-${paper.id}`}>
-                    <Icon is:inline name="ph:article-duotone" aria-hidden="true" />
-                    <span><strong lang="en">{paper.title}</strong><small>{paper.publisher}, {paper.year}</small></span>
-                  </a>
-                ))}
-              </div>
-            </section>
-          )}
-          {person.orcid && (
-            <footer class="guide-card__foot">
-              <a class="guide-card__cta" href={`https://orcid.org/${person.orcid}`} target="_blank" rel="noreferrer noopener">{copy.card.orcid}<Icon is:inline name="ph:arrow-up-right-bold" aria-hidden="true" /></a>
-            </footer>
-          )}
+          <div class="guide-card__sheet">
+            <div class="guide-card__avatar" aria-hidden="true"><span>{person.initials}</span></div>
+            <header class="guide-card__head">
+              <p class="guide-card__kind">{person.speaker ? copy.card.speaker : copy.card.author}</p>
+              <h2>{person.name}</h2>
+              {person.speaker && <p class="guide-card__sub">{copy.people.muehlan.role}</p>}
+            </header>
+            {person.speaker && <p class="guide-card__lead">{copy.people.muehlan.text}</p>}
+            <dl class="guide-card__meta">
+              <div><dt>{person.speaker ? copy.card.affiliation : copy.card.affiliationThen}</dt><dd>{person.affiliation}</dd></div>
+            </dl>
+            {work.length > 0 && (
+              <section class="guide-card__block">
+                <h3>{copy.card.papers}</h3>
+                <div class="guide-card__works">
+                  {work.map((paper) => (
+                    <a href={`?card=paper-${paper.id}`} data-inline-card={`paper-${paper.id}`}>
+                      <Icon is:inline name="ph:article-duotone" aria-hidden="true" />
+                      <span><strong lang="en">{paper.title}</strong><small>{paper.publisher}, {paper.year}</small></span>
+                    </a>
+                  ))}
+                </div>
+              </section>
+            )}
+            {person.orcid && (
+              <footer class="guide-card__foot">
+                <a class="guide-card__cta" href={`https://orcid.org/${person.orcid}`} target="_blank" rel="noreferrer noopener">{copy.card.orcid}<Icon is:inline name="ph:arrow-up-right-bold" aria-hidden="true" /></a>
+              </footer>
+            )}
+          </div>
         </article>
       </template>
     );

@@ -4,12 +4,13 @@
  */
 import { checkScale, concentration, discDiameterMm, doseBounds, volumeFor } from "../../lib/tools/powder";
 import { getCountry } from "../local-info";
+import { getUiSelectItem, initUiSelects, setUiSelectValue } from "../ui-select";
 import { formatNumber, h, initTabs, shortDate, tt } from "./shared";
 
 const CALIBRATION_KEY = "psy.cards:px-per-mm";
 const EXAMPLE_DOSES_MG = [20, 100];
 
-let initialised = false;
+const mounted = new WeakMap<HTMLElement, () => void>();
 let root: HTMLElement;
 let pxPerMm: number | undefined;
 let copyTimer: number | undefined;
@@ -20,13 +21,13 @@ const value = (name: string) => Number((find<HTMLInputElement>(name)?.value ?? "
 /* ---------- Scale check ---------- */
 
 function selectedCoinMass(): number {
-  const coin = find<HTMLSelectElement>("coin");
-  const opt = coin?.selectedOptions[0];
-  return Number(opt?.dataset.mass ?? coin?.value ?? 0);
+  const coin = find<HTMLElement>("coin");
+  const item = getUiSelectItem(coin);
+  return Number(item?.dataset.mass ?? 0);
 }
 
 function updateScale(): void {
-  const coin = find<HTMLSelectElement>("coin");
+  const coin = find<HTMLElement>("coin");
   const result = find("scale-result");
   const readingInput = find<HTMLInputElement>("reading");
   if (!coin || !result) return;
@@ -187,16 +188,20 @@ function calibrate(valuePx?: number): void {
   updateSize();
 }
 
-export function initPowder(): void {
-  if (initialised) return;
-  const element = document.querySelector<HTMLElement>("[data-powder]");
-  if (!element) return;
-  initialised = true;
+export function initPowder(container: ParentNode = document): () => void {
+  const element = container.querySelector<HTMLElement>("[data-powder]");
+  if (!element) return () => {};
+  const existing = mounted.get(element);
+  if (existing) return existing;
+
+  const ac = new AbortController();
+  const { signal } = ac;
   root = element;
-  initTabs(root);
+  initUiSelects(root);
+  initTabs(root, undefined, signal);
 
   // Start on the coins of the visitor's currency when country or time zone says Switzerland / Liechtenstein.
-  const coin = find<HTMLSelectElement>("coin");
+  const coin = find<HTMLElement>("coin");
   if (coin) {
     const country = getCountry().code;
     let swiss = country === "CH" || country === "LI";
@@ -208,15 +213,16 @@ export function initPowder(): void {
         swiss = false;
       }
     }
-    const first = coin.querySelector<HTMLOptionElement>(`option[data-currency="${swiss ? "CHF" : "EUR"}"]`);
-    if (first) coin.value = first.value;
+    const first = coin.querySelector<HTMLElement>(`ui-select-item[data-currency="${swiss ? "CHF" : "EUR"}"]`);
+    const firstVal = first?.getAttribute("value");
+    if (firstVal) setUiSelectValue(coin, firstVal, false);
     const reading = find<HTMLInputElement>("reading");
     const mass = selectedCoinMass();
     if (reading && mass > 0) reading.placeholder = formatNumber(mass, 2);
   }
-  coin?.addEventListener("change", updateScale);
-  find("reading")?.addEventListener("input", updateScale);
-  for (const name of ["total", "liquid", "dose", "name"]) find(name)?.addEventListener("input", updateVolume);
+  coin?.addEventListener("psy:select-change", updateScale, { signal });
+  find("reading")?.addEventListener("input", updateScale, { signal });
+  for (const name of ["total", "liquid", "dose", "name"]) find(name)?.addEventListener("input", updateVolume, { signal });
 
   find("copy-label")?.addEventListener("click", (event) => {
     const button = event.currentTarget as HTMLElement;
@@ -230,7 +236,7 @@ export function initPowder(): void {
         if (span) span.textContent = button.dataset.copy ?? "";
       }, 1500);
     });
-  });
+  }, { signal });
 
   const slider = find<HTMLInputElement>("calibrate");
   const shortMm = Number(root.dataset.cardHeight);
@@ -247,14 +253,22 @@ export function initPowder(): void {
   calToggle?.addEventListener("click", () => {
     if (!calPanel) return;
     calPanel.hidden = !calPanel.hidden;
-  });
-  slider?.addEventListener("input", () => calibrate());
+  }, { signal });
+  slider?.addEventListener("input", () => calibrate(), { signal });
   root.querySelectorAll<HTMLButtonElement>("[data-pw-cal-step]").forEach((button) => {
     button.addEventListener("click", () => {
       if (!slider) return;
       calibrate(Number(slider.value) + Number(button.dataset.pwCalStep));
-    });
+    }, { signal });
   });
-  find("amount")?.addEventListener("input", updateSize);
+  find("amount")?.addEventListener("input", updateSize, { signal });
   updateSize();
+
+  const cleanup = () => {
+    ac.abort();
+    window.clearTimeout(copyTimer);
+    mounted.delete(element);
+  };
+  mounted.set(element, cleanup);
+  return cleanup;
 }

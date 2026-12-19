@@ -76,16 +76,16 @@ const payload = JSON.stringify({
 }).replaceAll("<", "\\u003c");
 ---
 
-<Layout locale={locale} title={copy.meta.title} description={copy.meta.description} headerView="guides" comboRoute={root}>
+<Layout locale={locale} title={copy.meta.title} description={copy.meta.description} headerView="extras" comboRoute={root}>
   <script is:inline>
     document.documentElement.classList.add("mg-js");
   </script>
 
   <main class="tl-page tl-page--wide mg-page group-psychedelic" data-guide-maps>
     <nav class="tl-crumbs" aria-label={copy.nav.label}>
-      <a class="tl-pill" href={localePath(locale, "/guides")}>
+      <a class="tl-pill" href={localePath(locale, "/extras")}>
         <Icon name="ph:arrow-left-bold" aria-hidden="true" />
-        {copy.hub.title}
+        {tt.text("shell.back")}
       </a>
       <a class="tl-pill tl-pill--sos" href={localePath(locale, "/tools/sos")}>
         <Icon name="ph:siren-fill" aria-hidden="true" />
@@ -94,37 +94,39 @@ const payload = JSON.stringify({
     </nav>
 
     <header class="mg-hero">
-      <div class="mg-hero__text">
-        <p class="mg-kicker">{copy.hero.kicker}</p>
-        <h1>{copy.hero.title}</h1>
-        <p class="mg-hero__sub">{copy.hero.sub}</p>
-        <p class="tl-lead">{copy.hero.lead}</p>
-        <div class="mg-hero__actions">
-          <a class="tl-btn tl-btn--primary" href="#principles" data-mg-open="principles" data-mg-resume data-mg-start={copy.hero.start}>
-            <Icon name="ph:book-open-duotone" aria-hidden="true" />
-            <span>{copy.hero.start}</span>
-          </a>
-          <a class="tl-btn" href={MAPS_ORIGINAL_URL} target="_blank" rel="noreferrer noopener">
-            <Icon name="ph:file-pdf-duotone" aria-hidden="true" />
-            {copy.hero.original}
-          </a>
+      <div class="mg-hero__sheet">
+        <div class="mg-hero__text">
+          <p class="mg-kicker">{copy.hero.kicker}</p>
+          <h1>{copy.hero.title}</h1>
+          <p class="mg-hero__sub">{copy.hero.sub}</p>
+          <p class="tl-lead">{copy.hero.lead}</p>
+          <div class="mg-hero__actions">
+            <a class="tl-btn tl-btn--primary" href="#principles" data-mg-open="principles" data-mg-resume data-mg-start={copy.hero.start}>
+              <Icon name="ph:book-open-duotone" aria-hidden="true" />
+              <span>{copy.hero.start}</span>
+            </a>
+            <a class="tl-btn" href={MAPS_ORIGINAL_URL} target="_blank" rel="noreferrer noopener">
+              <Icon name="ph:file-pdf-duotone" aria-hidden="true" />
+              {copy.hero.original}
+            </a>
+          </div>
+          <ul class="mg-facts">
+            {copy.hero.facts.map((fact) => <li>{fill(fact, facts)}</li>)}
+          </ul>
+          <div class="mg-progress" data-mg-progress-all hidden>
+            <span class="mg-progress__bar" aria-hidden="true"><i></i></span>
+            <span class="mg-progress__label" data-template={copy.hero.progress}></span>
+          </div>
         </div>
-        <ul class="mg-facts">
-          {copy.hero.facts.map((fact) => <li>{fill(fact, facts)}</li>)}
-        </ul>
-        <div class="mg-progress" data-mg-progress-all hidden>
-          <span class="mg-progress__bar" aria-hidden="true"><i></i></span>
-          <span class="mg-progress__label" data-template={copy.hero.progress}></span>
+        <div class="mg-hero__fan" aria-hidden="true">
+          {
+            essentials.slice(0, 5).map((card, index) => (
+              <span class={`mg-hero__card ${card.hue}`} style={`--i:${index}`}>
+                <Icon name={card.icon} />
+              </span>
+            ))
+          }
         </div>
-      </div>
-      <div class="mg-hero__fan" aria-hidden="true">
-        {
-          essentials.slice(0, 5).map((card, index) => (
-            <span class={`mg-hero__card ${card.hue}`} style={`--i:${index}`}>
-              <Icon name={card.icon} />
-            </span>
-          ))
-        }
       </div>
     </header>
 
@@ -151,10 +153,12 @@ const payload = JSON.stringify({
           essentials.map((card, index) => (
             <li class={card.hue} style={`--i:${index}`}>
               <a class="mg-ess" href={`${root}?card=essential-${card.id}`} data-inline-card={`essential-${card.id}`}>
-                <span class="mg-ess__n" aria-hidden="true">{index + 1}</span>
-                <span class="mg-ess__icon"><Icon name={card.icon} aria-hidden="true" /></span>
-                <strong>{copy.essentials.cards[index]!.title}</strong>
-                <span class="mg-ess__line">{copy.essentials.cards[index]!.line}</span>
+                <span class="mg-ess__sheet">
+                  <span class="mg-ess__n" aria-hidden="true">{index + 1}</span>
+                  <span class="mg-ess__icon"><Icon name={card.icon} aria-hidden="true" /></span>
+                  <strong>{copy.essentials.cards[index]!.title}</strong>
+                  <span class="mg-ess__line">{copy.essentials.cards[index]!.line}</span>
+                </span>
               </a>
             </li>
           ))
@@ -229,114 +233,122 @@ const payload = JSON.stringify({
 
       <div class="mg-tools">
         <section class="tl-card mg-tool mg-tool--lists group-empathogen" aria-labelledby="tool-lists">
-          <header class="mg-tool__head">
-            <span class="mg-tool__icon"><Icon name="ph:list-checks-duotone" aria-hidden="true" /></span>
-            <h3 id="tool-lists">{copy.toolkit.checklists.title}</h3>
-            <p>{copy.toolkit.checklists.lead}</p>
-          </header>
-          <div class="mg-lists">
-            {
-              checklistGroups.map((group) => (
-                <details class:list={["mg-listgroup", group.chapter.hue]}>
-                  <summary>
-                    <span class="mg-listgroup__icon"><Icon name={group.chapter.icon} aria-hidden="true" /></span>
-                    <strong>{group.chapter.short}</strong>
-                    <small>{group.lists.length === 1 ? copy.toolkit.checklists.one : fill(copy.toolkit.checklists.count, { count: group.lists.length })}</small>
-                    <Icon name="ph:caret-right-bold" class="mg-listgroup__caret" aria-hidden="true" />
-                  </summary>
-                  <ul>
-                    {
-                      group.lists.map((checklist) => (
-                        <li>
-                          <a
-                            class="mg-listrow"
-                            href={`#${checklist.chapter.id}--${checklist.section.id}`}
-                            data-mg-sheet-list={checklist.key}
-                            aria-label={`${checklist.title}: ${copy.toolkit.checklists.open}`}
-                          >
-                            <span class="mg-listrow__ring" data-mg-ring={checklist.key} style="--done:0" aria-hidden="true" />
-                            <strong>{checklist.title}</strong>
-                            <span class="mg-listrow__count" data-mg-count={checklist.key} data-template={copy.chapter.ticked}>
-                              {fill(copy.chapter.ticked, { done: 0, total: checklist.items.length })}
-                            </span>
-                          </a>
-                        </li>
-                      ))
-                    }
-                  </ul>
-                </details>
-              ))
-            }
+          <div class="mg-tool__sheet">
+            <header class="mg-tool__head">
+              <span class="mg-tool__icon"><Icon name="ph:list-checks-duotone" aria-hidden="true" /></span>
+              <h3 id="tool-lists">{copy.toolkit.checklists.title}</h3>
+              <p>{copy.toolkit.checklists.lead}</p>
+            </header>
+            <div class="mg-lists">
+              {
+                checklistGroups.map((group) => (
+                  <details class:list={["mg-listgroup", group.chapter.hue]}>
+                    <summary>
+                      <span class="mg-listgroup__icon"><Icon name={group.chapter.icon} aria-hidden="true" /></span>
+                      <strong>{group.chapter.short}</strong>
+                      <small>{group.lists.length === 1 ? copy.toolkit.checklists.one : fill(copy.toolkit.checklists.count, { count: group.lists.length })}</small>
+                      <Icon name="ph:caret-right-bold" class="mg-listgroup__caret" aria-hidden="true" />
+                    </summary>
+                    <ul>
+                      {
+                        group.lists.map((checklist) => (
+                          <li>
+                            <a
+                              class="mg-listrow"
+                              href={`#${checklist.chapter.id}--${checklist.section.id}`}
+                              data-mg-sheet-list={checklist.key}
+                              aria-label={`${checklist.title}: ${copy.toolkit.checklists.open}`}
+                            >
+                              <span class="mg-listrow__ring" data-mg-ring={checklist.key} style="--done:0" aria-hidden="true" />
+                              <strong>{checklist.title}</strong>
+                              <span class="mg-listrow__count" data-mg-count={checklist.key} data-template={copy.chapter.ticked}>
+                                {fill(copy.chapter.ticked, { done: 0, total: checklist.items.length })}
+                              </span>
+                            </a>
+                          </li>
+                        ))
+                      }
+                    </ul>
+                  </details>
+                ))
+              }
+            </div>
+            <button type="button" class="tl-btn tl-btn--quiet mg-tool__reset" data-mg-reset-lists hidden>
+              <Icon name="ph:arrow-counter-clockwise-bold" aria-hidden="true" />
+              {copy.toolkit.checklists.reset}
+            </button>
           </div>
-          <button type="button" class="tl-btn tl-btn--quiet mg-tool__reset" data-mg-reset-lists hidden>
-            <Icon name="ph:arrow-counter-clockwise-bold" aria-hidden="true" />
-            {copy.toolkit.checklists.reset}
-          </button>
         </section>
 
         <div class="mg-tools__side">
           <section class="tl-card mg-tool group-opioid" aria-labelledby="tool-cases">
-            <header class="mg-tool__head">
-              <span class="mg-tool__icon"><Icon name="ph:cards-three-duotone" aria-hidden="true" /></span>
-              <h3 id="tool-cases">{copy.toolkit.cases.title}</h3>
-              <p>{fill(copy.toolkit.cases.lead, { count: cases.length })}</p>
-            </header>
-            <div class="tl-row">
-              <button type="button" class="tl-btn tl-btn--primary" data-mg-draw>
-                <Icon name="ph:shuffle-bold" aria-hidden="true" />
-                {copy.toolkit.cases.draw}
-              </button>
-              <a class="tl-btn" href="#case-studies" data-mg-open="case-studies">{chapters.find((chapter) => chapter.id === "case-studies")!.short}</a>
+            <div class="mg-tool__sheet">
+              <header class="mg-tool__head">
+                <span class="mg-tool__icon"><Icon name="ph:cards-three-duotone" aria-hidden="true" /></span>
+                <h3 id="tool-cases">{copy.toolkit.cases.title}</h3>
+                <p>{fill(copy.toolkit.cases.lead, { count: cases.length })}</p>
+              </header>
+              <div class="tl-row">
+                <button type="button" class="tl-btn tl-btn--primary" data-mg-draw>
+                  <Icon name="ph:shuffle-bold" aria-hidden="true" />
+                  {copy.toolkit.cases.draw}
+                </button>
+                <a class="tl-btn" href="#case-studies" data-mg-open="case-studies">{chapters.find((chapter) => chapter.id === "case-studies")!.short}</a>
+              </div>
             </div>
           </section>
 
           <section class="tl-card mg-tool group-dissociative" aria-labelledby="tool-names">
-            <header class="mg-tool__head">
-              <span class="mg-tool__icon"><Icon name="ph:translate-duotone" aria-hidden="true" /></span>
-              <h3 id="tool-names">{copy.toolkit.names.title}</h3>
-              <p>{copy.toolkit.names.lead}</p>
-            </header>
-            <div class="mg-names" data-mg-names hidden>
-              <label class="mg-names__field">
-                <span class="mg-sr">{copy.toolkit.names.title}</span>
-                <Icon name="ph:magnifying-glass-bold" aria-hidden="true" />
-                <input type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder={copy.toolkit.names.placeholder} data-mg-names-input />
-              </label>
-              <div class="mg-names__langs" role="group" aria-label={copy.toolkit.names.title}>
-                <button type="button" data-mg-lang="" aria-pressed="true">{copy.toolkit.names.all}</button>
-                {
-                  streetNames.languages.map((language) => (
-                    <button type="button" data-mg-lang={language} aria-pressed="false" title={copy.toolkit.names.languages[language as "en"]}>
-                      {language.toUpperCase()}
-                    </button>
-                  ))
-                }
+            <div class="mg-tool__sheet">
+              <header class="mg-tool__head">
+                <span class="mg-tool__icon"><Icon name="ph:translate-duotone" aria-hidden="true" /></span>
+                <h3 id="tool-names">{copy.toolkit.names.title}</h3>
+                <p>{copy.toolkit.names.lead}</p>
+              </header>
+              <div class="mg-names" data-mg-names hidden>
+                <label class="mg-names__field">
+                  <span class="mg-sr">{copy.toolkit.names.title}</span>
+                  <Icon name="ph:magnifying-glass-bold" aria-hidden="true" />
+                  <input type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder={copy.toolkit.names.placeholder} data-mg-names-input />
+                </label>
+                <div class="mg-names__langs" role="group" aria-label={copy.toolkit.names.title}>
+                  <button type="button" data-mg-lang="" aria-pressed="true">{copy.toolkit.names.all}</button>
+                  {
+                    streetNames.languages.map((language) => (
+                      <button type="button" data-mg-lang={language} aria-pressed="false" title={copy.toolkit.names.languages[language as "en"]}>
+                        {language.toUpperCase()}
+                      </button>
+                    ))
+                  }
+                </div>
+                <p class="mg-names__status" role="status" data-mg-names-status>{copy.toolkit.names.hint}</p>
+                <ul class="mg-names__results" data-mg-names-results></ul>
               </div>
-              <p class="mg-names__status" role="status" data-mg-names-status>{copy.toolkit.names.hint}</p>
-              <ul class="mg-names__results" data-mg-names-results></ul>
+              <p class="tl-note">{copy.toolkit.names.note}</p>
+              <a class="mg-tool__more" href="#street-names" data-mg-open="street-names">
+                {chapters.find((chapter) => chapter.id === "street-names")!.title}
+                <Icon name="ph:arrow-right-bold" aria-hidden="true" />
+              </a>
             </div>
-            <p class="tl-note">{copy.toolkit.names.note}</p>
-            <a class="mg-tool__more" href="#street-names" data-mg-open="street-names">
-              {chapters.find((chapter) => chapter.id === "street-names")!.title}
-              <Icon name="ph:arrow-right-bold" aria-hidden="true" />
-            </a>
           </section>
 
           <section class="tl-card mg-tool status-dangerous" aria-labelledby="tool-now">
-            <header class="mg-tool__head">
-              <span class="mg-tool__icon"><Icon name="ph:siren-fill" aria-hidden="true" /></span>
-              <h3 id="tool-now">{copy.toolkit.emergency.title}</h3>
-              <p>{copy.toolkit.emergency.lead}</p>
-            </header>
-            <div class="mg-now">
-              <a class="mg-now__link status-dangerous" href={localePath(locale, "/tools/sos")}>
-                <Icon name="ph:siren-fill" aria-hidden="true" />
-                <span><strong>{copy.toolkit.emergency.sos}</strong><small>{copy.toolkit.emergency.sosLine}</small></span>
-              </a>
-              <a class="mg-now__link group-depressant" href={localePath(locale, "/tools/calm")}>
-                <Icon name="ph:wind-bold" aria-hidden="true" />
-                <span><strong>{copy.toolkit.emergency.calm}</strong><small>{copy.toolkit.emergency.calmLine}</small></span>
-              </a>
+            <div class="mg-tool__sheet">
+              <header class="mg-tool__head">
+                <span class="mg-tool__icon"><Icon name="ph:siren-fill" aria-hidden="true" /></span>
+                <h3 id="tool-now">{copy.toolkit.emergency.title}</h3>
+                <p>{copy.toolkit.emergency.lead}</p>
+              </header>
+              <div class="mg-now">
+                <a class="mg-now__link status-dangerous" href={localePath(locale, "/tools/sos")}>
+                  <Icon name="ph:siren-fill" aria-hidden="true" />
+                  <span><strong>{copy.toolkit.emergency.sos}</strong><small>{copy.toolkit.emergency.sosLine}</small></span>
+                </a>
+                <a class="mg-now__link group-depressant" href={localePath(locale, "/tools/calm")}>
+                  <Icon name="ph:wind-bold" aria-hidden="true" />
+                  <span><strong>{copy.toolkit.emergency.calm}</strong><small>{copy.toolkit.emergency.calmLine}</small></span>
+                </a>
+              </div>
             </div>
           </section>
         </div>

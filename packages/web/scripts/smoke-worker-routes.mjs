@@ -246,6 +246,36 @@ const checks = [
 		assetPath: "/fr/burning-mountain/",
 	},
 	{
+		url: "https://psy.cards/about",
+		status: 308,
+		location: "https://psy.cards/vision/",
+	},
+	{
+		url: "https://psy.cards/vision/",
+		status: 200,
+		assetPath: "/vision/",
+	},
+	{
+		url: "https://psy.cards/extras/",
+		status: 200,
+		assetPath: "/extras/",
+	},
+	{
+		url: "https://psy.cards/substances/",
+		status: 200,
+		assetPath: "/substances/",
+	},
+	{
+		url: "https://psy.cards/fr/extras/",
+		status: 200,
+		assetPath: "/fr/extras/",
+	},
+	{
+		url: "https://psy.cards/fr/substances/",
+		status: 200,
+		assetPath: "/fr/substances/",
+	},
+	{
 		url: "https://psy.cards/guides/chemsex",
 		status: 200,
 		assetPath: "/guides/chemsex",

@@ -33,6 +33,8 @@ import {
 import type { ToolSubstance } from "../../data/tools-data";
 import { logIntakeChecked } from "../intake-guard";
 import { showToast } from "../toast";
+import { initSubstanceComboboxes, setSubstanceComboboxOptions, setSubstanceComboboxValue } from "../substance-combobox";
+import { initUiSelects, setUiSelectOptions, setUiSelectValue } from "../ui-select";
 import {
   amountText,
   clockTime,
@@ -47,7 +49,6 @@ import {
   substanceMap,
   toLocalInput,
   tt,
-  ui,
 } from "./shared";
 
 const OTHER = "__other";
@@ -55,8 +56,9 @@ const UNITS = ["mg", "µg", "g", "ml"];
 const MIN_PASSPHRASE = 8;
 const MAX_LAST = 8;
 
-let initialised = false;
+const mounted = new WeakMap<HTMLElement, () => void>();
 let root: HTMLElement;
+let logTicker: number | undefined;
 let substances = new Map<string, ToolSubstance>();
 let intakes: Intake[] = [];
 let editing: Intake | undefined;
@@ -204,6 +206,13 @@ function renderNotes(notes: Note[]): void {
   );
 }
 
+type DialogEl = HTMLElement & { open?: boolean };
+
+function setDialogOpen(open: boolean): void {
+  const dialog = find<DialogEl>("dialog");
+  if (dialog) dialog.open = open;
+}
+
 async function refresh(fromTick = false): Promise<void> {
   const gen = ++refreshGeneration;
   const state = await lockState();
@@ -211,8 +220,7 @@ async function refresh(fromTick = false): Promise<void> {
   const locked = state === "locked";
   if (locked) {
     changingPassphrase = false;
-    const dialog = find<HTMLDialogElement>("dialog");
-    if (dialog?.open) dialog.close();
+    setDialogOpen(false);
   }
   show("locked", locked);
   show("open", !locked);
@@ -261,38 +269,32 @@ async function refresh(fromTick = false): Promise<void> {
 /* ---------- Intake form ---------- */
 
 function fillSubstances(): void {
-  const select = find<HTMLSelectElement>("substance");
-  if (!select) return;
-  const groups = new Map<string, ToolSubstance[]>();
-  for (const substance of substances.values()) {
-    const list = groups.get(substance.group) ?? [];
-    list.push(substance);
-    groups.set(substance.group, list);
-  }
-  select.replaceChildren(
-    h("option", { value: "", text: "—" }),
-    ...[...groups].map(([group, list]) =>
-      h(
-        "optgroup",
-        { label: ui(`groups.${group}`, undefined, group) },
-        ...list.map((substance) => h("option", { value: substance.key, text: substance.label })),
-      ),
-    ),
-    h("option", { value: OTHER, text: tt("shell.other") }),
-  );
+  const cb = find<HTMLElement>("substance");
+  if (!cb) return;
+  setSubstanceComboboxOptions(cb, [
+    ...[...substances.values()].map((substance) => ({
+      value: substance.key,
+      label: substance.label,
+      group: substance.group,
+    })),
+    { value: OTHER, label: tt("shell.other") },
+  ]);
 }
 
 function fillUnits(substanceKey: string, current?: string): void {
-  const select = find<HTMLSelectElement>("unit");
+  const select = find<HTMLElement>("unit");
   if (!select) return;
   const own = substances.get(substanceKey)?.unit;
   const units = [...new Set([current, own, ...UNITS].filter((unit): unit is string => Boolean(unit)))];
-  select.replaceChildren(...units.map((unit) => h("option", { value: unit, text: unit })));
-  select.value = current ?? own ?? UNITS[0]!;
+  setUiSelectOptions(
+    select,
+    units.map((unit) => ({ value: unit, label: unit })),
+    current ?? own ?? UNITS[0]!,
+  );
 }
 
 function openForm(intake?: Intake, preset?: string): void {
-  const dialog = find<HTMLDialogElement>("dialog");
+  const dialog = find<DialogEl>("dialog");
   const form = find<HTMLFormElement>("form");
   if (!dialog || !form) return;
   editing = intake;
@@ -301,23 +303,24 @@ function openForm(intake?: Intake, preset?: string): void {
   if (title) title.textContent = (intake ? title.dataset.edit : title.dataset.add) ?? "";
   show("delete", Boolean(intake));
 
-  const fields = form.elements as unknown as Record<string, HTMLInputElement | HTMLSelectElement>;
+  const fields = form.elements as unknown as Record<string, HTMLInputElement>;
   const key = intake?.substance ?? preset ?? "";
   const known = substances.has(key);
-  fields.substance!.value = key ? (known ? key : OTHER) : "";
+  const subVal = key ? (known ? key : OTHER) : "";
+  setSubstanceComboboxValue(find("substance"), subVal, false);
   fields.other!.value = key && !known ? key : "";
   const isOther = Boolean(key) && !known;
   show("other", isOther);
-  (fields.other as HTMLInputElement).required = isOther;
+  fields.other!.required = isOther;
   show("form-error", false);
   fillUnits(key, intake?.unit);
   fields.amount!.value = intake?.amount !== undefined ? String(intake.amount) : "";
-  fields.route!.value = intake?.route ?? "";
+  setUiSelectValue(find("route"), intake?.route ?? "", false);
   fields.at!.value = toLocalInput(intake?.at ?? Date.now());
-  (fields.at as HTMLInputElement).min = "2000-01-01T00:00";
-  (fields.at as HTMLInputElement).max = toLocalInput(Date.now() + 86_400_000);
+  fields.at!.min = "2000-01-01T00:00";
+  fields.at!.max = toLocalInput(Date.now() + 86_400_000);
   fields.note!.value = intake?.note ?? "";
-  dialog.showModal();
+  setDialogOpen(true);
 }
 
 function formError(key?: string): void {
@@ -347,7 +350,7 @@ async function submitForm(form: HTMLFormElement): Promise<void> {
       route: String(data.get("route") ?? "") || undefined,
       note: String(data.get("note") ?? "") || undefined,
     });
-    if (saved) find<HTMLDialogElement>("dialog")?.close();
+    if (saved) setDialogOpen(false);
   } catch {
     formError("logbook.invalidTime");
   } finally {
@@ -425,9 +428,9 @@ function bind(): void {
   });
 
   find("add")?.addEventListener("click", () => openForm());
-  find("cancel")?.addEventListener("click", () => find<HTMLDialogElement>("dialog")?.close());
-  find("substance")?.addEventListener("change", (event) => {
-    const value = (event.target as HTMLSelectElement).value;
+  find("cancel")?.addEventListener("click", () => setDialogOpen(false));
+  find("substance")?.addEventListener("psy:combobox-change", (event) => {
+    const value = (event as CustomEvent<{ value: string }>).detail?.value ?? "";
     const isOther = value === OTHER;
     show("other", isOther);
     const otherInput = find<HTMLFormElement>("form")?.elements.namedItem("other");
@@ -441,7 +444,7 @@ function bind(): void {
   find("delete")?.addEventListener("click", () => {
     if (!editing || !window.confirm(tt("logbook.deleteConfirm"))) return;
     void deleteIntake(editing.id).then(() => {
-      find<HTMLDialogElement>("dialog")?.close();
+      setDialogOpen(false);
       status(tt("logbook.deleted"), "info");
     });
   });
@@ -516,27 +519,44 @@ function bind(): void {
   });
 }
 
-export function initLogbook(): void {
-  if (initialised) return;
-  const element = document.querySelector<HTMLElement>("[data-logbook]");
-  if (!element) return;
-  initialised = true;
+export function initLogbook(container: ParentNode = document): () => void {
+  const element = container.querySelector<HTMLElement>("[data-logbook]");
+  if (!element) return () => {};
+  const existing = mounted.get(element);
+  if (existing) return existing;
+
   root = element;
+  initSubstanceComboboxes(root);
+  initUiSelects(root);
   const match = location.hash.match(/^#add(?:=([a-z0-9/-]+))?$/);
   if (match) {
     pendingAdd = match[1] ?? "";
-    history.replaceState(null, "", location.pathname + location.search);
+    if (!root.closest("[data-tool-modal-dialog]")) {
+      history.replaceState(null, "", location.pathname + location.search);
+    }
   }
   bind();
-  onLogChange(() => void refresh());
+  const stopLog = onLogChange(() => void refresh());
   void requestPersistence();
+  let aborted = false;
   void substanceMap().then((map) => {
+    if (aborted) return;
     substances = map;
     fillSubstances();
     void refresh();
   });
-  window.setInterval(() => {
+  logTicker = window.setInterval(() => {
     if (document.visibilityState === "visible") void refresh(true);
   }, 60_000);
+
+  const cleanup = () => {
+    aborted = true;
+    stopLog?.();
+    setDialogOpen(false);
+    window.clearInterval(logTicker);
+    mounted.delete(element);
+  };
+  mounted.set(element, cleanup);
+  return cleanup;
 }
 

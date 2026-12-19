@@ -1,0 +1,894 @@
+---
+/**
+ * /vision (formerly /about): showcases the full 3D visual identity of
+ * psy.cards — the Three.js card-fan logo, flipping holographic cards, 3D phone
+ * mockups, rigid print box, and interactive Europe wave map — while staying
+ * optimised (no ambient orbs, no SVG noise filter, no 380vh scroll-jack,
+ * off-screen loops paused), trimming filler copy, and featuring the public
+ * mini-apps & guides (/extras).
+ */
+import "../styles/vision.css";
+import { Icon } from "@twodft/astro-icon/components";
+import Layout from "../components/Layout.astro";
+import Footer from "../components/Footer.astro";
+import HoloCard from "../components/about/HoloCard.astro";
+import Face from "../components/about/Face.astro";
+import Brand from "../components/about/Brand.astro";
+import EuropeMap from "../components/about/EuropeMap.astro";
+import DrugWheel from "../components/about/DrugWheel.astro";
+import Device from "../components/about/Device.astro";
+import AppScreen from "../components/about/AppScreen.astro";
+import PsyCareScreen from "../components/about/PsyCareScreen.astro";
+import PrintBox from "../components/about/PrintBox.astro";
+import { getColumns, getDisplayLabel, visibleGroupOrder, type GroupName } from "../data/config";
+import { getInteraction } from "../data/combos";
+import { getLocalInfo, listCountries } from "../data/local-info";
+import { EUROPE_WAVES } from "../data/europe-waves";
+import { keyToSlug } from "../data/slug";
+import { tools } from "../data/tools";
+import { fill, getMapsCopy, getMapsTotals, listedGuides } from "../data/guides/maps";
+import { papers as chemsexPapers, slides as chemsexSlides } from "../data/guides/chemsex";
+import { qrCodeSvg } from "../lib/qr-code";
+import { locales, localePath, type Locale } from "../i18n/locales";
+import { toolT } from "../i18n/tools";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props;
+const tt = toolT(locale);
+const mapsCopy = getMapsCopy(locale);
+const mapsTotals = getMapsTotals(locale);
+const guideFacts = {
+  chapters: mapsTotals.chapters,
+  minutes: mapsTotals.minutes,
+  checklists: mapsTotals.checklists,
+  cases: mapsTotals.cases,
+  slides: chemsexSlides.length,
+  papers: chemsexPapers.length,
+};
+
+const LINKS = {
+  substances: localePath(locale, "/substances"),
+  combos: localePath(locale, "/combos"),
+  extras: localePath(locale, "/extras"),
+  cards: `${localePath(locale, "/")}#cards`,
+  sources: "/sources",
+  github: "https://github.com/psychedelicare/psy.cards",
+  partner: "https://psychedelicare.eu",
+  euda: "https://www.euda.europa.eu/publications/european-drug-report/2025/drug-induced-deaths_en",
+};
+
+const columns = getColumns(locale);
+const substanceCount = columns.length;
+const comboCount = (substanceCount * (substanceCount - 1)) / 2;
+const countryCount = listCountries(locale).length;
+const languageCount = locales.length;
+const euLanguages = EUROPE_WAVES.flatMap((wave) => wave.languages).sort();
+const liveLanguages: string[] = EUROPE_WAVES[0]!.languages;
+const euLanguageCount = euLanguages.length;
+const label = (key: string) => getDisplayLabel(locale, key);
+
+// Hero: the /logo Three.js fan, one card per category with its emblematic molecule.
+const moleculeByGroup: Partial<Record<GroupName, string>> = {
+  stimulant: "amphetamines",
+  empathogen: "mdma",
+  psychedelic: "lsd",
+  dissociative: "ketamine",
+  depressant: "benzodiazepines",
+  opioid: "opioids",
+  cannabinoid: "cannabis",
+};
+const logoCards = visibleGroupOrder.map((group) => ({ group, slug: keyToSlug(moleculeByGroup[group]!) }));
+const letters = [..."PSY.CARDS"];
+const wordmarkTail = "CARDS";
+
+// Problem cards: real data from the combination chart and card backs.
+const riskyPairs = [
+  ["mdma", "maois"],
+  ["ketamine", "alcohol"],
+  ["alcohol", "benzodiazepines"],
+  ["cocaine", "alcohol"],
+].map(([a, b]) => {
+  const { definition } = getInteraction(a!, b!, locale);
+  return { a: label(a!), b: label(b!), status: definition.statusKey, text: definition.label };
+});
+const emergencyRows = ["CH", "FR", "IT", "GB", "PL", "DE"].map((code) => ({
+  code,
+  number: getLocalInfo(code)?.emergency.number ?? "112",
+}));
+
+// Phase 01: the real combination matrix, one cell per pair.
+const matrix = columns.map((row, i) =>
+  columns.map((column, j) => {
+    if (j > i) return null;
+    if (j === i) return { kind: "self" as const, group: row.group };
+    return { kind: "pair" as const, status: getInteraction(row.key, column.key, locale).definition.statusKey };
+  }),
+);
+const legend = [
+  ["synergy", "Synergy"],
+  ["safe", "Low risk"],
+  ["decrease", "Decrease"],
+  ["caution", "Caution"],
+  ["unsafe", "Unsafe"],
+  ["dangerous", "Dangerous"],
+] as const;
+const qr = await qrCodeSvg("https://psy.cards", 132);
+
+const builtOn = [
+  {
+    title: "Data",
+    items: [
+      { name: "TripSit drug database", href: "https://github.com/TripSit/drugs", text: "Doses by route, onset and duration for every substance." },
+      { name: "TripSit combination chart", href: "https://github.com/TripSit/combogen", text: `Risk ratings for all ${comboCount} pairs across ${substanceCount} substances.` },
+      { name: "PsychonautWiki", href: "https://psychonautwiki.org", text: "Effect descriptions linked from each card." },
+      { name: "The Drugs Wheel", href: "https://www.thedrugswheel.com/", text: "Mark Adley's seven categories that colour the cards." },
+      { name: "Country files", href: LINKS.sources, text: `Emergency numbers, drug laws and services for ${countryCount} countries.` },
+    ],
+  },
+  {
+    title: "Research",
+    items: [
+      { name: "Gable, Addiction (2004)", href: "https://doi.org/10.1111/j.1360-0443.2004.00744.x", text: "Safety ratios behind the toxicity margin." },
+      { name: "Nutt et al., The Lancet (2007)", href: "https://doi.org/10.1016/S0140-6736(07)60464-4", text: "Expert ratings behind the dependence meter." },
+      { name: "Saferparty.ch, EFSA, UK CMOs, Widmark", text: "MDMA, caffeine and alcohol calculator limits." },
+      { name: "EUDA, European Drug Report 2025", href: LINKS.euda, text: "European overdose figures cited above." },
+    ],
+  },
+];
+
+const posts = [
+  {
+    handle: "en.psy.cards",
+    language: "English",
+    status: "Dangerous",
+    title: "Never mix MDMA with MAOIs.",
+    signs: "Watch for overheating, agitation and muscle twitching.",
+    call: "In doubt? Call 112.",
+  },
+  {
+    handle: "fr.psy.cards",
+    language: "Français",
+    status: "Dangereux",
+    title: "Ne mélangez jamais MDMA et IMAO.",
+    signs: "Signes : surchauffe, agitation, contractions musculaires.",
+    call: "En cas de doute, appelez le 112.",
+  },
+  {
+    handle: "de.psy.cards",
+    language: "Deutsch",
+    status: "Gefährlich",
+    title: "MDMA nie mit MAO-Hemmern mischen.",
+    signs: "Achte auf Überhitzung, Unruhe und Muskelzucken.",
+    call: "Im Zweifel 112 anrufen.",
+  },
+  {
+    handle: "it.psy.cards",
+    language: "Italiano",
+    status: "Pericoloso",
+    title: "Non mescolare mai MDMA e IMAO.",
+    signs: "Segnali: surriscaldamento, agitazione, spasmi muscolari.",
+    call: "Nel dubbio, chiama il 112.",
+  },
+];
+
+const deckSpecs = [
+  { code: "en", language: "English", tag: "Know your dose", hue: "var(--color-stimulant)" },
+  { code: "fr", language: "Français", tag: "Connais ta dose", hue: "var(--color-empathogen)" },
+  { code: "de", language: "Deutsch", tag: "Kenne deine Dosis", hue: "var(--color-psychedelic)" },
+  { code: "it", language: "Italiano", tag: "Conosci la tua dose", hue: "var(--color-dissociative)" },
+] as const;
+
+const waves = [
+  {
+    label: "Today",
+    title: "English, French, German, Italian",
+    text: "Four launch languages and the countries that speak them.",
+  },
+  {
+    label: "Next",
+    title: "Ten more EU languages",
+    text: "Spanish, Portuguese, Dutch, Danish, Polish, Czech, Slovak, Slovenian, Croatian and Hungarian.",
+  },
+  {
+    label: "Then",
+    title: `All ${euLanguageCount} official EU languages`,
+    text: "Swedish, Finnish, Estonian, Latvian, Lithuanian, Romanian, Bulgarian, Greek, Irish and Maltese.",
+  },
+  {
+    label: "Beyond the EU",
+    title: `Local help in ${countryCount} countries`,
+    text: "Emergency numbers, drug laws and services mapped across Europe and beyond.",
+  },
+];
+const waveCounts = EUROPE_WAVES.reduce<Array<{ countries: number; languages: number }>>((totals, wave, index) => {
+  const previous = totals[index - 1] ?? { countries: 0, languages: 0 };
+  totals.push({
+    countries: previous.countries + wave.countries.length,
+    languages: previous.languages + wave.languages.length,
+  });
+  return totals;
+}, []);
+
+const phases = [
+  { id: "phase-web", n: "01", short: "Web" },
+  { id: "phase-apps", n: "02", short: "Apps" },
+  { id: "phase-social", n: "03", short: "Social" },
+  { id: "phase-pilot", n: "04", short: "First print" },
+  { id: "phase-scale", n: "05", short: "20,000 sets" },
+  { id: "phase-festivals", n: "06", short: "Festivals" },
+  { id: "europe", n: "07", short: "Europe" },
+  { id: "psycare", n: "08", short: "PsyCare" },
+];
+
+const title = "Vision — psy.cards";
+const description =
+  "Verified harm-reduction information on two-sided A6 cards, plus open mini-apps and guides, for the web, native apps and print across Europe.";
+---
+
+<Layout
+  locale={locale}
+  title={title}
+  description={description}
+  headerView="vision"
+  showLanguageSwitcher={false}
+>
+  <script is:inline>
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("lp-motion");
+    }
+  </script>
+
+  <main class="lp" id="top">
+    <!-- ───────────── Hero with 3D card-fan logo ───────────── -->
+    <section class="lp-hero" data-lp-hero>
+      <div class="lp-hero__copy">
+        <p class="lp-pill lp-rise">
+          <span class="lp-pill__dot"></span>
+          Vision · Free and open source
+        </p>
+        <h1 class="lp-hero__title lp-rise">
+          Drug safety, on <span class="lp-holo-text">two sides of a card.</span>
+        </h1>
+        <p class="lp-hero__lead lp-rise">
+          <Brand /> turns verified harm-reduction datasets into A6 cards: dose and timing on the front,
+          risks and local help on the back. Live on the web in {languageCount} languages alongside
+          public mini-apps and guides; native apps, print decks and PsyCare come next.
+        </p>
+        <div class="lp-hero__actions lp-rise">
+          <a class="lp-btn lp-btn--holo" href={LINKS.substances}>
+            Browse substances
+            <Icon name="ph:arrow-right-bold" aria-hidden="true" />
+          </a>
+          <a class="lp-btn lp-btn--ghost" href={LINKS.extras}>Explore Extras</a>
+          <a class="lp-btn lp-btn--ghost" href="#roadmap">See the roadmap</a>
+        </div>
+        <dl class="lp-stats lp-rise">
+          <div><dt>Substances</dt><dd>{substanceCount}</dd></div>
+          <div><dt>Combinations</dt><dd>{comboCount}</dd></div>
+          <div><dt>Languages</dt><dd>{languageCount}</dd></div>
+          <div><dt>Countries</dt><dd>{countryCount}</dd></div>
+        </dl>
+      </div>
+
+      <div class="lp-logo" data-hero-logo data-cards={JSON.stringify(logoCards)} aria-hidden="true">
+        <canvas class="lp-logo__canvas"></canvas>
+        <img class="lp-logo__fallback" src="/favicon.png" alt="" width="600" height="600" />
+        <p class="lp-logo__word" data-hero-word>
+          <span class="lp-logo__letters" data-letters>
+            {letters.map((letter, i) => <span class:list={[letter === "." && "lp-brand__dot"]} style={`--i: ${i}`}>{letter}</span>)}
+          </span>
+          <span class="lp-logo__shine">PSY<span class="lp-brand__dot">.</span>{wordmarkTail}</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ───────────── Why (4 flipping 3D HoloCards) ───────────── -->
+    <section class="lp-section lp-why" id="why">
+      <header class="lp-head lp-reveal">
+        <p class="lp-eyebrow">The problem</p>
+        <h2 class="lp-h2">The data exists. It rarely reaches people in the moment.</h2>
+      </header>
+
+      <div class="lp-why__stat lp-reveal">
+        <p class="lp-why__number"><span data-count-to="7459">7,459</span></p>
+        <div>
+          <p class="lp-why__claim">
+            drug-induced deaths in the European Union in 2023 (minimum estimate). Most fatal
+            overdoses involve more than one substance.
+          </p>
+          <p class="lp-cite">
+            Source: <a href={LINKS.euda} target="_blank" rel="noreferrer noopener">EUDA, European Drug Report 2025</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="lp-grid lp-grid--4">
+        <HoloCard from="left" hue="var(--color-dangerous)" rest={-2} molecule="tramadol" backLabel="Combinations">
+          <Face index="01" kicker="Combinations" spine="The problem · 1 of 4" foot="TripSit combination data">
+            <p class="pc-big">1 + 1</p>
+            <p class="pc-h">Mixing is the main risk</p>
+            <p class="pc-text">Interaction warnings sit scattered across wikis and PDFs instead of one quick lookup.</p>
+            <ul class="pc-pairs">
+              {riskyPairs.map((pair) => <li style={`--c: var(--color-${pair.status})`}><span>{pair.a} + {pair.b}</span><b>{pair.text}</b></li>)}
+            </ul>
+          </Face>
+        </HoloCard>
+        <HoloCard from="right" delay={0.1} hue="var(--color-dissociative)" rest={1.5} molecule="dmt" backLabel="Languages">
+          <Face index="02" kicker="Languages" spine="The problem · 2 of 4" foot={`${liveLanguages.length} of ${euLanguageCount} covered today`}>
+            <p class="pc-big">EN<small>/{euLanguageCount}</small></p>
+            <p class="pc-h">Mostly in English</p>
+            <p class="pc-text">Key open databases are English-only. The EU has {euLanguageCount} official languages.</p>
+            <ul class="pc-langs">
+              {euLanguages.map((code) => <li class:list={[liveLanguages.includes(code) && "is-live"]}>{code}</li>)}
+            </ul>
+          </Face>
+        </HoloCard>
+        <HoloCard from="left" delay={0.1} hue="var(--color-stimulant)" rest={-1.5} molecule="cocaine" backLabel="Borders">
+          <Face index="03" kicker="Borders" spine="The problem · 3 of 4" foot={`Emergency numbers · ${countryCount} countries`}>
+            <ul class="pc-numbers">
+              {emergencyRows.map((row) => <li><span>{row.code}</span><b>{row.number}</b></li>)}
+            </ul>
+            <p class="pc-h">Local rules differ</p>
+            <p class="pc-text">Emergency numbers, laws and checking services change at every border.</p>
+          </Face>
+        </HoloCard>
+        <HoloCard from="right" delay={0.2} hue="var(--color-depressant)" rest={2} molecule="ghb-gbl" backLabel="Context">
+          <Face index="04" kicker="Context" spine="The problem · 4 of 4" foot="Printed card + offline web app">
+            <p class="pc-big">3 a.m.</p>
+            <p class="pc-h">Works offline and on paper</p>
+            <p class="pc-text">In a club or field there may be no signal and low battery. Cards work everywhere.</p>
+            <ul class="pc-conds">
+              <li><Icon name="ph:wifi-slash-bold" aria-hidden="true" />No signal</li>
+              <li><Icon name="ph:battery-warning-bold" aria-hidden="true" />5 % battery</li>
+              <li><Icon name="ph:moon-stars-bold" aria-hidden="true" />Low light</li>
+              <li><Icon name="ph:speaker-high-bold" aria-hidden="true" />Loud music</li>
+            </ul>
+          </Face>
+        </HoloCard>
+      </div>
+    </section>
+
+    <!-- ───────────── Extras: Tools & Guides ───────────── -->
+    <section class="lp-section" id="extras">
+      <header class="lp-head lp-head--center lp-reveal">
+        <p class="lp-eyebrow">Built on the cards</p>
+        <h2 class="lp-h2">Mini-apps &amp; guides in public development</h2>
+        <p class="lp-lead">
+          The structured dataset powers practical calculators, visualisations and educational guides.
+          Every mini-app opens as a card right here or on the Extras page.
+        </p>
+      </header>
+
+      <ul class="vs-extras-grid lp-reveal">
+        {tools.map((tool) => (
+          <li class={tool.hue}>
+            <a
+              class="vs-extra"
+              href={localePath(locale, `/tools/${tool.slug}`)}
+              data-tool-modal={tool.id}
+            >
+              <span class="vs-extra__head">
+                <span class="vs-extra__icon">
+                  <Icon name={`ph:${tool.icon}`} aria-hidden="true" />
+                </span>
+                {tt.text(`hub.names.${tool.id}`)}
+              </span>
+              <p>{tt.text(`hub.taglines.${tool.id}`)}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      {listedGuides.map((guide) => {
+        const text = mapsCopy.hub.guides[guide.id];
+        return (
+          <a class={`vs-guide-row lp-reveal ${guide.hue}`} href={localePath(locale, guide.path)}>
+            <div class="vs-guide-row__copy">
+              <p class="lp-eyebrow">{text.source}</p>
+              <h3>{text.title}</h3>
+              <p>{text.tagline} ({text.facts.map((fact) => fill(fact, guideFacts)).join(" · ")})</p>
+            </div>
+            <span class="lp-btn lp-btn--ghost">
+              Open guide
+              <Icon name="ph:arrow-right-bold" aria-hidden="true" />
+            </span>
+          </a>
+        );
+      })}
+
+      <div class="vs-extras-cta lp-reveal">
+        <a class="lp-btn lp-btn--holo" href={LINKS.extras}>
+          Open Extras hub
+          <Icon name="ph:arrow-right-bold" aria-hidden="true" />
+        </a>
+      </div>
+    </section>
+
+    <!-- ───────────── Open knowledge ───────────── -->
+    <section class="lp-section" id="sources">
+      <div class="lp-built">
+        <div class="lp-built__intro lp-reveal">
+          <p class="lp-eyebrow">Built on open knowledge</p>
+          <h3 class="lp-h3">Existing research, credited and traceable</h3>
+          <p>
+            <Brand /> does not invent doses or risk ratings. It consolidates, translates and formats
+            published harm-reduction work into one consistent structure.
+          </p>
+          <figure class="lp-built__wheel">
+            <DrugWheel locale={locale} />
+            <figcaption>
+              Seven categories after <a href="https://www.thedrugswheel.com/" target="_blank" rel="noreferrer noopener">The Drugs Wheel</a>:
+              each card takes the colour of its category.
+            </figcaption>
+          </figure>
+        </div>
+        <div class="lp-built__lists">
+          {builtOn.map((group) => (
+            <section class="lp-built__group lp-reveal" aria-label={group.title}>
+              <h4>{group.title}</h4>
+              <ul>
+                {group.items.map((item) => (
+                  <li>
+                    <span class="lp-built__bullet" aria-hidden="true" />
+                    <span>
+                      {item.href ? (
+                        <a
+                          href={item.href}
+                          target={item.href.startsWith("http") ? "_blank" : undefined}
+                          rel={item.href.startsWith("http") ? "noreferrer noopener" : undefined}
+                        >
+                          {item.name}
+                        </a>
+                      ) : (
+                        <b>{item.name}</b>
+                      )}
+                      <small>{item.text}</small>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+          <a class="lp-built__more" href={LINKS.sources} hreflang="en">
+            Full sources &amp; methodology
+            <Icon name="ph:arrow-right-bold" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── Roadmap (with 3D cards, devices & box) ───────────── -->
+    <section class="lp-section lp-roadmap" id="roadmap">
+      <header class="lp-head lp-head--center lp-reveal">
+        <p class="lp-eyebrow">Roadmap</p>
+        <h2 class="lp-h2">From web app to European PsyCare network.</h2>
+      </header>
+
+      <ol class="lp-phase-index lp-reveal" aria-label="Phases">
+        {phases.map((phase) => (
+          <li>
+            <a href={`#${phase.id}`}>
+              <span>{phase.n}</span>
+              {phase.short}
+            </a>
+          </li>
+        ))}
+      </ol>
+
+      <!-- 01 · Web -->
+      <article class="lp-phase" id="phase-web" style="--hue: var(--color-psychedelic)">
+        <div class="lp-phase__copy lp-reveal">
+          <p class="lp-phase__meta"><span class="lp-phase__n">Phase 01</span><span class="lp-status lp-status--live">Live</span></p>
+          <h3 class="lp-h3"><Brand /> on the web</h3>
+          <p>
+            {substanceCount} substances, {comboCount} combinations, {languageCount} languages and{" "}
+            {countryCount} country files. Free, open source and offline-ready.
+          </p>
+          <ul class="lp-facts">
+            <li><Icon name="ph:wifi-slash-bold" aria-hidden="true" />Works offline</li>
+            <li><Icon name="ph:grid-four-fill" aria-hidden="true" />Combination chart</li>
+            <li><Icon name="ph:user-focus-bold" aria-hidden="true" />Personal dose limits</li>
+            <li><Icon name="ph:books-bold" aria-hidden="true" />Public sources</li>
+          </ul>
+          <div class="lp-actions">
+            <a class="lp-btn lp-btn--holo" href={LINKS.cards}>What's on a card <Icon name="ph:arrow-right-bold" aria-hidden="true" /></a>
+            <a class="lp-btn lp-btn--ghost" href={LINKS.combos}>Combo chart</a>
+          </div>
+        </div>
+        <div class="lp-phase__visual lp-visual--web">
+          <HoloCard from="right" hue="var(--color-psychedelic)" rest={2} class="lp-card-web" molecule="lsd" backLabel="Phase 01 · Web">
+            <Face index="01" kicker="Combinations" spine="Phase 01 · Web · Live" foot={`${comboCount} pairs · ${languageCount} languages`}>
+              <div class="pc-browser">
+                <span class="pc-browser__dots"><i></i><i></i><i></i></span>
+                <span class="pc-browser__url"><Icon name="ph:lock-simple-fill" aria-hidden="true" />psy.cards/combos</span>
+              </div>
+              <p class="pc-h">Every pair at a glance</p>
+              <div class="pc-matrix" style={`--n: ${substanceCount}`} aria-hidden="true">
+                {matrix.flat().map((cell) =>
+                  cell === null ? <i class="is-empty" /> :
+                  cell.kind === "self" ? <i class="is-self" style={`--c: var(--color-${cell.group})`} /> :
+                  <i style={`--c: var(--color-${cell.status})`} />
+                )}
+              </div>
+              <ul class="pc-legend">
+                {legend.map(([key, name]) => <li style={`--c: var(--color-${key})`}>{name}</li>)}
+              </ul>
+            </Face>
+          </HoloCard>
+          <HoloCard from="bottom" delay={0.3} hue="var(--color-psychedelic)" rest={-7} class="lp-card-qr" flip={false}>
+            <Face class="pc--qr">
+              <div class="pc-qr" set:html={qr} />
+              <p class="pc-qr__url"><Brand /></p>
+              <p class="pc-qr__note">Printed on every card</p>
+            </Face>
+          </HoloCard>
+        </div>
+      </article>
+
+      <!-- 02 · Native Apps -->
+      <article class="lp-phase lp-phase--wide" id="phase-apps" style="--hue: var(--color-dissociative)">
+        <div class="lp-phase__copy lp-phase__copy--center lp-reveal">
+          <p class="lp-phase__meta"><span class="lp-phase__n">Phase 02</span><span class="lp-status lp-status--build">In development</span></p>
+          <h3 class="lp-h3">Apps for iPhone, iPad and Android</h3>
+          <p>
+            Native SwiftUI and Jetpack Compose apps generated from the exact same shared data pack so
+            cards, calculators and country files stay in sync offline.
+          </p>
+          <div class="lp-stores">
+            <span class="lp-store"><Icon name="ph:apple-logo-fill" aria-hidden="true" /><span><small>Coming soon to the</small>App Store</span></span>
+            <span class="lp-store"><Icon name="ph:google-play-logo-fill" aria-hidden="true" /><span><small>Coming soon on</small>Google Play</span></span>
+          </div>
+        </div>
+        <div class="lp-devices">
+          <figure class="lp-device">
+            <Device kind="iphone" from="left" rest={-3} label="The MDMA card on iPhone, with body-weight dose limits.">
+              <AppScreen view="calculator" locale={locale} />
+            </Device>
+            <figcaption class="lp-reveal">
+              <b><Icon name="ph:user-focus-bold" aria-hidden="true" />Calculators set to you</b>
+              <span>Weight-based MDMA, alcohol and caffeine limits on every card.</span>
+            </figcaption>
+          </figure>
+          <figure class="lp-device lp-device--raised">
+            <Device kind="android" from="bottom" delay={0.1} label="The combination grid on Android with the ketamine and alcohol sheet open.">
+              <AppScreen view="sheet" locale={locale} />
+            </Device>
+            <figcaption class="lp-reveal">
+              <b><Icon name="ph:rows-bold" aria-hidden="true" />Detailed sheets</b>
+              <span>Tap any pair or substance for risks, first steps and sources.</span>
+            </figcaption>
+          </figure>
+          <figure class="lp-device">
+            <Device kind="iphone" from="right" delay={0.2} rest={3} offline label={`Offline settings on iPhone with ${substanceCount} substances and ${countryCount} countries.`}>
+              <AppScreen view="offline" locale={locale} />
+            </Device>
+            <figcaption class="lp-reveal">
+              <b><Icon name="ph:airplane-tilt-bold" aria-hidden="true" />Works offline</b>
+              <span>Everything lives on the device — no signal, account or tracking.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- 03 · Social -->
+      <article class="lp-phase" id="phase-social" style="--hue: var(--color-cannabinoid)">
+        <div class="lp-phase__copy lp-reveal">
+          <p class="lp-phase__meta"><span class="lp-phase__n">Phase 03</span><span class="lp-status">Next</span></p>
+          <h3 class="lp-h3">Carousels in each language</h3>
+          <p>
+            Card-sized posts on one account per language, linking back to the full verified card.
+          </p>
+          <ul class="lp-handles">
+            {posts.map((post) => <li><Icon name="ph:instagram-logo-bold" aria-hidden="true" />@{post.handle}</li>)}
+          </ul>
+        </div>
+        <div class="lp-phase__visual lp-visual--social">
+          {posts.map((post, index) => (
+            <HoloCard
+              from={index % 2 ? "bottom" : "right"}
+              delay={index * 0.12}
+              hue="var(--color-cannabinoid)"
+              rest={(index - 1.5) * 7}
+              class={`lp-post lp-post--${index + 1}`}
+              molecule="mdma"
+              backLabel={`@${post.handle}`}
+            >
+              <div class="pc pc--post" lang={post.handle.slice(0, 2)}>
+                <div class="pc-post__head">
+                  <img src="/favicon.png" alt="" width="22" height="22" />
+                  <span><b>{post.handle}</b><small>{post.language}</small></span>
+                  <Icon name="ph:dots-three-bold" aria-hidden="true" />
+                </div>
+                <div class="pc-post__body">
+                  <span class="pc-post__status"><Icon name="ph:warning-octagon-fill" aria-hidden="true" />{post.status}</span>
+                  <p class="pc-post__title">{post.title}</p>
+                  <p class="pc-post__note">{post.signs}</p>
+                  <p class="pc-post__call"><Icon name="ph:phone-fill" aria-hidden="true" />{post.call}</p>
+                </div>
+                <div class="pc-post__foot">
+                  <span><Icon name="ph:heart-bold" aria-hidden="true" /><Icon name="ph:chat-circle-bold" aria-hidden="true" /><Icon name="ph:paper-plane-tilt-bold" aria-hidden="true" /></span>
+                  <span class="pc-post__dots"><i class="is-on"></i><i></i><i></i><i></i><i></i></span>
+                  <Icon name="ph:bookmark-simple-bold" aria-hidden="true" />
+                </div>
+              </div>
+            </HoloCard>
+          ))}
+        </div>
+      </article>
+
+      <!-- 04 · Pilot print -->
+      <article class="lp-phase lp-phase--flip" id="phase-pilot" style="--hue: var(--color-empathogen)">
+        <div class="lp-phase__copy lp-reveal">
+          <p class="lp-phase__meta"><span class="lp-phase__n">Phase 04</span><span class="lp-status">Next</span></p>
+          <h3 class="lp-h3">The first 100 printed decks</h3>
+          <p>
+            A numbered pilot run for PsyCare teams, drug-checking services and outreach workers to
+            test low-light readability and durability in the field.
+          </p>
+          <ul class="lp-facts">
+            <li><Icon name="ph:hash-bold" aria-hidden="true" />Numbered 001–100</li>
+            <li><Icon name="ph:ruler-bold" aria-hidden="true" />A6 · 105 × 148 mm</li>
+            <li><Icon name="ph:qr-code-bold" aria-hidden="true" />QR to live updates</li>
+            <li><Icon name="ph:chat-centered-text-bold" aria-hidden="true" />Field feedback</li>
+          </ul>
+        </div>
+        <div class="lp-phase__visual lp-visual--pilot">
+          {[-20, -11, -3].map((angle, index) => (
+            <HoloCard from="left" delay={0.08 * index} hue="var(--color-empathogen)" rest={angle} class={`lp-pilot-back lp-pilot-back--${index + 1}`} flip={false}>
+              <div class="hc-back">
+                <span class="hc-back__molecule" style={`--mask: url(/assets/molecules/${["mescaline", "mushrooms", "dmt"][index]}.png)`}></span>
+                <span class="hc-back__brand"><img src="/favicon.png" alt="" width="28" height="28" /><Brand /></span>
+              </div>
+            </HoloCard>
+          ))}
+          <HoloCard from="bottom" delay={0.3} hue="var(--color-empathogen)" rest={6} class="lp-card-edition" molecule="mushrooms" backLabel="Pilot edition">
+            <Face kicker="Pilot edition" spine="Pilot edition · 100 numbered sets" foot="QR → live corrections">
+              <p class="pc-edition__no"><small>No.</small>001<small>/100</small></p>
+              <span class="pc-seal" style="--mask: url(/assets/molecules/mushrooms.png)" aria-hidden="true"></span>
+              <dl class="pc-specs">
+                <div><dt>Format</dt><dd>A6 · 105 × 148 mm</dd></div>
+                <div><dt>Deck</dt><dd>{substanceCount} substances, two-sided</dd></div>
+                <div><dt>Run</dt><dd>100 numbered sets</dd></div>
+                <div><dt>For</dt><dd>PsyCare · drug checking · outreach</dd></div>
+              </dl>
+            </Face>
+          </HoloCard>
+        </div>
+      </article>
+
+      <!-- 05 · Boxed sets (3D PrintBox) -->
+      <article class="lp-phase lp-phase--flip" id="phase-scale" style="--hue: var(--color-stimulant)">
+        <div class="lp-phase__copy lp-reveal">
+          <p class="lp-phase__meta"><span class="lp-phase__n">Phase 05</span><span class="lp-status">Planned</span></p>
+          <h3 class="lp-h3">20,000 boxed sets in four languages</h3>
+          <p>
+            {substanceCount} cards sorted behind seven colour-coded dividers in a rigid holographic
+            box — 5,000 sets each in English, French, German and Italian.
+          </p>
+          <ul class="lp-facts">
+            <li><Icon name="ph:package-bold" aria-hidden="true" />Rigid two-piece box</li>
+            <li><Icon name="ph:sparkle-bold" aria-hidden="true" />Holographic foil lid</li>
+            <li><Icon name="ph:tabs-bold" aria-hidden="true" />Seven category dividers</li>
+            <li><Icon name="ph:translate-bold" aria-hidden="true" />4 × 5,000 sets</li>
+          </ul>
+        </div>
+        <div class="lp-phase__visual lp-visual--box">
+          <PrintBox locale={locale} from="right" rest={-2} />
+          <ul class="lp-editions lp-reveal" aria-label="Editions">
+            {deckSpecs.map((deck) => (
+              <li style={`--c: ${deck.hue}`} lang={deck.code}>
+                <b>{deck.code.toUpperCase()}</b>
+                <span>{deck.tag}</span>
+                <small>5,000 sets</small>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </article>
+      <p class="lp-decks-total lp-reveal"><b data-count-to="20000">20,000</b> boxed sets in four languages</p>
+
+      <!-- 06 · Festival editions -->
+      <article class="lp-phase" id="phase-festivals" style="--hue: var(--color-cannabinoid)">
+        <div class="lp-phase__copy lp-reveal">
+          <p class="lp-phase__meta"><span class="lp-phase__n">Phase 06</span><span class="lp-status">Planned</span></p>
+          <h3 class="lp-h3">Festival editions</h3>
+          <p>
+            Co-branded decks on recycled board, without foil, sized to each event — carrying the
+            festival's own on-site services on the back.
+          </p>
+          <ul class="lp-facts">
+            <li><Icon name="ph:flag-banner-bold" aria-hidden="true" />Co-branded with the festival</li>
+            <li><Icon name="ph:recycle-bold" aria-hidden="true" />Recycled board, no foil</li>
+            <li><Icon name="ph:map-pin-area-bold" aria-hidden="true" />On-site services on back</li>
+            <li><Icon name="ph:stack-bold" aria-hidden="true" />Sized to each event</li>
+          </ul>
+        </div>
+        <div class="lp-phase__visual lp-visual--festival">
+          <HoloCard from="left" hue="var(--color-cannabinoid)" rest={-8} class="lp-card-fest lp-card-fest--back" flip={false} matte>
+            <div class="pc pc--fest-cover">
+              <p class="pc-fest__name">Sunrise<br />Festival</p>
+              <p class="pc-fest__x">× <Brand /></p>
+              <p class="pc-fest__year">2028 · Welfare edition</p>
+            </div>
+          </HoloCard>
+          <HoloCard from="bottom" delay={0.12} hue="var(--color-cannabinoid)" rest={4} class="lp-card-fest" flip={false} matte>
+            <Face kicker="On site" spine="Sunrise Festival × PSY.CARDS" foot="Printed on recycled board">
+              <p class="pc-h">Help at Sunrise</p>
+              <ul class="pc-fest__services">
+                <li><Icon name="ph:hand-heart-fill" aria-hidden="true" /><span><b>Welfare tent</b>Behind Stage B, open all night</span></li>
+                <li><Icon name="ph:test-tube-fill" aria-hidden="true" /><span><b>Drug checking</b>Info point, 18:00 to 02:00</span></li>
+                <li><Icon name="ph:first-aid-fill" aria-hidden="true" /><span><b>PsyCare</b>Ask any steward or the medical tent</span></li>
+                <li><Icon name="ph:drop-fill" aria-hidden="true" /><span><b>Free water</b>At every bar</span></li>
+                <li><Icon name="ph:moon-stars-fill" aria-hidden="true" /><span><b>Quiet zone</b>Chill-out dome, by the lake</span></li>
+                <li><Icon name="ph:users-three-fill" aria-hidden="true" /><span><b>Lost your friends?</b>Meeting point at the main gate</span></li>
+              </ul>
+              <p class="pc-fest__sos"><Icon name="ph:phone-call-fill" aria-hidden="true" />Emergency: 112 · say “Sunrise, Stage B”</p>
+            </Face>
+          </HoloCard>
+        </div>
+      </article>
+    </section>
+
+    <!-- ───────────── 07 · Europe (interactive ui-tabs, no scroll-jack) ───────────── -->
+    <section class="lp-europe" id="europe" data-vs-europe data-stage="1" style="--hue: var(--color-depressant)">
+      <div class="lp-europe__sticky">
+        <div class="lp-europe__copy">
+          <p class="lp-phase__meta"><span class="lp-phase__n">Phase 07</span><span class="lp-status">Planned</span></p>
+          <h3 class="lp-h3">All of Europe, in every official EU language.</h3>
+          <p class="lp-europe__lead">
+            Country backs already cover {countryCount} countries. Next is native-speaker and
+            harm-reduction review across all {euLanguageCount} EU languages.
+          </p>
+          <dl class="lp-europe__counters">
+            <div><dt>Languages</dt><dd data-vs-eu-languages>{waveCounts[0]!.languages}</dd></div>
+            <div><dt>Countries</dt><dd data-vs-eu-countries>{waveCounts[0]!.countries}</dd></div>
+          </dl>
+
+          <ui-tabs default-value="1" orientation="vertical" data-vs-wave-tabs>
+            <ui-tabs-list class="vs-wave-tabs" aria-label="European rollout waves">
+              {waves.map((wave, index) => (
+                <ui-tabs-tab value={String(index + 1)} style="display:contents">
+                  <button
+                    type="button"
+                    class="vs-wave-tab"
+                    data-wave-index={index + 1}
+                    data-languages={waveCounts[index]!.languages}
+                    data-countries={waveCounts[index]!.countries}
+                    aria-selected={index === 0 ? "true" : "false"}
+                  >
+                    <span class="vs-wave-tab__label">{wave.label}</span>
+                    <b>{wave.title}</b>
+                    <small>{wave.text}</small>
+                  </button>
+                </ui-tabs-tab>
+              ))}
+            </ui-tabs-list>
+          </ui-tabs>
+        </div>
+        <div class="lp-europe__map">
+          <EuropeMap />
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── 08 · PsyCare (3D Device mockups) ───────────── -->
+    <section class="lp-section lp-psycare" id="psycare" style="--hue: var(--color-opioid)">
+      <header class="lp-head lp-head--center lp-reveal">
+        <p class="lp-phase__meta lp-phase__meta--center"><span class="lp-phase__n">Phase 08</span><span class="lp-status">Target · Q4 2027</span></p>
+        <h2 class="lp-h2">PsyCare at scale</h2>
+        <p class="lp-lead">
+          Cards don't replace people. Partnering with local welfare teams, the goal is a verifiable
+          peer-responder curriculum and privacy-preserving alert network by Q4 2027.
+        </p>
+      </header>
+
+      <div class="lp-psycare__row">
+        <div class="lp-psycare__copy lp-reveal">
+          <p class="lp-eyebrow">Training and certification</p>
+          <h3 class="lp-h3">Open training, recognised certification</h3>
+          <p>
+            A curriculum built on the cards and taught with local PsyCare teams: set and setting,
+            de-escalation, safe spaces and medical handovers — backed by a verifiable certificate.
+          </p>
+          <ul class="lp-facts">
+            <li><Icon name="ph:handshake-bold" aria-hidden="true" />With local harm-reduction teams</li>
+            <li><Icon name="ph:certificate-bold" aria-hidden="true" />Verifiable certificate</li>
+          </ul>
+        </div>
+        <div class="lp-psycare__visual lp-devices lp-devices--single">
+          <figure class="lp-device">
+            <Device kind="iphone" from="right" rest={2} label="A PsyCare responder's certificate in the app with QR verification.">
+              <PsyCareScreen view="certificate" qr={qr} />
+            </Device>
+          </figure>
+        </div>
+      </div>
+
+      <div class="lp-psycare__row lp-psycare__row--flip">
+        <div class="lp-psycare__copy lp-reveal">
+          <p class="lp-eyebrow">The alert network</p>
+          <h3 class="lp-h3">Alerts for PsyCare emergencies</h3>
+          <p>
+            When event staff request PsyCare, the nearest certified responder receives the location
+            and need — never the identity of the person in crisis.
+          </p>
+          <p class="lp-note">
+            <Icon name="ph:shield-check-fill" aria-hidden="true" />
+            Verified responders, privacy-preserving alerts.
+          </p>
+        </div>
+        <div class="lp-psycare__visual lp-devices lp-devices--pair">
+          <figure class="lp-device">
+            <Device kind="iphone" from="left" rest={-3} time="" label="A PsyCare lock-screen alert with Accept and Not now.">
+              <PsyCareScreen view="alert" />
+            </Device>
+          </figure>
+          <figure class="lp-device lp-device--raised">
+            <Device kind="android" from="bottom" delay={0.15} rest={3} time="02:16" label="A responder's availability screen on Android.">
+              <PsyCareScreen view="availability" />
+            </Device>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── Get involved (3 flipping 3D HoloCards) ───────────── -->
+    <section class="lp-section lp-join" id="join">
+      <header class="lp-head lp-head--center lp-reveal">
+        <p class="lp-eyebrow">Get involved</p>
+        <h2 class="lp-h2">Open source and non-commercial</h2>
+      </header>
+
+      <div class="lp-grid lp-grid--3">
+        <HoloCard from="left" hue="var(--color-empathogen)" rest={-3} molecule="mdma" backLabel="Support">
+          <Face index="€" kicker="Support" spine="Get involved · 1 of 3" foot="psychedelicare.eu" href={LINKS.partner} external class="pc--cta">
+            <Icon name="ph:hand-coins-fill" class="pc-cta__icon" aria-hidden="true" />
+            <p class="pc-cta__title">Fund the project</p>
+            <p class="pc-text">Support printing, translations and peer review by harm-reduction professionals.</p>
+            <ul class="pc-list">
+              <li>Pilot print run</li><li>Translations</li><li>Scientific review</li>
+            </ul>
+            <span class="pc-cta__link">Support <Brand /> <Icon name="ph:arrow-up-right-bold" aria-hidden="true" /></span>
+          </Face>
+        </HoloCard>
+        <HoloCard from="bottom" delay={0.1} hue="var(--color-psychedelic)" rest={0} molecule="lsd" backLabel="Contribute">
+          <Face index="&lt;/&gt;" kicker="Contribute" spine="Get involved · 2 of 3" foot="github.com/psychedelicare" href={LINKS.github} external class="pc--cta">
+            <Icon name="ph:git-pull-request-fill" class="pc-cta__icon" aria-hidden="true" />
+            <p class="pc-cta__title">Contribute</p>
+            <p class="pc-text">Everything is open on GitHub: data, translations, design and code.</p>
+            <ul class="pc-list">
+              <li>Translate or review</li><li>Check sources</li><li>Design and code</li>
+            </ul>
+            <span class="pc-cta__link">Open GitHub <Icon name="ph:arrow-up-right-bold" aria-hidden="true" /></span>
+          </Face>
+        </HoloCard>
+        <HoloCard from="right" delay={0.2} hue="var(--color-dissociative)" rest={3} molecule="ketamine" backLabel="Download">
+          <Face index="↓" kicker="Use it" spine="Get involved · 3 of 3" foot="Web · iOS · Android" href={LINKS.substances} class="pc--cta">
+            <Icon name="ph:device-mobile-camera-fill" class="pc-cta__icon" aria-hidden="true" />
+            <p class="pc-cta__title">Explore the cards</p>
+            <p class="pc-text">The web app installs on any phone and works offline. Native apps are in development.</p>
+            <ul class="pc-list">
+              <li>Web · live</li><li>iOS · in development</li><li>Android · in development</li>
+            </ul>
+            <span class="pc-cta__link">Browse substances <Icon name="ph:arrow-right-bold" aria-hidden="true" /></span>
+          </Face>
+        </HoloCard>
+      </div>
+
+      <p class="lp-partner lp-reveal">
+        Running a festival, a drug-checking service or a PsyCare team?{" "}
+        <a href={LINKS.partner} target="_blank" rel="noreferrer noopener">Partner with us <Icon name="ph:arrow-up-right-bold" aria-hidden="true" /></a>
+      </p>
+    </section>
+  </main>
+
+  <Footer locale={locale} variant="wide" />
+
+  <script>
+    import { initVisionPage } from "../scripts/vision-page.ts";
+    initVisionPage();
+  </script>
+</Layout>

@@ -35,20 +35,22 @@ const tt = toolT(locale);
         tools.map((tool, index) => (
           <li class={tool.hue} style={`--tl-index: ${index}`}>
             <a class="tl-tool" href={localePath(locale, `/tools/${tool.slug}`)} data-tool-link={tool.id}>
-              <span class="tl-tool__icon">
-                <Icon name={`ph:${tool.icon}`} aria-hidden="true" />
-              </span>
-              <h2 class="tl-tool__name">{tt.text(`hub.names.${tool.id}`)}</h2>
-              <p class="tl-tool__tagline">{tt.text(`hub.taglines.${tool.id}`)}</p>
-              {tool.unreviewed && (
-                <span class="review-badge tl-tool__flag">{t(locale, ui, "review.badgeShort")}</span>
-              )}
-              <span class="tl-tool__foot">
-                <span>
-                  <img src="/favicon.png" alt="" width="12" height="12" />
-                  {t(locale, ui, "card.brand")}
+              <span class="tl-tool__sheet">
+                <span class="tl-tool__icon">
+                  <Icon name={`ph:${tool.icon}`} aria-hidden="true" />
                 </span>
-                <Icon name="ph:arrow-right-bold" aria-hidden="true" />
+                <h2 class="tl-tool__name">{tt.text(`hub.names.${tool.id}`)}</h2>
+                <p class="tl-tool__tagline">{tt.text(`hub.taglines.${tool.id}`)}</p>
+                {tool.unreviewed && (
+                  <span class="review-badge tl-tool__flag">{t(locale, ui, "review.badgeShort")}</span>
+                )}
+                <span class="tl-tool__foot">
+                  <span>
+                    <img src="/favicon.png" alt="" width="12" height="12" />
+                    {t(locale, ui, "card.brand")}
+                  </span>
+                  <Icon name="ph:arrow-right-bold" aria-hidden="true" />
+                </span>
               </span>
             </a>
           </li>

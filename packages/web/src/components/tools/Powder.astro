@@ -1,6 +1,7 @@
 ---
 import { Icon } from "@twodft/astro-icon/components";
 import ToolCard from "./ToolCard.astro";
+import UiSelect from "../UiSelect.astro";
 import { toolConstants } from "../../data/tool-constants";
 import type { Locale } from "../../i18n/locales";
 import { toolT } from "../../i18n/tools";
@@ -22,8 +23,9 @@ const formatMass = (mass: number) =>
   new Intl.NumberFormat(locale === "en" ? "en-GB" : locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(mass);
 ---
 
-<div
+<ui-tabs
   class="tl-deck--solo"
+  default-value="scale"
   data-powder
   data-tabs-scope
   data-card-width={powder.card.widthMm}
@@ -31,33 +33,34 @@ const formatMass = (mass: number) =>
   data-disc-height={powder.discHeightMm}
   data-volumetric-below={powder.volumetricBelowMg}
 >
-  <div class="tl-seg" role="tablist" aria-label={tt.text("hub.names.powder")} data-tabs>
-    <button type="button" role="tab" data-tab="scale" aria-selected="true">{tt.text("powder.tabScale")}</button>
-    <button type="button" role="tab" data-tab="volume" aria-selected="false">{tt.text("powder.tabVolume")}</button>
-    <button type="button" role="tab" data-tab="size" aria-selected="false">{tt.text("powder.tabSize")}</button>
-  </div>
+  <ui-tabs-list class="tl-seg" aria-label={tt.text("hub.names.powder")} data-tabs>
+    <ui-tabs-tab value="scale" style="display:contents"><button type="button" data-tab="scale" aria-selected="true">{tt.text("powder.tabScale")}</button></ui-tabs-tab>
+    <ui-tabs-tab value="volume" style="display:contents"><button type="button" data-tab="volume" aria-selected="false">{tt.text("powder.tabVolume")}</button></ui-tabs-tab>
+    <ui-tabs-tab value="size" style="display:contents"><button type="button" data-tab="size" aria-selected="false">{tt.text("powder.tabSize")}</button></ui-tabs-tab>
+  </ui-tabs-list>
 
-  <ToolCard kicker={tt.text("hub.names.powder")} title={tt.text("powder.tabScale")} icon="scales-fill" meta="Swissmint · ECB" data-panel="scale" role="tabpanel">
+  <ui-tabs-panel value="scale" data-panel="scale">
+  <ToolCard kicker={tt.text("hub.names.powder")} title={tt.text("powder.tabScale")} icon="scales-fill" meta="Swissmint · ECB">
     <p>{tt.text("powder.scaleLead")}</p>
     <div class="tl-grid2 tl-tile">
-      <label class="tl-field">
+      <div class="tl-field">
         <span>{tt.text("powder.coin")}</span>
-        <select class="tl-input" data-pw-coin>
-          {
-            currencies.map((currency) => (
-              <optgroup label={tt.text(`powder.coinGroups.${currency}`)}>
-                {powder.coins
-                  .filter((coin) => coin.currency === currency)
-                  .map((coin) => (
-                    <option value={coin.id} data-mass={coin.massG} data-currency={currency}>
-                      {coin.label} · {formatMass(coin.massG)} g
-                    </option>
-                  ))}
-              </optgroup>
-            ))
-          }
-        </select>
-      </label>
+        <UiSelect
+          value={powder.coins[0]!.id}
+          ariaLabel={tt.text("powder.coin")}
+          dataAttr="data-pw-coin"
+          groups={currencies.map((currency) => ({
+            label: tt.text(`powder.coinGroups.${currency}`),
+            options: powder.coins
+              .filter((coin) => coin.currency === currency)
+              .map((coin) => ({
+                value: coin.id,
+                label: `${coin.label} · ${formatMass(coin.massG)} g`,
+                data: { "data-mass": coin.massG, "data-currency": currency },
+              })),
+          }))}
+        />
+      </div>
       <label class="tl-field">
         <span>{tt.text("powder.reading")}</span>
         <span class="tl-unit">
@@ -77,8 +80,10 @@ const formatMass = (mass: number) =>
     </div>
     <p class="tl-warn">{tt.text("powder.scaleAdvice", { threshold: powder.volumetricBelowMg })}</p>
   </ToolCard>
+  </ui-tabs-panel>
 
-  <ToolCard kicker={tt.text("hub.names.powder")} title={tt.text("powder.tabVolume")} icon="drop-fill" meta="TripSit · DanceSafe" data-panel="volume" role="tabpanel" hidden>
+  <ui-tabs-panel value="volume" data-panel="volume" hidden>
+  <ToolCard kicker={tt.text("hub.names.powder")} title={tt.text("powder.tabVolume")} icon="drop-fill" meta="TripSit · DanceSafe">
     <p>{tt.text("powder.volumeLead")}</p>
     <div class="tl-grid2 tl-tile">
       <label class="tl-field">
@@ -133,8 +138,10 @@ const formatMass = (mass: number) =>
       {tt.list("powder.volumeTips").map((tip) => <li>{tip}</li>)}
     </ul>
   </ToolCard>
+  </ui-tabs-panel>
 
-  <ToolCard kicker={tt.text("hub.names.powder")} title={tt.text("powder.tabSize")} icon="eye-bold" meta="ISO/IEC 7810" data-panel="size" role="tabpanel" hidden>
+  <ui-tabs-panel value="size" data-panel="size" hidden>
+  <ToolCard kicker={tt.text("hub.names.powder")} title={tt.text("powder.tabSize")} icon="eye-bold" meta="ISO/IEC 7810">
     <p>{tt.text("powder.sizeLead")}</p>
     <div class="tl-tile">
       <div class="tl-row tl-row--between">
@@ -180,7 +187,8 @@ const formatMass = (mass: number) =>
     </div>
     <p class="tl-warn">{tt.text("powder.sizeConclusion")}</p>
   </ToolCard>
-</div>
+  </ui-tabs-panel>
+</ui-tabs>
 
 <script>
   import { initPowder } from "../../scripts/tools/powder.ts";

@@ -180,22 +180,24 @@ const calloutIcons = { tip: "ph:lightbulb-duotone", note: "ph:info-duotone", war
               const card = substanceCard(locale, item.slug);
               return (
                 <li class:list={["mg-drug", card ? `group-${card.group}` : "mg-drug--plain"]}>
-                  <h4>{item.name}</h4>
-                  {item.aka && <p class="mg-drug__aka"><span class="mg-sr">{c.aka}: </span>{item.aka}</p>}
-                  <dl>
-                    <div><dt>{c.what}</dt><dd set:html={rich(item.what)} /></div>
-                    <div><dt>{c.care}</dt><dd set:html={rich(item.care)} /></div>
-                    {item.risks && <div class="mg-drug__risks"><dt>{c.risks}</dt><dd set:html={rich(item.risks)} /></div>}
-                  </dl>
-                  {card ? (
-                    <a class="mg-drug__card" href={card.href} data-substance={card.href}>
-                      <Icon name="ph:hexagon-duotone" aria-hidden="true" />
-                      <span>{card.label}: {c.openCard}</span>
-                      <Icon name="ph:arrow-right-bold" aria-hidden="true" />
-                    </a>
-                  ) : (
-                    <p class="mg-drug__none">{c.noCard}</p>
-                  )}
+                  <div class="mg-drug__sheet">
+                    <h4>{item.name}</h4>
+                    {item.aka && <p class="mg-drug__aka"><span class="mg-sr">{c.aka}: </span>{item.aka}</p>}
+                    <dl>
+                      <div><dt>{c.what}</dt><dd set:html={rich(item.what)} /></div>
+                      <div><dt>{c.care}</dt><dd set:html={rich(item.care)} /></div>
+                      {item.risks && <div class="mg-drug__risks"><dt>{c.risks}</dt><dd set:html={rich(item.risks)} /></div>}
+                    </dl>
+                    {card ? (
+                      <a class="mg-drug__card" href={card.href} data-substance={card.href}>
+                        <Icon name="ph:hexagon-duotone" aria-hidden="true" />
+                        <span>{card.label}: {c.openCard}</span>
+                        <Icon name="ph:arrow-right-bold" aria-hidden="true" />
+                      </a>
+                    ) : (
+                      <p class="mg-drug__none">{c.noCard}</p>
+                    )}
+                  </div>
                 </li>
               );
             })}

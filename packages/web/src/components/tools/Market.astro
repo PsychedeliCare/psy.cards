@@ -5,6 +5,7 @@
  * of the chosen country.
  */
 import ToolCard from "./ToolCard.astro";
+import SubstanceCombobox from "../SubstanceCombobox.astro";
 import { getLocalInfo } from "../../data/local-info";
 import {
   advocacyFor,
@@ -132,19 +133,27 @@ const description = (org: AdvocacyOrganisation) => org.description[locale] ?? or
 ---
 
 <div class="tl-stack" data-market>
-  <label class="tl-field">
+  <div class="tl-field">
     <span>{tt.text("market.country")}</span>
-    <select class="tl-input" data-market-select>
-      {countries.map((country) => <option value={country.code}>{flag(country.code)} {country.name}</option>)}
-    </select>
-  </label>
+    <SubstanceCombobox
+      locale={locale}
+      value={countries[0]?.code ?? ""}
+      ariaLabel={tt.text("market.country")}
+      dataAttr="data-market-select"
+      options={countries.map((country) => ({
+        value: country.code,
+        label: `${flag(country.code)} ${country.name}`,
+        keywords: [country.code, country.name],
+      }))}
+    />
+  </div>
   <p class="tl-note" role="status" aria-live="polite" data-market-none hidden>{tt.text("market.noCountry")}</p>
   <p class="sr-only" role="status" aria-live="polite" data-market-live></p>
 
   {
     countries.map((country) => (
       <div class="tl-deck" data-market-country={country.code} data-country-label={country.name} id={`country-${country.code.toLowerCase()}`} hidden>
-        <ToolCard kicker={tt.text("hub.names.market")} title={`${flag(country.code)} ${country.name}`} icon="shopping-cart-simple-fill" meta={asOf} wide>
+        <ToolCard kicker={tt.text("hub.names.market")} title={`${flag(country.code)} ${country.name}`} icon="shopping-cart-simple-fill" meta={asOf} wide data-card-side="front">
           {country.items.length > 6 && (
             <input
               slot="head-action"
@@ -219,7 +228,7 @@ const description = (org: AdvocacyOrganisation) => org.description[locale] ?? or
           {country.currency === "USD" && <p class="tl-note">{tt.text("market.usdNote")}</p>}
         </ToolCard>
 
-        <ToolCard kicker={`${flag(country.code)} ${country.name}`} title={tt.text("market.sourcesTitle")} icon="info-fill">
+        <ToolCard kicker={`${flag(country.code)} ${country.name}`} title={tt.text("market.sourcesTitle")} icon="info-fill" data-card-side="back">
           <ul class="tl-mk-sources">
             {country.sources.map((source) => (
               <li>
@@ -233,7 +242,7 @@ const description = (org: AdvocacyOrganisation) => org.description[locale] ?? or
           </ul>
         </ToolCard>
 
-        <ToolCard kicker={`${flag(country.code)} ${country.name}`} title={tt.text("market.reformTitle")} icon="scales-fill">
+        <ToolCard kicker={`${flag(country.code)} ${country.name}`} title={tt.text("market.reformTitle")} icon="scales-fill" data-card-side="back">
           <p class="tl-note">{tt.text("market.reformLead")}</p>
           {country.reform.local.length === 0 && (
             <p class="tl-note">{tt.text("market.reformNone", { country: country.name })}</p>
@@ -254,7 +263,7 @@ const description = (org: AdvocacyOrganisation) => org.description[locale] ?? or
     ))
   }
 
-  <div class="tl-deck">
+  <div class="tl-deck" data-card-side="back">
     <ToolCard kicker={tt.text("market.reformEurope")} title={tt.text("market.reformTitle")} icon="scales-fill">
       <ul class="tl-mk-orgs">
         {
@@ -288,7 +297,7 @@ const description = (org: AdvocacyOrganisation) => org.description[locale] ?? or
 
     <ToolCard kicker={tt.text("hub.names.market")} title={tt.text("market.lawTitle")} icon="cards-three-fill" wide>
       <p>{tt.text("market.lawLead")}</p>
-      <a class="tl-btn" href={localePath(locale, "/")}>{tt.text("market.lawOpen")}</a>
+      <a class="tl-btn" href={localePath(locale, "/substances")}>{tt.text("market.lawOpen")}</a>
     </ToolCard>
   </div>
 </div>

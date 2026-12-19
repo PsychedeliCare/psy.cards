@@ -69,6 +69,12 @@ export function getToolsI18n(): UiMessages | null {
   return toolsMessages;
 }
 
+/** Merges fetched `#psy-tools-i18n` namespaces so tool card modals have full strings on every page. */
+export function mergeToolsI18n(messages: UiMessages): void {
+  const existing = getToolsI18n();
+  toolsMessages = existing ? { ...existing, ...messages } : { ...messages };
+}
+
 export function getToolString(key: string, fallback: string): string {
   const value = lookup(getToolsI18n(), key);
   return typeof value === "string" ? value : fallback;

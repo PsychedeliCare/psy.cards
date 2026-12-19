@@ -40,6 +40,7 @@ const RESERVED_SEGMENTS = new Set([
   "combo-data",
   "combos",
   "data",
+  "extras",
   "fontshare",
   "guides",
   "improvements",
@@ -48,7 +49,9 @@ const RESERVED_SEGMENTS = new Set([
   "print",
   "print-cards",
   "sources",
+  "substances",
   "tools",
+  "vision",
   "wheel",
 ]);
 

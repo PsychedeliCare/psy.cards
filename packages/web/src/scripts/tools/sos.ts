@@ -20,7 +20,7 @@ import {
 
 const DAY = 86_400_000;
 
-let initialised = false;
+const mounted = new WeakMap<HTMLElement, () => void>();
 let root: HTMLElement;
 let countryGeneration = 0;
 let logGeneration = 0;
@@ -181,22 +181,38 @@ function schedule(): void {
   }
 }
 
-export function initSos(): void {
-  if (initialised) return;
-  const element = document.querySelector<HTMLElement>("[data-sos]");
-  if (!element) return;
-  initialised = true;
+export function initSos(container: ParentNode = document): () => void {
+  const element = container.querySelector<HTMLElement>("[data-sos]");
+  if (!element) return () => {};
+  const existing = mounted.get(element);
+  if (existing) return existing;
+
+  const ac = new AbortController();
+  const { signal } = ac;
   root = element;
   void renderCountry();
   void renderLog();
   schedule();
-  document.addEventListener("psy:country-change", () => void renderCountry());
-  document.addEventListener("visibilitychange", () => {
-    schedule();
-    if (document.visibilityState === "visible") void renderLog();
-  });
-  onLogChange(() => {
+  document.addEventListener("psy:country-change", () => void renderCountry(), { signal });
+  document.addEventListener(
+    "visibilitychange",
+    () => {
+      schedule();
+      if (document.visibilityState === "visible") void renderLog();
+    },
+    { signal },
+  );
+  const stopLog = onLogChange(() => {
     schedule();
     void renderLog();
   });
+
+  const cleanup = () => {
+    ac.abort();
+    stopLog?.();
+    window.clearInterval(ticker);
+    mounted.delete(element);
+  };
+  mounted.set(element, cleanup);
+  return cleanup;
 }

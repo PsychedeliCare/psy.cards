@@ -9,7 +9,7 @@ import { clockTime, easesAt, h, initTabs, reducedMotion, substanceMap } from "./
 
 const ARC_CIRCUMFERENCE = 2 * Math.PI * 47;
 
-let initialised = false;
+const mounted = new WeakMap<HTMLElement, () => void>();
 let root: HTMLElement;
 
 const find = <T extends HTMLElement>(name: string) => root.querySelector<T>(`[data-calm-${name}]`);
@@ -250,40 +250,56 @@ function scheduleEases(): void {
   }
 }
 
-export function initCalm(): void {
-  if (initialised) return;
-  const element = document.querySelector<HTMLElement>("[data-calm]");
-  if (!element) return;
-  initialised = true;
+export function initCalm(container: ParentNode = document): () => void {
+  const element = container.querySelector<HTMLElement>("[data-calm]");
+  if (!element) return () => {};
+  const existing = mounted.get(element);
+  if (existing) return existing;
+
+  const ac = new AbortController();
+  const { signal } = ac;
   root = element;
   setArc(0);
   initTabs(root, (tab, isInitial) => {
     if (!isInitial && tab !== "self" && running) setRunning(false);
-  });
+  }, signal);
+  const selectTab = (name: string) => {
+    const tabsEl = root as HTMLElement & { api?: { select?: (v: string) => boolean } };
+    if (tabsEl.api?.select) tabsEl.api.select(name);
+    else root.querySelector<HTMLElement>(`[data-tab="${name}"]`)?.click();
+  };
   const hashTab = location.hash.slice(1);
-  if (hashTab === "sitter" || hashTab === "self") {
-    root.querySelector<HTMLElement>(`[data-tab="${hashTab}"]`)?.click();
-  }
+  if (hashTab === "sitter" || hashTab === "self") selectTab(hashTab);
   window.addEventListener("hashchange", () => {
     const nextTab = location.hash.slice(1);
-    if (nextTab === "sitter" || nextTab === "self") {
-      root.querySelector<HTMLElement>(`[data-tab="${nextTab}"]`)?.click();
-    }
-  });
+    if (nextTab === "sitter" || nextTab === "self") selectTab(nextTab);
+  }, { signal });
   initGrounding();
-  find("toggle")?.addEventListener("click", () => setRunning(!running));
+  find("toggle")?.addEventListener("click", () => setRunning(!running), { signal });
   document.addEventListener("visibilitychange", () => {
     scheduleEases();
-    // The browser drops the wake lock when the page is hidden.
     if (document.visibilityState === "visible") {
       if (running) void keepAwake(true);
       void renderEases();
     }
-  });
+  }, { signal });
   void renderEases();
   scheduleEases();
-  onLogChange(() => {
+  const stopLog = onLogChange(() => {
     scheduleEases();
     void renderEases();
   });
+
+  const cleanup = () => {
+    ac.abort();
+    stopLog?.();
+    if (running) setRunning(false);
+    window.clearInterval(easesTimer);
+    window.clearInterval(ticker);
+    if (frame) cancelAnimationFrame(frame);
+    void keepAwake(false);
+    mounted.delete(element);
+  };
+  mounted.set(element, cleanup);
+  return cleanup;
 }

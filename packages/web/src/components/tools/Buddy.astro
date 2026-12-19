@@ -16,7 +16,7 @@ const tt = toolT(locale);
 
 <div class="tl-stack" data-buddy>
   <!-- What a friend sees when the link carries a card. -->
-  <div class="tl-deck--solo">
+  <div class="tl-deck--solo" data-card-side="front">
     <ToolCard kicker={tt.text("hub.names.buddy")} icon="qr-code-bold" meta="24 h" tint data-buddy-view hidden>
       <h2 slot="title" data-buddy-from></h2>
       <p class="tl-note" data-buddy-made></p>
@@ -41,7 +41,7 @@ const tt = toolT(locale);
 
   <!-- Making a card. -->
   <div class="tl-deck">
-    <ToolCard as="form" kicker={tt.text("hub.names.buddy")} title={tt.text("buddy.pick")} icon="qr-code-bold" meta="24 h" data-buddy-form hidden>
+    <ToolCard as="form" kicker={tt.text("hub.names.buddy")} title={tt.text("buddy.pick")} icon="qr-code-bold" meta="24 h" data-buddy-form data-card-side="front" hidden>
       <div class="tl-tile">
         <div class="tl-row tl-row--between">
           <span class="tl-note" id="buddy-pick-hint">{tt.text("buddy.pickHint", { max: BUDDY_MAX_ENTRIES })}</span>
@@ -76,7 +76,7 @@ const tt = toolT(locale);
       </button>
     </ToolCard>
 
-    <ToolCard kicker={tt.text("hub.names.buddy")} title={tt.text("buddy.linkLabel")} icon="share-network-bold" meta="24 h" data-buddy-result hidden>
+    <ToolCard kicker={tt.text("hub.names.buddy")} title={tt.text("buddy.linkLabel")} icon="share-network-bold" meta="24 h" data-buddy-result data-card-side="back" hidden>
       <p class="tl-warn" data-buddy-stale hidden>{tt.text("buddy.staleNotice")}</p>
       <div class="tl-buddy-qr" data-buddy-qr role="img" aria-label={tt.text("buddy.qrAlt")} hidden></div>
       <label class="tl-field">

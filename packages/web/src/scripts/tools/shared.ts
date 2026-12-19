@@ -180,8 +180,34 @@ export function reducedMotion(): boolean {
 
 let tabGroupCounter = 0;
 
-/** Roving selection for a `.tl-seg` tab row; panels are `[data-panel=<value>]`. */
-export function initTabs(root: ParentNode, onChange?: (value: string, isInitial: boolean) => void): void {
+/** Listener helper for `<ui-tabs>` (with fallback for plain `.tl-seg` tabs). */
+export function initTabs(
+  root: ParentNode,
+  onChange?: (value: string, isInitial: boolean) => void,
+  signal?: AbortSignal,
+): void {
+  const uiTabs =
+    root instanceof Element && root.matches("ui-tabs")
+      ? [root as HTMLElement & { value?: string | null }]
+      : [...root.querySelectorAll<HTMLElement & { value?: string | null }>("ui-tabs[data-tabs-scope]")];
+
+  if (uiTabs.length > 0) {
+    for (const tabs of uiTabs) {
+      const initial = tabs.getAttribute("default-value") ?? tabs.value ?? "";
+      if (initial) onChange?.(initial, true);
+      tabs.addEventListener(
+        "valuechange",
+        (event) => {
+          if (!(event instanceof CustomEvent)) return;
+          const next = String((event.detail as { value?: string | null })?.value ?? "");
+          if (next) onChange?.(next, false);
+        },
+        { signal },
+      );
+    }
+    return;
+  }
+
   root.querySelectorAll<HTMLElement>("[data-tabs]").forEach((tabs) => {
     const buttons = [...tabs.querySelectorAll<HTMLButtonElement>("button[data-tab]")];
     const scope = tabs.closest("[data-tabs-scope]") ?? document;
@@ -217,7 +243,7 @@ export function initTabs(root: ParentNode, onChange?: (value: string, isInitial:
     tabs.addEventListener("click", (event) => {
       const button = (event.target as Element).closest<HTMLButtonElement>("button[data-tab]");
       if (button?.dataset.tab) select(button.dataset.tab);
-    });
+    }, { signal });
     tabs.addEventListener("keydown", (event) => {
       let nextIndex = -1;
       const index = buttons.findIndex((button) => button.getAttribute("aria-selected") === "true");
@@ -231,7 +257,7 @@ export function initTabs(root: ParentNode, onChange?: (value: string, isInitial:
         event.preventDefault();
         select(next.dataset.tab, true);
       }
-    });
+    }, { signal });
     const initial = buttons.find((button) => button.getAttribute("aria-selected") === "true") ?? buttons[0];
     if (initial?.dataset.tab) select(initial.dataset.tab, false, true);
   });

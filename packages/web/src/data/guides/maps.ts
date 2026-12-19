@@ -12,6 +12,7 @@ import type { Locale } from "../../i18n/locales";
 import { localePath } from "../../i18n/locales";
 import { getColumnBySlug } from "../config";
 import { toolBySlug } from "../tools";
+import { GUIDE_PATH as CHEMSEX_PATH } from "./chemsex";
 import chromeDe from "../../../../shared/i18n/guides/maps/de.json";
 import chromeEn from "../../../../shared/i18n/guides/maps/en.json";
 import chromeFr from "../../../../shared/i18n/guides/maps/fr.json";
@@ -337,7 +338,34 @@ export function substanceCard(locale: Locale, slug: string | null | undefined): 
 
 /* ---------- The Guides section ---------- */
 
-export type GuideEntry = { id: "maps"; path: string; icon: string; hue: string };
+export type GuideEntry = {
+  id: "maps" | "chemsex";
+  path: string;
+  icon: string;
+  hue: string;
+  fan: Array<{ hue: string; icon: string }>;
+};
 
-/** Guides the site lists. The chemsex presentation is unlisted on purpose. */
-export const listedGuides: GuideEntry[] = [{ id: "maps", path: MAPS_PATH, icon: "ph:lifebuoy-duotone", hue: "group-psychedelic" }];
+/** Guides and interactive presentations listed on /extras, /guides and /vision. */
+export const listedGuides: GuideEntry[] = [
+  {
+    id: "maps",
+    path: MAPS_PATH,
+    icon: "ph:lifebuoy-duotone",
+    hue: "group-psychedelic",
+    fan: essentials.slice(0, 5).map(({ hue, icon }) => ({ hue, icon })),
+  },
+  {
+    id: "chemsex",
+    path: CHEMSEX_PATH,
+    icon: "ph:presentation-chart-duotone",
+    hue: "group-cannabinoid",
+    fan: [
+      { hue: "group-cannabinoid", icon: "ph:heart-duotone" },
+      { hue: "group-stimulant", icon: "ph:lightning-duotone" },
+      { hue: "group-depressant", icon: "ph:drop-duotone" },
+      { hue: "group-dissociative", icon: "ph:spiral-duotone" },
+      { hue: "group-psychedelic", icon: "ph:lifebuoy-duotone" },
+    ],
+  },
+];

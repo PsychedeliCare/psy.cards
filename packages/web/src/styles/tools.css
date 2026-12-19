@@ -1,7 +1,8 @@
 /* Tools section (/tools). Imported by the tool views only; prefix `tl-`.
    Each page sets `--hue` through a .group-* or .status-* class (global.css). */
 
-.tl-page {
+.tl-page,
+.tl-modal-shell {
   --tl-line: color-mix(in oklab, var(--color-fg) 10%, transparent);
   --tl-surface: var(--color-ink-2);
   --tl-raised: var(--color-ink-3);
@@ -17,6 +18,9 @@
       color-mix(in oklab, var(--hue, #888), white 18%)
     )
     top / 100% 5px no-repeat border-box;
+}
+
+.tl-page {
   max-width: 720px;
   margin: 0 auto;
   padding: 14px 14px 0;
@@ -32,7 +36,8 @@
   max-width: 980px;
 }
 
-.tl-page [hidden] {
+.tl-page [hidden],
+.tl-modal-shell [hidden] {
   display: none !important;
 }
 
@@ -140,29 +145,46 @@
 }
 
 .tl-pcard {
+  --frame-hue: color-mix(in oklab, var(--hue, #888), black 28%);
+  --frame-bg: linear-gradient(
+    155deg,
+    color-mix(in oklab, var(--frame-hue), black 5%) 0%,
+    var(--frame-hue) 44%,
+    color-mix(in oklab, var(--frame-hue), black 14%) 100%
+  );
   position: relative;
   display: grid;
-  gap: 12px;
+  gap: 0;
   margin: 0;
-  padding: 18px 16px 12px;
+  padding: 0 3.5px 3.5px;
   overflow: hidden;
-  border: 1px solid color-mix(in oklab, var(--color-fg) 14%, transparent);
-  border-radius: 22px;
-  background:
-    var(--tl-face-band),
-    radial-gradient(95% 42% at 100% 0%, color-mix(in oklab, var(--hue, #888) 12%, transparent), transparent 62%),
-    var(--tl-face);
+  border: 1px solid color-mix(in oklab, var(--frame-hue), white 18%);
+  border-radius: var(--psy-card-radius);
+  background: var(--frame-bg);
   box-shadow:
-    0 1px 0 color-mix(in oklab, var(--color-fg) 6%, transparent) inset,
+    0 1px 0 rgb(255 255 255 / 0.14) inset,
     0 16px 36px -22px rgb(0 0 0 / 0.72);
 }
 
+@supports (color: oklch(from red l c h)) {
+  .tl-pcard,
+  .tl-tool,
+  .tl-prompt__card {
+    --frame-hue: oklch(from var(--hue, #888) min(l, 0.56) calc(c * 1.06) h);
+  }
+}
+
+.tl-pcard:not(:has(> .tl-pcard__head)) {
+  padding: 7px 1px 1px;
+}
+
+.tl-pcard:not(:has(> .tl-pcard__head)) > .tl-pcard__sheet {
+  border: 0;
+  border-radius: calc(var(--psy-card-radius) - 1px);
+}
+
 .tl-pcard--tint {
-  border-color: color-mix(in oklab, var(--hue, #888) 38%, transparent);
-  background:
-    var(--tl-face-band),
-    radial-gradient(110% 60% at 100% 0%, color-mix(in oklab, var(--hue, #888) 20%, transparent), transparent 64%),
-    color-mix(in oklab, var(--hue, var(--color-fg)) 10%, var(--tl-face));
+  border-color: color-mix(in oklab, var(--frame-hue), white 28%);
 }
 
 .tl-pcard--wide {
@@ -170,19 +192,19 @@
 }
 
 html[data-color-scheme="light"] .tl-pcard {
-  border-color: color-mix(in oklab, var(--color-fg) 12%, transparent);
+  border-color: color-mix(in oklab, var(--frame-hue), black 12%);
   box-shadow:
-    0 1px 0 rgb(255 255 255 / 0.7) inset,
+    0 1px 0 rgb(255 255 255 / 0.35) inset,
     0 16px 32px -22px rgb(0 0 0 / 0.22);
 }
 
 .tl-pcard__head {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid color-mix(in oklab, var(--color-fg) 9%, transparent);
+  padding: 9px 14px 8px;
+  color: #fff;
 }
 
 .tl-pcard__titles {
@@ -193,20 +215,33 @@ html[data-color-scheme="light"] .tl-pcard {
 
 .tl-pcard__kicker {
   margin: 0;
-  color: var(--tl-accent);
+  color: rgb(255 255 255 / 0.84);
   font-size: 11px;
   font-weight: 850;
   letter-spacing: 0.1em;
   line-height: 1.2;
   text-transform: uppercase;
+  text-shadow: 0 1px 1px rgb(0 0 0 / 0.14);
 }
 
 .tl-pcard__head h2 {
   margin: 0;
+  color: #fff;
   font-size: 19px;
   font-weight: 850;
   letter-spacing: -0.02em;
   line-height: 1.15;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.18);
+}
+
+.tl-pcard__head .tl-mk-filter {
+  color: #fff;
+  border-color: rgb(255 255 255 / 0.3);
+  background: rgb(255 255 255 / 0.16);
+}
+
+.tl-pcard__head .tl-mk-filter::placeholder {
+  color: rgb(255 255 255 / 0.72);
 }
 
 .tl-pcard__icon {
@@ -215,15 +250,39 @@ html[data-color-scheme="light"] .tl-pcard {
   place-items: center;
   width: 34px;
   height: 34px;
-  border: 1px solid color-mix(in oklab, var(--hue, var(--color-fg)) 32%, transparent);
+  border: 1px solid rgb(255 255 255 / 0.28);
   border-radius: 10px;
-  background: color-mix(in oklab, var(--hue, var(--color-fg)) 18%, var(--tl-face));
-  color: var(--tl-accent);
+  background: rgb(255 255 255 / 0.16);
+  color: #fff;
 }
 
 .tl-pcard__icon svg {
   width: 18px;
   height: 18px;
+}
+
+.tl-pcard__sheet {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px 15px 12px;
+  border: 1px solid rgb(0 0 0 / 0.24);
+  border-radius: calc(var(--psy-card-radius) - 3.5px);
+  background:
+    radial-gradient(95% 42% at 100% 0%, color-mix(in oklab, var(--hue, #888) 10%, transparent), transparent 62%),
+    var(--tl-face, var(--color-ink-2));
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.06) inset;
+}
+
+.tl-pcard--tint .tl-pcard__sheet {
+  background:
+    radial-gradient(110% 60% at 100% 0%, color-mix(in oklab, var(--hue, #888) 18%, transparent), transparent 64%),
+    color-mix(in oklab, var(--hue, var(--color-fg)) 9%, var(--tl-face, var(--color-ink-2)));
+}
+
+html[data-color-scheme="light"] .tl-pcard__sheet {
+  border-color: rgb(0 0 0 / 0.09);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.8) inset;
 }
 
 .tl-pcard__body {
@@ -274,14 +333,14 @@ html[data-color-scheme="light"] .tl-pcard {
   gap: 8px;
   min-width: 0;
   padding: 12px 13px;
-  border: 1px solid var(--tl-tile-edge);
+  border: 1px solid var(--tl-tile-edge, color-mix(in oklab, var(--color-fg) 10%, transparent));
   border-radius: 14px;
-  background: var(--tl-tile);
+  background: var(--tl-tile, color-mix(in oklab, var(--color-fg) 5.5%, var(--color-ink-2)));
 }
 
 .tl-tile--tint {
   border-color: color-mix(in oklab, var(--hue, var(--color-fg)) 36%, transparent);
-  background: color-mix(in oklab, var(--hue, var(--color-fg)) 13%, var(--tl-face));
+  background: color-mix(in oklab, var(--hue, var(--color-fg)) 13%, var(--tl-face, var(--color-ink-2)));
 }
 
 .tl-tile p {
@@ -435,6 +494,7 @@ html[data-color-scheme="light"] .tl-pcard {
 .tl-grid2 {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  align-items: end;
   gap: 10px;
 }
 
@@ -531,19 +591,24 @@ html[data-color-scheme="light"] .tl-pcard {
 
 .tl-input {
   width: 100%;
+  height: 44px;
   min-height: 44px;
-  padding: 9px 12px;
+  box-sizing: border-box;
+  padding: 0 12px;
   border: 1px solid color-mix(in oklab, var(--color-fg) 18%, transparent);
   border-radius: 12px;
   background: var(--color-ink);
   color: var(--color-fg);
   font: inherit;
-  font-size: 16px;
+  font-size: 15px;
+  line-height: 1.2;
   font-variant-numeric: tabular-nums;
 }
 
 textarea.tl-input {
+  height: auto;
   min-height: 84px;
+  padding: 9px 12px;
   resize: vertical;
   line-height: 1.4;
 }
@@ -793,7 +858,7 @@ html[data-color-scheme="light"] .tl-dialog::backdrop {
 
 .tl-hub {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr));
   gap: 12px;
   margin: 0;
   padding: 0;
@@ -801,30 +866,28 @@ html[data-color-scheme="light"] .tl-dialog::backdrop {
 }
 
 .tl-tool {
+  --frame-hue: color-mix(in oklab, var(--hue, #888), black 28%);
+  --frame-bg: linear-gradient(
+    155deg,
+    color-mix(in oklab, var(--frame-hue), black 5%) 0%,
+    var(--frame-hue) 44%,
+    color-mix(in oklab, var(--frame-hue), black 14%) 100%
+  );
   position: relative;
-  display: grid;
-  grid-template-rows: auto auto 1fr auto;
-  gap: 8px;
-  height: 100%;
-  min-height: 196px;
-  padding: 18px 16px 12px;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  aspect-ratio: var(--psy-card-aspect);
+  box-sizing: border-box;
+  padding: 7px 1px 1px;
   overflow: hidden;
-  border: 1px solid color-mix(in oklab, var(--hue) 30%, transparent);
-  border-radius: 22px;
-  background:
-    linear-gradient(
-        90deg,
-        color-mix(in oklab, var(--hue, #888), black 10%),
-        var(--hue, #888) 40%,
-        color-mix(in oklab, var(--hue, #888), white 18%)
-      )
-      top / 100% 4px no-repeat border-box,
-    radial-gradient(110% 90% at var(--tl-sx, 100%) var(--tl-sy, 0%), color-mix(in oklab, var(--hue) 26%, transparent), transparent 62%),
-    var(--color-ink-2);
+  border: 1px solid color-mix(in oklab, var(--frame-hue), white 18%);
+  border-radius: var(--psy-card-radius);
+  background: var(--frame-bg);
   color: var(--color-fg);
   text-decoration: none;
   box-shadow:
-    0 2px 0 color-mix(in oklab, var(--hue) 22%, var(--color-ink)),
+    0 1px 0 rgb(255 255 255 / 0.14) inset,
     0 12px 24px -18px rgb(0 0 0 / 0.65);
   transform: perspective(900px) rotateX(var(--tl-rx, 0deg)) rotateY(var(--tl-ry, 0deg)) translateZ(0);
   transition:
@@ -835,10 +898,34 @@ html[data-color-scheme="light"] .tl-dialog::backdrop {
   animation-delay: calc(var(--tl-index, 0) * 45ms);
 }
 
+.tl-tool__sheet {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-height: 0;
+  box-sizing: border-box;
+  padding: 14px 14px 11px;
+  overflow: hidden;
+  border: 0;
+  border-radius: calc(var(--psy-card-radius) - 1px);
+  background:
+    radial-gradient(110% 90% at var(--tl-sx, 100%) var(--tl-sy, 0%), color-mix(in oklab, var(--hue) 22%, transparent), transparent 62%),
+    var(--color-ink-2);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.06) inset;
+}
+
 html[data-color-scheme="light"] .tl-tool {
+  border-color: color-mix(in oklab, var(--frame-hue), black 12%);
   box-shadow:
-    0 2px 0 color-mix(in oklab, var(--hue) 18%, var(--color-ink)),
+    0 1px 0 rgb(255 255 255 / 0.35) inset,
     0 12px 24px -18px rgb(0 0 0 / 0.18);
+}
+
+html[data-color-scheme="light"] .tl-tool__sheet {
+  border-color: rgb(0 0 0 / 0.09);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.8) inset;
 }
 
 .tl-tool[data-tilting] {
@@ -1419,7 +1506,8 @@ html[data-color-scheme="light"] .tl-orgs img[data-tone="light"] {
 /* --- Calm -------------------------------------------------------------- */
 
 /* Low contrast on purpose: nothing on this page should ask for attention. */
-.tl-page[data-tool="calm"] {
+.tl-page[data-tool="calm"],
+.tl-modal-shell[data-tool="calm"] {
   --tl-surface: color-mix(in oklab, var(--color-ink-2) 70%, var(--color-ink));
 }
 
@@ -1738,6 +1826,114 @@ html[data-color-scheme="light"] .tl-orgs img[data-tone="light"] {
   }
 }
 
+/* --- Single-card flattening inside the A6 mini-app modal (no nested cards) --- */
+
+.tl-modal-shell .tl-deck,
+.tl-modal-shell .tl-deck--solo {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: none;
+  gap: 12px;
+}
+
+.tl-modal-shell .tl-pcard {
+  gap: 8px;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.tl-modal-shell .tl-pcard__sheet {
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.tl-modal-shell .tl-pcard__head {
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  padding: 0;
+  color: var(--color-fg);
+}
+
+.tl-modal-shell .tl-pcard__kicker,
+.tl-modal-shell .tl-pcard__icon,
+.tl-modal-shell .tl-pcard__foot {
+  display: none;
+}
+
+.tl-modal-shell .tl-pcard__head h2 {
+  color: var(--color-fg-mute);
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: 0.08em;
+  line-height: 1.25;
+  text-transform: uppercase;
+  text-shadow: none;
+}
+
+.tl-modal-shell .tl-pcard__head .tl-mk-filter {
+  color: var(--color-fg);
+  border-color: var(--tl-line);
+  background: var(--tl-raised);
+}
+
+.tl-modal-shell .tl-pcard__head .tl-mk-filter::placeholder {
+  color: var(--color-fg-mute);
+}
+
+.tl-modal-shell .tl-prompt__card {
+  width: 100%;
+  aspect-ratio: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.tl-modal-shell .tl-prompt__sheet {
+  padding: 12px 0 4px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.tl-modal-shell .tl-prompt__foot {
+  display: none;
+}
+
+.tl-modal-shell .tl-sources {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.tl-modal-shell .tl-sources h2 {
+  display: none;
+}
+
+.tl-modal-shell .tl-modal-detail-body .tl-pcard__head {
+  display: none;
+}
+
+/* Keep Calm's pacer compact inside the A6 card */
+.tl-modal-shell .tl-calm__stage {
+  width: min(52vw, 190px);
+}
+
+/* Keep Tolerance chart and fields compact inside the A6 card */
+.tl-modal-shell .tl-grid2 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+}
+
 .tl-sources__note {
   color: var(--color-fg-mute);
 }
@@ -1902,33 +2098,59 @@ html[data-color-scheme="light"] .tl-orgs img[data-tone="light"] {
 }
 
 .tl-prompt__card {
+  --frame-hue: color-mix(in oklab, var(--hue, #888), black 28%);
+  --frame-bg: linear-gradient(
+    155deg,
+    color-mix(in oklab, var(--frame-hue), black 5%) 0%,
+    var(--frame-hue) 44%,
+    color-mix(in oklab, var(--frame-hue), black 14%) 100%
+  );
   position: relative;
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  gap: 14px;
-  min-height: min(56vh, 360px);
-  padding: 20px 20px 14px;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, var(--psy-card-w));
+  aspect-ratio: var(--psy-card-aspect);
+  margin-inline: auto;
+  box-sizing: border-box;
+  padding: 7px 1px 1px;
   overflow: hidden;
-  border: 1px solid color-mix(in oklab, var(--hue) 46%, transparent);
-  border-radius: 24px;
-  background:
-    var(--tl-face-band),
-    radial-gradient(120% 90% at 100% 0%, color-mix(in oklab, var(--hue) 26%, transparent), transparent 62%),
-    var(--tl-face);
+  border: 1px solid color-mix(in oklab, var(--frame-hue), white 18%);
+  border-radius: var(--psy-card-radius);
+  background: var(--frame-bg);
   box-shadow:
-    0 2px 0 color-mix(in oklab, var(--hue) 30%, var(--color-ink)),
-    0 5px 0 -1px color-mix(in oklab, var(--hue) 18%, var(--color-ink)),
+    0 1px 0 rgb(255 255 255 / 0.14) inset,
     0 24px 50px -30px rgb(0 0 0 / 0.9);
   touch-action: pan-y;
   cursor: grab;
   user-select: none;
 }
 
+.tl-prompt__sheet {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 14px;
+  flex: 1 1 auto;
+  min-height: 0;
+  box-sizing: border-box;
+  padding: 18px 18px 14px;
+  border: 0;
+  border-radius: calc(var(--psy-card-radius) - 1px);
+  background:
+    radial-gradient(120% 90% at 100% 0%, color-mix(in oklab, var(--hue) 22%, transparent), transparent 62%),
+    var(--tl-face, var(--color-ink-2));
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.06) inset;
+}
+
 html[data-color-scheme="light"] .tl-prompt__card {
+  border-color: color-mix(in oklab, var(--frame-hue), black 12%);
   box-shadow:
-    0 2px 0 color-mix(in oklab, var(--hue) 22%, var(--color-ink)),
-    0 5px 0 -1px color-mix(in oklab, var(--hue) 12%, var(--color-ink)),
+    0 1px 0 rgb(255 255 255 / 0.35) inset,
     0 18px 34px -24px rgb(0 0 0 / 0.24);
+}
+
+html[data-color-scheme="light"] .tl-prompt__sheet {
+  border-color: rgb(0 0 0 / 0.09);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.8) inset;
 }
 
 .tl-prompt__foot {

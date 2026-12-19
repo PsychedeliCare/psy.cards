@@ -23,9 +23,10 @@ import { isUnreviewed } from "../../../../packages/shared/lib/extension-types";
 interface Props {
   substanceKey: string;
   locale?: Locale;
+  preview?: boolean;
 }
 
-const { substanceKey, locale = "en" } = Astro.props;
+const { substanceKey, locale = "en", preview = false } = Astro.props;
 const ui = getUiMessages(locale);
 const uid = `psy-${substanceKey.replace(/[^a-z0-9]+/gi, "")}-${buildUid()}`;
 
@@ -58,30 +59,42 @@ const aliases = getAliases(substanceKey, locale);
   data-substance-slug={column?.slug ?? substanceKey.replace(/\//g, "-")}
   data-unreviewed={unreviewed ? "true" : undefined}
 >
-  <div class="psy-deck" data-psy-deck>
-    <input type="radio" class="psy-deck__radio" name={`${uid}-side`} id={`${uid}-side-front`} value="front" checked aria-label={t(locale, ui, "card.faceDose")} />
-    <input type="radio" class="psy-deck__radio" name={`${uid}-side`} id={`${uid}-side-back`} value="back" aria-label={t(locale, ui, "card.faceSafety")} />
-    <div class="psy-deck__tabs" aria-hidden="true">
-      <label for={`${uid}-side-front`} data-side="front">
-        <Icon name="ph:scales-fill" />
-        {t(locale, ui, "card.faceDose")}
-      </label>
-      <label for={`${uid}-side-back`} data-side="back">
-        <Icon name="ph:shield-warning-fill" />
-        {t(locale, ui, "card.faceSafety")}
-      </label>
-    </div>
+  <div
+    class:list={["psy-deck", preview && "psy-deck--preview"]}
+    data-psy-deck={preview ? undefined : ""}
+    data-psy-preview={preview ? "true" : undefined}
+  >
+    {!preview && (
+      <>
+        <input type="radio" class="psy-deck__radio" name={`${uid}-side`} id={`${uid}-side-front`} value="front" checked aria-label={t(locale, ui, "card.faceDose")} />
+        <input type="radio" class="psy-deck__radio" name={`${uid}-side`} id={`${uid}-side-back`} value="back" aria-label={t(locale, ui, "card.faceSafety")} />
+        <div class="psy-deck__tabs" aria-hidden="true">
+          <label for={`${uid}-side-front`} data-side="front">
+            <Icon name="ph:scales-fill" />
+            {t(locale, ui, "card.faceDose")}
+          </label>
+          <label for={`${uid}-side-back`} data-side="back">
+            <Icon name="ph:shield-warning-fill" />
+            {t(locale, ui, "card.faceSafety")}
+          </label>
+        </div>
+      </>
+    )}
     <div
-      class={`psy-card${column ? ` group-${column.group}` : ""}`}
-      data-psy-card
+      class={`psy-card${preview ? " psy-card--preview" : ""}${column ? ` group-${column.group}` : ""}`}
+      data-psy-card={preview ? undefined : ""}
       data-unreviewed={unreviewed ? "true" : undefined}
     >
       <div class="psy-card__inner">
-        <span class="psy-card__slice psy-card__slice--1" aria-hidden="true"></span>
-        <span class="psy-card__slice psy-card__slice--2" aria-hidden="true"></span>
-        <span class="psy-card__slice psy-card__slice--3" aria-hidden="true"></span>
-        <span class="psy-card__edge psy-card__edge--left" aria-hidden="true"></span>
-        <span class="psy-card__edge psy-card__edge--right" aria-hidden="true"></span>
+        {!preview && (
+          <>
+            <span class="psy-card__slice psy-card__slice--1" aria-hidden="true"></span>
+            <span class="psy-card__slice psy-card__slice--2" aria-hidden="true"></span>
+            <span class="psy-card__slice psy-card__slice--3" aria-hidden="true"></span>
+            <span class="psy-card__edge psy-card__edge--left" aria-hidden="true"></span>
+            <span class="psy-card__edge psy-card__edge--right" aria-hidden="true"></span>
+          </>
+        )}
         <CardFront
           data={cardData}
           locale={locale}
@@ -93,27 +106,31 @@ const aliases = getAliases(substanceKey, locale);
           moleculeSlug={hasStructure ? slug : undefined}
           pwEffectCount={pwEffects.length}
         />
-        <CardBack
-          data={cardData}
-          locale={locale}
-          uid={uid}
-          displayName={displayName}
-          moleculeSlug={hasStructure ? slug : undefined}
-        />
+        {!preview && (
+          <CardBack
+            data={cardData}
+            locale={locale}
+            uid={uid}
+            displayName={displayName}
+            moleculeSlug={hasStructure ? slug : undefined}
+          />
+        )}
       </div>
     </div>
-    <CardPopovers
-      data={cardData}
-      locale={locale}
-      uid={uid}
-      displayName={displayName}
-      groupLabel={groupLabel}
-      aliases={aliases}
-      summary={summary}
-      showClassFallback={showClassFallback}
-      links={links}
-      pwEffects={pwEffects}
-      hasStructure={hasStructure}
-    />
+    {!preview && (
+      <CardPopovers
+        data={cardData}
+        locale={locale}
+        uid={uid}
+        displayName={displayName}
+        groupLabel={groupLabel}
+        aliases={aliases}
+        summary={summary}
+        showClassFallback={showClassFallback}
+        links={links}
+        pwEffects={pwEffects}
+        hasStructure={hasStructure}
+      />
+    )}
   </div>
 </article>

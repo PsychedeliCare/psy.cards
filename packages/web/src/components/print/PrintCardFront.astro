@@ -88,33 +88,32 @@ const timingSummary = timingParts
   data-substance-key={substanceKey}
   data-unreviewed={unreviewed ? "true" : undefined}
 >
-  <div class="print-face-accent" aria-hidden="true"></div>
-  <PrintMolecule substanceKey={substanceKey} />
+  <header class="print-header">
+    <PrintMolecule substanceKey={substanceKey} />
+    <h1
+      class:list={[
+        "print-title",
+        { "print-title--long": data.displayName.length > 11 },
+      ]}
+    >
+      {data.displayName}
+    </h1>
+  </header>
 
   <div class="print-face-body">
-    <header class="print-header">
-      {unreviewed && (
-        <p class="print-draft-strip">{t(locale, ui, "review.printStamp")}</p>
-      )}
-      <h1
-        class:list={[
-          "print-title",
-          { "print-title--long": data.displayName.length > 11 },
-        ]}
-      >
-        {data.displayName}
-      </h1>
-      {(data.groupLabel || data.aliases.length > 0) && (
-        <p class="print-meta">
-          {data.groupLabel && (
-            <span class="print-group-pill">{data.groupLabel}</span>
-          )}
-          {data.aliases.length > 0 && (
-            <span class="print-aliases">{data.aliases.join(" · ")}</span>
-          )}
-        </p>
-      )}
-    </header>
+    {unreviewed && (
+      <p class="print-draft-strip">{t(locale, ui, "review.printStamp")}</p>
+    )}
+    {(data.groupLabel || data.aliases.length > 0) && (
+      <p class="print-meta">
+        {data.groupLabel && (
+          <span class="print-group-pill">{data.groupLabel}</span>
+        )}
+        {data.aliases.length > 0 && (
+          <span class="print-aliases">{data.aliases.join(" · ")}</span>
+        )}
+      </p>
+    )}
 
     <section class="print-block print-block--dose">
       <div class="print-block__head">

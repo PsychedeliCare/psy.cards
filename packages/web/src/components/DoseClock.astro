@@ -19,42 +19,44 @@ const ui = getUiMessages(locale);
 
 <div class="dc" data-dose-clock hidden>
   <div class="dc-nudges" data-dose-clock-nudges></div>
-  <button
-    type="button"
-    class="dc-pill"
-    popovertarget="dose-clock-panel"
-    aria-haspopup="dialog"
-    data-dose-clock-pill
-    hidden
-  >
-    <Icon name="ph:hourglass-medium-fill" aria-hidden="true" />
-    <span class="sr-only">{t(locale, ui, "clock.title")}: </span>
-    <span class="dc-pill__text" data-dose-clock-summary></span>
-  </button>
-  <div class="dc-panel" id="dose-clock-panel" popover role="dialog" aria-labelledby="dose-clock-title" data-dose-clock-panel>
-    <div class="dc-panel__head">
-      <h2 id="dose-clock-title">{t(locale, ui, "clock.title")}</h2>
+  <ui-popover side="top" align="end" side-offset="8" data-dose-clock-popover>
+    <ui-popover-trigger>
       <button
         type="button"
-        class="dc-panel__close"
-        popovertarget="dose-clock-panel"
-        popovertargetaction="hide"
-        aria-label={t(locale, ui, "clock.close")}
+        class="dc-pill"
+        data-dose-clock-pill
+        hidden
       >
-        <Icon name="ph:x-bold" aria-hidden="true" />
+        <Icon name="ph:hourglass-medium-fill" aria-hidden="true" />
+        <span class="sr-only">{t(locale, ui, "clock.title")}: </span>
+        <span class="dc-pill__text" data-dose-clock-summary></span>
       </button>
-    </div>
-    <ul class="dc-list" data-dose-clock-list></ul>
-    <nav class="dc-panel__links" aria-label={t(locale, ui, "clock.title")}>
-      <a href={localePath(locale, "/tools/logbook")}>
-        <Icon name="ph:notebook-fill" aria-hidden="true" />{t(locale, ui, "clock.logbook")}
-      </a>
-      <a href={localePath(locale, "/tools/calm")}>
-        <Icon name="ph:wind-bold" aria-hidden="true" />{t(locale, ui, "clock.calm")}
-      </a>
-      <a class="is-sos" href={localePath(locale, "/tools/sos")}>
-        <Icon name="ph:siren-fill" aria-hidden="true" />{t(locale, ui, "clock.emergency")}
-      </a>
-    </nav>
-  </div>
+    </ui-popover-trigger>
+    <ui-popover-content class="dc-panel" id="dose-clock-panel" data-dose-clock-panel hidden>
+      <div class="dc-panel__head">
+        <ui-popover-title id="dose-clock-title">{t(locale, ui, "clock.title")}</ui-popover-title>
+        <ui-popover-close>
+          <button
+            type="button"
+            class="dc-panel__close"
+            aria-label={t(locale, ui, "clock.close")}
+          >
+            <Icon name="ph:x-bold" aria-hidden="true" />
+          </button>
+        </ui-popover-close>
+      </div>
+      <ul class="dc-list" data-dose-clock-list></ul>
+      <nav class="dc-panel__links" aria-label={t(locale, ui, "clock.title")}>
+        <a href={localePath(locale, "/tools/logbook")}>
+          <Icon name="ph:notebook-fill" aria-hidden="true" />{t(locale, ui, "clock.logbook")}
+        </a>
+        <a href={localePath(locale, "/tools/calm")}>
+          <Icon name="ph:wind-bold" aria-hidden="true" />{t(locale, ui, "clock.calm")}
+        </a>
+        <a class="is-sos" href={localePath(locale, "/tools/sos")}>
+          <Icon name="ph:siren-fill" aria-hidden="true" />{t(locale, ui, "clock.emergency")}
+        </a>
+      </nav>
+    </ui-popover-content>
+  </ui-popover>
 </div>

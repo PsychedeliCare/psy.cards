@@ -14,6 +14,7 @@ const PASSTHROUGH_SEGMENTS = new Set([
 	"card",
 	"combo-data",
 	"data",
+	"extras",
 	"fontshare",
 	"favicon.png",
 	"robots.txt",
@@ -27,6 +28,7 @@ const RESERVED_TOP_SEGMENTS = new Set([
 	"burning-mountain",
 	"cache",
 	"combos",
+	"extras",
 	"guides",
 	"improvements",
 	"logo",
@@ -34,7 +36,9 @@ const RESERVED_TOP_SEGMENTS = new Set([
 	"print",
 	"print-cards",
 	"sources",
+	"substances",
 	"tools",
+	"vision",
 	"wheel",
 ]);
 const DETAIL_SEGMENTS = new Set([
@@ -332,6 +336,10 @@ export default {
 
 		if (RESET_PATH.test(url.pathname)) return noStore(RESET_PAGE, "text/html");
 		if (HASHED_ASSET_PATH.test(url.pathname)) return hashedAsset(request, env, url.pathname);
+		if (/^\/about\/?$/.test(url.pathname)) {
+			url.pathname = "/vision/";
+			return redirectTo(url, 308);
+		}
 
 		if (BURNING_MOUNTAIN_HOSTS.has(url.hostname)) {
 			url.protocol = "https:";

@@ -70,30 +70,32 @@ const {
           )
         }
         <div class="hc__face hc__face--front">
-          <slot />
+          {real ? <slot /> : <div class="hc__sheet"><slot /></div>}
           {!real && !matte && <span class="hc__foil" aria-hidden="true" />}
           {!real && <span class="hc__glare" aria-hidden="true" />}
         </div>
         {
           flip && (
             <div class="hc__face hc__face--back" aria-hidden="true">
-              {Astro.slots.has("back") ? (
-                <slot name="back" />
-              ) : (
-                <div class="hc-back">
-                  {molecule && (
-                    <span
-                      class="hc-back__molecule"
-                      style={`--mask: url(/assets/molecules/${molecule}.png)`}
-                    />
-                  )}
-                  <span class="hc-back__brand">
-                    <img src="/favicon.png" alt="" width="28" height="28" />
-                    <Brand />
-                  </span>
-                  {backLabel && <span class="hc-back__label">{backLabel}</span>}
-                </div>
-              )}
+              <div class="hc__sheet">
+                {Astro.slots.has("back") ? (
+                  <slot name="back" />
+                ) : (
+                  <div class="hc-back">
+                    {molecule && (
+                      <span
+                        class="hc-back__molecule"
+                        style={`--mask: url(/assets/molecules/${molecule}.png)`}
+                      />
+                    )}
+                    <span class="hc-back__brand">
+                      <img src="/favicon.png" alt="" width="28" height="28" />
+                      <Brand />
+                    </span>
+                    {backLabel && <span class="hc-back__label">{backLabel}</span>}
+                  </div>
+                )}
+              </div>
               <span class="hc__foil" aria-hidden="true" />
               <span class="hc__glare" aria-hidden="true" />
             </div>

@@ -28,24 +28,45 @@
 /* ---------- Single card face ---------- */
 
 .print-face {
+  --frame-hue: color-mix(in oklab, var(--hue, #888), black 28%);
+  --frame-bg: linear-gradient(
+    155deg,
+    color-mix(in oklab, var(--frame-hue), black 5%) 0%,
+    var(--frame-hue) 44%,
+    color-mix(in oklab, var(--frame-hue), black 14%) 100%
+  );
   position: relative;
   box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
   width: var(--print-w);
   height: var(--print-h);
+  padding: 0 1.4mm 1.4mm;
   overflow: hidden;
-  background: var(--print-paper);
-  border: 0.2mm solid var(--print-paper-edge);
+  background: var(--frame-bg);
+  border: 0.25mm solid color-mix(in oklab, var(--frame-hue), black 16%);
   box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.28);
   isolation: isolate;
 }
 
-.print-face-accent {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2.6mm;
-  background: var(--hue, #888);
+@supports (color: oklch(from red l c h)) {
+  .print-face {
+    --frame-hue: oklch(from var(--hue, #888) min(l, 0.56) calc(c * 1.06) h);
+  }
+
+  .print-face--back {
+    --frame-hue: oklch(from var(--hue, #888) min(l, 0.38) calc(c * 0.78) h);
+  }
+}
+
+.print-face--back {
+  --frame-hue: color-mix(in oklab, var(--hue, #888) 42%, #18181d);
+}
+
+@media screen {
+  .print-face {
+    border-radius: 4.4mm;
+  }
 }
 
 .print-face-body {
@@ -53,51 +74,64 @@
   z-index: 1;
   box-sizing: border-box;
   display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
   flex-direction: column;
-  height: 100%;
-  padding: calc(var(--print-pad) + 1.4mm) var(--print-pad) var(--print-pad);
-  gap: 2.2mm;
+  padding: 3.4mm 4mm 3.6mm;
+  gap: 2mm;
+  overflow: hidden;
+  background: var(--print-paper);
+  border: 0.15mm solid rgba(0, 0, 0, 0.16);
+  border-radius: 3mm;
 }
 
-/* ---------- Header ---------- */
+/* ---------- Header (in the coloured outer frame) ---------- */
 
 .print-header {
+  position: relative;
+  flex: none;
   display: flex;
   flex-direction: column;
-  gap: 1.1mm;
-  padding-right: 26mm;
+  justify-content: center;
+  min-height: 11.5mm;
+  padding: 2mm 22mm 2mm 3mm;
+  overflow: hidden;
+  color: #fff;
 }
 
 .print-header--back {
-  padding-right: 0;
+  min-height: 11.5mm;
+  padding: 2mm 3mm;
   gap: 0.4mm;
 }
 
 .print-kicker {
   margin: 0;
-  font-size: 6.2pt;
+  font-size: 6pt;
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--print-mute);
+  color: rgba(255, 255, 255, 0.85);
 }
 
 .print-title {
+  position: relative;
+  z-index: 1;
   margin: 0;
-  font-size: 17.5pt;
+  font-size: 16.5pt;
   font-weight: 850;
   letter-spacing: -0.035em;
   line-height: 1;
-  color: var(--print-ink);
+  color: #fff;
 }
 
 .print-title--long {
-  font-size: 14pt;
+  font-size: 13.5pt;
   letter-spacing: -0.025em;
 }
 
 .print-title--back {
-  font-size: 13pt;
+  font-size: 12.5pt;
   letter-spacing: -0.025em;
 }
 
@@ -128,18 +162,47 @@
   color: var(--print-mute);
 }
 
-/* ---------- Molecule watermark (front top-right only) ---------- */
+/* ---------- Molecule artwork (white inside the coloured header) ---------- */
 
-.print-molecule {
-  --molecule-frame-size: 27mm;
+.print-header .print-molecule,
+html[data-color-scheme="light"] .print-header .print-molecule {
+  --molecule-frame-size: 18mm;
   position: absolute;
-  top: 3.2mm;
-  right: 2.5mm;
+  top: 50%;
+  right: 2.2mm;
   z-index: 0;
   width: var(--molecule-frame-size);
   height: var(--molecule-frame-size);
-  opacity: 0.15;
+  transform: translateY(-50%);
+  opacity: 0.92;
   pointer-events: none;
+}
+
+.print-header .print-molecule .molecule-frame {
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgb(255 255 255 / 0.22) 0%,
+    rgb(255 255 255 / 0.06) 46%,
+    transparent 74%
+  );
+}
+
+@media screen {
+  .print-header .print-molecule .molecule-svg {
+    filter:
+      drop-shadow(0 0 1.8px rgb(255 255 255 / 0.65))
+      drop-shadow(0 0 5px rgb(255 255 255 / 0.35));
+  }
+}
+
+.print-header .print-molecule .molecule-svg line {
+  stroke: #fff;
+  stroke-width: 1.45px;
+  vector-effect: non-scaling-stroke;
+}
+
+.print-header .print-molecule .molecule-svg :is(text, tspan, polygon) {
+  fill: #fff;
 }
 
 .print-molecule .molecule-frame,
@@ -915,6 +978,7 @@
   .print-output .print-face {
     box-shadow: none;
     border: none;
+    border-radius: 0;
     page-break-after: always;
     break-after: page;
   }
@@ -984,12 +1048,18 @@
 /* ---------- Unreviewed print draft treatment ---------- */
 
 .print-face[data-unreviewed="true"] {
+  --frame-hue: color-mix(in oklab, var(--hue, #888) 28%, #4d4e55);
   border: 0.45mm dashed #92400e;
 }
 
-.print-face[data-unreviewed="true"] .print-face-accent {
-  filter: saturate(0.3);
-  opacity: 0.72;
+@supports (color: oklch(from red l c h)) {
+  .print-face[data-unreviewed="true"] {
+    --frame-hue: oklch(from var(--hue, #888) min(l, 0.46) calc(c * 0.34) h);
+  }
+
+  .print-face--back[data-unreviewed="true"] {
+    --frame-hue: oklch(from var(--hue, #888) min(l, 0.32) calc(c * 0.28) h);
+  }
 }
 
 .print-face[data-unreviewed="true"] .print-group-pill {

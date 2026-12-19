@@ -40,17 +40,30 @@ const Body = components[tool.id];
 const name = tt.text(`hub.names.${tool.id}`);
 const sources = toolSources(tool.id);
 const deckLayout = tool.id !== "powder" && tool.id !== "prompts";
+const sideLabels: Record<ToolId, { front: string; back?: string }> = {
+  sos: { front: tt.text("hub.names.sos"), back: tt.text("sos.recoveryTitle") },
+  logbook: { front: tt.text("logbook.entries"), back: tt.text("logbook.notesTitle") },
+  calm: { front: tt.text("calm.tabSelf"), back: tt.text("calm.tabSitter") },
+  buddy: { front: tt.text("buddy.pick"), back: tt.text("buddy.linkLabel") },
+  tolerance: { front: tt.text("hub.names.tolerance"), back: tt.text("tolerance.studiesTitle") },
+  powder: { front: tt.text("hub.names.powder") },
+  mushrooms: { front: tt.text("mushrooms.converterKicker"), back: tt.text("mushrooms.strainsKicker") },
+  market: { front: tt.text("market.price"), back: tt.text("market.reformTitle") },
+  prompts: { front: tt.text("hub.names.prompts"), back: tt.text("prompts.write") },
+};
+const frontLabel = sideLabels[tool.id].front;
+const backLabel = sideLabels[tool.id].back;
 ---
 
 <Layout
   locale={locale}
   title={`${name} · psy.cards`}
   description={tt.text(`hub.taglines.${tool.id}`)}
-  headerView="tools"
+  headerView="extras"
 >
   <main class:list={["tl-page", { "tl-page--deck": deckLayout }, tool.hue]} data-tool={tool.id}>
     <nav class="tl-crumbs" aria-label={tt.text("shell.navLabel")}>
-      <a class="tl-pill" href={localePath(locale, "/tools")}>
+      <a class="tl-pill" href={localePath(locale, "/extras")}>
         <Icon name="ph:arrow-left-bold" aria-hidden="true" />
         {tt.text("shell.back")}
       </a>
@@ -72,27 +85,47 @@ const deckLayout = tool.id !== "powder" && tool.id !== "prompts";
 
     {tool.unreviewed && <UnreviewedBanner locale={locale} variant="compact" />}
 
-    <Body locale={locale} />
+    <div
+      class:list={["tl-stack", tool.hue]}
+      data-tool-card-fragment
+      data-tool-id={tool.id}
+      data-tool-slug={tool.slug}
+      data-tool-hue={tool.hue}
+      data-tool-title={name}
+      data-tool-solo={deckLayout ? "false" : "true"}
+      data-tool-front-label={frontLabel}
+      data-tool-back-label={backLabel}
+    >
+      <p class="tl-modal-lead" data-tool-card-lead hidden>{tt.text(`${tool.id}.lead`)}</p>
+      <span class="tl-modal-icon-src" data-tool-card-icon hidden>
+        <Icon name={`ph:${tool.icon}`} aria-hidden="true" />
+      </span>
+      <Body locale={locale} />
 
-    {
-      sources.length > 0 && (
-        <footer class="tl-sources">
-          <h2>{tt.text("shell.sources")}</h2>
-          <ol>
-            {sources.map((source) => (
-              <li>
-                {source.url ? (
-                  <a href={source.url} target="_blank" rel="noreferrer noopener">{source.title}</a>
-                ) : (
-                  source.title
-                )}
-                {source.note && <span class="tl-sources__note"> {source.note}</span>}
-              </li>
-            ))}
-          </ol>
-        </footer>
-      )
-    }
+      {
+        sources.length > 0 && (
+          <footer
+            class="tl-sources"
+            data-card-detail="sources"
+            data-detail-title={tt.text("shell.sources")}
+          >
+            <h2>{tt.text("shell.sources")}</h2>
+            <ol>
+              {sources.map((source) => (
+                <li>
+                  {source.url ? (
+                    <a href={source.url} target="_blank" rel="noreferrer noopener">{source.title}</a>
+                  ) : (
+                    source.title
+                  )}
+                  {source.note && <span class="tl-sources__note"> {source.note}</span>}
+                </li>
+              ))}
+            </ol>
+          </footer>
+        )
+      }
+    </div>
 
     <p class="tl-foot">{tt.text("shell.privacy")} {tt.text("shell.notAdvice")}</p>
   </main>

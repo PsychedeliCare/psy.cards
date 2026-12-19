@@ -18,20 +18,23 @@ const tt = toolT(locale);
 const decks = ["before", "dayAfter", "weekOn"] as const;
 ---
 
-<div class="tl-deck--solo" data-prompts data-tabs-scope>
-  <div class="tl-seg" role="tablist" aria-label={tt.text("hub.names.prompts")} data-tabs>
+<ui-tabs class="tl-deck--solo" default-value="dayAfter" data-prompts data-tabs-scope>
+  <ui-tabs-list class="tl-seg" aria-label={tt.text("hub.names.prompts")} data-tabs data-card-side="front">
     {
       decks.map((deck, index) => (
-        <button type="button" role="tab" data-tab={deck} aria-selected={index === 1 ? "true" : "false"}>
-          {tt.text(`prompts.decks.${deck}`)}
-        </button>
+        <ui-tabs-tab value={deck} style="display:contents">
+          <button type="button" data-tab={deck} aria-selected={index === 1 ? "true" : "false"}>
+            {tt.text(`prompts.decks.${deck}`)}
+          </button>
+        </ui-tabs-tab>
       ))
     }
-  </div>
+  </ui-tabs-list>
 
   {
     decks.map((deck, index) => (
-      <section class="tl-stack" data-panel={deck} role="tabpanel" hidden={index !== 1}>
+      <ui-tabs-panel value={deck} data-panel={deck} data-card-side="front" hidden={index !== 1}>
+      <section class="tl-stack">
         <div class="tl-prompt" data-prompt-stage hidden>
           <div
             class="tl-prompt__card"
@@ -42,14 +45,16 @@ const decks = ["before", "dayAfter", "weekOn"] as const;
             aria-live="polite"
             aria-atomic="true"
           >
-            <span class="tl-prompt__deck">{tt.text(`prompts.decks.${deck}`)}</span>
-            <p class="tl-prompt__text" data-prompt-text></p>
-            <div class="tl-prompt__foot">
-              <span class="tl-pcard__brand">
-                <img src="/favicon.png" alt="" width="14" height="14" />
-                psy.cards
-              </span>
-              <span class="tl-prompt__count" data-prompt-count></span>
+            <div class="tl-prompt__sheet">
+              <span class="tl-prompt__deck">{tt.text(`prompts.decks.${deck}`)}</span>
+              <p class="tl-prompt__text" data-prompt-text></p>
+              <div class="tl-prompt__foot">
+                <span class="tl-pcard__brand">
+                  <img src="/favicon.png" alt="" width="14" height="14" />
+                  psy.cards
+                </span>
+                <span class="tl-prompt__count" data-prompt-count></span>
+              </div>
             </div>
           </div>
           <div class="tl-row tl-row--between">
@@ -65,10 +70,11 @@ const decks = ["before", "dayAfter", "weekOn"] as const;
           {tt.list(`prompts.${deck}`).map((prompt) => <li>{prompt}</li>)}
         </ol>
       </section>
+      </ui-tabs-panel>
     ))
   }
 
-  <ToolCard as="form" kicker={tt.text("hub.names.prompts")} title={tt.text("prompts.write")} icon="notebook-fill" data-prompt-note hidden>
+  <ToolCard as="form" kicker={tt.text("hub.names.prompts")} title={tt.text("prompts.write")} icon="notebook-fill" data-prompt-note data-card-side="back" hidden>
     <div class="tl-prompt__answering" data-prompt-answering hidden>
       <p class="tl-note" data-prompt-answering-text></p>
       <button type="button" class="tl-btn tl-btn--quiet" data-prompt-rebind hidden>{tt.text("prompts.switchPrompt")}</button>
@@ -83,7 +89,7 @@ const decks = ["before", "dayAfter", "weekOn"] as const;
       <button class="tl-btn" type="submit" disabled>{tt.text("prompts.saveNote")}</button>
     </div>
   </ToolCard>
-</div>
+</ui-tabs>
 
 <script>
   import { initPrompts } from "../../scripts/tools/prompts.ts";

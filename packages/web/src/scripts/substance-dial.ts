@@ -21,6 +21,7 @@ import {
 import { getPageI18n, getUiString } from "../i18n/client";
 import { CARD_REQUEST_HEADERS } from "./card-request";
 import { CARD_PAGE_EVENT, hostCardPager, prefetchedCard, type CardPageDetail } from "./card-pager";
+import { setSubstanceComboboxValue } from "./substance-combobox.ts";
 
 const SNAP_DURATION_MS = 280;
 const WHEEL_SNAP_DEBOUNCE_MS = 110;
@@ -147,7 +148,7 @@ export function initSubstanceDial(): void {
   let pagedCardSlug = "";
   let cardAnimation: JSAnimation | undefined;
   let cardRequest: AbortController | undefined;
-  const picker = document.querySelector<HTMLSelectElement>("[data-dial-select]");
+  const picker = document.querySelector<HTMLElement>("[data-dial-select]");
   const selection = document.querySelector<HTMLElement>("[data-dial-selection]");
   const groupLabel = document.querySelector<HTMLElement>("[data-dial-group]");
   const status = document.querySelector<HTMLElement>("[data-dial-status]");
@@ -211,7 +212,7 @@ export function initSubstanceDial(): void {
     }
     disc!.setAttribute("aria-activedescendant", active.el.id);
 
-    if (picker) picker.value = active.slug;
+    if (picker) setSubstanceComboboxValue(picker, active.slug, false);
     if (selection) selection.className = `wheel-selection group-${active.group}`;
     if (groupLabel) groupLabel.textContent = getUiString(`groups.${active.group}`, active.group);
     if (options.announce !== false) announce(active);
@@ -315,8 +316,9 @@ export function initSubstanceDial(): void {
   }
 
   retry?.addEventListener("click", () => void updateCard(requestedCardSlug));
-  picker?.addEventListener("change", () => {
-    const index = substances.findIndex((sub) => sub.slug === picker.value);
+  picker?.addEventListener("psy:combobox-change", (event) => {
+    const slug = (event as CustomEvent<{ value: string }>).detail?.value ?? "";
+    const index = substances.findIndex((sub) => sub.slug === slug);
     if (index >= 0) snapToIndex(index);
   });
   document.querySelector("[data-dial-previous]")?.addEventListener("click", () => snapToIndex(activeIdx - 1));

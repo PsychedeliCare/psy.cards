@@ -1,21 +1,20 @@
-/* Landing page (/about): hero, problem, card anatomy, roadmap, Europe map,
- * PsyCare and calls to action. Cards fly in, flip and tilt via
- * scripts/about-page.ts; everything reads face-up without it.
- */
+/* Vision page (/vision): 3D hero logo, flipping holographic cards, device
+ * mockups, 3D print box, Europe wave map, and Extras showcase. No ambient orbs
+ * or SVG turbulence noise; off-screen loops pause automatically. */
 
 @property --gx {
   syntax: "<percentage>";
-  inherits: true;
+  inherits: false;
   initial-value: 50%;
 }
 
 @property --gy {
   syntax: "<percentage>";
-  inherits: true;
+  inherits: false;
   initial-value: 30%;
 }
 
-.lp-body {
+.lp {
   --lp-max: 1240px;
   --lp-gutter: clamp(16px, 4vw, 48px);
   --lp-line: color-mix(in oklab, var(--color-fg) 11%, transparent);
@@ -32,6 +31,8 @@
     var(--color-cannabinoid)
   );
   --lp-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  position: relative;
+  z-index: 1;
   overflow-x: clip;
   background: var(--color-ink);
   color: var(--color-fg);
@@ -39,17 +40,10 @@
   line-height: 1.5;
 }
 
-.lp-body ::selection {
+.lp ::selection {
   background: color-mix(in oklab, var(--color-psychedelic) 45%, transparent);
 }
 
-.lp {
-  position: relative;
-  z-index: 1;
-  /* Cards waiting off to the side must not widen the page (clip keeps the
-     Europe map's sticky positioning working, unlike hidden). */
-  overflow-x: clip;
-}
 
 .lp-skip {
   position: fixed;
@@ -66,72 +60,6 @@
 
 .lp-skip:focus-visible {
   transform: none;
-}
-
-/* ---------- Ambient background ---------- */
-
-.lp-ambient {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.lp-ambient::after {
-  content: "";
-  position: absolute;
-  inset: -50%;
-  opacity: 0.07;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  mix-blend-mode: overlay;
-}
-
-.lp-orb {
-  position: absolute;
-  width: 60vmax;
-  aspect-ratio: 1;
-  opacity: 0.16;
-  /* Soft edges are baked into the gradient: a blur filter would be
-     re-applied by the compositor on every frame of the endless drift. */
-  background: radial-gradient(
-    closest-side,
-    color-mix(in oklab, var(--orb) 88%, transparent) 0%,
-    color-mix(in oklab, var(--orb) 68%, transparent) 30%,
-    color-mix(in oklab, var(--orb) 30%, transparent) 62%,
-    color-mix(in oklab, var(--orb) 8%, transparent) 84%,
-    transparent 100%
-  );
-  animation: lp-drift 28s ease-in-out infinite alternate;
-}
-
-.lp-orb--a {
-  --orb: var(--color-psychedelic);
-  top: -25vmax;
-  left: -15vmax;
-}
-
-.lp-orb--b {
-  --orb: var(--color-dissociative);
-  top: 30vh;
-  right: -25vmax;
-  animation-duration: 34s;
-  animation-delay: -8s;
-}
-
-.lp-orb--c {
-  --orb: var(--color-cannabinoid);
-  bottom: -30vmax;
-  left: 20vw;
-  opacity: 0.1;
-  animation-duration: 40s;
-  animation-delay: -16s;
-}
-
-@keyframes lp-drift {
-  to {
-    transform: translate3d(8vmax, 6vmax, 0) scale(1.15);
-  }
 }
 
 /* ---------- Type & shared bits ---------- */
@@ -329,183 +257,6 @@
   font-size: 19px;
 }
 
-/* ---------- Nav & rail ---------- */
-
-.lp-nav {
-  position: fixed;
-  top: 14px;
-  left: 50%;
-  z-index: 60;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  width: min(100% - 24px, 1080px);
-  padding: 7px 7px 7px 14px;
-  border: 1px solid var(--lp-line);
-  border-radius: 999px;
-  background: color-mix(in oklab, var(--color-ink) 62%, transparent);
-  -webkit-backdrop-filter: blur(18px) saturate(1.5);
-  backdrop-filter: blur(18px) saturate(1.5);
-  transform: translateX(-50%);
-  transition:
-    opacity 0.4s ease,
-    transform 0.5s var(--lp-ease),
-    visibility 0s linear 0s;
-}
-
-/* The hero carries its own calls to action: the nav fades in once it has
-   scrolled away (scripts/about-page.ts). Without the script it just shows. */
-.lp-ready .lp-nav:not(.is-shown) {
-  opacity: 0;
-  visibility: hidden;
-  transform: translate(-50%, -16px);
-  transition:
-    opacity 0.3s ease,
-    transform 0.3s ease,
-    visibility 0s linear 0.3s;
-}
-
-.lp-nav__brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  font-size: 17px;
-  font-weight: 850;
-  letter-spacing: -0.01em;
-  text-decoration: none;
-}
-
-.lp-nav__brand img {
-  width: 30px;
-  height: 30px;
-}
-
-.lp-nav__links {
-  display: none;
-  gap: 4px;
-}
-
-.lp-nav__links a {
-  padding: 8px 12px;
-  border-radius: 999px;
-  color: var(--lp-mute);
-  font-size: 14px;
-  font-weight: 650;
-  text-decoration: none;
-  transition: color 0.2s ease, background-color 0.2s ease;
-}
-
-.lp-nav__links a:hover,
-.lp-nav__links a.is-active {
-  color: var(--color-fg);
-  background: var(--lp-panel);
-}
-
-@media (min-width: 860px) {
-  .lp-nav__links {
-    display: flex;
-  }
-}
-
-.lp-rail {
-  position: fixed;
-  top: 50%;
-  left: clamp(14px, 2vw, 32px);
-  z-index: 40;
-  display: none;
-  opacity: 0;
-  transform: translate(-12px, -50%);
-  pointer-events: none;
-  transition: opacity 0.4s ease, transform 0.4s var(--lp-ease);
-}
-
-.lp-rail.is-visible {
-  opacity: 1;
-  transform: translate(0, -50%);
-  pointer-events: auto;
-}
-
-@media (min-width: 1400px) {
-  .lp-rail {
-    display: block;
-  }
-}
-
-.lp-rail ol {
-  position: relative;
-  display: grid;
-  gap: 18px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.lp-rail__track {
-  position: absolute;
-  top: 6px;
-  bottom: 6px;
-  left: 13px;
-  width: 2px;
-  border-radius: 2px;
-  background: var(--lp-line);
-}
-
-.lp-rail__fill {
-  position: absolute;
-  inset: 0 0 auto;
-  height: calc(var(--rail, 0) * 100%);
-  border-radius: inherit;
-  background: linear-gradient(180deg, var(--color-psychedelic), var(--color-dissociative), var(--color-cannabinoid), var(--color-empathogen), var(--color-stimulant), var(--color-depressant), var(--color-opioid));
-}
-
-.lp-rail a {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--lp-mute);
-  font-size: 13px;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.lp-rail__n {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border: 1px solid var(--lp-line);
-  border-radius: 50%;
-  background: var(--color-ink);
-  font-size: 10px;
-  font-variant-numeric: tabular-nums;
-  transition: all 0.3s ease;
-}
-
-.lp-rail__label {
-  opacity: 0;
-  transform: translateX(-4px);
-  transition: opacity 0.3s ease, transform 0.3s ease;
-}
-
-.lp-rail:hover .lp-rail__label,
-.lp-rail a.is-active .lp-rail__label {
-  opacity: 1;
-  transform: none;
-}
-
-.lp-rail a.is-active {
-  color: var(--color-fg);
-}
-
-.lp-rail a.is-active .lp-rail__n,
-.lp-rail a.is-done .lp-rail__n {
-  border-color: transparent;
-  background: var(--color-fg);
-  color: var(--color-ink);
-}
-
 /* ---------- Holographic cards ---------- */
 
 /* One format for every card on the page: A6, 105 × 148 mm (print.css). */
@@ -634,18 +385,32 @@
 }
 
 .hc__face {
+  --frame-hue: color-mix(in oklab, var(--hue, #888), black 28%);
+  --frame-bg: linear-gradient(
+    155deg,
+    color-mix(in oklab, var(--frame-hue), black 5%) 0%,
+    var(--frame-hue) 44%,
+    color-mix(in oklab, var(--frame-hue), black 14%) 100%
+  );
   grid-area: 1 / 1;
   position: relative;
+  display: flex;
+  flex-direction: column;
   aspect-ratio: var(--ratio);
+  padding: 7px 1px 1px;
+  box-sizing: border-box;
   overflow: hidden;
-  border: 1px solid color-mix(in oklab, var(--color-fg) 13%, transparent);
+  border: 1px solid color-mix(in oklab, var(--frame-hue), white 18%);
   border-radius: var(--r);
-  background:
-    radial-gradient(120% 70% at 100% 0%, color-mix(in oklab, var(--hue) 24%, transparent), transparent 60%),
-    radial-gradient(90% 60% at 0% 100%, color-mix(in oklab, var(--hue) 9%, transparent), transparent 70%),
-    color-mix(in oklab, #141416 94%, var(--hue) 6%);
+  background: var(--frame-bg);
+  --color-ink: #0b0b0c;
+  --color-ink-2: #141416;
+  --color-ink-3: #1d1d20;
+  --color-fg: #f5f5f5;
+  --color-fg-mute: #a6a6aa;
+  color: #f5f5f5;
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.07),
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
     0 40px 70px -34px rgb(0 0 0 / 0.85),
     0 12px 24px -12px rgb(0 0 0 / 0.55);
   -webkit-backface-visibility: hidden;
@@ -654,14 +419,31 @@
   container-type: inline-size;
 }
 
-.hc__face::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: 2;
-  height: max(3px, 1.1cqi);
-  background: linear-gradient(90deg, color-mix(in oklab, var(--hue), black 12%), var(--hue) 40%, color-mix(in oklab, var(--hue), white 20%));
-  pointer-events: none;
+@supports (color: oklch(from red l c h)) {
+  .hc__face {
+    --frame-hue: oklch(from var(--hue, #888) min(l, 0.56) calc(c * 1.06) h);
+  }
+}
+
+.hc__sheet {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: calc(var(--r) - 1px);
+  background:
+    radial-gradient(120% 70% at 100% 0%, color-mix(in oklab, var(--hue) 22%, transparent), transparent 60%),
+    radial-gradient(90% 60% at 0% 100%, color-mix(in oklab, var(--hue) 9%, transparent), transparent 70%),
+    color-mix(in oklab, #141416 94%, var(--hue) 6%);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.06) inset;
+  container-type: inline-size;
+}
+
+.hc__face--back .hc__sheet {
+  background: #0a0a0c;
 }
 
 .hc__face--front {
@@ -679,6 +461,7 @@
 }
 
 .hc--real .hc__face {
+  padding: 0;
   border: 0;
   background: none;
   box-shadow: 0 40px 70px -34px rgb(0 0 0 / 0.85);
@@ -1128,10 +911,10 @@
   display: grid;
   align-items: center;
   gap: 8px;
-  min-height: 100svh;
+  min-height: calc(100svh - 64px);
   max-width: 1360px;
   margin: 0 auto;
-  padding: 100px var(--lp-gutter) 64px;
+  padding: clamp(28px, 5vw, 56px) var(--lp-gutter) 64px;
 }
 
 @media (min-width: 1024px) {
@@ -4181,7 +3964,7 @@ html:not(.lp-motion) .lp-logo__letters > span {
 }
 
 /* Plain print: no foil, a little paper tooth. */
-.hc--matte .hc__face {
+.hc--matte .hc__sheet {
   background-image:
     repeating-radial-gradient(circle at 30% 20%, rgb(255 255 255 / 0.018) 0 1px, transparent 1px 3px),
     linear-gradient(180deg, color-mix(in oklab, var(--hue) 10%, #1b1a1d), #151417);
@@ -4189,8 +3972,9 @@ html:not(.lp-motion) .lp-logo__letters > span {
 
 .pc--fest-cover {
   display: grid;
+  flex: 1 1 auto;
+  min-height: 0;
   align-content: end;
-  height: 100%;
   padding: 9cqi 8cqi;
   background:
     radial-gradient(70% 45% at 50% 34%, #ffcf6b 0%, #ff8a4c 38%, transparent 70%),
@@ -4366,47 +4150,34 @@ html:not(.lp-motion) .lp-logo__letters > span {
 .lp-europe {
   position: relative;
   z-index: 1;
-  height: 380vh;
-  scroll-margin-top: 0;
+  padding: clamp(56px, 9vh, 112px) var(--lp-gutter);
 }
 
 .lp-europe__sticky {
-  position: sticky;
-  top: 0;
   display: grid;
   align-items: center;
-  gap: 20px;
-  height: 100svh;
-  max-width: 1440px;
+  gap: 28px;
+  max-width: var(--lp-max);
   margin: 0 auto;
-  padding: 84px var(--lp-gutter) 24px;
-  overflow: hidden;
 }
 
 @media (min-width: 960px) {
   .lp-europe__sticky {
-    grid-template-columns: minmax(300px, 420px) minmax(0, 1fr);
-    gap: clamp(24px, 4vw, 64px);
-  }
-}
-
-/* Clear the roadmap rail. */
-@media (min-width: 1400px) {
-  .lp-europe__sticky {
-    padding-left: max(var(--lp-gutter), calc((100vw - 1240px) / 2 + var(--lp-gutter)), 150px);
+    grid-template-columns: minmax(300px, 440px) minmax(0, 1fr);
+    gap: clamp(28px, 4vw, 64px);
   }
 }
 
 .lp-europe__lead {
-  margin: 16px 0 0;
+  margin: 14px 0 0;
   color: var(--lp-mute);
-  font-size: 17px;
+  font-size: 16.5px;
 }
 
 .lp-europe__counters {
   display: flex;
   gap: 32px;
-  margin: 24px 0 0;
+  margin: 22px 0 0;
 }
 
 .lp-europe__counters div {
@@ -4422,100 +4193,67 @@ html:not(.lp-motion) .lp-logo__letters > span {
 
 .lp-europe__counters dd {
   margin: 0;
-  font-size: clamp(40px, 4.6vw, 64px);
+  font-size: clamp(36px, 4.2vw, 56px);
   font-weight: 900;
   letter-spacing: -0.04em;
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
 
-.lp-waves {
+.vs-wave-tabs {
   display: grid;
-  gap: 4px;
-  margin: 24px 0 0;
-  padding: 0;
-  list-style: none;
+  gap: 8px;
+  margin-top: 20px;
 }
 
-.lp-waves li {
+.vs-wave-tab {
+  --wave-c: var(--color-psychedelic);
   display: grid;
   gap: 2px;
-  padding: 10px 0 10px 16px;
-  border-left: 2px solid var(--lp-line);
-  opacity: 0.35;
-  transition: opacity 0.5s ease, border-color 0.5s ease;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--lp-line);
+  border-radius: 14px;
+  background: color-mix(in oklab, var(--color-ink-2) 92%, transparent);
+  color: var(--color-fg);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
 }
 
-.lp-waves li[data-done] {
-  opacity: 0.6;
+.vs-wave-tab[data-wave-index="2"] { --wave-c: var(--color-dissociative); }
+.vs-wave-tab[data-wave-index="3"] { --wave-c: var(--color-depressant); }
+.vs-wave-tab[data-wave-index="4"] { --wave-c: var(--color-cannabinoid); }
+
+.vs-wave-tab:hover {
+  border-color: color-mix(in oklab, var(--wave-c) 55%, transparent);
 }
 
-.lp-waves li[data-active] {
+.vs-wave-tab[aria-selected="true"],
+.vs-wave-tab[data-selected] {
   border-color: var(--wave-c);
-  opacity: 1;
+  background: color-mix(in oklab, var(--wave-c) 14%, var(--color-ink-2));
+  box-shadow: 0 12px 26px -18px var(--wave-c);
 }
 
-.lp-waves li:nth-child(1) { --wave-c: var(--color-psychedelic); }
-.lp-waves li:nth-child(2) { --wave-c: var(--color-dissociative); }
-.lp-waves li:nth-child(3) { --wave-c: var(--color-depressant); }
-.lp-waves li:nth-child(4) { --wave-c: var(--color-cannabinoid); }
-
-.lp-waves__label {
+.vs-wave-tab__label {
   color: var(--wave-c);
   font-size: 11px;
   font-weight: 850;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
-.lp-waves b {
-  font-size: 16px;
+.vs-wave-tab b {
+  font-size: 15px;
+  font-weight: 800;
 }
 
-.lp-waves__text {
+.vs-wave-tab small {
   color: var(--lp-mute);
-  font-size: 14px;
-}
-
-@media (max-width: 959px) {
-  .lp-europe__sticky {
-    grid-template-rows: auto minmax(0, 1fr);
-    align-items: start;
-    padding-top: 76px;
-  }
-
-  .lp-europe__copy .lp-h3 {
-    font-size: 26px;
-  }
-
-  .lp-europe__lead {
-    display: none;
-  }
-
-  .lp-europe__counters {
-    margin-top: 12px;
-  }
-
-  .lp-europe__counters dd {
-    font-size: 34px;
-  }
-
-  .lp-waves {
-    margin-top: 10px;
-  }
-
-  .lp-waves li {
-    display: none;
-    padding-block: 4px;
-  }
-
-  .lp-waves li[data-active] {
-    display: grid;
-  }
-
-  .lp-waves__text {
-    font-size: 13px;
-  }
+  font-size: 13px;
+  line-height: 1.4;
 }
 
 .lp-europe__map {
@@ -4858,64 +4596,6 @@ html:not(.lp-motion) .lp-logo__letters > span {
   margin-top: 34px;
 }
 
-/* ---------- Footer ---------- */
-
-.lp-footer {
-  position: relative;
-  z-index: 1;
-  padding: 48px var(--lp-gutter) 40px;
-  border-top: 1px solid var(--lp-line);
-}
-
-.lp-footer__inner {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-  align-items: center;
-  gap: 32px;
-  max-width: var(--lp-max);
-  margin: 0 auto;
-}
-
-.lp-footer__label {
-  margin: 0 0 10px;
-  color: var(--lp-mute);
-  font-size: 12px;
-  font-weight: 750;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.lp-footer__project img {
-  display: block;
-  width: auto;
-  height: 56px;
-}
-
-.lp-footer__links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 8px 20px;
-  font-size: 15px;
-  font-weight: 650;
-}
-
-.lp-footer__links a {
-  color: var(--lp-mute);
-  text-decoration: none;
-}
-
-.lp-footer__links a:hover {
-  color: var(--color-fg);
-}
-
-.lp-footer__disclaimer {
-  max-width: var(--lp-max);
-  margin: 36px auto 0;
-  color: color-mix(in oklab, var(--color-fg) 48%, transparent);
-  font-size: 13px;
-}
-
 /* ---------- Reveal ---------- */
 
 .lp-motion .lp-reveal {
@@ -5007,7 +4687,6 @@ html:not(.lp-motion) .lp-logo__letters > span {
 /* ---------- Reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
-  .lp-orb,
   .lp-holo-text,
   .lp-pill__dot::after,
   .lp-scroll-cue span,
@@ -5042,4 +4721,177 @@ html:not(.lp-motion) .lp-logo__letters > span {
   .hc__edge {
     display: none;
   }
+}
+
+/* ---------- Extras showcase (clean uniform borders, no side slivers) ---------- */
+
+.vs-extras-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  gap: 12px;
+  margin: 34px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vs-extra {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  height: 100%;
+  padding: 16px 17px;
+  border: 1px solid var(--lp-line);
+  border-radius: 16px;
+  background:
+    radial-gradient(120% 90% at 100% 0%, color-mix(in oklab, var(--hue, var(--color-fg)) 12%, transparent), transparent 65%),
+    color-mix(in oklab, var(--color-ink-2) 96%, transparent);
+  color: var(--color-fg);
+  text-decoration: none;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vs-extra:hover,
+.vs-extra:focus-visible {
+  border-color: color-mix(in oklab, var(--hue, var(--color-fg)) 58%, transparent);
+  box-shadow: 0 18px 34px -24px var(--hue, rgb(0 0 0 / 0.6));
+  transform: translateY(-2px);
+}
+
+.vs-extra__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15.5px;
+  font-weight: 820;
+  letter-spacing: -0.01em;
+}
+
+.vs-extra__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--hue, var(--color-fg));
+  color: var(--hue-ink, #0b0b0c);
+}
+
+.vs-extra__icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.vs-extra p {
+  margin: 0;
+  color: var(--lp-mute);
+  font-size: 13.5px;
+  line-height: 1.44;
+}
+
+.vs-guide-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-top: 14px;
+  padding: 20px 22px;
+  border: 1px solid var(--lp-line);
+  border-radius: 18px;
+  background:
+    radial-gradient(80% 120% at 100% 0%, color-mix(in oklab, var(--hue, var(--color-psychedelic)) 14%, transparent), transparent 64%),
+    color-mix(in oklab, var(--color-ink-2) 96%, transparent);
+  color: var(--color-fg);
+  text-decoration: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.vs-guide-row:hover,
+.vs-guide-row:focus-visible {
+  border-color: color-mix(in oklab, var(--hue, var(--color-psychedelic)) 58%, transparent);
+  box-shadow: 0 20px 38px -26px var(--hue, rgb(0 0 0 / 0.6));
+  transform: translateY(-2px);
+}
+
+.vs-guide-row__copy {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  max-width: 64ch;
+}
+
+.vs-guide-row h3 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 850;
+  letter-spacing: -0.02em;
+}
+
+.vs-guide-row p {
+  margin: 0;
+  color: var(--lp-mute);
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+
+.vs-extras-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 26px;
+}
+
+/* ---------- Light mode compatibility inside Layout.astro ---------- */
+
+html[data-color-scheme="light"] .lp {
+  --lp-mute: color-mix(in oklab, var(--color-fg) 72%, transparent);
+  --lp-line: color-mix(in oklab, var(--color-fg) 14%, transparent);
+  --lp-panel: color-mix(in oklab, var(--color-fg) 5%, transparent);
+}
+
+html[data-color-scheme="light"] .lp .eu-context {
+  fill: rgb(0 0 0 / 0.03);
+  stroke: rgb(0 0 0 / 0.12);
+}
+
+html[data-color-scheme="light"] .lp .eu-country {
+  fill: rgb(0 0 0 / 0.04);
+  stroke: rgb(0 0 0 / 0.24);
+}
+
+/* Always keep EuropeMap SVG visible once rendered inside non-scroll-jacked section */
+.lp-europe .eu-context,
+.lp-europe .eu-country {
+  opacity: 1;
+}
+
+/* Keep light/foil colors on cards inside light mode */
+.hc__face .pc {
+  color: #f5f5f5;
+}
+
+.device,
+.box {
+  --color-ink: #0b0b0c;
+  --color-ink-2: #141416;
+  --color-ink-3: #1d1d20;
+  --color-fg: #f5f5f5;
+  --color-fg-mute: #a6a6aa;
+  color: #f5f5f5;
+}
+
+html[data-color-scheme="light"] .hc--real {
+  --color-ink: #0b0b0c;
+  --color-ink-2: #141416;
+  --color-ink-3: #1d1d20;
+  --color-fg: #f5f5f5;
+  --color-fg-mute: #a6a6aa;
+}
+
+/* Remove left-border sliver from any inner callout inside Vision page */
+.lp .eu-map {
+  max-width: 100%;
 }

@@ -41,6 +41,12 @@ importers:
       '@twodft/astro-icon':
         specifier: ^1.2.4
         version: 1.2.4
+      '@ui-sdk/core':
+        specifier: 0.1.0-beta.26
+        version: 0.1.0-beta.26
+      '@ui-sdk/web':
+        specifier: 0.1.0-beta.26
+        version: 0.1.0-beta.26(@ui-sdk/core@0.1.0-beta.26)
       animejs:
         specifier: ^4.5.0
         version: 4.5.0(@types/three@0.186.0)(three@0.186.1)
@@ -2010,6 +2016,14 @@ packages:
   '@types/webxr@0.5.24':
     resolution: {integrity: sha512-h8fgEd/DpoS9CBrjEQXR+dIDraopAEfu4wYVNY2tEPwk60stPWhvZMf4Foo5FakuQ7HFZoa8WceaWFervK2Ovg==}
 
+  '@ui-sdk/core@0.1.0-beta.26':
+    resolution: {integrity: sha512-VP0AQxU2PBtFuVSXFUew4p80KVy0HuQY9rDKTgqO6C3ipRDeVSEsG7gX/nT3pJmm0Lb0ecXF6aJnURHsvcUuqw==}
+
+  '@ui-sdk/web@0.1.0-beta.26':
+    resolution: {integrity: sha512-WM96w0WqTgiIhOnij6vRXypSxcTXPv9daSXoW7TcNim6altojLq9vcJVxHsL/QK87HkORvmN/RJeFq6MnO3CpQ==}
+    peerDependencies:
+      '@ui-sdk/core': ^0.1.0-beta.26
+
   '@ungap/structured-clone@1.3.1':
     resolution: {integrity: sha512-mUFwbeTqrVgDQxFveS+df2yfap6iuP20NAKAsBt5jDEoOTDew+zwLAOilHCeQJOVSvmgCX4ogqIrA0mnyr08yQ==}
 
@@ -2024,11 +2038,6 @@ packages:
 
   '@vgpu/wgsl@0.5.0':
     resolution: {integrity: sha512-PDlDJem7J28C9bk+vPy2kYZEoW8+nYIx2oN4nu7/WF2V7ETx32BtmWcawwMbhiu/CVsobFafML0h0eqLRBNa3Q==}
-    peerDependencies:
-      '@vgpu/adapter-node': '*'
-    peerDependenciesMeta:
-      '@vgpu/adapter-node':
-        optional: true
 
   '@vite-pwa/astro@1.2.0':
     resolution: {integrity: sha512-ZJYkc87j/nuuBJjZEYe0C4MeXH3UHcYPWuSH0qq3dRIhlm8ej4ygPZm9YyB6rWNuPZ7ixRX+hVWHU3NaXfkzyA==}
@@ -6146,19 +6155,21 @@ snapshots:
 
   '@types/webxr@0.5.24': {}
 
+  '@ui-sdk/core@0.1.0-beta.26': {}
+
+  '@ui-sdk/web@0.1.0-beta.26(@ui-sdk/core@0.1.0-beta.26)':
+    dependencies:
+      '@ui-sdk/core': 0.1.0-beta.26
+
   '@ungap/structured-clone@1.3.1': {}
 
   '@vgpu/adapter-mock@0.5.0':
     dependencies:
       '@vgpu/core': 0.5.0
-    transitivePeerDependencies:
-      - '@vgpu/adapter-node'
 
   '@vgpu/core@0.5.0':
     dependencies:
       '@vgpu/wgsl': 0.5.0
-    transitivePeerDependencies:
-      - '@vgpu/adapter-node'
 
   '@vgpu/wgsl-std@0.5.0': {}
 
@@ -8904,8 +8915,6 @@ snapshots:
       zod: 4.4.3
     optionalDependencies:
       three: 0.186.1
-    transitivePeerDependencies:
-      - '@vgpu/adapter-node'
 
   vite-plugin-pwa@1.3.0(supports-color@10.2.2)(vite@8.2.1(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.48.0))(workbox-build@7.4.1(supports-color@10.2.2))(workbox-window@7.4.1):
     dependencies:

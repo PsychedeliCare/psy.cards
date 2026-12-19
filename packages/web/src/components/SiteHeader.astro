@@ -9,8 +9,8 @@ interface Props {
   locale?: Locale;
   currentPath?: string;
   variant?: "default" | "event";
-  /** When set, show the Substances / Combos / Tools / Guides switcher in the header center. */
-  activeView?: "list" | "combos" | "tools" | "guides";
+  /** When set, show the Substances / Combos / Extras / Vision switcher in the header center. */
+  activeView?: "home" | "substances" | "combos" | "extras" | "vision";
   showLanguageSwitcher?: boolean;
 }
 
@@ -23,9 +23,10 @@ const {
 } = Astro.props;
 const ui = getUiMessages(locale);
 const homeHref = localePath(locale, "/");
+const substancesHref = localePath(locale, "/substances");
 const combosHref = localePath(locale, "/combos");
-const toolsHref = localePath(locale, "/tools");
-const guidesHref = localePath(locale, "/guides");
+const extrasHref = localePath(locale, "/extras");
+const visionHref = "/vision";
 ---
 
 <header
@@ -51,9 +52,9 @@ const guidesHref = localePath(locale, "/guides");
         <ul>
           <li>
             <a
-              href={homeHref}
-              class:list={["view-link", activeView === "list" && "is-active"]}
-              aria-current={activeView === "list" ? "page" : undefined}
+              href={substancesHref}
+              class:list={["view-link", activeView === "substances" && "is-active"]}
+              aria-current={activeView === "substances" ? "page" : undefined}
             >
               {t(locale, ui, "landing.navList")}
             </a>
@@ -69,20 +70,21 @@ const guidesHref = localePath(locale, "/guides");
           </li>
           <li>
             <a
-              href={toolsHref}
-              class:list={["view-link", activeView === "tools" && "is-active"]}
-              aria-current={activeView === "tools" ? "page" : undefined}
+              href={extrasHref}
+              class:list={["view-link", activeView === "extras" && "is-active"]}
+              aria-current={activeView === "extras" ? "page" : undefined}
             >
-              {t(locale, ui, "landing.navTools")}
+              {t(locale, ui, "landing.navExtras")}
             </a>
           </li>
           <li>
             <a
-              href={guidesHref}
-              class:list={["view-link", activeView === "guides" && "is-active"]}
-              aria-current={activeView === "guides" ? "page" : undefined}
+              href={visionHref}
+              hreflang="en"
+              class:list={["view-link", activeView === "vision" && "is-active"]}
+              aria-current={activeView === "vision" ? "page" : undefined}
             >
-              {t(locale, ui, "landing.navGuides")}
+              {t(locale, ui, "landing.navVision")}
             </a>
           </li>
         </ul>

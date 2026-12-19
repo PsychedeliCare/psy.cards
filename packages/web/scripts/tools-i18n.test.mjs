@@ -66,6 +66,7 @@ const toolSources = [
   ...files(new URL("src/components/tools/", root)),
   ...files(new URL("src/scripts/tools/", root)),
   ...files(new URL("src/views/tools/", root)),
+  new URL("src/views/ExtrasPage.astro", root),
   new URL("src/components/DoseClock.astro", root),
   new URL("src/scripts/dose-clock.ts", root),
   new URL("src/scripts/intake-guard.ts", root),

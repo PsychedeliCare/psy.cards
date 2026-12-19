@@ -1,6 +1,7 @@
 ---
 import { Icon } from "@twodft/astro-icon/components";
 import ToolCard from "./ToolCard.astro";
+import SubstanceCombobox from "../SubstanceCombobox.astro";
 import { toolConstants } from "../../data/tool-constants";
 import type { Locale } from "../../i18n/locales";
 import { baselineDays } from "../../lib/tools/tolerance";
@@ -14,6 +15,11 @@ const { locale } = Astro.props;
 const tt = toolT(locale);
 const c = toolConstants.tolerance;
 const kinds = ["lsd", "mushrooms", "psilocybin"] as const;
+const tolOptions = kinds.map((kind) => ({
+  value: kind,
+  label: tt.text(`tolerance.substances.${kind}`),
+  group: "psychedelic" as const,
+}));
 const baseline = Math.round(baselineDays(c));
 ---
 
@@ -36,26 +42,33 @@ const baseline = Math.round(baselineDays(c));
       icon="hourglass-medium-fill"
       meta={tt.text("shell.communityEstimate")}
       data-tol-form
+      data-card-side="front"
     >
       <fieldset class="tl-fieldset tl-tile">
         <legend class="tl-title">{tt.text("tolerance.lastTitle")}</legend>
         <div class="tl-grid2">
-          <label class="tl-field">
+          <div class="tl-field">
             <span>{tt.text("tolerance.substance")}</span>
-            <select class="tl-input" name="lastKind">
-              {kinds.map((kind) => <option value={kind}>{tt.text(`tolerance.substances.${kind}`)}</option>)}
-            </select>
-          </label>
+            <SubstanceCombobox
+              locale={locale}
+              name="lastKind"
+              value="lsd"
+              options={tolOptions}
+              ariaLabel={tt.text("tolerance.substance")}
+              dataAttr="data-tol-last-kind"
+              required
+            />
+          </div>
           <label class="tl-field">
             <span>{tt.text("tolerance.amount")}</span>
             <span class="tl-unit">
-              <input class="tl-input" type="number" name="lastAmount" min="0" max="100000" step="any" inputmode="decimal" placeholder="100" />
+              <input class="tl-input" type="number" name="lastAmount" min="0" max="100000" step="any" inputmode="decimal" value="100" placeholder="100" />
               <span data-tol-unit="last">µg</span>
             </span>
           </label>
           <label class="tl-field">
             <span>{tt.text("tolerance.daysAgo")}</span>
-            <input class="tl-input" type="number" name="days" min="0" max="60" step="1" inputmode="numeric" placeholder="3" />
+            <input class="tl-input" type="number" name="days" min="0" max="60" step="1" inputmode="numeric" value="3" placeholder="3" />
           </label>
         </div>
         <div class="tl-row">
@@ -72,16 +85,22 @@ const baseline = Math.round(baselineDays(c));
       <fieldset class="tl-fieldset tl-tile">
         <legend class="tl-title">{tt.text("tolerance.nextTitle")}</legend>
         <div class="tl-grid2">
-          <label class="tl-field">
+          <div class="tl-field">
             <span>{tt.text("tolerance.substance")}</span>
-            <select class="tl-input" name="nextKind">
-              {kinds.map((kind) => <option value={kind}>{tt.text(`tolerance.substances.${kind}`)}</option>)}
-            </select>
-          </label>
+            <SubstanceCombobox
+              locale={locale}
+              name="nextKind"
+              value="lsd"
+              options={tolOptions}
+              ariaLabel={tt.text("tolerance.substance")}
+              dataAttr="data-tol-next-kind"
+              required
+            />
+          </div>
           <label class="tl-field">
             <span>{tt.text("tolerance.amount")}</span>
             <span class="tl-unit">
-              <input class="tl-input" type="number" name="nextAmount" min="0" max="100000" step="any" inputmode="decimal" placeholder="100" />
+              <input class="tl-input" type="number" name="nextAmount" min="0" max="100000" step="any" inputmode="decimal" value="100" placeholder="100" />
               <span data-tol-unit="next">µg</span>
             </span>
           </label>
@@ -90,7 +109,7 @@ const baseline = Math.round(baselineDays(c));
           <button class="tl-btn tl-btn--quiet" type="button" data-tol-same>{tt.text("tolerance.sameDose")}</button>
         </div>
       </fieldset>
-      <p class="tl-note" data-tol-invalid>{tt.text("tolerance.invalid")}</p>
+      <p class="tl-note" data-tol-invalid hidden>{tt.text("tolerance.invalid")}</p>
     </ToolCard>
 
     <ToolCard
@@ -100,7 +119,7 @@ const baseline = Math.round(baselineDays(c));
       meta="Holze (2022)"
       tint
       data-tol-result
-      hidden
+      data-card-side="front"
     >
       <div class="tl-tile tl-tile--tint">
         <div class="tl-stat" aria-live="polite" aria-atomic="true">
@@ -145,7 +164,7 @@ const baseline = Math.round(baselineDays(c));
       <p class="tl-note">{tt.text("tolerance.baselineNote", { days: baseline })}</p>
     </ToolCard>
 
-    <ToolCard kicker={tt.text("hub.names.tolerance")} title={tt.text("tolerance.studiesTitle")} icon="flask-fill" meta="Isbell · Buchborn">
+    <ToolCard kicker={tt.text("hub.names.tolerance")} title={tt.text("tolerance.studiesTitle")} icon="flask-fill" meta="Isbell · Buchborn" data-card-side="back">
       <ul class="tl-bullets">
         {
           tt.list("tolerance.studies").map((line) => (
@@ -161,7 +180,7 @@ const baseline = Math.round(baselineDays(c));
       <p class="tl-note">{tt.text("tolerance.studiesNote")}</p>
     </ToolCard>
 
-    <ToolCard kicker={tt.text("hub.names.tolerance")} title={tt.text("tolerance.caveatTitle")} icon="info-fill">
+    <ToolCard kicker={tt.text("hub.names.tolerance")} title={tt.text("tolerance.caveatTitle")} icon="info-fill" data-card-side="back">
       <p>{tt.text("tolerance.caveat")}</p>
     </ToolCard>
   </div>

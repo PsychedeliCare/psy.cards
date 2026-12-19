@@ -35,26 +35,81 @@ const eyeOffPath =
 <nav class="category-nav" aria-label={t(locale, ui, "categoryNav.ariaLabel")}>
   <div class="catnav-bar" data-catnav-bar>
     <div class="catnav-controls">
-      <button
-        type="button"
-        class="catnav-settings-btn"
-        data-settings-toggle
-        aria-expanded="false"
-        aria-controls="category-settings-panel"
-        aria-haspopup="true"
-        aria-label={t(locale, ui, "categoryNav.settings")}
-        title={t(locale, ui, "categoryNav.settings")}
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <line x1="4" y1="6" x2="20" y2="6"></line>
-          <line x1="4" y1="12" x2="20" y2="12"></line>
-          <line x1="4" y1="18" x2="20" y2="18"></line>
-          <circle cx="8" cy="6" r="2" fill="currentColor" stroke="none"></circle>
-          <circle cx="16" cy="12" r="2" fill="currentColor" stroke="none"></circle>
-          <circle cx="10" cy="18" r="2" fill="currentColor" stroke="none"></circle>
-        </svg>
-        <span class="catnav-settings-label">{t(locale, ui, "categoryNav.settings")}</span>
-      </button>
+      <ui-popover side="bottom" align="start" side-offset="6">
+        <ui-popover-trigger>
+          <button
+            type="button"
+            class="catnav-settings-btn"
+            data-settings-toggle
+            aria-label={t(locale, ui, "categoryNav.settings")}
+            title={t(locale, ui, "categoryNav.settings")}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <line x1="4" y1="6" x2="20" y2="6"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="18" x2="20" y2="18"></line>
+              <circle cx="8" cy="6" r="2" fill="currentColor" stroke="none"></circle>
+              <circle cx="16" cy="12" r="2" fill="currentColor" stroke="none"></circle>
+              <circle cx="10" cy="18" r="2" fill="currentColor" stroke="none"></circle>
+            </svg>
+            <span class="catnav-settings-label">{t(locale, ui, "categoryNav.settings")}</span>
+          </button>
+        </ui-popover-trigger>
+        <ui-popover-content class="catnav-popover" id="category-settings-panel" hidden>
+          <ul class="catnav-popover__list">
+            <li class="catnav-popover__row">
+              <span class="catnav-popover__label">{t(locale, ui, "categoryNav.medication")}</span>
+              <label class="catnav-toggle" title={t(locale, ui, "categoryNav.medicationTitle")}>
+                <input
+                  type="checkbox"
+                  data-medication-toggle
+                  checked
+                  aria-label={t(locale, ui, "categoryNav.medicationAriaLabel")}
+                />
+                <svg class="eye-icon eye-on" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d={eyeOnPath}></path>
+                </svg>
+                <svg class="eye-icon eye-off" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d={eyeOffPath}></path>
+                </svg>
+              </label>
+            </li>
+            <li class="catnav-popover__row">
+              <span class="catnav-popover__label">{t(locale, ui, "categoryNav.unreviewed")}</span>
+              <label class="catnav-toggle" title={t(locale, ui, "categoryNav.unreviewedTitle")}>
+                <input
+                  type="checkbox"
+                  data-unreviewed-toggle
+                  checked
+                  aria-label={t(locale, ui, "categoryNav.unreviewedAriaLabel")}
+                />
+                <svg class="eye-icon eye-on" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d={eyeOnPath}></path>
+                </svg>
+                <svg class="eye-icon eye-off" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d={eyeOffPath}></path>
+                </svg>
+              </label>
+            </li>
+            <li class="catnav-popover__row">
+              <span class="catnav-popover__label">{t(locale, ui, "categoryNav.highlightOnHover")}</span>
+              <label class="catnav-toggle" title={t(locale, ui, "categoryNav.highlightTitle")}>
+                <input
+                  type="checkbox"
+                  data-highlight-toggle
+                  aria-label={t(locale, ui, "categoryNav.highlightOnHover")}
+                />
+                <svg class="eye-icon eye-on" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d={eyeOnPath}></path>
+                </svg>
+                <svg class="eye-icon eye-off" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d={eyeOffPath}></path>
+                </svg>
+              </label>
+            </li>
+          </ul>
+        </ui-popover-content>
+      </ui-popover>
 
       <div class="catnav-segmented" role="group" aria-label={t(locale, ui, "categoryNav.view")}>
         <button
@@ -100,69 +155,15 @@ const eyeOffPath =
       }
     </div>
 
-    <div class="catnav-popover" id="category-settings-panel" hidden>
-      <ul class="catnav-popover__list">
-        <li class="catnav-popover__row">
-          <span class="catnav-popover__label">{t(locale, ui, "categoryNav.medication")}</span>
-          <label class="catnav-toggle" title={t(locale, ui, "categoryNav.medicationTitle")}>
-            <input
-              type="checkbox"
-              data-medication-toggle
-              checked
-              aria-label={t(locale, ui, "categoryNav.medicationAriaLabel")}
-            />
-            <svg class="eye-icon eye-on" viewBox="0 0 24 24" aria-hidden="true">
-              <path d={eyeOnPath}></path>
-            </svg>
-            <svg class="eye-icon eye-off" viewBox="0 0 24 24" aria-hidden="true">
-              <path d={eyeOffPath}></path>
-            </svg>
-          </label>
-        </li>
-        <li class="catnav-popover__row">
-          <span class="catnav-popover__label">{t(locale, ui, "categoryNav.unreviewed")}</span>
-          <label class="catnav-toggle" title={t(locale, ui, "categoryNav.unreviewedTitle")}>
-            <input
-              type="checkbox"
-              data-unreviewed-toggle
-              checked
-              aria-label={t(locale, ui, "categoryNav.unreviewedAriaLabel")}
-            />
-            <svg class="eye-icon eye-on" viewBox="0 0 24 24" aria-hidden="true">
-              <path d={eyeOnPath}></path>
-            </svg>
-            <svg class="eye-icon eye-off" viewBox="0 0 24 24" aria-hidden="true">
-              <path d={eyeOffPath}></path>
-            </svg>
-          </label>
-        </li>
-        <li class="catnav-popover__row">
-          <span class="catnav-popover__label">{t(locale, ui, "categoryNav.highlightOnHover")}</span>
-          <label class="catnav-toggle" title={t(locale, ui, "categoryNav.highlightTitle")}>
-            <input
-              type="checkbox"
-              data-highlight-toggle
-              aria-label={t(locale, ui, "categoryNav.highlightOnHover")}
-            />
-            <svg class="eye-icon eye-on" viewBox="0 0 24 24" aria-hidden="true">
-              <path d={eyeOnPath}></path>
-            </svg>
-            <svg class="eye-icon eye-off" viewBox="0 0 24 24" aria-hidden="true">
-              <path d={eyeOffPath}></path>
-            </svg>
-          </label>
-        </li>
-      </ul>
-    </div>
   </div>
 </nav>
 
 <script>
+  import "../scripts/ui-sdk.ts";
+
   const nav = document.querySelector<HTMLElement>(".category-nav");
   const block = nav?.closest<HTMLElement>(".combo-table-block");
   const bar = nav?.querySelector<HTMLElement>("[data-catnav-bar]");
-  const toggleBtn = nav?.querySelector<HTMLButtonElement>("[data-settings-toggle]");
-  const popover = nav?.querySelector<HTMLElement>("#category-settings-panel");
 
   const syncNavHeight = () => {
     if (!block || !bar) return;
@@ -174,34 +175,4 @@ const eyeOffPath =
     new ResizeObserver(syncNavHeight).observe(bar);
     window.addEventListener("resize", syncNavHeight, { passive: true });
   }
-
-  const setOpen = (open: boolean) => {
-    if (!toggleBtn || !popover) return;
-    popover.hidden = !open;
-    toggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
-  };
-
-  toggleBtn?.addEventListener("click", () => {
-    if (!popover) return;
-    setOpen(popover.hidden);
-  });
-
-  document.addEventListener("pointerdown", (event) => {
-    if (!popover || popover.hidden) return;
-    const target = event.target;
-    if (
-      target instanceof Node &&
-      (popover.contains(target) || toggleBtn?.contains(target))
-    ) {
-      return;
-    }
-    setOpen(false);
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && popover && !popover.hidden) {
-      setOpen(false);
-      toggleBtn?.focus();
-    }
-  });
 </script>

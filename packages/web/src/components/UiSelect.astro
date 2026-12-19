@@ -1,0 +1,122 @@
+---
+/**
+ * Reusable select control built on @ui-sdk/web's <ui-select>.
+ * Keeps a synced hidden <input> when `name` is provided so native FormData
+ * and `form.elements.namedItem(name)` work synchronously.
+ */
+export type SelectOption = {
+  value: string;
+  label: string;
+  disabled?: boolean;
+  data?: Record<string, string | number>;
+};
+
+export type SelectGroup = {
+  label: string;
+  options: SelectOption[];
+};
+
+interface Props {
+  name?: string;
+  id?: string;
+  value?: string;
+  placeholder?: string;
+  ariaLabel?: string;
+  required?: boolean;
+  options?: SelectOption[];
+  groups?: SelectGroup[];
+  class?: string;
+  dataAttr?: string;
+}
+
+const {
+  name,
+  id,
+  value = "",
+  placeholder = "Select…",
+  ariaLabel,
+  required = false,
+  options = [],
+  groups,
+  class: className,
+  dataAttr,
+} = Astro.props;
+
+const allOptions = groups ? groups.flatMap((group) => group.options) : options;
+const selected = allOptions.find((option) => option.value === value) ?? (value ? undefined : undefined);
+---
+
+<ui-select
+  class:list={["psy-sel", className]}
+  default-value={value || undefined}
+  placeholder={placeholder}
+  data-psy-select
+  data-value={value}
+  {...(dataAttr ? { [dataAttr]: "" } : {})}
+>
+  {name && (
+    <input
+      type="hidden"
+      name={name}
+      value={value}
+      required={required || undefined}
+      data-psy-sel-hidden
+    />
+  )}
+  <ui-select-trigger>
+    <button type="button" id={id} class="psy-sel__trigger" aria-label={ariaLabel}>
+      <ui-select-value class="psy-sel__value">{selected?.label ?? placeholder}</ui-select-value>
+      <svg class="psy-sel__chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m4 6 4 4 4-4"></path>
+      </svg>
+    </button>
+  </ui-select-trigger>
+  <ui-select-content hidden>
+    {groups ? (
+      groups.map((group, gi) => (
+        <>
+          {gi > 0 && <ui-select-separator></ui-select-separator>}
+          <ui-select-group>
+            <ui-select-group-label>{group.label}</ui-select-group-label>
+            {group.options.map((opt) => (
+              <ui-select-item
+                value={opt.value}
+                label={opt.label}
+                disabled={opt.disabled || undefined}
+                {...(opt.data ?? {})}
+              >
+                {opt.label}
+                <ui-select-item-indicator>
+                  <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m3.5 8.5 3 3 6-7"></path>
+                  </svg>
+                </ui-select-item-indicator>
+              </ui-select-item>
+            ))}
+          </ui-select-group>
+        </>
+      ))
+    ) : (
+      options.map((opt) => (
+        <ui-select-item
+          value={opt.value}
+          label={opt.label}
+          disabled={opt.disabled || undefined}
+          {...(opt.data ?? {})}
+        >
+          {opt.label}
+          <ui-select-item-indicator>
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m3.5 8.5 3 3 6-7"></path>
+            </svg>
+          </ui-select-item-indicator>
+        </ui-select-item>
+      ))
+    )}
+  </ui-select-content>
+</ui-select>
+
+<script>
+  import { initUiSelects } from "../scripts/ui-select.ts";
+  initUiSelects();
+</script>

@@ -29,41 +29,43 @@ const chapters = new Map(getMapsChapters(locale).map((chapter) => [chapter.id, c
     return (
       <template data-inline-card-template={`essential-${card.id}`}>
         <article class={`mg-card ${card.hue}`}>
-          <header class="mg-card__head">
-            <span class="mg-card__icon"><Icon is:inline name={card.icon} aria-hidden="true" /></span>
-            <p class="mg-card__kicker">{e.kicker} · {index + 1}/{essentials.length}</p>
-            <h2>{text.title}</h2>
-            <p class="mg-card__line">{text.line}</p>
-          </header>
-          <p class="mg-card__body">{text.body}</p>
-          <section class="mg-card__block mg-card__block--do">
-            <h3><Icon is:inline name="ph:check-bold" aria-hidden="true" />{e.try}</h3>
-            <ul>{text.try.map((item) => <li>{item}</li>)}</ul>
-          </section>
-          <section class="mg-card__block mg-card__block--dont">
-            <h3><Icon is:inline name="ph:x-bold" aria-hidden="true" />{e.avoid}</h3>
-            <ul>{text.avoid.map((item) => <li>{item}</li>)}</ul>
-          </section>
-          <footer class="mg-card__foot">
-            <a class="mg-card__cta" href={`#${anchor}`} data-mg-open={anchor}>
-              <span><small>{e.more}</small>{chapter.short}</span>
-              <Icon is:inline name="ph:arrow-right-bold" aria-hidden="true" />
-            </a>
-            <nav class="mg-card__nav" aria-label={e.title}>
-              {
-                essentials.map((other, n) => (
-                  <a
-                    href={`?card=essential-${other.id}`}
-                    data-inline-card={`essential-${other.id}`}
-                    class={other.hue}
-                    aria-current={n === index ? "true" : undefined}
-                    aria-label={e.cards[n]!.title}
-                    title={e.cards[n]!.title}
-                  />
-                ))
-              }
-            </nav>
-          </footer>
+          <div class="mg-card__sheet">
+            <header class="mg-card__head">
+              <span class="mg-card__icon"><Icon is:inline name={card.icon} aria-hidden="true" /></span>
+              <p class="mg-card__kicker">{e.kicker} · {index + 1}/{essentials.length}</p>
+              <h2>{text.title}</h2>
+              <p class="mg-card__line">{text.line}</p>
+            </header>
+            <p class="mg-card__body">{text.body}</p>
+            <section class="mg-card__block mg-card__block--do">
+              <h3><Icon is:inline name="ph:check-bold" aria-hidden="true" />{e.try}</h3>
+              <ul>{text.try.map((item) => <li>{item}</li>)}</ul>
+            </section>
+            <section class="mg-card__block mg-card__block--dont">
+              <h3><Icon is:inline name="ph:x-bold" aria-hidden="true" />{e.avoid}</h3>
+              <ul>{text.avoid.map((item) => <li>{item}</li>)}</ul>
+            </section>
+            <footer class="mg-card__foot">
+              <a class="mg-card__cta" href={`#${anchor}`} data-mg-open={anchor}>
+                <span><small>{e.more}</small>{chapter.short}</span>
+                <Icon is:inline name="ph:arrow-right-bold" aria-hidden="true" />
+              </a>
+              <nav class="mg-card__nav" aria-label={e.title}>
+                {
+                  essentials.map((other, n) => (
+                    <a
+                      href={`?card=essential-${other.id}`}
+                      data-inline-card={`essential-${other.id}`}
+                      class={other.hue}
+                      aria-current={n === index ? "true" : undefined}
+                      aria-label={e.cards[n]!.title}
+                      title={e.cards[n]!.title}
+                    />
+                  ))
+                }
+              </nav>
+            </footer>
+          </div>
         </article>
       </template>
     );

@@ -1,0 +1,350 @@
+---
+/**
+ * Clean landing page (/):
+ * 1. Concise hero + CTAs + compact stats
+ * 2. "What's on a card" with a 4-substance <ui-tabs> selector
+ * 3. Compact interactive 7×7 combo chart teaser (opens real combo card modals)
+ * 4. Links to Extras and Vision
+ */
+import "../styles/home.css";
+import { Icon } from "@twodft/astro-icon/components";
+import Layout from "../components/Layout.astro";
+import Footer from "../components/Footer.astro";
+import SubstanceCard from "../components/SubstanceCard.astro";
+import { getColumns, getDisplayLabel, sortPair } from "../data/config";
+import { getInteraction } from "../data/combos";
+import { getLegendDefinitions } from "../data/definitions";
+import { listCountries } from "../data/local-info";
+import { keyToSlug, pairSlug } from "../data/slug";
+import { statusIcons } from "../data/status-icons";
+import { locales, localePath, type Locale } from "../i18n/locales";
+import { getUiMessages } from "../i18n/load-locale";
+import { t } from "../i18n/ui";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props;
+const ui = getUiMessages(locale);
+
+const columns = getColumns(locale);
+const substanceCount = columns.length;
+const comboCount = (substanceCount * (substanceCount - 1)) / 2;
+const countryCount = listCountries(locale).length;
+const languageCount = locales.length;
+
+const homeRoute = localePath(locale, "/");
+const substancesHref = localePath(locale, "/substances");
+const combosHref = localePath(locale, "/combos");
+const extrasHref = localePath(locale, "/extras");
+const visionHref = "/vision";
+
+// 4 common substances spanning 4 distinct Drug Wheel categories.
+const showcaseKeys = ["mdma", "lsd", "ketamine", "cannabis"] as const;
+const showcase = showcaseKeys.map((key) => {
+  const col = columns.find((c) => c.key === key);
+  return {
+    key,
+    slug: col?.slug ?? keyToSlug(key),
+    label: col?.label ?? getDisplayLabel(locale, key),
+    group: col?.group ?? "psychedelic",
+  };
+});
+const initialCard = showcase[0]!;
+
+// Compact 7×7 combo chart teaser.
+const teaserKeys = ["alcohol", "cannabis", "mdma", "lsd", "ketamine", "cocaine", "benzodiazepines"] as const;
+const teaserRows = teaserKeys.map((key) => {
+  const col = columns.find((c) => c.key === key);
+  return {
+    key,
+    slug: col?.slug ?? keyToSlug(key),
+    label: col?.label ?? getDisplayLabel(locale, key),
+    group: col?.group ?? "psychedelic",
+  };
+});
+
+const legendDefs = getLegendDefinitions(locale);
+const frontCallouts = [
+  { title: t(locale, ui, "home.frontCallout1Title"), body: t(locale, ui, "home.frontCallout1Body") },
+  { title: t(locale, ui, "home.frontCallout2Title"), body: t(locale, ui, "home.frontCallout2Body") },
+  { title: t(locale, ui, "home.frontCallout3Title"), body: t(locale, ui, "home.frontCallout3Body") },
+  { title: t(locale, ui, "home.frontCallout4Title"), body: t(locale, ui, "home.frontCallout4Body") },
+];
+const backCallouts = [
+  { title: t(locale, ui, "home.backCallout1Title"), body: t(locale, ui, "home.backCallout1Body") },
+  { title: t(locale, ui, "home.backCallout2Title"), body: t(locale, ui, "home.backCallout2Body").replace("{combos}", String(comboCount)) },
+  { title: t(locale, ui, "home.backCallout3Title"), body: t(locale, ui, "home.backCallout3Body") },
+  { title: t(locale, ui, "home.backCallout4Title"), body: t(locale, ui, "home.backCallout4Body") },
+];
+---
+
+<Layout
+  locale={locale}
+  title={t(locale, ui, "meta.siteTitle")}
+  description={t(locale, ui, "meta.landingDescription")}
+  headerView="home"
+>
+  <main class="hm">
+    <!-- Hero -->
+    <section class="hm-hero">
+      <p class="hm-eyebrow">{t(locale, ui, "home.eyebrow")}</p>
+      <h1>{t(locale, ui, "home.heroTitle")}</h1>
+      <p class="hm-lead">{t(locale, ui, "home.heroLead")}</p>
+      <div class="hm-actions">
+        <a class="hm-btn hm-btn--primary" href={substancesHref}>
+          {t(locale, ui, "home.ctaSubstances")}
+          <Icon name="ph:arrow-right-bold" aria-hidden="true" />
+        </a>
+        <a class="hm-btn" href={combosHref}>
+          <Icon name="ph:grid-four-bold" aria-hidden="true" />
+          {t(locale, ui, "home.ctaCombos")}
+        </a>
+        <button type="button" class="hm-btn hm-btn--ghost" data-search-trigger>
+          <Icon name="ph:magnifying-glass-bold" aria-hidden="true" />
+          {t(locale, ui, "comboTable.search")}
+        </button>
+      </div>
+      <dl class="hm-stats">
+        <div><dt>{t(locale, ui, "home.statSubstances")}</dt><dd>{substanceCount}</dd></div>
+        <div><dt>{t(locale, ui, "home.statCombos")}</dt><dd>{comboCount}</dd></div>
+        <div><dt>{t(locale, ui, "home.statLanguages")}</dt><dd>{languageCount}</dd></div>
+        <div><dt>{t(locale, ui, "home.statCountries")}</dt><dd>{countryCount}</dd></div>
+      </dl>
+    </section>
+
+    <!-- What's on a card -->
+    <section class="hm-section" id="cards" aria-labelledby="home-cards-title">
+      <header class="hm-head">
+        <p class="hm-eyebrow">{t(locale, ui, "home.cardsEyebrow")}</p>
+        <h2 id="home-cards-title">{t(locale, ui, "home.cardsTitle")}</h2>
+        <p>{t(locale, ui, "home.cardsLead")}</p>
+      </header>
+
+      <ui-tabs default-value={initialCard.slug} data-home-card-tabs>
+        <ui-tabs-list class="hm-card-tabs" aria-label={t(locale, ui, "home.cardsSelectorAria")}>
+          {showcase.map((item, idx) => (
+            <ui-tabs-tab value={item.slug} style="display:contents">
+              <button
+                type="button"
+                class:list={["hm-card-tab", `group-${item.group}`]}
+                data-slug={item.slug}
+                data-label={item.label}
+                aria-selected={idx === 0 ? "true" : "false"}
+              >
+                <span class="hm-card-tab__dot" aria-hidden="true"></span>
+                {item.label}
+              </button>
+            </ui-tabs-tab>
+          ))}
+        </ui-tabs-list>
+      </ui-tabs>
+
+      <div class="hm-anatomy">
+        <ol class="hm-callouts hm-callouts--front">
+          {frontCallouts.map((item) => (
+            <li>
+              <b>{item.title}</b>
+              <span>{item.body}</span>
+            </li>
+          ))}
+        </ol>
+
+        <div class="hm-cards" data-home-cards data-initial-slug={initialCard.slug}>
+          <figure class="hm-card-slot">
+            <figcaption class="hm-card-slot__head">
+              <span class="hm-card-slot__badge">
+                <Icon name="ph:scales-bold" aria-hidden="true" />
+                {t(locale, ui, "home.cardFrontSide")}
+              </span>
+              <p>{t(locale, ui, "home.cardFrontSummary")}</p>
+            </figcaption>
+            <div class="hm-card-slot__mount" data-home-card-front>
+              <SubstanceCard substanceKey={initialCard.key} locale={locale} />
+            </div>
+          </figure>
+          <figure class="hm-card-slot">
+            <figcaption class="hm-card-slot__head">
+              <span class="hm-card-slot__badge">
+                <Icon name="ph:shield-warning-bold" aria-hidden="true" />
+                {t(locale, ui, "home.cardBackSide")}
+              </span>
+              <p>{t(locale, ui, "home.cardBackSummary")}</p>
+            </figcaption>
+            <div class="hm-card-slot__mount" data-home-card-back>
+              <SubstanceCard substanceKey={initialCard.key} locale={locale} />
+            </div>
+          </figure>
+        </div>
+
+        <ol class="hm-callouts hm-callouts--back">
+          {backCallouts.map((item) => (
+            <li>
+              <b>{item.title}</b>
+              <span>{item.body}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div class="hm-card-foot">
+        <a
+          class="hm-text-link"
+          href={`${localePath(locale, "/")}${initialCard.slug}`}
+          data-substance={`${localePath(locale, "/")}${initialCard.slug}`}
+          data-home-card-link
+          data-template={t(locale, ui, "home.openFullCard")}
+        >
+          <span data-home-card-link-label>
+            {t(locale, ui, "home.openFullCard").replace("{label}", initialCard.label)}
+          </span>
+          <Icon name="ph:arrow-right-bold" aria-hidden="true" />
+        </a>
+      </div>
+    </section>
+
+    <!-- Compact combo chart teaser -->
+    <section class="hm-section" id="combos" aria-labelledby="home-combo-title">
+      <header class="hm-head">
+        <p class="hm-eyebrow">{t(locale, ui, "home.comboEyebrow")}</p>
+        <h2 id="home-combo-title">{t(locale, ui, "home.comboTitle")}</h2>
+        <p>{t(locale, ui, "home.comboLead")}</p>
+      </header>
+
+      <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+        <defs>
+          {Object.entries(statusIcons).map(([name, icon]) => (
+            <symbol id={`hm-status-${name}`} viewBox="0 0 256 256">
+              <path d={icon.secondary} opacity="0.28" />
+              <path d={icon.primary} />
+            </symbol>
+          ))}
+        </defs>
+      </svg>
+
+      <div class="hm-combo-panel">
+        <div class="hm-matrix-scroll">
+          <table class="hm-matrix" aria-label={t(locale, ui, "comboTable.ariaLabel")}>
+            <thead>
+              <tr>
+                <th scope="col"></th>
+                {teaserRows.map((col) => (
+                  <th scope="col" class={`group-${col.group}`}>
+                    <a
+                      class="hm-matrix__sublink"
+                      href={`${localePath(locale, "/")}${col.slug}`}
+                      data-substance={`${localePath(locale, "/")}${col.slug}`}
+                    >
+                      <span class="hm-matrix__dot" aria-hidden="true"></span>
+                      <span class="hm-matrix__label">{col.label}</span>
+                    </a>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {teaserRows.map((row, ri) => (
+                <tr>
+                  <th scope="row" class={`group-${row.group}`}>
+                    <a
+                      class="hm-matrix__sublink"
+                      href={`${localePath(locale, "/")}${row.slug}`}
+                      data-substance={`${localePath(locale, "/")}${row.slug}`}
+                    >
+                      <span class="hm-matrix__label">{row.label}</span>
+                      <span class="hm-matrix__dot" aria-hidden="true"></span>
+                    </a>
+                  </th>
+                  {teaserRows.map((col, ci) => {
+                    if (ri === ci) {
+                      return (
+                        <td>
+                          <span class={`hm-matrix__self group-${row.group}`} aria-hidden="true"></span>
+                        </td>
+                      );
+                    }
+                    const { definition } = getInteraction(row.key, col.key, locale);
+                    const [aKey, bKey] = sortPair(locale, row.key, col.key);
+                    const slug = pairSlug(aKey, bKey);
+                    const href = `${combosHref}?combo=${slug}`;
+                    return (
+                      <td>
+                        <a
+                          href={href}
+                          class={`hm-matrix__cell status-${definition.statusKey}`}
+                          data-combo={slug}
+                          aria-label={`${row.label} + ${col.label}: ${definition.label}`}
+                          title={`${row.label} + ${col.label} — ${definition.label}`}
+                        >
+                          <svg viewBox="0 0 256 256" aria-hidden="true">
+                            <use href={`#hm-status-${definition.icon}`} />
+                          </svg>
+                        </a>
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="hm-combo-foot">
+          <ul class="hm-legend">
+            {legendDefs.map((def) => (
+              <li class={`status-${def.statusKey}`}>
+                <i aria-hidden="true"></i>
+                {def.label}
+              </li>
+            ))}
+          </ul>
+          <a class="hm-btn hm-btn--primary" href={combosHref}>
+            {t(locale, ui, "home.comboCta").replace("{count}", String(substanceCount))}
+            <Icon name="ph:arrow-right-bold" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Explore more -->
+    <section class="hm-more" aria-label={t(locale, ui, "home.moreAria")}>
+      <a class="hm-more-card" href={extrasHref}>
+        <span class="hm-more-card__kicker">{t(locale, ui, "landing.navExtras")}</span>
+        <h3>{t(locale, ui, "home.moreExtrasTitle")}</h3>
+        <p>{t(locale, ui, "home.moreExtrasBody")}</p>
+        <span class="hm-more-card__go">
+          {t(locale, ui, "home.moreExtrasCta")}
+          <Icon name="ph:arrow-right-bold" aria-hidden="true" />
+        </span>
+      </a>
+      <a class="hm-more-card" href={visionHref} hreflang="en">
+        <span class="hm-more-card__kicker">{t(locale, ui, "landing.navVision")}</span>
+        <h3>{t(locale, ui, "home.moreVisionTitle")}</h3>
+        <p>{t(locale, ui, "home.moreVisionBody")}</p>
+        <span class="hm-more-card__go">
+          {t(locale, ui, "home.moreVisionCta")}
+          <Icon name="ph:arrow-right-bold" aria-hidden="true" />
+        </span>
+      </a>
+    </section>
+  </main>
+
+  <Footer locale={locale} variant="wide" />
+
+  <div id="modal-slot" data-modal-slot data-landing-root={homeRoute}></div>
+
+  <script>
+    import { initHomePage } from "../scripts/home-page.ts";
+    import { initComboModal } from "../scripts/combo-modal.ts";
+    import { initSearchPalette } from "../scripts/search-palette.ts";
+
+    initHomePage();
+    initSearchPalette();
+    const root =
+      document
+        .querySelector<HTMLElement>("[data-modal-slot]")
+        ?.dataset.landingRoot ?? "/";
+    initComboModal({ rootRoute: root });
+  </script>
+</Layout>

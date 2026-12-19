@@ -40,23 +40,25 @@ const active = targets.find((target) => target.active) ?? targets[0]!;
     }
   </ul>
 
-  <details class="lang-switcher__dropdown">
-    <summary class="lang-switcher__summary">
-      <span data-lang-current>{active.code.toUpperCase()}</span>
-      <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true">
-        <path
-          d="M2.5 4.25 6 7.75l3.5-3.5"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.6"
-          stroke-linecap="round"
-          stroke-linejoin="round"></path>
-      </svg>
-    </summary>
-    <ul class="lang-switcher__menu">
+  <ui-menu class="lang-switcher__dropdown" placement="bottom-end">
+    <ui-menu-trigger>
+      <button type="button" class="lang-switcher__summary">
+        <span data-lang-current>{active.code.toUpperCase()}</span>
+        <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true">
+          <path
+            d="M2.5 4.25 6 7.75l3.5-3.5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"></path>
+        </svg>
+      </button>
+    </ui-menu-trigger>
+    <ui-menu-content class="lang-switcher__menu" hidden>
       {
         targets.map((target) => (
-          <li>
+          <ui-menu-item as-child>
             <a
               href={target.href}
               data-locale={target.code}
@@ -68,12 +70,16 @@ const active = targets.find((target) => target.active) ?? targets[0]!;
               {target.code.toUpperCase()}
               <span class="lang-switcher__name">{target.label}</span>
             </a>
-          </li>
+          </ui-menu-item>
         ))
       }
-    </ul>
-  </details>
+    </ui-menu-content>
+  </ui-menu>
 </nav>
+
+<script>
+  import "../scripts/ui-sdk.ts";
+</script>
 
 <script is:inline>
   (() => {
@@ -104,19 +110,6 @@ const active = targets.find((target) => target.active) ?? targets[0]!;
       updateSwitcher(switcher);
       switcher.addEventListener("click", () => updateSwitcher(switcher), {
         capture: true,
-      });
-
-      const dropdown = switcher.querySelector("details");
-      if (!dropdown) return;
-
-      document.addEventListener("click", (event) => {
-        if (!(event.target instanceof Node)) return;
-        if (!dropdown.open || dropdown.contains(event.target)) return;
-        dropdown.open = false;
-      });
-
-      dropdown.addEventListener("keydown", (event) => {
-        if (event.key === "Escape") dropdown.open = false;
       });
     });
   })();
@@ -175,15 +168,12 @@ const active = targets.find((target) => target.active) ?? targets[0]!;
     transition: transform 140ms ease;
   }
 
-  .lang-switcher__dropdown[open] .lang-switcher__summary svg {
+  .lang-switcher__summary[data-open] svg {
     transform: rotate(180deg);
   }
 
   .lang-switcher__menu {
-    position: absolute;
-    top: calc(100% + 6px);
-    right: 0;
-    z-index: 20;
+    z-index: 95;
     display: grid;
     gap: 2px;
     min-width: 7.5rem;

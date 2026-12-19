@@ -1,16 +1,17 @@
 /**
- * Motion for the /about page (views/AboutPage.astro):
- *
- * - the hero mounts the /logo three.js intro (scripts/logo) while on screen;
+ * Motion and 3D interactions for /vision:
+ * - mounts the /logo three.js card-fan intro while the hero is on screen
+ *   (lazy-loaded after idle, 30 fps settled ambience, pauses off screen);
  * - `[data-fly]` cards slide in from their side as they scroll into view,
  *   turning from the branded reverse to the front;
- * - cards tilt under the pointer and their holographic foil follows the light;
- * - text reveals, counters, the nav, the roadmap rail and the Europe map;
- * - looping decorations (pulses, radar, shimmer) pause while off screen.
+ * - cards tilt under the pointer and their holographic foil follows the light
+ *   (writes custom properties onto `.lit` elements only, never subtrees);
+ * - text reveals and number counters run once via IntersectionObserver;
+ * - looping CSS animations pause while off screen;
+ * - @ui-sdk/web <ui-tabs> wave switcher lights up EuropeMap waves cleanly.
  *
- * Scroll positions drive targets; the cards ease towards them, so the motion
- * is scrubbed but never jittery. With reduced motion only static states are
- * applied: cards sit face up and the map lights up without transitions.
+ * With reduced motion only static states are applied: cards sit face up and
+ * the map lights up without transitions.
  */
 
 type Fly = {
@@ -18,7 +19,6 @@ type Fly = {
   body: HTMLElement;
   hc: HTMLElement;
   inner: HTMLElement | null;
-  /** The few elements that draw the light (foil, glare, rainbow seals). */
   lit: HTMLElement[];
   dir: number;
   vertical: boolean;
@@ -27,15 +27,9 @@ type Fly = {
   rest: number;
   current: number;
   hover: boolean;
-  /** Last values written, so an unchanged frame touches nothing. */
   written: Record<string, string>;
 };
 
-/**
- * Writes the light's position onto the elements that draw it. Custom
- * properties inherit, so setting them on the card itself would restyle its
- * whole subtree (a full substance card for the real ones) on every frame.
- */
 function setLight(fly: Fly, values: Record<"--gx" | "--gy" | "--foil" | "--glare", string>): void {
   for (const [name, value] of Object.entries(values)) {
     if (fly.written[name] === value) continue;
@@ -44,7 +38,13 @@ function setLight(fly: Fly, values: Record<"--gx" | "--gy" | "--foil" | "--glare
   }
 }
 
-function setStyle(fly: Fly, key: string, element: HTMLElement | null, property: "transform" | "opacity", value: string): void {
+function setStyle(
+  fly: Fly,
+  key: string,
+  element: HTMLElement | null,
+  property: "transform" | "opacity",
+  value: string,
+): void {
   if (!element || fly.written[key] === value) return;
   fly.written[key] = value;
   element.style[property] = value;
@@ -56,63 +56,40 @@ const easeInOut = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 /
 
 let initialised = false;
 
-export function initAboutPage(): void {
+export function initVisionPage(): void {
   if (initialised) return;
   initialised = true;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  showBackSides();
   pauseOffscreenLoops();
   initHeroLogo(reduce);
   initReveal(reduce);
   initCounters(reduce);
-  const onScroll = [initNav(), initRail(), initEurope(reduce)];
+  initEuropeTabs(reduce);
   const flies = reduce ? undefined : initFlies();
 
-  let queued = false;
-  const frame = () => {
-    queued = false;
-    onScroll.forEach((update) => update());
-  };
-  const schedule = () => {
-    flies?.wake();
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(frame);
-  };
-  window.addEventListener("scroll", schedule, { passive: true });
-  window.addEventListener("resize", schedule, { passive: true });
-  frame();
+  if (flies) {
+    const wake = () => flies.wake();
+    window.addEventListener("scroll", wake, { passive: true });
+    window.addEventListener("resize", wake, { passive: true });
+  }
+
   // Lifts the CSS failsafe that reveals everything if this script never runs.
   document.documentElement.classList.add("lp-ready");
 }
 
-/** Cards marked `data-show-back` present their safety side. */
-function showBackSides(): void {
-  document
-    .querySelectorAll<HTMLInputElement>("[data-show-back] .psy-deck__radio[value='back']")
-    .forEach((radio) => {
-      radio.checked = true;
-    });
-}
-
 /* ---------- Off-screen loops ---------- */
 
-/**
- * Infinite CSS animations only run while their element is on screen. A
- * running one restyles its element on every frame (and re-lays out SVG),
- * which keeps the main thread busy even when nothing visible moves.
- */
 function pauseOffscreenLoops(): void {
+  if (typeof document.getAnimations !== "function" || !("IntersectionObserver" in window)) return;
   const loops = new Map<Element, Animation[]>();
   for (const animation of document.getAnimations()) {
     const effect = animation.effect;
     if (!(effect instanceof KeyframeEffect) || !effect.target) continue;
     if (effect.getComputedTiming().iterations !== Infinity) continue;
-    // The fixed backdrop is always in view.
-    if (effect.target.closest(".lp-ambient")) continue;
     loops.set(effect.target, [...(loops.get(effect.target) ?? []), animation]);
   }
+  if (loops.size === 0) return;
   const observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
@@ -122,7 +99,7 @@ function pauseOffscreenLoops(): void {
         }
       }
     },
-    { rootMargin: "10% 0px" }
+    { rootMargin: "10% 0px" },
   );
   loops.forEach((_, element) => observer.observe(element));
 }
@@ -131,26 +108,20 @@ function pauseOffscreenLoops(): void {
 
 type LogoScene = Awaited<ReturnType<typeof import("./logo/scene").createLogoScene>>;
 
-/**
- * Mounts the three.js logo intro (owned by /logo) in the hero, on a
- * transparent canvas. It loads when the hero first shows, is built once the
- * page is idle (compiling the scene would otherwise hold up the first
- * frames), draws its settled ambience at 30 fps and pauses while the hero is
- * off screen. Offline or without WebGL, the flat logo shows.
- */
 function initHeroLogo(reduce: boolean): void {
   const stage = document.querySelector<HTMLElement>("[data-hero-logo]");
   const canvas = stage?.querySelector<HTMLCanvasElement>("canvas");
   const word = stage?.querySelector<HTMLElement>("[data-hero-word]");
   const letters = word?.querySelector<HTMLElement>("[data-letters]");
   if (!stage || !canvas || !word || !letters) return;
+
   const styles = getComputedStyle(document.documentElement);
   const cards = (JSON.parse(stage.dataset.cards ?? "[]") as Array<{ group: string; slug: string }>).map(
     ({ group, slug }) => ({
       group,
       color: styles.getPropertyValue(`--color-${group}`).trim() || "#888888",
       mask: `/assets/molecules/${slug}.png`,
-    })
+    }),
   );
 
   let scene: LogoScene | undefined;
@@ -158,7 +129,6 @@ function initHeroLogo(reduce: boolean): void {
   let visible = false;
   let box = { x: 0, y: 0, width: 0 };
 
-  // Size the wordmark to the box the scene reserves under the fan.
   const placeWord = () => {
     if (!box.width) return;
     word.style.fontSize = "100px";
@@ -183,7 +153,6 @@ function initHeroLogo(reduce: boolean): void {
         transparent: true,
         settledFps: 30,
         onLayout: (next) => {
-          // The canvas overhangs the stage (its edges fade out): shift into stage space.
           box = { ...next, x: next.x + canvas.offsetLeft, y: next.y + canvas.offsetTop };
           placeWord();
         },
@@ -193,7 +162,7 @@ function initHeroLogo(reduce: boolean): void {
       scene.setActive(visible);
       stage.classList.add("is-ready");
     } catch (error) {
-      console.warn("[about] 3D logo unavailable, showing the flat logo.", error);
+      console.warn("[vision] 3D logo unavailable, showing the flat logo.", error);
       stage.classList.add("is-fallback", "is-wordmark");
     }
   };
@@ -204,11 +173,10 @@ function initHeroLogo(reduce: boolean): void {
       if (!requested && visible) void mount();
       scene?.setActive(visible);
     },
-    { rootMargin: "120px 0px" }
+    { rootMargin: "120px 0px" },
   ).observe(stage);
 }
 
-/** Resolves when the main thread is idle (or soon, where that is unknown). */
 function idle(timeout = 1200): Promise<void> {
   return new Promise((resolve) => {
     if ("requestIdleCallback" in window) window.requestIdleCallback(() => resolve(), { timeout });
@@ -219,8 +187,6 @@ function idle(timeout = 1200): Promise<void> {
 /* ---------- Flying cards ---------- */
 
 function initFlies(): { wake: () => void } {
-  // On phones, rows of cards scroll sideways: those rise from below instead,
-  // so a card flying in from the side never widens its row.
   const phone = window.matchMedia("(max-width: 640px)").matches;
   const flies: Fly[] = [...document.querySelectorAll<HTMLElement>("[data-fly]")].map((root) => {
     const swiped = phone && Boolean(root.closest(".lp-grid, .lp-devices, .lp-visual--social"));
@@ -231,7 +197,11 @@ function initFlies(): { wake: () => void } {
       body: root.querySelector<HTMLElement>(".fly__body")!,
       hc,
       inner: hc.querySelector<HTMLElement>(":scope > .hc__inner"),
-      lit: [...hc.querySelectorAll<HTMLElement>(".hc__foil, .hc__glare, .hc-back__molecule, .pc-seal, .device__glare, .box__holo")],
+      lit: [
+        ...hc.querySelectorAll<HTMLElement>(
+          ".hc__foil, .hc__glare, .hc-back__molecule, .pc-seal, .device__glare, .box__holo",
+        ),
+      ],
       dir: side === "left" ? -1 : side === "right" ? 1 : 0,
       vertical: side === "bottom",
       delay: clamp(Number(root.dataset.flyDelay) || 0, 0, 0.8),
@@ -257,11 +227,10 @@ function initFlies(): { wake: () => void } {
       }
       wake();
     },
-    { rootMargin: "30% 0px 30% 0px" }
+    { rootMargin: "30% 0px 30% 0px" },
   );
   flies.forEach((fly) => observer.observe(fly.root));
 
-  // `.fly` is never transformed, so its box is a stable measure.
   function target(fly: Fly, rect: DOMRect, vh: number): number {
     const center = rect.top + rect.height / 2;
     const start = vh + rect.height * 0.35;
@@ -281,12 +250,25 @@ function initFlies(): { wake: () => void } {
     const rx = fly.vertical ? inv * 45 : 0;
     const ry = inv * fly.dir * -30;
     const rz = fly.rest + inv * (fly.vertical ? 6 : fly.dir * 18);
-    setStyle(fly, "transform", fly.body, "transform", `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg)`);
+    setStyle(
+      fly,
+      "transform",
+      fly.body,
+      "transform",
+      `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg)`,
+    );
     setStyle(fly, "opacity", fly.body, "opacity", clamp(p * 3.5).toFixed(3));
-    if (fly.flip) setStyle(fly, "flip", fly.inner, "transform", `translateZ(calc(var(--hc-depth) * -0.5)) rotateY(${((1 - easeInOut(p)) * 180 * (fly.dir || 1)).toFixed(2)}deg)`);
+    if (fly.flip) {
+      setStyle(
+        fly,
+        "flip",
+        fly.inner,
+        "transform",
+        `translateZ(calc(var(--hc-depth) * -0.5)) rotateY(${((1 - easeInOut(p)) * 180 * (fly.dir || 1)).toFixed(2)}deg)`,
+      );
+    }
     if (fly.hover) return;
 
-    // Subtle sheen as the card turns, kept faint so card copy stays crisp.
     const sweep = Math.sin(Math.PI * p) ** 2;
     const place = clamp((rect.top + rect.height / 2) / vh);
     const gx = 50 + (0.5 - place) * 70 + inv * (fly.dir || 1) * 60;
@@ -303,8 +285,6 @@ function initFlies(): { wake: () => void } {
     const vh = window.innerHeight;
     const step = 1 - Math.pow(1 - 0.14, Math.min(64, now - last) / 16.67);
     last = now;
-    // Measure every card before writing to any: interleaving reads and
-    // writes forces a style and layout pass per card.
     const frame = [...nearby].map((fly) => ({ fly, rect: fly.root.getBoundingClientRect() }));
     let busy = false;
     for (const { fly, rect } of frame) {
@@ -325,8 +305,6 @@ function initFlies(): { wake: () => void } {
     requestAnimationFrame(tick);
   }
 
-  // Start every card in its resting place for the current scroll position,
-  // so jumping to an anchor never leaves cards stranded off-screen above it.
   const vh = window.innerHeight;
   const rects = flies.map((fly) => fly.root.getBoundingClientRect());
   flies.forEach((fly, index) => {
@@ -345,8 +323,6 @@ function initTilt(byHc: Map<HTMLElement, Fly>, wake: () => void): void {
   if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
   const settling = new WeakMap<HTMLElement, number>();
   for (const [hc, fly] of byHc) {
-    // Listen on the untransformed anchor: the tilted card itself would slip
-    // out from under the pointer at its edges and flicker.
     fly.root.addEventListener("pointermove", (event) => {
       const rect = fly.root.getBoundingClientRect();
       const px = clamp((event.clientX - rect.left) / rect.width);
@@ -354,17 +330,29 @@ function initTilt(byHc: Map<HTMLElement, Fly>, wake: () => void): void {
       fly.hover = true;
       hc.toggleAttribute("data-hover", true);
       const maxTilt = hc.classList.contains("hc--real") ? 4 : 8;
-      setStyle(fly, "tilt", hc, "transform", `rotateX(${((0.5 - py) * maxTilt).toFixed(2)}deg) rotateY(${((px - 0.5) * maxTilt * 1.2).toFixed(2)}deg)`);
-      setLight(fly, { "--gx": `${(px * 100).toFixed(1)}%`, "--gy": `${(py * 100).toFixed(1)}%`, "--foil": "0.12", "--glare": "0.16" });
+      setStyle(
+        fly,
+        "tilt",
+        hc,
+        "transform",
+        `rotateX(${((0.5 - py) * maxTilt).toFixed(2)}deg) rotateY(${((px - 0.5) * maxTilt * 1.2).toFixed(2)}deg)`,
+      );
+      setLight(fly, {
+        "--gx": `${(px * 100).toFixed(1)}%`,
+        "--gy": `${(py * 100).toFixed(1)}%`,
+        "--foil": "0.12",
+        "--glare": "0.16",
+      });
     });
     fly.root.addEventListener("pointerleave", () => {
       fly.hover = false;
       hc.removeAttribute("data-hover");
-      // Let the light fade back to its scroll-driven value.
       hc.toggleAttribute("data-settling", true);
       window.clearTimeout(settling.get(hc));
-      settling.set(hc, window.setTimeout(() => hc.removeAttribute("data-settling"), 500));
-      // Back to the stylesheet's resting transform, through its transition.
+      settling.set(
+        hc,
+        window.setTimeout(() => hc.removeAttribute("data-settling"), 500),
+      );
       setStyle(fly, "tilt", hc, "transform", "");
       wake();
     });
@@ -375,7 +363,7 @@ function initTilt(byHc: Map<HTMLElement, Fly>, wake: () => void): void {
 
 function initReveal(reduce: boolean): void {
   const items = document.querySelectorAll<HTMLElement>(".lp-reveal");
-  if (reduce) return;
+  if (reduce || !("IntersectionObserver" in window)) return;
   const observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
@@ -384,12 +372,12 @@ function initReveal(reduce: boolean): void {
         observer.unobserve(entry.target);
       }
     },
-    { rootMargin: "0px 0px -12% 0px" }
+    { rootMargin: "0px 0px -10% 0px" },
   );
   items.forEach((item) => observer.observe(item));
 }
 
-function countTo(element: HTMLElement, to: number, from = 0, duration = 1600): void {
+function countTo(element: HTMLElement, to: number, from = 0, duration = 1200): void {
   const start = performance.now();
   const format = new Intl.NumberFormat("en");
   const step = (now: number) => {
@@ -402,7 +390,7 @@ function countTo(element: HTMLElement, to: number, from = 0, duration = 1600): v
 }
 
 function initCounters(reduce: boolean): void {
-  if (reduce) return;
+  if (reduce || !("IntersectionObserver" in window)) return;
   const observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
@@ -412,93 +400,43 @@ function initCounters(reduce: boolean): void {
         countTo(element, Number(element.dataset.countTo));
       }
     },
-    { rootMargin: "0px 0px -15% 0px" }
+    { rootMargin: "0px 0px -15% 0px" },
   );
   document.querySelectorAll<HTMLElement>("[data-count-to]").forEach((element) => observer.observe(element));
 }
 
-/* ---------- Nav & roadmap rail ---------- */
+/* ---------- Europe wave tabs (ui-tabs, no scroll-jack) ---------- */
 
-function initNav(): () => void {
-  const nav = document.querySelector<HTMLElement>("[data-lp-nav]");
-  const hero = document.querySelector<HTMLElement>("[data-lp-hero]");
-  const links = [...(nav?.querySelectorAll<HTMLAnchorElement>(".lp-nav__links a") ?? [])];
-  const sections = links
-    .map((link) => document.querySelector<HTMLElement>(link.hash))
-    .filter((section): section is HTMLElement => Boolean(section));
-  return () => {
-    if (!nav) return;
-    // Shown once the hero (and its own calls to action) has scrolled away.
-    const past = !hero || hero.getBoundingClientRect().bottom < nav.offsetHeight + 24;
-    const line = window.innerHeight * 0.4;
-    let active: HTMLElement | undefined;
-    for (const section of sections) if (section.getBoundingClientRect().top <= line) active = section;
-    if (active && active.getBoundingClientRect().bottom < line) active = undefined;
-    nav.classList.toggle("is-shown", past);
-    links.forEach((link) => link.classList.toggle("is-active", Boolean(active) && link.hash === `#${active!.id}`));
-  };
-}
+function initEuropeTabs(reduce: boolean): void {
+  const section = document.querySelector<HTMLElement>("[data-vs-europe]");
+  if (!section) return;
+  const tabs = section.querySelector<HTMLElement>("[data-vs-wave-tabs]");
+  const langOut = section.querySelector<HTMLElement>("[data-vs-eu-languages]");
+  const countryOut = section.querySelector<HTMLElement>("[data-vs-eu-countries]");
+  const waveNodes = [...section.querySelectorAll<SVGElement>("[data-wave]")];
 
-function initRail(): () => void {
-  const rail = document.querySelector<HTMLElement>("[data-lp-rail]");
-  const links = [...(rail?.querySelectorAll<HTMLAnchorElement>("[data-rail-link]") ?? [])];
-  const targets = links.map((link) => document.getElementById(link.dataset.railLink!));
-  const first = targets[0];
-  const end = document.getElementById("psycare");
-  return () => {
-    if (!rail || !first || !end) return;
-    const vh = window.innerHeight;
-    const top = first.getBoundingClientRect().top;
-    const bottom = end.getBoundingClientRect().bottom;
-    rail.classList.toggle("is-visible", top < vh * 0.55 && bottom > vh * 0.45);
-    rail.style.setProperty("--rail", clamp((vh * 0.5 - top) / (bottom - top)).toFixed(3));
-    let active = -1;
-    targets.forEach((target, index) => {
-      if (target && target.getBoundingClientRect().top < vh * 0.5) active = index;
-    });
-    links.forEach((link, index) => {
-      link.classList.toggle("is-active", index === active);
-      link.classList.toggle("is-done", index < active);
-    });
-  };
-}
-
-/* ---------- Europe map ---------- */
-
-function initEurope(reduce: boolean): () => void {
-  const section = document.querySelector<HTMLElement>("[data-lp-europe]");
-  if (!section) return () => {};
-  const lit = [...section.querySelectorAll<SVGElement>("[data-wave]")];
-  const steps = [...section.querySelectorAll<HTMLElement>("[data-wave-step]")];
-  const languages = section.querySelector<HTMLElement>("[data-europe-languages]");
-  const countries = section.querySelector<HTMLElement>("[data-europe-countries]");
-  const thresholds = [0.04, 0.3, 0.54, 0.78];
-  let stage = -1;
-
-  const setCount = (element: HTMLElement | null, value: number) => {
+  const animateCount = (element: HTMLElement | null, value: number) => {
     if (!element) return;
     const from = Number(element.textContent?.replace(/\D/g, "")) || 0;
     if (from === value) return;
     if (reduce) element.textContent = String(value);
-    else countTo(element, value, from, 900);
+    else countTo(element, value, from, 700);
   };
 
-  return () => {
-    const rect = section.getBoundingClientRect();
-    const vh = window.innerHeight;
-    section.classList.toggle("is-drawn", rect.top < vh * 0.75);
-    const progress = clamp(-rect.top / Math.max(1, rect.height - vh));
-    const next = rect.top < vh * 0.2 ? thresholds.filter((threshold) => progress >= threshold).length : 0;
-    if (next === stage) return;
-    stage = next;
+  const setStage = (stage: number) => {
     section.dataset.stage = String(stage);
-    lit.forEach((element) => element.classList.toggle("is-lit", Number(element.dataset.wave) <= stage));
-    steps.forEach((step, index) => {
-      step.toggleAttribute("data-active", index + 1 === Math.max(1, stage));
-      step.toggleAttribute("data-done", index + 1 < stage);
+    waveNodes.forEach((node) => {
+      node.classList.toggle("is-lit", Number(node.dataset.wave) <= stage);
     });
-    const shown = steps[Math.max(0, stage - 1)];
-    setCount(languages, Number(shown?.dataset.languages));
-    setCount(countries, Number(shown?.dataset.countries));
+    const tab = tabs?.querySelector<HTMLElement>(`[data-wave-index="${stage}"]`);
+    if (tab?.dataset.languages) animateCount(langOut, Number(tab.dataset.languages));
+    if (tab?.dataset.countries) animateCount(countryOut, Number(tab.dataset.countries));
   };
+
+  setStage(1);
+  tabs?.addEventListener("valuechange", (event) => {
+    if (!(event instanceof CustomEvent)) return;
+    const stage = Number((event.detail as { value?: string | null })?.value ?? 1);
+    if (Number.isFinite(stage) && stage >= 1) setStage(stage);
+  });
 }

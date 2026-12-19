@@ -54,15 +54,14 @@ const hiddenCaution = card.caution.length - shownCaution.length;
   data-substance-key={substanceKey}
   data-unreviewed={unreviewed ? "true" : undefined}
 >
-  <div class="print-face-accent" aria-hidden="true"></div>
+  <header class="print-header print-header--back">
+    <p class="print-kicker">{data.displayName}</p>
+    <h1 class="print-title print-title--back">
+      {t(locale, ui, "card.flipToSafety")}
+    </h1>
+  </header>
 
   <div class="print-face-body">
-    <header class="print-header print-header--back">
-      <p class="print-kicker">{data.displayName}</p>
-      <h1 class="print-title print-title--back">
-        {t(locale, ui, "card.flipToSafety")}
-      </h1>
-    </header>
 
     {c.risks && c.risks.length > 0 && (
       <section class="print-block print-block--risks">

@@ -1,5 +1,6 @@
 import Fuse from "fuse.js";
 import { openModalFromHref } from "./combo-modal.ts";
+import { openToolModalFromHref } from "./tool-modal.ts";
 import { lockPageScroll, unlockPageScroll } from "./scroll-lock.ts";
 import { getPageI18n, getUiString } from "../i18n/client";
 import type { GroupName } from "../data/config";
@@ -647,6 +648,10 @@ export function initSearchPalette(): void {
     const result = currentResults[activeIndex];
     if (!result) return;
     close({ restoreFocus: false, unlockScroll: false });
+    if (result.item.kind === "tool" && openToolModalFromHref(result.item.href)) {
+      unlockPageScroll();
+      return;
+    }
     const opened = await openModalFromHref(result.item.href);
     if (!opened) {
       unlockPageScroll();

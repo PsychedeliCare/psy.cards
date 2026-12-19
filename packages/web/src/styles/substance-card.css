@@ -21,7 +21,7 @@
 .psy-deck {
   container: psy-deck / inline-size;
   --deck-gap: clamp(12px, 1.8cqi, 22px);
-  --deck-offset: 6.5rem;
+  --deck-offset: 5rem;
   position: relative;
   display: grid;
   justify-items: center;
@@ -93,9 +93,9 @@
   /* A6 by default (print parity). Phones get a taller "phone card" below so
      text never drops under ~10.5px; everything else is in em of 1/--card-em. */
   --card-em: 27.5;
-  --card-ratio: calc(148 / 105);
-  --card-max-h-w: max(17rem, calc((100dvh - var(--deck-offset)) / var(--card-ratio)));
-  --card-w: min(100cqi, 30rem, var(--card-max-h-w));
+  --card-ratio: var(--psy-card-ratio);
+  --card-max-h-w: max(16rem, calc((100dvh - var(--deck-offset)) / var(--card-ratio)));
+  --card-w: min(100cqi, var(--psy-card-max-w), var(--card-max-h-w));
   --face-radius: 1.35em;
   --frame-pad: 0.18em;
   --inner-radius: calc(var(--face-radius) - var(--frame-pad));
@@ -156,8 +156,7 @@
 
 @container psy-deck (max-width: 28rem) {
   .psy-card {
-    --card-em: 24;
-    --card-ratio: 1.72;
+    --card-em: 25.5;
   }
 }
 
@@ -2043,8 +2042,8 @@ html[data-color-scheme="light"] .psy-head .molecule-figure {
 /* ---------- Detail modals (A6 cards with matching 105 × 148 ratio) ---------- */
 
 .psy-popover {
-  --pop-w: min(27.5rem, calc(100vw - 24px), calc((100dvh - 32px) * 105 / 148));
-  --pop-h: calc(var(--pop-w) * 148 / 105);
+  --pop-w: var(--psy-card-w);
+  --pop-h: var(--psy-card-h);
   --pop-radius: 1.3em;
   --frame-pad: 0.18em;
   --pop-inner-radius: calc(var(--pop-radius) - var(--frame-pad));
@@ -2717,7 +2716,7 @@ html[data-color-scheme="light"] .psy-head .molecule-figure {
     }
 
     .psy-card {
-      --card-w: min((100cqi - var(--deck-gap)) / 2, 31rem, var(--card-max-h-w));
+      --card-w: min((100cqi - var(--deck-gap)) / 2, var(--psy-card-max-w), var(--card-max-h-w));
       width: calc(var(--card-w) * 2 + var(--deck-gap));
       perspective: none;
       transform: none;
@@ -4823,4 +4822,37 @@ html[data-card-paging] {
   .psy-fx-art[data-fx="unity-web"] circle:nth-of-type(2) { --fx-x: -5px; }
   .psy-fx-art[data-fx="unity-web"] circle:nth-of-type(3) { --fx-y: 4px; }
   .psy-fx-art[data-fx="unity-web"] circle:nth-of-type(4) { --fx-y: -4px; }
+}
+
+/* ---------- Preview mode (scaled-down authentic card front in category stacks) ---------- */
+
+.psy-deck--preview {
+  display: block;
+  gap: 0;
+  container-type: normal;
+}
+
+.psy-card--preview {
+  --card-w: 400px;
+  --card-em: 27.5;
+  width: 400px;
+  font-size: calc(400px / 27.5);
+  perspective: none;
+  transition: none;
+}
+
+.psy-card--preview .psy-card__inner {
+  transform: none;
+  transform-style: flat;
+  transition: none;
+}
+
+.psy-card--preview .psy-face--front {
+  position: relative;
+  transform: none;
+  visibility: visible;
+  height: calc(400px * var(--psy-card-ratio));
+  min-height: calc(400px * var(--psy-card-ratio));
+  max-height: calc(400px * var(--psy-card-ratio));
+  overflow: hidden;
 }

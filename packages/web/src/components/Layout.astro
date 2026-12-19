@@ -20,8 +20,8 @@ interface Props {
   description?: string;
   colorScheme?: "dark" | "light" | "normal";
   headerVariant?: "default" | "event";
-  /** Show the Substances / Combos / Tools / Guides switcher in the sticky header center. */
-  headerView?: "list" | "combos" | "tools" | "guides";
+  /** Show the Substances / Combos / Extras / Vision switcher in the sticky header center. */
+  headerView?: "home" | "substances" | "combos" | "extras" | "vision";
   showLanguageSwitcher?: boolean;
   comboRoute?: string;
   substanceBase?: string;
@@ -141,12 +141,14 @@ const i18nPayload = JSON.stringify({
     <DoseClock locale={locale} />
     <script src="../scripts/pwa.ts"></script>
     <script>
+      import "../scripts/ui-sdk.ts";
       import { initSmilesDrawer } from "../scripts/smiles-drawer.ts";
       import { initSubstanceCards } from "../scripts/substance-card.ts";
       import { initBodyDock } from "../scripts/body-dock.ts";
       import { initLocalInfo } from "../scripts/local-info.ts";
       import { initDoseClock } from "../scripts/dose-clock.ts";
       import { initMarketCart } from "../scripts/market-cart.ts";
+      import { initToolModal } from "../scripts/tool-modal.ts";
 
       initBodyDock();
       initLocalInfo();
@@ -154,6 +156,7 @@ const i18nPayload = JSON.stringify({
       initSmilesDrawer();
       initDoseClock();
       initMarketCart();
+      initToolModal();
     </script>
   </body>
 </html>

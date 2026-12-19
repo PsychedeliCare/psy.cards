@@ -3109,7 +3109,7 @@
         "number": "103",
         "general": "112",
         "poison": null,
-        "poisonNote": null
+        "poisonNote": "No public poison hotline could be verified; call 103 (ambulance)."
       },
       "callingForHelp": "No legal protection. Police are often involved in drug-related medical cases and any possession is a crime. Handing over drugs and actively helping police can exempt (CC art. 328 note).",
       "drugChecking": "No drug checking services exist; harm reduction services are very limited.",
@@ -7364,7 +7364,282 @@
           ]
         }
       },
-      "organisations": []
+      "organisations": [
+        {
+          "id": "drogues-info-service",
+          "name": "Drogues Info Service",
+          "city": null,
+          "scope": "national",
+          "services": [
+            "helpline",
+            "online-counselling",
+            "info"
+          ],
+          "url": "https://www.drogues-info-service.fr",
+          "phone": "0 800 23 13 13",
+          "substances": [
+            "all"
+          ],
+          "featured": true,
+          "description": {
+            "en": "Free, anonymous national helpline on drugs, every day from 8 am, with chat and referral to local help.",
+            "de": "Kostenlose, anonyme nationale Drogen-Hotline, täglich ab 8 Uhr, mit Chat und Vermittlung an Hilfe vor Ort.",
+            "fr": "Ligne nationale gratuite et anonyme sur les drogues, tous les jours dès 8h, avec chat et orientation locale.",
+            "it": "Linea nazionale gratuita e anonima sulle droghe, ogni giorno dalle 8, con chat e invio ai servizi locali."
+          }
+        },
+        {
+          "id": "analyse-ton-prod",
+          "name": "Analyse ton prod'",
+          "city": null,
+          "scope": "national",
+          "services": [
+            "drug-checking",
+            "info"
+          ],
+          "url": "https://www.analysetonprod.fr",
+          "phone": null,
+          "substances": [
+            "all"
+          ],
+          "featured": true,
+          "description": {
+            "en": "Free, anonymous drug checking through a national network of collection points, with a map of sites.",
+            "de": "Kostenloses, anonymes Drug Checking über ein landesweites Netz von Abgabestellen, mit Karte der Standorte.",
+            "fr": "Analyse de produits gratuite et anonyme via un réseau national de lieux de collecte, avec carte interactive.",
+            "it": "Drug checking gratuito e anonimo tramite una rete nazionale di punti di raccolta, con mappa interattiva."
+          }
+        },
+        {
+          "id": "psychoactif",
+          "name": "Psychoactif",
+          "city": null,
+          "scope": "online",
+          "services": [
+            "peer-support",
+            "info",
+            "drug-checking"
+          ],
+          "url": "https://www.psychoactif.org",
+          "phone": null,
+          "substances": [
+            "all"
+          ],
+          "featured": true,
+          "description": {
+            "en": "Peer-run forum for people who use drugs: shared experience, safer-use advice, a wiki and mail-in drug analysis.",
+            "de": "Selbsthilfe-Forum von Menschen, die Drogen konsumieren: Safer-Use-Tipps, Wiki und Substanzanalyse per Post.",
+            "fr": "Forum d'entraide entre personnes qui consomment : conseils de réduction des risques, wiki, analyse à distance.",
+            "it": "Forum di auto-aiuto tra persone che usano droghe: consigli di riduzione del danno, wiki e analisi a distanza."
+          }
+        },
+        {
+          "id": "techno-plus",
+          "name": "Techno+",
+          "city": "Paris, Nantes, Bordeaux",
+          "scope": "national",
+          "services": [
+            "nightlife",
+            "peer-support",
+            "info"
+          ],
+          "url": "https://technoplus.org",
+          "phone": null,
+          "substances": [
+            "all"
+          ],
+          "featured": false,
+          "description": {
+            "en": "Volunteer peer teams at free parties and techno events since 1995, substance info and a drug checking map.",
+            "de": "Ehrenamtliche Peer-Teams auf Free Partys und Techno-Events seit 1995, Substanzinfos und Drug-Checking-Karte.",
+            "fr": "Équipes bénévoles en free party et fêtes techno depuis 1995, infos sur les produits et carte des lieux d'analyse.",
+            "it": "Pari volontari a free party ed eventi techno dal 1995, info sulle sostanze e mappa dei servizi di analisi."
+          }
+        },
+        {
+          "id": "asud",
+          "name": "ASUD",
+          "city": null,
+          "scope": "national",
+          "services": [
+            "peer-support",
+            "info"
+          ],
+          "url": "https://asud.org",
+          "phone": null,
+          "substances": [
+            "all"
+          ],
+          "featured": false,
+          "description": {
+            "en": "Self-support association of people who use drugs: ASUD Journal, substance info and defence of your rights.",
+            "de": "Selbsthilfeverband von Drogengebrauchenden: ASUD Journal, Substanzinfos und Einsatz für deine Rechte.",
+            "fr": "Autosupport des usagers de drogues : ASUD Journal, fiches d'info sur les produits et défense de vos droits.",
+            "it": "Auto-aiuto di persone che usano droghe: ASUD Journal, schede sulle sostanze e difesa dei tuoi diritti."
+          }
+        },
+        {
+          "id": "aides",
+          "name": "AIDES",
+          "city": null,
+          "scope": "national",
+          "services": [
+            "needle-exchange",
+            "counselling",
+            "info"
+          ],
+          "url": "https://www.aides.org/reduction-des-risques-lies-usage-de-drogues",
+          "phone": "0805 160 011",
+          "substances": [
+            "all"
+          ],
+          "featured": false,
+          "description": {
+            "en": "HIV and hepatitis association whose harm reduction centres (CAARUD) offer anonymous, non-judgmental support.",
+            "de": "HIV- und Hepatitis-Organisation, deren Anlaufstellen (CAARUD) anonym und ohne Vorurteile begleiten.",
+            "fr": "Association de lutte contre le VIH et les hépatites, dont les CAARUD accueillent de façon anonyme et bienveillante.",
+            "it": "Associazione contro HIV ed epatiti, con centri di riduzione del danno (CAARUD) anonimi e senza giudizio."
+          }
+        },
+        {
+          "id": "safe-rdr-a-distance",
+          "name": "RdR à distance (SAFE)",
+          "city": null,
+          "scope": "national",
+          "services": [
+            "needle-exchange",
+            "counselling"
+          ],
+          "url": "https://rdr-a-distance.info",
+          "phone": "01 40 09 04 45",
+          "substances": [
+            "all"
+          ],
+          "featured": false,
+          "description": {
+            "en": "Free personalised advice by phone or email, and free consumption equipment sent to you by post.",
+            "de": "Kostenlose persönliche Beratung per Telefon oder E-Mail und kostenloser Postversand von Konsummaterial.",
+            "fr": "Conseil personnalisé gratuit par téléphone ou e-mail et envoi gratuit de matériel de consommation par la poste.",
+            "it": "Consulenza personalizzata gratuita per telefono o e-mail e invio gratuito per posta di materiale per il consumo."
+          }
+        },
+        {
+          "id": "fil-sante-jeunes",
+          "name": "Fil Santé Jeunes",
+          "city": null,
+          "scope": "national",
+          "services": [
+            "helpline",
+            "online-counselling"
+          ],
+          "url": "https://www.filsantejeunes.com",
+          "phone": "0 800 235 236",
+          "substances": [
+            "all"
+          ],
+          "featured": false,
+          "description": {
+            "en": "Free, anonymous helpline and chat for young people aged 12–25 on any health question, daily 9 am–11 pm.",
+            "de": "Kostenlose, anonyme Beratung per Telefon und Chat für 12- bis 25-Jährige zu Gesundheitsfragen, täglich 9–23 Uhr.",
+            "fr": "Écoute gratuite et anonyme par téléphone et chat pour les 12–25 ans, sur toute question de santé, de 9h à 23h.",
+            "it": "Ascolto gratuito e anonimo per telefono e chat per giovani dai 12 ai 25 anni, su ogni tema di salute, 9–23."
+          }
+        },
+        {
+          "id": "centres-antipoison-fr",
+          "name": "Centres antipoison",
+          "city": null,
+          "scope": "national",
+          "services": [
+            "poison-centre",
+            "helpline"
+          ],
+          "url": "https://centres-antipoison.net",
+          "phone": "+33 1 45 42 59 59",
+          "substances": [
+            "all"
+          ],
+          "featured": false,
+          "description": {
+            "en": "Poison centres answering 24/7 through one national number: medical advice on overdoses, mixing and poisonings.",
+            "de": "Giftnotruf rund um die Uhr über eine nationale Nummer: ärztliche Beratung bei Überdosis, Mischkonsum, Vergiftung.",
+            "fr": "Centres antipoison joignables 24h/24 via un numéro national : avis médical en cas de surdose ou d'intoxication.",
+            "it": "Centri antiveleni attivi 24 ore su 24 con un numero nazionale: consulenza medica per overdose o intossicazione."
+          }
+        },
+        {
+          "id": "fetez-clairs",
+          "name": "Fêtez Clairs",
+          "city": "Paris",
+          "scope": "regional",
+          "services": [
+            "nightlife",
+            "info"
+          ],
+          "url": "https://fetez-clairs.org",
+          "phone": "06 75 11 85 07",
+          "substances": [
+            "all"
+          ],
+          "featured": false,
+          "description": {
+            "en": "Harm reduction stands in Paris clubs and parties, run by 13 partner associations, with flyers and supplies.",
+            "de": "Safer-Use-Stände in Pariser Clubs und auf Partys, getragen von 13 Vereinen, mit Flyern und Präventionsmaterial.",
+            "fr": "Stands de réduction des risques en clubs et soirées à Paris, tenus par 13 associations, avec flyers et matériel.",
+            "it": "Stand di riduzione dei rischi nei club e alle feste di Parigi, gestiti da 13 associazioni, con flyer e materiale."
+          }
+        },
+        {
+          "id": "gaia-paris",
+          "name": "Gaïa Paris",
+          "city": "Paris",
+          "scope": "regional",
+          "services": [
+            "consumption-room",
+            "needle-exchange",
+            "naloxone",
+            "drug-checking",
+            "treatment"
+          ],
+          "url": "https://gaia-paris.fr",
+          "phone": "01 77 72 22 15",
+          "substances": [
+            "opioids",
+            "cocaine"
+          ],
+          "featured": false,
+          "description": {
+            "en": "Supervised consumption room and drop-in near Gare du Nord, open daily: sterile equipment, naloxone, nursing care.",
+            "de": "Betreuter Konsumraum und Anlaufstelle beim Gare du Nord, täglich geöffnet: steriles Material, Naloxon, Pflege.",
+            "fr": "Salle de consommation (HSA) et CAARUD près de la gare du Nord, 7j/7 : matériel stérile, naloxone, soins infirmiers.",
+            "it": "Sala di consumo supervisionata e centro vicino alla Gare du Nord, ogni giorno: materiale sterile, naloxone, cure."
+          }
+        },
+        {
+          "id": "ithaque-strasbourg",
+          "name": "Ithaque (Argos)",
+          "city": "Strasbourg",
+          "scope": "regional",
+          "services": [
+            "consumption-room",
+            "needle-exchange",
+            "treatment",
+            "nightlife"
+          ],
+          "url": "https://ithaque-asso.fr",
+          "phone": "03 88 52 04 04",
+          "substances": [
+            "all"
+          ],
+          "featured": false,
+          "description": {
+            "en": "Strasbourg drop-in and Argos supervised consumption room (daily 1–7 pm), plus addiction care and party outreach.",
+            "de": "Anlaufstelle und betreuter Konsumraum Argos in Strassburg (täglich 13–19 Uhr), Suchtbehandlung und Partyarbeit.",
+            "fr": "CAARUD et halte soins addictions Argos à Strasbourg (tous les jours 13h–19h), soins et prévention en milieu festif.",
+            "it": "Centro a bassa soglia e sala di consumo Argos a Strasburgo (ogni giorno 13–19), cure e presenza alle feste."
+          }
+        }
+      ]
     },
     "GB": {
       "country": "GB",
@@ -10125,7 +10400,212 @@
           ]
         }
       },
-      "organisations": []
+      "organisations": [
+        {
+          "id": "telefono-verde-droga",
+          "name": "Telefono Verde Droga (ISS)",
+          "city": null,
+          "scope": "national",
+          "services": [
+            "helpline",
+            "info"
+          ],
+          "url": "https://www.iss.it/cndd-telefono-verde-dipendenze",
+          "phone": "800 186070",
+          "substances": [
+            "all"
+          ],
+          "featured": true,
+          "description": {
+            "en": "Free, anonymous national drug helpline run by psychologists at Italy's health institute, Mon–Fri 10–19:30.",
+            "de": "Kostenlose, anonyme nationale Drogen-Hotline mit Psychologen des Gesundheitsinstituts ISS, Mo–Fr 10–19.30 Uhr.",
+            "fr": "Ligne nationale gratuite et anonyme sur les drogues, tenue par des psychologues de l'ISS, lun–ven 10h–19h30.",
+            "it": "Numero verde nazionale gratuito e anonimo sulle droghe, con psicologi dell'ISS, dal lunedì al venerdì 10–19.30."
+          }
+        },
+        {
+          "id": "neutravel",
+          "name": "Progetto Neutravel",
+          "city": "Torino",
+          "scope": "regional",
+          "services": [
+            "drug-checking",
+            "nightlife",
+            "counselling",
+            "info"
+          ],
+          "url": "https://www.neutravel.net",
+          "phone": "+39 388 341 8513",
+          "substances": [
+            "all"
+          ],
+          "featured": true,
+          "description": {
+            "en": "Anonymous drug checking at Turin's drop-ins and at parties, plus Intermedium: support after altered states.",
+            "de": "Anonymes Drug Checking in Turiner Drop-ins und auf Partys, dazu Intermedium: Begleitung nach Rauscherfahrungen.",
+            "fr": "Drug checking anonyme dans les drop-in de Turin et en soirée, et Intermedium : soutien après des états modifiés.",
+            "it": "Drug checking anonimo nei drop-in di Torino e alle feste, e Intermedium: supporto psicologico sugli stati alterati."
+          }
+        },
+        {
+          "id": "itardd",
+          "name": "ITARDD – Rete Italiana Riduzione del Danno",
+          "city": null,
+          "scope": "national",
+          "services": [
+            "peer-support",
+            "info"
+          ],
+          "url": "https://www.itardd.it",
+          "phone": null,
+          "substances": [
+            "all"
+          ],
+          "featured": false,
+          "description": {
+            "en": "Italian harm reduction network of workers, associations and people who use drugs, with open mailing lists.",
+            "de": "Italienisches Harm-Reduction-Netzwerk von Fachleuten, Vereinen und Konsumierenden, mit offenen Mailinglisten.",
+            "fr": "Réseau italien de RdR réunissant professionnels, associations et personnes qui consomment, avec listes ouvertes.",
+            "it": "Rete italiana di riduzione del danno: operatori, associazioni e persone che usano droghe, con mailing list aperte."
+          }
+        },
+        {
+          "id": "forum-droghe",
+          "name": "Forum Droghe / Fuoriluogo",
+          "city": null,
+          "scope": "national",
+          "services": [
+            "info"
+          ],
+          "url": "https://www.fuoriluogo.it",
+          "phone": null,
+          "substances": [
+            "all"
+          ],
+          "featured": false,
+          "description": {
+            "en": "Association for drug policy reform since 1995; its site Fuoriluogo covers drugs, rights and harm reduction.",
+            "de": "Verein für eine Reform der Drogenpolitik seit 1995; seine Website Fuoriluogo informiert zu Drogen und Rechten.",
+            "fr": "Association pour une réforme des politiques des drogues depuis 1995 ; son site Fuoriluogo informe sur les droits.",
+            "it": "Associazione per la riforma delle politiche sulle droghe dal 1995; il sito Fuoriluogo informa su droghe e diritti."
+          }
+        },
+        {
+          "id": "lab57",
+          "name": "Lab57 – Alchemica",
+          "city": "Bologna",
+          "scope": "regional",
+          "services": [
+            "drug-checking",
+            "nightlife",
+            "counselling",
+            "info"
+          ],
+          "url": "https://lab57.indivia.net",
+          "phone": null,
+          "substances": [
+            "all"
+          ],
+          "featured": false,
+          "description": {
+            "en": "Bologna collective: substance info, rapid testing at free parties and free advice by appointment or Telegram.",
+            "de": "Kollektiv aus Bologna: Substanzinfos, Schnelltests auf Free Partys, Gratisberatung mit Termin oder per Telegram.",
+            "fr": "Collectif de Bologne : infos produits, tests rapides en free party, conseils gratuits sur rendez-vous ou Telegram.",
+            "it": "Collettivo bolognese: info sulle sostanze, test rapido alle feste e consulenza gratuita su appuntamento o Telegram."
+          }
+        },
+        {
+          "id": "villa-maraini",
+          "name": "Fondazione Villa Maraini",
+          "city": "Roma",
+          "scope": "regional",
+          "services": [
+            "needle-exchange",
+            "naloxone",
+            "treatment",
+            "counselling"
+          ],
+          "url": "https://villamaraini.it",
+          "phone": "06 558 77 77",
+          "substances": [
+            "all"
+          ],
+          "featured": false,
+          "description": {
+            "en": "Red Cross-linked centre in Rome, open 24/7: street units with syringe exchange, naloxone for overdoses, treatment.",
+            "de": "Rotkreuz-nahes Zentrum in Rom, rund um die Uhr offen: Streetwork mit Spritzentausch, Naloxon, Behandlung.",
+            "fr": "Centre lié à la Croix-Rouge à Rome, ouvert 24h/24 : unités de rue, échange de seringues, naloxone, soins.",
+            "it": "Centro di Roma legato alla Croce Rossa, aperto h24: unità di strada, scambio siringhe, naloxone, cure."
+          }
+        },
+        {
+          "id": "progetto-nautilus",
+          "name": "Progetto Nautilus",
+          "city": "Roma",
+          "scope": "regional",
+          "services": [
+            "nightlife",
+            "info"
+          ],
+          "url": "http://www.progettonautilus.it",
+          "phone": "347 323 2579",
+          "substances": [
+            "all"
+          ],
+          "featured": false,
+          "description": {
+            "en": "Lazio region's mobile unit at clubs, parties and festivals: substance info and help in emergencies.",
+            "de": "Mobile Einheit der Region Latium in Clubs, auf Partys und Festivals: Substanzinfos und Hilfe im Notfall.",
+            "fr": "Unité mobile du Latium dans les clubs, fêtes et festivals : infos sur les produits et aide en cas d'urgence.",
+            "it": "Unità mobile della Regione Lazio in locali, feste e festival: info sulle sostanze e intervento nelle emergenze."
+          }
+        },
+        {
+          "id": "gruppo-abele",
+          "name": "Gruppo Abele",
+          "city": "Torino",
+          "scope": "regional",
+          "services": [
+            "counselling",
+            "treatment",
+            "info"
+          ],
+          "url": "https://www.gruppoabele.org/it-schede-7-cura_delle_dipendenze",
+          "phone": "+39 011 2486221",
+          "substances": [
+            "all"
+          ],
+          "featured": false,
+          "description": {
+            "en": "Turin association with a first-contact listening service, a daytime drop-in and a street outreach team.",
+            "de": "Turiner Verein mit Erstberatung, Tages-Drop-in und Streetwork für Menschen, die Drogen konsumieren.",
+            "fr": "Association de Turin : accueil et première écoute, drop-in de jour et équipe de rue.",
+            "it": "Associazione torinese con accoglienza e primo ascolto, drop-in diurno e unità di strada per chi usa sostanze."
+          }
+        },
+        {
+          "id": "cav-milano",
+          "name": "Centro Antiveleni di Milano (Niguarda)",
+          "city": "Milano",
+          "scope": "regional",
+          "services": [
+            "poison-centre",
+            "helpline"
+          ],
+          "url": "https://www.centroantiveleni.org",
+          "phone": "02 66101029",
+          "substances": [
+            "all"
+          ],
+          "featured": false,
+          "description": {
+            "en": "Poison centre emergency line answering 24/7 all year: medical advice on overdoses and suspected poisonings.",
+            "de": "Notfallnummer des Giftzentrums, rund um die Uhr an 365 Tagen: ärztliche Beratung bei Überdosis oder Vergiftung.",
+            "fr": "Ligne d'urgence du centre antipoison, 24h/24 toute l'année : avis médical en cas de surdose ou d'intoxication.",
+            "it": "Numero di emergenza del centro antiveleni, 24 ore su 24 tutto l'anno, per overdose o sospetta intossicazione."
+          }
+        }
+      ]
     },
     "LI": {
       "country": "LI",
@@ -11723,7 +12203,7 @@
         "number": "112",
         "general": "112",
         "poison": null,
-        "poisonNote": null
+        "poisonNote": "No national public poison hotline could be verified; call 112."
       },
       "callingForHelp": "No Good Samaritan law is known. Medical staff are bound by confidentiality, but police may become involved; small-amount possession and use are contraventions, not crimes.",
       "drugChecking": "No drug checking service is known to operate in Moldova.",
@@ -13145,7 +13625,7 @@
         "number": "112",
         "general": "112",
         "poison": null,
-        "poisonNote": null
+        "poisonNote": "The national poison centre (NVIC) only advises health professionals; the public should call 112 or a GP/out-of-hours doctor (huisartsenpost)."
       },
       "callingForHelp": "Ambulance staff are bound by medical confidentiality and police are not normally called for an overdose. No Good Samaritan law, but small personal amounts are rarely prosecuted.",
       "drugChecking": "Legal and widespread: the DIMS network (Trimbos Institute) offers anonymous testing at dozens of locations nationwide.",
@@ -16078,7 +16558,7 @@
         "number": "112",
         "general": "112",
         "poison": null,
-        "poisonNote": null
+        "poisonNote": "No separate public poison hotline could be verified; call 112."
       },
       "callingForHelp": "No Good Samaritan law, but possession for own use is only a misdemeanour and medical staff are bound by confidentiality. Police may attend if there is a death or violence.",
       "drugChecking": "Legal and free: DrogArt runs anonymous drug checking in Ljubljana and Maribor (lab analysis by NLZOH) and reagent testing.",
@@ -17536,7 +18016,7 @@
         "number": "103",
         "general": "112",
         "poison": null,
-        "poisonNote": null
+        "poisonNote": "No national public poison hotline could be verified; call 103 or 112."
       },
       "callingForHelp": "No Good Samaritan law. Medical confidentiality applies, but police may be involved. Voluntarily starting drug treatment exempts from criminal liability for basic possession (CC art. 309(4)).",
       "drugChecking": "No established public drug checking service is known; its legal status is unclear.",

@@ -6,17 +6,28 @@ import { t } from "../i18n/ui";
 
 interface Props {
   locale?: Locale;
-  active: "list" | "wheel";
+  active: "categories" | "list" | "wheel";
 }
 
 const { locale = "en", active } = Astro.props;
 const ui = getUiMessages(locale);
-const listHref = localePath(locale, "/");
+const categoriesHref = localePath(locale, "/substances");
+const listHref = `${localePath(locale, "/substances")}?view=list`;
 const wheelHref = localePath(locale, "/wheel");
 ---
 
 <nav class="browse-switch" data-browse-switch aria-label={t(locale, ui, "landing.browseSwitchAria")}>
   <ul>
+    <li>
+      <a
+        href={categoriesHref}
+        class:list={["browse-switch__link", active === "categories" && "is-active"]}
+        data-browse-view="categories"
+        aria-current={active === "categories" ? "page" : undefined}
+      >
+        {t(locale, ui, "landing.viewCategories")}
+      </a>
+    </li>
     <li>
       <a
         href={listHref}

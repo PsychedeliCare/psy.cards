@@ -9,6 +9,7 @@
 import Layout from "../components/Layout.astro";
 import BrowseViewSwitcher from "../components/BrowseViewSwitcher.astro";
 import SubstanceCard from "../components/SubstanceCard.astro";
+import SubstanceCombobox from "../components/SubstanceCombobox.astro";
 import SubstanceDial from "../components/SubstanceDial.astro";
 import Footer from "../components/Footer.astro";
 import type { Locale } from "../i18n/locales";
@@ -51,7 +52,7 @@ const categories: DialCategoryInput[] = visibleGroupOrder.map((group) => ({
 const initial = categories[0]!.substances[0]!;
 ---
 
-<Layout locale={locale} title={title} headerView="list">
+<Layout locale={locale} title={title} headerView="substances">
   <main class="wheel-page">
     <div class="wheel-layout">
       <aside class="wheel-explorer" aria-label={t(locale, ui, "dial.heading")}>
@@ -67,17 +68,20 @@ const initial = categories[0]!.substances[0]!;
             </button>
             <div class="wheel-picker">
               <label for="wheel-substance" data-dial-group>{groupLabels[initial.group]}</label>
-              <select id="wheel-substance" data-dial-select aria-label={t(locale, ui, "dial.choose")}>
-                {categories.map((category) => (
-                  <optgroup label={category.label}>
-                    {category.substances.map((substance) => (
-                      <option value={substance.slug} selected={substance.key === initial.key}>
-                        {substance.unreviewed ? `${substance.label} (${badgeShort})` : substance.label}
-                      </option>
-                    ))}
-                  </optgroup>
-                ))}
-              </select>
+              <SubstanceCombobox
+                locale={locale}
+                id="wheel-substance"
+                value={initial.slug}
+                ariaLabel={t(locale, ui, "dial.choose")}
+                dataAttr="data-dial-select"
+                options={categories.flatMap((category) =>
+                  category.substances.map((substance) => ({
+                    value: substance.slug,
+                    label: substance.unreviewed ? `${substance.label} (${badgeShort})` : substance.label,
+                    group: substance.group,
+                  }))
+                )}
+              />
             </div>
             <button type="button" data-dial-next aria-label={t(locale, ui, "dial.next")}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m10 6 6 6-6 6" /></svg>

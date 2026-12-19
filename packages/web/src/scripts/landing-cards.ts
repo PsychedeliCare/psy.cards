@@ -1,10 +1,11 @@
 /**
- * Landing page substance list:
- * - staggered entrance
- * - category tab filtering via anime.js createLayout
- * - desktop list+detail pane (same two-column reading as /wheel)
- *
- * On compact viewports, detail still opens via the shared combo modal.
+ * Substances page (/substances):
+ * - Default mode ("stacks" / Categories): 8 scroll-snapping category columns
+ *   (7 Drug Wheel + 1 Medication), each with title, description and a swipeable
+ *   stack of scaled-down real substance cards. Tapping a card opens the full
+ *   two-sided modal (showing both sides when space allows).
+ * - Detail mode ("detail" / List): classic List + Detail view, shown when the
+ *   user clicks the List pill or visits ?view=list or ?s=<slug>.
  */
 
 import {
@@ -21,8 +22,11 @@ import { CARD_PAGE_EVENT, hostCardPager, prefetchedCard, type CardPageDetail } f
 const DESKTOP_MQ = "(min-width: 821px)";
 const CARD_UPDATE_DEBOUNCE_MS = 160;
 const UNREVIEWED_STORAGE_KEY = "psy-show-unreviewed";
+const SWIPE_THRESHOLD_PX = 36;
+const STACK_CARD_REF_WIDTH = 400;
 
 let layout: AutoLayout | null = null;
+let pageRoot: HTMLElement | null = null;
 let listRoot: HTMLElement | null = null;
 let detailRoot: HTMLElement | null = null;
 let statusRoot: HTMLElement | null = null;
@@ -40,8 +44,8 @@ let cardToken = 0;
 let cardTimer = 0;
 let cardRequest: AbortController | undefined;
 let cardAnimation: JSAnimation | undefined;
-/** The card a swipe or an arrow key asked for: card-pager.ts brings it in. */
 let pagedSlug = "";
+let stacksUpdater: (() => void) | null = null;
 const cardCache = new Map<string, string>();
 
 function prefersReducedMotion(): boolean {
@@ -73,6 +77,21 @@ function getCards(): HTMLElement[] {
   return Array.from(listRoot.querySelectorAll<HTMLElement>("[data-list-card]"));
 }
 
+function ensureLayout(): void {
+  if (layout || !listRoot || pageRoot?.dataset.browseMode !== "detail") return;
+  try {
+    layout = createLayout(listRoot, {
+      children: "[data-list-card]",
+      duration: 420,
+      ease: "out(3)",
+      enterFrom: { opacity: 0, scale: 0.96 },
+      leaveTo: { opacity: 0, scale: 0.96 },
+    });
+  } catch {
+    layout = null;
+  }
+}
+
 function setTabState(tabId: string): void {
   document.querySelectorAll<HTMLElement>("[data-landing-nav] [data-tab]").forEach((tab) => {
     const active = tab.dataset.tab === tabId;
@@ -82,7 +101,6 @@ function setTabState(tabId: string): void {
   });
 }
 
-/** Height of everything pinned above the list, including the fade below the bar. */
 function stickyListOffset(): number {
   const chrome = document.querySelector<HTMLElement>(".browse-chrome");
   if (!chrome) {
@@ -138,9 +156,9 @@ function applyFilter(
     }
   };
 
-  if (!shouldAnimate || !layout || reducedMotion) {
+  if (!shouldAnimate || !layout || reducedMotion || pageRoot?.dataset.browseMode !== "detail") {
     run();
-    if (scroll) scrollFirstItemIntoView();
+    if (scroll && pageRoot?.dataset.browseMode === "detail") scrollFirstItemIntoView();
     return;
   }
 
@@ -165,10 +183,11 @@ function applyShowUnreviewed(
     writeShowUnreviewedPreference(visible);
   }
 
-  const toggle = document.querySelector<HTMLInputElement>("[data-landing-unreviewed-toggle]");
-  if (toggle) {
-    toggle.checked = visible;
-  }
+  document
+    .querySelectorAll<HTMLInputElement>("[data-landing-unreviewed-toggle]")
+    .forEach((toggle) => {
+      toggle.checked = visible;
+    });
 
   const unreviewedTab = document.querySelector<HTMLElement>(
     '[data-landing-nav] [data-tab="unreviewed"]'
@@ -182,6 +201,7 @@ function applyShowUnreviewed(
   }
 
   applyFilter(activeGroup, { animate: shouldAnimate, scroll: false });
+  stacksUpdater?.();
 
   if (!visible && selectedSlug) {
     const selectedCard = getCards().find((card) => card.dataset.slug === selectedSlug);
@@ -197,33 +217,6 @@ function applyShowUnreviewed(
       }
     }
   }
-}
-
-function runEntrance(): void {
-  const allCards = getCards();
-  if (!allCards.length) return;
-
-  for (const card of allCards) {
-    card.style.opacity = "1";
-    card.style.transform = "";
-  }
-
-  const visibleCards = allCards.filter(
-    (card) => !card.classList.contains("is-filtered-out")
-  );
-  if (!visibleCards.length || reducedMotion) return;
-
-  for (const card of visibleCards) {
-    card.style.opacity = "0";
-  }
-
-  animate(visibleCards, {
-    opacity: [0, 1],
-    y: [18, 0],
-    delay: stagger(40, { from: "first" }),
-    duration: 520,
-    ease: "out(3)",
-  });
 }
 
 function handleTabClick(event: MouseEvent): void {
@@ -259,9 +252,43 @@ function setCardStatus(message?: string, failed = false): void {
   detailRoot?.setAttribute("aria-busy", message && !failed ? "true" : "false");
 }
 
+function isSubstancesPath(): boolean {
+  const path = window.location.pathname;
+  return /\/substances\/?$/.test(path);
+}
+
+function setBrowseSwitchActive(active: "categories" | "list" | "wheel"): void {
+  document.querySelectorAll<HTMLAnchorElement>("[data-browse-switch] a[data-browse-view]").forEach((link) => {
+    const isActive = link.dataset.browseView === active;
+    link.classList.toggle("is-active", isActive);
+    if (isActive) {
+      link.setAttribute("aria-current", "page");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  });
+}
+
 function routeFor(slug: string): string {
   const url = new URL(window.location.href);
+  url.searchParams.delete("view");
   url.searchParams.set("s", slug);
+  url.hash = "";
+  return `${url.pathname}${url.search}`;
+}
+
+function stacksRoute(): string {
+  const url = new URL(window.location.href);
+  url.searchParams.delete("s");
+  url.searchParams.delete("view");
+  url.hash = "";
+  return `${url.pathname}${url.search}`;
+}
+
+function listRoute(): string {
+  const url = new URL(window.location.href);
+  url.searchParams.delete("s");
+  url.searchParams.set("view", "list");
   url.hash = "";
   return `${url.pathname}${url.search}`;
 }
@@ -271,6 +298,42 @@ function pushSelection(slug: string): void {
   const current = `${window.location.pathname}${window.location.search}`;
   if (current === next) return;
   history.pushState({ psyList: slug }, "", next);
+}
+
+function enterDetailMode(slug: string, push: boolean): void {
+  if (!pageRoot) return;
+  pageRoot.dataset.browseMode = "detail";
+  setBrowseSwitchActive("list");
+  ensureLayout();
+  scheduleCardUpdate(slug, push, true);
+  requestAnimationFrame(() => {
+    const card = getCards().find((item) => item.dataset.slug === slug);
+    card?.scrollIntoView({ block: "nearest" });
+  });
+}
+
+function enterListMode(push: boolean): void {
+  if (!pageRoot) return;
+  pageRoot.dataset.browseMode = "detail";
+  setBrowseSwitchActive("list");
+  ensureLayout();
+  if (push) {
+    const next = selectedSlug ? routeFor(selectedSlug) : listRoute();
+    const current = `${window.location.pathname}${window.location.search}`;
+    if (current !== next) history.pushState({ psyList: selectedSlug || true }, "", next);
+  }
+}
+
+function enterStacksMode(push: boolean): void {
+  if (!pageRoot) return;
+  pageRoot.dataset.browseMode = "stacks";
+  setBrowseSwitchActive("categories");
+  if (push) {
+    const next = stacksRoute();
+    const current = `${window.location.pathname}${window.location.search}`;
+    if (current !== next) history.pushState({ psyStacks: true }, "", next);
+  }
+  window.scrollTo({ top: 0, behavior: "auto" });
 }
 
 function scheduleCardUpdate(slug: string, push: boolean, immediate = false): void {
@@ -307,7 +370,6 @@ async function updateCard(slug: string, push: boolean): Promise<void> {
   setCardStatus(getUiString("dial.loading", "Loading substance card…"));
   let html = cardCache.get(slug);
   if (html === undefined) {
-    // Paging fetches the next card ahead of the swipe (card-pager.ts).
     const ahead = await prefetchedCard(slug);
     if (token !== cardToken) return;
     if (ahead) {
@@ -343,7 +405,6 @@ async function updateCard(slug: string, push: boolean): Promise<void> {
   if (push) pushSelection(slug);
   const paged = pagedSlug === slug;
   pagedSlug = "";
-  // A paged card slides in from the side it came from instead.
   if (!reducedMotion && !paged) {
     cardAnimation = animate(detailRoot, {
       opacity: [0, 1],
@@ -370,7 +431,6 @@ function handleListClick(event: MouseEvent): void {
   scheduleCardUpdate(slug, true);
 }
 
-/** The list as it shows: paging skips what the filters hide. */
 function visibleSlugs(): string[] {
   return getCards()
     .filter((card) => cardMatchesFilter(card, activeGroup))
@@ -378,7 +438,6 @@ function visibleSlugs(): string[] {
     .filter(Boolean);
 }
 
-/** A swipe or an arrow key on the detail card asks for the substance next to it. */
 function handleCardPage(event: Event): void {
   const deck = event.target;
   if (!detailRoot || !(deck instanceof Node) || !detailRoot.contains(deck)) return;
@@ -395,33 +454,238 @@ function slugFromLocation(): string | null {
   return new URL(window.location.href).searchParams.get("s");
 }
 
+function viewFromLocation(): string | null {
+  return new URL(window.location.href).searchParams.get("view");
+}
+
 function handlePopState(): void {
-  if (!detailRoot) return;
-  const slug = slugFromLocation() ?? detailRoot.dataset.initialSlug ?? "";
-  if (!slug) return;
-  scheduleCardUpdate(slug, false);
+  if (!isSubstancesPath()) return;
+  const slug = slugFromLocation();
+  if (slug && getCards().some((card) => card.dataset.slug === slug)) {
+    enterDetailMode(slug, false);
+  } else if (viewFromLocation() === "list") {
+    enterListMode(false);
+  } else {
+    enterStacksMode(false);
+  }
+}
+
+/* ---------- 8-category swipeable A6 card stacks ---------- */
+
+function initCategoryStacks(): () => void {
+  const cols = [...document.querySelectorAll<HTMLElement>("[data-cat-col]")];
+  if (cols.length === 0) return () => {};
+
+  const decks: HTMLElement[] = [];
+  const updateDeckScale = (deck: HTMLElement) => {
+    const w = deck.clientWidth;
+    if (w > 0) {
+      deck.style.setProperty("--cat-scale", (w / STACK_CARD_REF_WIDTH).toFixed(4));
+    }
+  };
+  const resizeObserver =
+    typeof ResizeObserver === "function"
+      ? new ResizeObserver((entries) => {
+          for (const entry of entries) {
+            if (entry.target instanceof HTMLElement) {
+              updateDeckScale(entry.target);
+            }
+          }
+        })
+      : null;
+
+  const updaters: Array<() => void> = [];
+
+  for (const col of cols) {
+    const deck = col.querySelector<HTMLElement>("[data-cat-deck]");
+    const allCards = [...col.querySelectorAll<HTMLElement>("[data-stack-card]")];
+    const controls = col.querySelector<HTMLElement>("[data-cat-controls]");
+    const indexEl = col.querySelector<HTMLElement>("[data-cat-index]");
+    const countEl = col.querySelector<HTMLElement>("[data-cat-count]");
+    const prevBtn = col.querySelector<HTMLButtonElement>("[data-cat-prev]");
+    const nextBtn = col.querySelector<HTMLButtonElement>("[data-cat-next]");
+    if (!deck || allCards.length === 0) continue;
+
+    decks.push(deck);
+    updateDeckScale(deck);
+    resizeObserver?.observe(deck);
+
+    let activeIndex = 0;
+    let dragged = false;
+    let dragCard: HTMLElement | null = null;
+    let pointerId: number | null = null;
+    let startX = 0;
+    let startY = 0;
+    let lockedHorizontal = false;
+    let dx = 0;
+
+    const getVisible = () =>
+      allCards.filter((card) => showUnreviewed || card.dataset.unreviewed !== "true");
+
+    const renderStack = () => {
+      const visible = getVisible();
+      allCards.forEach((card) => {
+        const hide = !showUnreviewed && card.dataset.unreviewed === "true";
+        card.classList.toggle("is-filtered-out", hide);
+        if (hide) card.dataset.depth = "hidden";
+      });
+
+      col.hidden = visible.length === 0;
+      if (countEl) countEl.textContent = String(visible.length);
+      if (controls) controls.hidden = visible.length <= 1;
+      if (visible.length === 0) return;
+
+      activeIndex = ((activeIndex % visible.length) + visible.length) % visible.length;
+      if (indexEl) indexEl.textContent = `${activeIndex + 1} / ${visible.length}`;
+
+      visible.forEach((card, i) => {
+        const rel = (i - activeIndex + visible.length) % visible.length;
+        card.dataset.depth = rel === 0 ? "0" : rel === 1 ? "1" : rel === 2 ? "2" : "hidden";
+        card.style.transform = "";
+        card.style.opacity = "";
+      });
+    };
+
+    const step = (delta: 1 | -1) => {
+      const visible = getVisible();
+      if (visible.length <= 1) return;
+      activeIndex = (activeIndex + delta + visible.length) % visible.length;
+      renderStack();
+    };
+
+    prevBtn?.addEventListener("click", () => step(-1));
+    nextBtn?.addEventListener("click", () => step(1));
+
+    // Horizontal swipe on top card (vertical scroll stays free via touch-action: pan-y).
+    deck.addEventListener("pointerdown", (event) => {
+      if (event.button !== 0 && event.pointerType === "mouse") return;
+      const visible = getVisible();
+      if (visible.length <= 1) return;
+      const top = visible[activeIndex];
+      if (!top || !top.contains(event.target as Node)) return;
+      pointerId = event.pointerId;
+      dragCard = top;
+      startX = event.clientX;
+      startY = event.clientY;
+      dx = 0;
+      dragged = false;
+      lockedHorizontal = false;
+    });
+
+    deck.addEventListener("pointermove", (event) => {
+      if (pointerId !== event.pointerId || !dragCard) return;
+      const moveX = event.clientX - startX;
+      const moveY = event.clientY - startY;
+      if (!lockedHorizontal) {
+        if (Math.abs(moveX) < 10 && Math.abs(moveY) < 10) return;
+        if (Math.abs(moveY) > Math.abs(moveX)) {
+          pointerId = null;
+          dragCard = null;
+          return;
+        }
+        lockedHorizontal = true;
+        dragged = true;
+        dragCard.classList.add("is-dragging");
+        try {
+          dragCard.setPointerCapture(event.pointerId);
+        } catch {
+          // Ignore capture errors on synthetic pointers.
+        }
+      }
+      dx = moveX;
+      const rotate = dx * 0.045;
+      dragCard.style.transform = `translate3d(${dx.toFixed(1)}px, ${Math.min(18, Math.abs(dx) * 0.08).toFixed(1)}px, 0) rotate(${rotate.toFixed(2)}deg)`;
+    });
+
+    const endDrag = (event: PointerEvent) => {
+      if (pointerId !== event.pointerId || !dragCard) return;
+      const card = dragCard;
+      const deltaX = dx;
+      card.classList.remove("is-dragging");
+      pointerId = null;
+      dragCard = null;
+      dx = 0;
+
+      if (!lockedHorizontal) return;
+      if (Math.abs(deltaX) >= SWIPE_THRESHOLD_PX) {
+        step(deltaX < 0 ? 1 : -1);
+      } else {
+        card.style.transform = "";
+      }
+    };
+
+    deck.addEventListener("pointerup", endDrag);
+    deck.addEventListener("pointercancel", endDrag);
+
+    // Prevent a swipe release from opening the card modal; normal taps bubble to combo-modal.ts.
+    deck.addEventListener(
+      "click",
+      (event) => {
+        if (dragged) {
+          dragged = false;
+          event.preventDefault();
+          event.stopImmediatePropagation();
+        }
+      },
+      true
+    );
+
+    renderStack();
+    updaters.push(() => {
+      updateDeckScale(deck);
+      renderStack();
+    });
+  }
+
+  return () => {
+    updaters.forEach((fn) => fn());
+    decks.forEach(updateDeckScale);
+  };
 }
 
 export function initBrowseSwitch(): void {
-  document.querySelector("[data-browse-switch]")?.addEventListener(
-    "click",
-    (event) => {
-      const target = event.target;
-      if (!(target instanceof Element)) return;
-      const link = target.closest<HTMLAnchorElement>("a[data-browse-view]");
-      if (!link) return;
-      const slug = slugFromLocation();
-      if (!slug) return;
-      const url = new URL(link.getAttribute("href") ?? link.href, window.location.origin);
-      url.searchParams.set("s", slug);
-      link.href = `${url.pathname}${url.search}`;
-    },
-    true
-  );
+  const isBrowsePage = Boolean(document.querySelector("[data-browse-page]"));
+  document.querySelectorAll<HTMLElement>("[data-browse-switch]").forEach((nav) => {
+    nav.addEventListener(
+      "click",
+      (event) => {
+        if (event.defaultPrevented || event.button !== 0) return;
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        const link = target.closest<HTMLAnchorElement>("a[data-browse-view]");
+        if (!link) return;
+        const view = link.dataset.browseView;
+
+        if (isBrowsePage) {
+          if (view === "categories") {
+            event.preventDefault();
+            enterStacksMode(true);
+            return;
+          }
+          if (view === "list") {
+            event.preventDefault();
+            enterListMode(true);
+            return;
+          }
+        }
+
+        // Preserve ?s=<slug> when switching between List and Wheel, never on Categories.
+        if (view === "categories") return;
+        const slug = slugFromLocation();
+        if (!slug) return;
+        const url = new URL(link.getAttribute("href") ?? link.href, window.location.origin);
+        url.searchParams.set("s", slug);
+        link.href = `${url.pathname}${url.search}`;
+      },
+      true
+    );
+  });
 }
 
 export function initLandingCards(): void {
   if (initialised) return;
+  pageRoot = document.querySelector<HTMLElement>("[data-browse-page]");
   listRoot = document.querySelector<HTMLElement>("[data-substance-list]");
   if (!listRoot) return;
   initialised = true;
@@ -434,10 +698,18 @@ export function initLandingCards(): void {
   retryButton = document.querySelector<HTMLButtonElement>("[data-list-retry]");
 
   document.querySelector("[data-landing-nav]")?.addEventListener("click", handleTabClick);
+  document.querySelector("[data-landing-tabs]")?.addEventListener("valuechange", (event) => {
+    if (!(event instanceof CustomEvent)) return;
+    const next = String((event.detail as { value?: string | null })?.value ?? "");
+    if (next && next !== activeGroup) applyFilter(next);
+  });
   listRoot.addEventListener("click", handleListClick);
   retryButton?.addEventListener("click", () => {
     if (requestedSlug) void updateCard(requestedSlug, false);
   });
+  document
+    .querySelector("[data-browse-back-stacks]")
+    ?.addEventListener("click", () => enterStacksMode(true));
 
   if (detailRoot) {
     const initial = detailRoot.dataset.initialSlug ?? "";
@@ -447,49 +719,40 @@ export function initLandingCards(): void {
       requestedSlug = initial;
     }
     const requested = slugFromLocation();
-    const bootSlug =
-      requested && getCards().some((card) => card.dataset.slug === requested)
-        ? requested
-        : initial;
-    if (bootSlug) {
-      setSelection(bootSlug);
-      if (bootSlug !== renderedSlug) {
-        // updateCard drops responses for anything but the requested slug.
-        requestedSlug = bootSlug;
-        void updateCard(bootSlug, false);
+    if (requested && getCards().some((card) => card.dataset.slug === requested)) {
+      if (pageRoot) pageRoot.dataset.browseMode = "detail";
+      setBrowseSwitchActive("list");
+      setSelection(requested);
+      if (requested !== renderedSlug) {
+        requestedSlug = requested;
+        void updateCard(requested, false);
       }
-      if (isDesktop() && !new URL(window.location.href).searchParams.has("combo")) {
-        history.replaceState({ psyList: bootSlug }, "", routeFor(bootSlug));
-      }
+      ensureLayout();
+    } else if (viewFromLocation() === "list") {
+      if (pageRoot) pageRoot.dataset.browseMode = "detail";
+      setBrowseSwitchActive("list");
+      ensureLayout();
+    } else if (pageRoot) {
+      pageRoot.dataset.browseMode = "stacks";
+      setBrowseSwitchActive("categories");
     }
     window.addEventListener("popstate", handlePopState);
     hostCardPager(detailRoot, { order: visibleSlugs });
     document.addEventListener(CARD_PAGE_EVENT, handleCardPage);
   }
 
-  const unreviewedToggle = document.querySelector<HTMLInputElement>(
-    "[data-landing-unreviewed-toggle]"
-  );
-  unreviewedToggle?.addEventListener("change", () => {
-    applyShowUnreviewed(unreviewedToggle.checked, { animate: true, persist: true });
-  });
-
-  try {
-    layout = createLayout(listRoot, {
-      children: "[data-list-card]",
-      duration: 420,
-      ease: "out(3)",
-      enterFrom: { opacity: 0, scale: 0.96 },
-      leaveTo: { opacity: 0, scale: 0.96 },
+  document
+    .querySelectorAll<HTMLInputElement>("[data-landing-unreviewed-toggle]")
+    .forEach((toggle) => {
+      toggle.addEventListener("change", () => {
+        applyShowUnreviewed(toggle.checked, { animate: true, persist: true });
+      });
     });
-  } catch {
-    layout = null;
-  }
+
+  stacksUpdater = initCategoryStacks();
 
   applyShowUnreviewed(readShowUnreviewedPreference(), {
     animate: false,
     persist: false,
   });
-
-  runEntrance();
 }

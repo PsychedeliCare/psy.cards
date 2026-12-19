@@ -484,12 +484,10 @@ function renderComboCard(data: ComboCardData): HTMLElement {
     article.dataset.unreviewed = "true";
   }
 
-  article.appendChild(createMoleculeFigure([a.key, b.key], [a.smiles ?? "", b.smiles ?? ""]));
+  const sheet = createElement("div", "combo-card__sheet");
+  sheet.appendChild(createMoleculeFigure([a.key, b.key], [a.smiles ?? "", b.smiles ?? ""]));
 
   const header = createElement("header", "card-header");
-  const statusBar = createElement("div", "status-bar status-surface");
-  statusBar.setAttribute("aria-hidden", "true");
-  header.appendChild(statusBar);
 
   const heading = createElement("div", "heading");
   const pair = createElement("div", "pair");
@@ -541,15 +539,15 @@ function renderComboCard(data: ComboCardData): HTMLElement {
   heading.appendChild(pair);
   heading.appendChild(statusLine);
   header.appendChild(heading);
-  article.appendChild(header);
+  sheet.appendChild(header);
 
   if (unreviewed && data.review) {
-    article.appendChild(createUnreviewedBanner(data.review));
+    sheet.appendChild(createUnreviewedBanner(data.review));
   }
 
   const definition = createElement("p", "definition");
   definition.textContent = data.definition.definition;
-  article.appendChild(definition);
+  sheet.appendChild(definition);
 
   if (data.note) {
     const note = createElement("section", "note");
@@ -559,7 +557,7 @@ function renderComboCard(data: ComboCardData): HTMLElement {
     text.textContent = data.note;
     note.appendChild(heading);
     note.appendChild(text);
-    article.appendChild(note);
+    sheet.appendChild(note);
   }
 
   if (data.sources?.length) {
@@ -588,7 +586,7 @@ function renderComboCard(data: ComboCardData): HTMLElement {
 
     sources.appendChild(heading);
     sources.appendChild(list);
-    article.appendChild(sources);
+    sheet.appendChild(sources);
   }
 
   const actions = createElement("section", "actions");
@@ -602,10 +600,11 @@ function renderComboCard(data: ComboCardData): HTMLElement {
     );
     actions.appendChild(link);
   }
-  article.appendChild(actions);
+  sheet.appendChild(actions);
 
-  article.appendChild(createSmilesCitation());
-  article.appendChild(createCardContribute(data.review?.origin));
+  sheet.appendChild(createSmilesCitation());
+  sheet.appendChild(createCardContribute(data.review?.origin));
+  article.appendChild(sheet);
 
   return article;
 }
@@ -722,7 +721,7 @@ async function navigateToModal(target: ModalTarget, push: boolean, origin?: HTML
       surfaceTitle = getUiString("meta.combosTitle", "psy.cards");
     }
     returnFocus = origin ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
-    modalOrigin = origin?.closest("[data-list-card]") ?? origin ?? returnFocus;
+    modalOrigin = origin?.closest("[data-list-card], [data-stack-card]") ?? origin ?? returnFocus;
     // Header cards start moving at once; the modal joins in when it has loaded.
     if (origin) pull = beginCardPull(modalOrigin);
   }

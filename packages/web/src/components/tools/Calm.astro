@@ -20,13 +20,14 @@ const { inhaleSeconds, exhaleSeconds, minutes } = toolConstants.calm.breathing;
 const idle = tt.text("calm.breatheIdle", { inhale: inhaleSeconds, exhale: exhaleSeconds, minutes });
 ---
 
-<div class="tl-stack tl-calm" data-calm data-tabs-scope>
-  <div class="tl-seg" role="tablist" aria-label={tt.text("hub.names.calm")} data-tabs>
-    <button type="button" role="tab" data-tab="self" aria-selected="true">{tt.text("calm.tabSelf")}</button>
-    <button type="button" role="tab" data-tab="sitter" aria-selected="false">{tt.text("calm.tabSitter")}</button>
-  </div>
+<ui-tabs class="tl-stack tl-calm" default-value="self" data-calm data-tabs-scope>
+  <ui-tabs-list class="tl-seg" aria-label={tt.text("hub.names.calm")} data-tabs>
+    <ui-tabs-tab value="self" style="display:contents"><button type="button" data-tab="self" aria-selected="true">{tt.text("calm.tabSelf")}</button></ui-tabs-tab>
+    <ui-tabs-tab value="sitter" style="display:contents"><button type="button" data-tab="sitter" aria-selected="false">{tt.text("calm.tabSitter")}</button></ui-tabs-tab>
+  </ui-tabs-list>
 
-  <div class="tl-deck" data-panel="self" role="tabpanel">
+  <ui-tabs-panel value="self" data-panel="self" data-card-side="front">
+  <div class="tl-deck">
     <ToolCard
       class="tl-calm__pacer"
       kicker={tt.text("calm.tabSelf")}
@@ -87,7 +88,7 @@ const idle = tt.text("calm.breatheIdle", { inhale: inhaleSeconds, exhale: exhale
         </ul>
       </ToolCard>
 
-      <ToolCard kicker={tt.text("calm.tabSelf")} title={tt.text("calm.groundTitle")} icon="compass-fill" meta="URMC (2018)" data-calm-ground>
+      <ToolCard kicker={tt.text("calm.tabSelf")} title={tt.text("calm.groundTitle")} icon="compass-fill" meta="URMC (2018)" data-calm-ground data-card-detail="grounding" data-detail-title={tt.text("calm.groundTitle")}>
         <div class="tl-row tl-row--between">
           <p class="tl-note">{tt.text("calm.groundLead")}</p>
           <span class="tl-note" data-calm-ground-step hidden></span>
@@ -118,8 +119,10 @@ const idle = tt.text("calm.breatheIdle", { inhale: inhaleSeconds, exhale: exhale
       </ToolCard>
     </div>
   </div>
+  </ui-tabs-panel>
 
-  <div class="tl-deck" data-panel="sitter" role="tabpanel" hidden>
+  <ui-tabs-panel value="sitter" data-panel="sitter" data-card-side="back" hidden>
+  <div class="tl-deck">
     <ToolCard kicker={tt.text("calm.tabSitter")} title={tt.text("calm.sitterTitle")} icon="users-fill" meta="Zendo · TripSit">
       <ul class="tl-bullets">
         {tt.list("calm.sitter").map((line) => <li>{line}</li>)}
@@ -131,14 +134,15 @@ const idle = tt.text("calm.breatheIdle", { inhale: inhaleSeconds, exhale: exhale
       </ul>
     </ToolCard>
   </div>
+  </ui-tabs-panel>
 
-  <ToolCard kicker={tt.text("hub.names.sos")} title={tt.text("calm.urgentTitle")} icon="siren-fill">
+  <ToolCard kicker={tt.text("hub.names.sos")} title={tt.text("calm.urgentTitle")} icon="siren-fill" data-card-side="back">
     <p>{tt.text("calm.urgent")}</p>
     <a class="tl-btn tl-btn--danger" href={localePath(locale, "/tools/sos")}>
       <Icon name="ph:siren-fill" aria-hidden="true" />{tt.text("shell.emergency")}
     </a>
   </ToolCard>
-</div>
+</ui-tabs>
 
 <script>
   import { initCalm } from "../../scripts/tools/calm.ts";

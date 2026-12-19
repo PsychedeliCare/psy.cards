@@ -89,19 +89,45 @@ html:has(.gd-body-root) { transition: --gd-hue 1.1s ease; }
 .gd-slide { min-width: 0; scroll-margin-top: 12px; }
 
 .gd-face {
+  --frame-hue: color-mix(in oklab, var(--hue, #888), black 28%);
+  --frame-bg: linear-gradient(
+    155deg,
+    color-mix(in oklab, var(--frame-hue), black 5%) 0%,
+    var(--frame-hue) 44%,
+    color-mix(in oklab, var(--frame-hue), black 14%) 100%
+  );
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: calc(var(--e) * 1);
-  padding: calc(var(--e) * 1.5) calc(var(--e) * 1.15) calc(var(--e) * 1.1);
+  padding: calc(var(--e) * 0.45) calc(var(--e) * 0.08) calc(var(--e) * 0.08);
   overflow: clip;
-  border: 1px solid var(--gd-edge);
+  border: 1px solid color-mix(in oklab, var(--frame-hue), white 18%);
   border-radius: calc(var(--e) * 1.4);
+  background: var(--frame-bg);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.14) inset, 0 calc(var(--e) * 2) calc(var(--e) * 4) calc(var(--e) * -1.6) rgb(0 0 0 / 0.7);
+}
+
+@supports (color: oklch(from red l c h)) {
+  .gd-face,
+  .guide-card {
+    --frame-hue: oklch(from var(--hue, #888) min(l, 0.56) calc(c * 1.06) h);
+  }
+}
+
+.gd-face__sheet {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: calc(var(--e) * 1);
+  min-height: 0;
+  padding: calc(var(--e) * 1.25) calc(var(--e) * 1.15) calc(var(--e) * 1.05);
+  border: 0;
+  border-radius: calc(var(--e) * 1.32);
+  overflow: clip;
   background:
-    linear-gradient(90deg, color-mix(in oklab, var(--hue), black 10%), var(--hue) 40%, color-mix(in oklab, var(--hue), white 18%)) top / 100% calc(var(--e) * 0.32) no-repeat border-box,
-    radial-gradient(60% 80% at 100% 0%, color-mix(in oklab, var(--hue) 15%, transparent), transparent 70%),
+    radial-gradient(60% 80% at 100% 0%, color-mix(in oklab, var(--hue) 13%, transparent), transparent 70%),
     color-mix(in oklab, var(--color-ink-2) 94%, var(--hue) 6%);
-  box-shadow: 0 1px 0 color-mix(in oklab, var(--color-fg) 7%, transparent) inset, 0 calc(var(--e) * 2) calc(var(--e) * 4) calc(var(--e) * -1.6) rgb(0 0 0 / 0.7);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.06) inset;
 }
 
 .gd-head { display: flex; align-items: center; gap: calc(var(--e) * 1); }
@@ -220,7 +246,7 @@ html:has(.gd-body-root) { transition: --gd-hue 1.1s ease; }
 
 /* ---------- 1 Cover ---------- */
 
-.gd-cover .gd-face { padding: calc(var(--e) * 2); gap: calc(var(--e) * 1.6); }
+.gd-cover .gd-face__sheet { padding: calc(var(--e) * 1.8); gap: calc(var(--e) * 1.5); }
 .gd-kicker { color: var(--gd-mute); font-size: calc(var(--e) * 1.05); font-weight: 600; }
 .gd-holo {
   padding-bottom: 0.06em !important;
@@ -599,7 +625,8 @@ html:not(.gd-stage) .gd-btn--stage { display: none; }
 .gd-stage .gd-slide.is-active { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; z-index: 1; }
 html.gd-stage:not(.gd-ready) .gd-slide { transition: none; }
 
-.gd-stage .gd-face { height: 100%; padding: calc(var(--e) * 1.9) calc(var(--e) * 2.6) calc(var(--e) * 1.3); }
+.gd-stage .gd-face { height: 100%; padding: calc(var(--e) * 0.45) calc(var(--e) * 0.08) calc(var(--e) * 0.08); }
+.gd-stage .gd-face__sheet { padding: calc(var(--e) * 1.65) calc(var(--e) * 2.4) calc(var(--e) * 1.15); }
 .gd-stage .gd-head h2 { font-size: calc(var(--e) * 2.5); }
 .gd-stage .gd-head p { font-size: calc(var(--e) * 1.25); }
 .gd-stage .gd-head__icon { width: calc(var(--e) * 4.1); font-size: calc(var(--e) * 2.5); }
@@ -657,7 +684,7 @@ html.gd-stage:not(.gd-ready) .gd-slide { transition: none; }
 .gd-stage .gd-survey__plot { --name: calc(var(--e) * 13); --value: calc(var(--e) * 3.2); --row-h: calc(var(--e) * 1.72); }
 .gd-stage .gd-survey__name, .gd-stage .gd-survey__value { font-size: calc(var(--e) * 1); }
 
-.gd-stage .gd-cover .gd-face { display: grid; grid-template-columns: 30fr 36fr; grid-template-rows: 1fr auto; gap: calc(var(--e) * 1.4) calc(var(--e) * 2); padding: calc(var(--e) * 2.4) calc(var(--e) * 3) calc(var(--e) * 2); }
+.gd-stage .gd-cover .gd-face__sheet { display: grid; grid-template-columns: 30fr 36fr; grid-template-rows: 1fr auto; gap: calc(var(--e) * 1.4) calc(var(--e) * 2); padding: calc(var(--e) * 2.2) calc(var(--e) * 2.8) calc(var(--e) * 1.8); }
 .gd-stage .gd-cover__text { align-self: center; }
 .gd-stage .gd-holo { font-size: calc(var(--e) * 7.6); }
 .gd-stage .gd-cover__sub { font-size: calc(var(--e) * 1.9); }
@@ -721,32 +748,62 @@ html.gd-stage:not(.gd-ready) .gd-slide { transition: none; }
 /* ---------- Cards in the modal ---------- */
 
 .modal-panel:has(.guide-card) {
-  --card-w: min(27.5rem, calc(100vw - 24px), calc((100dvh - 32px) * 105 / 148));
-  width: var(--card-w);
-  height: calc(var(--card-w) * 148 / 105);
+  width: var(--psy-card-w);
+  height: var(--psy-card-h);
   max-height: calc(100dvh - 24px);
-  border-radius: 20px;
+  border: 0;
+  border-radius: var(--psy-card-radius);
+  background: transparent;
+  box-shadow: none;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
 }
-.modal-panel:has(.guide-card) .modal-content { display: flex; flex: 1 0 auto; flex-direction: column; }
+.modal-panel:has(.guide-card) .modal-content { display: flex; flex: 1 1 auto; min-height: 0; flex-direction: column; }
 .gd-body-root .modal-root { font-size: 15px; line-height: 1.4; }
 
 .guide-card {
+  --frame-hue: color-mix(in oklab, var(--hue, #888), black 28%);
+  --frame-bg: linear-gradient(
+    155deg,
+    color-mix(in oklab, var(--frame-hue), black 5%) 0%,
+    var(--frame-hue) 44%,
+    color-mix(in oklab, var(--frame-hue), black 14%) 100%
+  );
   position: relative;
   display: flex;
-  flex: 1 0 auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+  box-sizing: border-box;
+  flex-direction: column;
+  padding: 7px 1px 1px;
+  overflow: hidden;
+  font-size: 14px;
+  border: 1px solid color-mix(in oklab, var(--frame-hue), white 18%);
+  border-radius: var(--psy-card-radius);
+  background: var(--frame-bg);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.14) inset, 0 24px 60px -20px rgb(0 0 0 / 0.65);
+}
+.guide-card__sheet {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
   flex-direction: column;
   gap: 13px;
-  padding: 24px 20px 16px;
-  overflow: clip;
-  font-size: 14px;
+  padding: 20px 18px 16px;
+  border: 0;
+  border-radius: calc(var(--psy-card-radius) - 1px);
+  overflow-y: auto;
+  overflow-x: clip;
+  scrollbar-width: thin;
   background:
-    linear-gradient(90deg, color-mix(in oklab, var(--hue), black 10%), var(--hue) 40%, color-mix(in oklab, var(--hue), white 18%)) top / 100% 5px no-repeat,
-    radial-gradient(95% 42% at 100% 0%, color-mix(in oklab, var(--hue) 20%, transparent), transparent 70%),
+    radial-gradient(95% 42% at 100% 0%, color-mix(in oklab, var(--hue) 18%, transparent), transparent 70%),
     color-mix(in oklab, var(--color-ink-2) 95%, var(--hue) 5%);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.06) inset;
 }
-.guide-card > * { position: relative; }
+.guide-card__sheet > * { position: relative; }
 .guide-card__head { padding-right: 44px; }
 .guide-card__kind { color: color-mix(in oklab, var(--hue), white 22%); font-size: 13px; font-weight: 700; }
 .guide-card h2 { margin-top: 2px; font-size: 27px; font-weight: 850; letter-spacing: -0.025em; line-height: 1.08; overflow-wrap: break-word; }
@@ -792,10 +849,6 @@ html.gd-stage:not(.gd-ready) .gd-slide { transition: none; }
 .guide-card__works a:hover { background: color-mix(in oklab, var(--hue) 18%, transparent); }
 .guide-card__works svg { color: var(--hue); font-size: 22px; }
 .guide-card__works small { display: block; margin-top: 3px; color: var(--gd-mute); }
-
-@media (max-width: 480px) {
-  .modal-panel:has(.guide-card) { width: 100%; height: auto; min-height: 60dvh; border-radius: 22px 22px 0 0; }
-}
 
 /* ---------- Print ---------- */
 

@@ -1,0 +1,278 @@
+---
+import { Icon } from "@twodft/astro-icon/components";
+import Layout from "../components/Layout.astro";
+import Footer from "../components/Footer.astro";
+import LandingNav from "../components/LandingNav.astro";
+import BrowseViewSwitcher from "../components/BrowseViewSwitcher.astro";
+import SubstanceListCard from "../components/SubstanceListCard.astro";
+import SubstanceCard from "../components/SubstanceCard.astro";
+import type { Locale } from "../i18n/locales";
+import { getUiMessages } from "../i18n/load-locale";
+import { t } from "../i18n/ui";
+import { localePath } from "../i18n/locales";
+import { getColumns, getGroupLabels, visibleGroupOrder, type GroupName } from "../data/config";
+import { getDisplayName } from "../data/drugs";
+import { isUnreviewed } from "../../../../packages/shared/lib/extension-types";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props;
+const ui = getUiMessages(locale);
+const groupLabels = getGroupLabels(locale);
+const groupSummaries = (ui as { groupSummaries?: Partial<Record<GroupName, string>> }).groupSummaries ?? {};
+
+// 7 Drug Wheel categories + 1 medication category (Antidepressants) = 8 columns.
+const allGroups: GroupName[] = [...visibleGroupOrder, "antidepressant"];
+const allGroupSet = new Set<GroupName>(allGroups);
+
+const columns = getColumns(locale)
+  .filter((column) => allGroupSet.has(column.group))
+  .sort((a, b) =>
+    getDisplayName(a.key, locale).localeCompare(getDisplayName(b.key, locale), locale, {
+      sensitivity: "base",
+      numeric: true,
+    })
+  );
+
+const categoryDecks = allGroups.map((group) => {
+  const items = columns
+    .filter((column) => column.group === group)
+    .map((column) => ({
+      column,
+      displayName: getDisplayName(column.key, locale),
+      href: localePath(locale, `/${column.slug}`),
+      unreviewed: isUnreviewed(column.review),
+    }));
+
+  return {
+    group,
+    label: groupLabels[group],
+    summary: groupSummaries[group] ?? "",
+    isMedication: group === "antidepressant",
+    items,
+  };
+});
+
+const unreviewedCount = columns.filter((column) => isUnreviewed(column.review)).length;
+const initial = columns[0]!;
+const substancesRoute = localePath(locale, "/substances");
+const eyeOnPath =
+  "M12 5c-7 0-11 7-11 7s4 7 11 7 11-7 11-7-4-7-11-7zm0 12a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z";
+const eyeOffPath =
+  "M2 4.27 3.28 3 21 20.72 19.73 22l-3.04-3.04A11.6 11.6 0 0 1 12 19c-7 0-11-7-11-7a18.9 18.9 0 0 1 4.06-4.94L2 4.27zm6.5 6.5L9.94 12.2A2 2 0 0 0 12 14a2 2 0 0 0 1.43-.6l1.42 1.42A4 4 0 0 1 8.5 10.77zM12 5c7 0 11 7 11 7a18.7 18.7 0 0 1-3.07 3.95l-2.97-2.97A4 4 0 0 0 12 8a4 4 0 0 0-1.98.53L7.6 6.13A11.5 11.5 0 0 1 12 5z";
+---
+
+<Layout
+  locale={locale}
+  title={`${t(locale, ui, "landing.navList")} — psy.cards`}
+  description={t(locale, ui, "meta.landingDescription")}
+  headerView="substances"
+>
+  <main class="landing browse-page" data-browse-mode="stacks" data-browse-page>
+    <!-- Default view: 8 categories (7 Drug Wheel + 1 Medication), each with title, description & swipeable A6 card stack -->
+    <div class="stacks-view" data-stacks-view>
+      <div class="stacks-chrome">
+        <div class="browse-chrome-row">
+          <BrowseViewSwitcher locale={locale} active="categories" />
+          <div class="stacks-chrome__actions">
+            <button
+              type="button"
+              class="stacks-search-btn"
+              data-search-trigger
+              aria-label={t(locale, ui, "comboTable.searchAriaLabel")}
+              title={t(locale, ui, "comboTable.searchTitle")}
+            >
+              <Icon name="ph:magnifying-glass-bold" aria-hidden="true" />
+              <span>{t(locale, ui, "comboTable.search")}</span>
+            </button>
+            {unreviewedCount > 0 && (
+              <label
+                class="landing-unreviewed-toggle"
+                title={t(locale, ui, "landing.unreviewedToggleTitle")}
+              >
+                <input
+                  type="checkbox"
+                  data-landing-unreviewed-toggle
+                  checked
+                  aria-label={t(locale, ui, "landing.unreviewedToggleAria")}
+                />
+                <svg class="landing-eye-icon eye-on" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d={eyeOnPath}></path>
+                </svg>
+                <svg class="landing-eye-icon eye-off" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d={eyeOffPath}></path>
+                </svg>
+                <span class="landing-unreviewed-toggle__label">
+                  {t(locale, ui, "landing.tabUnreviewed")}
+                </span>
+                <span class="landing-unreviewed-toggle__count">{unreviewedCount}</span>
+              </label>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <section class="cat-stacks" data-cat-stacks aria-label={t(locale, ui, "landing.categoriesAria")}>
+        <div class="cat-stacks__grid">
+          {categoryDecks.map((deck) => (
+            <section class={`cat-col group-${deck.group}`} data-cat-col={deck.group}>
+              <header class="cat-col__head">
+                <div class="cat-col__title-row">
+                  <span class="cat-col__dot" aria-hidden="true"></span>
+                  <h2>{deck.label}</h2>
+                  {deck.isMedication && (
+                    <span class="cat-col__tag">{t(locale, ui, "categoryNav.medication")}</span>
+                  )}
+                  <span class="cat-col__count" data-cat-count>{deck.items.length}</span>
+                </div>
+                {deck.summary && <p class="cat-col__desc">{deck.summary}</p>}
+              </header>
+
+              <div class="cat-stack" data-cat-stack={deck.group}>
+                <div class="cat-stack__deck" data-cat-deck>
+                  {deck.items.map((item, idx) => (
+                    <article
+                      class:list={["cat-card", `group-${item.column.group}`]}
+                      data-stack-card
+                      data-slug={item.column.slug}
+                      data-group={item.column.group}
+                      data-unreviewed={item.unreviewed ? "true" : undefined}
+                      data-depth={idx === 0 ? "0" : idx === 1 ? "1" : idx === 2 ? "2" : "hidden"}
+                    >
+                      <div class="cat-card__scaler" inert>
+                        <SubstanceCard substanceKey={item.column.key} locale={locale} preview />
+                      </div>
+                      <a
+                        class="cat-card__hit"
+                        href={item.href}
+                        data-substance={item.href}
+                        data-stack-card-open
+                        aria-label={item.displayName}
+                      ></a>
+                    </article>
+                  ))}
+                </div>
+
+                <div class="cat-stack__controls" data-cat-controls hidden={deck.items.length <= 1}>
+                  <button
+                    type="button"
+                    class="cat-stack__btn"
+                    data-cat-prev
+                    aria-label={t(locale, ui, "dial.previous")}
+                  >
+                    <Icon name="ph:caret-left-bold" aria-hidden="true" />
+                  </button>
+                  <span class="cat-stack__index" data-cat-index>1 / {deck.items.length}</span>
+                  <button
+                    type="button"
+                    class="cat-stack__btn"
+                    data-cat-next
+                    aria-label={t(locale, ui, "dial.next")}
+                  >
+                    <Icon name="ph:caret-right-bold" aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+            </section>
+          ))}
+        </div>
+      </section>
+    </div>
+
+    <!-- List + Detail view: shown when user switches to List or visits ?view=list / ?s=... -->
+    <div class="browse-layout">
+      <aside class="browse-explorer">
+        <div class="browse-chrome">
+          <div class="browse-chrome-row">
+            <BrowseViewSwitcher locale={locale} active="list" />
+            {unreviewedCount > 0 && (
+              <label
+                class="landing-unreviewed-toggle"
+                title={t(locale, ui, "landing.unreviewedToggleTitle")}
+              >
+                <input
+                  type="checkbox"
+                  data-landing-unreviewed-toggle
+                  checked
+                  aria-label={t(locale, ui, "landing.unreviewedToggleAria")}
+                />
+                <svg class="landing-eye-icon eye-on" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d={eyeOnPath}></path>
+                </svg>
+                <svg class="landing-eye-icon eye-off" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d={eyeOffPath}></path>
+                </svg>
+                <span class="landing-unreviewed-toggle__label">
+                  {t(locale, ui, "landing.tabUnreviewed")}
+                </span>
+                <span class="landing-unreviewed-toggle__count">{unreviewedCount}</span>
+              </label>
+            )}
+          </div>
+          <LandingNav locale={locale} unreviewedCount={unreviewedCount} />
+        </div>
+
+        <ul class="substance-list" data-substance-list>
+          {columns.map((column) => (
+            <SubstanceListCard
+              column={column}
+              locale={locale}
+              selected={column.key === initial.key}
+            />
+          ))}
+        </ul>
+      </aside>
+
+      <div class="browse-reading">
+        <div class="browse-card-status" data-list-status role="status" hidden>
+          <span data-list-status-text></span>
+          <button type="button" data-list-retry hidden>{t(locale, ui, "dial.retry")}</button>
+        </div>
+        <div class="browse-card" data-list-detail data-initial-slug={initial.slug}>
+          <SubstanceCard substanceKey={initial.key} locale={locale} />
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <Footer locale={locale} variant="wide" />
+
+  <div id="modal-slot" data-modal-slot data-landing-root={substancesRoute}></div>
+
+  <script>
+    import { initLandingCards, initBrowseSwitch } from "../scripts/landing-cards.ts";
+    import { initComboModal } from "../scripts/combo-modal.ts";
+    import { initSearchPalette } from "../scripts/search-palette.ts";
+
+    initBrowseSwitch();
+    initLandingCards();
+    initSearchPalette();
+    const root =
+      document
+        .querySelector<HTMLElement>("[data-modal-slot]")
+        ?.dataset.landingRoot ?? "/substances";
+    initComboModal({ rootRoute: root });
+  </script>
+</Layout>
+
+<style>
+  .landing {
+    margin: 0 auto;
+    padding: 16px 20px 96px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  @media (min-width: 821px) {
+    .landing {
+      padding-inline: clamp(12px, 3vw, 48px);
+    }
+
+    .landing[data-browse-mode="stacks"] {
+      padding-inline: clamp(12px, 1.8vw, 28px);
+    }
+  }
+</style>
