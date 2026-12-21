@@ -192,6 +192,8 @@ const UI_ICONS = [
   "eye-bold",
   "eye-slash-bold",
   "check-bold",
+  "shopping-cart-simple-fill",
+  "squares-four-fill",
 ];
 
 const LEGAL_STATUSES = ["legal", "medical", "decriminalised", "grey", "illegal", "unknown"];
@@ -201,17 +203,92 @@ function dialable(value) {
   return value?.match(/\+?\d[\d\s-]*\d|\d/)?.[0].trim();
 }
 
+/** A product name as an i18n key: "heroin (brown)" → "heroinBrown" (web data/market.ts). */
+function productKey(product) {
+  return product
+    .replace(/[()]/g, "")
+    .trim()
+    .split(/\s+/)
+    .map((word, index) => (index === 0 ? word.toLowerCase() : word[0].toUpperCase() + word.slice(1).toLowerCase()))
+    .join("");
+}
+
+/** KnowDrugs has no Italian edition; such locales get its fallback (web data/market.ts). */
+function knowdrugsLocale(knowdrugs, locale) {
+  return knowdrugs.locales.includes(locale) ? locale : knowdrugs.fallbackLocale;
+}
+
+/** The substance's page on knowdrugs.app in the reader's language, if it has one. */
+function knowdrugsSubstanceUrl(knowdrugs, key, locale) {
+  const slug = knowdrugs.substances?.[key];
+  if (!slug) return null;
+  const kd = knowdrugsLocale(knowdrugs, locale);
+  const seg = knowdrugs.paths?.substances?.[kd];
+  if (!seg) return null;
+  return `${knowdrugs.base}/${kd}/${seg}/${knowdrugs.substanceSlugs?.[kd]?.[key] ?? slug}`;
+}
+
+/** A service's KnowDrugs page per site language. */
+function knowdrugsServiceUrls(knowdrugs, organisationId, locales) {
+  const slug = knowdrugs.services?.[organisationId];
+  if (!slug) return null;
+  return Object.fromEntries(
+    locales.map((locale) => [locale, `${knowdrugs.base}/${knowdrugsLocale(knowdrugs, locale)}/${knowdrugs.paths.services}/${slug}`])
+  );
+}
+
+/** Official price and purity snapshots for a country (web data/local-info.ts). */
+function buildLocalMarket(prices, code) {
+  const market = prices?.countries?.[code.toUpperCase()];
+  if (!market) return null;
+  const sources = prices.sources ?? {};
+  return {
+    currency: market.currency,
+    items: (market.items ?? []).map((row) => {
+      const source = sources[row.source];
+      return {
+        substance: row.substance,
+        product: row.product,
+        productKey: productKey(row.product),
+        unit: row.unit,
+        price: row.price ?? null,
+        purity: row.purity ?? null,
+        year: row.year,
+        sourceTitle: source?.publisher ?? row.source,
+        sourceUrl: source?.page ?? source?.url ?? "",
+      };
+    }),
+  };
+}
+
+/** Reform organisations for a country, then Europe-wide ones (web data/market.ts). */
+function buildAdvocacy(advocacyOrgs, code) {
+  const country = code.toUpperCase();
+  const mapOrg = ({ id, name, country: c, url, focus, description }) => ({
+    id,
+    name,
+    country: c,
+    url,
+    focus: focus ?? [],
+    description: description ?? {},
+  });
+  const local = advocacyOrgs.filter((org) => org.country === country).map(mapOrg);
+  const europe = advocacyOrgs.filter((org) => org.country === "EU").map(mapOrg);
+  return [...local, ...europe];
+}
+
 /**
  * Country-specific card data (legal status, emergency numbers, harm
- * reduction organisations), shared by every locale. Mirrors
- * packages/web/src/data/local-info.ts (getLocalInfo).
+ * reduction organisations, market snapshots, and reform groups), shared by
+ * every locale. Mirrors packages/web/src/data/local-info.ts (getLocalInfo).
  */
-function buildLocalInfo() {
+function buildLocalInfo(prices, advocacyFile, knowdrugs) {
   const dir = path.join(sharedRoot, "data/legality");
   const files = fs.existsSync(dir)
     ? fs.readdirSync(dir).filter((name) => /^[A-Z]{2}\.json$/.test(name) && name !== "ZZ.json")
     : [];
   const organisations = readSharedJsonIfExists("data/organisations.json", { organisations: [] }).organisations ?? [];
+  const advocacyOrgs = advocacyFile?.organisations ?? [];
   const score = (org) => (org.featured ? 4 : 0) + (org.scope === "national" ? 2 : org.scope === "online" ? 1 : 0);
   const countries = {};
   for (const name of files.sort()) {
@@ -257,7 +334,10 @@ function buildLocalInfo() {
           substances: org.substances ?? ["all"],
           featured: Boolean(org.featured),
           description: org.description ?? {},
+          knowdrugs: knowdrugsServiceUrls(knowdrugs, org.id, LOCALES),
         })),
+      market: buildLocalMarket(prices, code),
+      advocacy: buildAdvocacy(advocacyOrgs, code),
     };
   }
   return { countries };
@@ -1038,7 +1118,7 @@ function buildPlasticity(key, data, localeBundle, enBundle) {
   };
 }
 
-function buildCards({ localeBundle, enBundle, columns, matrix, drugs, hr, substancesData, subjectiveEffectsMeta, neuroplasticity, effectIcon, iconSet, extensions }) {
+function buildCards({ localeBundle, enBundle, columns, matrix, drugs, hr, substancesData, subjectiveEffectsMeta, neuroplasticity, effectIcon, iconSet, extensions, knowdrugs }) {
   const { t } = localeBundle;
   const en = enBundle.harmReduction;
   const local = localeBundle.locale === "en" ? {} : localeBundle.harmReduction;
@@ -1210,6 +1290,7 @@ function buildCards({ localeBundle, enBundle, columns, matrix, drugs, hr, substa
         doseCharts,
         doseNote: ownDrug?.dose_note ?? null,
         hasStructure: Boolean(substancesData[key]),
+        knowdrugsUrl: knowdrugsSubstanceUrl(knowdrugs, key, localeBundle.locale),
       },
     };
   }
@@ -1581,6 +1662,24 @@ function main() {
   const baseHr = readSharedJson("data/harm-reduction.json");
   const subjectiveEffectsMeta = readSharedJsonIfExists("data/subjective-effects.json", {});
   const neuroplasticity = readSharedJson("data/neuroplasticity.json");
+  const prices = readSharedJsonIfExists("data/prices.json", { sources: {}, countries: {} });
+  const advocacyFile = readSharedJsonIfExists("data/advocacy.json", { organisations: [] });
+  const knowdrugs = readSharedJsonIfExists("data/knowdrugs.json", {
+    base: "https://knowdrugs.app",
+    locales: ["en"],
+    fallbackLocale: "en",
+    paths: { substances: {}, services: "test-talk" },
+    substances: {},
+    substanceSlugs: {},
+    services: {},
+  });
+  const toolsFile = readSharedJsonIfExists("data/tools.json", {});
+  const mushroomStrains = (toolsFile?.mushrooms?.strains ?? []).map(({ id, species, kind, multiplier }) => ({
+    id,
+    species,
+    kind,
+    multiplier: { low: multiplier.low, high: multiplier.high },
+  }));
   const extensions = loadExtensions();
 
   const drugs = { ...baseDrugs };
@@ -1658,7 +1757,7 @@ function main() {
       )
     );
     const { matrix, pairs, legend } = buildCombos(columns, combos, localeBundle, comboDefs, combogen, extensions, comboSlangLookup);
-    const cards = buildCards({ localeBundle, enBundle, columns, matrix, drugs, hr, substancesData, subjectiveEffectsMeta, neuroplasticity, effectIcon, iconSet, extensions });
+    const cards = buildCards({ localeBundle, enBundle, columns, matrix, drugs, hr, substancesData, subjectiveEffectsMeta, neuroplasticity, effectIcon, iconSet, extensions, knowdrugs });
     const effectsCatalog = buildEffectsCatalog(localeBundle, enBundle, columns, subjectiveEffectsMeta);
     const labelOf = Object.fromEntries(columns.map((column) => [column.key, column.label]));
 
@@ -1693,6 +1792,7 @@ function main() {
           ...row,
           label: row.key && !GABLE_COMPOUND_KEYS.has(row.key) ? labelOf[row.key] ?? row.name : row.name,
         })),
+        mushroomStrains,
         cards,
       },
       "effects.json": effectsCatalog,
@@ -1719,7 +1819,7 @@ function main() {
     console.log(`Wrote ${locale} datapack (${substanceList.length} substances: ${manifest.coreSubstanceCount} core + ${manifest.extensionSubstanceCount} ext, ${Object.keys(cards).length} cards, ${Object.keys(effectsCatalog.effects).length} effects)`);
   }
 
-  const local = buildLocalInfo();
+  const local = buildLocalInfo(prices, advocacyFile, knowdrugs);
   for (const root of outputRoots) writeJson(path.join(root, "local.json"), local);
   console.log(`Wrote local info (${Object.keys(local.countries).length} countries)`);
 

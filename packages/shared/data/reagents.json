@@ -1,0 +1,214 @@
+{
+  "$comment": "Standard colorimetric reagent test reactions for substance cards. Colors are representative hex values from public harm-reduction reagent tables (ProtestKit, DanceSafe, Reagent Tests UK, TripSit). Expected colors vary by salt form, purity, lighting, and sample size; reagent tests cannot measure dose or detect every adulterant.",
+  "reagents": {
+    "marquis": {
+      "label": "Marquis",
+      "role": "primary"
+    },
+    "mecke": {
+      "label": "Mecke",
+      "role": "confirm"
+    },
+    "mandelin": {
+      "label": "Mandelin",
+      "role": "confirm"
+    },
+    "froehde": {
+      "label": "Froehde",
+      "role": "confirm"
+    },
+    "liebermann": {
+      "label": "Liebermann",
+      "role": "confirm"
+    },
+    "ehrlich": {
+      "label": "Ehrlich",
+      "role": "indole"
+    },
+    "hofmann": {
+      "label": "Hofmann",
+      "role": "indole"
+    },
+    "simons": {
+      "label": "Simon's",
+      "role": "amine"
+    }
+  },
+  "substances": {
+    "mdma": {
+      "reactions": [
+        { "reagent": "marquis", "colors": ["#6b21a8", "#141418"], "colorKey": "purpleBlack" },
+        { "reagent": "mecke", "colors": ["#0f766e", "#141418"], "colorKey": "blueGreenBlack" },
+        { "reagent": "mandelin", "colors": ["#581c87", "#141418"], "colorKey": "purpleBlack" },
+        { "reagent": "froehde", "colors": ["#4c1d95", "#141418"], "colorKey": "purpleBlack" },
+        { "reagent": "simons", "colors": ["#2563eb"], "colorKey": "blue" }
+      ],
+      "strips": ["fentanyl"],
+      "caveatKey": "mdma"
+    },
+    "lsd": {
+      "reactions": [
+        { "reagent": "ehrlich", "colors": ["#db2777", "#7e22ce"], "colorKey": "pinkPurple" },
+        { "reagent": "hofmann", "colors": ["#2563eb"], "colorKey": "blue" },
+        { "reagent": "marquis", "colors": [], "colorKey": "noReaction", "none": true }
+      ],
+      "caveatKey": "lsd"
+    },
+    "mushrooms": {
+      "reactions": [
+        { "reagent": "ehrlich", "colors": ["#db2777", "#7e22ce"], "colorKey": "pinkPurple" },
+        { "reagent": "hofmann", "colors": ["#2563eb"], "colorKey": "blue" }
+      ],
+      "caveatKey": "mushrooms"
+    },
+    "dmt": {
+      "reactions": [
+        { "reagent": "ehrlich", "colors": ["#db2777", "#7e22ce"], "colorKey": "pinkPurple" },
+        { "reagent": "hofmann", "colors": ["#eab308", "#16a34a"], "colorKey": "yellowGreen" },
+        { "reagent": "marquis", "colors": ["#eab308", "#9a3412"], "colorKey": "yellowBrown" },
+        { "reagent": "mecke", "colors": ["#713f12", "#292524"], "colorKey": "brown" }
+      ]
+    },
+    "mescaline": {
+      "reactions": [
+        { "reagent": "marquis", "colors": ["#f97316", "#dc2626"], "colorKey": "orangeRed" },
+        { "reagent": "mecke", "colors": ["#eab308", "#4d7c0f"], "colorKey": "yellowOlive" },
+        { "reagent": "mandelin", "colors": ["#ca8a04", "#713f12"], "colorKey": "yellowBrown" },
+        { "reagent": "liebermann", "colors": ["#f97316", "#141418"], "colorKey": "orangeBlack" },
+        { "reagent": "ehrlich", "colors": [], "colorKey": "noReaction", "none": true }
+      ]
+    },
+    "dox": {
+      "reactions": [
+        { "reagent": "ehrlich", "colors": [], "colorKey": "noReaction", "none": true },
+        { "reagent": "hofmann", "colors": [], "colorKey": "noReaction", "none": true },
+        { "reagent": "marquis", "colors": ["#eab308", "#15803d"], "colorKey": "yellowGreen" }
+      ],
+      "caveatKey": "dox"
+    },
+    "nbomes": {
+      "reactions": [
+        { "reagent": "ehrlich", "colors": [], "colorKey": "noReaction", "none": true },
+        { "reagent": "hofmann", "colors": [], "colorKey": "noReaction", "none": true },
+        { "reagent": "marquis", "colors": ["#eab308", "#991b1b"], "colorKey": "yellowRedBrown" },
+        { "reagent": "mecke", "colors": ["#eab308", "#713f12"], "colorKey": "yellowBrown" }
+      ],
+      "caveatKey": "nbomes"
+    },
+    "2c-x": {
+      "reactions": [
+        { "reagent": "marquis", "colors": ["#eab308", "#16a34a"], "colorKey": "yellowGreen" },
+        { "reagent": "mecke", "colors": ["#eab308", "#4d7c0f"], "colorKey": "yellowOlive" },
+        { "reagent": "mandelin", "colors": ["#eab308", "#15803d"], "colorKey": "yellowGreen" },
+        { "reagent": "froehde", "colors": ["#facc15", "#4ade80"], "colorKey": "yellowGreen" },
+        { "reagent": "ehrlich", "colors": [], "colorKey": "noReaction", "none": true }
+      ],
+      "caveatKey": "2c-x"
+    },
+    "2c-t-x": {
+      "reactions": [
+        { "reagent": "marquis", "colors": ["#f97316", "#be123c"], "colorKey": "orangeRed" },
+        { "reagent": "mecke", "colors": ["#eab308", "#7e22ce"], "colorKey": "yellowPurple" },
+        { "reagent": "ehrlich", "colors": [], "colorKey": "noReaction", "none": true }
+      ],
+      "caveatKey": "2c-t-x"
+    },
+    "5-meo-xxt": {
+      "reactions": [
+        { "reagent": "ehrlich", "colors": ["#db2777", "#7e22ce"], "colorKey": "pinkPurple" },
+        { "reagent": "hofmann", "colors": ["#eab308", "#16a34a"], "colorKey": "yellowGreen" },
+        { "reagent": "marquis", "colors": ["#eab308", "#713f12"], "colorKey": "yellowBrown" },
+        { "reagent": "mecke", "colors": ["#15803d", "#292524"], "colorKey": "greenBlack" }
+      ],
+      "caveatKey": "5-meo-xxt"
+    },
+    "ketamine": {
+      "reactions": [
+        { "reagent": "mandelin", "colors": ["#f97316", "#dc2626"], "colorKey": "orangeRed" },
+        { "reagent": "liebermann", "colors": ["#facc15"], "colorKey": "yellow" },
+        { "reagent": "marquis", "colors": [], "colorKey": "noReaction", "none": true },
+        { "reagent": "mecke", "colors": [], "colorKey": "noReaction", "none": true },
+        { "reagent": "simons", "colors": [], "colorKey": "noReaction", "none": true }
+      ],
+      "strips": ["fentanyl"],
+      "caveatKey": "ketamine"
+    },
+    "mxe": {
+      "reactions": [
+        { "reagent": "mandelin", "colors": ["#f97316", "#c2410c"], "colorKey": "orangeRed" },
+        { "reagent": "marquis", "colors": ["#fef08a", "#f472b6"], "colorKey": "yellowPink" },
+        { "reagent": "mecke", "colors": ["#eab308", "#92400e"], "colorKey": "yellowBrown" },
+        { "reagent": "liebermann", "colors": ["#facc15", "#ea580c"], "colorKey": "yellowOrange" }
+      ]
+    },
+    "dxm": {
+      "reactions": [
+        { "reagent": "marquis", "colors": ["#9ca3af", "#141418"], "colorKey": "greyBlack" },
+        { "reagent": "mecke", "colors": ["#eab308", "#3f6212"], "colorKey": "yellowGreen" },
+        { "reagent": "mandelin", "colors": [], "colorKey": "noReaction", "none": true }
+      ],
+      "caveatKey": "dxm"
+    },
+    "amphetamines": {
+      "reactions": [
+        { "reagent": "marquis", "colors": ["#f97316", "#9a3412"], "colorKey": "orangeBrown" },
+        { "reagent": "mandelin", "colors": ["#22c55e", "#14532d"], "colorKey": "green" },
+        { "reagent": "liebermann", "colors": ["#facc15", "#dc2626"], "colorKey": "yellowRed" },
+        { "reagent": "simons", "colors": [], "colorKey": "noReaction", "none": true }
+      ],
+      "strips": ["fentanyl"],
+      "caveatKey": "amphetamines"
+    },
+    "cocaine": {
+      "reactions": [
+        { "reagent": "mandelin", "colors": ["#f97316"], "colorKey": "orange" },
+        { "reagent": "liebermann", "colors": ["#facc15"], "colorKey": "yellow" },
+        { "reagent": "marquis", "colors": [], "colorKey": "noReaction", "none": true },
+        { "reagent": "mecke", "colors": [], "colorKey": "noReaction", "none": true },
+        { "reagent": "simons", "colors": [], "colorKey": "noReaction", "none": true }
+      ],
+      "strips": ["fentanyl"],
+      "caveatKey": "cocaine"
+    },
+    "opioids": {
+      "reactions": [
+        { "reagent": "marquis", "colors": ["#7e22ce", "#4c1d95"], "colorKey": "purple" },
+        { "reagent": "mecke", "colors": ["#16a34a", "#0f766e"], "colorKey": "greenBlue" },
+        { "reagent": "mandelin", "colors": ["#78350f", "#581c87"], "colorKey": "brownPurple" }
+      ],
+      "strips": ["fentanyl", "nitazene"],
+      "caveatKey": "opioids"
+    },
+    "tramadol": {
+      "reactions": [
+        { "reagent": "mandelin", "colors": ["#84cc16", "#14532d"], "colorKey": "green" },
+        { "reagent": "liebermann", "colors": ["#facc15", "#713f12"], "colorKey": "yellowBrown" },
+        { "reagent": "marquis", "colors": [], "colorKey": "noReaction", "none": true },
+        { "reagent": "froehde", "colors": [], "colorKey": "noReaction", "none": true }
+      ]
+    },
+    "x-mmc": {
+      "reactions": [
+        { "reagent": "liebermann", "colors": ["#facc15"], "colorKey": "yellow" },
+        { "reagent": "simons", "colors": ["#2563eb"], "colorKey": "blue" },
+        { "reagent": "marquis", "colors": [], "colorKey": "noReaction", "none": true },
+        { "reagent": "mandelin", "colors": [], "colorKey": "noReaction", "none": true }
+      ],
+      "strips": ["fentanyl"],
+      "caveatKey": "x-mmc"
+    },
+    "benzodiazepines": {
+      "reactions": [],
+      "strips": ["fentanyl", "nitazene"],
+      "caveatKey": "benzodiazepines"
+    },
+    "cannabis": {
+      "reactions": [],
+      "caveatKey": "cannabis"
+    },
+    "synthetic-cannabinoids": {
+      "reactions": [],
+      "caveatKey": "synthetic-cannabinoids"
+    }
+  }
+}

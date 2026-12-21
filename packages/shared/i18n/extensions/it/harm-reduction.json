@@ -38,10 +38,22 @@
       ]
     },
     "effects": [
-      { "icon": "lightning-fill", "label": "Stimolazione" },
-      { "icon": "smiley-fill", "label": "Euforia" },
-      { "icon": "heart-fill", "label": "Empatia" },
-      { "icon": "tooth-fill", "label": "Serramento mascella" }
+      {
+        "icon": "lightning-fill",
+        "label": "Stimolazione"
+      },
+      {
+        "icon": "smiley-fill",
+        "label": "Euforia"
+      },
+      {
+        "icon": "heart-fill",
+        "label": "Empatia"
+      },
+      {
+        "icon": "tooth-fill",
+        "label": "Serramento mascella"
+      }
     ]
   },
   "amanita": {
@@ -83,10 +95,22 @@
       ]
     },
     "effects": [
-      { "icon": "moon-fill", "label": "Sedazione" },
-      { "icon": "cloud-fill", "label": "Stato onirico" },
-      { "icon": "clock-countdown-fill", "label": "Distorsione del tempo" },
-      { "icon": "smiley-sad-fill", "label": "Nausea" }
+      {
+        "icon": "moon-fill",
+        "label": "Sedazione"
+      },
+      {
+        "icon": "cloud-fill",
+        "label": "Stato onirico"
+      },
+      {
+        "icon": "clock-countdown-fill",
+        "label": "Distorsione del tempo"
+      },
+      {
+        "icon": "smiley-sad-fill",
+        "label": "Nausea"
+      }
     ]
   },
   "synthetic-cannabinoids": {
@@ -129,10 +153,22 @@
       ]
     },
     "effects": [
-      { "icon": "smiley-nervous-fill", "label": "Ansia intensa" },
-      { "icon": "cloud-fill", "label": "Forte sedazione" },
-      { "icon": "clock-countdown-fill", "label": "Distorsione del tempo" },
-      { "icon": "heartbeat-fill", "label": "Battito accelerato" }
+      {
+        "icon": "smiley-nervous-fill",
+        "label": "Ansia intensa"
+      },
+      {
+        "icon": "cloud-fill",
+        "label": "Forte sedazione"
+      },
+      {
+        "icon": "clock-countdown-fill",
+        "label": "Distorsione del tempo"
+      },
+      {
+        "icon": "heartbeat-fill",
+        "label": "Battito accelerato"
+      }
     ]
   },
   "kratom": {
@@ -174,10 +210,22 @@
       ]
     },
     "effects": [
-      { "icon": "lightning-fill", "label": "Lieve stimolazione" },
-      { "icon": "bandaids-fill", "label": "Sollievo dolore" },
-      { "icon": "moon-fill", "label": "Sedazione" },
-      { "icon": "smiley-sad-fill", "label": "Nausea" }
+      {
+        "icon": "lightning-fill",
+        "label": "Lieve stimolazione"
+      },
+      {
+        "icon": "bandaids-fill",
+        "label": "Sollievo dolore"
+      },
+      {
+        "icon": "moon-fill",
+        "label": "Sedazione"
+      },
+      {
+        "icon": "smiley-sad-fill",
+        "label": "Nausea"
+      }
     ]
   },
   "poppers": {
@@ -219,10 +267,79 @@
       ]
     },
     "effects": [
-      { "icon": "heartbeat-fill", "label": "Vampata alla testa" },
-      { "icon": "sun-fill", "label": "Calore e rossore" },
-      { "icon": "smiley-fill", "label": "Breve euforia" },
-      { "icon": "cloud-fill", "label": "Vertigini" }
+      {
+        "icon": "heartbeat-fill",
+        "label": "Vampata alla testa"
+      },
+      {
+        "icon": "sun-fill",
+        "label": "Calore e rossore"
+      },
+      {
+        "icon": "smiley-fill",
+        "label": "Breve euforia"
+      },
+      {
+        "icon": "cloud-fill",
+        "label": "Vertigini"
+      }
+    ]
+  },
+  "salvia": {
+    "dose": "Preferisci la foglia secca semplice (250–500 mg fumata) o masticata per via sublinguale (2–4 g tenuti 15–30 min). Con gli estratti (5×–80×) usa un bilancino al milligrammo (10× ≈ 25–50 mg): le etichette «×» sono spesso imprecise.",
+    "prepare": "Non fumare mai da solo. Siediti o sdraiati al piano terra lontano da finestre, balconi, acqua, spigoli e fiamme; un sitter sobrio deve prendere pipa e accendino subito dopo il tiro.",
+    "spacing": {
+      "value": "Integrare",
+      "label": "Radicamento",
+      "text": "Non sviluppa tolleranza rapida (talvolta si riporta sensibilizzazione), ma l'intensità dissociativa richiede pieno recupero psicologico prima di ripetere."
+    },
+    "dependence": "Potenziale di dipendenza molto basso: l'agonismo κ-oppioide riduce la dopamina mesolimbica e risulta spesso disforico più che gratificante.",
+    "risks": [
+      {
+        "icon": "person-simple-run-fill",
+        "title": "Movimenti inconsapevoli e cadute",
+        "text": "Le dosi forti cancellano la percezione della stanza mentre il corpo può ancora alzarsi o correre alla cieca, causando cadute da finestre/balconi, ustioni e urti."
+      },
+      {
+        "icon": "scales-fill",
+        "title": "Estratti travolgenti ed etichette imprecise",
+        "text": "Gli estratti concentrati (10×–80×) concentrano dosi fortissime in un pizzico, e le analisi forensi mostrano frequenti discrepanze rispetto alla potenza dichiarata."
+      },
+      {
+        "icon": "brain-fill",
+        "title": "Terrore acuto e psicosi persistente",
+        "text": "L'attivazione selettiva κ-oppioide è spesso brusca e disforica; grave panico, derealizzazione residua e casi clinici di psicosi persistente nei soggetti predisposti sono documentati."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Perdita totale di consapevolezza dell'ambiente tentando di alzarsi, correre o arrampicarsi",
+        "Terrore estremo, panico paranoide, sudorazione profusa o incapacità di parlare",
+        "Confusione psicotica, derealizzazione o agitazione che persiste oltre 30–60 minuti"
+      ],
+      "actions": [
+        "Rimuovi subito pipa, accendino a torcia e pericoli; accompagna delicatamente su un materasso o a terra",
+        "Parla con calma ed evita contenzioni forzate salvo pericolo immediato (il picco fumato svanisce in 5–15 min)",
+        "Chiama il 112 per traumi cranici, ustioni, poliassunzione rischiosa o psicosi che non si risolve"
+      ]
+    },
+    "effects": [
+      {
+        "icon": "link-break-fill",
+        "label": "Dissociazione intensa"
+      },
+      {
+        "icon": "globe-hemisphere-west-fill",
+        "label": "Gravità e corpo alterati"
+      },
+      {
+        "icon": "eye-fill",
+        "label": "Visioni immersive"
+      },
+      {
+        "icon": "smiley-nervous-fill",
+        "label": "Disforia o panico"
+      }
     ]
   }
 }

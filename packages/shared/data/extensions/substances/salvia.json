@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "key": "salvia",
+  "slug": "salvia",
+  "mode": "add",
+  "label": "Salvia",
+  "group": "dissociative",
+  "isClass": false,
+  "upstreamAliases": ["salvia", "salvia-divinorum", "salvinorin-a"],
+  "structure": {
+    "smiles": "COC(=O)[C@@H]1C[C@H](OC(C)=O)C(=O)[C@H]2[C@@]1(C)CC[C@H]1C(=O)O[C@H](c3ccoc3)C[C@]21C",
+    "compound": "Salvinorin A",
+    "representative": false
+  },
+  "classDescription": "Salvia divinorum is an Oaxacan mint containing salvinorin A, a non-nitrogenous neoclerodane diterpene and potent selective κ-opioid receptor agonist that produces ultra-rapid, atypical dissociative visions unlike serotonergic psychedelics or NMDA dissociatives.",
+  "drug": {
+    "name": "salvia",
+    "pretty_name": "Salvia",
+    "aliases": [
+      "Sally D",
+      "diviner's sage",
+      "ska María Pastora",
+      "salvinorin A",
+      "Salvia divinorum",
+      "seer's sage",
+      "magic mint",
+      "Maria Pastora"
+    ],
+    "categories": ["dissociative", "deliriant"],
+    "formatted_dose": {
+      "Smoked": {
+        "Threshold": "100 mg",
+        "Light": "100-250 mg",
+        "Common": "250-500 mg",
+        "Strong": "500-750 mg",
+        "Heavy": "750 mg+"
+      },
+      "Sublingual": {
+        "Threshold": "1 g",
+        "Light": "1-2 g",
+        "Common": "2-4 g",
+        "Strong": "4-6 g",
+        "Heavy": "6 g+"
+      }
+    },
+    "dose_note": "Plain dried Salvia divinorum leaf (~2.5 mg/g salvinorin A). Fortified extracts (5×–80×) divide the smoked weight proportionally (e.g. 10× extract: 25–50 mg common), and commercial '×' labels frequently misstate true potency. Pure vaporized salvinorin A is active at 200–500 µg (1000 µg+ breakthrough). Swallowed leaf is inactivated in the GI tract; sublingual quids must be held against the oral mucosa for 15–30 min.",
+    "formatted_onset": {
+      "_unit": "seconds",
+      "Smoked": "15-60"
+    },
+    "formatted_duration": {
+      "_unit": "minutes",
+      "Smoked": "5-20",
+      "Sublingual": "30-90"
+    },
+    "formatted_aftereffects": {
+      "_unit": "minutes",
+      "value": "15-60"
+    },
+    "formatted_effects": [
+      "Intense dissociation",
+      "Shifts in gravity and bodily form",
+      "Immersive internal visions",
+      "Amnesia of surroundings",
+      "Dysphoria or panic",
+      "Uncontrollable laughter",
+      "Loss of motor coordination",
+      "Profuse sweating"
+    ],
+    "properties": {
+      "summary": "An ethnobotanical mint (Salvia divinorum) whose active principle, salvinorin A, is the most potent known naturally occurring hallucinogen after LSD equivalents by receptor selectivity—acting exclusively as a high-efficacy κ-opioid receptor (KOR) agonist with zero 5-HT2A or NMDA affinity. In double-blind human trials (0.375–21 µg/kg inhaled; blocked by naltrexone but not ketanserin), effects peak at ~2 minutes and resolve within ~20 minutes without significant heart-rate or blood-pressure spikes. Despite low direct organ toxicity, smoked extracts abruptly erase awareness of the physical environment while leaving motor movement intact, creating severe fall/burn hazards and occasional persistent psychosis in vulnerable users.",
+      "after-effects": "15–60 minutes (mild headache, fatigue, lingering derealization or reflective calm)",
+      "avoid": "Synthetic Cannabinoids, Alcohol, GHB/GBL, Opioids, Tramadol, Cocaine, x-MMC, DXM, MXE, Amanita, 5-MeO-xxT, DOx, NBOMes, 2C-T-x",
+      "warning": "Never smoke high-potency extracts alone or near windows, balconies, open flames, or water: unconscious 'sleepwalking' and sudden flight reactions cause severe traumatic injuries.",
+      "test-kits": "Standard colorimetric reagents do not reliably quantify salvinorin A; forensic studies show commercial '5×–80×' extract labels frequently misrepresent actual potency or contain adulterants."
+    },
+    "links": {
+      "experiences": "https://www.erowid.org/experiences/subs/exp_Salvia_divinorum.shtml"
+    },
+    "pweffects": {
+      "Amnesia": "https://psychonautwiki.org/wiki/Amnesia",
+      "Anxiety": "https://psychonautwiki.org/wiki/Anxiety",
+      "Auditory distortion": "https://psychonautwiki.org/wiki/Auditory_distortion",
+      "Auditory hallucinations": "https://psychonautwiki.org/wiki/Auditory_hallucinations",
+      "Changes in felt bodily form": "https://psychonautwiki.org/wiki/Changes_in_felt_bodily_form",
+      "Changes in gravity": "https://psychonautwiki.org/wiki/Changes_in_gravity",
+      "Depth perception distortions": "https://psychonautwiki.org/wiki/Depth_perception_distortions",
+      "Drifting": "https://psychonautwiki.org/wiki/Drifting",
+      "Environmental cubism": "https://psychonautwiki.org/wiki/Environmental_cubism",
+      "Feelings of impending doom": "https://psychonautwiki.org/wiki/Feelings_of_impending_doom",
+      "Information processing suppression": "https://psychonautwiki.org/wiki/Information_processing_suppression",
+      "Internal hallucinations": "https://psychonautwiki.org/wiki/Internal_hallucinations",
+      "Language suppression": "https://psychonautwiki.org/wiki/Language_suppression",
+      "Laughter": "https://psychonautwiki.org/wiki/Laughter",
+      "Machinescapes": "https://psychonautwiki.org/wiki/Machinescapes",
+      "Memory suppression": "https://psychonautwiki.org/wiki/Memory_suppression",
+      "Perspective distortions": "https://psychonautwiki.org/wiki/Perspective_distortions",
+      "Scenery slicing": "https://psychonautwiki.org/wiki/Scenery_slicing",
+      "Spontaneous tactile sensations": "https://psychonautwiki.org/wiki/Spontaneous_tactile_sensations",
+      "Synaesthesia": "https://psychonautwiki.org/wiki/Synaesthesia",
+      "Thought deceleration": "https://psychonautwiki.org/wiki/Thought_deceleration",
+      "Transformations": "https://psychonautwiki.org/wiki/Transformations",
+      "Unity and interconnectedness": "https://psychonautwiki.org/wiki/Unity_and_interconnectedness",
+      "Visual disconnection": "https://psychonautwiki.org/wiki/Visual_disconnection"
+    }
+  },
+  "harmReduction": {
+    "primaryRoute": "Smoked",
+    "margin": null,
+    "dependence": {
+      "level": 1,
+      "editorial": true
+    },
+    "spacing": {},
+    "sourceIds": [
+      "siebert1994",
+      "roth2002",
+      "mowry2003",
+      "wolowich2006",
+      "przekop2009",
+      "ebner2010",
+      "johnson2011",
+      "vohra2011",
+      "maclean2013",
+      "maqueda2016",
+      "doss2020",
+      "britodacosta2021"
+    ]
+  },
+  "sources": [
+    { "id": "siebert1994", "author": "Siebert DJ", "title": "Salvia divinorum and salvinorin A: new pharmacologic findings" },
+    { "id": "roth2002", "author": "Roth BL et al.", "title": "Salvinorin A: A potent naturally occurring nonnitrogenous κ opioid selective agonist" },
+    { "id": "mowry2003", "author": "Mowry M, Mosher M, Briner W", "title": "Acute physiologic and chronic histologic changes in rats and mice exposed to the unique hallucinogen salvinorin A" },
+    { "id": "wolowich2006", "author": "Wolowich WR, Perkins AM, Cienki JJ", "title": "Analysis of the psychoactive terpenoid salvinorin A content in five Salvia divinorum herbal products" },
+    { "id": "przekop2009", "author": "Przekop P, Lee T", "title": "Persistent psychosis associated with Salvia divinorum use" },
+    { "id": "ebner2010", "author": "Ebner SR et al.", "title": "Depressive-like effects of the kappa opioid receptor agonist salvinorin A are associated with decreased phasic dopamine release in the nucleus accumbens" },
+    { "id": "johnson2011", "author": "Johnson MW et al.", "title": "Human psychopharmacology and dose-effects of salvinorin A, a kappa opioid agonist hallucinogen present in the plant Salvia divinorum" },
+    { "id": "vohra2011", "author": "Vohra R et al.", "title": "Salvia divinorum: exposures reported to a statewide poison control system over 10 years" },
+    { "id": "maclean2013", "author": "MacLean KA et al.", "title": "Dose-related effects of salvinorin A in humans: dissociative, hallucinogenic, and memory effects" },
+    { "id": "maqueda2016", "author": "Maqueda AE et al.", "title": "Naltrexone but Not Ketanserin Antagonizes the Subjective, Cardiovascular, and Neuroendocrine Effects of Salvinorin-A in Humans" },
+    { "id": "doss2020", "author": "Doss MK et al.", "title": "The Acute Effects of the Atypical Dissociative Hallucinogen Salvinorin A on Functional Connectivity in the Human Brain" },
+    { "id": "britodacosta2021", "author": "Brito-da-Costa AM et al.", "title": "Pharmacokinetics and Pharmacodynamics of Salvinorin A and Salvia divinorum: Clinical and Forensic Aspects" }
+  ],
+  "review": {
+    "origin": "extension",
+    "peerReviewed": false,
+    "verificationStatus": "unreviewed",
+    "lastUpdated": "2026-12-21",
+    "authoredBy": "psy.cards research synthesis",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Awaiting clinical and harm-reduction peer review."
+  }
+}

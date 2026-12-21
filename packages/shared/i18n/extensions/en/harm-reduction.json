@@ -38,10 +38,22 @@
       ]
     },
     "effects": [
-      { "icon": "lightning-fill", "label": "Stimulation" },
-      { "icon": "smiley-fill", "label": "Euphoria" },
-      { "icon": "heart-fill", "label": "Empathy" },
-      { "icon": "tooth-fill", "label": "Jaw clenching" }
+      {
+        "icon": "lightning-fill",
+        "label": "Stimulation"
+      },
+      {
+        "icon": "smiley-fill",
+        "label": "Euphoria"
+      },
+      {
+        "icon": "heart-fill",
+        "label": "Empathy"
+      },
+      {
+        "icon": "tooth-fill",
+        "label": "Jaw clenching"
+      }
     ]
   },
   "amanita": {
@@ -83,10 +95,22 @@
       ]
     },
     "effects": [
-      { "icon": "moon-fill", "label": "Sedation" },
-      { "icon": "cloud-fill", "label": "Dreamlike state" },
-      { "icon": "clock-countdown-fill", "label": "Time distortion" },
-      { "icon": "smiley-sad-fill", "label": "Nausea" }
+      {
+        "icon": "moon-fill",
+        "label": "Sedation"
+      },
+      {
+        "icon": "cloud-fill",
+        "label": "Dreamlike state"
+      },
+      {
+        "icon": "clock-countdown-fill",
+        "label": "Time distortion"
+      },
+      {
+        "icon": "smiley-sad-fill",
+        "label": "Nausea"
+      }
     ]
   },
   "synthetic-cannabinoids": {
@@ -129,10 +153,22 @@
       ]
     },
     "effects": [
-      { "icon": "smiley-nervous-fill", "label": "Intense anxiety" },
-      { "icon": "cloud-fill", "label": "Heavy sedation" },
-      { "icon": "clock-countdown-fill", "label": "Time distortion" },
-      { "icon": "heartbeat-fill", "label": "Rapid heart rate" }
+      {
+        "icon": "smiley-nervous-fill",
+        "label": "Intense anxiety"
+      },
+      {
+        "icon": "cloud-fill",
+        "label": "Heavy sedation"
+      },
+      {
+        "icon": "clock-countdown-fill",
+        "label": "Time distortion"
+      },
+      {
+        "icon": "heartbeat-fill",
+        "label": "Rapid heart rate"
+      }
     ]
   },
   "kratom": {
@@ -174,10 +210,22 @@
       ]
     },
     "effects": [
-      { "icon": "lightning-fill", "label": "Mild stimulation" },
-      { "icon": "bandaids-fill", "label": "Pain relief" },
-      { "icon": "moon-fill", "label": "Sedation" },
-      { "icon": "smiley-sad-fill", "label": "Nausea" }
+      {
+        "icon": "lightning-fill",
+        "label": "Mild stimulation"
+      },
+      {
+        "icon": "bandaids-fill",
+        "label": "Pain relief"
+      },
+      {
+        "icon": "moon-fill",
+        "label": "Sedation"
+      },
+      {
+        "icon": "smiley-sad-fill",
+        "label": "Nausea"
+      }
     ]
   },
   "poppers": {
@@ -219,10 +267,79 @@
       ]
     },
     "effects": [
-      { "icon": "heartbeat-fill", "label": "Head rush" },
-      { "icon": "sun-fill", "label": "Warmth & flushing" },
-      { "icon": "smiley-fill", "label": "Brief euphoria" },
-      { "icon": "cloud-fill", "label": "Dizziness" }
+      {
+        "icon": "heartbeat-fill",
+        "label": "Head rush"
+      },
+      {
+        "icon": "sun-fill",
+        "label": "Warmth & flushing"
+      },
+      {
+        "icon": "smiley-fill",
+        "label": "Brief euphoria"
+      },
+      {
+        "icon": "cloud-fill",
+        "label": "Dizziness"
+      }
+    ]
+  },
+  "salvia": {
+    "dose": "Prefer plain dried leaf (250–500 mg smoked) or chewed sublingual leaf (2–4 g held 15–30 min). If using fortified extracts (5×–80×), weigh on a milligram scale (10× ≈ 25–50 mg)—commercial '×' labels are often inaccurate.",
+    "prepare": "Never smoke alone. Sit or lie on the ground floor away from windows, balconies, water, sharp edges, and flames, and have a sober sitter take the pipe and lighter immediately after inhalation.",
+    "spacing": {
+      "value": "Reflect first",
+      "label": "Integration",
+      "text": "No rapid tolerance builds—some users report sensitization ('reverse tolerance')—but intense dissociative episodes warrant full psychological grounding before repeating."
+    },
+    "dependence": "Very low addiction potential: κ-opioid agonism suppresses mesolimbic dopamine and is frequently dysphoric rather than reinforcing.",
+    "risks": [
+      {
+        "icon": "person-simple-run-fill",
+        "title": "Unaware movement & falls",
+        "text": "Breakthrough doses erase awareness of the physical room while the body can still stand, bolt, or stumble—causing window/balcony falls, burns from dropped torches, and collisions."
+      },
+      {
+        "icon": "scales-fill",
+        "title": "Overwhelming extracts & mislabeling",
+        "text": "Concentrated extracts (10×–80×) deliver microgram breakthroughs in a tiny pinch, and forensic analyses show commercial products frequently misstate salvinorin A potency."
+      },
+      {
+        "icon": "brain-fill",
+        "title": "Acute terror & persistent psychosis",
+        "text": "Selective κ-opioid activation often feels jarring or dysphoric; severe panic, lingering derealization, and persistent psychosis in predisposed people are documented in clinical case reports."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Total loss of awareness of surroundings while trying to stand, run, or climb",
+        "Extreme terror, paranoid panic, profuse sweating, or inability to speak",
+        "Psychotic confusion, derealization, or agitation persisting past 30–60 minutes"
+      ],
+      "actions": [
+        "Immediately remove pipes, torches, and hazards; gently guide onto a low mattress or floor",
+        "Speak softly and avoid forceful restraint unless needed to prevent injury (smoked peaks fade in 5–15 min)",
+        "Call 112 for head trauma, burns, dangerous polydrug mixing, or psychosis that fails to clear"
+      ]
+    },
+    "effects": [
+      {
+        "icon": "link-break-fill",
+        "label": "Intense dissociation"
+      },
+      {
+        "icon": "globe-hemisphere-west-fill",
+        "label": "Gravity & body shifts"
+      },
+      {
+        "icon": "eye-fill",
+        "label": "Immersive visions"
+      },
+      {
+        "icon": "smiley-nervous-fill",
+        "label": "Dysphoria or panic"
+      }
     ]
   }
 }
