@@ -232,6 +232,10 @@
   transform: translateX(50%) rotateY(90deg);
 }
 
+.psy-deck:not([data-flipping], [data-spinning]) :is(.psy-card__slice, .psy-card__edge) {
+  visibility: hidden;
+}
+
 .psy-face {
   /* Coloured outer frame wrapping all four sides; the card's main surface
      sits inside `.psy-face__sheet` as a concentric rounded container.
@@ -260,6 +264,7 @@
     0 0.3em 0.8em -0.3em rgb(0 0 0 / 0.35);
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
+  transform-style: flat;
   isolation: isolate;
   /* The incoming side shows at once; the outgoing one hides after the turn
      (backface culling covers the overlap). Hidden sides leave the focus
@@ -291,7 +296,7 @@
     0 1px 4px rgb(0 0 0 / 0.25);
 }
 
-.psy-face__sheet > :not(.molecule-figure) {
+.psy-face__sheet > :not(.molecule-figure, .psy-holo, .psy-bento) {
   position: relative;
   z-index: 1;
 }
@@ -419,6 +424,11 @@
   background: rgb(255 255 255 / 0.12);
 }
 
+.psy-face--front > .psy-head {
+  min-height: 3.24em;
+  padding: 0.28em 0.54em;
+}
+
 .psy-head__top {
   position: relative;
   z-index: 2;
@@ -427,10 +437,11 @@
   gap: 0.45em;
   width: 100%;
   min-width: 0;
+  min-height: 2.64em;
 }
 
 .psy-head__title {
-  flex: 1 1 auto;
+  flex: 0 1 auto;
   min-width: 0;
   margin: 0;
   color: #fff;
@@ -442,7 +453,12 @@
   text-wrap: balance;
 }
 
+.psy-head--has-mol .psy-head__title {
+  max-width: calc(100% - 6.8em);
+}
+
 .psy-head .psy-head__info {
+  flex: none;
   margin-left: auto;
   color: rgb(255 255 255 / 0.94);
   background: rgb(255 255 255 / 0.18);
@@ -460,32 +476,78 @@
   letter-spacing: -0.025em;
 }
 
-/* Category and street names share one line at the top of the inner sheet. */
-.psy-head__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.25em 0.5em;
-  margin: 0;
-  padding-right: 0;
+.psy-head__title--xlong {
+  font-size: 1.34em;
+  letter-spacing: -0.025em;
 }
 
+.psy-head .psy-head__title--wrap {
+  max-width: 8.6em;
+  font-size: 1.32em;
+  line-height: 1.03;
+  letter-spacing: -0.025em;
+  text-wrap: wrap;
+}
+
+/* Evenly distributed 2D floating synonym word cloud filling the open header
+   space between the substance name and the glowing white molecule. */
+.psy-head__cloud {
+  position: relative;
+  flex: 1 1 0%;
+  align-self: stretch;
+  min-width: 0;
+  min-height: 2.64em;
+  pointer-events: none;
+  user-select: none;
+}
+
+.psy-head__cloud.has-mol {
+  margin-right: 4.9em;
+}
+
+.psy-head__cloud + .psy-head__info {
+  margin-left: 0;
+}
+
+.psy-head__word {
+  position: absolute;
+  left: var(--wx, 50%);
+  top: var(--wy, 50%);
+  transform: translate(-50%, -50%);
+  color: rgb(255 255 255 / var(--wo, 0.72));
+  font-size: var(--ws, 0.6em);
+  font-weight: var(--ww, 650);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.22);
+}
+
+/* Category badge pinned out-of-flow in the top-right corner above the
+   illustration so it takes zero flow height and never shifts the hologram down. */
 .psy-head__group {
   flex: none;
   padding: 0.38em 0.75em;
   border-radius: 999px;
-  font-size: 0.58em;
+  font-size: 0.56em;
   font-weight: 800;
   letter-spacing: 0.09em;
   line-height: 1;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
-.psy-head__aliases {
-  min-width: 0;
-  color: var(--color-fg-mute);
-  font-size: 0.7em;
-  line-height: 1.3;
+.psy-holo-slot > .psy-head__group {
+  position: absolute;
+  top: -0.22em;
+  right: -0.1em;
+  z-index: 2;
+  pointer-events: none;
+  box-shadow: 0 0.12em 0.38em rgb(0 0 0 / 0.24);
+}
+
+.psy-card[data-unreviewed="true"] .psy-holo-slot > .psy-head__group {
+  top: -0.04em;
 }
 
 .psy-head--back {
@@ -574,10 +636,12 @@ html[data-color-scheme="light"] .psy-head .molecule-figure {
 
 .psy-span-12 { grid-column: span 12; }
 .psy-span-7 { grid-column: span 7; }
+.psy-span-6 { grid-column: span 6; }
 .psy-span-5 { grid-column: span 5; }
 
 .psy-tile {
   position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   gap: 0.28em;
@@ -586,6 +650,16 @@ html[data-color-scheme="light"] .psy-head .molecule-figure {
   border: 1px solid var(--tile-edge);
   border-radius: 0.8em;
   background: var(--tile);
+}
+
+@media screen {
+  .psy-face--front .psy-tile {
+    background: color-mix(in oklab, var(--tile) 82%, transparent);
+  }
+
+  html[data-color-scheme="light"] .psy-face--front .psy-tile {
+    background: color-mix(in oklab, var(--tile) 86%, transparent);
+  }
 }
 
 .psy-tile h3 {
@@ -760,6 +834,55 @@ html[data-color-scheme="light"] .psy-head .molecule-figure {
 .psy-tile--dose .psy-tile__head {
   flex-wrap: wrap;
   gap: 0.3em 0.4em;
+}
+
+.psy-tile--dose.psy-span-6 {
+  min-height: 6.8em;
+  padding-inline: 0.54em;
+}
+
+.psy-tile--dose.psy-span-6 .psy-tile__head {
+  gap: 0.24em 0.32em;
+}
+
+.psy-tile--dose.psy-span-6 .psy-tile__head h3 {
+  flex-wrap: wrap;
+  gap: 0.26em;
+}
+
+.psy-tile--dose.psy-span-6 .psy-route {
+  font-size: 0.63em;
+  gap: 0.22em;
+}
+
+.psy-tile--dose.psy-span-6 .psy-dose-actions {
+  gap: 0.18em;
+}
+
+.psy-tile--dose.psy-span-6 :is(.psy-chip-btn, .psy-info-btn) {
+  min-height: 1.95em;
+  font-size: 0.6em;
+}
+
+.psy-tile--dose.psy-span-6 .psy-chip-btn {
+  padding: 0 0.48em;
+}
+
+.psy-tile--dose.psy-span-6 .psy-info-btn {
+  width: 1.95em;
+}
+
+.psy-tile--dose.psy-span-6 .psy-dose {
+  padding: 0 0.16em;
+}
+
+.psy-tile--dose.psy-span-6 .psy-dose__track::before {
+  inset: 50% -0.16em auto;
+}
+
+.psy-tile--dose.psy-span-6 > .psy-tile__text--lead {
+  font-size: 0.76em;
+  line-height: 1.34;
 }
 
 .psy-dose-actions {
@@ -1276,30 +1399,71 @@ html[data-color-scheme="light"] .psy-head .molecule-figure {
 .psy-foot {
   margin-top: auto;
   display: flex;
+  flex-direction: column;
+  gap: 0.32em;
+  min-width: 0;
+}
+
+.psy-foot > .psy-flip {
+  align-self: flex-end;
+}
+
+.psy-foot > .psy-flip--back {
+  align-self: flex-start;
+}
+
+.psy-foot__bar {
+  display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.6em;
+  gap: 0.5em;
+  width: 100%;
+  min-width: 0;
   min-height: 1.45em;
 }
 
 .psy-foot__brand,
+.psy-foot__meta,
 .psy-foot__sources {
   display: inline-flex;
   align-items: center;
-  gap: 0.38em;
+  gap: 0.36em;
   color: var(--color-fg-mute);
-  font-size: 0.64em;
+  font-size: 0.62em;
   font-weight: 750;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.015em;
+}
+
+.psy-foot__meta {
+  min-width: 0;
+  font-size: 0.6em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.psy-foot__url {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.psy-foot__ver {
+  flex: none;
+  white-space: nowrap;
+  opacity: 0.86;
 }
 
 .psy-foot__sources {
-  padding: 0.22em 0.55em 0.22em 0.3em;
-  margin-left: -0.3em;
+  flex: none;
+  margin-left: auto;
+  margin-right: -0.32em;
+  padding: 0.22em 0.32em 0.22em 0.52em;
   border: 0;
   border-radius: 999px;
   background: transparent;
   font-family: inherit;
+  white-space: nowrap;
   cursor: pointer;
   transition: color 140ms ease, background-color 140ms ease;
 }
@@ -1317,11 +1481,14 @@ html[data-color-scheme="light"] .psy-head .molecule-figure {
 }
 
 .psy-foot__sep {
+  flex: none;
   opacity: 0.45;
 }
 
 .psy-foot__brand img,
+.psy-foot__meta img,
 .psy-foot__sources img {
+  flex: none;
   width: 1.3em;
   height: 1.3em;
   border-radius: 0.3em;
@@ -2630,6 +2797,19 @@ html[data-color-scheme="light"] .psy-head .molecule-figure {
   .psy-face--front .psy-dose__label,
   .psy-face--front .psy-dose__tick {
     font-size: 0.74em;
+  }
+
+  .psy-face--front .psy-tile--dose.psy-span-6 {
+    padding-inline: 0.62em;
+  }
+
+  .psy-face--front .psy-tile--dose.psy-span-6 :is(.psy-dose__label, .psy-dose__tick) {
+    font-size: 0.66em;
+  }
+
+  .psy-face--front .psy-tile--dose.psy-span-6 > .psy-tile__text--lead {
+    font-size: 0.8em;
+    line-height: 1.36;
   }
 
   .psy-face--front .psy-personal__value {
@@ -4123,27 +4303,390 @@ html[data-card-paging] {
   }
 }
 
-/* ---------- Pointer tilt & edge light (card-feel.ts) ---------- */
+/* ---------- Iridescent hologram stamp, pointer tilt & edge light (card-feel.ts) ---------- */
 
-.psy-holo {
+.psy-holo-slot {
+  position: relative;
+  z-index: 0;
+  min-width: 0;
+  min-height: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.psy-holo,
+.psy-holo-box {
   display: none;
 }
 
-@media screen and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  /* One rotation about an axis in the card's plane, on the `rotate` property:
-     the flip keeps `transform` and its own transition to itself. */
-  .psy-card__inner[data-tilt] {
-    rotate: var(--tilt-ax) var(--tilt-ay) 0 var(--tilt-a);
-    transition:
-      transform var(--flip-ms) cubic-bezier(0.45, 0.05, 0.2, 1),
-      rotate 240ms ease-out;
+@media print {
+  .psy-holo {
+    display: none !important;
   }
 
-  /* A still pointer means reading: the card eases back flat. */
-  .psy-card__inner[data-tilt="rest"] {
-    transition:
-      transform var(--flip-ms) cubic-bezier(0.45, 0.05, 0.2, 1),
-      rotate 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  .psy-flip {
+    display: none;
+  }
+
+  .psy-holo-box {
+    display: block;
+    position: absolute;
+    top: -0.54em;
+    right: -0.22em;
+    width: 88%;
+    max-width: 10.6em;
+    aspect-ratio: 1 / 1;
+    background: color-mix(in oklab, #000 30%, transparent);
+    -webkit-mask: var(--mask) center / contain no-repeat;
+    mask: var(--mask) center / contain no-repeat;
+  }
+
+  .psy-card[data-unreviewed="true"] .psy-holo-box {
+    top: -0.34em;
+    width: 84%;
+    max-width: 10em;
+  }
+}
+
+@media screen {
+  /* Forward non-inherited @property --sheen/--sheen-x/--sheen-y from .psy-face
+     down to both the unframed top-right 1:1 hologram and the sheet watermark. */
+  .psy-face__sheet,
+  .psy-bento,
+  .psy-holo-slot,
+  .psy-holo-box,
+  .psy-holo,
+  .psy-holo__foil,
+  .psy-holo__beam {
+    --sheen: inherit;
+    --sheen-x: inherit;
+    --sheen-y: inherit;
+  }
+
+  /* 1. Unframed strictly 1:1 square top-right hologram on CardFront:
+     positioned snugly near the top border of `.psy-face__sheet` so its lower
+     contour stays clear above (or barely kisses) the `"Spacing"` tile below.
+     Single flat masked layer (no child transforms or nested masks) so 3D card
+     tilt never triggers offscreen render-pass flicker. */
+  .psy-holo-box {
+    --box-rest: 0.82;
+    --box-boost: 0.18;
+    display: block;
+    position: absolute;
+    top: -0.58em;
+    right: -0.24em;
+    width: 88%;
+    max-width: 10.6em;
+    aspect-ratio: 1 / 1;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    -webkit-mask: var(--mask) center / contain no-repeat;
+    mask: var(--mask) center / contain no-repeat;
+    background:
+      radial-gradient(
+        52% 52% at calc(50% + var(--holo-dx, 0) * 62%) calc(50% + var(--holo-dy, 0) * 62%),
+        rgb(255 255 255 / calc(var(--sheen, 0) * 0.48)) 0%,
+        transparent 72%
+      ),
+      conic-gradient(
+        from calc(136deg + var(--holo-angle, 0deg)) at calc(50% + var(--holo-dx, 0) * 32%) calc(50% + var(--holo-dy, 0) * 32%),
+        rgb(34 211 238 / 0.52) 0deg,
+        rgb(192 132 252 / 0.52) 60deg,
+        rgb(244 114 182 / 0.52) 120deg,
+        rgb(250 204 21 / 0.52) 180deg,
+        rgb(52 211 153 / 0.52) 240deg,
+        rgb(56 189 248 / 0.52) 300deg,
+        rgb(34 211 238 / 0.52) 360deg
+      ),
+      linear-gradient(
+        128deg,
+        color-mix(in oklab, var(--hue, #a855f7) 28%, #22d3ee) 0%,
+        #38bdf8 11%,
+        #a855f7 23%,
+        #ec4899 35%,
+        #fb7185 45%,
+        #facc15 56%,
+        #34d399 68%,
+        #22d3ee 79%,
+        #818cf8 90%,
+        color-mix(in oklab, var(--hue, #a855f7) 28%, #f472b6) 100%
+      );
+    background-blend-mode: screen, screen, normal;
+    opacity: calc(var(--box-rest) + var(--sheen, 0) * var(--box-boost));
+  }
+
+  .psy-card[data-unreviewed="true"] .psy-holo-box {
+    top: -0.36em;
+    width: 84%;
+    max-width: 10em;
+  }
+
+  /* 2. Large gray-sheet overlay (.psy-face__sheet > .psy-holo): covers most of
+     the inner gray sheet at gentle watermark opacity. Flat child layers use
+     zero transforms, zero will-change, and zero nested masks. */
+  .psy-holo {
+    --holo-rest: 0.068;
+    --holo-boost: 0.082;
+    --holo-pos: 50% 56%;
+    --holo-size: min(104%, 27.6em);
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border-radius: inherit;
+    overflow: hidden;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    -webkit-mask: var(--mask) var(--holo-pos) / var(--holo-size) var(--holo-size) no-repeat;
+    mask: var(--mask) var(--holo-pos) / var(--holo-size) var(--holo-size) no-repeat;
+    opacity: calc(var(--holo-rest) + var(--sheen, 0) * var(--holo-boost));
+  }
+
+  /* 3. Backside (.psy-face--back): pure monochrome brushed-silver / platinum
+     security-foil watermark rather than iridescent rainbow. */
+  .psy-face--back .psy-holo {
+    --holo-rest: 0.065;
+    --holo-boost: 0.08;
+    --holo-pos: 50% 52%;
+    --holo-size: min(102%, 27em);
+  }
+
+  .psy-holo__foil {
+    position: absolute;
+    inset: 0;
+    background:
+      conic-gradient(
+        from 140deg at 50% 55%,
+        rgb(34 211 238 / 0.34) 0deg,
+        rgb(192 132 252 / 0.34) 72deg,
+        rgb(244 114 182 / 0.34) 144deg,
+        rgb(250 204 21 / 0.34) 216deg,
+        rgb(52 211 153 / 0.34) 288deg,
+        rgb(34 211 238 / 0.34) 360deg
+      ),
+      linear-gradient(
+        128deg,
+        color-mix(in oklab, var(--hue, #a855f7) 30%, #22d3ee) 0%,
+        #38bdf8 10%,
+        #a855f7 21%,
+        #ec4899 32%,
+        #fb7185 41%,
+        #eab308 51%,
+        #10b981 62%,
+        #06b6d4 73%,
+        #818cf8 84%,
+        #f472b6 93%,
+        color-mix(in oklab, var(--hue, #a855f7) 30%, #facc15) 100%
+      );
+    background-blend-mode: screen;
+    opacity: calc(1 - var(--sheen, 0) * 0.45);
+  }
+
+  .psy-face--back .psy-holo__foil {
+    background: linear-gradient(
+      132deg,
+      #a1a1aa 0%,
+      #f4f4f5 22%,
+      #71717a 42%,
+      #ffffff 58%,
+      #a1a1aa 78%,
+      #e4e4e7 100%
+    );
+    background-blend-mode: normal;
+  }
+
+  .psy-holo__beam {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(
+        15em circle at calc(var(--sheen-x, 50%) - 7%) calc(var(--sheen-y, 50%) - 5%),
+        rgb(34 211 238 / 0.92) 0%,
+        rgb(139 92 246 / 0.48) 38%,
+        transparent 72%
+      ),
+      radial-gradient(
+        16em circle at var(--sheen-x, 50%) var(--sheen-y, 50%),
+        rgb(244 114 182 / 0.9) 0%,
+        rgb(250 204 21 / 0.46) 42%,
+        transparent 74%
+      ),
+      radial-gradient(
+        15em circle at calc(var(--sheen-x, 50%) + 7%) calc(var(--sheen-y, 50%) + 5%),
+        rgb(52 211 153 / 0.88) 0%,
+        rgb(56 189 248 / 0.44) 40%,
+        transparent 72%
+      );
+    background-blend-mode: screen;
+    opacity: var(--sheen, 0);
+  }
+
+  .psy-face--back .psy-holo__beam {
+    background: radial-gradient(
+      17em circle at var(--sheen-x, 50%) var(--sheen-y, 50%),
+      #ffffff 0%,
+      rgb(244 244 245 / 0.72) 30%,
+      rgb(161 161 170 / 0.28) 56%,
+      transparent 78%
+    );
+    background-blend-mode: normal;
+  }
+
+  /* Settle the active beam cleanly during flips, spins, or stacked detail cards
+     while keeping the stamped resting foil continuously present on the face. */
+  .psy-deck:is([data-flipping], [data-spinning], [data-stack-depth]) .psy-holo {
+    opacity: var(--holo-rest);
+  }
+
+  .psy-deck:is([data-flipping], [data-spinning], [data-stack-depth]) .psy-holo-box {
+    opacity: var(--box-rest);
+  }
+
+  .psy-deck[data-stack-depth] .psy-holo {
+    opacity: calc(var(--holo-rest) * 0.72);
+  }
+
+  .psy-deck:is([data-flipping], [data-spinning], [data-stack-depth]) .psy-holo__foil {
+    opacity: 1;
+  }
+
+  .psy-deck:is([data-flipping], [data-spinning], [data-stack-depth]) .psy-holo__beam {
+    opacity: 0;
+  }
+
+  html[data-color-scheme="light"] .psy-holo-box {
+    --box-rest: 0.8;
+    --box-boost: 0.18;
+    mix-blend-mode: multiply;
+    background:
+      conic-gradient(
+        from calc(136deg + var(--holo-angle, 0deg)) at calc(50% + var(--holo-dx, 0) * 32%) calc(50% + var(--holo-dy, 0) * 32%),
+        rgb(2 132 199 / 0.45) 0deg,
+        rgb(124 58 237 / 0.45) 60deg,
+        rgb(219 39 119 / 0.45) 120deg,
+        rgb(217 119 6 / 0.45) 180deg,
+        rgb(5 150 105 / 0.45) 240deg,
+        rgb(37 99 235 / 0.45) 300deg,
+        rgb(2 132 199 / 0.45) 360deg
+      ),
+      linear-gradient(
+        128deg,
+        color-mix(in oklab, var(--hue, #7c3aed) 32%, #0284c7) 0%,
+        #2563eb 11%,
+        #7c3aed 23%,
+        #db2777 35%,
+        #e11d48 45%,
+        #d97706 56%,
+        #059669 68%,
+        #0284c7 79%,
+        #6d28d9 90%,
+        color-mix(in oklab, var(--hue, #7c3aed) 32%, #c026d3) 100%
+      );
+    background-blend-mode: overlay, normal;
+  }
+
+  html[data-color-scheme="light"] .psy-holo {
+    --holo-rest: 0.062;
+    --holo-boost: 0.072;
+    mix-blend-mode: multiply;
+  }
+
+  html[data-color-scheme="light"] .psy-face--back .psy-holo {
+    --holo-rest: 0.058;
+    --holo-boost: 0.068;
+  }
+
+  html[data-color-scheme="light"] .psy-holo__foil {
+    background: linear-gradient(
+      128deg,
+      color-mix(in oklab, var(--hue, #9333ea) 32%, #0ea5e9) 0%,
+      #3b82f6 11%,
+      #a855f7 22%,
+      #ec4899 33%,
+      #f43f5e 43%,
+      #f59e0b 53%,
+      #10b981 64%,
+      #06b6d4 75%,
+      #8b5cf6 86%,
+      #d946ef 94%,
+      color-mix(in oklab, var(--hue, #9333ea) 32%, #f59e0b) 100%
+    );
+    background-blend-mode: normal;
+  }
+
+  html[data-color-scheme="light"] .psy-face--back .psy-holo__foil {
+    background: linear-gradient(
+      132deg,
+      #52525b 0%,
+      #18181b 24%,
+      #71717a 46%,
+      #09090b 64%,
+      #52525b 82%,
+      #27272a 100%
+    );
+    background-blend-mode: normal;
+  }
+
+  html[data-color-scheme="light"] .psy-holo__beam {
+    background:
+      radial-gradient(
+        15em circle at calc(var(--sheen-x, 50%) - 7%) calc(var(--sheen-y, 50%) - 5%),
+        rgb(2 132 199 / 0.85) 0%,
+        rgb(124 58 237 / 0.42) 38%,
+        transparent 72%
+      ),
+      radial-gradient(
+        16em circle at var(--sheen-x, 50%) var(--sheen-y, 50%),
+        rgb(219 39 119 / 0.85) 0%,
+        rgb(217 119 6 / 0.42) 42%,
+        transparent 74%
+      ),
+      radial-gradient(
+        15em circle at calc(var(--sheen-x, 50%) + 7%) calc(var(--sheen-y, 50%) + 5%),
+        rgb(5 150 105 / 0.82) 0%,
+        rgb(37 99 235 / 0.4) 40%,
+        transparent 72%
+      );
+    background-blend-mode: multiply;
+  }
+
+  html[data-color-scheme="light"] .psy-face--back .psy-holo__beam {
+    background: radial-gradient(
+      17em circle at var(--sheen-x, 50%) var(--sheen-y, 50%),
+      #09090b 0%,
+      rgb(39 39 42 / 0.68) 30%,
+      rgb(113 113 122 / 0.25) 56%,
+      transparent 78%
+    );
+    background-blend-mode: normal;
+  }
+}
+
+@media screen and (prefers-reduced-motion: reduce) {
+  .psy-holo {
+    opacity: var(--holo-rest);
+  }
+
+  .psy-holo-box {
+    opacity: var(--box-rest);
+  }
+
+  .psy-holo__foil {
+    opacity: 1;
+  }
+
+  .psy-holo__beam {
+    display: none;
+  }
+}
+
+@media screen and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  /* One rotation about a unit axis in the card's plane, smoothed directly in
+     rAF by card-feel.ts so CSS never retargets a quaternion SLERP mid-flight.
+     The flip keeps `transform` and its own transition to itself. */
+  .psy-card__inner[data-tilt] {
+    rotate: var(--tilt-ax) var(--tilt-ay) 0 var(--tilt-a);
+    transition: transform var(--flip-ms) cubic-bezier(0.45, 0.05, 0.2, 1);
   }
 
   /* Level while it turns, spins or sits behind a detail card. */
@@ -4177,7 +4720,6 @@ html[data-card-paging] {
       linear-gradient(#000 0 0);
     opacity: calc(var(--sheen) * 0.7);
     pointer-events: none;
-    transition: opacity 320ms ease;
   }
 
   html[data-color-scheme="light"] .psy-face[data-tilt]::after {
@@ -4188,106 +4730,21 @@ html[data-card-paging] {
       transparent 72%
     );
   }
-
-  .psy-holo {
-    --sheen: inherit;
-    display: block;
-    position: absolute;
-    inset: 0;
-    z-index: 3;
-    border-radius: inherit;
-    overflow: hidden;
-    pointer-events: none;
-    mix-blend-mode: screen;
-    -webkit-mask: var(--mask) center / 5.8em 5.8em repeat;
-    mask: var(--mask) center / 5.8em 5.8em repeat;
-    opacity: calc(var(--sheen, 0) * 0.17);
-    transition: opacity 420ms ease;
-  }
-
-  .psy-face--back .psy-holo {
-    opacity: calc(var(--sheen, 0) * 0.13);
-  }
-
-  .psy-deck:is([data-flipping], [data-spinning], [data-stack-depth]) .psy-holo {
-    opacity: 0;
-  }
-
-  .psy-holo__beam {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 26em;
-    height: 26em;
-    border-radius: 50%;
-    will-change: transform;
-    transform: translate3d(
-      calc(var(--holo-x, 50%) - 50%),
-      calc(var(--holo-y, 50%) - 50%),
-      0
-    );
-    background: conic-gradient(
-      from 18deg at 50% 50%,
-      color-mix(in oklab, var(--hue, #a78bfa) 60%, #7dd3fc),
-      #c4b5fd,
-      #f9a8d4,
-      #fde68a,
-      #86efac,
-      #7dd3fc,
-      color-mix(in oklab, var(--hue, #a78bfa) 60%, #7dd3fc)
-    );
-    -webkit-mask: radial-gradient(
-      circle,
-      #000 0%,
-      rgb(0 0 0 / 0.55) 34%,
-      rgb(0 0 0 / 0.15) 56%,
-      transparent 72%
-    );
-    mask: radial-gradient(
-      circle,
-      #000 0%,
-      rgb(0 0 0 / 0.55) 34%,
-      rgb(0 0 0 / 0.15) 56%,
-      transparent 72%
-    );
-  }
-
-  html[data-color-scheme="light"] .psy-holo {
-    mix-blend-mode: multiply;
-    opacity: calc(var(--sheen, 0) * 0.14);
-  }
-
-  html[data-color-scheme="light"] .psy-holo__beam {
-    background: conic-gradient(
-      from 18deg at 50% 50%,
-      color-mix(in oklab, var(--hue, #7c3aed) 65%, #0284c7),
-      #8b5cf6,
-      #ec4899,
-      #d97706,
-      #16a34a,
-      #0284c7,
-      color-mix(in oklab, var(--hue, #7c3aed) 65%, #0284c7)
-    );
-  }
 }
 
-/* Both sides showing: each leans on its own, in a shared perspective. */
+/* Both sides showing: each leans on its own, in a permanent shared perspective
+   (never toggled by :has([data-tilt]) so hover entry/exit never rebuilds 3D layers). */
 @media screen and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (min-height: 34rem) {
   @container psy-deck (min-width: 46rem) {
-    .psy-card__inner:has(> .psy-face[data-tilt]) {
+    .psy-deck:not(.psy-deck--preview) .psy-card__inner {
       perspective: calc(var(--card-w) * 4.2);
     }
 
-    .psy-deck .psy-card .psy-card__inner > .psy-face[data-tilt] {
+    .psy-deck:not(.psy-deck--preview) .psy-card .psy-card__inner > .psy-face[data-tilt] {
       rotate: var(--tilt-ax) var(--tilt-ay) 0 var(--tilt-a);
-      transition: rotate 240ms ease-out;
     }
 
-    .psy-deck .psy-card .psy-card__inner > .psy-face[data-tilt="rest"] {
-      transition: rotate 650ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .psy-deck[data-stack-depth] .psy-card .psy-card__inner > .psy-face[data-tilt] {
+    .psy-deck[data-stack-depth]:not(.psy-deck--preview) .psy-card .psy-card__inner > .psy-face[data-tilt] {
       rotate: none;
     }
   }
@@ -4301,6 +4758,7 @@ html[data-card-paging] {
   user-select: none;
 }
 
+.psy-face .psy-foot__meta img,
 .psy-face .psy-foot__sources img {
   pointer-events: none;
   -webkit-user-drag: none;
@@ -4821,4 +5279,117 @@ html[data-card-paging] {
   min-height: calc(400px * var(--psy-card-ratio));
   max-height: calc(400px * var(--psy-card-ratio));
   overflow: hidden;
+}
+
+/* ---------- Test & prepare: reagent colour preview + popover chart ---------- */
+
+.psy-reagent-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.24em;
+  flex: none;
+}
+
+.psy-reagent-dot {
+  width: 0.68em;
+  height: 0.68em;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--color-fg) 22%, transparent);
+  background: transparent;
+  box-shadow: inset 0 0 0 0.5px color-mix(in oklab, #fff 18%, transparent);
+}
+
+.psy-reagent-dot.is-none {
+  border-style: dashed;
+  border-color: color-mix(in oklab, var(--color-fg) 38%, transparent);
+  background: transparent;
+  box-shadow: none;
+}
+
+.psy-reagent-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.4em;
+}
+
+.psy-reagent-row {
+  display: grid;
+  grid-template-columns: 1.9em minmax(5.8em, auto) 1fr;
+  align-items: center;
+  gap: 0.65em;
+  padding: 0.42em 0.55em;
+  border-radius: 0.6em;
+  background: color-mix(in oklab, var(--color-fg) 4.5%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-fg) 8%, transparent);
+}
+
+.psy-reagent-swatch {
+  width: 1.9em;
+  height: 1.15em;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--color-fg) 24%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, #fff 24%, transparent);
+  flex: none;
+}
+
+.psy-reagent-swatch.is-none {
+  border-style: dashed;
+  border-color: color-mix(in oklab, var(--color-fg) 42%, transparent);
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 3px,
+    color-mix(in oklab, var(--color-fg) 9%, transparent) 3px,
+    color-mix(in oklab, var(--color-fg) 9%, transparent) 5px
+  );
+  box-shadow: none;
+}
+
+.psy-reagent-name {
+  font-size: 0.8em;
+  font-weight: 700;
+  color: var(--color-fg);
+  line-height: 1.15;
+}
+
+.psy-reagent-color {
+  font-size: 0.76em;
+  color: var(--ink-soft);
+  text-align: right;
+  line-height: 1.15;
+}
+
+.psy-reagent-row.is-none .psy-reagent-color {
+  font-style: italic;
+}
+
+.psy-reagent-strips .psy-popover__pills {
+  gap: 0.4em;
+}
+
+.psy-strip-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  font-size: 0.76em;
+  font-weight: 600;
+  color: var(--color-fg);
+  background: color-mix(in oklab, var(--status-unsafe, #f59e0b) 14%, transparent);
+  border: 1px solid color-mix(in oklab, var(--status-unsafe, #f59e0b) 35%, transparent);
+  border-radius: 999px;
+  padding: 0.3em 0.65em;
+}
+
+.psy-strip-pill svg {
+  width: 1em;
+  height: 1em;
+  color: var(--status-unsafe, #d97706);
+  flex: none;
+}
+
+.psy-reagent-caveat {
+  color: var(--color-fg);
+  font-weight: 500;
 }

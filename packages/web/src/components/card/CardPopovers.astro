@@ -17,6 +17,7 @@ import SubstanceComboTable from "../SubstanceComboTable.astro";
 import SmilesCitation from "../SmilesCitation.astro";
 import CardContribute from "../CardContribute.astro";
 import { getRouteIcon, getRouteLabel } from "../../lib/dose-chart";
+import { getSubstanceReagents, reactionSwatchStyle } from "../../data/reagents";
 import type { CardData } from "../../data/harm-reduction";
 import {
   EFFECT_CATEGORY_ORDER,
@@ -113,6 +114,8 @@ const allRoutes = [
 const hasDoseDetails = allRoutes.length > 0 || Boolean(data.doseNote);
 const hasExternalLinks = Boolean(links?.experiences || links?.pihkal || links?.tihkal);
 const curatedEffects = data.content.effects ?? [];
+const reagents = getSubstanceReagents(data.key);
+const reagentCaveat = reagents?.caveatKey ? t(locale, ui, `reagents.caveats.${reagents.caveatKey}`) : undefined;
 const effectsByCategory = EFFECT_CATEGORY_ORDER
   .map((category) => ({
     category,
@@ -578,6 +581,119 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
 
 <!-- Effects over time, against the clock and daylight -->
 <TimelinePopover data={data} locale={locale} uid={uid} displayName={displayName} />
+
+<!-- Test & prepare + expected reagent test colours -->
+{data.content.prepare && (
+  <div class="psy-popover" id={`${uid}-pop-prepare`} popover="manual" data-popover-slug="prepare">
+    <header class="psy-popover__head">
+      <div class="psy-popover__titles">
+        <p class="psy-popover__kicker">{displayName}</p>
+        <h3>{t(locale, ui, "card.prepare")}</h3>
+      </div>
+      <button type="button" class="psy-popover__close" popovertarget={`${uid}-pop-prepare`} popovertargetaction="hide" aria-label={closeLabel}>
+        <Icon name="ph:x-bold" aria-hidden="true" />
+      </button>
+    </header>
+
+    <div class="psy-popover__sheet">
+    <div class="psy-popover__body">
+      <section class="psy-popover__tile">
+        <p class="psy-popover__lead">{data.content.prepare}</p>
+        {(data.personal?.kind === "bac" || data.personal?.kind === "caffeine") && data.content.dose && (
+          <p class="psy-popover__note">{data.content.dose}</p>
+        )}
+      </section>
+
+      {reagents && reagents.reactions.length > 0 && (
+        <section class="psy-popover__tile psy-reagents">
+          <h4 class="psy-popover__subhead">{t(locale, ui, "reagents.title")}</h4>
+          <ul class="psy-reagent-list">
+            {reagents.reactions.map((reaction) => {
+              const bg = reactionSwatchStyle(reaction);
+              return (
+                <li class:list={["psy-reagent-row", { "is-none": reaction.none }]}>
+                  <span
+                    class:list={["psy-reagent-swatch", { "is-none": reaction.none }]}
+                    style={bg ? `background: ${bg}` : undefined}
+                    aria-hidden="true"
+                  />
+                  <span class="psy-reagent-name">{reaction.label}</span>
+                  <span class="psy-reagent-color">{t(locale, ui, `reagents.colors.${reaction.colorKey}`)}</span>
+                </li>
+              );
+            })}
+          </ul>
+          <p class="psy-popover__note">{t(locale, ui, "reagents.howTo")}</p>
+        </section>
+      )}
+
+      {reagents && reagents.strips.length > 0 && (
+        <section class="psy-popover__tile psy-reagent-strips">
+          <h4 class="psy-popover__subhead">{t(locale, ui, "reagents.stripTitle")}</h4>
+          <ul class="psy-popover__pills">
+            {reagents.strips.map((strip) => (
+              <li class="psy-strip-pill">
+                <Icon name="ph:warning-fill" aria-hidden="true" />
+                {t(locale, ui, `reagents.strips.${strip}`)}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {(reagentCaveat || (reagents && reagents.reactions.length > 0)) && (
+        <section class="psy-popover__tile">
+          {reagentCaveat && <p class="psy-popover__note psy-reagent-caveat">{reagentCaveat}</p>}
+          {reagents && reagents.reactions.length > 0 && (
+            <p class="psy-popover__note">{t(locale, ui, "reagents.caveat")}</p>
+          )}
+        </section>
+      )}
+
+      {(powderHref || mushroomsToolHref || knowdrugsUrl) && (
+        <div class="psy-extra-row">
+          {powderHref && (
+            <a class="psy-extra-btn" href={powderHref}>
+              <Icon name="ph:scales-fill" aria-hidden="true" />
+              {t(locale, ui, "card.powderOpen")}
+            </a>
+          )}
+          {mushroomsToolHref && (
+            <a class="psy-extra-btn" href={mushroomsToolHref}>
+              <Icon name="ph:plant-fill" aria-hidden="true" />
+              {t(locale, ui, "card.mushroomConverterOpen")}
+            </a>
+          )}
+          {knowdrugsUrl && (
+            <a
+              class="psy-extra-btn"
+              href={knowdrugsUrl}
+              target="_blank"
+              rel="noreferrer noopener"
+              hreflang={locale === "it" ? "en" : undefined}
+            >
+              <Icon name="ph:arrow-square-out-bold" aria-hidden="true" />
+              {t(locale, ui, "card.knowdrugs")}
+            </a>
+          )}
+        </div>
+      )}
+    </div>
+
+    <footer class="psy-popover__foot">
+      <span class="psy-foot__brand">
+        <img src="/favicon.png" alt="" width="14" height="14" />
+        {t(locale, ui, "card.brand")}
+      </span>
+      <span class="psy-popover__foot-meta">
+        {reagents && reagents.reactions.length > 0
+          ? t(locale, ui, "reagents.sourceLabel")
+          : t(locale, ui, "card.prepare")}
+      </span>
+    </footer>
+    </div>
+  </div>
+)}
 
 <!-- Extended effects (PsychonautWiki subjective experiences) -->
 {pwEffects.length > 0 && (

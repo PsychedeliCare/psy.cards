@@ -831,6 +831,7 @@ html.gd-stage:not(.gd-ready) .gd-slide { transition: none; }
 .guide-card__facts strong { font-variant-numeric: tabular-nums; }
 .guide-card__facts dd span { color: var(--gd-mute); font-size: 12.5px; }
 .guide-card__block h3 { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; font-size: 14.5px; font-weight: 780; }
+.combo-card .guide-card__block h3 { margin-bottom: 0; }
 .guide-card__block h3 svg { color: var(--hue); font-size: 17px; }
 .guide-card__block--risks { --hue: var(--gd-alert); }
 .guide-card__block li { position: relative; padding-left: 14px; }
@@ -850,12 +851,6 @@ html.gd-stage:not(.gd-ready) .gd-slide { transition: none; }
 .guide-card__meta dd { overflow-wrap: anywhere; }
 .guide-card__cta { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 16px; border-radius: 99px; background: var(--color-fg); color: var(--color-ink); font-size: 15px; font-weight: 750; text-decoration: none; }
 .guide-card__cta:hover { background: color-mix(in oklab, var(--color-fg), var(--hue) 30%); }
-.guide-card__pair-art { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; height: 92px; padding: 0 48px 0 0; }
-.guide-card__pair-art span { min-width: 0; color: var(--hue); }
-.guide-card__pair { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 9px; font-size: 22px !important; }
-.guide-card__pair span { color: color-mix(in oklab, var(--hue), white 25%); }
-.guide-card__pair i { color: var(--gd-mute); font-style: normal; font-weight: 400; }
-.guide-card__status { display: inline-flex; align-items: center; gap: 7px; margin-top: 9px !important; padding: 5px 12px !important; border-radius: 99px; background: var(--hue); color: var(--hue-ink, #fff); font-weight: 750; }
 .guide-card__avatar { display: grid; place-items: center; width: 108px; aspect-ratio: 1; border-radius: 50%; background: conic-gradient(from 210deg, var(--hue), color-mix(in oklab, var(--hue), white 40%), color-mix(in oklab, var(--hue), black 45%), var(--hue)); }
 .guide-card__avatar span { display: grid; place-items: center; width: 96px; aspect-ratio: 1; border-radius: 50%; background: color-mix(in oklab, var(--color-ink-2) 84%, var(--hue)); font-size: 36px; font-weight: 850; letter-spacing: -0.03em; }
 .guide-card__works { display: grid; gap: 7px; }

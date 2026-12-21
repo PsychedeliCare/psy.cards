@@ -24,6 +24,10 @@ const CARD_UPDATE_DEBOUNCE_MS = 160;
 const UNREVIEWED_STORAGE_KEY = "psy-show-unreviewed";
 const SWIPE_THRESHOLD_PX = 36;
 const STACK_CARD_REF_WIDTH = 400;
+const STACKS_IMAGE_TIMEOUT_MS = 280;
+const STACKS_MOLECULES_TIMEOUT_MS = 1800;
+const STACKS_SETTLE_MS = 880;
+const STACKS_SETTLE_REDUCED_MS = 180;
 
 let layout: AutoLayout | null = null;
 let pageRoot: HTMLElement | null = null;
@@ -178,6 +182,7 @@ function applyShowUnreviewed(
 ): void {
   const { animate: shouldAnimate = true, persist = false } = options;
   showUnreviewed = visible;
+  if (pageRoot) delete pageRoot.dataset.hideUnreviewed;
 
   if (persist) {
     writeShowUnreviewedPreference(visible);
@@ -328,6 +333,7 @@ function enterStacksMode(push: boolean): void {
   if (!pageRoot) return;
   pageRoot.dataset.browseMode = "stacks";
   setBrowseSwitchActive("categories");
+  stacksUpdater?.();
   if (push) {
     const next = stacksRoute();
     const current = `${window.location.pathname}${window.location.search}`;
@@ -472,7 +478,66 @@ function handlePopState(): void {
 
 /* ---------- 8-category swipeable A6 card stacks ---------- */
 
+function preloadHologramMask(slug: string): Promise<void> {
+  if (!slug || typeof Image === "undefined") return Promise.resolve();
+  return new Promise((resolve) => {
+    const img = new Image();
+    const done = () => resolve();
+    img.onload = done;
+    img.onerror = done;
+    img.src = `/assets/holograms/${slug}.png`;
+    if (img.complete) {
+      resolve();
+      return;
+    }
+    if (typeof img.decode === "function") {
+      img.decode().then(done, done);
+    }
+  });
+}
+
+/**
+ * Waits for SmilesDrawer (`smiles-drawer.ts`) to finish synchronous SVG draws
+ * on pending `.molecule-figure` elements so its main-thread batch never
+ * swallows the staggered CSS entrance transition frames.
+ */
+function waitForMoleculesReady(timeoutMs: number): Promise<void> {
+  const hasPending = () =>
+    Boolean(
+      document.querySelector(
+        '.molecule-figure[data-smiles]:not([data-smiles=""]):not([data-molecule-rendered])'
+      )
+    );
+
+  if (!hasPending() || typeof MutationObserver === "undefined") {
+    return Promise.resolve();
+  }
+
+  return new Promise((resolve) => {
+    let finished = false;
+    let timer = 0;
+    const done = () => {
+      if (finished) return;
+      finished = true;
+      window.clearTimeout(timer);
+      observer.disconnect();
+      resolve();
+    };
+    const observer = new MutationObserver(() => {
+      if (!hasPending()) done();
+    });
+    observer.observe(document.body, {
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["data-molecule-rendered"],
+    });
+    timer = window.setTimeout(done, timeoutMs);
+    if (!hasPending()) done();
+  });
+}
+
 function initCategoryStacks(): () => void {
+  const stacksRoot = document.querySelector<HTMLElement>("[data-cat-stacks]");
   const cols = [...document.querySelectorAll<HTMLElement>("[data-cat-col]")];
   if (cols.length === 0) return () => {};
 
@@ -493,6 +558,54 @@ function initCategoryStacks(): () => void {
           }
         })
       : null;
+
+  let revealStarted = false;
+  let settleTimer = 0;
+
+  const settleImmediately = () => {
+    if (!stacksRoot || stacksRoot.dataset.stacksState === "settled") return;
+    window.clearTimeout(settleTimer);
+    stacksRoot.dataset.stacksState = "settled";
+  };
+
+  const revealWhenReady = () => {
+    if (revealStarted || !stacksRoot) return;
+    if (stacksRoot.dataset.stacksState !== "loading") return;
+    if (pageRoot?.dataset.browseMode === "detail") return;
+    revealStarted = true;
+
+    const topSlugs = cols
+      .filter((col) => !col.hidden)
+      .map((col) => col.querySelector<HTMLElement>('[data-stack-card][data-depth="0"]')?.dataset.slug ?? "")
+      .filter(Boolean);
+
+    const hologramsReady = Promise.race([
+      Promise.allSettled(topSlugs.map(preloadHologramMask)),
+      new Promise<void>((resolve) => {
+        window.setTimeout(resolve, STACKS_IMAGE_TIMEOUT_MS);
+      }),
+    ]);
+    const moleculesReady = waitForMoleculesReady(STACKS_MOLECULES_TIMEOUT_MS);
+
+    void Promise.all([hologramsReady, moleculesReady]).then(() => {
+      // Yield a macrotask + double rAF so trailing SmilesDrawer microtasks
+      // finish and a clean pre-transition frame is committed while idle.
+      window.setTimeout(() => {
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            decks.forEach(updateDeckScale);
+            if (!stacksRoot || stacksRoot.dataset.stacksState !== "loading") return;
+            stacksRoot.dataset.stacksState = "ready";
+            window.clearTimeout(settleTimer);
+            settleTimer = window.setTimeout(
+              settleImmediately,
+              reducedMotion ? STACKS_SETTLE_REDUCED_MS : STACKS_SETTLE_MS
+            );
+          });
+        });
+      }, 0);
+    });
+  };
 
   const updaters: Array<() => void> = [];
 
@@ -549,6 +662,7 @@ function initCategoryStacks(): () => void {
     const step = (delta: 1 | -1) => {
       const visible = getVisible();
       if (visible.length <= 1) return;
+      if (stacksRoot?.dataset.stacksState === "ready") settleImmediately();
       activeIndex = (activeIndex + delta + visible.length) % visible.length;
       renderStack();
     };
@@ -563,6 +677,7 @@ function initCategoryStacks(): () => void {
       if (visible.length <= 1) return;
       const top = visible[activeIndex];
       if (!top || !top.contains(event.target as Node)) return;
+      if (stacksRoot?.dataset.stacksState === "ready") settleImmediately();
       pointerId = event.pointerId;
       dragCard = top;
       startX = event.clientX;
@@ -640,6 +755,7 @@ function initCategoryStacks(): () => void {
   return () => {
     updaters.forEach((fn) => fn());
     decks.forEach(updateDeckScale);
+    revealWhenReady();
   };
 }
 
@@ -749,9 +865,10 @@ export function initLandingCards(): void {
       });
     });
 
+  showUnreviewed = readShowUnreviewedPreference();
   stacksUpdater = initCategoryStacks();
 
-  applyShowUnreviewed(readShowUnreviewedPreference(), {
+  applyShowUnreviewed(showUnreviewed, {
     animate: false,
     persist: false,
   });

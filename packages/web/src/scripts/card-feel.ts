@@ -1,8 +1,11 @@
 /**
  * The small things that make a substance card feel like an object:
  *
- * - with a mouse, the card leans a few degrees under the pointer and a soft
- *   light runs along its edge, then it comes back to rest for reading;
+ * - with a mouse, the card leans a few degrees under the pointer, a soft light
+ *   runs along its edge and the iridescent holographic foil stamp diffracts
+ *   along its engraved linework, then the card comes back to rest for reading;
+ * - preview cards in category stacks (and touch taps/drags) catch the same
+ *   holographic foil sheen passively without adding 3D tilt;
  * - the line drawing of a Subjective Experience card has depth: its layers
  *   shift a little with the pointer;
  * - the effect chips on the front settle in once, when their tile is seen;
@@ -10,24 +13,46 @@
  *   curve, once.
  *
  * All of it is decoration: nothing here is needed to read or use a card, and
- * none of it runs under reduced motion. Like the pointer tilt of /about
- * (about-page.ts), it writes custom properties only, on the few elements that
- * draw them; substance-card.css does the rest.
+ * none of it runs under reduced motion. Rotation and sheen are exponentially
+ * damped in rAF against untransformed layout boxes so CSS never retargets 3D
+ * quaternion transitions mid-flight or flickers compositor layers.
  */
 
-import { isSpreadDeck } from "./card-pager";
+/** Both sides show at once: the side tabs are hidden by the spread container query. */
+function isSpreadDeck(deck: HTMLElement): boolean {
+  const tabs = deck.querySelector<HTMLElement>(".psy-deck__tabs");
+  return !tabs || getComputedStyle(tabs).display === "none";
+}
 
 const DECK = "[data-psy-deck]";
+const CARD_HOST = "[data-psy-deck], [data-psy-preview]";
 const FLIP_MS = 620;
 /** Degrees at the card's edge. Kept small: the card is there to be read. */
 const TILT_SINGLE = 2.4;
 const TILT_SPREAD = 1.5;
 /** A still pointer means reading: the card eases back flat. */
 const TILT_REST_MS = 1400;
-const TILT_CLEAR_MS = 700;
+const TOUCH_SETTLE_MS = 280;
+/** Exponential smoothing time constants (ms) for active tracking vs settling. */
+const TAU_ACTIVE_MS = 52;
+const TAU_SETTLE_MS = 135;
 
 const fineQuery = "(hover: hover) and (pointer: fine)";
 const reducedQuery = "(prefers-reduced-motion: reduce)";
+
+const TILT_PROPS = [
+  "--tilt-ax",
+  "--tilt-ay",
+  "--tilt-a",
+  "--sheen",
+  "--sheen-x",
+  "--sheen-y",
+  "--holo-x",
+  "--holo-y",
+  "--holo-dx",
+  "--holo-dy",
+  "--holo-angle",
+] as const;
 
 let initialised = false;
 
@@ -44,143 +69,329 @@ function setProperty(element: HTMLElement, name: string, value: string): void {
   if (element.style.getPropertyValue(name) !== value) element.style.setProperty(name, value);
 }
 
-/* ---------- Pointer tilt & edge light ---------- */
+/* ---------- Pointer tilt, holographic foil diffraction & edge light ---------- */
+
+type BoxSnapshot = {
+  docLeft: number;
+  docTop: number;
+  width: number;
+  height: number;
+};
 
 type Tilt = {
   deck: HTMLElement;
-  /** The untransformed box the pointer is measured against. */
+  /** The untransformed box the pointer is measured against in single-card mode. */
   card: HTMLElement;
   spread: boolean;
-  /** What leans: the whole card, or one side of a spread. */
+  /** Preview cards (e.g. /substances stacks) receive foil sheen without 3D tilt. */
+  preview: boolean;
+  /** Touch or coarse pointers drive foil sheen passively without 3D tilt. */
+  sheenOnly: boolean;
+  /** What leans: the whole card, or one side of a spread (null when preview/sheenOnly). */
   target: HTMLElement | null;
-  /** The side the light runs along. */
+  /** The side the light and hologram beam run along. */
   lit: HTMLElement | null;
+  /** Cached untransformed bounding box of `lit` (avoids 3D-rotation coord feedback). */
+  litBox: BoxSnapshot | null;
+  active: boolean;
+  resting: boolean;
+  goalRx: number;
+  goalRy: number;
+  goalSheen: number;
+  goalPx: number;
+  goalPy: number;
+  curRx: number;
+  curRy: number;
+  curSheen: number;
+  curPx: number;
+  curPy: number;
+  lastAx: number;
+  lastAy: number;
+  hasPoint: boolean;
+};
+
+type ResolvedCard = {
+  deck: HTMLElement;
+  card: HTMLElement;
+  face: HTMLElement | null;
+  preview: boolean;
 };
 
 const flipTimers = new WeakMap<HTMLElement, number>();
+let fine: MediaQueryList | undefined;
 let reduced: MediaQueryList | undefined;
 let tilt: Tilt | null = null;
-let pointerX = 0;
-let pointerY = 0;
-let pointerFace: HTMLElement | null = null;
 let frame = 0;
+let lastFrameTime = 0;
 let restTimer = 0;
-const clearTimers = new WeakMap<HTMLElement, number>();
+let touchSettleTimer = 0;
 
-function tiltable(deck: HTMLElement): boolean {
-  return (
-    deck.dataset.stackDepth === undefined &&
-    deck.dataset.flipping === undefined &&
-    deck.dataset.spinning === undefined &&
-    // /about tilts its own cards.
-    !deck.closest(".hc")
-  );
+function scrollXOffset(): number {
+  return typeof window.scrollX === "number" ? window.scrollX : 0;
 }
 
-function level(element: HTMLElement | null, lit: HTMLElement | null): void {
-  for (const item of [element, lit]) {
-    if (!item) continue;
-    if (item.dataset.tilt !== undefined) item.dataset.tilt = "rest";
-    setProperty(item, "--tilt-a", "0deg");
-    setProperty(item, "--sheen", "0");
-    window.clearTimeout(clearTimers.get(item));
-    clearTimers.set(
-      item,
-      window.setTimeout(() => {
-        delete item.dataset.tilt;
-        for (const name of ["--tilt-ax", "--tilt-ay", "--tilt-a", "--sheen", "--sheen-x", "--sheen-y", "--holo-x", "--holo-y"]) {
-          item.style.removeProperty(name);
-        }
-      }, TILT_CLEAR_MS)
-    );
+function scrollYOffset(): number {
+  return typeof window.scrollY === "number" ? window.scrollY : 0;
+}
+
+function snapshotBox(element: HTMLElement): BoxSnapshot | null {
+  const rect = element.getBoundingClientRect();
+  if (rect.width <= 0 || rect.height <= 0) return null;
+  return {
+    docLeft: rect.left + scrollXOffset(),
+    docTop: rect.top + scrollYOffset(),
+    width: rect.width,
+    height: rect.height,
+  };
+}
+
+function tiltable(deck: HTMLElement): boolean {
+  if (
+    deck.dataset.stackDepth !== undefined ||
+    deck.dataset.flipping !== undefined ||
+    deck.dataset.spinning !== undefined ||
+    // /about & /vision tilt their own cards.
+    deck.closest(".hc")
+  ) {
+    return false;
   }
+  const stackCard = deck.closest<HTMLElement>("[data-stack-card]");
+  if (stackCard && (stackCard.dataset.depth !== "0" || stackCard.classList.contains("is-dragging"))) {
+    return false;
+  }
+  return true;
+}
+
+function resolveCardTarget(target: Element | null): ResolvedCard | null {
+  const directCard = target?.closest<HTMLElement>(".psy-card") ?? null;
+  if (directCard) {
+    const deck = directCard.parentElement?.matches(CARD_HOST) ? directCard.parentElement : null;
+    if (!deck) return null;
+    const preview =
+      directCard.classList.contains("psy-card--preview") || deck.dataset.psyPreview === "true";
+    const face =
+      target?.closest<HTMLElement>(".psy-face") ??
+      (preview ? directCard.querySelector<HTMLElement>(".psy-face--front") : null);
+    return { deck, card: directCard, face, preview };
+  }
+
+  // Category stacks (/substances) render an inert scaled `.psy-card--preview`
+  // beneath a full-card `.cat-card__hit` overlay link.
+  const stackCard = target?.closest<HTMLElement>("[data-stack-card]") ?? null;
+  if (!stackCard || stackCard.dataset.depth !== "0" || stackCard.classList.contains("is-dragging")) {
+    return null;
+  }
+  const previewCard = stackCard.querySelector<HTMLElement>(".psy-card--preview");
+  const deck = previewCard?.parentElement?.matches(CARD_HOST) ? previewCard.parentElement : null;
+  if (!previewCard || !deck) return null;
+  const face = previewCard.querySelector<HTMLElement>(".psy-face--front");
+  return { deck, card: previewCard, face, preview: true };
+}
+
+function clearElementProps(item: HTMLElement | null): void {
+  if (!item) return;
+  delete item.dataset.tilt;
+  for (const name of TILT_PROPS) {
+    item.style.removeProperty(name);
+  }
+}
+
+function dropTiltImmediately(): void {
+  window.clearTimeout(restTimer);
+  window.clearTimeout(touchSettleTimer);
+  if (!tilt) return;
+  clearElementProps(tilt.target);
+  if (tilt.lit !== tilt.target) clearElementProps(tilt.lit);
+  tilt = null;
 }
 
 function endTilt(): void {
   window.clearTimeout(restTimer);
+  window.clearTimeout(touchSettleTimer);
   if (!tilt) return;
-  level(tilt.target, tilt.lit);
-  tilt = null;
-}
-
-function wake(element: HTMLElement): void {
-  window.clearTimeout(clearTimers.get(element));
-  element.dataset.tilt = "on";
-}
-
-function applyTilt(): void {
-  if (!tilt) return;
-  if (!tilt.card.isConnected || !tiltable(tilt.deck)) {
-    endTilt();
-    return;
-  }
-  const face = pointerFace;
-  const target = tilt.spread ? face : tilt.card.querySelector<HTMLElement>(":scope > .psy-card__inner");
-  if (target !== tilt.target || face !== tilt.lit) {
-    level(tilt.target === target ? null : tilt.target, tilt.lit === face ? null : tilt.lit);
-    tilt.target = target;
-    tilt.lit = face;
-  }
-  if (target) {
-    const rect = (tilt.spread ? target : tilt.card).getBoundingClientRect();
-    const px = clamp((pointerX - rect.left) / rect.width);
-    const py = clamp((pointerY - rect.top) / rect.height);
-    const max = tilt.spread ? TILT_SPREAD : TILT_SINGLE;
-    // As on /about: the card gives way under the pointer.
-    const rx = (0.5 - py) * 2 * max;
-    const ry = (px - 0.5) * 2 * max * 1.2;
-    const angle = Math.hypot(rx, ry);
-    wake(target);
-    // One rotation about an axis in the card's plane (the `rotate` property),
-    // so the flip's own `transform` and its transition stay untouched.
-    if (angle < 0.01) {
-      setProperty(target, "--tilt-ax", "0");
-      setProperty(target, "--tilt-ay", "1");
-      setProperty(target, "--tilt-a", "0deg");
-    } else {
-      setProperty(target, "--tilt-ax", rx.toFixed(3));
-      setProperty(target, "--tilt-ay", ry.toFixed(3));
-      setProperty(target, "--tilt-a", `${angle.toFixed(2)}deg`);
-    }
-  }
-  if (face) {
-    const rect = face.getBoundingClientRect();
-    // A showing side reads the right way round, turned over or not: its own
-    // left is the left on screen.
-    const px = clamp((pointerX - rect.left) / rect.width);
-    const py = clamp((pointerY - rect.top) / rect.height);
-    wake(face);
-    setProperty(face, "--sheen-x", `${(px * 100).toFixed(1)}%`);
-    setProperty(face, "--sheen-y", `${(py * 100).toFixed(1)}%`);
-    setProperty(face, "--holo-x", `${(px * rect.width).toFixed(1)}px`);
-    setProperty(face, "--holo-y", `${(py * rect.height).toFixed(1)}px`);
-    setProperty(face, "--sheen", "1");
-  }
+  tilt.active = false;
+  tilt.resting = true;
+  tilt.goalRx = 0;
+  tilt.goalRy = 0;
+  tilt.goalSheen = 0;
+  scheduleApply();
 }
 
 function rest(): void {
-  if (!tilt?.target) return;
+  if (!tilt) return;
   // Flat for reading; the light stays where the pointer is.
-  tilt.target.dataset.tilt = "rest";
-  setProperty(tilt.target, "--tilt-a", "0deg");
+  tilt.resting = true;
+  tilt.goalRx = 0;
+  tilt.goalRy = 0;
+  if (tilt.target) tilt.target.dataset.tilt = "rest";
+  scheduleApply();
 }
 
-function trackTilt(event: PointerEvent, target: Element | null): void {
-  const card = target?.closest<HTMLElement>(".psy-card") ?? null;
-  const deck = card?.parentElement?.matches(DECK) ? card.parentElement : null;
-  if (!card || !deck || !tiltable(deck)) {
+function writeFaceSheen(face: HTMLElement, box: BoxSnapshot): void {
+  if (!tilt) return;
+  const localWidth = face.offsetWidth || box.width;
+  const localHeight = face.offsetHeight || box.height;
+  const sheet = face.querySelector<HTMLElement>(":scope > .psy-face__sheet");
+  const px = tilt.curPx;
+  const py = tilt.curPy;
+  const holoX = px * localWidth - (sheet?.offsetLeft ?? 0);
+  const holoY = py * localHeight - (sheet?.offsetTop ?? 0);
+  const holoAngle = (px - 0.5) * 72 - (py - 0.5) * 54;
+  face.dataset.tilt = tilt.active ? "on" : "rest";
+  setProperty(face, "--sheen-x", `${(px * 100).toFixed(1)}%`);
+  setProperty(face, "--sheen-y", `${(py * 100).toFixed(1)}%`);
+  setProperty(face, "--holo-x", `${holoX.toFixed(1)}px`);
+  setProperty(face, "--holo-y", `${holoY.toFixed(1)}px`);
+  setProperty(face, "--holo-dx", (px - 0.5).toFixed(3));
+  setProperty(face, "--holo-dy", (py - 0.5).toFixed(3));
+  setProperty(face, "--holo-angle", `${holoAngle.toFixed(1)}deg`);
+  setProperty(face, "--sheen", tilt.curSheen > 0.996 ? "1" : tilt.curSheen.toFixed(3));
+}
+
+function stepTilt(dt: number): boolean {
+  if (!tilt) return false;
+  if (!tilt.card.isConnected || !tiltable(tilt.deck)) {
+    dropTiltImmediately();
+    return false;
+  }
+
+  const tauTilt = tilt.active && !tilt.resting ? TAU_ACTIVE_MS : TAU_SETTLE_MS;
+  const kTilt = 1 - Math.exp(-dt / tauTilt);
+  const kSheen = 1 - Math.exp(-dt / (tilt.active ? 38 : TAU_SETTLE_MS));
+  const kPos = 1 - Math.exp(-dt / 28);
+
+  tilt.curRx += (tilt.goalRx - tilt.curRx) * kTilt;
+  tilt.curRy += (tilt.goalRy - tilt.curRy) * kTilt;
+  tilt.curSheen += (tilt.goalSheen - tilt.curSheen) * kSheen;
+  tilt.curPx += (tilt.goalPx - tilt.curPx) * kPos;
+  tilt.curPy += (tilt.goalPy - tilt.curPy) * kPos;
+
+  if (Math.abs(tilt.goalRx - tilt.curRx) < 0.004) tilt.curRx = tilt.goalRx;
+  if (Math.abs(tilt.goalRy - tilt.curRy) < 0.004) tilt.curRy = tilt.goalRy;
+  if (Math.abs(tilt.goalSheen - tilt.curSheen) < 0.004) tilt.curSheen = tilt.goalSheen;
+  if (Math.abs(tilt.goalPx - tilt.curPx) < 0.0005) tilt.curPx = tilt.goalPx;
+  if (Math.abs(tilt.goalPy - tilt.curPy) < 0.0005) tilt.curPy = tilt.goalPy;
+
+  if (tilt.target) {
+    const angle = Math.hypot(tilt.curRx, tilt.curRy);
+    tilt.target.dataset.tilt = tilt.resting || !tilt.active ? "rest" : "on";
+    if (angle >= 0.005) {
+      tilt.lastAx = tilt.curRx / angle;
+      tilt.lastAy = tilt.curRy / angle;
+      setProperty(tilt.target, "--tilt-ax", tilt.lastAx.toFixed(4));
+      setProperty(tilt.target, "--tilt-ay", tilt.lastAy.toFixed(4));
+      setProperty(tilt.target, "--tilt-a", `${angle.toFixed(3)}deg`);
+    } else {
+      setProperty(tilt.target, "--tilt-ax", tilt.lastAx.toFixed(4));
+      setProperty(tilt.target, "--tilt-ay", tilt.lastAy.toFixed(4));
+      setProperty(tilt.target, "--tilt-a", "0deg");
+    }
+  }
+
+  if (tilt.lit && tilt.litBox) {
+    writeFaceSheen(tilt.lit, tilt.litBox);
+  }
+
+  const settled =
+    tilt.curRx === tilt.goalRx &&
+    tilt.curRy === tilt.goalRy &&
+    tilt.curSheen === tilt.goalSheen &&
+    tilt.curPx === tilt.goalPx &&
+    tilt.curPy === tilt.goalPy;
+
+  if (settled && !tilt.active) {
+    dropTiltImmediately();
+    return false;
+  }
+  return !settled;
+}
+
+function trackTilt(event: PointerEvent, target: Element | null, sheenOnly: boolean): void {
+  const resolved = resolveCardTarget(target);
+  if (!resolved || !tiltable(resolved.deck)) {
     endTilt();
     return;
   }
-  if (tilt?.deck !== deck) {
-    endTilt();
-    tilt = { deck, card, spread: isSpreadDeck(deck), target: null, lit: null };
+  const { deck, card, face, preview } = resolved;
+  const spread = !preview && isSpreadDeck(deck);
+  const nextTarget =
+    preview || sheenOnly
+      ? null
+      : spread
+        ? face
+        : card.querySelector<HTMLElement>(":scope > .psy-card__inner");
+
+  if (
+    !tilt ||
+    tilt.deck !== deck ||
+    tilt.sheenOnly !== sheenOnly ||
+    tilt.preview !== preview ||
+    tilt.target !== nextTarget ||
+    tilt.lit !== face
+  ) {
+    dropTiltImmediately();
+    // Measure `face` (or `card` in single mode) while still flat at 0deg so 3D
+    // rotation never feeds back into pointer coordinates.
+    const measureEl = spread || preview ? face : card;
+    const litBox = measureEl ? snapshotBox(measureEl) : null;
+    tilt = {
+      deck,
+      card,
+      spread,
+      preview,
+      sheenOnly,
+      target: nextTarget,
+      lit: face,
+      litBox,
+      active: true,
+      resting: false,
+      goalRx: 0,
+      goalRy: 0,
+      goalSheen: 1,
+      goalPx: 0.5,
+      goalPy: 0.5,
+      curRx: 0,
+      curRy: 0,
+      curSheen: 0,
+      curPx: 0.5,
+      curPy: 0.5,
+      lastAx: 0,
+      lastAy: 1,
+      hasPoint: false,
+    };
+  } else {
+    tilt.active = true;
+    tilt.resting = false;
+    tilt.goalSheen = 1;
   }
-  pointerX = event.clientX;
-  pointerY = event.clientY;
-  pointerFace = target?.closest<HTMLElement>(".psy-face") ?? null;
-  window.clearTimeout(restTimer);
-  restTimer = window.setTimeout(rest, TILT_REST_MS);
+
+  const box = tilt.litBox ?? (face ? snapshotBox(face) : snapshotBox(card));
+  if (!box) return;
+  tilt.litBox = box;
+
+  const left = box.docLeft - scrollXOffset();
+  const top = box.docTop - scrollYOffset();
+  const px = clamp((event.clientX - left) / box.width);
+  const py = clamp((event.clientY - top) / box.height);
+
+  tilt.goalPx = px;
+  tilt.goalPy = py;
+  if (!tilt.hasPoint) {
+    tilt.curPx = px;
+    tilt.curPy = py;
+    tilt.hasPoint = true;
+  }
+
+  if (!preview && !sheenOnly) {
+    const max = spread ? TILT_SPREAD : TILT_SINGLE;
+    tilt.goalRx = (0.5 - py) * 2 * max;
+    tilt.goalRy = (px - 0.5) * 2 * max * 1.2;
+    window.clearTimeout(restTimer);
+    restTimer = window.setTimeout(rest, TILT_REST_MS);
+  } else {
+    tilt.goalRx = 0;
+    tilt.goalRy = 0;
+  }
 }
 
 /* ---------- Depth in the effect illustrations ---------- */
@@ -188,6 +399,7 @@ function trackTilt(event: PointerEvent, target: Element | null): void {
 let fxArt: HTMLElement | null = null;
 let fxX = 0;
 let fxY = 0;
+let fxDirty = false;
 
 function trackFx(event: PointerEvent, target: Element | null): void {
   const popover = target?.closest<HTMLElement>(".psy-popover--effect");
@@ -199,26 +411,65 @@ function trackFx(event: PointerEvent, target: Element | null): void {
   fxArt = art;
   if (!popover || !art) return;
   const rect = popover.getBoundingClientRect();
+  if (rect.width <= 0 || rect.height <= 0) return;
   fxX = clamp(((event.clientX - rect.left) / rect.width) * 2 - 1, -1, 1);
   fxY = clamp(((event.clientY - rect.top) / rect.height) * 2 - 1, -1, 1);
+  fxDirty = true;
 }
 
 function applyFx(): void {
+  if (!fxDirty) return;
+  fxDirty = false;
   if (!fxArt?.isConnected) return;
   setProperty(fxArt, "--fx-px", fxX.toFixed(3));
   setProperty(fxArt, "--fx-py", fxY.toFixed(3));
 }
 
-function handlePointerMove(event: PointerEvent): void {
-  if (event.pointerType !== "mouse" || reduced?.matches) return;
-  const target = event.target instanceof Element ? event.target : null;
-  trackTilt(event, target);
-  trackFx(event, target);
-  frame ||= requestAnimationFrame(() => {
+function scheduleApply(): void {
+  if (frame) return;
+  frame = requestAnimationFrame(function tick(now) {
     frame = 0;
-    applyTilt();
+    const dt = lastFrameTime > 0 && now > lastFrameTime ? Math.min(64, now - lastFrameTime) : 16.67;
+    lastFrameTime = now;
+    const keepGoing = stepTilt(dt);
     applyFx();
+    if (keepGoing) {
+      scheduleApply();
+    } else {
+      lastFrameTime = 0;
+    }
   });
+}
+
+function handlePointerMove(event: PointerEvent): void {
+  if (reducedMotion()) return;
+  const target = event.target instanceof Element ? event.target : null;
+  if (event.pointerType === "mouse") {
+    const sheenOnly = !(fine?.matches ?? true);
+    trackTilt(event, target, sheenOnly);
+    trackFx(event, target);
+    scheduleApply();
+    return;
+  }
+  if (event.pointerType === "touch" || event.pointerType === "pen") {
+    window.clearTimeout(touchSettleTimer);
+    trackTilt(event, target, true);
+    scheduleApply();
+  }
+}
+
+function handleTouchStart(event: PointerEvent): void {
+  if (reducedMotion() || (event.pointerType !== "touch" && event.pointerType !== "pen")) return;
+  window.clearTimeout(touchSettleTimer);
+  const target = event.target instanceof Element ? event.target : null;
+  trackTilt(event, target, true);
+  scheduleApply();
+}
+
+function handleTouchEnd(event: PointerEvent): void {
+  if (event.pointerType !== "touch" && event.pointerType !== "pen") return;
+  window.clearTimeout(touchSettleTimer);
+  touchSettleTimer = window.setTimeout(endTilt, TOUCH_SETTLE_MS);
 }
 
 /** The card is turning: it stays level until the turn is over. */
@@ -227,7 +478,7 @@ function handleSideChange(event: Event): void {
   if (!(radio instanceof HTMLInputElement) || !radio.matches(".psy-deck__radio")) return;
   const deck = radio.closest<HTMLElement>(DECK);
   if (!deck) return;
-  if (tilt?.deck === deck) endTilt();
+  if (tilt?.deck === deck) dropTiltImmediately();
   deck.dataset.flipping = "";
   window.clearTimeout(flipTimers.get(deck));
   flipTimers.set(
@@ -344,13 +595,15 @@ export function feelDecks(root: ParentNode = document): void {
 export function initCardFeel(): void {
   if (initialised) return;
   initialised = true;
+  fine = window.matchMedia(fineQuery);
   reduced = window.matchMedia(reducedQuery);
   seenObserver = new IntersectionObserver(handleSeen, { threshold: 0.6 });
   document.addEventListener("change", handleSideChange);
-  if (window.matchMedia(fineQuery).matches) {
-    document.addEventListener("pointermove", handlePointerMove, { passive: true });
-    document.documentElement.addEventListener("pointerleave", endTilt);
-    // The layout may have changed between one card and two sides.
-    window.addEventListener("resize", endTilt);
-  }
+  document.addEventListener("pointerdown", handleTouchStart, { passive: true });
+  document.addEventListener("pointermove", handlePointerMove, { passive: true });
+  document.addEventListener("pointerup", handleTouchEnd, { passive: true });
+  document.addEventListener("pointercancel", handleTouchEnd, { passive: true });
+  document.documentElement.addEventListener("pointerleave", endTilt);
+  // The layout may have changed between one card and two sides.
+  window.addEventListener("resize", dropTiltImmediately);
 }

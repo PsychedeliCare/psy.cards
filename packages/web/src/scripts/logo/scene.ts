@@ -466,7 +466,8 @@ export async function createLogoScene(options: LogoSceneOptions) {
     height = canvas.clientHeight || window.innerHeight;
     renderer.setSize(width, height, false);
     composer.setSize(width, height);
-    bloom.resolution.set(width, height);
+    // Bloom is a soft blur: half-res cuts GPU fill-rate by 4x with identical look.
+    bloom.resolution.set(Math.max(1, Math.round(width / 2)), Math.max(1, Math.round(height / 2)));
     camera.aspect = width / height;
 
     const contentW = (bounds.maxX - bounds.minX) * 1.14;
@@ -502,81 +503,96 @@ export async function createLogoScene(options: LogoSceneOptions) {
 
   const tip = new Vector3();
   const centrePoint = new Vector3();
+  const rulerPoint = new Vector3();
   const settledInterval = options.settledFps ? 1000 / options.settledFps : 0;
   let drawnAt = 0;
+  let settledApplied = false;
 
   const frame = (now: number) => {
     const t = frozen ?? (now - start) / 1000;
+    const isSettled = frozen === null && t > end;
     // Past the intro only the ambient light moves: draw less often.
-    if (settledInterval && frozen === null && t > end && now - drawnAt < settledInterval - 2) return;
+    if (settledInterval && isSettled && now - drawnAt < settledInterval - 2) return;
     drawnAt = now;
     const clock = now / 1000;
 
-    // Backdrop & lights
-    const fade = easeOutCubic(progress(t, T.backdrop[0], T.backdrop[1]));
-    const aura = easeInOutSine(progress(t, T.bloom + 0.3, 2.2));
-    backdrop.uniforms.uTime!.value = clock;
-    backdrop.uniforms.uFade!.value = fade;
-    backdrop.uniforms.uAura!.value = aura;
-    backdrop.uniforms.uRays!.value = easeInOutSine(progress(t, T.bloom + 0.6, 2.4));
-    const light = easeOutCubic(progress(t, 0.05, 1.7));
-    key.intensity = 0.4 * light;
-    scene.environmentIntensity = 0.8 * light;
-    for (const material of selfLit) material.emissiveIntensity = 0.78 * light;
-    rimWarm.intensity = rimCool.intensity = 1.6 * aura;
     dust.uniforms.uTime!.value = clock;
-    dust.uniforms.uOpacity!.value = 0.32 * aura;
+    if (!transparent) backdrop.uniforms.uTime!.value = clock;
 
-    // Light sweep: a glint travels across the fan, then rests above it.
-    const sweepP = progress(t, T.sweep[0], T.sweep[1]);
-    const settledP = progress(t, T.sweep[0] + T.sweep[1] - 0.2, 1.2);
-    sweep.position.set(
-      lerp(lerp(-4.2, 4.2, easeInOutSine(sweepP)), 0, settledP),
-      lerp(fanCentre.y + 1.3, fanCentre.y + 1.6, settledP),
-      lerp(2.6, 4.5, settledP),
-    );
-    sweep.intensity = lerp(Math.sin(Math.PI * sweepP) * 4, 0.6, settledP);
-    // The studio's softboxes glide across the clearcoat with the sweep.
-    scene.environmentRotation.y = lerp(-0.5, 0.18, easeInOutSine(sweepP));
-    bloom.strength = 0.1 + Math.sin(Math.PI * sweepP) * 0.06;
+    if (!isSettled || !settledApplied) {
+      // Backdrop & lights
+      const fade = easeOutCubic(progress(t, T.backdrop[0], T.backdrop[1]));
+      const aura = easeInOutSine(progress(t, T.bloom + 0.3, 2.2));
+      if (!transparent) {
+        backdrop.uniforms.uFade!.value = fade;
+        backdrop.uniforms.uAura!.value = aura;
+        backdrop.uniforms.uRays!.value = easeInOutSine(progress(t, T.bloom + 0.6, 2.4));
+      }
+      const light = easeOutCubic(progress(t, 0.05, 1.7));
+      key.intensity = 0.4 * light;
+      scene.environmentIntensity = 0.8 * light;
+      for (const material of selfLit) material.emissiveIntensity = 0.78 * light;
+      rimWarm.intensity = rimCool.intensity = 1.6 * aura;
+      dust.uniforms.uOpacity!.value = 0.32 * aura;
 
-    // Deck swing-in; the fan then holds still.
-    const deck = progress(t, T.deck[0], T.deck[1]);
-    const deckEase = easeOutQuart(deck);
-    swing.rotation.set(lerp(0.32, 0, deckEase), lerp(-1.32, 0, easeInOutCubic(deck)), lerp(0.1, 0, deckEase));
-    swing.position.set(0, fanCentre.y + lerp(-0.45, 0, deckEase), lerp(-1.6, 0, deckEase));
-
-    // Camera: slow push-in to the final framing.
-    const push = easeInOutCubic(progress(t, 0, T.wordmark + 0.4));
-    camera.position.set(
-      lerp(finalCamera.x + 0.35, finalCamera.x, push),
-      lerp(finalCamera.y - 0.2, finalCamera.y, push),
-      finalCamera.z * lerp(1.22, 1, push),
-    );
-    camera.lookAt(lookAt);
-    camera.updateMatrixWorld();
-
-    // Cards
-    swing.updateMatrixWorld();
-    centrePoint.set(0, 0.55, 0).applyMatrix4(fan.matrixWorld);
-    const centreScreen = toScreen(centrePoint, width, height);
-    const ruler = toScreen(centrePoint.clone().add(new Vector3(1, 0, 0)), width, height);
-    // Backdrop works in CSS pixels, origin bottom-left.
-    backdrop.uniforms.uCentre!.value.set(centreScreen.x, height - centreScreen.y);
-    backdrop.uniforms.uScale!.value = Math.abs(ruler.x - centreScreen.x);
-
-    rigs.forEach((rig, i) => {
-      const pose = cardPose(rig.index, t);
-      rig.geometry.update(pose);
-      const tier = Math.abs(rig.index);
-      rig.molecule.uniforms.uReveal!.value = easeOutCubic(
-        progress(t, T.molecules + tier * T.moleculeStagger, T.moleculeDuration),
+      // Light sweep: a glint travels across the fan, then rests above it.
+      const sweepP = progress(t, T.sweep[0], T.sweep[1]);
+      const settledP = progress(t, T.sweep[0] + T.sweep[1] - 0.2, 1.2);
+      sweep.position.set(
+        lerp(lerp(-4.2, 4.2, easeInOutSine(sweepP)), 0, settledP),
+        lerp(fanCentre.y + 1.3, fanCentre.y + 1.6, settledP),
+        lerp(2.6, 4.5, settledP),
       );
-      const [x, y, z] = deformPoint(0, CARD_H * 0.78, pose);
-      tip.set(x, y, z).applyMatrix4(fan.matrixWorld);
-      const screen = toScreen(tip, width, height);
-      backdrop.uniforms.uPoints!.value[i]!.set(screen.x, height - screen.y);
-    });
+      sweep.intensity = lerp(Math.sin(Math.PI * sweepP) * 4, 0.6, settledP);
+      // The studio's softboxes glide across the clearcoat with the sweep.
+      scene.environmentRotation.y = lerp(-0.5, 0.18, easeInOutSine(sweepP));
+      bloom.strength = 0.1 + Math.sin(Math.PI * sweepP) * 0.06;
+
+      // Deck swing-in; the fan then holds still.
+      const deck = progress(t, T.deck[0], T.deck[1]);
+      const deckEase = easeOutQuart(deck);
+      swing.rotation.set(lerp(0.32, 0, deckEase), lerp(-1.32, 0, easeInOutCubic(deck)), lerp(0.1, 0, deckEase));
+      swing.position.set(0, fanCentre.y + lerp(-0.45, 0, deckEase), lerp(-1.6, 0, deckEase));
+
+      // Camera: slow push-in to the final framing.
+      const push = easeInOutCubic(progress(t, 0, T.wordmark + 0.4));
+      camera.position.set(
+        lerp(finalCamera.x + 0.35, finalCamera.x, push),
+        lerp(finalCamera.y - 0.2, finalCamera.y, push),
+        finalCamera.z * lerp(1.22, 1, push),
+      );
+      camera.lookAt(lookAt);
+      camera.updateMatrixWorld();
+
+      // Cards
+      swing.updateMatrixWorld();
+      if (!transparent) {
+        centrePoint.set(0, 0.55, 0).applyMatrix4(fan.matrixWorld);
+        const centreScreen = toScreen(centrePoint, width, height);
+        rulerPoint.set(centrePoint.x + 1, centrePoint.y, centrePoint.z);
+        const ruler = toScreen(rulerPoint, width, height);
+        // Backdrop works in CSS pixels, origin bottom-left.
+        backdrop.uniforms.uCentre!.value.set(centreScreen.x, height - centreScreen.y);
+        backdrop.uniforms.uScale!.value = Math.abs(ruler.x - centreScreen.x);
+      }
+
+      rigs.forEach((rig, i) => {
+        const pose = cardPose(rig.index, t);
+        rig.geometry.update(pose);
+        const tier = Math.abs(rig.index);
+        rig.molecule.uniforms.uReveal!.value = easeOutCubic(
+          progress(t, T.molecules + tier * T.moleculeStagger, T.moleculeDuration),
+        );
+        if (!transparent) {
+          const [x, y, z] = deformPoint(0, CARD_H * 0.78, pose);
+          tip.set(x, y, z).applyMatrix4(fan.matrixWorld);
+          const screen = toScreen(tip, width, height);
+          backdrop.uniforms.uPoints!.value[i]!.set(screen.x, height - screen.y);
+        }
+      });
+
+      if (isSettled) settledApplied = true;
+    }
 
     composer.render();
 
@@ -597,6 +613,7 @@ export async function createLogoScene(options: LogoSceneOptions) {
     replay() {
       start = performance.now();
       frozen = null;
+      settledApplied = false;
       firedWordmark = false;
       firedSettled = false;
     },
@@ -614,6 +631,7 @@ export async function createLogoScene(options: LogoSceneOptions) {
     /** Debug: hold the timeline at `t` seconds (null resumes) and draw that frame now. */
     freeze(t: number | null) {
       frozen = t;
+      settledApplied = false;
       if (t !== null) frame(performance.now());
     },
     camera,

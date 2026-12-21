@@ -10,8 +10,9 @@ import type { Locale } from "../i18n/locales";
 import { getUiMessages } from "../i18n/load-locale";
 import { t } from "../i18n/ui";
 import { localePath } from "../i18n/locales";
-import { getColumns, getGroupLabels, visibleGroupOrder, type GroupName } from "../data/config";
+import { commonSubstanceKeySet, getColumns, getGroupLabels, visibleGroupOrder, type GroupName } from "../data/config";
 import { getDisplayName } from "../data/drugs";
+import { sortCategoryStack } from "../lib/category-stack-order";
 import { isUnreviewed } from "../../../../packages/shared/lib/extension-types";
 
 interface Props {
@@ -37,14 +38,20 @@ const columns = getColumns(locale)
   );
 
 const categoryDecks = allGroups.map((group) => {
-  const items = columns
-    .filter((column) => column.group === group)
-    .map((column) => ({
-      column,
-      displayName: getDisplayName(column.key, locale),
-      href: localePath(locale, `/${column.slug}`),
-      unreviewed: isUnreviewed(column.review),
-    }));
+  const items = sortCategoryStack(
+    columns
+      .filter((column) => column.group === group)
+      .map((column) => ({
+        key: column.key,
+        group: column.group,
+        column,
+        displayName: getDisplayName(column.key, locale),
+        href: localePath(locale, `/${column.slug}`),
+        common: commonSubstanceKeySet.has(column.key),
+        unreviewed: isUnreviewed(column.review),
+      })),
+    locale
+  );
 
   return {
     group,
@@ -115,9 +122,36 @@ const eyeOffPath =
       </div>
 
       <section class="cat-stacks" data-cat-stacks aria-label={t(locale, ui, "landing.categoriesAria")}>
+        <script is:inline>
+          (() => {
+            const stacks = document.currentScript?.parentElement;
+            const page = stacks?.closest("[data-browse-page]");
+            const params = new URLSearchParams(window.location.search);
+            if (page && (params.get("view") === "list" || params.has("s"))) {
+              page.dataset.browseMode = "detail";
+            }
+            try {
+              if (window.localStorage.getItem("psy-show-unreviewed") === "false" && page) {
+                page.dataset.hideUnreviewed = "true";
+              }
+            } catch {}
+            if (stacks) {
+              stacks.dataset.stacksState = "loading";
+              window.setTimeout(() => {
+                if (stacks.dataset.stacksState === "loading") {
+                  stacks.dataset.stacksState = "settled";
+                }
+              }, 3500);
+            }
+          })();
+        </script>
         <div class="cat-stacks__grid">
-          {categoryDecks.map((deck) => (
-            <section class={`cat-col group-${deck.group}`} data-cat-col={deck.group}>
+          {categoryDecks.map((deck, deckIdx) => (
+            <section
+              class={`cat-col group-${deck.group}`}
+              data-cat-col={deck.group}
+              style={`--stack-i: ${deckIdx}`}
+            >
               <header class="cat-col__head">
                 <div class="cat-col__title-row">
                   <span class="cat-col__dot" aria-hidden="true"></span>
@@ -132,6 +166,35 @@ const eyeOffPath =
 
               <div class="cat-stack" data-cat-stack={deck.group}>
                 <div class="cat-stack__deck" data-cat-deck>
+                  <div class="cat-stack__skeleton" data-cat-skeleton aria-hidden="true">
+                    {deck.items.length > 2 && <span class="cat-skel__ghost cat-skel__ghost--2"></span>}
+                    {deck.items.length > 1 && <span class="cat-skel__ghost cat-skel__ghost--1"></span>}
+                    <div class="cat-skel__card">
+                      <div class="cat-skel__head">
+                        <span class="cat-skel__title"></span>
+                        <span class="cat-skel__cloud"></span>
+                        <span class="cat-skel__mol"></span>
+                      </div>
+                      <div class="cat-skel__sheet">
+                        <div class="cat-skel__bento">
+                          <span class="cat-skel__tile cat-skel__tile--6"></span>
+                          <span class="cat-skel__holo-slot">
+                            <span class="cat-skel__pill"></span>
+                            <span class="cat-skel__holo"></span>
+                          </span>
+                          <span class="cat-skel__tile cat-skel__tile--7"></span>
+                          <span class="cat-skel__tile cat-skel__tile--5"></span>
+                          <span class="cat-skel__tile cat-skel__tile--7"></span>
+                          <span class="cat-skel__tile cat-skel__tile--5"></span>
+                          <span class="cat-skel__tile cat-skel__tile--12"></span>
+                        </div>
+                        <div class="cat-skel__foot">
+                          <span class="cat-skel__brand"></span>
+                          <span class="cat-skel__sources"></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                   {deck.items.map((item, idx) => (
                     <article
                       class:list={["cat-card", `group-${item.column.group}`]}

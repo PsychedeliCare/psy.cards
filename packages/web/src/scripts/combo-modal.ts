@@ -286,11 +286,11 @@ async function fetchComboData(slug: string): Promise<ComboCardData | null> {
   return loadComboCard(slug);
 }
 
-function createSvgIcon(name: IconName): SVGSVGElement {
+function createSvgIcon(name: IconName, size = "1.05em"): SVGSVGElement {
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.setAttribute("viewBox", "0 0 256 256");
-  svg.setAttribute("width", "0.95em");
-  svg.setAttribute("height", "0.95em");
+  svg.setAttribute("width", size);
+  svg.setAttribute("height", size);
   svg.setAttribute("fill", "currentColor");
   svg.setAttribute("aria-hidden", "true");
 
@@ -318,28 +318,25 @@ function createElement<K extends keyof HTMLElementTagNameMap>(
   return el;
 }
 
-function createMoleculeFigure(keys: [string, string], smiles: [string, string]): HTMLElement {
-  const figure = createElement("div", "molecule-figure");
+function createMoleculeFigure(
+  substances: [ComboCardData["substances"][0], ComboCardData["substances"][1]]
+): HTMLElement {
+  const figure = createElement("div", "molecule-figure combo-card__molecules");
   figure.setAttribute("aria-hidden", "true");
   figure.dataset.moleculeLayout = "combo";
-  figure.dataset.substanceKeys = keys.join("|");
-  figure.dataset.smiles = smiles.join("|");
+  figure.dataset.substanceKeys = substances.map((s) => s.key).join("|");
+  figure.dataset.smiles = substances.map((s) => s.smiles ?? "").join("|");
 
-  for (let index = 0; index < 2; index++) {
-    if (index > 0) {
-      const plus = createElement("span", "molecule-plus");
-      plus.setAttribute("aria-hidden", "true");
-      plus.textContent = "+";
-      figure.appendChild(plus);
-    }
-
-    const slot = createElement("div", "molecule-slot");
+  for (const substance of substances) {
+    const slot = createElement(
+      "div",
+      `molecule-slot group-${substance.group ?? "unknown"}`
+    );
     slot.dataset.moleculeSlot = "";
-    const frame = createElement("div", "molecule-frame");
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    svg.classList.add("molecule-svg");
-    frame.appendChild(svg);
-    slot.appendChild(frame);
+    svg.classList.add("molecule-svg", "gd-mol");
+    svg.setAttribute("focusable", "false");
+    slot.appendChild(svg);
     figure.appendChild(slot);
   }
 
@@ -474,6 +471,7 @@ function renderComboCard(data: ComboCardData): HTMLElement {
   const [a, b] = data.substances;
   const unreviewed = isUnreviewed(data.review);
   const badgeShort = getUiString("review.badgeShort", "Not peer-reviewed");
+  const hasStructure = Boolean(a.smiles || b.smiles);
   const article = createElement(
     "article",
     `combo-card status-${data.definition.statusKey}`
@@ -484,45 +482,36 @@ function renderComboCard(data: ComboCardData): HTMLElement {
     article.dataset.unreviewed = "true";
   }
 
-  const sheet = createElement("div", "combo-card__sheet");
-  sheet.appendChild(createMoleculeFigure([a.key, b.key], [a.smiles ?? "", b.smiles ?? ""]));
-
-  const header = createElement("header", "card-header");
-
-  const heading = createElement("div", "heading");
-  const pair = createElement("div", "pair");
+  const header = createElement("header", "combo-card__head");
+  const pair = createElement("h2", "combo-card__pair");
 
   for (const [index, substance] of [a, b].entries()) {
     if (index > 0) {
-      const plus = createElement("span", "plus");
+      const plus = createElement("i");
       plus.setAttribute("aria-hidden", "true");
       plus.textContent = "+";
       pair.appendChild(plus);
     }
 
-    const chip = createElement(
-      "a",
-      `chip group-${substance.group ?? "unknown"} category-surface cell-text`
-    );
-    chip.href = `${substancePathPrefix}${substance.slug}`;
-    chip.dataset.substance = `${substancePathPrefix}${substance.slug}`;
+    const link = createElement("a", "combo-card__substance");
+    link.href = `${substancePathPrefix}${substance.slug}`;
+    link.dataset.substance = `${substancePathPrefix}${substance.slug}`;
     if (isUnreviewed(substance.review)) {
-      chip.dataset.unreviewed = "true";
-      chip.title = `${substance.label} — ${badgeShort}`;
+      link.dataset.unreviewed = "true";
+      link.title = `${substance.label} — ${badgeShort}`;
     }
-    chip.textContent = substance.label;
-    pair.appendChild(chip);
+    link.textContent = substance.label;
+    pair.appendChild(link);
   }
 
-  const statusLine = createElement("div", "status-line");
-  const statusTip = createElement("span", "status-tip");
+  const statusTip = createElement("span", "status-tip combo-card__status-wrap");
   const tooltipId = `status-tooltip-${data.slug}`;
 
-  const statusChip = createElement("button", "status-chip status-surface cell-text");
+  const statusChip = createElement("button", "combo-card__status status-chip");
   statusChip.type = "button";
   statusChip.title = data.definition.definition;
   statusChip.setAttribute("aria-describedby", tooltipId);
-  statusChip.appendChild(createSvgIcon(data.definition.icon));
+  statusChip.appendChild(createSvgIcon(data.definition.icon, "1.05em"));
   const statusLabel = createElement("span");
   statusLabel.textContent = data.definition.label;
   statusChip.appendChild(statusLabel);
@@ -532,38 +521,37 @@ function renderComboCard(data: ComboCardData): HTMLElement {
   statusTooltip.setAttribute("role", "tooltip");
   statusTooltip.textContent = data.definition.definition;
 
-  statusTip.appendChild(statusChip);
-  statusTip.appendChild(statusTooltip);
-  statusLine.appendChild(statusTip);
+  statusTip.append(statusChip, statusTooltip);
+  header.append(pair, statusTip);
+  article.appendChild(header);
 
-  heading.appendChild(pair);
-  heading.appendChild(statusLine);
-  header.appendChild(heading);
-  sheet.appendChild(header);
+  const sheet = createElement("div", "combo-card__sheet");
+  if (hasStructure) {
+    sheet.appendChild(createMoleculeFigure([a, b]));
+  }
 
   if (unreviewed && data.review) {
     sheet.appendChild(createUnreviewedBanner(data.review));
   }
 
-  const definition = createElement("p", "definition");
+  const definition = createElement("p", "definition combo-card__lead");
   definition.textContent = data.definition.definition;
   sheet.appendChild(definition);
 
   if (data.note) {
     const note = createElement("section", "note");
-    const heading = createElement("h3");
-    heading.textContent = getUiString("comboCard.noteOnPair", "Note on this pair");
+    const noteHeading = createElement("h3");
+    noteHeading.textContent = getUiString("comboCard.noteOnPair", "Note on this pair");
     const text = createElement("p");
     text.textContent = data.note;
-    note.appendChild(heading);
-    note.appendChild(text);
+    note.append(noteHeading, text);
     sheet.appendChild(note);
   }
 
   if (data.sources?.length) {
     const sources = createElement("section", "sources");
-    const heading = createElement("h3");
-    heading.textContent = getUiString("comboCard.sources", "Sources");
+    const sourcesHeading = createElement("h3");
+    sourcesHeading.textContent = getUiString("comboCard.sources", "Sources");
     const list = createElement("ul");
 
     for (const source of data.sources) {
@@ -577,23 +565,28 @@ function renderComboCard(data: ComboCardData): HTMLElement {
 
       if (source.author) {
         const author = createElement("span", "author");
-        appendText(author, ` - ${source.author}`);
+        appendText(author, ` — ${source.author}`);
         item.appendChild(author);
       }
 
       list.appendChild(item);
     }
 
-    sources.appendChild(heading);
-    sources.appendChild(list);
+    sources.append(sourcesHeading, list);
     sheet.appendChild(sources);
   }
 
   const actions = createElement("section", "actions");
   for (const substance of [a, b]) {
-    const link = createElement("a", "action-link");
+    const link = createElement(
+      "a",
+      `action-link group-${substance.group ?? "unknown"}`
+    );
     link.href = `${substancePathPrefix}${substance.slug}`;
     link.dataset.substance = `${substancePathPrefix}${substance.slug}`;
+    if (isUnreviewed(substance.review)) {
+      link.dataset.unreviewed = "true";
+    }
     link.textContent = getUiString("comboCard.about", "About {label}").replace(
       "{label}",
       substance.label
@@ -602,7 +595,9 @@ function renderComboCard(data: ComboCardData): HTMLElement {
   }
   sheet.appendChild(actions);
 
-  sheet.appendChild(createSmilesCitation());
+  if (hasStructure) {
+    sheet.appendChild(createSmilesCitation());
+  }
   sheet.appendChild(createCardContribute(data.review?.origin));
   article.appendChild(sheet);
 
@@ -783,7 +778,7 @@ async function navigateToModal(target: ModalTarget, push: boolean, origin?: HTML
       }
     } else {
       panel.removeAttribute("aria-labelledby");
-      panel.setAttribute("aria-label", content.querySelector(".pair")?.textContent?.trim() ?? "psy.cards");
+      panel.setAttribute("aria-label", content.querySelector(".combo-card__pair, .pair")?.textContent?.trim() ?? "psy.cards");
     }
   }
   openModal(root, !wasOpen);

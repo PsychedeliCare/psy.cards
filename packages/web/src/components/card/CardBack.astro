@@ -2,7 +2,7 @@
 import { Icon } from "@twodft/astro-icon/components";
 import StatusIcon from "../Icon.astro";
 import type { CardData } from "../../data/harm-reduction";
-import type { Locale } from "../../i18n/locales";
+import { localePath, type Locale } from "../../i18n/locales";
 import { getUiMessages } from "../../i18n/load-locale";
 import { t, tFormat } from "../../i18n/ui";
 import UnreviewedBanner from "../UnreviewedBanner.astro";
@@ -12,11 +12,13 @@ interface Props {
   data: CardData;
   locale: Locale;
   uid: string;
+  slug?: string;
+  preview?: boolean;
   displayName: string;
-  moleculeSlug?: string;
+  hologramSlug?: string;
 }
 
-const { data, locale, uid, displayName, moleculeSlug } = Astro.props;
+const { data, locale, uid, slug, preview = false, displayName, hologramSlug } = Astro.props;
 const ui = getUiMessages(locale);
 const c = data.content;
 const unreviewed = isUnreviewed(data.review);
@@ -38,6 +40,14 @@ const dependencePopover = `${uid}-pop-dependence`;
 const legalPopover = `${uid}-pop-legal`;
 const helpPopover = `${uid}-pop-help`;
 const callingPopover = `${uid}-pop-calling`;
+
+const DEFAULT_CARD_VERSION = "2026-12-21";
+const substanceSlug = slug ?? hologramSlug ?? data.key.replace(/\//g, "-");
+const shortUrl = `${t(locale, ui, "card.brand")}${localePath(locale, `/${substanceSlug}`)}`;
+const versionDate =
+  data.review?.lastUpdated && /^\d{4}-\d{2}-\d{2}$/.test(data.review.lastUpdated)
+    ? data.review.lastUpdated
+    : DEFAULT_CARD_VERSION;
 ---
 
 <section class="psy-face psy-face--back" id={`${uid}-back`} aria-labelledby={`${uid}-back-title`}>
@@ -240,22 +250,30 @@ const callingPopover = `${uid}-pop-calling`;
   </div>
 
   <footer class="psy-foot">
-    <button type="button" class="psy-foot__sources" popovertarget={aboutPopover}>
-      <img src="/favicon.png" alt="" width="14" height="14" />
-      <span>{t(locale, ui, "card.brand")}</span>
-      <span class="psy-foot__sep" aria-hidden="true">·</span>
-      <span>{t(locale, ui, "card.sources")}</span>
-      <Icon name="ph:caret-right-bold" aria-hidden="true" />
-    </button>
-    <label class="psy-flip psy-flip--back" for={`${uid}-side-front`}>
-      <Icon name="ph:arrows-counter-clockwise-bold" aria-hidden="true" />
-      {t(locale, ui, "card.faceDose")}
-    </label>
+    {!preview && (
+      <label class="psy-flip psy-flip--back" for={`${uid}-side-front`}>
+        <Icon name="ph:arrows-counter-clockwise-bold" aria-hidden="true" />
+        {t(locale, ui, "card.faceDose")}
+      </label>
+    )}
+    <div class="psy-foot__bar">
+      <span class="psy-foot__meta">
+        <img src="/favicon.png" alt="" width="14" height="14" />
+        <span class="psy-foot__url">{shortUrl}</span>
+        <span class="psy-foot__sep" aria-hidden="true">·</span>
+        <time class="psy-foot__ver" datetime={versionDate}>{versionDate}</time>
+      </span>
+      <button type="button" class="psy-foot__sources" popovertarget={aboutPopover}>
+        <span>{t(locale, ui, "comboCard.sources")}</span>
+        <Icon name="ph:caret-right-bold" aria-hidden="true" />
+      </button>
+    </div>
   </footer>
-  </div>
-  {moleculeSlug && (
-    <span class="psy-holo" style={`--mask: url(/assets/molecules/${moleculeSlug}.png)`} aria-hidden="true">
+  {hologramSlug && (
+    <span class="psy-holo" style={`--mask: url(/assets/holograms/${hologramSlug}.png)`} aria-hidden="true">
+      <span class="psy-holo__foil"></span>
       <span class="psy-holo__beam"></span>
     </span>
   )}
+  </div>
 </section>

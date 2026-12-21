@@ -19,7 +19,9 @@ type Fly = {
   body: HTMLElement;
   hc: HTMLElement;
   inner: HTMLElement | null;
-  lit: HTMLElement[];
+  innerZ: string;
+  transformLit: HTMLElement[];
+  bgLit: HTMLElement[];
   dir: number;
   vertical: boolean;
   delay: number;
@@ -30,11 +32,45 @@ type Fly = {
   written: Record<string, string>;
 };
 
-function setLight(fly: Fly, values: Record<"--gx" | "--gy" | "--foil" | "--glare", string>): void {
-  for (const [name, value] of Object.entries(values)) {
-    if (fly.written[name] === value) continue;
-    fly.written[name] = value;
-    for (const element of fly.lit) element.style.setProperty(name, value);
+function setLight(
+  fly: Fly,
+  gx: number,
+  gy: number,
+  foil: string,
+  glare: string,
+): void {
+  // Map 0..100% light position to a smooth translate3d offset inside oversized ::before layers.
+  const lx = `${(((gx - 50) / 50) * 26).toFixed(1)}%`;
+  const ly = `${(((gy - 50) / 50) * 26).toFixed(1)}%`;
+  if (fly.transformLit.length > 0) {
+    if (fly.written["--lx"] !== lx) {
+      fly.written["--lx"] = lx;
+      for (const el of fly.transformLit) el.style.setProperty("--lx", lx);
+    }
+    if (fly.written["--ly"] !== ly) {
+      fly.written["--ly"] = ly;
+      for (const el of fly.transformLit) el.style.setProperty("--ly", ly);
+    }
+    if (fly.written["--foil"] !== foil) {
+      fly.written["--foil"] = foil;
+      for (const el of fly.transformLit) el.style.setProperty("--foil", foil);
+    }
+    if (fly.written["--glare"] !== glare) {
+      fly.written["--glare"] = glare;
+      for (const el of fly.transformLit) el.style.setProperty("--glare", glare);
+    }
+  }
+  if (fly.bgLit.length > 0) {
+    const gxVal = `${gx.toFixed(1)}%`;
+    const gyVal = `${gy.toFixed(1)}%`;
+    if (fly.written["--gx"] !== gxVal) {
+      fly.written["--gx"] = gxVal;
+      for (const el of fly.bgLit) el.style.setProperty("--gx", gxVal);
+    }
+    if (fly.written["--gy"] !== gyVal) {
+      fly.written["--gy"] = gyVal;
+      for (const el of fly.bgLit) el.style.setProperty("--gy", gyVal);
+    }
   }
 }
 
@@ -69,9 +105,8 @@ export function initVisionPage(): void {
   const flies = reduce ? undefined : initFlies();
 
   if (flies) {
-    const wake = () => flies.wake();
-    window.addEventListener("scroll", wake, { passive: true });
-    window.addEventListener("resize", wake, { passive: true });
+    window.addEventListener("scroll", flies.onScroll, { passive: true });
+    window.addEventListener("resize", flies.onResize, { passive: true });
   }
 
   // Lifts the CSS failsafe that reveals everything if this script never runs.
@@ -186,44 +221,54 @@ function idle(timeout = 1200): Promise<void> {
 
 /* ---------- Flying cards ---------- */
 
-function initFlies(): { wake: () => void } {
+function initFlies(): { wake: () => void; onScroll: () => void; onResize: () => void } {
   const phone = window.matchMedia("(max-width: 640px)").matches;
   const flies: Fly[] = [...document.querySelectorAll<HTMLElement>("[data-fly]")].map((root) => {
     const swiped = phone && Boolean(root.closest(".lp-grid, .lp-devices, .lp-visual--social"));
     const side = swiped ? "bottom" : root.dataset.fly;
     const hc = root.querySelector<HTMLElement>(".hc")!;
+    const flip = root.hasAttribute("data-fly-flip");
     return {
       root,
       body: root.querySelector<HTMLElement>(".fly__body")!,
       hc,
       inner: hc.querySelector<HTMLElement>(":scope > .hc__inner"),
-      lit: [
-        ...hc.querySelectorAll<HTMLElement>(
-          ".hc__foil, .hc__glare, .hc-back__molecule, .pc-seal, .device__glare, .box__holo",
-        ),
+      innerZ: flip ? "-1.25px" : "0px",
+      transformLit: [
+        ...hc.querySelectorAll<HTMLElement>(".hc__foil, .hc__glare, .device__glare, .box__holo"),
       ],
+      bgLit: [...hc.querySelectorAll<HTMLElement>(".hc-back__molecule, .pc-seal")],
       dir: side === "left" ? -1 : side === "right" ? 1 : 0,
       vertical: side === "bottom",
       delay: clamp(Number(root.dataset.flyDelay) || 0, 0, 0.8),
-      flip: root.hasAttribute("data-fly-flip"),
+      flip,
       rest: Number.parseFloat(getComputedStyle(root).getPropertyValue("--rest")) || 0,
       current: 0,
       hover: false,
       written: {},
     };
   });
+  const byRoot = new Map(flies.map((fly) => [fly.root, fly]));
   const byHc = new Map(flies.map((fly) => [fly.hc, fly]));
   const nearby = new Set<Fly>();
+  let vw = window.innerWidth;
+  let vh = window.innerHeight;
+  let rectVersion = 0;
   let last = performance.now();
   let running = false;
 
   const observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
-        const fly = flies.find((item) => item.root === entry.target);
+        const fly = byRoot.get(entry.target);
         if (!fly) continue;
-        if (entry.isIntersecting) nearby.add(fly);
-        else nearby.delete(fly);
+        if (entry.isIntersecting) {
+          nearby.add(fly);
+          fly.root.classList.add("is-active");
+        } else {
+          nearby.delete(fly);
+          if (!fly.hover) fly.root.classList.remove("is-active");
+        }
       }
       wake();
     },
@@ -231,7 +276,7 @@ function initFlies(): { wake: () => void } {
   );
   flies.forEach((fly) => observer.observe(fly.root));
 
-  function target(fly: Fly, rect: DOMRect, vh: number): number {
+  function target(fly: Fly, rect: DOMRect): number {
     const center = rect.top + rect.height / 2;
     const start = vh + rect.height * 0.35;
     const end = vh * 0.66;
@@ -239,11 +284,11 @@ function initFlies(): { wake: () => void } {
     return clamp((progress - fly.delay) / (1 - fly.delay));
   }
 
-  function render(fly: Fly, rect: DOMRect, vh: number): void {
+  function render(fly: Fly, rect: DOMRect): void {
     const p = fly.current;
     const e = easeOut(p);
     const inv = 1 - e;
-    const distance = fly.vertical ? 0 : Math.min(window.innerWidth * 0.5, 680);
+    const distance = fly.vertical ? 0 : Math.min(vw * 0.5, 680);
     const x = inv * fly.dir * distance;
     const y = fly.vertical ? inv * 240 : inv * 70;
     const z = -inv * 280;
@@ -264,7 +309,7 @@ function initFlies(): { wake: () => void } {
         "flip",
         fly.inner,
         "transform",
-        `translateZ(calc(var(--hc-depth) * -0.5)) rotateY(${((1 - easeInOut(p)) * 180 * (fly.dir || 1)).toFixed(2)}deg)`,
+        `translateZ(${fly.innerZ}) rotateY(${((1 - easeInOut(p)) * 180 * (fly.dir || 1)).toFixed(2)}deg)`,
       );
     }
     if (fly.hover) return;
@@ -273,26 +318,21 @@ function initFlies(): { wake: () => void } {
     const place = clamp((rect.top + rect.height / 2) / vh);
     const gx = 50 + (0.5 - place) * 70 + inv * (fly.dir || 1) * 60;
     const gy = 12 + place * 60;
-    setLight(fly, {
-      "--gx": `${gx.toFixed(1)}%`,
-      "--gy": `${gy.toFixed(1)}%`,
-      "--foil": (0.04 + sweep * 0.1).toFixed(2),
-      "--glare": (0.08 + sweep * 0.1).toFixed(2),
-    });
+    setLight(fly, gx, gy, (0.04 + sweep * 0.1).toFixed(2), (0.08 + sweep * 0.1).toFixed(2));
   }
 
   function tick(now: number): void {
-    const vh = window.innerHeight;
     const step = 1 - Math.pow(1 - 0.14, Math.min(64, now - last) / 16.67);
     last = now;
-    const frame = [...nearby].map((fly) => ({ fly, rect: fly.root.getBoundingClientRect() }));
+    const frame: Array<{ fly: Fly; rect: DOMRect }> = [];
+    for (const fly of nearby) frame.push({ fly, rect: fly.root.getBoundingClientRect() });
     let busy = false;
     for (const { fly, rect } of frame) {
-      const goal = target(fly, rect, vh);
+      const goal = target(fly, rect);
       const delta = goal - fly.current;
       fly.current = Math.abs(delta) < 0.0008 ? goal : fly.current + delta * step;
       if (fly.current !== goal) busy = true;
-      render(fly, rect, vh);
+      render(fly, rect);
     }
     running = busy;
     if (busy) requestAnimationFrame(tick);
@@ -305,31 +345,56 @@ function initFlies(): { wake: () => void } {
     requestAnimationFrame(tick);
   }
 
-  const vh = window.innerHeight;
+  const onScroll = () => {
+    rectVersion++;
+    wake();
+  };
+
+  const onResize = () => {
+    vw = window.innerWidth;
+    vh = window.innerHeight;
+    rectVersion++;
+    wake();
+  };
+
   const rects = flies.map((fly) => fly.root.getBoundingClientRect());
   flies.forEach((fly, index) => {
     const rect = rects[index]!;
-    fly.current = rect.bottom < 0 ? 1 : target(fly, rect, vh);
-    render(fly, rect, vh);
+    fly.current = rect.bottom < 0 ? 1 : target(fly, rect);
+    render(fly, rect);
   });
-  initTilt(byHc, wake);
+  initTilt(byHc, wake, () => rectVersion);
   wake();
-  return { wake };
+  return { wake, onScroll, onResize };
 }
 
 /* ---------- Pointer tilt ---------- */
 
-function initTilt(byHc: Map<HTMLElement, Fly>, wake: () => void): void {
+function initTilt(
+  byHc: Map<HTMLElement, Fly>,
+  wake: () => void,
+  getRectVersion: () => number,
+): void {
   if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
   const settling = new WeakMap<HTMLElement, number>();
   for (const [hc, fly] of byHc) {
-    fly.root.addEventListener("pointermove", (event) => {
-      const rect = fly.root.getBoundingClientRect();
-      const px = clamp((event.clientX - rect.left) / rect.width);
-      const py = clamp((event.clientY - rect.top) / rect.height);
-      fly.hover = true;
-      hc.toggleAttribute("data-hover", true);
-      const maxTilt = hc.classList.contains("hc--real") ? 4 : 8;
+    let cachedRect: DOMRect | null = null;
+    let cachedVersion = -1;
+    let rafId = 0;
+    let lastEvent: PointerEvent | null = null;
+    const maxTilt = hc.classList.contains("hc--real") ? 4 : 8;
+
+    const flush = () => {
+      rafId = 0;
+      const event = lastEvent;
+      if (!event || !fly.hover) return;
+      const version = getRectVersion();
+      if (!cachedRect || cachedVersion !== version) {
+        cachedRect = fly.root.getBoundingClientRect();
+        cachedVersion = version;
+      }
+      const px = clamp((event.clientX - cachedRect.left) / (cachedRect.width || 1));
+      const py = clamp((event.clientY - cachedRect.top) / (cachedRect.height || 1));
       setStyle(
         fly,
         "tilt",
@@ -337,21 +402,39 @@ function initTilt(byHc: Map<HTMLElement, Fly>, wake: () => void): void {
         "transform",
         `rotateX(${((0.5 - py) * maxTilt).toFixed(2)}deg) rotateY(${((px - 0.5) * maxTilt * 1.2).toFixed(2)}deg)`,
       );
-      setLight(fly, {
-        "--gx": `${(px * 100).toFixed(1)}%`,
-        "--gy": `${(py * 100).toFixed(1)}%`,
-        "--foil": "0.12",
-        "--glare": "0.16",
-      });
+      setLight(fly, px * 100, py * 100, "0.12", "0.16");
+    };
+
+    fly.root.addEventListener("pointerenter", () => {
+      cachedRect = fly.root.getBoundingClientRect();
+      cachedVersion = getRectVersion();
+      fly.root.classList.add("is-active");
     });
+
+    fly.root.addEventListener("pointermove", (event) => {
+      fly.hover = true;
+      hc.toggleAttribute("data-hover", true);
+      lastEvent = event;
+      if (!rafId) rafId = requestAnimationFrame(flush);
+    });
+
     fly.root.addEventListener("pointerleave", () => {
       fly.hover = false;
+      lastEvent = null;
+      cachedRect = null;
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
       hc.removeAttribute("data-hover");
       hc.toggleAttribute("data-settling", true);
       window.clearTimeout(settling.get(hc));
       settling.set(
         hc,
-        window.setTimeout(() => hc.removeAttribute("data-settling"), 500),
+        window.setTimeout(() => {
+          hc.removeAttribute("data-settling");
+          if (!nearby.has(fly) && !fly.hover) fly.root.classList.remove("is-active");
+        }, 500),
       );
       setStyle(fly, "tilt", hc, "transform", "");
       wake();

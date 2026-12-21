@@ -11,6 +11,7 @@ import {
   unitsToLimit,
   upperLimitMg,
 } from "../src/lib/personal-dose.ts";
+import { sortCategoryStack } from "../src/lib/category-stack-order.ts";
 
 const shared = new URL("../../shared/", import.meta.url);
 const readJson = (path) => JSON.parse(readFileSync(new URL(path, shared), "utf8"));
@@ -117,4 +118,31 @@ test("effects curve rises, peaks, falls and compresses long after-effects", () =
   const after = curve.phases.find((phase) => phase.phase === "after");
   assert.ok(after.end - after.start < 25);
   assert.equal(buildEffectCurve({ onset: { value: "1", unit: "hours" } }), undefined, "no duration, no curve");
+});
+
+test("category stacks lead with common substances across all locales", () => {
+  for (const locale of ["en", "fr", "de", "it"]) {
+    const pack = readJson(`../ios/PsyCards/Resources/DataPack/${locale}/substances.json`);
+    const byGroup = (group) =>
+      sortCategoryStack(
+        pack.substances
+          .filter((s) => s.group === group)
+          .map((s) => ({
+            key: s.key,
+            group: s.group,
+            displayName: s.prettyName,
+            unreviewed: s.origin === "extension" && !s.peerReviewed,
+          })),
+        locale
+      ).map((s) => s.key);
+
+    assert.deepEqual(byGroup("psychedelic").slice(0, 3), ["lsd", "mushrooms", "2c-x"], `${locale} psychedelics`);
+    assert.equal(byGroup("dissociative")[0], "ketamine", `${locale} dissociatives`);
+    assert.equal(byGroup("stimulant")[0], "amphetamines", `${locale} stimulants`);
+    assert.equal(byGroup("empathogen")[0], "mdma", `${locale} empathogens`);
+    assert.equal(byGroup("depressant")[0], "alcohol", `${locale} depressants`);
+    assert.equal(byGroup("opioid")[0], "opioids", `${locale} opioids`);
+    assert.equal(byGroup("cannabinoid")[0], "cannabis", `${locale} cannabinoids`);
+    assert.equal(byGroup("antidepressant")[0], "ssris", `${locale} antidepressants`);
+  }
 });

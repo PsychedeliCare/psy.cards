@@ -1341,8 +1341,8 @@ html[data-color-scheme="light"] .tl-orgs img[data-tone="light"] {
 
 .tl-recovery {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 172px), 1fr));
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1350,51 +1350,59 @@ html[data-color-scheme="light"] .tl-orgs img[data-tone="light"] {
 
 .tl-recovery li {
   display: grid;
-  gap: 8px;
-  padding: 10px 12px 12px;
+  align-content: start;
+  gap: 6px;
+  padding: 8px 9px 9px;
+  border: 1px solid var(--tl-line);
   border-radius: 14px;
   background: var(--color-ink);
 }
 
-.tl-recovery svg {
+.tl-recovery__art {
+  display: block;
   width: 100%;
-  max-width: 250px;
-  height: auto;
+  max-width: 176px;
+  aspect-ratio: 16 / 10;
   justify-self: center;
-  fill: none;
-  stroke: var(--color-fg);
-  stroke-width: 5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  background-color: var(--color-fg);
+  -webkit-mask: var(--recovery-mask) center / contain no-repeat;
+  mask: var(--recovery-mask) center / contain no-repeat;
 }
 
-.tl-recovery svg circle {
-  fill: var(--color-fg);
-  stroke: none;
-}
+@media print {
+  .tl-pcard:has(.tl-recovery) {
+    aspect-ratio: auto;
+    overflow: visible;
+  }
 
-.tl-recovery__arrow {
-  stroke: var(--color-dangerous);
-  stroke-width: 3;
+  .tl-pcard:has(.tl-recovery) .tl-pcard__sheet {
+    overflow: visible;
+  }
+
+  .tl-recovery__art {
+    background-color: #171813;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
 }
 
 .tl-recovery p {
   display: grid;
-  grid-template-columns: 24px minmax(0, 1fr);
-  gap: 8px;
-  font-size: 14.5px;
-  line-height: 1.38;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 6px;
+  font-size: 12.2px;
+  line-height: 1.32;
 }
 
 .tl-recovery b {
   display: grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
   background: var(--hue);
   color: var(--hue-ink, #fff);
-  font-size: 13px;
+  font-size: 11.5px;
   font-weight: 900;
 }
 

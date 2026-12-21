@@ -89,18 +89,23 @@ const slideLabel = (id: SlideId) => fill(copy.ui.slideShort, { n: slideNumber(id
 {
   combos.map(({ id, card, text }) => (
     <template data-inline-card-template={id}>
-      <article class={`guide-card guide-card--combo status-${card.status}`}>
-        <div class="guide-card__sheet">
+      <article class={`combo-card combo-card--guide status-${card.status}`} data-card-type="combo">
+        <header class="combo-card__head">
+          <h2 class="combo-card__pair">
+            <span>{text.a}</span><i aria-hidden="true">+</i><span>{text.b}</span>
+          </h2>
+          <p class="combo-card__status">
+            <StatusIcon name={card.status === "dangerous" ? "warning-octagon" : "warning"} size="1.05em" />
+            <span>{text.status}</span>
+          </p>
+        </header>
+        <div class="combo-card__sheet">
           {card.molecules && (
-            <div class="guide-card__pair-art" aria-hidden="true">
-              {card.molecules.map((molecule, i) => <span class={`hue-${card.hues[i]}`}><GuideMolecule id={molecule} /></span>)}
+            <div class="combo-card__molecules" aria-hidden="true">
+              {card.molecules.map((molecule, i) => <div class={`molecule-slot hue-${card.hues[i]}`}><GuideMolecule id={molecule} /></div>)}
             </div>
           )}
-          <header class="guide-card__head">
-            <h2 class="guide-card__pair"><span class={`hue-${card.hues[0]}`}>{text.a}</span><i>+</i><span class={`hue-${card.hues[1]}`}>{text.b}</span></h2>
-            <p class="guide-card__status"><StatusIcon name={card.status === "dangerous" ? "warning-octagon" : "warning"} size="1.15em" />{text.status}</p>
-          </header>
-          <p class="guide-card__lead">{text.lead}</p>
+          <p class="combo-card__lead">{text.lead}</p>
           <section class="guide-card__block">
             <h3>{copy.card.why}</h3>
             <ul>{text.points.map((point) => <li>{point}</li>)}</ul>

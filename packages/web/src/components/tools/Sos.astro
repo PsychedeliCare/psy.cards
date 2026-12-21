@@ -16,18 +16,6 @@ interface Props {
 const { locale } = Astro.props;
 const tt = toolT(locale);
 const recovery = tt.list("sos.recovery");
-
-/** Top view, head to the left; the helper kneels at the bottom edge. */
-const figures = [
-  // On the back, near arm out at a right angle.
-  ["M30 34H66", "M66 33L104 29", "M66 35L104 39", "M35 36V53H24", "M35 32L58 26"],
-  // Far arm across the chest, hand at the near cheek.
-  ["M30 34H66", "M66 33L104 29", "M66 35L104 39", "M35 36V53H24", "M35 32L44 43L27 42"],
-  // Far knee up, then roll towards the helper.
-  ["M30 34H66", "M66 33L84 15L96 31", "M66 35L104 39", "M35 36V53H24", "M35 32L44 43L27 42"],
-  // On the side: top leg bent forward, head tilted back.
-  ["M30 36H66", "M66 36L82 53L101 51", "M66 36L104 34", "M35 38L37 55L25 57", "M35 36L30 44L22 43"],
-];
 ---
 
 <div class="tl-stack" data-sos>
@@ -75,11 +63,11 @@ const figures = [
         {
           recovery.map((step, index) => (
             <li>
-              <svg viewBox="8 8 104 58" aria-hidden="true">
-                <circle cx={index === 3 ? 21 : 22} cy={index === 3 ? 33 : 34} r="7.5" />
-                {figures[index]!.map((d) => <path d={d} />)}
-                {index === 2 && <path class="tl-recovery__arrow" d="M58 46Q66 62 80 56M80 56L73 54M80 56L78 63" />}
-              </svg>
+              <span
+                class="tl-recovery__art"
+                style={`--recovery-mask: url(/assets/tools/recovery-${index + 1}.png)`}
+                aria-hidden="true"
+              />
               <p><b aria-hidden="true">{index + 1}</b>{step}</p>
             </li>
           ))

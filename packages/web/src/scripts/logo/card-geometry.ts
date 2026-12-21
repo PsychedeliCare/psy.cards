@@ -17,7 +17,7 @@ export const CARD_T = 0.012;
 
 const COLUMNS = 20;
 const CORNER_ROWS = 10;
-const MIDDLE_ROWS = 56;
+const MIDDLE_ROWS = 40;
 const RIM_RINGS = 5;
 
 /** Card placement: local card space → fan space. Angles in radians. */
@@ -221,7 +221,8 @@ export class CardGeometry {
   readonly back: BufferGeometry;
   readonly rim: BufferGeometry;
   private readonly parts: Array<{ geometry: BufferGeometry; rest: Float32Array }>;
-  private lastPose = "";
+  private readonly lastPose = new Float64Array(12);
+  private hasPose = false;
 
   constructor() {
     const front = buildGrid(CARD_T / 2, false);
@@ -239,15 +240,42 @@ export class CardGeometry {
 
   /** Re-deforms the card; skipped when the pose has not changed. */
   update(pose: CardPose) {
-    const key = Object.values(pose).map((v) => v.toFixed(5)).join();
-    if (key === this.lastPose) return;
-    this.lastPose = key;
+    const prev = this.lastPose;
+    if (
+      this.hasPose &&
+      Math.abs(prev[0]! - pose.x) < 1e-5 &&
+      Math.abs(prev[1]! - pose.y) < 1e-5 &&
+      Math.abs(prev[2]! - pose.z) < 1e-5 &&
+      Math.abs(prev[3]! - pose.pivot) < 1e-5 &&
+      Math.abs(prev[4]! - pose.roll) < 1e-5 &&
+      Math.abs(prev[5]! - pose.tilt) < 1e-5 &&
+      Math.abs(prev[6]! - pose.twist) < 1e-5 &&
+      Math.abs(prev[7]! - pose.curl) < 1e-5 &&
+      Math.abs(prev[8]! - pose.curlBase) < 1e-5 &&
+      Math.abs(prev[9]! - pose.arc) < 1e-5 &&
+      Math.abs(prev[10]! - pose.cup) < 1e-5 &&
+      Math.abs(prev[11]! - pose.scale) < 1e-5
+    ) {
+      return;
+    }
+    this.hasPose = true;
+    prev[0] = pose.x;
+    prev[1] = pose.y;
+    prev[2] = pose.z;
+    prev[3] = pose.pivot;
+    prev[4] = pose.roll;
+    prev[5] = pose.tilt;
+    prev[6] = pose.twist;
+    prev[7] = pose.curl;
+    prev[8] = pose.curlBase;
+    prev[9] = pose.arc;
+    prev[10] = pose.cup;
+    prev[11] = pose.scale;
     for (const { geometry, rest } of this.parts) {
       const position = geometry.getAttribute("position") as BufferAttribute;
       deform(rest, position.array as Float32Array, pose);
       position.needsUpdate = true;
       geometry.computeVertexNormals();
-      geometry.computeBoundingSphere();
     }
   }
 

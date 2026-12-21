@@ -17,6 +17,7 @@ export const DETAIL_SLUGS = [
   "spacing",
   "timeline",
   "effects",
+  "prepare",
   "combinations",
   "dependence",
   "help",
