@@ -447,14 +447,14 @@ html[data-color-scheme="light"] .tl-modal-backdrop {
 }
 
 .tl-modal-stage {
+  --stage-h: min(var(--psy-card-h), calc(100dvh - 5.5rem));
   position: relative;
-  width: var(--psy-card-w);
-  height: var(--psy-card-h);
-  max-height: calc(100dvh - 5.5rem);
+  width: calc(var(--stage-h) * 105 / 148);
+  height: var(--stage-h);
 }
 
 .tl-modal-tabs[hidden] + .tl-modal-stage {
-  max-height: calc(100dvh - 28px);
+  --stage-h: min(var(--psy-card-h), calc(100dvh - 28px));
 }
 
 .tl-modal-card,
@@ -743,11 +743,11 @@ html[data-color-scheme="light"] .tl-modal-detail-sheet {
   }
 
   .tl-modal-stage {
-    max-height: calc(100dvh - 5rem);
+    --stage-h: min(var(--psy-card-h), calc(100dvh - 5rem));
   }
 
   .tl-modal-tabs[hidden] + .tl-modal-stage {
-    max-height: calc(100dvh - 16px);
+    --stage-h: min(var(--psy-card-h), calc(100dvh - 16px));
   }
 }
 

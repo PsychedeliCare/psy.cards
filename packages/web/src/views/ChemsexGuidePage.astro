@@ -141,44 +141,48 @@ const practiceHues: Hue[] = ["empathogen", "dissociative", "alert", "psychedelic
       <!-- 1 ─ Cover -->
       <section class="gd-slide gd-cover hue-cannabinoid" id="slide-cover" data-guide-slide="cover" data-hue="cannabinoid" aria-labelledby="slide-cover-title">
         <div class="gd-face">
-          <div class="gd-cover__text">
-            <p class="gd-kicker gd-in" style="--d:0">{s.cover.kicker}</p>
-            <h1 id="slide-cover-title" class="gd-holo gd-in" style="--d:1">{s.cover.title}</h1>
-            <p class="gd-cover__sub gd-in" style="--d:2">{s.cover.sub}</p>
-            <p class="gd-cover__lead gd-in" style="--d:3">{s.cover.lead}</p>
-            <div class="gd-cover__actions gd-in" style="--d:4">
-              <button type="button" class="gd-start" data-guide-next>{s.cover.start}<Icon name="ph:arrow-right-bold" aria-hidden="true" /></button>
-              <a class="gd-speaker" href={`${root}?card=person-muehlan`} data-inline-card="person-muehlan">
-                <span class="gd-speaker__avatar" aria-hidden="true">UM</span>
-                <span><strong>Uli Mühlan</strong><small>{copy.people.muehlan.role}</small></span>
-              </a>
+          <div class="gd-face__sheet">
+            <div class="gd-cover__text">
+              <p class="gd-kicker gd-in" style="--d:0">{s.cover.kicker}</p>
+              <h1 id="slide-cover-title" class="gd-holo gd-in" style="--d:1">{s.cover.title}</h1>
+              <p class="gd-cover__sub gd-in" style="--d:2">{s.cover.sub}</p>
+              <p class="gd-cover__lead gd-in" style="--d:3">{s.cover.lead}</p>
+              <div class="gd-cover__actions gd-in" style="--d:4">
+                <button type="button" class="gd-start" data-guide-next>{s.cover.start}<Icon name="ph:arrow-right-bold" aria-hidden="true" /></button>
+                <a class="gd-speaker" href={`${root}?card=person-muehlan`} data-inline-card="person-muehlan">
+                  <span class="gd-speaker__avatar" aria-hidden="true">UM</span>
+                  <span><strong>Uli Mühlan</strong><small>{copy.people.muehlan.role}</small></span>
+                </a>
+              </div>
             </div>
-          </div>
-          <div class="gd-fan">
-            {
-              fan.map(({ target, molecule }, i) => {
-                const link = resolveGuideLink(locale, target);
-                return (
-                  <a href={link.href} {...link.attrs} class={`gd-fan__card hue-${link.hue}`} style={`--tilt:${[-4, 2.5, -2, 4, 3, -3, 2][i]}deg;--dy:${[0.5, -0.3, 0.2, 0.6, 0.1, -0.4, 0.3][i]};--d:${i}`}>
-                    <span class="gd-fan__face">
-                      <GuideMolecule id={molecule} />
-                      <span class="gd-fan__name">{target === "4-mmc" ? copy.substances["4-mmc"].aliases : link.label}</span>
-                    </span>
-                  </a>
-                );
-              })
-            }
-          </div>
-          <div class="gd-partners gd-in" style="--d:7">
-            <p class="gd-sr">{s.cover.partners}</p>
-            <ul>
+            <div class="gd-fan">
               {
-                partnerLogos.map((logo) => {
-                  const image = <img src={`/assets/guides/logo-${logo.src}.webp`} alt={logo.name} width={logo.width} height={logo.height} />;
-                  return <li>{"url" in logo ? <a href={logo.url} target="_blank" rel="noreferrer noopener">{image}</a> : image}</li>;
+                fan.map(({ target, molecule }, i) => {
+                  const link = resolveGuideLink(locale, target);
+                  const rawLabel = target === "4-mmc" ? copy.substances["4-mmc"].aliases : link.label;
+                  const label = target === "methamphetamine" ? rawLabel.replace(/^(Méth|Meth|Met)(?=[a-z])/i, "$1\u00AD") : rawLabel;
+                  return (
+                    <a href={link.href} {...link.attrs} class={`gd-fan__card hue-${link.hue}`} style={`--tilt:${[-4, 2.5, -2, 4, 3, -3, 2][i]}deg;--dy:${[0.5, -0.3, 0.2, 0.6, 0.1, -0.4, 0.3][i]};--d:${i}`}>
+                      <span class="gd-fan__face">
+                        <GuideMolecule id={molecule} />
+                        <span class="gd-fan__name">{label}</span>
+                      </span>
+                    </a>
+                  );
                 })
               }
-            </ul>
+            </div>
+            <div class="gd-partners gd-in" style="--d:7">
+              <p class="gd-sr">{s.cover.partners}</p>
+              <ul>
+                {
+                  partnerLogos.map((logo) => {
+                    const image = <img src={`/assets/guides/logo-${logo.src}.webp`} alt={logo.name} width={logo.width} height={logo.height} />;
+                    return <li>{"url" in logo ? <a href={logo.url} target="_blank" rel="noreferrer noopener">{image}</a> : image}</li>;
+                  })
+                }
+              </ul>
+            </div>
           </div>
         </div>
       </section>

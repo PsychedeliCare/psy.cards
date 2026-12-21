@@ -212,7 +212,15 @@ const facts = {
 
   .ex-section {
     display: grid;
-    gap: 14px;
+    gap: 16px;
+  }
+
+  .ex-banner + .ex-section {
+    margin-top: 8px;
+  }
+
+  .ex-section + .ex-section {
+    margin-top: clamp(20px, 3vw, 32px);
   }
 
   .ex-section__head {
@@ -232,14 +240,6 @@ const facts = {
     color: var(--color-fg-mute);
     font-size: 14.5px;
     line-height: 1.45;
-  }
-
-  .ex-page .mg-guide h3 {
-    margin: 0;
-    font-size: clamp(22px, 3vw, 28px);
-    font-weight: 850;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
   }
 
   html[data-color-scheme="light"] .ex-banner {

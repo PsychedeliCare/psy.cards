@@ -3,10 +3,11 @@
    `--hue`, set by a .group-* or .status-* class (global.css). */
 
 .mg-page,
+.mg-hub,
 .mg-reader,
 .mg-sheet,
 .mg-card,
-:is(.mg-page, .mg-reader, .mg-sheet) :is([class*="group-"], [class*="status-"]) {
+:is(.mg-page, .mg-hub, .mg-reader, .mg-sheet) :is([class*="group-"], [class*="status-"]) {
   --mg-line: color-mix(in oklab, var(--color-fg) 11%, transparent);
   --mg-accent: color-mix(in oklab, var(--hue, var(--color-fg)) 68%, var(--color-fg));
   --mg-tint: color-mix(in oklab, var(--hue, var(--color-fg)) 12%, var(--color-ink-2));
@@ -22,10 +23,11 @@
 
 @supports (color: oklch(from red l c h)) {
   .mg-page,
+  .mg-hub,
   .mg-reader,
   .mg-sheet,
   .mg-card,
-  :is(.mg-page, .mg-reader, .mg-sheet) :is([class*="group-"], [class*="status-"]) {
+  :is(.mg-page, .mg-hub, .mg-reader, .mg-sheet) :is([class*="group-"], [class*="status-"]) {
     --frame-hue: oklch(from var(--hue, #888) min(l, 0.56) calc(c * 1.06) h);
   }
 }
@@ -2480,21 +2482,35 @@ html:not(.mg-js) .mg-chapter + .mg-chapter {
 
 .mg-hub {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 320px));
+  gap: 16px;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.mg-hub > li {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 620px) {
+  .mg-hub {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .mg-guide {
   position: relative;
   display: flex;
   flex-direction: column;
+  flex: 1 0 auto;
+  width: 100%;
+  aspect-ratio: var(--psy-card-aspect);
+  box-sizing: border-box;
   padding: 7px 1px 1px;
-  overflow: hidden;
   border: 1px solid color-mix(in oklab, var(--frame-hue), white 18%);
-  border-radius: 26px;
+  border-radius: var(--psy-card-radius);
   background: var(--frame-bg);
   color: var(--color-fg);
   text-decoration: none;
@@ -2507,20 +2523,14 @@ html:not(.mg-js) .mg-chapter + .mg-chapter {
     box-shadow 160ms ease;
 }
 
-@media (min-width: 760px) {
-  .mg-guide {
-    aspect-ratio: 148 / 105;
-  }
-}
-
 .mg-guide__sheet {
-  display: grid;
-  gap: 14px;
-  flex: 1 1 auto;
-  min-height: 0;
-  padding: clamp(18px, 4vw, 28px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1 0 auto;
+  padding: 18px 16px 16px;
   border: 0;
-  border-radius: 25px;
+  border-radius: calc(var(--psy-card-radius) - 1px);
   background:
     radial-gradient(90% 120% at 100% 0%, color-mix(in oklab, var(--hue) 24%, transparent), transparent 62%),
     var(--color-ink-2);
@@ -2535,50 +2545,71 @@ html:not(.mg-js) .mg-chapter + .mg-chapter {
 }
 
 .mg-guide__text {
-  display: grid;
-  gap: 10px;
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+  gap: 9px;
   min-width: 0;
 }
 
+.mg-guide .mg-kicker {
+  font-size: 11.5px;
+  line-height: 1.25;
+}
+
 .mg-guide__icon {
-  width: 52px;
-  height: 52px;
-  border-radius: 15px;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
 }
 
 .mg-guide__icon svg {
-  width: 30px;
-  height: 30px;
+  width: 25px;
+  height: 25px;
 }
 
-.mg-guide h2 {
+.mg-guide h2,
+.mg-guide h3 {
   margin: 0;
-  font-size: clamp(24px, 5vw, 34px);
-  font-weight: 900;
-  letter-spacing: -0.025em;
-  line-height: 1.05;
+  font-size: clamp(19px, 2.2vw, 22px);
+  font-weight: 880;
+  letter-spacing: -0.02em;
+  line-height: 1.14;
   text-wrap: balance;
+  overflow-wrap: break-word;
 }
 
 .mg-guide__tagline {
   max-width: 54ch;
   margin: 0;
   color: var(--color-fg-mute);
-  font-size: 15.5px;
-  line-height: 1.42;
+  font-size: 13.5px;
+  line-height: 1.4;
+  overflow-wrap: break-word;
+}
+
+.mg-guide .mg-facts {
+  gap: 5px;
+  margin-bottom: 6px;
+}
+
+.mg-guide .mg-facts li {
+  padding: 3px 9px;
+  font-size: 12px;
 }
 
 .mg-guide__go {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  justify-self: start;
-  min-height: 44px;
-  padding: 9px 16px;
+  align-self: flex-start;
+  margin-top: auto;
+  min-height: 40px;
+  padding: 8px 14px;
   border-radius: 13px;
   background: var(--hue);
   color: var(--hue-ink, #0b0b0c);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 800;
 }
 
@@ -2593,14 +2624,7 @@ html:not(.mg-js) .mg-chapter + .mg-chapter {
 }
 
 .mg-guide .mg-hero__fan {
-  height: 230px;
-}
-
-@media (min-width: 860px) {
-  .mg-guide__sheet {
-    grid-template-columns: minmax(0, 1.3fr) minmax(240px, 0.7fr);
-    align-items: center;
-  }
+  display: none;
 }
 
 /* --- Light scheme, motion, print ---------------------------------------- */

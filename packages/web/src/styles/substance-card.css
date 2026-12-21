@@ -2123,7 +2123,10 @@ html[data-color-scheme="light"] .psy-head .molecule-figure {
 /* ---------- Physical card stacking UI ---------- */
 
 .psy-popover[data-stack-size]:not([data-stack-size="1"]) {
-  height: min(var(--pop-h), calc(100dvh - 6.8em));
+  --pop-h: min(var(--psy-card-h), calc(100dvh - 6.8rem));
+  --pop-w: calc(var(--pop-h) * 105 / 148);
+  width: var(--pop-w);
+  height: var(--pop-h);
   transform-origin: top center;
 }
 
@@ -2781,17 +2784,13 @@ html[data-color-scheme="light"] .psy-head .molecule-figure {
 }
 
 /* ---------- Expanded timeline ----------
-   An A6 card too, turned on its side when the screen is wide enough. */
+   A vertical A6 card like every other detail modal. */
 
-.psy-popover--timeline {
-  --pop-h: calc(100dvh - 3.2em);
-}
-
-/* The chart takes whatever height the timings and studies leave free. */
+/* Keep the chart compact and crisp inside the scrollable vertical A6 body. */
 .psy-time {
   --plot-ink: #fff;
   display: flex;
-  flex: 1 0 auto;
+  flex: none;
   flex-direction: column;
   gap: 0.3em;
 }
@@ -2799,10 +2798,11 @@ html[data-color-scheme="light"] .psy-head .molecule-figure {
 .psy-time__plot {
   position: relative;
   display: flex;
-  flex: 1 1 10.5em;
+  flex: none;
   flex-direction: column;
-  min-height: 9.5em;
-  max-height: 32em;
+  height: 11em;
+  min-height: 10em;
+  max-height: 12.5em;
   overflow: hidden;
   color: var(--plot-ink);
   border-radius: 0.8em;
@@ -2889,8 +2889,8 @@ html[data-color-scheme="light"] .psy-head .molecule-figure {
 .psy-time__bars span {
   flex: 1 1 0;
   height: calc(var(--h) * 100%);
-  border-right: 0.11em solid transparent;
-  border-left: 0.11em solid transparent;
+  border-right: 0.06em solid transparent;
+  border-left: 0.06em solid transparent;
   border-radius: 999px;
   background: rgb(255 255 255 / 0.94) padding-box;
 }
@@ -3230,40 +3230,6 @@ html[data-color-scheme="light"] .psy-time__taken input {
 
 .psy-plastic a:hover {
   text-decoration-color: currentColor;
-}
-
-@media (min-width: 48rem) and (min-height: 34rem) {
-  .psy-popover--timeline {
-    --pop-w: min(66rem, calc(100vw - 48px), calc((100dvh - 32px) * 148 / 105));
-    --pop-h: calc(var(--pop-w) * 105 / 148);
-    font-size: max(13px, calc(var(--pop-w) / 66));
-  }
-
-  .psy-time__controls {
-    grid-template-columns: auto minmax(0, 1fr) auto auto;
-  }
-
-  .psy-time__shift {
-    grid-column: 2;
-    grid-row: 1;
-  }
-
-  .psy-time__steps {
-    grid-template-columns: none;
-    grid-auto-columns: minmax(0, 1fr);
-    grid-auto-flow: column;
-  }
-
-  .psy-time__step.is-total {
-    grid-column: auto;
-  }
-
-  .psy-plastic {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 1.6em;
-    padding: 0.8em 0.95em;
-  }
 }
 
 /* ---------- Light scheme ---------- */
