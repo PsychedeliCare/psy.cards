@@ -1,10 +1,11 @@
 {
   "lsd": {
+    "key": "Un cartone amaro o che anestetizza non è LSD: sputalo. Un NBOMe può uccidere.",
     "dose": "I francobolli raramente corrispondono all'etichetta: inizia con mezzo e aspetta 2 ore prima di prenderne altro.",
-    "prepare": "Il reagente di Ehrlich diventa viola con l'LSD. Un cartone amaro o che addormenta la lingua è probabilmente un NBOMe: sputalo.",
+    "prepare": "Testalo: il reagente di Ehrlich diventa viola con l'LSD. Una persona sobria accanto e un posto calmo.",
     "spacing": {
       "value": "2 settimane",
-      "label": "Tolleranza",
+      "label": "tra un trip e l'altro",
       "text": "La tolleranza sale già dal giorno dopo, dura ~2 settimane e vale anche per funghi e mescalina."
     },
     "dependence": "Non compulsivo: la tolleranza rende inutile riprenderlo.",
@@ -50,11 +51,12 @@
     ]
   },
   "mushrooms": {
-    "dose": "La potenza varia tra specie e lotti. Pesali; con un lotto nuovo inizia da circa 1 g.",
+    "key": "Non mangiare mai un fungo selvatico che non sai identificare con certezza: i sosia possono distruggere il fegato.",
+    "dose": "Dosi per funghi secchi. La potenza varia tra specie e lotti: pesali e inizia da circa 1 g.",
     "prepare": "L'effetto può arrivare dopo 2 ore: non riprenderne troppo presto. Una tisana allo zenzero aiuta con la nausea.",
     "spacing": {
       "value": "2 settimane",
-      "label": "Tolleranza",
+      "label": "tra un trip e l'altro",
       "text": "La tolleranza dura ~2 settimane e vale anche per LSD e mescalina."
     },
     "dependence": "Non compulsivo: la tolleranza rende inutile riprenderli.",
@@ -76,7 +78,7 @@
       "signs": [
         "Panico o confusione estremi",
         "Pericolo per sé o per gli altri",
-        "Forte mal di pancia ore dopo (fungo sbagliato)"
+        "Vomito o mal di pancia dopo 6 ore o più (fungo sbagliato)"
       ],
       "actions": [
         "Spostatevi in un posto calmo, con luce soffusa",
@@ -100,11 +102,12 @@
     ]
   },
   "dmt": {
+    "key": "L'ayahuasca contiene un IMAO: con antidepressivi, MDMA o stimolanti può essere letale.",
     "dose": "Usa una bilancina al milligrammo: 10–15 mg vaporizzati sono leggeri, il breakthrough inizia verso i 25 mg.",
     "prepare": "Siediti o sdraiati prima di inalare e lascia la pipa a chi ti assiste: puoi perdere il corpo in pochi secondi.",
     "spacing": {
-      "value": "Integrare",
-      "label": "Poca tolleranza",
+      "value": "Fai pause",
+      "label": "il tempo di elaborare",
       "text": "La tolleranza cresce appena, ma prenditi tempo per elaborare ogni esperienza."
     },
     "dependence": "Non compulsiva. La tolleranza cresce appena.",
@@ -150,11 +153,12 @@
     ]
   },
   "mescaline": {
+    "key": "Sale lentamente: aspetta almeno 3 ore prima anche solo di pensare a riprenderne.",
     "dose": "Dosi per mescalina HCl. La potenza dei cactus varia molto: inizia con una piccola porzione.",
-    "prepare": "Aspettati forte nausea e una salita lenta (1–3 h). Non riprenderne prima di 3 ore.",
+    "prepare": "Aspettati forte nausea e una salita lenta (1–3 h). Un posto sicuro e il giorno dopo libero.",
     "spacing": {
       "value": "2 settimane",
-      "label": "Tolleranza",
+      "label": "tra un trip e l'altro",
       "text": "La tolleranza dura ~2 settimane e vale anche per LSD e funghi."
     },
     "dependence": "Non compulsiva: la tolleranza rende inutile riprenderla.",
@@ -200,12 +204,13 @@
     ]
   },
   "dox": {
+    "key": "Spesso venduto come LSD, ma impiega fino a 3 ore. Non riprenderne mai perché «non succede niente».",
     "dose": "La potenza varia di 5 volte nella famiglia (DOB, DOC, DOI, DOM).",
     "prepare": "Spesso venduto su cartone come LSD. Reagente di Ehrlich: viola = LSD, nessun cambiamento = forse DOx.",
     "marginNote": "Nessun dato sull'uomo. Le overdose nascono soprattutto dallo scambio con l'LSD o dal riprenderne troppo presto.",
     "spacing": {
       "value": "2 settimane",
-      "label": "Tolleranza",
+      "label": "tra un trip e l'altro",
       "text": "Tolleranza crociata con gli altri psichedelici. Il trip può durare un giorno intero."
     },
     "dependence": "Non compulsivo.",
@@ -251,12 +256,13 @@
     ]
   },
   "nbomes": {
+    "key": "Può uccidere a dosi vicine a quelle comuni. La scelta più sicura è non prenderlo.",
     "dose": "Attivi sotto 1 mg: impossibile dosarli a occhio. Non sniffare né ingerire mai polveri o liquidi.",
     "prepare": "Sapore amaro o che addormenta = probabilmente NBOMe. Se ti aspettavi LSD, sputalo.",
     "marginNote": "Nessun margine affidabile: morti riportate a dosi vicine a quelle abituali.",
     "spacing": {
       "value": "2 settimane",
-      "label": "Tolleranza",
+      "label": "tra un trip e l'altro",
       "text": "Tolleranza crociata con gli altri psichedelici. Meglio evitarli del tutto."
     },
     "dependence": "Non compulsivi.",
@@ -302,12 +308,13 @@
     ]
   },
   "2c-x": {
+    "key": "Pochi milligrammi cambiano tutto: pesa ogni dose con una bilancina al milligrammo.",
     "dose": "Gli altri 2C hanno potenze molto diverse: non trasferire mai le dosi da uno all'altro.",
-    "prepare": "Pesa con una bilancina al milligrammo. Testa le polveri sconosciute: certo «2C-B» è un altro 2C o un NBOMe.",
+    "prepare": "Testa le polveri sconosciute: a volte il «2C-B» è un altro 2C o un NBOMe.",
     "marginNote": "Nessun dato sul margine. Curva dose-effetto ripida: pochi mg fanno una grande differenza.",
     "spacing": {
       "value": "2 settimane",
-      "label": "Tolleranza",
+      "label": "tra un trip e l'altro",
       "text": "Tolleranza crociata con gli altri psichedelici."
     },
     "dependence": "Non compulsivi.",
@@ -353,12 +360,13 @@
     ]
   },
   "2c-t-x": {
+    "key": "Non sniffarlo mai e non mischiarlo mai con IMAO: entrambi hanno già ucciso.",
     "dose": "Salita lenta (1–2 h): non riprenderne. Non sniffare mai.",
     "prepare": "Pesa al milligrammo e sciogli in acqua per dividere le dosi con precisione.",
     "marginNote": "Nessun dato sul margine. Morti con 2C-T-7 e 2C-T-21, a volte sniffati o con IMAO.",
     "spacing": {
       "value": "2 settimane",
-      "label": "Tolleranza",
+      "label": "tra un trip e l'altro",
       "text": "Tolleranza crociata con gli altri psichedelici."
     },
     "dependence": "Non compulsivi.",
@@ -404,12 +412,13 @@
     ]
   },
   "5-meo-xxt": {
+    "key": "Mai combinare con ayahuasca o altri IMAO: può essere letale.",
     "dose": "Molte volte più forte della DMT: inizia con 2–3 mg pesati al milligrammo.",
     "prepare": "Sdraiati con una persona sobria accanto. Perdere il controllo del corpo e vomitare è frequente.",
     "marginNote": "Nessun dato sul margine. Reazioni mortali riportate con IMAO (es. ayahuasca).",
     "spacing": {
-      "value": "Integrare",
-      "label": "Poca tolleranza",
+      "value": "Fai pause",
+      "label": "il tempo di elaborare",
       "text": "Travolgente anche a basse dosi: prenditi tempo per integrare prima di ripetere."
     },
     "dependence": "Non compulsivo.",
@@ -429,13 +438,13 @@
     ],
     "overdose": {
       "signs": [
-        "Non risponde dopo 30 minuti",
+        "Respiro debole, labbra blu; oppure nessuna risposta dopo 30 minuti",
         "Vomita sdraiata sulla schiena",
         "Convulsioni"
       ],
       "actions": [
         "Posizione laterale per tenere libere le vie aeree",
-        "Chiama il 112 per convulsioni o se non risponde dopo 30 min",
+        "Chiama subito il 112 se il respiro è debole o ci sono convulsioni, o senza risposta dopo 30 minuti",
         "Avvisa i soccorsi di eventuali IMAO"
       ]
     },
@@ -455,12 +464,13 @@
     ]
   },
   "cannabis": {
-    "dose": "Edibili: inizia con al massimo 5 mg di THC e aspetta 2 ore. L'effetto dura 4–10 ore.",
+    "key": "Gli edibili salgono tardi e forte: massimo 5 mg di THC, poi aspetta 2 ore.",
+    "dose": "Fumata o vaporizzata: uno o due tiri, poi aspetta 10 minuti. Gli edibili durano 4–10 ore.",
     "prepare": "Evita il tabacco; vaporizzare le infiorescenze è più delicato per i polmoni. Non guidare per almeno 6 ore.",
     "marginNote": "Nessuna overdose mortale nota. Il «greening out» è sgradevole ma passa.",
     "spacing": {
       "value": "Non ogni giorno",
-      "label": "Pausa di tolleranza",
+      "label": "le pause riducono la tolleranza",
       "text": "L'uso quotidiano crea dipendenza. 2–4 settimane di pausa azzerano la tolleranza."
     },
     "dependence": "Circa 1 persona su 10 diventa dipendente, di più con l'uso quotidiano.",
@@ -506,11 +516,12 @@
     ]
   },
   "ketamine": {
+    "key": "Mai con alcol, GHB od oppioidi. Mai da solo, mai vicino all'acqua.",
     "dose": "Inizia con una piccola botta (10–20 mg) e aspetta 15 minuti: di più si scivola presto nel K-hole.",
     "prepare": "Polverizza bene, usa la tua cannuccia e sciacqua il naso con acqua dopo.",
     "spacing": {
       "value": "Raramente",
-      "label": "Proteggi la vescica",
+      "label": "settimane tra le sessioni",
       "text": "Un uso settimanale o più frequente danneggia la vescica e crea dipendenza. Lascia settimane tra una sessione e l'altra."
     },
     "dependence": "Tolleranza e uso compulsivo crescono in fretta con l'uso frequente.",
@@ -556,12 +567,13 @@
     ]
   },
   "mxe": {
-    "dose": "Circa 3 volte più forte della ketamina. Aspetta un'ora prima di riprenderne.",
+    "key": "Circa 3 volte più forte della ketamina e più lenta: non dosarla mai come la ketamina.",
+    "dose": "Inizia basso e aspetta un'ora prima di riprenderne.",
     "prepare": "Pesa al milligrammo. Dura 3–6 ore, con effetti residui fino al giorno dopo.",
     "marginNote": "Nessun dato sul margine; molto più forte della ketamina.",
     "spacing": {
       "value": "Raramente",
-      "label": "Proteggi la vescica",
+      "label": "settimane tra le sessioni",
       "text": "Come la ketamina, l'uso frequente rischia danni alla vescica e dipendenza."
     },
     "dependence": "Come la ketamina: uso compulsivo con assunzioni frequenti.",
@@ -607,11 +619,12 @@
     ]
   },
   "dxm": {
-    "dose": "Le dosi dipendono dal peso (mg/kg). Imposta il tuo peso per vederle in mg.",
-    "prepare": "Usa solo prodotti in cui il DXM è l'UNICO principio attivo: paracetamolo, antistaminici o guaifenesina possono uccidere a queste dosi.",
+    "key": "Solo prodotti in cui il DXM è l'UNICO principio attivo: il paracetamolo a queste dosi può uccidere.",
+    "dose": "Le dosi dipendono dal peso (mg/kg): a 70 kg l'intervallo comune è 175–525 mg.",
+    "prepare": "Controlla l'etichetta: niente paracetamolo, antistaminici o guaifenesina. Mai con antidepressivi.",
     "spacing": {
       "value": "2 settimane",
-      "label": "Intervallo",
+      "label": "tra un trip e l'altro",
       "text": "Lascia 1–2 settimane tra i trip, così tolleranza e serotonina si riprendono."
     },
     "dependence": "Tolleranza e uso compulsivo segnalati con l'uso regolare.",
@@ -657,11 +670,12 @@
     ]
   },
   "nitrous": {
-    "dose": "Un palloncino alla volta, respirando aria normale tra uno e l'altro. Mai direttamente dal cracker o dalla bombola, né con un sacchetto in testa.",
-    "prepare": "Riempi prima un palloncino: il gas diretto dalla cartuccia è gelido e ustiona labbra e gola. Siediti.",
+    "key": "Sempre dal palloncino, sempre da seduti. Mai con maschera o sacchetto, mai dalla bombola.",
+    "dose": "Un palloncino alla volta, con respiri d'aria normale in mezzo.",
+    "prepare": "Il gas che esce dalla cartuccia è gelido e ustiona labbra e gola: riempi prima un palloncino.",
     "spacing": {
-      "value": "Pause",
-      "label": "Proteggi i nervi",
+      "value": "Raramente",
+      "label": "per proteggere i nervi",
       "text": "L'uso intenso o frequente esaurisce la vitamina B12: intorpidimento e danni ai nervi."
     },
     "dependence": "Soprattutto psicologica; l'uso ripetuto intenso è frequente.",
@@ -707,11 +721,12 @@
     ]
   },
   "amphetamines": {
+    "key": "Dolore al petto, confusione o febbre molto alta sono un'emergenza: fermati e chiama il 112.",
     "dose": "La purezza varia enormemente: inizia con poco e aspetta prima di riprenderne.",
     "prepare": "Mangia prima, pianifica il sonno e bevi acqua a piccoli sorsi. Usa la tua cannuccia.",
     "spacing": {
       "value": "Giorni di pausa",
-      "label": "Niente abbuffate",
+      "label": "tra un uso e l'altro",
       "text": "Evita giorni consecutivi; dormi e mangia bene prima della volta dopo. Il down peggiora a ogni giorno di uso."
     },
     "dependence": "Moderata per lo speed, molto alta per la metanfetamina.",
@@ -757,11 +772,12 @@
     ]
   },
   "mdma": {
-    "dose": "Limite massimo: 1,5 mg/kg per gli uomini, 1,3 mg/kg per le donne. Imposta il tuo corpo qui sotto.",
+    "key": "È il surriscaldamento che uccide: fai pause, rinfrescati, bevi a sorsi e non riprenderne.",
+    "dose": "Limite massimo: uomini 1,5 mg/kg (80 kg: 120 mg), donne 1,3 mg/kg (60 kg: 78 mg).",
     "prepare": "Falla analizzare (drug checking, Marquis + Simon's). Le pasticche contengono spesso 150 mg o più: inizia con un quarto o una metà.",
     "spacing": {
       "value": "3 mesi",
-      "label": "Regola dei 3 mesi",
+      "label": "tra un uso e l'altro",
       "text": "La serotonina ha bisogno di tempo. Più spesso significa salite più deboli e down più duri."
     },
     "dependence": "L'uso frequente spegne gli effetti e l'umore.",
@@ -781,7 +797,7 @@
     ],
     "overdose": {
       "signs": [
-        "Febbre altissima, non suda",
+        "Pelle bollente, febbre alta",
         "Confusione, muscoli rigidi, convulsioni",
         "Collasso"
       ],
@@ -807,11 +823,12 @@
     ]
   },
   "cocaine": {
+    "key": "Il dolore al petto può colpire a ogni età: fermati e chiama il 112. L'alcol aumenta il danno al cuore.",
     "dose": "In Europa la purezza è spesso alta: inizia con una piccola riga (20–30 mg) e aspetta 20 minuti.",
     "prepare": "Usa la tua cannuccia (epatite C). Sciacqua il naso dopo. Se puoi, testa i tagli.",
     "spacing": {
       "value": "Giorni di pausa",
-      "label": "Rompi il ciclo",
+      "label": "tra un uso e l'altro",
       "text": "Il craving cresce in fretta: evita giorni consecutivi e notti in bianco. Fissa un limite prima di iniziare."
     },
     "dependence": "Effetti brevi spingono a riprenderla di continuo; il crack ancora di più.",
@@ -857,8 +874,9 @@
     ]
   },
   "caffeine": {
+    "key": "Non dosare mai a occhio la caffeina in polvere: un solo cucchiaino può uccidere.",
     "dose": "Caffè ≈ 80–100 mg · energy drink ≈ 80 mg/250 ml · compresse 100–200 mg.",
-    "prepare": "La caffeina pura in polvere è pericolosa: un cucchiaino può uccidere. Non dosarla mai a occhio.",
+    "prepare": "Leggi l'etichetta di pastiglie ed energy drink e somma tutte le fonti.",
     "spacing": {
       "value": "≤ 400 mg",
       "label": "Al giorno",
@@ -907,6 +925,7 @@
     ]
   },
   "alcohol": {
+    "key": "Non si sveglia? Posizione laterale, chiama il 112 e non lasciarla mai smaltire da sola.",
     "dose": "1 unità = 10 ml di alcol puro: circa una birra piccola o uno shot.",
     "prepare": "Mangia prima, alterna con l'acqua e fissa un limite. Non guidare mai.",
     "spacing": {
@@ -957,11 +976,12 @@
     ]
   },
   "ghb/gbl": {
-    "dose": "Misura con una siringa orale. Il GBL è circa due volte più forte del GHB. Aspetta almeno 2 ore prima di riprenderne.",
-    "prepare": "Mai con l'alcol. Annota gli orari o imposta un timer e avvisa un amico o un'amica.",
+    "key": "Mai con alcol o altri depressori: basta poco in più e il respiro può fermarsi.",
+    "dose": "Dosi per GHB puro. I liquidi variano e il GBL è circa due volte più forte: usa una siringa orale e aspetta almeno 2 ore.",
+    "prepare": "Annota gli orari o imposta un timer e di' a un amico o un'amica cosa hai preso.",
     "spacing": {
       "value": "Mai ogni giorno",
-      "label": "Dipendenza",
+      "label": "dipendenza in settimane",
       "text": "L'uso quotidiano può dare dipendenza in poche settimane; l'astinenza può essere letale: smetti con aiuto medico."
     },
     "dependence": "Valutata moderata nel 2007, ma l'uso quotidiano porta a una dipendenza grave.",
@@ -1007,8 +1027,9 @@
     ]
   },
   "opioids": {
+    "key": "Mai da solo, e tieni il naloxone a portata di mano: il respiro può fermarsi in pochi minuti.",
     "dose": "La potenza varia di 100 volte tra oppioidi (fentanyl e nitazeni agiscono in microgrammi) e la tolleranza cala dopo pochi giorni di pausa.",
-    "prepare": "Porta il naloxone, non usare mai da solo, testa fentanyl e nitazeni e fai prima una piccola dose di prova.",
+    "prepare": "Testa fentanyl e nitazeni e fai sempre prima una piccola dose di prova.",
     "spacing": {
       "value": "Meno",
       "label": "Dopo ogni pausa",
@@ -1057,12 +1078,13 @@
     ]
   },
   "tramadol": {
+    "key": "Può causare convulsioni, soprattutto oltre 300 mg. Mai più di 400 mg al giorno.",
     "dose": "Effetto tetto: più tramadol aggiunge soprattutto rischio di convulsioni, non euforia.",
     "prepare": "Evitalo con epilessia, antidepressivi o altre sostanze serotoninergiche.",
     "marginNote": "Nessun dato sul margine. Il rischio di convulsioni sale oltre ~300 mg; mai più di 400 mg/giorno.",
     "spacing": {
       "value": "Non ogni giorno",
-      "label": "Dipendenza",
+      "label": "rischio di dipendenza",
       "text": "L'uso quotidiano porta a dipendenza da oppioidi e a un'astinenza difficile."
     },
     "dependence": "Dipendenza da oppioidi più un'astinenza simile a quella da antidepressivi.",
@@ -1108,11 +1130,12 @@
     ]
   },
   "benzodiazepines": {
+    "key": "Mai con alcol, oppioidi o GHB. Dopo un uso regolare, non smettere mai di colpo.",
     "dose": "Le benzo variano fino a 20 volte in potenza: 0,5 mg di alprazolam ≈ 10 mg di diazepam.",
     "prepare": "Lo «Xanax» falso e le pillole di strada contengono spesso benzo più forti. Inizia con una frazione e non riprenderne.",
     "spacing": {
       "value": "2–4 settimane",
-      "label": "Durata massima",
+      "label": "massimo se ogni giorno",
       "text": "Oltre 2–4 settimane di uso quotidiano arriva la dipendenza. Dopo un uso regolare non smettere mai di colpo: scala."
     },
     "dependence": "L'astinenza dopo un uso regolare può causare convulsioni.",
@@ -1139,7 +1162,7 @@
       "actions": [
         "Posizione laterale di sicurezza, chiama il 112",
         "Resta con la persona",
-        "Avvisa i soccorsi di alcol od oppioidi"
+        "Se lo hai, somministra il naloxone: le pillole false possono contenere oppioidi"
       ]
     },
     "effects": [
@@ -1158,12 +1181,13 @@
     ]
   },
   "maois": {
+    "key": "Il pericolo è nel mix: MDMA, antidepressivi, stimolanti e persino il formaggio stagionato possono uccidere.",
     "dose": "Antidepressivi su ricetta o preparati tradizionali (ayahuasca, ruta siriana). Non si usano da soli a scopo ricreativo.",
     "prepare": "Verifica ogni farmaco e sostanza con il farmacista. Con gli IMAO irreversibili evita i cibi ricchi di tiramina (formaggi stagionati, salumi).",
     "marginNote": "Nessun dato sul margine. Il pericolo sta nelle combinazioni, non nell'IMAO da solo.",
     "spacing": {
       "value": "2 settimane",
-      "label": "Wash-out",
+      "label": "ancora attivo dopo lo stop",
       "text": "Gli IMAO irreversibili agiscono fino a 2 settimane dopo l'ultima dose. L'harmala circa un giorno."
     },
     "dependence": "Non danno dipendenza.",
@@ -1209,8 +1233,9 @@
     ]
   },
   "ssris": {
+    "key": "Non saltare mai dosi per prendere altre sostanze. Mai con IMAO, tramadolo o DXM.",
     "dose": "Antidepressivi su ricetta: prendili come prescritto.",
-    "prepare": "Gli SSRI attenuano MDMA e psichedelici. Non saltare dosi per «fare spazio»: è rischioso e destabilizzante.",
+    "prepare": "Gli SSRI attenuano MDMA e psichedelici. Prenderne di più per compensare è pericoloso.",
     "spacing": {
       "value": "Come prescritto",
       "label": "Non smettere di colpo",

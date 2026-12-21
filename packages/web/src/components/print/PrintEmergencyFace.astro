@@ -1,0 +1,102 @@
+---
+import { Icon } from "@twodft/astro-icon/components";
+import { emergencyIcons, emergencyOrder, getEmergencyFace, getEmergencyUi } from "../../lib/emergency-cards";
+import { qrCodeSvg } from "../../lib/qr-code";
+import { getUiMessages } from "../../i18n/load-locale";
+import { localePath, type Locale } from "../../i18n/locales";
+import { toolT } from "../../i18n/tools";
+import { t } from "../../i18n/ui";
+
+interface Props {
+  id: string;
+  locale?: Locale;
+  siteOrigin?: string;
+}
+
+const { id, locale = "en", siteOrigin = "https://psy.cards" } = Astro.props;
+const ui = getUiMessages(locale);
+const labels = getEmergencyUi(locale);
+const face = getEmergencyFace(id, locale);
+const position = emergencyOrder.indexOf(id);
+const isFront = position % 2 === 0;
+const recovery = id === "recovery" ? toolT(locale) : undefined;
+const url = new URL(localePath(locale, "/tools/sos"), siteOrigin).href;
+const qrSvg = id === "about" ? await qrCodeSvg(url, 96) : undefined;
+
+---
+
+<article
+  class="print-face print-face--emergency"
+  data-print-side={isFront ? "front" : "back"}
+  data-emergency-card={id}
+>
+  <header class="print-header print-header--emergency">
+    <span class="print-em-number">{position + 1}</span>
+    <h1 class:list={["print-title", { "print-title--long": face.title.length > 20 }]}>{face.title}</h1>
+    <Icon class="print-em-icon" name={emergencyIcons[id]} aria-hidden="true" />
+  </header>
+
+  <div class="print-face-body">
+    {isFront && <p class="print-draft-strip">{t(locale, ui, "review.printStamp")}</p>}
+
+    {face.signs && (
+      <p class="print-em-signs"><strong>{labels.signs}:</strong> {face.signs}</p>
+    )}
+
+    {recovery && (
+      <>
+        <p class="print-em-signs">{recovery.text("sos.recoveryLead")}</p>
+        <ol class="print-em-recovery">
+          {recovery.list("sos.recovery").map((step, index) => (
+            <li>
+              <img src={`/assets/tools/recovery-${index + 1}.png`} alt="" width="1200" height="750" />
+              <p><b>{index + 1}</b> {step}</p>
+            </li>
+          ))}
+        </ol>
+      </>
+    )}
+
+    {face.steps && (
+      <ol class="print-em-steps">
+        {face.steps.map(([lead, rest]) => (
+          <li><p><strong>{lead}</strong> {rest}</p></li>
+        ))}
+      </ol>
+    )}
+
+    {face.dont && (
+      <section class="print-em-dont">
+        <h2 class="print-section-title print-section-title--emergency">{labels.dont}</h2>
+        <ul>
+          {face.dont.map((item) => (
+            <li><Icon name="ph:x-bold" aria-hidden="true" /><span>{item}</span></li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {face.text && (
+      <div class="print-em-text">{face.text.map((item) => <p>{item}</p>)}</div>
+    )}
+
+    {id === "about" && (
+      <dl class="print-em-numbers">
+        <div><dt>{labels.emergency}</dt><dd /></div>
+        <div><dt>{labels.poison}</dt><dd /></div>
+      </dl>
+    )}
+
+    {face.note && <p class="print-em-note">{face.note}</p>}
+
+    {face.small && (
+      <footer class="print-face-footer print-face-footer--back">
+        <div class="print-footer-meta">
+          {face.small.map((item) => <p class="print-disclaimer">{item}</p>)}
+          <p class="print-brand-url">{url.replace(/^https?:\/\//, "")}</p>
+        </div>
+        <div class="print-qr" set:html={qrSvg} aria-hidden="true" />
+      </footer>
+    )}
+  </div>
+</article>

@@ -1,0 +1,13 @@
+---
+import PrintEmergencyDeck from "../../../components/print/PrintEmergencyDeck.astro";
+import PrintLayout from "../../../components/print/PrintLayout.astro";
+import { getEmergencyUi } from "../../../lib/emergency-cards";
+
+export const prerender = true;
+
+const siteOrigin = Astro.site?.href ?? "https://psy.cards";
+---
+
+<PrintLayout locale="fr" title={getEmergencyUi("fr").deckTitle} mode="batch">
+  <PrintEmergencyDeck locale="fr" siteOrigin={siteOrigin} />
+</PrintLayout>

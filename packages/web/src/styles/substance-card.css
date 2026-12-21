@@ -90,8 +90,8 @@
 
 
 .psy-card {
-  /* A6 by default (print parity). Phones get a taller "phone card" below so
-     text never drops under ~10.5px; everything else is in em of 1/--card-em. */
+  /* A6 by default (print parity). Phones get larger type below, so body text
+     lands at 12px and labels at 11px; everything else is in em of 1/--card-em. */
   --card-em: 27.5;
   --card-ratio: var(--psy-card-ratio);
   --card-max-h-w: max(16rem, calc((100dvh - var(--deck-offset)) / var(--card-ratio)));
@@ -156,7 +156,7 @@
 
 @container psy-deck (max-width: 28rem) {
   .psy-card {
-    --card-em: 25.5;
+    --card-em: 24.5;
   }
 }
 
@@ -425,8 +425,8 @@
 }
 
 .psy-face--front > .psy-head {
-  min-height: 3.24em;
-  padding: 0.28em 0.54em;
+  min-height: 5.2em;
+  padding: 0.34em 0.54em;
 }
 
 .psy-head__top {
@@ -434,10 +434,20 @@
   z-index: 2;
   display: flex;
   align-items: center;
-  gap: 0.45em;
+  gap: 0.7em;
   width: 100%;
   min-width: 0;
-  min-height: 2.64em;
+  min-height: 4.5em;
+}
+
+/* Name, centred in the space below the corner badge. */
+.psy-head__name {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding-top: 1.35em;
 }
 
 .psy-head__title {
@@ -453,13 +463,14 @@
   text-wrap: balance;
 }
 
-.psy-head--has-mol .psy-head__title {
-  max-width: calc(100% - 6.8em);
+.psy-head--has-mol .psy-head__name {
+  max-width: calc(100% - 7.9em);
 }
 
 .psy-head .psy-head__info {
-  flex: none;
-  margin-left: auto;
+  position: absolute;
+  top: 0;
+  right: 0;
   color: rgb(255 255 255 / 0.94);
   background: rgb(255 255 255 / 0.18);
   border-color: rgb(255 255 255 / 0.32);
@@ -493,20 +504,17 @@
    space between the substance name and the glowing white molecule. */
 .psy-head__cloud {
   position: relative;
+  margin-right: 1.9em;
   flex: 1 1 0%;
   align-self: stretch;
   min-width: 0;
-  min-height: 2.64em;
+  min-height: 4.5em;
   pointer-events: none;
   user-select: none;
 }
 
 .psy-head__cloud.has-mol {
-  margin-right: 4.9em;
-}
-
-.psy-head__cloud + .psy-head__info {
-  margin-left: 0;
+  margin-right: 7.9em;
 }
 
 .psy-head__word {
@@ -523,67 +531,52 @@
   text-shadow: 0 1px 2px rgb(0 0 0 / 0.22);
 }
 
-/* Category badge pinned out-of-flow in the top-right corner above the
-   illustration so it takes zero flow height and never shifts the hologram down. */
+/* Category, tucked into the card's corner with the same inset as the sheet
+   below; its corner follows the card's curve. A dark tint keeps it legible. */
 .psy-head__group {
-  flex: none;
-  padding: 0.38em 0.75em;
-  border-radius: 999px;
-  font-size: 0.56em;
-  font-weight: 800;
-  letter-spacing: 0.09em;
-  line-height: 1;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.psy-holo-slot > .psy-head__group {
   position: absolute;
-  top: -0.22em;
-  right: -0.1em;
+  /* The frame sizes are in header em; this text is 0.66 of it. */
+  top: calc((var(--frame-pad) - 0.1em) / 0.66);
+  left: 0;
   z-index: 2;
-  pointer-events: none;
-  box-shadow: 0 0.12em 0.38em rgb(0 0 0 / 0.24);
-}
-
-.psy-card[data-unreviewed="true"] .psy-holo-slot > .psy-head__group {
-  top: -0.04em;
-}
-
-.psy-head--back {
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.6em;
-}
-
-.psy-head__kicker {
-  margin: 0;
-  color: rgb(255 255 255 / 0.84);
-  font-size: 0.62em;
+  padding: 0.5em 0.85em 0.5em 0.95em;
+  border-radius: calc(var(--inner-radius) / 0.66) 0.95em 0.95em 0.25em;
+  font-size: 0.66em;
   font-weight: 800;
-  letter-spacing: 0.1em;
-  line-height: 1.15;
-  text-transform: uppercase;
-  text-shadow: 0 1px 1px rgb(0 0 0 / 0.14);
+  letter-spacing: 0.02em;
+  line-height: 1.05;
+  white-space: nowrap;
+  color: #fff;
+  background: rgb(0 0 0 / 0.28);
+}
+
+/* One line: the back needs its height for what to do. */
+.psy-face--back > .psy-head--back {
+  min-height: 2.1em;
+  padding-block: 0.2em;
 }
 
 .psy-head__title--back {
-  margin-top: 0.06em;
-  padding-right: 0;
-  color: #fff;
-  font-size: 1.24em;
-  line-height: 1.08;
+  font-size: 1.2em;
+  line-height: 1.12;
   letter-spacing: -0.03em;
+}
+
+.psy-head__title--back span {
+  margin-left: 0.22em;
+  font-size: 0.82em;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  opacity: 0.86;
 }
 
 /* ---------- Molecule artwork (glowing white inside the coloured header) ---------- */
 
 .psy-head .molecule-figure,
 html[data-color-scheme="light"] .psy-head .molecule-figure {
-  --molecule-frame-size: 5em;
+  --molecule-frame-size: 6.3em;
   top: 50%;
-  right: 2.35em;
+  right: 1.85em;
   z-index: 0;
   opacity: 0.9;
   transform: translateY(-50%);
@@ -669,9 +662,9 @@ html[data-color-scheme="light"] .psy-head .molecule-figure {
   min-width: 0;
   margin: 0;
   color: var(--card-mute);
-  font-size: 0.62em;
+  font-size: 0.7em;
   font-weight: 800;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.05em;
   line-height: 1.2;
   text-transform: uppercase;
 }
@@ -735,7 +728,7 @@ html[data-color-scheme="light"] .psy-head .molecule-figure {
 .psy-tile__text {
   margin: 0;
   color: var(--ink-soft);
-  font-size: 0.72em;
+  font-size: 0.77em;
   line-height: 1.32;
   text-wrap: pretty;
 }
@@ -761,7 +754,7 @@ html[data-color-scheme="light"] .psy-head .molecule-figure {
 }
 
 .psy-tile__text--small {
-  font-size: 0.67em;
+  font-size: 0.74em;
   color: var(--card-mute);
 }
 
@@ -798,14 +791,14 @@ html[data-color-scheme="light"] .psy-head .molecule-figure {
   flex: none;
   align-items: center;
   gap: 0.3em;
-  min-height: 2.1em;
+  min-height: 2em;
   padding: 0 0.65em;
   border: 1px solid var(--tile-edge);
   border-radius: 999px;
   color: var(--color-fg);
   background: color-mix(in oklab, var(--color-fg) 7%, transparent);
   font: inherit;
-  font-size: 0.64em;
+  font-size: 0.7em;
   font-weight: 750;
   cursor: pointer;
   transition: background-color 140ms ease;
@@ -819,7 +812,7 @@ html[data-color-scheme="light"] .psy-head .molecule-figure {
 
 .psy-info-btn {
   justify-content: center;
-  width: 2.1em;
+  width: 2em;
   padding: 0;
   color: var(--color-fg-mute);
 }
@@ -829,6 +822,36 @@ html[data-color-scheme="light"] .psy-head .molecule-figure {
   background: color-mix(in oklab, var(--color-fg) 14%, transparent);
 }
 
+/* ---------- The one thing to know ---------- */
+
+.psy-lead {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  min-width: 0;
+}
+
+.psy-tile--key {
+  flex: 1;
+  align-self: stretch;
+  justify-content: center;
+  border-color: color-mix(in oklab, var(--hue, var(--color-fg)) 46%, transparent);
+}
+
+.psy-face--front .psy-tile--key {
+  background: color-mix(in oklab, var(--hue, var(--color-fg)) 13%, var(--face));
+}
+
+.psy-key__text {
+  margin: 0;
+  color: var(--color-fg);
+  font-size: 1.02em;
+  font-weight: 750;
+  line-height: 1.24;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+}
+
 /* ---------- Dose tile ---------- */
 
 .psy-tile--dose .psy-tile__head {
@@ -836,26 +859,7 @@ html[data-color-scheme="light"] .psy-head .molecule-figure {
   gap: 0.3em 0.4em;
 }
 
-.psy-tile--dose.psy-span-7 {
-  min-height: 6.8em;
-  padding-inline: 0.54em;
-}
-
-.psy-tile--dose.psy-span-7 .psy-tile__head {
-  gap: 0.24em 0.32em;
-}
-
-.psy-tile--dose.psy-span-7 .psy-tile__head h3 {
-  flex-wrap: wrap;
-  gap: 0.26em;
-}
-
-.psy-tile--dose.psy-span-7 .psy-route {
-  font-size: 0.63em;
-  gap: 0.22em;
-}
-
-.psy-tile--dose.psy-span-7 .psy-dose-actions {
+.psy-dose-actions {
   gap: 0.18em;
 }
 
@@ -951,9 +955,8 @@ html[data-color-scheme="light"] .psy-head .molecule-figure {
   gap: 0.3em;
   margin: 0;
   color: var(--color-fg);
-  font-size: 0.68em;
+  font-size: 0.76em;
   font-weight: 750;
-  text-transform: capitalize;
   white-space: nowrap;
 }
 
@@ -981,7 +984,7 @@ html[data-color-scheme="light"] .psy-head .molecule-figure {
 .psy-dose__labels,
 .psy-dose__ticks {
   position: relative;
-  height: 1.15em;
+  height: 1.25em;
 }
 
 .psy-dose__label,
@@ -989,7 +992,7 @@ html[data-color-scheme="light"] .psy-head .molecule-figure {
   position: absolute;
   left: var(--x);
   transform: translateX(-50%);
-  font-size: 0.68em;
+  font-size: 0.74em;
   line-height: 1.7;
   white-space: nowrap;
 }
@@ -1142,14 +1145,14 @@ html[data-color-scheme="light"] .psy-head .molecule-figure {
 .psy-personal__label {
   margin: 0;
   color: var(--color-fg);
-  font-size: 0.66em;
+  font-size: 0.76em;
   font-weight: 750;
 }
 
 .psy-personal__formula {
   margin: 0.15em 0 0;
   color: var(--color-fg-mute);
-  font-size: 0.62em;
+  font-size: 0.72em;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1259,7 +1262,7 @@ html[data-color-scheme="light"] .psy-head .molecule-figure {
   gap: 0.45em;
   min-width: 0;
   color: var(--color-fg);
-  font-size: 0.7em;
+  font-size: 0.77em;
   font-weight: 650;
   line-height: 1.2;
   hyphens: auto;
@@ -1335,7 +1338,7 @@ html[data-color-scheme="light"] .psy-head .molecule-figure {
 
 .psy-curve__stat dt {
   color: var(--hue, var(--color-fg));
-  font-size: 0.6em;
+  font-size: 0.71em;
   font-weight: 800;
   line-height: 1.3;
 }
@@ -1346,14 +1349,14 @@ html[data-color-scheme="light"] .psy-head .molecule-figure {
 
 .psy-curve__stat dd {
   margin: 0;
-  font-size: 0.62em;
+  font-size: 0.74em;
   font-weight: 700;
   line-height: 1.1;
   white-space: nowrap;
 }
 
 .psy-curve__stat strong {
-  font-size: 1.75em;
+  font-size: 1.5em;
   font-weight: 800;
   letter-spacing: -0.04em;
 }
@@ -1429,14 +1432,14 @@ html[data-color-scheme="light"] .psy-head .molecule-figure {
   align-items: center;
   gap: 0.36em;
   color: var(--color-fg-mute);
-  font-size: 0.62em;
+  font-size: 0.7em;
   font-weight: 750;
   letter-spacing: 0.015em;
 }
 
 .psy-foot__meta {
   min-width: 0;
-  font-size: 0.6em;
+  font-size: 0.68em;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
@@ -1503,7 +1506,7 @@ html[data-color-scheme="light"] .psy-head .molecule-figure {
   border-radius: 999px;
   color: var(--color-ink);
   background: var(--color-fg);
-  font-size: 0.7em;
+  font-size: 0.76em;
   font-weight: 800;
   cursor: pointer;
   user-select: none;
@@ -1557,7 +1560,7 @@ html[data-color-scheme="light"] .psy-head .molecule-figure {
 
 .psy-spacing__value span {
   color: var(--hue, var(--color-fg-mute));
-  font-size: 0.64em;
+  font-size: 0.76em;
   font-weight: 800;
 }
 
@@ -1587,7 +1590,7 @@ html[data-color-scheme="light"] .psy-head .molecule-figure {
 
 .psy-spacing__span {
   color: var(--color-fg-mute);
-  font-size: 0.56em;
+  font-size: 0.7em;
   white-space: nowrap;
 }
 
@@ -1650,7 +1653,7 @@ html[data-color-scheme="light"] .psy-head .molecule-figure {
 
 .psy-meter__label {
   margin: 0;
-  font-size: 0.88em;
+  font-size: 0.9em;
   font-weight: 850;
   letter-spacing: -0.01em;
 }
@@ -1674,21 +1677,13 @@ html[data-color-scheme="light"] .psy-head .molecule-figure {
 }
 
 .psy-bento--back .psy-risks p {
-  font-size: 0.67em;
-  line-height: 1.24;
+  font-size: 0.77em;
+  line-height: 1.28;
 }
 
 .psy-bento--back .psy-emergency__actions {
-  font-size: 0.67em;
-  line-height: 1.25;
-}
-
-.psy-bento--back .psy-dependence__text {
-  display: -webkit-box;
-  overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
+  font-size: 0.79em;
+  line-height: 1.28;
 }
 
 .psy-tile--legal,
@@ -1788,10 +1783,10 @@ html[data-color-scheme="light"] .psy-head .molecule-figure {
   display: inline-flex;
   align-items: center;
   gap: 0.3em;
-  min-height: 1.95em;
+  min-height: 1.85em;
   padding: 0 0.6em 0 0.42em;
   border-radius: 999px;
-  font-size: 0.68em;
+  font-size: 0.76em;
   font-weight: 800;
   text-decoration: none;
   white-space: nowrap;
@@ -1834,7 +1829,7 @@ html[data-color-scheme="light"] .psy-head .molecule-figure {
   border-radius: 999px;
   color: #fff;
   background: #dc2626;
-  font-size: 0.7em;
+  font-size: 0.82em;
   font-weight: 850;
   text-decoration: none;
   box-shadow: 0 0.3em 0.9em -0.2em rgb(220 38 38 / 0.6);
@@ -1879,7 +1874,7 @@ html[data-color-scheme="light"] .psy-head .molecule-figure {
   padding-top: 0.35em;
   border-top: 1px dashed color-mix(in oklab, #ef4444 35%, transparent);
   color: var(--ink-soft);
-  font-size: 0.68em;
+  font-size: 0.73em;
   line-height: 1.3;
 }
 
@@ -1955,7 +1950,7 @@ html[data-color-scheme="light"] .psy-head .molecule-figure {
   gap: 0.3em;
   min-width: 0;
   max-width: 100%;
-  font-size: 0.66em;
+  font-size: 0.74em;
   font-weight: 750;
   line-height: 1.25;
   white-space: nowrap;
@@ -2081,7 +2076,7 @@ html[data-color-scheme="light"] .psy-head .molecule-figure {
   color: var(--color-fg);
   background: color-mix(in oklab, var(--color-fg) 6%, transparent);
   font: inherit;
-  font-size: 0.64em;
+  font-size: 0.7em;
   font-weight: 750;
   cursor: pointer;
 }
@@ -2109,7 +2104,7 @@ html[data-color-scheme="light"] .psy-head .molecule-figure {
   align-items: flex-start;
   gap: 0.3em;
   margin: 0;
-  font-size: 0.7em;
+  font-size: 0.76em;
   line-height: 1.3;
 }
 
@@ -2117,10 +2112,10 @@ html[data-color-scheme="light"] .psy-head .molecule-figure {
   display: -webkit-box;
   overflow: hidden;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 1;
-  line-clamp: 1;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   color: var(--card-mute);
-  font-size: 0.92em;
+  font-size: 0.96em;
 }
 
 .psy-legal[hidden],
@@ -2162,7 +2157,7 @@ html[data-color-scheme="light"] .psy-head .molecule-figure {
   color: var(--color-fg);
   background: none;
   font: inherit;
-  font-size: 0.62em;
+  font-size: 0.7em;
   font-weight: 750;
   cursor: pointer;
 }
@@ -2797,19 +2792,6 @@ html[data-color-scheme="light"] .psy-head .molecule-figure {
   .psy-face--front .psy-dose__label,
   .psy-face--front .psy-dose__tick {
     font-size: 0.74em;
-  }
-
-  .psy-face--front .psy-tile--dose.psy-span-7 {
-    padding-inline: 0.62em;
-  }
-
-  .psy-face--front .psy-tile--dose.psy-span-7 :is(.psy-dose__label, .psy-dose__tick) {
-    font-size: 0.66em;
-  }
-
-  .psy-face--front .psy-tile--dose.psy-span-7 > .psy-tile__text--lead {
-    font-size: 0.8em;
-    line-height: 1.36;
   }
 
   .psy-face--front .psy-personal__value {
@@ -4084,12 +4066,6 @@ html[data-color-scheme="light"] .psy-card[data-unreviewed="true"] {
   border: 1px dashed rgb(0 0 0 / 0.35);
 }
 
-.psy-head--back-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 0.06em;
-  width: 100%;
-}
 
 .psy-avoid__chip[data-unreviewed="true"] {
   border: 1px dashed var(--unreviewed-badge-border);
@@ -4308,6 +4284,9 @@ html[data-card-paging] {
 .psy-holo-slot {
   position: relative;
   z-index: 0;
+  flex: none;
+  width: 5.6em;
+  height: 5.6em;
   min-width: 0;
   min-height: 0;
   overflow: visible;
@@ -4331,26 +4310,18 @@ html[data-card-paging] {
   .psy-holo-box {
     display: block;
     position: absolute;
-    top: -0.54em;
-    right: -0.22em;
-    width: 106%;
-    max-width: 10.6em;
+    inset: 0;
     aspect-ratio: 1 / 1;
     background: color-mix(in oklab, #000 30%, transparent);
     -webkit-mask: var(--mask) center / contain no-repeat;
     mask: var(--mask) center / contain no-repeat;
   }
 
-  .psy-card[data-unreviewed="true"] .psy-holo-box {
-    top: -0.34em;
-    width: 100%;
-    max-width: 10em;
-  }
 }
 
 @media screen {
   /* Forward non-inherited @property --sheen/--sheen-x/--sheen-y from .psy-face
-     down to both the unframed top-right 1:1 hologram and the sheet watermark. */
+     down to both the unframed 1:1 hologram and the sheet watermark. */
   .psy-face__sheet,
   .psy-bento,
   .psy-holo-slot,
@@ -4363,20 +4334,15 @@ html[data-card-paging] {
     --sheen-y: inherit;
   }
 
-  /* 1. Unframed strictly 1:1 square top-right hologram on CardFront:
-     positioned snugly near the top border of `.psy-face__sheet` so its lower
-     contour stays clear above (or barely kisses) the `"Spacing"` tile below.
+  /* 1. Unframed strictly 1:1 hologram stamp beside the key message on CardFront.
      Single flat masked layer (no child transforms or nested masks) so 3D card
      tilt never triggers offscreen render-pass flicker. */
   .psy-holo-box {
-    --box-rest: 0.82;
-    --box-boost: 0.18;
+    --box-rest: 1;
+    --box-boost: 0;
     display: block;
     position: absolute;
-    top: -0.58em;
-    right: -0.24em;
-    width: 106%;
-    max-width: 10.6em;
+    inset: 0;
     aspect-ratio: 1 / 1;
     pointer-events: none;
     mix-blend-mode: screen;
@@ -4413,12 +4379,6 @@ html[data-card-paging] {
       );
     background-blend-mode: screen, screen, normal;
     opacity: calc(var(--box-rest) + var(--sheen, 0) * var(--box-boost));
-  }
-
-  .psy-card[data-unreviewed="true"] .psy-holo-box {
-    top: -0.36em;
-    width: 100%;
-    max-width: 10em;
   }
 
   /* 2. Large gray-sheet overlay (.psy-face__sheet > .psy-holo): covers most of
@@ -4555,8 +4515,8 @@ html[data-card-paging] {
   }
 
   html[data-color-scheme="light"] .psy-holo-box {
-    --box-rest: 0.8;
-    --box-boost: 0.18;
+    --box-rest: 1;
+    --box-boost: 0;
     mix-blend-mode: multiply;
     background:
       conic-gradient(
@@ -5392,4 +5352,108 @@ html[data-card-paging] {
 .psy-reagent-caveat {
   color: var(--color-fg);
   font-weight: 500;
+}
+
+/* With a personal tile the row below the curve is "For you | How often";
+   preparing then takes the last row. */
+.psy-tile--prepare.psy-tile--last {
+  order: 1;
+}
+
+/* Compact tiles: the heading needs the width more than its icon does. */
+:is(.psy-tile--spacing, .psy-tile--dependence, .psy-tile--legal) .psy-tile__head h3 {
+  letter-spacing: 0.015em;
+}
+
+.psy-tile--spacing.psy-span-5 h3 svg,
+:is(.psy-tile--dependence, .psy-tile--legal) .psy-tile__head h3 svg {
+  display: none;
+}
+
+.psy-tile--spacing.psy-span-5 .psy-spacing__cells {
+  gap: 0.14em;
+}
+
+/* Phone: flip button and source line share one row. */
+@container psy-deck (max-width: 28rem) {
+  .psy-foot:has(> .psy-flip) {
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 0.6em;
+  }
+
+  .psy-foot:has(> .psy-flip--back) {
+    flex-direction: row;
+  }
+
+  .psy-foot > .psy-flip {
+    flex: none;
+    align-self: center;
+  }
+
+  .psy-foot:has(> .psy-flip) .psy-foot__bar {
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.1em;
+  }
+
+  .psy-foot:has(> .psy-flip) .psy-foot__meta {
+    max-width: 100%;
+  }
+
+  .psy-foot:has(> .psy-flip) .psy-foot__sources {
+    margin: 0 0 0 -0.52em;
+  }
+
+  .psy-foot:has(> .psy-flip--back) .psy-foot__bar {
+    align-items: flex-end;
+  }
+
+  .psy-foot:has(> .psy-flip--back) .psy-foot__sources {
+    margin: 0 -0.32em 0 0;
+  }
+}
+
+.psy-personal__cta {
+  color: var(--color-fg);
+  font-weight: 700;
+}
+
+.psy-popover .psy-margin-summary__compare {
+  margin-left: auto;
+}
+
+:is(.psy-tile--dependence, .psy-tile--legal) .psy-tile__head h3 {
+  white-space: nowrap;
+  letter-spacing: 0;
+}
+
+/* Long headings (de, fr, it) take the icon's room; reagent dots get their own row. */
+:is(.psy-tile--curve, .psy-tile--prepare).psy-span-7 .psy-tile__head h3 {
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+:is(.psy-tile--curve, .psy-tile--prepare).psy-span-7 .psy-tile__head h3 svg {
+  display: none;
+}
+
+.psy-tile--prepare.psy-span-7 .psy-tile__head {
+  flex-wrap: wrap;
+}
+
+.psy-tile--prepare.psy-span-7 .psy-reagent-dots {
+  order: 3;
+  flex: 1 0 100%;
+}
+
+/* The review notice belongs to the page, not to the card. */
+.psy-deck > .unreviewed-banner--card {
+  box-sizing: border-box;
+  max-width: 100%;
+  align-items: center;
+  padding: 0.5em 0.8em;
+  font-size: clamp(11.5px, 3.1cqi, 13px);
+  text-wrap: balance;
 }

@@ -41,15 +41,6 @@ const spanUnit = card.spacing.unit
   ? t(locale, ui, `card.units.${card.spacing.unit}`)
   : "";
 const effects = c.effects ?? [];
-const margin = card.margin;
-const marginText = margin
-  ? tFormat(
-      locale,
-      ui,
-      margin.atLeast ? "card.marginAtLeast" : "card.marginLabel",
-      { ratio: String(margin.ratio) }
-    )
-  : t(locale, ui, "card.marginUnknown");
 
 const phaseLabel = {
   onset: t(locale, ui, "card.phaseOnset"),
@@ -62,10 +53,10 @@ const phaseLabels = curve
   ? spreadLabels(
       curve.phases.map((phase) => ({
         pos: (phase.start + phase.end) / 2,
-        width: ((estimateTextEm(phaseLabel[phase.phase], 0.75) + 0.25) / 34) * 100,
+        width: ((estimateTextEm(phaseLabel[phase.phase], 0.98) + 0.25) / 20) * 100,
         priority: phase.phase === "peak" ? 3 : phase.phase === "after" ? 2 : 1,
       })),
-      (0.5 / 34) * 100
+      (0.6 / 20) * 100
     )
   : [];
 
@@ -90,6 +81,7 @@ const timingSummary = timingParts
 >
   <header class="print-header">
     <PrintMolecule substanceKey={substanceKey} />
+    {data.groupLabel && <span class="print-group-pill">{data.groupLabel}</span>}
     <h1
       class:list={[
         "print-title",
@@ -98,21 +90,19 @@ const timingSummary = timingParts
     >
       {data.displayName}
     </h1>
+    {data.aliases.length > 0 && (
+      <p class="print-aliases">{data.aliases.join(" · ")}</p>
+    )}
   </header>
 
   <div class="print-face-body">
     {unreviewed && (
       <p class="print-draft-strip">{t(locale, ui, "review.printStamp")}</p>
     )}
-    {(data.groupLabel || data.aliases.length > 0) && (
-      <p class="print-meta">
-        {data.groupLabel && (
-          <span class="print-group-pill">{data.groupLabel}</span>
-        )}
-        {data.aliases.length > 0 && (
-          <span class="print-aliases">{data.aliases.join(" · ")}</span>
-        )}
-      </p>
+    {c.key && (
+      <section class="print-block print-block--key" aria-label={t(locale, ui, "card.keyTitle")}>
+        <p class="print-key">{c.key}</p>
+      </section>
     )}
 
     <section class="print-block print-block--dose">
@@ -125,7 +115,7 @@ const timingSummary = timingParts
         </h2>
         {card.primary && (
           <span class="print-route">
-            {getRouteLabel(card.primary.route)}
+            {getRouteLabel(card.primary.route, (key) => t(locale, ui, key))}
             {primary && <span class="print-route__unit">{primary.unit}</span>}
           </span>
         )}
@@ -148,14 +138,62 @@ const timingSummary = timingParts
 
       {c.dose && <p class="print-copy">{c.dose}</p>}
 
-      <p class:list={["print-margin", { "is-danger": card.marginDanger }]}>
-        {marginText}
-        {!margin && c.marginNote && <span> · {c.marginNote}</span>}
-      </p>
+      {card.marginDanger && c.marginNote && <p class="print-margin">{c.marginNote}</p>}
     </section>
 
-    {(spacing || effects.length > 0) && (
-      <div class="print-row-2">
+    <div class:list={["print-row-2", { "is-single": !curve || effects.length === 0 }]}>
+        {curve && (
+          <section class="print-block print-block--curve">
+            <h2 class="print-section-title">
+              {t(locale, ui, "card.effectsOverTime")}
+            </h2>
+            <div class="print-curve">
+              <div class="print-curve__bars" aria-hidden="true">
+                {curve.bars.map((bar) => (
+                  <span
+                    class={`print-curve__bar is-${bar.phase}`}
+                    style={`--h: ${round(bar.height)}`}
+                  />
+                ))}
+              </div>
+              <div class="print-curve__labels" aria-hidden="true">
+                {phaseLabels.map(({ index, x }) => (
+                  <span
+                    class={`print-curve__phase is-${curve.phases[index]!.phase}`}
+                    style={`--x: ${round(x)}%`}
+                  >
+                    {phaseLabel[curve.phases[index]!.phase]}
+                  </span>
+                ))}
+              </div>
+              {timingSummary && <p class="print-curve__summary">{timingSummary}</p>}
+            </div>
+          </section>
+        )}
+        {effects.length > 0 && (
+          <section class="print-block print-block--effects">
+            <h2 class="print-section-title">
+              {t(locale, ui, "substanceCard.effects")}
+            </h2>
+            <ul class="print-effects">
+              {effects.map((effect) => (
+                <li>
+                  <Icon name={`ph:${effect.icon}`} aria-hidden="true" />
+                  <span>{effect.label}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+    </div>
+
+    <div class:list={["print-row-2", { "is-single": !c.prepare || !spacing }]}>
+        {c.prepare && (
+          <section class="print-block print-block--prepare">
+            <h2 class="print-section-title">{t(locale, ui, "card.prepare")}</h2>
+            <p class="print-copy">{c.prepare}</p>
+          </section>
+        )}
         {spacing && (
           <section class="print-block print-block--spacing">
             <h2 class="print-section-title">{t(locale, ui, "card.spacing")}</h2>
@@ -185,68 +223,8 @@ const timingSummary = timingParts
             )}
           </section>
         )}
+    </div>
 
-        {effects.length > 0 && (
-          <section class="print-block print-block--effects">
-            <h2 class="print-section-title">
-              {t(locale, ui, "substanceCard.effects")}
-            </h2>
-            <ul class="print-effects">
-              {effects.map((effect) => (
-                <li>
-                  <Icon name={`ph:${effect.icon}`} aria-hidden="true" />
-                  <span>{effect.label}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-      </div>
-    )}
-
-    {curve && (
-      <section class="print-block print-block--curve">
-        <h2 class="print-section-title">
-          {t(locale, ui, "card.effectsOverTime")}
-        </h2>
-        <div class="print-curve">
-          <div class="print-curve__bars" aria-hidden="true">
-            {curve.bars.map((bar) => (
-              <span
-                class={`print-curve__bar is-${bar.phase}`}
-                style={`--h: ${round(bar.height)}`}
-              />
-            ))}
-          </div>
-          <div class="print-curve__labels" aria-hidden="true">
-            {phaseLabels.map(({ index, x }) => (
-              <span
-                class={`print-curve__phase is-${curve.phases[index]!.phase}`}
-                style={`--x: ${round(x)}%`}
-              >
-                {phaseLabel[curve.phases[index]!.phase]}
-              </span>
-            ))}
-          </div>
-          {timingSummary && <p class="print-curve__summary">{timingSummary}</p>}
-        </div>
-      </section>
-    )}
-
-    {c.prepare && (
-      <section class="print-block print-block--prepare">
-        <h2 class="print-section-title">{t(locale, ui, "card.prepare")}</h2>
-        <p class="print-copy">{c.prepare}</p>
-      </section>
-    )}
-
-    <footer class="print-face-footer print-face-footer--front">
-      <span class="print-brand-name">
-        <img src="/favicon.png" alt="" width="14" height="14" aria-hidden="true" />
-        {t(locale, ui, "card.brand")}
-      </span>
-      <span class="print-brand-url">{data.shortUrl}</span>
-    </footer>
   </div>
 
   {

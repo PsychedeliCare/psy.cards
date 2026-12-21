@@ -5,7 +5,6 @@ import type { CardData } from "../../data/harm-reduction";
 import { localePath, type Locale } from "../../i18n/locales";
 import { getUiMessages } from "../../i18n/load-locale";
 import { t, tFormat } from "../../i18n/ui";
-import UnreviewedBanner from "../UnreviewedBanner.astro";
 import { isUnreviewed } from "../../../../../packages/shared/lib/extension-types";
 
 interface Props {
@@ -21,12 +20,12 @@ interface Props {
 const { data, locale, uid, slug, preview = false, displayName, hologramSlug } = Astro.props;
 const ui = getUiMessages(locale);
 const c = data.content;
-const unreviewed = isUnreviewed(data.review);
 const badgeShort = t(locale, ui, "review.badgeShort");
 const level = Math.min(5, Math.max(1, data.dependence.level));
 const levelLabel = t(locale, ui, `card.dependenceLevels.${level}`);
 const emergencyNumber = t(locale, ui, "card.emergencyNumber");
-// Two rows of chips at most; the full 24-substance list opens in a detail card.
+// Sorted by severity, then by how common each one is; the full list opens in
+// a detail card.
 const MAX_AVOID = 7;
 const shownAvoid = data.avoid.length > MAX_AVOID + 1 ? data.avoid.slice(0, MAX_AVOID) : data.avoid;
 const hiddenAvoid = data.avoid.length - shownAvoid.length;
@@ -52,39 +51,41 @@ const versionDate =
 
 <section class="psy-face psy-face--back" id={`${uid}-back`} aria-labelledby={`${uid}-back-title`}>
   <header class="psy-head psy-head--back">
-    <div class="psy-head--back-wrap">
-      <div>
-        <p class="psy-head__kicker">{displayName}</p>
-        <h2 class="psy-head__title psy-head__title--back" id={`${uid}-back-title`}>{t(locale, ui, "card.flipToSafety")}</h2>
-      </div>
-    </div>
+    <h2 class="psy-head__title psy-head__title--back" id={`${uid}-back-title`}>
+      {displayName} <span>{t(locale, ui, "card.flipToSafety")}</span>
+    </h2>
   </header>
 
   <div class="psy-face__sheet">
-    {unreviewed && (
-      <UnreviewedBanner
-        locale={locale}
-        variant="compact"
-        verificationStatus={data.review.verificationStatus}
-        lastUpdated={data.review.lastUpdated}
-      />
-    )}
-
     <div class="psy-bento psy-bento--back">
-    {c.risks && c.risks.length > 0 && (
-      <section class="psy-tile psy-tile--risks psy-span-12" aria-labelledby={`${uid}-risks`}>
-        <h3 id={`${uid}-risks`}>
-          <Icon name="ph:warning-fill" aria-hidden="true" />
-          {t(locale, ui, "card.risks")}
-        </h3>
-        <ul class="psy-risks">
-          {c.risks.map((risk) => (
-            <li>
-              <span class="psy-risks__icon"><Icon name={`ph:${risk.icon}`} aria-hidden="true" /></span>
-              <p><strong>{risk.title}.</strong> {risk.text}</p>
-            </li>
-          ))}
-        </ul>
+    {c.overdose && (
+      <section class="psy-tile psy-tile--emergency psy-span-12" aria-labelledby={`${uid}-emergency`} data-local-emergency>
+        <div class="psy-tile__head">
+          <h3 id={`${uid}-emergency`}>
+            <Icon name="ph:siren-fill" aria-hidden="true" />
+            {t(locale, ui, "card.emergency")}
+          </h3>
+          <a class="psy-call" href={`tel:${emergencyNumber}`} aria-label={tFormat(locale, ui, "card.call", { number: emergencyNumber })} data-local-call>
+            <Icon name="ph:phone-call-fill" aria-hidden="true" />
+            <span data-local-call-label>{emergencyNumber}</span>
+          </a>
+        </div>
+        <p class="psy-tile__text psy-emergency__signs">
+          <strong>{t(locale, ui, "card.signs")}:</strong> {c.overdose.signs.join(" · ")}
+        </p>
+        <ol class="psy-emergency__actions" aria-label={t(locale, ui, "card.actions")}>
+          {c.overdose.actions.map((action) => <li data-emergency-text>{action}</li>)}
+        </ol>
+        <p class="psy-emergency__local" data-local-emergency-extra hidden>
+          <a class="psy-emergency__poison" data-local-poison hidden>
+            <Icon name="ph:first-aid-kit-fill" aria-hidden="true" />
+            <span data-local-poison-label></span>
+          </a>
+          <button type="button" class="psy-emergency__calling" popovertarget={callingPopover} data-local-calling hidden>
+            <Icon name="ph:info-bold" aria-hidden="true" />
+            {t(locale, ui, "card.policeQuestion")}
+          </button>
+        </p>
       </section>
     )}
 
@@ -160,34 +161,20 @@ const versionDate =
       </div>
     </section>
 
-    {c.overdose && (
-      <section class="psy-tile psy-tile--emergency psy-span-12" aria-labelledby={`${uid}-emergency`} data-local-emergency>
-        <div class="psy-tile__head">
-          <h3 id={`${uid}-emergency`}>
-            <Icon name="ph:siren-fill" aria-hidden="true" />
-            {t(locale, ui, "card.emergency")}
-          </h3>
-          <a class="psy-call" href={`tel:${emergencyNumber}`} data-local-call>
-            <Icon name="ph:phone-call-fill" aria-hidden="true" />
-            <span data-local-call-label>{tFormat(locale, ui, "card.call", { number: emergencyNumber })}</span>
-          </a>
-        </div>
-        <p class="psy-tile__text psy-emergency__signs">
-          <strong>{t(locale, ui, "card.signs")}:</strong> {c.overdose.signs.join(" · ")}
-        </p>
-        <ol class="psy-emergency__actions" aria-label={t(locale, ui, "card.actions")}>
-          {c.overdose.actions.map((action) => <li data-emergency-text>{action}</li>)}
-        </ol>
-        <p class="psy-emergency__local" data-local-emergency-extra hidden>
-          <a class="psy-emergency__poison" data-local-poison hidden>
-            <Icon name="ph:first-aid-kit-fill" aria-hidden="true" />
-            <span data-local-poison-label></span>
-          </a>
-          <button type="button" class="psy-emergency__calling" popovertarget={callingPopover} data-local-calling hidden>
-            <Icon name="ph:info-bold" aria-hidden="true" />
-            {t(locale, ui, "card.policeQuestion")}
-          </button>
-        </p>
+    {c.risks && c.risks.length > 0 && (
+      <section class="psy-tile psy-tile--risks psy-span-12" aria-labelledby={`${uid}-risks`}>
+        <h3 id={`${uid}-risks`}>
+          <Icon name="ph:warning-fill" aria-hidden="true" />
+          {t(locale, ui, "card.risks")}
+        </h3>
+        <ul class="psy-risks">
+          {c.risks.map((risk) => (
+            <li>
+              <span class="psy-risks__icon"><Icon name={`ph:${risk.icon}`} aria-hidden="true" /></span>
+              <p><strong>{risk.title}.</strong> {risk.text}</p>
+            </li>
+          ))}
+        </ul>
       </section>
     )}
 

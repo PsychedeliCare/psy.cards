@@ -19,9 +19,9 @@ interface Props {
 const { chart, locale = "en" } = Astro.props;
 const ui = getUiMessages(locale);
 
-// 94 mm printable width ÷ 6.5 pt (~2.29 mm) ≈ 41 em; reserve margins.
+// ~85 mm of plot ÷ 34 = 2.5 mm per em, so the 7.2 pt labels are ~1.02 em.
 const WIDTH_EM = 34;
-const FONT_EM = 0.85;
+const FONT_EM = 1.04;
 const pct = (em: number) => (em / WIDTH_EM) * 100;
 const round = (n: number) => Math.round(n * 100) / 100;
 

@@ -2,6 +2,7 @@
 import { Icon } from "@twodft/astro-icon/components";
 import StatusIcon from "../Icon.astro";
 import { getPrintCardData } from "../../lib/print-card";
+import { getEmergencyUi, getSubstanceEmergency } from "../../lib/emergency-cards";
 import { qrCodeSvg } from "../../lib/qr-code";
 import type { Locale } from "../../i18n/locales";
 import { getUiMessages } from "../../i18n/load-locale";
@@ -33,6 +34,17 @@ const level = Math.min(5, Math.max(1, card.dependence.level));
 const levelLabel = t(locale, ui, `card.dependenceLevels.${level}`);
 const emergencyNumber = t(locale, ui, "card.emergencyNumber");
 
+// Print leaves out what the front of the card or an emergency card already says.
+const emergency = getSubstanceEmergency(substanceKey, locale);
+const actions = (c.overdose?.actions ?? []).filter(
+  (_, index) => !emergency.actions || emergency.actions.includes(index)
+);
+const risks = (c.risks ?? []).filter((_, index) => !emergency.skipRisks.includes(index));
+const levelPrefix = `${levelLabel}:`;
+const dependence = c.dependence?.startsWith(levelPrefix)
+  ? c.dependence.slice(levelPrefix.length).trim().replace(/^./, (first) => first.toUpperCase())
+  : c.dependence;
+
 const MAX_AVOID = 6;
 const shownAvoid =
   card.avoid.length > MAX_AVOID + 1
@@ -46,6 +58,7 @@ const shownCaution = card.caution.slice(
   card.caution.length > MAX_CAUTION + 1 ? MAX_CAUTION : undefined
 );
 const hiddenCaution = card.caution.length - shownCaution.length;
+
 ---
 
 <article
@@ -55,29 +68,41 @@ const hiddenCaution = card.caution.length - shownCaution.length;
   data-unreviewed={unreviewed ? "true" : undefined}
 >
   <header class="print-header print-header--back">
-    <p class="print-kicker">{data.displayName}</p>
     <h1 class="print-title print-title--back">
-      {t(locale, ui, "card.flipToSafety")}
+      {data.displayName} <span>{t(locale, ui, "card.flipToSafety")}</span>
     </h1>
   </header>
 
   <div class="print-face-body">
 
-    {c.risks && c.risks.length > 0 && (
-      <section class="print-block print-block--risks">
-        <h2 class="print-section-title">{t(locale, ui, "card.risks")}</h2>
-        <ul class="print-risks">
-          {c.risks.map((risk) => (
-            <li>
-              <span class="print-risks__icon" aria-hidden="true">
-                <Icon name={`ph:${risk.icon}`} />
-              </span>
-              <p>
-                <strong>{risk.title}.</strong> {risk.text}
-              </p>
-            </li>
+    {c.overdose && (
+      <section class="print-block print-block--emergency">
+        <div class="print-block__head">
+          <h2 class="print-section-title print-section-title--emergency">
+            {t(locale, ui, "card.emergency")}
+          </h2>
+          <span class="print-call-badge">
+            <Icon name="ph:phone-call-fill" aria-hidden="true" />
+            {emergencyNumber}
+          </span>
+        </div>
+        <p class="print-emergency__signs">
+          <strong>{t(locale, ui, "card.signs")}:</strong>{" "}
+          {c.overdose.signs.join(" · ")}
+        </p>
+        <ol class:list={["print-emergency__actions", { "is-single": actions.length === 1 }]}>
+          {actions.map((action) => (
+            <li>{action}</li>
           ))}
-        </ul>
+        </ol>
+        {emergency.cards.length > 0 && (
+          <p class="print-emergency__cards">
+            <span>{getEmergencyUi(locale).see}</span>
+            {emergency.cards.map((item) => (
+              <span class="print-em-ref"><b>{item.number}</b>{item.title}</span>
+            ))}
+          </p>
+        )}
       </section>
     )}
 
@@ -114,26 +139,21 @@ const hiddenCaution = card.caution.length - shownCaution.length;
       )}
     </section>
 
-    {c.overdose && (
-      <section class="print-block print-block--emergency">
-        <div class="print-block__head">
-          <h2 class="print-section-title print-section-title--emergency">
-            {t(locale, ui, "card.emergency")}
-          </h2>
-          <span class="print-call-badge">
-            <Icon name="ph:phone-call-fill" aria-hidden="true" />
-            {tFormat(locale, ui, "card.call", { number: emergencyNumber })}
-          </span>
-        </div>
-        <p class="print-emergency__signs">
-          <strong>{t(locale, ui, "card.signs")}:</strong>{" "}
-          {c.overdose.signs.join(" · ")}
-        </p>
-        <ol class="print-emergency__actions">
-          {c.overdose.actions.map((action) => (
-            <li>{action}</li>
+    {risks.length > 0 && (
+      <section class="print-block print-block--risks">
+        <h2 class="print-section-title">{t(locale, ui, "card.risks")}</h2>
+        <ul class="print-risks">
+          {risks.map((risk) => (
+            <li>
+              <span class="print-risks__icon" aria-hidden="true">
+                <Icon name={`ph:${risk.icon}`} />
+              </span>
+              <p>
+                <strong>{risk.title}.</strong> {risk.text}
+              </p>
+            </li>
           ))}
-        </ol>
+        </ul>
       </section>
     )}
 
@@ -149,18 +169,15 @@ const hiddenCaution = card.caution.length - shownCaution.length;
         </div>
         <span class="print-meter__label">{levelLabel}</span>
       </div>
-      {c.dependence && <p class="print-copy print-copy--mute">{c.dependence}</p>}
+      {dependence && <p class="print-copy print-copy--mute">{dependence}</p>}
     </section>
 
     <footer class="print-face-footer print-face-footer--back">
       <div class="print-footer-meta">
-        {unreviewed && (
-          <p class="print-draft-strip print-draft-strip--footer">
-            {t(locale, ui, "review.printStamp")}
-          </p>
-        )}
-        <p class="print-disclaimer">{t(locale, ui, "print.disclaimer")}</p>
-        <p class="print-brand-url">{data.shortUrl}</p>
+        <p class="print-brand-url">
+          <img src="/favicon.png" alt="" width="14" height="14" aria-hidden="true" />
+          {data.shortUrl}
+        </p>
       </div>
       <div class="print-qr" set:html={qrSvg} aria-hidden="true" />
     </footer>

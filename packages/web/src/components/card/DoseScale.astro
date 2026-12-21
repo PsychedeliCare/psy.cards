@@ -23,7 +23,7 @@ interface Props {
 
 const { chart, locale = "en", widthEm = 22.4, markerMgPerKg } = Astro.props;
 const ui = getUiMessages(locale);
-const FONT_EM = 0.68;
+const FONT_EM = 0.74;
 const pct = (em: number) => (em / widthEm) * 100;
 
 function levelLabel(level: string): string {

@@ -176,6 +176,21 @@
     "sources": "Fonti",
     "about": "Informazioni su {label}"
   },
+  "doseRoutes": {
+    "oral": "Ingerito",
+    "insufflated": "Sniffato",
+    "smoked": "Fumato",
+    "vapourized": "Svapato",
+    "inhaled": "Inalato",
+    "sublingual": "Sotto la lingua",
+    "buccal": "Nella guancia",
+    "rectal": "Rettale",
+    "intravenous": "In vena",
+    "intramuscular": "Nel muscolo",
+    "transdermal": "Sulla pelle",
+    "intranasal": "Sniffato",
+    "iv": "In vena"
+  },
   "doseChart": {
     "title": "Dosaggi",
     "chart": "Grafico",
@@ -348,7 +363,8 @@
     "marginChartTitle": "Dose letale ÷ dose abituale",
     "marginChartNote": "Gable (2004). Barra più lunga = margine più ampio. Tratteggio = estrapolato da dati animali.",
     "prepare": "Testa e prepara",
-    "spacing": "Intervallo",
+    "keyTitle": "Da sapere subito",
+    "spacing": "Frequenza",
     "spacingSpan": "{count} {unit}",
     "units": {
       "week": "settimane",
@@ -377,7 +393,7 @@
     "sources": "Fonti della carta",
     "info": "Su questa valutazione",
     "brand": "psy.cards",
-    "effectsOverTime": "Andamento degli effetti",
+    "effectsOverTime": "Effetti nel tempo",
     "phaseOnset": "salita",
     "phasePeak": "picco",
     "phaseComedown": "discesa",
@@ -530,6 +546,7 @@
   },
   "review": {
     "badgeShort": "Non revisionato",
+    "bannerShort": "Non ancora sottoposto a peer review: verifica dosi e rischi.",
     "bannerTitle": "Non ancora sottoposto a peer review",
     "bannerBody": "Questa scheda estende TripSit con altre fonti e non è ancora stata sottoposta a peer review. Verifica dosi e rischi in modo indipendente.",
     "comboBannerBody": "Questa interazione estende TripSit e non è ancora stata sottoposta a peer review. Informati con cura prima di combinare.",

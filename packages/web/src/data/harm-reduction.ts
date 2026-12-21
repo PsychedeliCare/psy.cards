@@ -4,6 +4,7 @@
  * content (localized, falling back to English per field) and the sourced
  * ratings (acute toxicity margin, dependence, spacing).
  */
+import comboPriority from "../../../../packages/shared/data/combo-priority.json";
 import hrData from "../../../../packages/shared/data/harm-reduction.json";
 import {
   TRIPSIT_REVIEW_META,
@@ -41,6 +42,8 @@ export type RiskItem = { icon: string; title: string; text: string };
 export type EffectItem = { icon: string; label: string };
 
 export type SubstanceContent = {
+  /** The one thing to know before anything else: shown first on the card. */
+  key?: string;
   dose?: string;
   prepare?: string;
   marginNote?: string;
@@ -150,6 +153,12 @@ for (const ext of getExtensionSubstances()) {
 
 const AVOID_STATUSES: StatusKey[] = ["dangerous", "serotoninsyndrome", "unsafe"];
 
+/** Within a severity, the substances people most often have around come first. */
+function comboRank(key: string): number {
+  const index = comboPriority.indexOf(key);
+  return index === -1 ? comboPriority.length : index;
+}
+
 function contentFor(locale: Locale): Record<string, SubstanceContent> {
   // Vite shortens glob keys to relative paths; match on the stable suffix.
   const coreSuffix = `/i18n/content/${locale}/harm-reduction.json`;
@@ -231,7 +240,11 @@ export function getCardData(key: string, locale: Locale): CardData {
         review: comboReview,
       }];
     })
-    .sort((a, b) => AVOID_STATUSES.indexOf(a.statusKey) - AVOID_STATUSES.indexOf(b.statusKey));
+    .sort(
+      (a, b) =>
+        AVOID_STATUSES.indexOf(a.statusKey) - AVOID_STATUSES.indexOf(b.statusKey) ||
+        comboRank(a.key) - comboRank(b.key)
+    );
   const avoid = combos.filter((combo) => combo.statusKey !== "caution");
   const caution = combos.filter((combo) => combo.statusKey === "caution");
 

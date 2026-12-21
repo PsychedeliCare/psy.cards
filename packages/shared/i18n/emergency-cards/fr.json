@@ -1,0 +1,284 @@
+{
+  "ui": {
+    "deckTitle": "Cartes d'urgence",
+    "deckIntro": "Cinq cartes recto verso avec les premiers secours auxquels renvoie chaque carte de substance. À imprimer avec chaque jeu.",
+    "see": "Cartes d'urgence",
+    "signs": "Signes",
+    "dont": "À ne pas faire",
+    "localNumbers": "Tes numéros locaux",
+    "emergency": "Urgences",
+    "poison": "Centre antipoison"
+  },
+  "faces": {
+    "unconscious": {
+      "title": "Ne se réveille pas",
+      "signs": "Aucune réaction quand tu cries et secoues ses épaules. Ronflements ou gargouillis : un signal d'alerte, pas du sommeil.",
+      "steps": [
+        [
+          "Appelle le {number}.",
+          "Mets le haut-parleur : on te guidera."
+        ],
+        [
+          "Vérifie la respiration.",
+          "Bascule la tête en arrière, soulève le menton. Regarde, écoute et sens pendant 10 secondes au maximum."
+        ],
+        [
+          "Respire normalement ?",
+          "Position latérale de sécurité : carte {recovery}, au verso."
+        ],
+        [
+          "Ne respire pas, suffoque, ou tu as un doute ?",
+          "Massage cardiaque : carte {cpr}."
+        ],
+        [
+          "Pupilles minuscules ou souffle très lent ?",
+          "Pense aux opioïdes : carte {opioid}."
+        ],
+        [
+          "Reste et surveille.",
+          "La respiration peut s'arrêter plus tard."
+        ]
+      ],
+      "dont": [
+        "laisser la personne « cuver »",
+        "donner à manger, à boire, du café ou d'autres produits",
+        "faire vomir ou mettre sous une douche froide"
+      ]
+    },
+    "recovery": {
+      "title": "Position latérale (PLS)",
+      "note": "Après une blessure grave, comme une mauvaise chute, ne déplace pas la personne : demande au {number} quoi faire."
+    },
+    "cpr": {
+      "title": "Ne respire pas",
+      "signs": "Aucune réaction, et pas de respiration ou seulement des hoquets. Dans le doute, commence : ne rien faire est pire.",
+      "steps": [
+        [
+          "Appelle le {number} sur haut-parleur.",
+          "Envoie quelqu'un chercher un défibrillateur (DAE)."
+        ],
+        [
+          "Mains au centre de la poitrine.",
+          "Le talon d'une main, l'autre par-dessus, bras tendus."
+        ],
+        [
+          "Appuie fort et vite.",
+          "5–6 cm de profondeur, environ deux fois par seconde. Laisse la poitrine remonter à chaque fois."
+        ],
+        [
+          "Tu sais faire les insufflations ?",
+          "30 compressions, 2 insufflations, et recommence. Sinon, masse sans pause."
+        ],
+        [
+          "Un DAE est là ?",
+          "Allume-le et suis ses instructions. Aucune formation nécessaire."
+        ],
+        [
+          "N'arrête pas",
+          "avant le relais des secours ou une respiration normale. Relayez-vous toutes les 2 minutes si possible."
+        ]
+      ]
+    },
+    "opioid": {
+      "title": "Surdose d'opioïdes",
+      "signs": "Respiration lente, irrégulière ou absente · Réveil impossible · Pupilles minuscules · Lèvres bleues ou grises. Faux comprimés et poudres peuvent cacher des opioïdes.",
+      "steps": [
+        [
+          "Appelle le {number}.",
+          "Dis que la personne ne respire pas ou ne se réveille pas."
+        ],
+        [
+          "Donne la naloxone.",
+          "Spray nasal : une dose complète dans une narine."
+        ],
+        [
+          "Ne respire pas normalement ?",
+          "Massage cardiaque : carte {cpr}."
+        ],
+        [
+          "Pas mieux après 2–3 minutes ?",
+          "Deuxième dose, autre narine."
+        ],
+        [
+          "Respire normalement ?",
+          "Position latérale de sécurité : carte {recovery}."
+        ],
+        [
+          "Reste avec la personne.",
+          "La naloxone s'estompe après 30–90 minutes et la respiration peut s'arrêter à nouveau."
+        ]
+      ],
+      "dont": [
+        "laisser reprendre un produit, même en cas de manque",
+        "attendre l'effet de la naloxone avant d'appeler"
+      ]
+    },
+    "heat": {
+      "title": "Surchauffe",
+      "signs": "Peau très chaude · Confusion ou agitation · Muscles raides ou secousses · Effondrement. Aussi le syndrome sérotoninergique.",
+      "steps": [
+        [
+          "Appelle le {number}.",
+          "Dis ce qui a été pris et que la personne est en surchauffe."
+        ],
+        [
+          "Éloigne-la de la chaleur.",
+          "À l'ombre ou dans une pièce fraîche. Retire les vêtements en trop."
+        ],
+        [
+          "Refroidis tout de suite, avec ce que tu as.",
+          "Mouille la peau et les vêtements à l'eau froide et évente. Poches froides enveloppées sur le cou et les aisselles."
+        ],
+        [
+          "Continue à refroidir",
+          "jusqu'aux secours ou jusqu'à ce qu'elle ait les idées claires."
+        ],
+        [
+          "Bien réveillée ?",
+          "De petites gorgées d'eau, pas plus."
+        ],
+        [
+          "Réveil impossible ou convulsions ?",
+          "Cartes {unconscious} et {seizure}."
+        ]
+      ],
+      "dont": [
+        "laisser continuer à danser ou à marcher",
+        "donner du paracétamol ou de l'aspirine : sans effet sur cette chaleur"
+      ]
+    },
+    "seizure": {
+      "title": "Convulsions",
+      "signs": "Raideur soudaine, secousses, aucune réaction.",
+      "steps": [
+        [
+          "Appelle le {number}.",
+          "Des convulsions après une prise de produit sont toujours une urgence."
+        ],
+        [
+          "Note l'heure de début.",
+          "Les secours la demanderont."
+        ],
+        [
+          "Protège la tête.",
+          "Quelque chose de mou dessous. Écarte les objets durs, desserre ce qui serre le cou."
+        ],
+        [
+          "Quand ça s'arrête, vérifie la respiration.",
+          "Normale : PLS, carte {recovery}. Pas normale : carte {cpr}."
+        ],
+        [
+          "Reste jusqu'au retour complet à la normale.",
+          "Parle calmement. Ni nourriture ni boisson avant."
+        ]
+      ],
+      "dont": [
+        "maintenir la personne de force",
+        "mettre quoi que ce soit dans sa bouche"
+      ]
+    },
+    "chest": {
+      "title": "Douleur à la poitrine",
+      "signs": "Douleur ou pression dans la poitrine, le bras, la mâchoire ou le dos · Souffle court · Sueurs froides. Avec la cocaïne ou d'autres stimulants, l'infarctus est possible à tout âge.",
+      "steps": [
+        [
+          "Appelle le {number}.",
+          "Dis ce qui a été pris, Viagra et poppers compris : certains médicaments du cœur sont dangereux avec."
+        ],
+        [
+          "Fais asseoir la personne.",
+          "Au sol, dos contre un mur. Pas de marche."
+        ],
+        [
+          "Demande au {number} pour l'aspirine.",
+          "300 mg à croquer, sauf allergie."
+        ],
+        [
+          "Garde-la au calme et au chaud.",
+          "Reste jusqu'à l'arrivée des secours."
+        ],
+        [
+          "Elle s'effondre ?",
+          "Carte {unconscious}."
+        ]
+      ],
+      "dont": [
+        "reprendre un produit ou boire de l'alcool",
+        "attendre de voir si ça passe"
+      ],
+      "note": "Visage affaissé, un bras faible ou élocution difficile ? C'est peut-être un AVC : appelle tout de suite le {number} et note l'heure."
+    },
+    "panic": {
+      "title": "Panique ou bad trip",
+      "signs": "Terreur, confusion, pensées qui s'emballent, mais personne éveillée qui respire normalement.",
+      "steps": [
+        [
+          "Allez dans un endroit calme.",
+          "Peu de bruit et de lumière, pas trop chaud, loin des fenêtres, des routes et de l'eau."
+        ],
+        [
+          "Une seule personne parle.",
+          "Des mots lents et simples : « Tu as pris quelque chose. Ça va passer. Je reste avec toi. »"
+        ],
+        [
+          "Respirez ensemble.",
+          "Lentement, en soufflant plus longtemps."
+        ],
+        [
+          "Accompagne, ne contredis pas.",
+          "Propose de l'eau, une couverture, une autre musique. Demande avant de toucher."
+        ],
+        [
+          "Reste jusqu'à la fin.",
+          "Ne laisse jamais la personne seule."
+        ]
+      ],
+      "dont": [
+        "maintenir de force, sauf danger",
+        "donner de l'alcool ou d'autres produits pour calmer"
+      ],
+      "note": "Appelle le {number} en cas de douleur à la poitrine, de convulsions, de peau très chaude, ou si tu ne peux pas assurer sa sécurité."
+    },
+    "call": {
+      "title": "Appeler le {number}",
+      "steps": [
+        [
+          "Où tu es.",
+          "Adresse, étage, entrée. Envoie quelqu'un accueillir l'ambulance."
+        ],
+        [
+          "Ce qui se passe.",
+          "Personne éveillée ? Respiration ? Convulsions ? Très chaude ?"
+        ],
+        [
+          "Ce qui a été pris, et combien.",
+          "En cas de doute, la quantité maximale possible."
+        ],
+        [
+          "Quand et comment.",
+          "Avalé, sniffé, fumé, injecté."
+        ],
+        [
+          "Quoi d'autre.",
+          "Alcool, médicaments, autres produits."
+        ],
+        [
+          "Qui.",
+          "Âge et problèmes de santé connus."
+        ]
+      ],
+      "note": "Ne raccroche que quand on te le dit. Les secours sont là pour soigner, pas pour juger : des réponses honnêtes aident. Garde les restes ou l'emballage."
+    },
+    "about": {
+      "title": "Utiliser ces cartes",
+      "text": [
+        "Lis-les avant d'en avoir besoin. Chaque carte de substance indique les numéros des cartes d'urgence correspondantes.",
+        "Le {number} fonctionne dans toute l'UE et en Suisse. Ailleurs, note tes numéros ici :"
+      ],
+      "small": [
+        "Information de réduction des risques, pas un avis médical. Vérifie doses et risques avant usage. Ces cartes ne remplacent pas une formation aux premiers secours.",
+        "Premiers secours d'après les recommandations 2025 de l'European Resuscitation Council et du Resuscitation Council UK, et les conseils du NHS. Données sur les substances : TripSit."
+      ]
+    }
+  }
+}

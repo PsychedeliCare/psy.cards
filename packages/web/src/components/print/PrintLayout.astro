@@ -31,8 +31,11 @@ const {
     <slot />
     <script>
       import { initSmilesDrawer } from "../../scripts/smiles-drawer.ts";
+      import { fitPrintFaces } from "../../scripts/fit-print.ts";
       initSmilesDrawer();
-      document.documentElement.dataset.printReady = "true";
+      void fitPrintFaces().then(() => {
+        document.documentElement.dataset.printReady = "true";
+      });
     </script>
   </body>
 </html>

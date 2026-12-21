@@ -1,10 +1,11 @@
 {
   "lsd": {
+    "key": "Un buvard amer ou anesthésiant n'est pas du LSD : recrachez-le. Un NBOMe peut tuer.",
     "dose": "Les buvards correspondent rarement à l'étiquette : commencez par un demi et attendez 2 h avant d'en reprendre.",
-    "prepare": "Le réactif d'Ehrlich vire au violet pour le LSD. Un buvard amer ou qui engourdit est sans doute un NBOMe : recrachez-le.",
+    "prepare": "Testez : le réactif d'Ehrlich vire au violet avec le LSD. Prévoyez un·e sitter sobre et un endroit calme.",
     "spacing": {
       "value": "2 semaines",
-      "label": "Tolérance",
+      "label": "entre deux trips",
       "text": "La tolérance s'installe dès le lendemain, dure ~2 semaines et vaut aussi pour champignons et mescaline."
     },
     "dependence": "Pas compulsif : la tolérance rend la reprise inutile.",
@@ -50,11 +51,12 @@
     ]
   },
   "mushrooms": {
-    "dose": "La puissance varie selon l'espèce et le lot. Pesez-les ; commencez vers 1 g avec un nouveau lot.",
+    "key": "Ne mangez jamais un champignon sauvage sans certitude absolue : ses sosies peuvent détruire le foie.",
+    "dose": "Doses pour champignons séchés. La puissance varie selon l'espèce et le lot : pesez et commencez vers 1 g.",
     "prepare": "Les effets peuvent mettre 2 h : ne reprenez pas trop tôt. Une tisane de gingembre aide contre la nausée.",
     "spacing": {
       "value": "2 semaines",
-      "label": "Tolérance",
+      "label": "entre deux trips",
       "text": "La tolérance dure ~2 semaines et vaut aussi pour le LSD et la mescaline."
     },
     "dependence": "Pas compulsif : la tolérance rend la reprise inutile.",
@@ -76,7 +78,7 @@
       "signs": [
         "Panique ou confusion extrême",
         "Danger pour soi ou les autres",
-        "Fortes douleurs au ventre des heures après (mauvais champignon)"
+        "Vomissements ou mal de ventre 6 h après ou plus (mauvais champignon)"
       ],
       "actions": [
         "Allez dans un endroit calme, tamisé",
@@ -100,11 +102,12 @@
     ]
   },
   "dmt": {
+    "key": "L'ayahuasca contient un IMAO : avec antidépresseurs, MDMA ou stimulants, le mélange peut être mortel.",
     "dose": "Utilisez une balance au milligramme : 10–15 mg vaporisés, c'est léger ; le « breakthrough » commence vers 25 mg.",
     "prepare": "Asseyez-vous ou allongez-vous avant d'inhaler et confiez la pipe à un·e sitter : on peut perdre son corps en quelques secondes.",
     "spacing": {
-      "value": "Intégrer",
-      "label": "Peu de tolérance",
+      "value": "Des pauses",
+      "label": "le temps d'intégrer",
       "text": "La tolérance s'installe à peine, mais prenez le temps d'intégrer chaque expérience."
     },
     "dependence": "Pas compulsif. La tolérance s'installe à peine.",
@@ -150,11 +153,12 @@
     ]
   },
   "mescaline": {
+    "key": "Montée lente : attendez au moins 3 heures avant même de penser à en reprendre.",
     "dose": "Doses pour la mescaline HCl. La puissance des cactus varie beaucoup : commencez par une petite portion.",
-    "prepare": "Attendez-vous à de fortes nausées et à une montée lente (1–3 h). Ne reprenez pas avant 3 h.",
+    "prepare": "Attendez-vous à de fortes nausées et à une montée lente (1–3 h). Un lieu sûr et le lendemain libre.",
     "spacing": {
       "value": "2 semaines",
-      "label": "Tolérance",
+      "label": "entre deux trips",
       "text": "La tolérance dure ~2 semaines et vaut aussi pour le LSD et les champignons."
     },
     "dependence": "Pas compulsif : la tolérance rend la reprise inutile.",
@@ -200,12 +204,13 @@
     ]
   },
   "dox": {
+    "key": "Souvent vendu comme LSD, mais met jusqu'à 3 h à agir. N'en reprenez jamais parce que « ça ne monte pas ».",
     "dose": "La puissance varie de 1 à 5 dans la famille (DOB, DOC, DOI, DOM).",
     "prepare": "Souvent vendu sur buvard comme du LSD. Réactif d'Ehrlich : violet = LSD, aucun changement = peut-être un DOx.",
     "marginNote": "Pas de données humaines. Les surdoses suivent surtout une confusion avec le LSD ou une reprise trop tôt.",
     "spacing": {
       "value": "2 semaines",
-      "label": "Tolérance",
+      "label": "entre deux trips",
       "text": "Tolérance croisée avec les autres psychédéliques. Le trip peut durer une journée entière."
     },
     "dependence": "Pas compulsif.",
@@ -251,12 +256,13 @@
     ]
   },
   "nbomes": {
+    "key": "Peut tuer à des doses proches des doses courantes. Le plus sûr est de ne pas en prendre.",
     "dose": "Actif sous 1 mg : impossible à doser à l'œil. Ne sniffez ni n'avalez jamais de poudre ou de liquide.",
     "prepare": "Goût amer ou engourdissant = probablement un NBOMe. Si vous attendiez du LSD, recrachez-le.",
     "marginNote": "Aucune marge fiable : des décès ont été rapportés à des doses proches des doses habituelles.",
     "spacing": {
       "value": "2 semaines",
-      "label": "Tolérance",
+      "label": "entre deux trips",
       "text": "Tolérance croisée avec les autres psychédéliques. Mieux vaut s'en passer."
     },
     "dependence": "Pas compulsif.",
@@ -302,12 +308,13 @@
     ]
   },
   "2c-x": {
+    "key": "Quelques milligrammes changent tout : pesez chaque dose sur une balance au milligramme.",
     "dose": "Les autres 2C ont des puissances très différentes : ne transposez jamais une dose de l'un à l'autre.",
-    "prepare": "Pesez avec une balance au milligramme. Testez les poudres inconnues : du « 2C-B » est parfois un autre 2C ou un NBOMe.",
+    "prepare": "Testez les poudres inconnues : certains « 2C-B » sont un autre 2C ou un NBOMe.",
     "marginNote": "Pas de données de marge. Courbe dose-effet raide : quelques mg changent beaucoup.",
     "spacing": {
       "value": "2 semaines",
-      "label": "Tolérance",
+      "label": "entre deux trips",
       "text": "Tolérance croisée avec les autres psychédéliques."
     },
     "dependence": "Pas compulsif.",
@@ -353,12 +360,13 @@
     ]
   },
   "2c-t-x": {
+    "key": "Ne le sniffez jamais et ne le mélangez jamais à un IMAO : les deux ont déjà tué.",
     "dose": "Montée lente (1–2 h) : ne reprenez pas. Ne sniffez jamais.",
     "prepare": "Pesez au milligramme et diluez dans l'eau pour fractionner les doses avec précision.",
     "marginNote": "Pas de données de marge. Décès rapportés avec 2C-T-7 et 2C-T-21, parfois sniffés ou avec des IMAO.",
     "spacing": {
       "value": "2 semaines",
-      "label": "Tolérance",
+      "label": "entre deux trips",
       "text": "Tolérance croisée avec les autres psychédéliques."
     },
     "dependence": "Pas compulsif.",
@@ -404,12 +412,13 @@
     ]
   },
   "5-meo-xxt": {
+    "key": "Ne combinez jamais avec l'ayahuasca ou un autre IMAO : cela peut être mortel.",
     "dose": "Plusieurs fois plus fort que la DMT : commencez à 2–3 mg pesés au milligramme.",
     "prepare": "Allongez-vous avec un·e sitter sobre. Perte de contrôle du corps et vomissements sont fréquents.",
     "marginNote": "Pas de données de marge. Réactions mortelles rapportées avec des IMAO (ex. ayahuasca).",
     "spacing": {
-      "value": "Intégrer",
-      "label": "Peu de tolérance",
+      "value": "Des pauses",
+      "label": "le temps d'intégrer",
       "text": "Bouleversant même à faible dose : prenez le temps d'intégrer avant de recommencer."
     },
     "dependence": "Pas compulsif.",
@@ -429,13 +438,13 @@
     ],
     "overdose": {
       "signs": [
-        "Ne répond plus après 30 minutes",
+        "Respiration faible, lèvres bleues ; ou aucune réaction après 30 minutes",
         "Vomit allongé·e sur le dos",
         "Convulsions"
       ],
       "actions": [
         "PLS pour garder les voies respiratoires libres",
-        "Appelez le 112 si convulsions ou aucune réponse après 30 min",
+        "Appelez le 112 aussitôt si respiration faible ou convulsions, ou sans réaction après 30 minutes",
         "Signalez tout IMAO aux secours"
       ]
     },
@@ -455,12 +464,13 @@
     ]
   },
   "cannabis": {
-    "dose": "Space cakes : commencez par 5 mg de THC maximum et attendez 2 h. L'effet dure 4–10 h.",
+    "key": "Les comestibles agissent tard et fort : 5 mg de THC maximum, puis attendez 2 heures.",
+    "dose": "Fumé ou vaporisé : une ou deux bouffées, puis attendez 10 minutes. Les comestibles durent 4 à 10 h.",
     "prepare": "Évitez le tabac ; vaporiser la fleur ménage les poumons. Ne conduisez pas pendant au moins 6 h.",
     "marginNote": "Aucune surdose mortelle connue. Un malaise (« greening out ») est désagréable mais passe.",
     "spacing": {
       "value": "Pas tous les jours",
-      "label": "Pause de tolérance",
+      "label": "les pauses réduisent la tolérance",
       "text": "L'usage quotidien crée la dépendance. 2–4 semaines de pause remettent la tolérance à zéro."
     },
     "dependence": "Environ 1 personne sur 10 devient dépendante, davantage avec un usage quotidien.",
@@ -506,11 +516,12 @@
     ]
   },
   "ketamine": {
+    "key": "Jamais avec de l'alcool, du GHB ou des opioïdes. Jamais seul·e, jamais près de l'eau.",
     "dose": "Commencez par une petite trace (10–20 mg) et attendez 15 min : au-delà, le K-hole arrive vite.",
     "prepare": "Écrasez finement, utilisez votre propre paille et rincez-vous le nez à l'eau après.",
     "spacing": {
       "value": "Rarement",
-      "label": "Protégez votre vessie",
+      "label": "des semaines entre deux",
       "text": "Un usage hebdomadaire ou plus abîme la vessie et crée la dépendance. Laissez des semaines entre les prises."
     },
     "dependence": "Tolérance et usage compulsif s'installent vite en cas d'usage fréquent.",
@@ -556,12 +567,13 @@
     ]
   },
   "mxe": {
-    "dose": "Environ 3× plus forte que la kétamine. Attendez une heure avant de reprendre.",
+    "key": "Environ 3× plus forte que la kétamine et plus lente : ne la dosez jamais comme de la kétamine.",
+    "dose": "Commencez bas et attendez une heure avant d'en reprendre.",
     "prepare": "Pesez au milligramme. Dure 3–6 h, avec des effets résiduels jusqu'au lendemain.",
     "marginNote": "Pas de données de marge ; bien plus forte que la kétamine.",
     "spacing": {
       "value": "Rarement",
-      "label": "Protégez votre vessie",
+      "label": "des semaines entre deux",
       "text": "Comme la kétamine, un usage fréquent expose aux lésions de la vessie et à la dépendance."
     },
     "dependence": "Comme la kétamine : usage compulsif si les prises sont fréquentes.",
@@ -607,11 +619,12 @@
     ]
   },
   "dxm": {
-    "dose": "Les doses dépendent du poids (mg/kg). Indiquez votre poids pour les voir en mg.",
-    "prepare": "N'utilisez que des produits dont le DXM est le SEUL principe actif : paracétamol, antihistaminiques ou guaïfénésine peuvent tuer à ces doses.",
+    "key": "Uniquement si le DXM est le SEUL principe actif : le paracétamol ajouté peut tuer à ces doses.",
+    "dose": "Les doses dépendent du poids (mg/kg) : pour 70 kg, la plage courante est de 175–525 mg.",
+    "prepare": "Vérifiez l'étiquette : ni paracétamol, ni antihistaminique, ni guaïfénésine. Jamais avec des antidépresseurs.",
     "spacing": {
       "value": "2 semaines",
-      "label": "Espacement",
+      "label": "entre deux trips",
       "text": "Laissez 1–2 semaines entre les trips pour que tolérance et sérotonine récupèrent."
     },
     "dependence": "Tolérance et usage compulsif rapportés en cas d'usage régulier.",
@@ -657,11 +670,12 @@
     ]
   },
   "nitrous": {
-    "dose": "Un ballon à la fois, respirez de l'air normal entre deux. Jamais directement du cracker ou de la bouteille, ni avec un sac sur la tête.",
-    "prepare": "Remplissez d'abord un ballon : le gaz sortant de la cartouche est glacé et brûle lèvres et gorge. Asseyez-vous.",
+    "key": "Toujours au ballon, toujours assis·e. Jamais avec un masque ou un sac, jamais à même la bouteille.",
+    "dose": "Un ballon à la fois, avec de l'air normal entre deux.",
+    "prepare": "Le gaz à la sortie de la cartouche est glacial et brûle lèvres et gorge : remplissez d'abord un ballon.",
     "spacing": {
-      "value": "Pauses",
-      "label": "Protégez vos nerfs",
+      "value": "Rarement",
+      "label": "pour protéger vos nerfs",
       "text": "Un usage intensif ou fréquent épuise la vitamine B12 : engourdissements et lésions nerveuses."
     },
     "dependence": "Surtout psychologique ; l'usage répété intensif est fréquent.",
@@ -707,11 +721,12 @@
     ]
   },
   "amphetamines": {
+    "key": "Douleur à la poitrine, confusion ou forte fièvre : c'est une urgence. Arrêtez et appelez le 112.",
     "dose": "La pureté varie énormément : commencez petit et attendez avant de reprendre.",
     "prepare": "Mangez avant, prévoyez votre sommeil et buvez de l'eau par petites gorgées. Utilisez votre propre paille.",
     "spacing": {
       "value": "Jours de pause",
-      "label": "Pas de binge",
+      "label": "entre deux prises",
       "text": "Évitez les jours consécutifs ; dormez et mangez bien avant la prochaine fois. La descente s'aggrave à chaque jour de prise."
     },
     "dependence": "Modérée pour le speed, très élevée pour la méthamphétamine.",
@@ -757,11 +772,12 @@
     ]
   },
   "mdma": {
-    "dose": "Limite haute : 1,5 mg/kg pour les hommes, 1,3 mg/kg pour les femmes. Indiquez votre corps en bas pour calculer.",
+    "key": "C'est la surchauffe qui tue : faites des pauses, rafraîchissez-vous, buvez par gorgées, n'en reprenez pas.",
+    "dose": "Limite haute : hommes 1,5 mg/kg (80 kg : 120 mg), femmes 1,3 mg/kg (60 kg : 78 mg).",
     "prepare": "Faites-la tester (analyse de produits, Marquis + Simon's). Les ecstas contiennent souvent 150 mg ou plus : commencez par un quart ou une moitié.",
     "spacing": {
       "value": "3 mois",
-      "label": "Règle des 3 mois",
+      "label": "entre deux prises",
       "text": "La sérotonine a besoin de temps. Plus souvent, c'est des effets plus faibles et des descentes plus dures."
     },
     "dependence": "Un usage fréquent émousse les effets et le moral.",
@@ -781,7 +797,7 @@
     ],
     "overdose": {
       "signs": [
-        "Très forte fièvre, ne transpire plus",
+        "Peau brûlante, forte fièvre",
         "Confusion, muscles raides, convulsions",
         "Effondrement"
       ],
@@ -807,11 +823,12 @@
     ]
   },
   "cocaine": {
+    "key": "Une douleur à la poitrine peut frapper à tout âge : arrêtez et appelez le 112. L'alcool aggrave le risque.",
     "dose": "La pureté est souvent élevée en Europe : commencez par une petite trace (20–30 mg) et attendez 20 min.",
     "prepare": "Utilisez votre propre paille (hépatite C). Rincez-vous le nez après. Testez les produits de coupe si possible.",
     "spacing": {
       "value": "Jours de pause",
-      "label": "Casser le cycle",
+      "label": "entre deux prises",
       "text": "Le craving monte vite : évitez les jours consécutifs et les nuits blanches. Fixez une limite avant de commencer."
     },
     "dependence": "Les effets courts poussent à reprendre sans cesse ; le crack encore plus.",
@@ -857,8 +874,9 @@
     ]
   },
   "caffeine": {
+    "key": "Ne dosez jamais la caféine en poudre à l'œil : une seule cuillère à café peut tuer.",
     "dose": "Café ≈ 80–100 mg · boisson énergisante ≈ 80 mg/250 ml · comprimés 100–200 mg.",
-    "prepare": "La caféine pure en poudre est dangereuse : une cuillère à café peut tuer. Ne dosez jamais à l'œil.",
+    "prepare": "Lisez l'étiquette des comprimés et boissons énergisantes, et additionnez toutes les sources.",
     "spacing": {
       "value": "≤ 400 mg",
       "label": "Par jour",
@@ -907,6 +925,7 @@
     ]
   },
   "alcohol": {
+    "key": "Impossible à réveiller ? PLS, appelez le 112 et ne laissez jamais la personne cuver seule.",
     "dose": "1 unité = 10 ml d'alcool pur : environ un demi de bière ou un shot.",
     "prepare": "Mangez avant, alternez avec de l'eau et fixez une limite. Ne conduisez jamais.",
     "spacing": {
@@ -957,11 +976,12 @@
     ]
   },
   "ghb/gbl": {
-    "dose": "Mesurez à la seringue orale. Le GBL est environ deux fois plus fort que le GHB. Attendez au moins 2 h avant de reprendre.",
-    "prepare": "Jamais avec de l'alcool. Notez vos heures de prise ou mettez un minuteur, et prévenez un·e ami·e.",
+    "key": "Jamais avec de l'alcool ou d'autres dépresseurs : un peu trop, et la respiration peut s'arrêter.",
+    "dose": "Doses pour du GHB pur. Les liquides varient et le GBL est environ deux fois plus fort : seringue orale, et 2 h d'attente au moins.",
+    "prepare": "Notez vos heures de prise ou mettez un minuteur, et dites à un·e ami·e ce que vous avez pris.",
     "spacing": {
       "value": "Jamais tous les jours",
-      "label": "Dépendance",
+      "label": "dépendance en semaines",
       "text": "Un usage quotidien peut rendre dépendant en quelques semaines ; le sevrage peut être mortel : arrêtez avec un suivi médical."
     },
     "dependence": "Jugée modérée en 2007, mais l'usage quotidien entraîne une dépendance sévère.",
@@ -1007,8 +1027,9 @@
     ]
   },
   "opioids": {
+    "key": "Ne consommez jamais seul·e et gardez la naloxone à portée : la respiration peut s'arrêter en minutes.",
     "dose": "La puissance varie de 1 à 100 entre opioïdes (fentanyl et nitazènes agissent en microgrammes) et la tolérance chute après quelques jours sans.",
-    "prepare": "Ayez de la naloxone, ne consommez jamais seul·e, testez le fentanyl et les nitazènes, et faites d'abord une petite dose test.",
+    "prepare": "Testez le fentanyl et les nitazènes, et faites toujours d'abord une petite dose test.",
     "spacing": {
       "value": "Moins",
       "label": "Après toute pause",
@@ -1057,12 +1078,13 @@
     ]
   },
   "tramadol": {
+    "key": "Peut provoquer des convulsions, surtout au-delà de 300 mg. Jamais plus de 400 mg par jour.",
     "dose": "Effet plafond : plus de tramadol ajoute surtout du risque de convulsions, pas d'euphorie.",
     "prepare": "À éviter en cas d'épilepsie, d'antidépresseurs ou d'autres produits sérotoninergiques.",
     "marginNote": "Pas de données de marge. Risque de convulsions au-delà de ~300 mg ; jamais plus de 400 mg/jour.",
     "spacing": {
       "value": "Pas tous les jours",
-      "label": "Dépendance",
+      "label": "risque de dépendance",
       "text": "L'usage quotidien mène à une dépendance aux opioïdes et à un sevrage difficile."
     },
     "dependence": "Dépendance aux opioïdes plus un sevrage de type antidépresseur.",
@@ -1108,11 +1130,12 @@
     ]
   },
   "benzodiazepines": {
+    "key": "Jamais avec alcool, opioïdes ou GHB. Après un usage régulier, n'arrêtez jamais d'un coup.",
     "dose": "Les benzos varient de 1 à 20 en puissance : 0,5 mg d'alprazolam ≈ 10 mg de diazépam.",
     "prepare": "Faux « Xanax » et comprimés de rue contiennent souvent des benzos plus fortes. Commencez par une fraction et ne reprenez pas.",
     "spacing": {
       "value": "2–4 semaines",
-      "label": "Durée maximale",
+      "label": "maximum si quotidien",
       "text": "Au-delà de 2–4 semaines d'usage quotidien, la dépendance s'installe. Après un usage régulier, n'arrêtez jamais d'un coup : diminuez."
     },
     "dependence": "Le sevrage après un usage régulier peut provoquer des convulsions.",
@@ -1139,7 +1162,7 @@
       "actions": [
         "PLS, appelez le 112",
         "Restez avec la personne",
-        "Signalez alcool ou opioïdes aux secours"
+        "Donnez la naloxone si vous en avez : les faux comprimés peuvent contenir des opioïdes"
       ]
     },
     "effects": [
@@ -1158,12 +1181,13 @@
     ]
   },
   "maois": {
+    "key": "Le danger, c'est le mélange : MDMA, antidépresseurs, stimulants et même le fromage affiné peuvent tuer.",
     "dose": "Antidépresseurs sur ordonnance ou préparations traditionnelles (ayahuasca, rue de Syrie). Pas d'usage récréatif seuls.",
     "prepare": "Vérifiez chaque produit et médicament avec un·e pharmacien·ne. Avec les IMAO irréversibles, évitez les aliments riches en tyramine (fromages affinés, charcuterie).",
     "marginNote": "Pas de données de marge. Le danger vient des mélanges, pas de l'IMAO seul.",
     "spacing": {
       "value": "2 semaines",
-      "label": "Élimination",
+      "label": "encore actif après l'arrêt",
       "text": "Les IMAO irréversibles agissent jusqu'à 2 semaines après la dernière prise. L'harmala dure environ un jour."
     },
     "dependence": "Non addictif.",
@@ -1209,8 +1233,9 @@
     ]
   },
   "ssris": {
+    "key": "Ne sautez jamais de dose pour prendre autre chose. Jamais avec IMAO, tramadol ou DXM.",
     "dose": "Antidépresseurs sur ordonnance : prenez-les comme prescrit.",
-    "prepare": "Les ISRS atténuent la MDMA et les psychédéliques. N'arrêtez pas pour « faire de la place » : c'est risqué et déstabilisant.",
+    "prepare": "Les ISRS atténuent la MDMA et les psychédéliques. En prendre plus pour compenser est dangereux.",
     "spacing": {
       "value": "Comme prescrit",
       "label": "N'arrêtez pas brutalement",

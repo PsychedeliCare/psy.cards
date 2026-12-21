@@ -5,14 +5,12 @@ import EffectCurve from "./EffectCurve.astro";
 import { buildEffectCurve } from "../../lib/effect-curve";
 import MoleculeFigure from "../MoleculeFigure.astro";
 import { getRouteIcon, getRouteLabel, type DoseChart } from "../../lib/dose-chart";
-import { estimateTextEm, spreadLabels } from "../../lib/label-layout";
+import { estimateTextEm } from "../../lib/label-layout";
 import { getSubstanceReagents, reactionSwatchStyle } from "../../data/reagents";
 import type { CardData } from "../../data/harm-reduction";
 import { localePath, type Locale } from "../../i18n/locales";
 import { getUiMessages } from "../../i18n/load-locale";
 import { t, tFormat } from "../../i18n/ui";
-import UnreviewedBanner from "../UnreviewedBanner.astro";
-import { isUnreviewed } from "../../../../../packages/shared/lib/extension-types";
 
 interface Props {
   data: CardData;
@@ -43,20 +41,17 @@ const {
 } = Astro.props;
 const ui = getUiMessages(locale);
 const c = data.content;
-const unreviewed = isUnreviewed(data.review);
 const primary = data.primary?.chartable ? (data.primary as DoseChart) : undefined;
 const otherRoutes = data.otherRoutes;
 const personal = data.personal;
 const mdmaMarker = personal?.kind === "mgPerKg" ? { male: personal.male, female: personal.female } : undefined;
 const commonSegment = primary?.segments.find((segment) => segment.level === "common");
-const showDoseTip = Boolean(primary && c.dose && personal?.kind !== "perKgChart");
-const showSideTile = Boolean(personal) || showDoseTip;
 
 const curve = buildEffectCurve(data.timing);
 const effects = c.effects ?? [];
 
-// Acute toxicity is a footnote of the dose: one muted line, details in the
-// comparison popover. Only a narrow margin (NBOMes, 5-MeO) is flagged.
+// "16× the usual dose" reads as a safety margin, which it is not: the ratio
+// lives in the dose details with its caveats. Only a danger is flagged here.
 const margin = data.margin;
 const marginText = margin
   ? tFormat(locale, ui, margin.atLeast ? "card.marginAtLeast" : "card.marginLabel", { ratio: String(margin.ratio) })
@@ -75,13 +70,13 @@ const reagents = getSubstanceReagents(data.key);
 const spacing = c.spacing;
 const pattern = data.spacing.pattern ? [...data.spacing.pattern] : [];
 const spanUnit = data.spacing.unit ? t(locale, ui, `card.units.${data.spacing.unit}`) : "";
-const routeName = (route: string) => getRouteLabel(route);
-const hasDoseDetails = Boolean(data.primary || otherRoutes.length > 0 || data.doseNote);
+const routeName = (route: string) => getRouteLabel(route, (key) => t(locale, ui, key));
 
 // Bento on a 12-column grid: tiles pair up 7/5 (wide content | compact
 // content) and take the whole row when their partner is missing.
 const span = (pair: boolean, wide: boolean) => (pair ? (wide ? "psy-span-7" : "psy-span-5") : "psy-span-12");
-const pairPersonal = showSideTile && Boolean(spacing);
+const pairPersonal = Boolean(personal) && Boolean(spacing);
+const pairPrepare = !personal && Boolean(c.prepare) && Boolean(spacing);
 const pairCurve = Boolean(curve) && effects.length > 0;
 
 const DEFAULT_CARD_VERSION = "2026-12-21";
@@ -128,155 +123,79 @@ const wrappedTitleStyle = isWrappedTitle
   ? `max-width:${(titleWidthEm / 1.32).toFixed(2)}em`
   : undefined;
 
-type CloudWord = {
-  text: string;
-  x: number;
-  y: number;
-  sizeEm: number;
-  weight: number;
-  opacity: number;
-  wEm: number;
-  order: number;
-};
+/** The corner badge is out of the flow: the name reserves its width so street names stay clear. */
+const badgeEm = groupLabel ? measureSatoshiEm(groupLabel, 0.66) + 0.8 : 0;
+
+type CloudWord = { text: string; x: number; y: number; sizeEm: number; weight: number; opacity: number };
+
+/** Inner width of the header on the narrowest (24.5em) phone card. */
+const HEAD_EM = 23.06;
 
 /**
- * Deterministic build-time 2D floating word-cloud layout for `.psy-head__cloud`.
- * Sized conservatively against the narrowest 25.5em phone card so synonyms
- * spread evenly across 3 staggered vertical lanes without ever colliding with
- * the title, each other, or the right-hand MoleculeFigure / info button.
+ * Build-time word cloud of every street name that fits between the name and
+ * the molecule. Street names are how people recognise a substance, so the
+ * words shrink, and gain a fifth row, before any is dropped.
  */
 function buildHeaderWordCloud(): CloudWord[] {
-  const rightReserved = hasStructure ? 6.8 : 1.85;
-  const availEm = Math.max(0, 24.06 - (titleWidthEm + 0.58) - rightReserved);
-  if (availEm < 2.2 || aliases.length === 0) return [];
-
-  let seed = 0;
-  for (let i = 0; i < data.key.length; i++) {
-    seed = (seed * 31 + data.key.charCodeAt(i)) >>> 0;
-  }
-
-  const SIZES = [0.64, 0.56, 0.61, 0.55, 0.62, 0.56, 0.59, 0.55];
-  const WEIGHTS = [740, 610, 680, 580, 700, 600, 650, 580];
-  const OPACITIES = [0.86, 0.65, 0.78, 0.59, 0.80, 0.63, 0.73, 0.58];
-  const GAP_EM = 0.58;
-
-  type Candidate = Omit<CloudWord, "x" | "y">;
-  const lanes: [Candidate[], Candidate[], Candidate[]] = [[], [], []];
-  const laneSumW: [number, number, number] = [0, 0, 0];
+  const nameEm = Math.max(titleWidthEm, badgeEm);
+  const availEm = HEAD_EM - nameEm - 0.7 - (hasStructure ? 8 : 1.9);
   const normTitle = displayName.trim().toLowerCase();
-  let total = 0;
+  const words = [...new Set(aliases.map((alias) => alias.trim()))].filter(
+    (word) => word && word.toLowerCase() !== normTitle
+  );
+  if (availEm < 2.2 || words.length === 0) return [];
 
-  for (const raw of aliases) {
-    if (total >= 8) break;
-    const text = raw.trim();
-    if (!text || text.toLowerCase() === normTitle || text.length > 20) continue;
-    const sizeEm = SIZES[total % SIZES.length]!;
-    const wEm = measureSatoshiEm(text, sizeEm) + 0.24;
-    if (wEm > availEm - 0.16) continue;
+  const GAP_EM = 0.55;
+  const WEIGHTS = [760, 640, 700, 600];
+  const OPACITIES = [0.96, 0.8, 0.88, 0.76];
+  type Item = { text: string; sizeEm: number; wEm: number; order: number };
 
-    const eligible = ([0, 1, 2] as const).filter((lane) => {
-      if (lanes[lane].length >= 3) return false;
-      const needed = laneSumW[lane] + (lanes[lane].length > 0 ? GAP_EM : 0) + wEm;
-      return needed <= availEm - 0.16;
+  const layout = (scale: number) => {
+    const lanes: Item[][] = Array.from({ length: scale < 0.6 ? 5 : 4 }, () => []);
+    const used = lanes.map(() => 0);
+    let placed = 0;
+    words.forEach((text, order) => {
+      const sizeEm = scale * (order % 3 === 0 ? 1.08 : order % 3 === 1 ? 0.96 : 1);
+      const wEm = measureSatoshiEm(text, sizeEm) + 0.12;
+      // The middle lanes first, then whichever has the most room left.
+      const lane = [1, 2, 0, 3, 4]
+        .filter((l) => l < lanes.length && used[l]! + (lanes[l]!.length ? GAP_EM : 0) + wEm <= availEm)
+        .sort((a, b) => used[a]! - used[b]!)[0];
+      if (lane === undefined) return;
+      used[lane]! += (lanes[lane]!.length ? GAP_EM : 0) + wEm;
+      lanes[lane]!.push({ text, sizeEm, wEm, order });
+      placed += 1;
     });
-    if (eligible.length === 0) continue;
+    return { lanes, used, placed };
+  };
 
-    eligible.sort((a, b) => {
-      if (lanes[a].length !== lanes[b].length) return lanes[a].length - lanes[b].length;
-      const remDiff = (availEm - laneSumW[b]) - (availEm - laneSumW[a]);
-      if (Math.abs(remDiff) > 0.2) return remDiff;
-      return ((a + seed) % 3) - ((b + seed) % 3);
-    });
-
-    const chosen = eligible[0]!;
-    lanes[chosen].push({
-      text,
-      sizeEm,
-      weight: WEIGHTS[total % WEIGHTS.length]!,
-      opacity: OPACITIES[total % OPACITIES.length]!,
-      wEm,
-      order: total,
-    });
-    laneSumW[chosen] += (lanes[chosen].length > 1 ? GAP_EM : 0) + wEm;
-    total++;
+  let best = layout(0.72);
+  for (const scale of [0.67, 0.62, 0.58, 0.54]) {
+    if (best.placed === words.length) break;
+    const next = layout(scale);
+    if (next.placed > best.placed) best = next;
   }
 
-  const activeLanes = ([0, 1, 2] as const).filter((lane) => lanes[lane].length > 0);
-  if (activeLanes.length === 0) return [];
-
-  const flip = seed % 2 === 1 ? -1 : 1;
-  const placedWords: CloudWord[] = [];
-
-  if (total === 1) {
-    const item = lanes[activeLanes[0]!][0]!;
-    placedWords.push({ ...item, x: 50, y: 50 });
-  } else if (total === 2 && activeLanes.length === 2) {
-    const w0 = lanes[activeLanes[0]!][0]!;
-    const w1 = lanes[activeLanes[1]!][0]!;
-    const half0 = (w0.wEm / availEm) * 50;
-    const half1 = (w1.wEm / availEm) * 50;
-    const x0 = Math.min(100 - half0, Math.max(half0, flip > 0 ? 34 : 66));
-    const x1 = Math.min(100 - half1, Math.max(half1, flip > 0 ? 66 : 34));
-    placedWords.push({ ...w0, x: x0, y: 32 }, { ...w1, x: x1, y: 69 });
-  } else {
-    const baseYs = activeLanes.length === 2 ? [32, 69] : [20, 50, 80];
-    const pairTemplates =
-      flip > 0
-        ? [
-            [22, 68],
-            [34, 84],
-            [27, 76],
-          ]
-        : [
-            [32, 82],
-            [18, 66],
-            [25, 75],
-          ];
-    const trioTemplates =
-      flip > 0
-        ? [
-            [13, 47, 81],
-            [24, 59, 90],
-            [18, 53, 86],
-          ]
-        : [
-            [23, 58, 90],
-            [13, 46, 80],
-            [18, 52, 85],
-          ];
-    const gapPct = (GAP_EM / availEm) * 100;
-
-    activeLanes.forEach((laneId, idx) => {
-      const items = lanes[laneId];
-      const count = items.length;
-      const baseY = baseYs[idx]!;
-      const targets =
-        count === 1
-          ? total === 3 && activeLanes.length === 3
-            ? [(flip > 0 ? [22, 51, 80] : [78, 49, 20])[idx]!]
-            : [[32, 68, 50][(idx + seed) % 3]!]
-          : count === 2
-            ? pairTemplates[idx % 3]!
-            : trioTemplates[idx % 3]!;
-
-      const placed = spreadLabels(
-        items.map((item, j) => ({
-          pos: targets[j]!,
-          width: (item.wEm / availEm) * 100,
-          priority: 10 - item.order,
-        })),
-        gapPct
-      );
-
-      for (const { index, x } of placed) {
-        const item = items[index]!;
-        const yJitter = count > 1 ? (((index + idx + seed) % 3) - 1) * 1.6 : 0;
-        placedWords.push({ ...item, x, y: baseY + yJitter });
-      }
+  const active = best.lanes.map((items, l) => ({ items, slack: availEm - best.used[l]! })).filter(({ items }) => items.length);
+  const step = Math.min(27, 100 / active.length);
+  return active.flatMap(({ items, slack }, row) => {
+    // Alternate the lanes left and right so the words float instead of forming columns.
+    const lead = slack * (items.length === 1 ? (row % 2 ? 0.72 : 0.24) : row % 2 ? 0.34 : 0.1);
+    const gap = GAP_EM + (items.length > 1 ? (slack * 0.56) / (items.length - 1) : 0);
+    let cursor = lead;
+    return items.map(({ text, sizeEm, wEm, order }) => {
+      const x = ((cursor + wEm / 2) / availEm) * 100;
+      cursor += wEm + gap;
+      return {
+        text,
+        x,
+        y: 50 + (row - (active.length - 1) / 2) * step,
+        sizeEm,
+        weight: WEIGHTS[order % WEIGHTS.length]!,
+        opacity: OPACITIES[order % OPACITIES.length]!,
+      };
     });
-  }
-
-  return placedWords.sort((a, b) => a.order - b.order);
+  });
 }
 
 const cloudWords = buildHeaderWordCloud();
@@ -285,21 +204,24 @@ const cloudWords = buildHeaderWordCloud();
 <section class="psy-face psy-face--front" id={`${uid}-front`} aria-labelledby={`${uid}-title`}>
   <header class:list={["psy-head psy-head--tap", { "psy-head--has-mol": hasStructure }]}>
     {hasStructure && <MoleculeFigure substanceKey={data.key} />}
+    {groupLabel && <span class="psy-head__group">{groupLabel}</span>}
     <div class="psy-head__top">
-      <h2
-        class:list={[
-          "psy-head__title",
-          {
-            "psy-head__title--long": displayName.length > 11,
-            "psy-head__title--wrap": isWrappedTitle,
-            "psy-head__title--xlong": isXLongSingleTitle,
-          },
-        ]}
-        style={wrappedTitleStyle}
-        id={`${uid}-title`}
-      >
-        {displayName}
-      </h2>
+      <div class="psy-head__name" style={badgeEm ? `min-width:${badgeEm.toFixed(2)}em` : undefined}>
+        <h2
+          class:list={[
+            "psy-head__title",
+            {
+              "psy-head__title--long": displayName.length > 11,
+              "psy-head__title--wrap": isWrappedTitle,
+              "psy-head__title--xlong": isXLongSingleTitle,
+            },
+          ]}
+          style={wrappedTitleStyle}
+          id={`${uid}-title`}
+        >
+          {displayName}
+        </h2>
+      </div>
       {cloudWords.length > 0 && (
         <div class:list={["psy-head__cloud", { "has-mol": hasStructure }]} aria-hidden="true">
           {cloudWords.map((word) => (
@@ -324,17 +246,19 @@ const cloudWords = buildHeaderWordCloud();
   </header>
 
   <div class="psy-face__sheet">
-    {unreviewed && (
-      <UnreviewedBanner
-        locale={locale}
-        variant="card"
-        verificationStatus={data.review.verificationStatus}
-        lastUpdated={data.review.lastUpdated}
-      />
-    )}
-
     <div class="psy-bento">
-    <section class:list={["psy-tile psy-tile--dose", hologramSlug ? "psy-span-7" : "psy-span-12"]} aria-labelledby={`${uid}-dose`}>
+    <div class="psy-lead psy-span-12">
+      {hologramSlug && (
+        <div class="psy-holo-slot">
+          <span class="psy-holo-box" style={`--mask: url(/assets/holograms/${hologramSlug}.png)`} aria-hidden="true"></span>
+        </div>
+      )}
+      <section class="psy-tile psy-tile--key" aria-label={t(locale, ui, "card.keyTitle")}>
+        <p class="psy-key__text" data-emergency-text>{c.key}</p>
+      </section>
+    </div>
+
+    <section class="psy-tile psy-tile--dose psy-span-12" aria-labelledby={`${uid}-dose`}>
       <div class="psy-tile__head">
         <h3 id={`${uid}-dose`}>
           <Icon name="ph:scales-fill" aria-hidden="true" />
@@ -353,26 +277,29 @@ const cloudWords = buildHeaderWordCloud();
           </span>
         )}
         <div class="psy-dose-actions">
-          <button
-            type="button"
-            class:list={["psy-chip-btn psy-dose__ld50", { "is-danger": data.marginDanger }]}
-            popovertarget={marginPopover}
-            title={marginText}
-            aria-label={`${marginText}${margin?.extrapolated ? `, ${t(locale, ui, "card.marginExtrapolated")}` : ""}. ${t(locale, ui, "card.marginCompare")}`}
-          >
-            <Icon name={data.marginDanger ? "ph:warning-fill" : "ph:skull-fill"} aria-hidden="true" />
-            <span>LD<sub>50</sub></span>
-          </button>
-          <button
-            type="button"
-            class="psy-info-btn psy-dose__body"
-            popovertarget={bodyPopover}
-            data-body-trigger
-            title={t(locale, ui, "body.show")}
-            aria-label={t(locale, ui, "body.title")}
-          >
-            <Icon name="ph:user-fill" aria-hidden="true" />
-          </button>
+          {data.marginDanger && (
+            <button
+              type="button"
+              class="psy-info-btn psy-dose__ld50 is-danger"
+              popovertarget={marginPopover}
+              title={marginText}
+              aria-label={`${marginText}. ${t(locale, ui, "card.marginCompare")}`}
+            >
+              <Icon name="ph:warning-fill" aria-hidden="true" />
+            </button>
+          )}
+          {personal && (
+            <button
+              type="button"
+              class="psy-info-btn psy-dose__body"
+              popovertarget={bodyPopover}
+              data-body-trigger
+              title={t(locale, ui, "body.show")}
+              aria-label={t(locale, ui, "body.title")}
+            >
+              <Icon name="ph:user-fill" aria-hidden="true" />
+            </button>
+          )}
           {otherRoutes.length > 0 ? (
             <button
               type="button"
@@ -383,7 +310,7 @@ const cloudWords = buildHeaderWordCloud();
               {tFormat(locale, ui, "card.otherRoutesCount", { count: String(otherRoutes.length) })}
               <Icon name="ph:caret-down-bold" aria-hidden="true" />
             </button>
-          ) : hasDoseDetails && (
+          ) : (
             <button
               type="button"
               class="psy-info-btn"
@@ -396,7 +323,7 @@ const cloudWords = buildHeaderWordCloud();
         </div>
       </div>
       {primary ? (
-        <DoseScale chart={primary} locale={locale} markerMgPerKg={mdmaMarker} widthEm={hologramSlug ? 11.1 : 19.6} />
+        <DoseScale chart={primary} locale={locale} markerMgPerKg={mdmaMarker} widthEm={19} />
       ) : data.primary ? (
         <dl class="psy-dose-list">
           {(data.primary as { rows: { level: string; amount: string }[] }).rows.map((row) => (
@@ -406,99 +333,8 @@ const cloudWords = buildHeaderWordCloud();
       ) : (
         <p class="psy-tile__text psy-tile__text--lead">{c.dose}</p>
       )}
+      {data.primary && c.dose && <p class="psy-tile__text">{c.dose}</p>}
     </section>
-
-    {(hologramSlug || groupLabel) && (
-      <div class="psy-holo-slot psy-span-5">
-        {groupLabel && <span class="psy-head__group category-surface cell-text">{groupLabel}</span>}
-        {hologramSlug && (
-          <span class="psy-holo-box" style={`--mask: url(/assets/holograms/${hologramSlug}.png)`} aria-hidden="true"></span>
-        )}
-      </div>
-    )}
-
-    {showSideTile && (
-      <section
-        class:list={["psy-tile psy-tile--personal", { "psy-tile--tap": Boolean(personal) }, span(pairPersonal, true)]}
-        data-personal={personal?.kind}
-        data-male={personal?.kind === "mgPerKg" ? personal.male : personal?.kind === "bac" ? personal.rMale : undefined}
-        data-female={personal?.kind === "mgPerKg" ? personal.female : personal?.kind === "bac" ? personal.rFemale : undefined}
-        data-grams={personal?.kind === "bac" ? personal.gramsPerUnit : undefined}
-        data-limit={personal?.kind === "bac" ? personal.limitPermille : undefined}
-        data-per-kg={personal?.kind === "caffeine" ? personal.singleMgPerKg : undefined}
-        data-max={personal?.kind === "caffeine" ? personal.singleMaxMg : undefined}
-        data-daily={personal?.kind === "caffeine" ? personal.dailyMg : undefined}
-        data-ref-weight={personal?.kind === "referenceWeight" ? personal.weightKg : undefined}
-        data-min-kg={personal?.kind === "perKgChart" ? commonSegment?.start : undefined}
-        data-max-kg={personal?.kind === "perKgChart" ? commonSegment?.end : undefined}
-        aria-live="polite"
-      >
-        <div class="psy-tile__head">
-          <h3>
-            <Icon name={personal ? "ph:user-fill" : "ph:sparkle-fill"} aria-hidden="true" />
-            {personal ? t(locale, ui, "card.forYou") : t(locale, ui, "card.startLow")}
-          </h3>
-          {personal && (
-            <button
-              type="button"
-              class="psy-info-btn psy-tap"
-              popovertarget={bodyPopover}
-              aria-label={t(locale, ui, "body.title")}
-            >
-              <Icon name="ph:sliders-horizontal-bold" aria-hidden="true" />
-            </button>
-          )}
-        </div>
-        {personal && personal.kind !== "referenceWeight" && (
-          <div class="psy-personal" data-personal-result hidden>
-            <p class="psy-personal__value"><output data-personal-value></output></p>
-            <p class="psy-personal__label" data-personal-label></p>
-            <p class="psy-personal__formula" data-personal-formula></p>
-          </div>
-        )}
-        {personal?.kind === "referenceWeight" && (
-          <p class="psy-tile__text">
-            {tFormat(locale, ui, "card.refWeight", { weight: String(personal.weightKg) })}{" "}
-            <span data-personal-ref></span>
-          </p>
-        )}
-        <p class="psy-tile__text" data-personal-empty={personal && personal.kind !== "referenceWeight" ? "" : undefined}>
-          {personal?.kind === "bac"
-            ? t(locale, ui, "card.setBody")
-            : personal?.kind === "caffeine"
-              ? t(locale, ui, "card.setWeight")
-              : c.dose}
-        </p>
-      </section>
-    )}
-
-    {spacing && (
-      <section class:list={["psy-tile psy-tile--spacing psy-tile--tap", span(pairPersonal, false)]} aria-labelledby={`${uid}-spacing`}>
-        <div class="psy-tile__head">
-          <h3 id={`${uid}-spacing`}>
-            <Icon name="ph:calendar-dots-fill" aria-hidden="true" />
-            {t(locale, ui, "card.spacing")}
-          </h3>
-          <button type="button" class="psy-info-btn psy-tap" popovertarget={spacingPopover} aria-label={`${t(locale, ui, "card.spacing")}: ${spacing.value}. ${t(locale, ui, "card.why")}`}>
-            <Icon name="ph:info-bold" aria-hidden="true" />
-          </button>
-        </div>
-        <div class="psy-spacing">
-          <p class="psy-spacing__value">
-            <strong>{spacing.value}</strong>
-            <span>{spacing.label}</span>
-          </p>
-          {pattern.length > 0 && (
-            <p class="psy-spacing__pattern" aria-hidden="true">
-              <span class="psy-spacing__cells">
-                {pattern.map((cell) => <span class:list={["psy-spacing__cell", { "is-use": cell === "x" }]} />)}
-              </span>
-              <span class="psy-spacing__span">{tFormat(locale, ui, "card.spacingSpan", { count: String(pattern.length), unit: spanUnit })}</span>
-            </p>
-          )}
-        </div>
-      </section>
-    )}
 
     {curve && (
       <section class:list={["psy-tile psy-tile--curve psy-tile--tap", span(pairCurve, true)]} aria-labelledby={`${uid}-curve`}>
@@ -550,8 +386,59 @@ const cloudWords = buildHeaderWordCloud();
       </section>
     )}
 
+    {personal && (
+      <section
+        class:list={["psy-tile psy-tile--personal psy-tile--tap", span(pairPersonal, true)]}
+        data-personal={personal?.kind}
+        data-male={personal?.kind === "mgPerKg" ? personal.male : personal?.kind === "bac" ? personal.rMale : undefined}
+        data-female={personal?.kind === "mgPerKg" ? personal.female : personal?.kind === "bac" ? personal.rFemale : undefined}
+        data-grams={personal?.kind === "bac" ? personal.gramsPerUnit : undefined}
+        data-limit={personal?.kind === "bac" ? personal.limitPermille : undefined}
+        data-per-kg={personal?.kind === "caffeine" ? personal.singleMgPerKg : undefined}
+        data-max={personal?.kind === "caffeine" ? personal.singleMaxMg : undefined}
+        data-daily={personal?.kind === "caffeine" ? personal.dailyMg : undefined}
+        data-ref-weight={personal?.kind === "referenceWeight" ? personal.weightKg : undefined}
+        data-min-kg={personal?.kind === "perKgChart" ? commonSegment?.start : undefined}
+        data-max-kg={personal?.kind === "perKgChart" ? commonSegment?.end : undefined}
+        aria-live="polite"
+      >
+        <div class="psy-tile__head">
+          <h3>
+            <Icon name="ph:user-fill" aria-hidden="true" />
+            {t(locale, ui, "card.forYou")}
+          </h3>
+          <button
+            type="button"
+            class="psy-info-btn psy-tap"
+            popovertarget={bodyPopover}
+            aria-label={t(locale, ui, "body.title")}
+          >
+            <Icon name="ph:sliders-horizontal-bold" aria-hidden="true" />
+          </button>
+        </div>
+        {personal.kind !== "referenceWeight" && (
+          <div class="psy-personal" data-personal-result hidden>
+            <p class="psy-personal__value"><output data-personal-value></output></p>
+            <p class="psy-personal__label" data-personal-label></p>
+            <p class="psy-personal__formula" data-personal-formula></p>
+          </div>
+        )}
+        {personal.kind === "referenceWeight" && (
+          <p class="psy-tile__text">
+            {tFormat(locale, ui, "card.refWeight", { weight: String(personal.weightKg) })}{" "}
+            <span data-personal-ref></span>
+          </p>
+        )}
+        {personal.kind !== "referenceWeight" && (
+          <p class="psy-tile__text psy-personal__cta" data-personal-empty>
+            {personal.kind === "mgPerKg" || personal.kind === "bac" ? t(locale, ui, "card.setBody") : t(locale, ui, "card.setWeight")}
+          </p>
+        )}
+      </section>
+    )}
+
     {c.prepare && (
-      <section class="psy-tile psy-tile--prepare psy-tile--tap psy-span-12" aria-labelledby={`${uid}-prepare`}>
+      <section class:list={["psy-tile psy-tile--prepare psy-tile--tap", span(pairPrepare, true), { "psy-tile--last": Boolean(personal) }]} aria-labelledby={`${uid}-prepare`}>
         <div class="psy-tile__head">
           <h3 id={`${uid}-prepare`}>
             <Icon name="ph:test-tube-fill" aria-hidden="true" />
@@ -581,9 +468,34 @@ const cloudWords = buildHeaderWordCloud();
           </button>
         </div>
         <p class="psy-tile__text">{c.prepare}</p>
-        {(personal?.kind === "bac" || personal?.kind === "caffeine") && c.dose && (
-          <p class="psy-tile__text psy-tile__text--note">{c.dose}</p>
-        )}
+      </section>
+    )}
+
+    {spacing && (
+      <section class:list={["psy-tile psy-tile--spacing psy-tile--tap", span(pairPersonal || pairPrepare, false)]} aria-labelledby={`${uid}-spacing`}>
+        <div class="psy-tile__head">
+          <h3 id={`${uid}-spacing`}>
+            <Icon name="ph:calendar-dots-fill" aria-hidden="true" />
+            {t(locale, ui, "card.spacing")}
+          </h3>
+          <button type="button" class="psy-info-btn psy-tap" popovertarget={spacingPopover} aria-label={`${t(locale, ui, "card.spacing")}: ${spacing.value}. ${t(locale, ui, "card.why")}`}>
+            <Icon name="ph:info-bold" aria-hidden="true" />
+          </button>
+        </div>
+        <div class="psy-spacing">
+          <p class="psy-spacing__value">
+            <strong>{spacing.value}</strong>
+            <span>{spacing.label}</span>
+          </p>
+          {pattern.length > 0 && (
+            <p class="psy-spacing__pattern" aria-hidden="true">
+              <span class="psy-spacing__cells">
+                {pattern.map((cell) => <span class:list={["psy-spacing__cell", { "is-use": cell === "x" }]} />)}
+              </span>
+              <span class="psy-spacing__span">{tFormat(locale, ui, "card.spacingSpan", { count: String(pattern.length), unit: spanUnit })}</span>
+            </p>
+          )}
+        </div>
       </section>
     )}
   </div>

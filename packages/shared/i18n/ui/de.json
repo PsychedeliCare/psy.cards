@@ -176,6 +176,21 @@
     "sources": "Quellen",
     "about": "Über {label}"
   },
+  "doseRoutes": {
+    "oral": "Geschluckt",
+    "insufflated": "Geschnupft",
+    "smoked": "Geraucht",
+    "vapourized": "Verdampft",
+    "inhaled": "Inhaliert",
+    "sublingual": "Unter der Zunge",
+    "buccal": "In der Wange",
+    "rectal": "Rektal",
+    "intravenous": "In die Vene",
+    "intramuscular": "In den Muskel",
+    "transdermal": "Auf der Haut",
+    "intranasal": "Geschnupft",
+    "iv": "In die Vene"
+  },
   "doseChart": {
     "title": "Dosen",
     "chart": "Diagramm",
@@ -348,7 +363,8 @@
     "marginChartTitle": "Tödliche Dosis ÷ übliche Dosis",
     "marginChartNote": "Gable (2004). Längerer Balken = größere Spanne. Gestrichelt = aus Tierdaten extrapoliert.",
     "prepare": "Testen & vorbereiten",
-    "spacing": "Abstand",
+    "keyTitle": "Das Wichtigste",
+    "spacing": "Wie oft",
     "spacingSpan": "{count} {unit}",
     "units": {
       "week": "Wochen",
@@ -530,6 +546,7 @@
   },
   "review": {
     "badgeShort": "Nicht geprüft",
+    "bannerShort": "Noch nicht fachlich geprüft: Dosen und Risiken gegenprüfen.",
     "bannerTitle": "Noch nicht fachlich geprüft",
     "bannerBody": "Dieser Eintrag erweitert TripSit um weitere Quellen und wurde noch nicht fachlich geprüft. Dosen und Risiken unabhängig prüfen.",
     "comboBannerBody": "Diese Wechselwirkung erweitert TripSit und wurde noch nicht fachlich geprüft. Vor dem Kombinieren sorgfältig recherchieren.",

@@ -1,0 +1,284 @@
+{
+  "ui": {
+    "deckTitle": "Emergency cards",
+    "deckIntro": "Five two-sided cards with the first aid that every substance card refers to. Print them with every set.",
+    "see": "Emergency cards",
+    "signs": "Signs",
+    "dont": "Don't",
+    "localNumbers": "Your local numbers",
+    "emergency": "Emergency",
+    "poison": "Poison centre"
+  },
+  "faces": {
+    "unconscious": {
+      "title": "Can't be woken",
+      "signs": "No reaction when you shout and shake their shoulders. Snoring or gurgling is a warning sign, not sleep.",
+      "steps": [
+        [
+          "Call {number}.",
+          "Put the phone on speaker: they will guide you."
+        ],
+        [
+          "Check breathing.",
+          "Tilt the head back and lift the chin. Look, listen and feel for up to 10 seconds."
+        ],
+        [
+          "Breathing normally?",
+          "Recovery position: card {recovery}, overleaf."
+        ],
+        [
+          "Not breathing, gasping or not sure?",
+          "Start chest compressions: card {cpr}."
+        ],
+        [
+          "Tiny pupils or very slow breathing?",
+          "Think opioids: card {opioid}."
+        ],
+        [
+          "Stay and keep checking.",
+          "Breathing can stop later."
+        ]
+      ],
+      "dont": [
+        "leave them to sleep it off",
+        "give food, drink, coffee or more drugs",
+        "make them vomit or put them in a cold shower"
+      ]
+    },
+    "recovery": {
+      "title": "Recovery position",
+      "note": "After a serious injury, such as a bad fall, don't move them: ask {number} what to do."
+    },
+    "cpr": {
+      "title": "Not breathing",
+      "signs": "No reaction, and no breathing or only gasps. If in doubt, start: doing nothing is worse.",
+      "steps": [
+        [
+          "Call {number} on speaker.",
+          "Send someone for a defibrillator (AED)."
+        ],
+        [
+          "Hands on the centre of the chest.",
+          "Heel of one hand, the other on top, arms straight."
+        ],
+        [
+          "Push hard and fast.",
+          "5–6 cm deep, about two pushes a second. Let the chest rise fully each time."
+        ],
+        [
+          "Trained in rescue breaths?",
+          "30 pushes, 2 breaths, repeat. If not, keep pushing without a break."
+        ],
+        [
+          "AED there?",
+          "Switch it on and do what it says. No training needed."
+        ],
+        [
+          "Don't stop",
+          "until help takes over or they breathe normally. Swap every 2 minutes if you can."
+        ]
+      ]
+    },
+    "opioid": {
+      "title": "Opioid overdose",
+      "signs": "Slow, irregular or no breathing · Can't be woken · Tiny pupils · Blue or grey lips. Fake pills and powders can hide opioids.",
+      "steps": [
+        [
+          "Call {number}.",
+          "Say they have stopped breathing or can't be woken."
+        ],
+        [
+          "Give naloxone.",
+          "Nasal spray: one full dose into one nostril."
+        ],
+        [
+          "Not breathing normally?",
+          "Start chest compressions: card {cpr}."
+        ],
+        [
+          "No better after 2–3 minutes?",
+          "Second dose, other nostril."
+        ],
+        [
+          "Breathing normally?",
+          "Recovery position: card {recovery}."
+        ],
+        [
+          "Stay with them.",
+          "Naloxone wears off after 30–90 minutes and breathing can stop again."
+        ]
+      ],
+      "dont": [
+        "let them take more, even if they feel withdrawal",
+        "wait for naloxone to work before you call"
+      ]
+    },
+    "heat": {
+      "title": "Overheating",
+      "signs": "Very hot skin · Confusion or agitation · Stiff or twitching muscles · Collapse. Also serotonin syndrome.",
+      "steps": [
+        [
+          "Call {number}.",
+          "Say what they took and that they are overheating."
+        ],
+        [
+          "Get them out of the heat.",
+          "Shade or a cool room. Take off extra clothes."
+        ],
+        [
+          "Cool them now, with whatever you have.",
+          "Soak skin and clothes with cold water and fan them. Wrapped cold packs on neck and armpits."
+        ],
+        [
+          "Keep cooling",
+          "until help arrives or they are clear-headed again."
+        ],
+        [
+          "Fully awake?",
+          "Small sips of water, no more."
+        ],
+        [
+          "Can't be woken or having a seizure?",
+          "Cards {unconscious} and {seizure}."
+        ]
+      ],
+      "dont": [
+        "let them keep dancing or walk it off",
+        "give paracetamol or aspirin: they don't lower this heat"
+      ]
+    },
+    "seizure": {
+      "title": "Seizure",
+      "signs": "Sudden stiffness, jerking, no response.",
+      "steps": [
+        [
+          "Call {number}.",
+          "A seizure after taking drugs is always an emergency."
+        ],
+        [
+          "Note the time it starts.",
+          "Paramedics will ask."
+        ],
+        [
+          "Protect the head.",
+          "Something soft under it. Move hard objects away and loosen anything tight at the neck."
+        ],
+        [
+          "When it stops, check breathing.",
+          "Normal: recovery position, card {recovery}. Not normal: card {cpr}."
+        ],
+        [
+          "Stay until they are fully themselves again.",
+          "Speak calmly. No food or drink before then."
+        ]
+      ],
+      "dont": [
+        "hold them down",
+        "put anything in their mouth"
+      ]
+    },
+    "chest": {
+      "title": "Chest pain",
+      "signs": "Pain or pressure in the chest, arm, jaw or back · Short of breath · Cold sweat. With cocaine or other stimulants it can be a heart attack at any age.",
+      "steps": [
+        [
+          "Call {number}.",
+          "Say what they took, including Viagra or poppers: some heart medicines are dangerous with them."
+        ],
+        [
+          "Sit them down.",
+          "On the floor, leaning against a wall. No walking."
+        ],
+        [
+          "Ask {number} about aspirin.",
+          "300 mg, chewed, if they aren't allergic."
+        ],
+        [
+          "Keep them calm and warm.",
+          "Stay until help arrives."
+        ],
+        [
+          "They collapse?",
+          "Card {unconscious}."
+        ]
+      ],
+      "dont": [
+        "take any more, or drink alcohol",
+        "wait to see if it passes"
+      ],
+      "note": "Face drooping, one weak arm or slurred speech? It may be a stroke: call {number} at once and note the time."
+    },
+    "panic": {
+      "title": "Panic or bad trip",
+      "signs": "Terror, confusion, racing thoughts, but awake and breathing normally.",
+      "steps": [
+        [
+          "Go somewhere calm.",
+          "Quiet, dim, not too hot, away from windows, roads and water."
+        ],
+        [
+          "One person talks.",
+          "Slow, simple words: “You took something. It will pass. I'm staying with you.”"
+        ],
+        [
+          "Breathe together.",
+          "Slowly, longer out than in."
+        ],
+        [
+          "Go along with it, don't argue.",
+          "Offer water, a blanket, other music. Ask before you touch."
+        ],
+        [
+          "Stay until it's over.",
+          "Never leave them alone."
+        ]
+      ],
+      "dont": [
+        "hold them down unless they're in danger",
+        "give alcohol or other drugs to bring them down"
+      ],
+      "note": "Call {number} for chest pain, a seizure, very hot skin, or if you can't keep them safe."
+    },
+    "call": {
+      "title": "Calling {number}",
+      "steps": [
+        [
+          "Where you are.",
+          "Address, floor, entrance. Send someone to meet the ambulance."
+        ],
+        [
+          "What is happening.",
+          "Awake? Breathing? Seizure? Very hot?"
+        ],
+        [
+          "What was taken, and how much.",
+          "If unsure, the most it could have been."
+        ],
+        [
+          "When and how.",
+          "Swallowed, snorted, smoked, injected."
+        ],
+        [
+          "What else.",
+          "Alcohol, medication, other drugs."
+        ],
+        [
+          "Who.",
+          "Age and health conditions you know of."
+        ]
+      ],
+      "note": "Don't hang up until they tell you to. Paramedics are there to treat, not to judge: honest answers get better care. Keep any leftovers or packaging for them."
+    },
+    "about": {
+      "title": "Using these cards",
+      "text": [
+        "Read them before you need them. Each substance card shows the numbers of the emergency cards that go with it.",
+        "{number} works throughout the EU and in Switzerland. Elsewhere, write your numbers here:"
+      ],
+      "small": [
+        "Harm reduction information, not medical advice. Check doses and risks before use. These cards don't replace a first aid course.",
+        "First aid based on the 2025 guidelines of the European Resuscitation Council and Resuscitation Council UK, and on NHS advice. Substance data: TripSit."
+      ]
+    }
+  }
+}

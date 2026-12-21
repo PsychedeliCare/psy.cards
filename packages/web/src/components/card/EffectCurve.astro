@@ -1,11 +1,12 @@
 ---
 /**
  * "Effects over time" on the card: a row of rounded bars whose heights follow
- * the intensity curve, coloured by phase, above the figures that matter most
- * (come-up, peak, total). The expanded timeline has the rest.
+ * the intensity curve, coloured by phase, above the two figures that prevent
+ * redosing too early: how long it takes to start, and how long it lasts. The
+ * expanded timeline has the rest.
  */
-import { buildEffectCurve, buildEffectTimeline, type Timing } from "../../lib/effect-curve";
-import { formatApproxHours, formatTimingRange } from "../../lib/format-timing";
+import { buildEffectCurve, type Timing } from "../../lib/effect-curve";
+import { formatTimingRange } from "../../lib/format-timing";
 import type { Locale } from "../../i18n/locales";
 import { getUiMessages } from "../../i18n/load-locale";
 import { t } from "../../i18n/ui";
@@ -18,18 +19,10 @@ interface Props {
 const { timing, locale } = Astro.props;
 const ui = getUiMessages(locale);
 const curve = buildEffectCurve(timing);
-const timeline = buildEffectTimeline(timing);
 const round = (n: number) => Math.round(n * 100) / 100;
 
 const stats = [
   timing.onset && { phase: "onset", label: t(locale, ui, "card.phaseOnset"), ...formatTimingRange(timing.onset, locale) },
-  // No source lists the peak: it is read off the curve, so always marked "≈".
-  timeline && {
-    phase: "peak",
-    label: t(locale, ui, "card.phasePeak"),
-    approx: true,
-    ...formatApproxHours(timeline.peak.end - timeline.peak.start, locale),
-  },
   timing.duration && { phase: "total", label: t(locale, ui, "timeline.total"), ...formatTimingRange(timing.duration, locale) },
 ].filter((stat) => stat !== undefined);
 ---
@@ -45,7 +38,7 @@ const stats = [
       {stats.map((stat) => (
         <div class={`psy-curve__stat is-${stat.phase}`}>
           <dt>{stat.label}</dt>
-          <dd>{"approx" in stat && <span class="psy-curve__approx">≈</span>}<strong>{stat.value}</strong> <span>{stat.unit}</span></dd>
+          <dd><strong>{stat.value}</strong> <span>{stat.unit}</span></dd>
         </div>
       ))}
     </dl>

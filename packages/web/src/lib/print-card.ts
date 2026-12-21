@@ -17,6 +17,16 @@ export type PrintCardData = {
   hasStructure: boolean;
 };
 
+/** Drops a name already contained in a longer one ("Maria Pastora", "ska María Pastora"). */
+function distinctNames(names: string[]): string[] {
+  const plain = names.map(
+    (name) => ` ${name.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase()} `
+  );
+  return names.filter(
+    (_, index) => !plain.some((other, j) => j !== index && other.length > plain[index].length && other.includes(plain[index]))
+  );
+}
+
 export function getPrintCardData(
   substanceKey: string,
   locale: Locale,
@@ -31,7 +41,7 @@ export function getPrintCardData(
   const slug = column?.slug ?? substanceKey;
   const cardUrl = new URL(localePath(locale, `/${slug}`), siteOrigin).href;
   const shortUrl = cardUrl.replace(/^https?:\/\//, "").replace(/\/$/, "");
-  const aliases = getAliases(substanceKey, locale).slice(0, 3);
+  const aliases = distinctNames(getAliases(substanceKey, locale)).slice(0, 8);
 
   return {
     substanceKey,

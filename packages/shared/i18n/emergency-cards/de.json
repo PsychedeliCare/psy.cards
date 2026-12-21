@@ -1,0 +1,284 @@
+{
+  "ui": {
+    "deckTitle": "Notfallkarten",
+    "deckIntro": "Fünf beidseitige Karten mit der Ersten Hilfe, auf die jede Substanzkarte verweist. Druck sie zu jedem Set mit.",
+    "see": "Notfallkarten",
+    "signs": "Anzeichen",
+    "dont": "Nicht",
+    "localNumbers": "Deine lokalen Nummern",
+    "emergency": "Notruf",
+    "poison": "Giftnotruf"
+  },
+  "faces": {
+    "unconscious": {
+      "title": "Nicht weckbar",
+      "signs": "Keine Reaktion, wenn du laut rufst und an den Schultern rüttelst. Schnarchen oder Gurgeln ist ein Warnzeichen, kein Schlaf.",
+      "steps": [
+        [
+          "{number} anrufen.",
+          "Handy auf Lautsprecher: Du wirst angeleitet."
+        ],
+        [
+          "Atmung prüfen.",
+          "Kopf nach hinten neigen, Kinn anheben. Höchstens 10 Sekunden sehen, hören, fühlen."
+        ],
+        [
+          "Atmet normal?",
+          "Stabile Seitenlage: Karte {recovery}, Rückseite."
+        ],
+        [
+          "Atmet nicht, schnappt nach Luft oder du bist unsicher?",
+          "Herzdruckmassage: Karte {cpr}."
+        ],
+        [
+          "Winzige Pupillen oder sehr langsame Atmung?",
+          "An Opioide denken: Karte {opioid}."
+        ],
+        [
+          "Dableiben und weiter prüfen.",
+          "Die Atmung kann später aussetzen."
+        ]
+      ],
+      "dont": [
+        "den Rausch ausschlafen lassen",
+        "Essen, Getränke, Kaffee oder weitere Substanzen geben",
+        "zum Erbrechen bringen oder kalt abduschen"
+      ]
+    },
+    "recovery": {
+      "title": "Stabile Seitenlage",
+      "note": "Nach einer schweren Verletzung, etwa einem schlimmen Sturz, nicht bewegen: Frag die {number}, was zu tun ist."
+    },
+    "cpr": {
+      "title": "Atmet nicht",
+      "signs": "Keine Reaktion und keine Atmung oder nur Schnappatmung. Im Zweifel anfangen: Nichts tun ist schlimmer.",
+      "steps": [
+        [
+          "{number} anrufen, Lautsprecher an.",
+          "Schick jemanden los, einen Defibrillator (AED) zu holen."
+        ],
+        [
+          "Hände auf die Mitte des Brustkorbs.",
+          "Ein Handballen, die andere Hand darauf, Arme gestreckt."
+        ],
+        [
+          "Fest und schnell drücken.",
+          "5–6 cm tief, etwa zweimal pro Sekunde. Brustkorb jedes Mal ganz entlasten."
+        ],
+        [
+          "Beatmen gelernt?",
+          "30-mal drücken, 2-mal beatmen, wiederholen. Sonst ohne Pause weiterdrücken."
+        ],
+        [
+          "AED da?",
+          "Einschalten und den Ansagen folgen. Keine Schulung nötig."
+        ],
+        [
+          "Nicht aufhören,",
+          "bis Hilfe übernimmt oder die Person normal atmet. Wenn möglich alle 2 Minuten abwechseln."
+        ]
+      ]
+    },
+    "opioid": {
+      "title": "Opioid-Überdosis",
+      "signs": "Langsame, unregelmäßige oder keine Atmung · Nicht weckbar · Winzige Pupillen · Blaue oder graue Lippen. Gefälschte Pillen und Pulver können Opioide enthalten.",
+      "steps": [
+        [
+          "{number} anrufen.",
+          "Sag, dass die Person nicht atmet oder nicht weckbar ist."
+        ],
+        [
+          "Naloxon geben.",
+          "Nasenspray: eine volle Dosis in ein Nasenloch."
+        ],
+        [
+          "Atmet nicht normal?",
+          "Herzdruckmassage: Karte {cpr}."
+        ],
+        [
+          "Nach 2–3 Minuten nicht besser?",
+          "Zweite Dosis, anderes Nasenloch."
+        ],
+        [
+          "Atmet normal?",
+          "Stabile Seitenlage: Karte {recovery}."
+        ],
+        [
+          "Dableiben.",
+          "Naloxon lässt nach 30–90 Minuten nach, die Atmung kann wieder aussetzen."
+        ]
+      ],
+      "dont": [
+        "nachlegen lassen, auch bei Entzugsgefühl",
+        "erst die Wirkung von Naloxon abwarten und dann anrufen"
+      ]
+    },
+    "heat": {
+      "title": "Überhitzung",
+      "signs": "Sehr heiße Haut · Verwirrung oder Unruhe · Steife oder zuckende Muskeln · Zusammenbruch. Auch beim Serotoninsyndrom.",
+      "steps": [
+        [
+          "{number} anrufen.",
+          "Sag, was genommen wurde und dass die Person überhitzt ist."
+        ],
+        [
+          "Raus aus der Hitze.",
+          "Schatten oder kühler Raum. Überflüssige Kleidung ausziehen."
+        ],
+        [
+          "Sofort kühlen, mit allem, was da ist.",
+          "Haut und Kleidung mit kaltem Wasser tränken und Luft zufächeln. Umwickelte Kühlpacks an Hals und Achseln."
+        ],
+        [
+          "Weiter kühlen,",
+          "bis Hilfe da ist oder die Person wieder klar ist."
+        ],
+        [
+          "Ganz wach?",
+          "Kleine Schlucke Wasser, nicht mehr."
+        ],
+        [
+          "Nicht weckbar oder Krampfanfall?",
+          "Karten {unconscious} und {seizure}."
+        ]
+      ],
+      "dont": [
+        "weitertanzen oder herumlaufen lassen",
+        "Paracetamol oder Aspirin geben: Sie senken diese Hitze nicht"
+      ]
+    },
+    "seizure": {
+      "title": "Krampfanfall",
+      "signs": "Plötzliche Steifheit, Zuckungen, keine Reaktion.",
+      "steps": [
+        [
+          "{number} anrufen.",
+          "Ein Krampfanfall nach Substanzkonsum ist immer ein Notfall."
+        ],
+        [
+          "Beginn merken.",
+          "Der Rettungsdienst wird danach fragen."
+        ],
+        [
+          "Kopf schützen.",
+          "Etwas Weiches darunter. Harte Gegenstände wegräumen, Enges am Hals lockern."
+        ],
+        [
+          "Wenn es aufhört: Atmung prüfen.",
+          "Normal: stabile Seitenlage, Karte {recovery}. Nicht normal: Karte {cpr}."
+        ],
+        [
+          "Dableiben, bis die Person wieder ganz da ist.",
+          "Ruhig sprechen. Vorher nichts essen oder trinken lassen."
+        ]
+      ],
+      "dont": [
+        "festhalten",
+        "etwas in den Mund stecken"
+      ]
+    },
+    "chest": {
+      "title": "Brustschmerzen",
+      "signs": "Schmerz oder Druck in Brust, Arm, Kiefer oder Rücken · Atemnot · Kalter Schweiß. Mit Kokain oder anderen Stimulanzien in jedem Alter ein möglicher Herzinfarkt.",
+      "steps": [
+        [
+          "{number} anrufen.",
+          "Sag, was genommen wurde, auch Viagra oder Poppers: Manche Herzmittel sind damit gefährlich."
+        ],
+        [
+          "Hinsetzen.",
+          "Auf den Boden, an eine Wand gelehnt. Nicht herumlaufen."
+        ],
+        [
+          "Die {number} nach Aspirin fragen.",
+          "300 mg, gekaut, wenn keine Allergie besteht."
+        ],
+        [
+          "Ruhig und warm halten.",
+          "Dableiben, bis Hilfe kommt."
+        ],
+        [
+          "Zusammenbruch?",
+          "Karte {unconscious}."
+        ]
+      ],
+      "dont": [
+        "nachlegen oder Alkohol trinken",
+        "abwarten, ob es vorbeigeht"
+      ],
+      "note": "Hängendes Gesicht, ein schwacher Arm oder undeutliche Sprache? Das kann ein Schlaganfall sein: sofort {number} anrufen und Uhrzeit merken."
+    },
+    "panic": {
+      "title": "Panik oder Horrortrip",
+      "signs": "Todesangst, Verwirrung, rasende Gedanken, aber wach und normale Atmung.",
+      "steps": [
+        [
+          "An einen ruhigen Ort gehen.",
+          "Leise, gedimmt, nicht zu heiß, weg von Fenstern, Straßen und Wasser."
+        ],
+        [
+          "Eine Person redet.",
+          "Langsam und einfach: „Du hast etwas genommen. Es geht vorbei. Ich bleibe bei dir.“"
+        ],
+        [
+          "Zusammen atmen.",
+          "Langsam, länger aus als ein."
+        ],
+        [
+          "Mitgehen, nicht diskutieren.",
+          "Wasser, Decke oder andere Musik anbieten. Vor dem Berühren fragen."
+        ],
+        [
+          "Bleiben, bis es vorbei ist.",
+          "Nie allein lassen."
+        ]
+      ],
+      "dont": [
+        "festhalten, außer bei Gefahr",
+        "Alkohol oder andere Substanzen zum Runterkommen geben"
+      ],
+      "note": "{number} anrufen bei Brustschmerzen, Krampfanfall, sehr heißer Haut oder wenn du für die Sicherheit nicht sorgen kannst."
+    },
+    "call": {
+      "title": "{number} anrufen",
+      "steps": [
+        [
+          "Wo du bist.",
+          "Adresse, Stockwerk, Eingang. Schick jemanden dem Rettungswagen entgegen."
+        ],
+        [
+          "Was passiert.",
+          "Wach? Atmung? Krampfanfall? Sehr heiß?"
+        ],
+        [
+          "Was genommen wurde und wie viel.",
+          "Wenn unsicher: die größtmögliche Menge."
+        ],
+        [
+          "Wann und wie.",
+          "Geschluckt, geschnupft, geraucht, gespritzt."
+        ],
+        [
+          "Was noch.",
+          "Alkohol, Medikamente, andere Substanzen."
+        ],
+        [
+          "Wer.",
+          "Alter und bekannte Erkrankungen."
+        ]
+      ],
+      "note": "Erst auflegen, wenn man es dir sagt. Der Rettungsdienst ist da, um zu behandeln, nicht um zu urteilen: Ehrliche Antworten helfen. Heb Reste oder Verpackung auf."
+    },
+    "about": {
+      "title": "So nutzt du die Karten",
+      "text": [
+        "Lies sie, bevor du sie brauchst. Jede Substanzkarte zeigt die Nummern der passenden Notfallkarten.",
+        "Die {number} gilt in der ganzen EU und in der Schweiz. Für andere Länder hier eintragen:"
+      ],
+      "small": [
+        "Informationen zur Risikominimierung, keine medizinische Beratung. Dosen und Risiken vor Gebrauch prüfen. Die Karten ersetzen keinen Erste-Hilfe-Kurs.",
+        "Erste Hilfe nach den Leitlinien 2025 des European Resuscitation Council und des Resuscitation Council UK sowie Hinweisen des NHS. Substanzdaten: TripSit."
+      ]
+    }
+  }
+}

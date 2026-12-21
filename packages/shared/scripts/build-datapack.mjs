@@ -88,6 +88,13 @@ const legendOrder = [
 /** Card "Don't mix with" chips (web AVOID_STATUSES), most severe first. */
 const AVOID_STATUSES = ["dangerous", "serotoninsyndrome", "unsafe"];
 
+/** Within a severity, the substances people most often mix come first (web comboRank). */
+const comboPriority = readJson("packages/shared/data/combo-priority.json");
+const comboRank = (key) => {
+  const index = comboPriority.indexOf(key);
+  return index === -1 ? comboPriority.length : index;
+};
+
 /** Ten substances the combo matrix opens with (web data/config.ts commonSubstanceKeys). */
 const COMMON_SUBSTANCE_KEYS = [
   "amphetamines",
@@ -1013,7 +1020,7 @@ function pickTiming(duration, route) {
  * (web spreadLabels) against measured text widths.
  */
 function chartForApps(chart, t) {
-  const base = { route: chart.route, routeLabel: getRouteLabel(chart.route), routeIcon: getRouteIcon(chart.route) };
+  const base = { route: chart.route, routeLabel: getRouteLabel(chart.route, t), routeIcon: getRouteIcon(chart.route) };
   if (!chart.chartable) {
     return { ...base, chartable: false, rows: chart.rows.map(({ level, amount }) => ({ level, amount })) };
   }
@@ -1161,7 +1168,11 @@ function buildCards({ localeBundle, enBundle, columns, matrix, drugs, hr, substa
           lastUpdated: cell.lastUpdated ?? null,
         }];
       })
-      .sort((a, b) => AVOID_STATUSES.indexOf(a.statusKey) - AVOID_STATUSES.indexOf(b.statusKey));
+      .sort(
+        (a, b) =>
+          AVOID_STATUSES.indexOf(a.statusKey) - AVOID_STATUSES.indexOf(b.statusKey) ||
+          comboRank(a.key) - comboRank(b.key)
+      );
 
     const caution = columns
       .filter((other) => other.key !== key)
@@ -1179,7 +1190,8 @@ function buildCards({ localeBundle, enBundle, columns, matrix, drugs, hr, substa
           peerReviewed: cell.peerReviewed,
           lastUpdated: cell.lastUpdated ?? null,
         }];
-      });
+      })
+      .sort((a, b) => comboRank(a.key) - comboRank(b.key));
 
     const sourceIds = new Set(column.review.origin === "tripsit" ? ["tripsit"] : []);
     if (data.margin?.source) sourceIds.add(data.margin.source);

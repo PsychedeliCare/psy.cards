@@ -59,8 +59,18 @@ export function getRouteIcon(route: string): string {
   return ROUTE_ICONS[routeKey(route)] ?? "record-fill";
 }
 
-export function getRouteLabel(route: string): string {
-  return route.replace(/_/g, " ");
+/**
+ * Plain-language route name ("Snorted", not "Insufflated"). `translate` looks
+ * up a UI key and returns the key itself when it is missing.
+ */
+export function getRouteLabel(route: string, translate?: (key: string) => string): string {
+  const fallback = route.replace(/_/g, " ");
+  if (!translate) return fallback;
+  const key = `doseRoutes.${routeKey(route)}`;
+  const label = translate(key);
+  if (label === key) return fallback;
+  const variant = route.match(/\(([^)]+)\)/)?.[1];
+  return variant ? `${label} (${variant})` : label;
 }
 
 type ParsedAmount = {

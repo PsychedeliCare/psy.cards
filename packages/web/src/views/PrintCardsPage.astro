@@ -1,6 +1,8 @@
 ---
 import Layout from "../components/Layout.astro";
 import PrintCardPair from "../components/print/PrintCardPair.astro";
+import PrintEmergencyDeck from "../components/print/PrintEmergencyDeck.astro";
+import { getEmergencyUi } from "../lib/emergency-cards";
 import { getColumns } from "../data/config";
 import type { Locale } from "../i18n/locales";
 import { localeLabels, localePath, locales } from "../i18n/locales";
@@ -51,6 +53,17 @@ const galleryPath = localePath(locale, "/print-cards");
       </div>
     </header>
 
+    <section class="print-gallery-emergency">
+      <h2>{getEmergencyUi(locale).deckTitle}</h2>
+      <p>{getEmergencyUi(locale).deckIntro}</p>
+      <div class="print-gallery-emergency__sheets print-root">
+        <PrintEmergencyDeck locale={locale} siteOrigin={siteOrigin} spread={true} />
+      </div>
+      <div class="print-gallery-links">
+        <a href={localePath(locale, "/print/emergency")}>{t(locale, ui, "print.openPrintView")}</a>
+      </div>
+    </section>
+
     <div class="print-gallery-grid">
       {
         columns.map((column) => {
@@ -93,3 +106,8 @@ const galleryPath = localePath(locale, "/print-cards");
     </div>
   </main>
 </Layout>
+
+<script>
+  import { fitPrintFaces } from "../scripts/fit-print.ts";
+  void fitPrintFaces();
+</script>

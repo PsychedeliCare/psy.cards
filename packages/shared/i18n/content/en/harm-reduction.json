@@ -1,10 +1,11 @@
 {
   "lsd": {
+    "key": "A bitter or numbing blotter isn't LSD: spit it out. It may be an NBOMe, which can kill.",
     "dose": "Blotters rarely match their label: start with half a tab and wait 2 hours before taking more.",
-    "prepare": "Ehrlich reagent turns purple for LSD. A bitter or numbing blotter is likely an NBOMe: spit it out.",
+    "prepare": "Test it: Ehrlich reagent turns purple with LSD. Have a sober sitter and a calm place.",
     "spacing": {
       "value": "2 weeks",
-      "label": "Tolerance",
+      "label": "between trips",
       "text": "Tolerance builds overnight, lasts ~2 weeks and carries over to mushrooms and mescaline."
     },
     "dependence": "Not compulsive: tolerance makes repeated use pointless.",
@@ -57,11 +58,12 @@
     ]
   },
   "mushrooms": {
-    "dose": "Potency varies between species and batches. Weigh them; start around 1 g with a new batch.",
+    "key": "Never eat a wild mushroom you can't identify with certainty: lookalikes can destroy your liver.",
+    "dose": "Ranges are for dried mushrooms. Potency varies between species and batches: weigh them and start around 1 g.",
     "prepare": "Effects can take up to 2 hours: don't redose early. Ginger tea helps with nausea.",
     "spacing": {
       "value": "2 weeks",
-      "label": "Tolerance",
+      "label": "between trips",
       "text": "Tolerance lasts ~2 weeks and is shared with LSD and mescaline."
     },
     "dependence": "Not compulsive: tolerance makes repeated use pointless.",
@@ -86,7 +88,7 @@
       "signs": [
         "Extreme panic or confusion",
         "Danger to self or others",
-        "Severe stomach pain hours later (wrong mushroom)"
+        "Vomiting or stomach pain 6+ hours later (wrong mushroom)"
       ],
       "actions": [
         "Move somewhere calm, quiet and dim",
@@ -114,11 +116,12 @@
     ]
   },
   "dmt": {
+    "key": "Ayahuasca contains an MAOI: it can be deadly with antidepressants, MDMA or stimulants.",
     "dose": "Use a milligram scale: 10–15 mg vaporised is light, breakthrough doses start around 25 mg.",
     "prepare": "Sit or lie down before inhaling and let a sitter take the pipe: you can lose your body within seconds.",
     "spacing": {
-      "value": "Integrate",
-      "label": "Little tolerance",
+      "value": "Take breaks",
+      "label": "time to process it",
       "text": "Tolerance barely builds, but take time to process each experience before repeating."
     },
     "dependence": "Not compulsive. Tolerance barely builds.",
@@ -171,11 +174,12 @@
     ]
   },
   "mescaline": {
+    "key": "Slow to start: wait at least 3 hours before you even think of taking more.",
     "dose": "Doses are for mescaline HCl. Cactus potency varies widely: start with a small portion.",
-    "prepare": "Expect strong nausea and a slow onset (1–3 h). Don't redose before 3 hours.",
+    "prepare": "Expect strong nausea and a slow onset (1–3 h). Plan a safe place and keep the next day free.",
     "spacing": {
       "value": "2 weeks",
-      "label": "Tolerance",
+      "label": "between trips",
       "text": "Tolerance lasts ~2 weeks and is shared with LSD and mushrooms."
     },
     "dependence": "Not compulsive: tolerance makes repeated use pointless.",
@@ -228,12 +232,13 @@
     ]
   },
   "dox": {
+    "key": "Often sold as LSD but takes up to 3 hours to start. Never take more because \"nothing happens\".",
     "dose": "Potency varies 5× across the family (DOB, DOC, DOI, DOM).",
     "prepare": "Often sold on blotters as LSD. Ehrlich reagent: purple = LSD, no change = possibly DOx.",
     "marginNote": "No human data. Overdoses mostly follow mistaking DOx for LSD or redosing before it kicks in.",
     "spacing": {
       "value": "2 weeks",
-      "label": "Tolerance",
+      "label": "between trips",
       "text": "Shares tolerance with other psychedelics. The trip itself can last a whole day."
     },
     "dependence": "Not compulsive.",
@@ -286,12 +291,13 @@
     ]
   },
   "nbomes": {
+    "key": "Can kill at doses close to normal ones. The safest choice is not to take it.",
     "dose": "Active below 1 mg: impossible to dose by eye. Never snort or swallow powders or liquids.",
     "prepare": "Bitter or numbing taste = likely NBOMe. If you expected LSD, spit it out.",
     "marginNote": "No reliable safety margin: deaths reported at doses close to normal ones.",
     "spacing": {
       "value": "2 weeks",
-      "label": "Tolerance",
+      "label": "between trips",
       "text": "Shares tolerance with other psychedelics. Safer to avoid entirely."
     },
     "dependence": "Not compulsive.",
@@ -344,12 +350,13 @@
     ]
   },
   "2c-x": {
+    "key": "A few milligrams make a big difference: weigh every dose on a milligram scale.",
     "dose": "Other 2Cs differ a lot in strength: never swap doses between them.",
-    "prepare": "Weigh with a milligram scale. Test unknown powders: some '2C-B' is another 2C or an NBOMe.",
+    "prepare": "Test unknown powders: some '2C-B' is another 2C or an NBOMe.",
     "marginNote": "No safety-ratio data. Steep dose curve: a few mg make a big difference.",
     "spacing": {
       "value": "2 weeks",
-      "label": "Tolerance",
+      "label": "between trips",
       "text": "Shares tolerance with other psychedelics."
     },
     "dependence": "Not compulsive.",
@@ -402,12 +409,13 @@
     ]
   },
   "2c-t-x": {
+    "key": "Never snort it and never mix it with MAOIs: both have killed people.",
     "dose": "Slow onset (1–2 h): don't redose. Never snort.",
     "prepare": "Weigh with a milligram scale and dissolve in water to split doses accurately.",
     "marginNote": "No safety-ratio data. Deaths reported with 2C-T-7 and 2C-T-21, some after snorting or with MAOIs.",
     "spacing": {
       "value": "2 weeks",
-      "label": "Tolerance",
+      "label": "between trips",
       "text": "Shares tolerance with other psychedelics."
     },
     "dependence": "Not compulsive.",
@@ -460,12 +468,13 @@
     ]
   },
   "5-meo-xxt": {
+    "key": "Never combine with ayahuasca or any other MAOI: it can be fatal.",
     "dose": "Several times stronger than DMT: start at 2–3 mg on a milligram scale.",
     "prepare": "Lie down with a sober sitter. Losing control of the body and vomiting are common.",
     "marginNote": "No safety-ratio data. Fatal reactions reported when combined with MAOIs (e.g. ayahuasca).",
     "spacing": {
-      "value": "Integrate",
-      "label": "Little tolerance",
+      "value": "Take breaks",
+      "label": "time to process it",
       "text": "Overwhelming even at low doses: take time to integrate before repeating."
     },
     "dependence": "Not compulsive.",
@@ -488,13 +497,13 @@
     ],
     "overdose": {
       "signs": [
-        "Unresponsive for over 30 minutes",
+        "Weak breathing, blue lips; or no response after 30 minutes",
         "Vomiting while lying on their back",
         "Seizures"
       ],
       "actions": [
         "Recovery position to keep the airway clear",
-        "Call 112 for seizures or no response after 30 minutes",
+        "Call 112 straight away for weak breathing or seizures, or if there's no response after 30 minutes",
         "Tell paramedics about any MAOI"
       ]
     },
@@ -518,12 +527,13 @@
     ]
   },
   "cannabis": {
-    "dose": "Edibles: start with 5 mg THC or less and wait 2 hours. They last 4–10 hours.",
+    "key": "Edibles hit late and hard: take 5 mg THC or less and wait 2 hours before more.",
+    "dose": "Smoked or vaped: take one or two puffs and wait 10 minutes. Edibles last 4–10 hours.",
     "prepare": "Skip the tobacco; vaping flower is gentler on the lungs. Don't drive for at least 6 hours.",
     "marginNote": "No known fatal overdose. Greening out is unpleasant but passes.",
     "spacing": {
       "value": "Not daily",
-      "label": "Tolerance break",
+      "label": "breaks reset tolerance",
       "text": "Daily use builds dependence. A 2–4 week break resets tolerance."
     },
     "dependence": "About 1 in 10 users become dependent, more with daily use.",
@@ -576,11 +586,12 @@
     ]
   },
   "ketamine": {
+    "key": "Never with alcohol, GHB or opioids. Never alone, never near water.",
     "dose": "Start with a small bump (10–20 mg) and wait 15 minutes: more tips into a K-hole fast.",
     "prepare": "Crush finely, use your own straw and rinse your nose with water afterwards.",
     "spacing": {
       "value": "Rarely",
-      "label": "Protect your bladder",
+      "label": "weeks between sessions",
       "text": "Weekly or more use drives bladder damage and dependence. Leave weeks between sessions."
     },
     "dependence": "Tolerance and compulsive use build quickly with frequent use.",
@@ -633,12 +644,13 @@
     ]
   },
   "mxe": {
-    "dose": "About 3× stronger than ketamine. Wait an hour before redosing.",
+    "key": "About 3× stronger than ketamine and slower to start: never dose it like ketamine.",
+    "dose": "Start low and wait an hour before taking more.",
     "prepare": "Weigh with a milligram scale. Lasts 3–6 h, with after-effects into the next day.",
     "marginNote": "No safety-ratio data; much stronger than ketamine.",
     "spacing": {
       "value": "Rarely",
-      "label": "Protect your bladder",
+      "label": "weeks between sessions",
       "text": "Like ketamine, frequent use risks bladder damage and dependence."
     },
     "dependence": "Similar to ketamine: compulsive use with frequent dosing.",
@@ -691,11 +703,12 @@
     ]
   },
   "dxm": {
-    "dose": "Doses scale with body weight (mg/kg). Set your weight to see doses in mg.",
-    "prepare": "Only use products where DXM is the ONLY active ingredient: paracetamol, antihistamines or guaifenesin can be deadly at these doses.",
+    "key": "Only products where DXM is the ONLY active ingredient: added paracetamol can kill at these doses.",
+    "dose": "Doses depend on body weight (mg/kg): at 70 kg, the common range is 175–525 mg.",
+    "prepare": "Check the label for paracetamol, antihistamines and guaifenesin. Never with antidepressants.",
     "spacing": {
       "value": "2 weeks",
-      "label": "Spacing",
+      "label": "between trips",
       "text": "Leave 1–2 weeks between trips so tolerance and serotonin can recover."
     },
     "dependence": "Tolerance and compulsive use reported with regular use.",
@@ -748,11 +761,12 @@
     ]
   },
   "nitrous": {
-    "dose": "One balloon at a time, normal breaths of air in between. Never inhale straight from a cracker or tank, or with a bag over your head.",
-    "prepare": "Fill a balloon first: gas straight from the canister is freezing and burns lips and throat. Sit down.",
+    "key": "Always from a balloon, always sitting. Never with a mask or a bag, never straight from a tank.",
+    "dose": "One balloon at a time, with normal breaths of air in between.",
+    "prepare": "Gas straight from the canister is freezing and burns lips and throat: fill a balloon first.",
     "spacing": {
-      "value": "Breaks",
-      "label": "Protect your nerves",
+      "value": "Rarely",
+      "label": "to protect your nerves",
       "text": "Heavy or frequent use depletes vitamin B12, causing numbness and nerve damage."
     },
     "dependence": "Mostly psychological; heavy repeated use is common.",
@@ -805,11 +819,12 @@
     ]
   },
   "amphetamines": {
+    "key": "Chest pain, confusion or a very high temperature is an emergency: stop and call 112.",
     "dose": "Purity varies wildly: start small and wait before redosing.",
     "prepare": "Eat first, plan your sleep and sip water. Use your own straw.",
     "spacing": {
       "value": "Days off",
-      "label": "No binges",
+      "label": "between uses",
       "text": "Avoid consecutive days; sleep and eat properly before next time. Comedowns build with each day of use."
     },
     "dependence": "Moderate for speed, very high for crystal meth.",
@@ -862,11 +877,12 @@
     ]
   },
   "mdma": {
-    "dose": "Upper limit: 1.5 mg/kg for men, 1.3 mg/kg for women. Set your body below to calculate.",
+    "key": "Overheating is what kills: take breaks, cool off, sip water and don't take more.",
+    "dose": "Upper limit: men 1.5 mg/kg (80 kg: 120 mg), women 1.3 mg/kg (60 kg: 78 mg).",
     "prepare": "Test it (drug checking, Marquis + Simon's). Pills often contain 150 mg or more: start with a quarter or half.",
     "spacing": {
       "value": "3 months",
-      "label": "3-month rule",
+      "label": "between uses",
       "text": "Serotonin needs time to recover. More often means weaker highs and harder comedowns."
     },
     "dependence": "Frequent use erodes the effects and mood.",
@@ -889,7 +905,7 @@
     ],
     "overdose": {
       "signs": [
-        "Very high temperature, no sweating",
+        "Very hot skin, high temperature",
         "Confusion, stiff muscles, seizures",
         "Collapse"
       ],
@@ -919,11 +935,12 @@
     ]
   },
   "cocaine": {
+    "key": "Chest pain can strike at any age: stop and call 112. Alcohol makes it more toxic to your heart.",
     "dose": "Purity in Europe is often high: start with a small line (20–30 mg) and wait 20 minutes.",
     "prepare": "Use your own straw (hepatitis C). Rinse your nose afterwards. Test for adulterants if you can.",
     "spacing": {
       "value": "Days off",
-      "label": "Break the cycle",
+      "label": "between uses",
       "text": "Craving builds fast: avoid consecutive days and all-night binges. Set a limit before you start."
     },
     "dependence": "Short highs drive compulsive redosing; crack even more so.",
@@ -976,8 +993,9 @@
     ]
   },
   "caffeine": {
+    "key": "Never measure pure caffeine powder by eye: a single teaspoon can kill.",
     "dose": "Coffee ≈ 80–100 mg · energy drink ≈ 80 mg/250 ml · pills 100–200 mg.",
-    "prepare": "Pure caffeine powder is dangerous: a teaspoon can kill. Never measure by eye.",
+    "prepare": "Check the label on pills and energy drinks, and count every source.",
     "spacing": {
       "value": "≤ 400 mg",
       "label": "Per day",
@@ -1033,6 +1051,7 @@
     ]
   },
   "alcohol": {
+    "key": "Can't wake them? Recovery position, call 112, and never leave them to sleep it off.",
     "dose": "1 unit = 10 ml of pure alcohol: about half a pint of beer or a single shot.",
     "prepare": "Eat first, alternate with water and set a limit. Never drive.",
     "spacing": {
@@ -1090,11 +1109,12 @@
     ]
   },
   "ghb/gbl": {
-    "dose": "Measure with an oral syringe. GBL is about twice as strong as GHB. Wait at least 2 hours before more.",
-    "prepare": "Never with alcohol. Write down your dosing times or set a timer, and tell a friend.",
+    "key": "Never with alcohol or other downers: a little too much and breathing can stop.",
+    "dose": "Ranges are for pure GHB. Liquids vary and GBL is about twice as strong: use an oral syringe and wait 2 hours or more.",
+    "prepare": "Write down your dosing times or set a timer, and tell a friend what you've taken.",
     "spacing": {
       "value": "Never daily",
-      "label": "Dependence",
+      "label": "dependence within weeks",
       "text": "Daily use can cause dependence within weeks; withdrawal can be life-threatening: stop with medical help."
     },
     "dependence": "Rated moderate in 2007, but daily use leads to severe dependence.",
@@ -1147,8 +1167,9 @@
     ]
   },
   "opioids": {
+    "key": "Never use alone, and keep naloxone within reach: breathing can stop within minutes.",
     "dose": "Potency varies 100× between opioids (fentanyl and nitazenes work in micrograms) and tolerance drops after a few days off.",
-    "prepare": "Carry naloxone, never use alone, test for fentanyl or nitazenes and try a small test dose first.",
+    "prepare": "Test for fentanyl and nitazenes, and always try a small test dose first.",
     "spacing": {
       "value": "Use less",
       "label": "After any break",
@@ -1204,12 +1225,13 @@
     ]
   },
   "tramadol": {
+    "key": "Can cause seizures, above all beyond 300 mg. Never more than 400 mg a day.",
     "dose": "Ceiling effect: more tramadol mainly adds seizure risk, not more euphoria.",
     "prepare": "Avoid with epilepsy, antidepressants or other serotonergic drugs.",
     "marginNote": "No safety-ratio data. Seizure risk rises above ~300 mg; never exceed 400 mg/day.",
     "spacing": {
       "value": "Not daily",
-      "label": "Dependence",
+      "label": "risk of dependence",
       "text": "Daily use leads to opioid dependence and a difficult withdrawal."
     },
     "dependence": "Opioid dependence plus antidepressant-like withdrawal.",
@@ -1262,11 +1284,12 @@
     ]
   },
   "benzodiazepines": {
+    "key": "Never with alcohol, opioids or GHB. After regular use, never stop suddenly.",
     "dose": "Benzos differ 20× in strength: 0.5 mg alprazolam ≈ 10 mg diazepam.",
     "prepare": "Fake 'Xanax' and street pills often contain stronger benzos. Start with a fraction and don't redose.",
     "spacing": {
       "value": "2–4 weeks",
-      "label": "Maximum course",
+      "label": "maximum if daily",
       "text": "Daily use beyond 2–4 weeks causes dependence. After regular use, never stop suddenly: taper."
     },
     "dependence": "Withdrawal after regular use can cause seizures.",
@@ -1296,7 +1319,7 @@
       "actions": [
         "Recovery position, call 112",
         "Stay with them",
-        "Tell paramedics about alcohol or opioids"
+        "Give naloxone if you have it: fake pills may contain opioids"
       ]
     },
     "effects": [
@@ -1319,12 +1342,13 @@
     ]
   },
   "maois": {
+    "key": "The danger is in the mix: MDMA, antidepressants, stimulants and even aged cheese can kill.",
     "dose": "Prescription antidepressants or traditional preparations (ayahuasca, Syrian rue). Not used on their own recreationally.",
     "prepare": "Check every drug and medication with a pharmacist. With irreversible MAOIs, avoid tyramine-rich foods (aged cheese, cured meat).",
     "marginNote": "No safety-ratio data. The danger lies in combinations, not the MAOI alone.",
     "spacing": {
       "value": "2 weeks",
-      "label": "Washout",
+      "label": "still active after stopping",
       "text": "Irreversible MAOIs keep acting up to 2 weeks after the last dose. Harmala lasts about a day."
     },
     "dependence": "Not addictive.",
@@ -1377,8 +1401,9 @@
     ]
   },
   "ssris": {
+    "key": "Never skip or stop doses to take other drugs. Never mix with MAOIs, tramadol or DXM.",
     "dose": "Prescription antidepressants: take as prescribed.",
-    "prepare": "SSRIs blunt MDMA and psychedelics. Don't skip doses to 'make room': it is risky and destabilising.",
+    "prepare": "SSRIs blunt MDMA and psychedelics. Taking more to compensate is dangerous.",
     "spacing": {
       "value": "As prescribed",
       "label": "Don't stop suddenly",

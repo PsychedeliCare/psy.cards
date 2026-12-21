@@ -116,15 +116,23 @@ test("CardFront pairs 50/50 dose + vivid hologram tile, keeps gentle sheet overl
     "CardFront must keep MoleculeFigure untouched in the header"
   );
 
-  // 50% / 50% top row on CardFront: Dose (psy-span-6) + unframed 1:1 square hologram slot (psy-span-6).
-  assert.ok(css.includes(".psy-span-6 { grid-column: span 6; }"), "CSS must define .psy-span-6");
+  // Key message first, with the hologram beside it (not inside its tile); dose gets a full row.
+  assert.ok(css.includes(".psy-span-12 { grid-column: span 12; }"), "CSS must define .psy-span-12");
   assert.ok(
-    cardFront.includes('hologramSlug ? "psy-span-6" : "psy-span-12"'),
-    "CardFront dose tile must span 6 columns alongside hologram slot"
+    cardFront.includes('class="psy-lead psy-span-12"') && cardFront.includes('class="psy-tile psy-tile--key"'),
+    "CardFront must open with the full-width key message"
   );
   assert.ok(
-    cardFront.includes('class="psy-holo-slot psy-span-6"'),
-    "CardFront must render unframed 50%-width .psy-holo-slot next to dose"
+    cardFront.indexOf("psy-tile--key") < cardFront.indexOf("psy-tile--dose"),
+    "the key message must come before the dose"
+  );
+  assert.ok(
+    cardFront.includes('class="psy-holo-slot"'),
+    "CardFront must render the hologram slot"
+  );
+  assert.ok(
+    cardFront.indexOf('class="psy-holo-slot"') < cardFront.indexOf("psy-tile--key"),
+    "the hologram must sit to the left of the key message"
   );
   assert.ok(
     !cardFront.includes("psy-tile--holo"),
@@ -173,7 +181,7 @@ test("CardFront pairs 50/50 dose + vivid hologram tile, keeps gentle sheet overl
     "backside .psy-holo__foil must be monochrome rather than iridescent rainbow"
   );
 
-  // Header floating synonym word cloud + top-right out-of-flow category badge + raised 1:1 hologram + URL/version/Sources footer.
+  // Header floating synonym word cloud + category badge + 1:1 hologram + URL/version/Sources footer.
   assert.ok(
     !cardFront.includes('class="psy-head__meta"'),
     "CardFront must remove .psy-head__meta from .psy-face__sheet"
@@ -187,12 +195,16 @@ test("CardFront pairs 50/50 dose + vivid hologram tile, keeps gentle sheet overl
     ".psy-head__cloud.has-mol must reserve right clearance so synonyms never overlap MoleculeFigure"
   );
   assert.ok(
-    /\.psy-holo-slot\s*>\s*\.psy-head__group\s*\{[^}]*position:\s*absolute/s.test(css),
-    "category badge (.psy-head__group) must be positioned out-of-flow in the top-right corner of .psy-holo-slot without shifting the hologram down"
+    /<div class="psy-holo-slot">(?:(?!<\/div>)[\s\S])*<\/div>\s*\)\}\s*<section class="psy-tile psy-tile--key"/.test(cardFront),
+    "the hologram must sit beside the highlighted key message, not inside it"
   );
   assert.ok(
-    /\.psy-holo-box\s*\{[^}]*top:\s*-0\.58em;[^}]*max-width:\s*10\.6em;/s.test(css),
-    ".psy-holo-box must sit closer to the top border with compact 1:1 scale so Spacing does not cover its lower third"
+    cardFront.indexOf('class="psy-head__group"') < cardFront.indexOf("</header>"),
+    "the category badge must sit in the header"
+  );
+  assert.ok(
+    /\.psy-holo-slot\s*\{[^}]*flex:\s*none;/s.test(css),
+    ".psy-holo-slot must keep its size so the key message wraps instead of shrinking it"
   );
 
   for (const [name, source] of [
@@ -228,7 +240,7 @@ test("CardFront pairs 50/50 dose + vivid hologram tile, keeps gentle sheet overl
   );
 });
 
-test("6-column DoseScale (widthEm = 9.5) places labels and ticks without overlap across chartable substances", () => {
+test("DoseScale at half card width (widthEm = 9.5) places labels and ticks without overlap across chartable substances", () => {
   const drugs = readJson(new URL("drugs/drugs.json", repoRoot));
   const widthEm = 9.5;
   const fontEm = 0.68;

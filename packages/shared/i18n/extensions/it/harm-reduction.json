@@ -1,40 +1,41 @@
 {
   "x-mmc": {
-    "dose": "Pesa le dosi su una bilancia al milligrammo. L'assunzione orale (50–150 mg) dura di più e innesca meno ridosaggio compulsivo rispetto allo sniffare (20–60 mg).",
-    "prepare": "Fai analizzare se possibile: la «3-MMC» è spesso sostituita con 2-MMC, 3-CMC o 4-CMC. Prepara in anticipo un limite rigido per la sessione e riponi il resto.",
+    "key": "La trappola è la voglia di riprenderne: fissa il limite prima e metti via il resto.",
+    "dose": "Pesala. Ingerita (50–150 mg) dura di più e dà meno voglia di riprenderne che sniffata (20–60 mg).",
+    "prepare": "Falla analizzare: la «3-MMC» è spesso 2-MMC, 3-CMC o 4-CMC.",
     "spacing": {
       "value": "4–6 sett.",
-      "label": "Recupero",
-      "text": "I catinoni serotoninergici esauriscono le monoamine e causano un forte impulso a ridosare. Distanzia le sessioni di almeno un mese e fissa un limite prima di iniziare."
+      "label": "tra una sessione e l'altra",
+      "text": "Lascia almeno un mese tra le sessioni, così umore e sonno si riprendono."
     },
-    "dependence": "Forte impulso a ridosare appena gli effetti calano; le sessioni possono facilmente scalare a grammi e portare a dipendenza psicologica.",
+    "dependence": "Forte voglia di riprenderne: si arriva facilmente a più grammi.",
     "risks": [
       {
         "icon": "repeat-bold",
-        "title": "Ridosaggio compulsivo",
-        "text": "La breve durata innesca un craving intenso. Le sessioni di più giorni aumentano drasticamente il rischio di psicosi, esaurimento e crisi cardiovascolari."
+        "title": "Riprenderne",
+        "text": "L'effetto cala in fretta e la voglia è intensa. I binge portano a sfinimento, paranoia e psicosi."
       },
       {
         "icon": "heartbeat-fill",
         "title": "Cuore e surriscaldamento",
-        "text": "Aumenta battito cardiaco, pressione e temperatura corporea. La vasocostrizione può rendere le estremità fredde e bluastre."
+        "text": "Battito, pressione e temperatura salgono. Mani e ginocchia possono diventare fredde e blu."
       },
       {
         "icon": "flask-fill",
-        "title": "Analoghi sostituiti",
-        "text": "I campioni venduti come 3-MMC contengono spesso 2-MMC o catinoni clorurati (3-CMC/4-CMC) con sospetta neurotossicità più elevata."
+        "title": "Non è ciò che dice",
+        "text": "Spesso è un altro catinone. 3-CMC e 4-CMC sono sospettati di essere più tossici."
       }
     ],
     "overdose": {
       "signs": [
-        "Dolore al petto, battito molto rapido o irregolare",
-        "Febbre alta (>39 °C), sudorazione intensa, confusione",
-        "Convulsioni, agitazione estrema o psicosi paranoide"
+        "Dolore al petto, cuore veloce o irregolare",
+        "Febbre molto alta, confusione",
+        "Convulsioni, agitazione estrema, paranoia"
       ],
       "actions": [
-        "Smetti di ridosare; sposta la persona in un luogo fresco e tranquillo",
-        "Raffredda il corpo con panni umidi e fai bere acqua a piccoli sorsi",
-        "Chiama subito il 112 per dolore toracico, convulsioni, collasso o febbre alta"
+        "Chiama il 112 per dolore al petto, convulsioni, collasso o febbre alta",
+        "Rinfresca in un posto calmo: panni bagnati, ventaglio",
+        "Acqua a piccoli sorsi; posizione laterale se non risponde"
       ]
     },
     "effects": [
@@ -57,41 +58,42 @@
     ]
   },
   "amanita": {
-    "dose": "La potenza varia fino a 10× tra i cappelli: omogeneizza i cappelli essiccati in polvere o infuso e inizia basso (1–3 g). Amanita pantherina è 3–5× più potente.",
-    "prepare": "Mai mangiare cruda: essiccazione e cottura acida convertono l'acido ibotenico neuroeccitatorio in muscimolo. Evita le caramelle «Amanita» non regolate: spesso contengono sintetici nascosti.",
+    "key": "Mai mangiarne uno non identificato con certezza, e mai con alcol o altri depressori.",
+    "dose": "La forza varia fino a 10× tra i cappelli: macina quelli secchi, mescola bene e inizia da 1–3 g. A. pantherina è 3–5× più forte.",
+    "prepare": "Mai cruda: essiccarla e cuocerla la rende meno tossica. Evita le «gummies all'amanita»: molte nascondono altre droghe.",
     "spacing": {
       "value": "1–2 sett.",
-      "label": "Pausa",
-      "text": "Evita l'uso frequente: potenza imprevedibile e tolleranza GABA-A possono accumularsi e disturbare il sonno."
+      "label": "tra un uso e l'altro",
+      "text": "La forza è imprevedibile e l'uso frequente disturba il sonno: lascia almeno una settimana."
     },
-    "dependence": "Basso potenziale compulsivo, ma l'uso frequente ad alte dosi può causare ansia di rimbalzo GABAergica o disturbi del sonno.",
+    "dependence": "Bassa, ma l'uso frequente può dare ansia e sonno disturbato.",
     "risks": [
       {
         "icon": "skull-fill",
-        "title": "Sosia letali e adulteranti",
-        "text": "Non confondere mai con la mortale Amanita phalloides. Caramelle commerciali hanno causato ricoveri in terapia intensiva per 4-AcO-DMT o psilocibina non dichiarati."
+        "title": "Sosia mortali",
+        "text": "L'Amanita phalloides distrugge il fegato. Mai mangiare un fungo di cui non sei certo."
       },
       {
         "icon": "brain-fill",
-        "title": "Delirio e loop mentali",
-        "text": "Alte dosi o acido ibotenico non decarbossilato causano grave confusione, loop ripetitivi, spasmi muscolari involontari e comportamenti rischiosi."
+        "title": "Delirio",
+        "text": "Dosi alte: forte confusione, scatti muscolari, comportamento da sonnambulo."
       },
       {
         "icon": "wind-fill",
-        "title": "Depressione del SNC",
-        "text": "Il muscimolo è un agonista diretto GABA-A: mescolarlo con alcol, benzodiazepine, GHB o oppioidi rischia blackout, vomito da incoscienti e depressione respiratoria."
+        "title": "Depressori",
+        "text": "Con alcol, benzo, GHB od oppioidi: vomito da incoscienti, problemi respiratori."
       }
     ],
     "overdose": {
       "signs": [
-        "Grave confusione, delirio o agitazione incontrollabile",
-        "Contrazioni muscolari involontarie o convulsioni (acido ibotenico)",
-        "Incoscienza, respiro lento o vomito durante la sedazione"
+        "Forte confusione o agitazione",
+        "Scatti muscolari o convulsioni",
+        "Non si sveglia; respiro lento"
       ],
       "actions": [
-        "Non lasciare sola la persona; rimuovi i pericoli e mettila in posizione laterale di sicurezza se sedata",
-        "Non indurre il vomito; mantieni libere le vie aeree",
-        "Chiama il 112 per convulsioni, incoscienza, difficoltà respiratorie o dubbi sulla specie del fungo"
+        "Posizione laterale se è assonnata, e resta con la persona",
+        "Chiama il 112 per convulsioni, difficoltà a respirare o se non si sveglia",
+        "Chiama anche se il fungo può essere quello sbagliato: tienine un pezzo"
       ]
     },
     "effects": [
@@ -114,42 +116,43 @@
     ]
   },
   "synthetic-cannabinoids": {
-    "dose": "Non esiste una dose standard sicura: gli SCRA moderni agiscono in microgrammi e le erbe spruzzate hanno «hotspot» imprevedibili. Se usati, fai un singolo tiro minuscolo e attendi 15+ minuti.",
-    "prepare": "Infiorescenze CBD e svapo «THC» economici (PTC / Buddha Blue) sono vettori comuni di adulterazione. Usa il drug checking se disponibile e non assumere mai da solo.",
+    "key": "Non è cannabis: un solo tiro può causare convulsioni o fermare il respiro.",
+    "dose": "Non esiste una dose sicura: attivi in microgrammi e spruzzati in modo irregolare. Se proprio li usi: un tiro minuscolo e aspetta 15 minuti.",
+    "prepare": "Spesso nascosti nelle infiorescenze di CBD e nelle vape «THC» economiche. Fai analizzare e mai da solo.",
     "marginNote": "Margine stretto — segnalate overdose improvvise fatali",
     "spacing": {
       "value": "Non ogni giorno",
-      "label": "Dipendenza",
-      "text": "La desensibilizzazione CB1 è rapidissima; l'uso quotidiano porta presto a craving intenso e grave astinenza fisica."
+      "label": "rischio di dipendenza",
+      "text": "La tolleranza sale in fretta. L'uso quotidiano porta presto a craving e astinenza grave."
     },
-    "dependence": "Tolleranza e dipendenza fisica rapide; l'interruzione brusca dopo uso intenso può scatenare grave astinenza (vomito, tremori, panico, convulsioni).",
+    "dependence": "Dipendenza rapida; l'astinenza può dare vomito, panico e convulsioni.",
     "risks": [
       {
         "icon": "lightning-fill",
         "title": "Convulsioni e psicosi",
-        "text": "A differenza della cannabis naturale, gli agonisti pieni CB1 causano spesso convulsioni generalizzate, agitazione estrema, catatonia e psicosi acuta."
+        "text": "Molto più spesso che con la cannabis, con agitazione estrema."
       },
       {
         "icon": "heartbeat-fill",
-        "title": "Cuore e danni d'organo",
-        "text": "Associati a grave tachicardia, aritmie, infarto, ictus e insufficienza renale acuta — anche in persone giovani e sane."
+        "title": "Cuore",
+        "text": "Battito veloce o irregolare, infarto e ictus, anche nei giovani."
       },
       {
         "icon": "wind-fill",
-        "title": "Collasso improvviso e apnea",
-        "text": "Analoghi molto potenti (es. MDMB-4en-PINACA) possono causare perdita di coscienza improvvisa e depressione respiratoria fatale."
+        "title": "Collasso improvviso",
+        "text": "I più forti possono farti svenire di colpo e fermare il respiro."
       }
     ],
     "overdose": {
       "signs": [
-        "Convulsioni, panico estremo o confusione/psicosi violenta",
-        "Incoscienza, respiro rallentato o labbra bluastre",
-        "Forte dolore al petto, battito rapido/irregolare o vomito ripetuto"
+        "Convulsioni, confusione violenta o panico",
+        "Non si sveglia; respiro lento, labbra blu",
+        "Dolore al petto, cuore irregolare, vomito ripetuto"
       ],
       "actions": [
-        "Chiama subito il 112 — le overdose da cannabinoidi sintetici possono diventare fatali rapidamente",
-        "Metti in posizione laterale di sicurezza se incosciente; proteggi la testa durante le convulsioni senza bloccare",
-        "Mantieni l'ambiente calmo e in penombra; informa i soccorritori del sospetto cannabinoide sintetico"
+        "Chiama subito il 112 e di' «cannabinoide sintetico»",
+        "Posizione laterale di sicurezza se è incosciente",
+        "Convulsioni: proteggi la testa, non bloccare la persona"
       ]
     },
     "effects": [
@@ -172,41 +175,42 @@
     ]
   },
   "kratom": {
-    "dose": "Pesa la foglia secca semplice: 2–3 g sono stimolanti, 3–5 g equilibrati, 5 g+ sedativi. Evita compresse e shot concentrati di 7-OH: agiscono come oppioidi potenti e molto assuefacenti.",
-    "prepare": "Idratati bene e inizia con dosi basse per ogni nuovo lotto. Il kratom inibisce fortemente gli enzimi CYP2D6 e CYP3A4: verifica i farmaci prescritti prima di combinarlo.",
+    "key": "Mai con oppioidi, benzo o alcol: la maggior parte dei decessi riguarda un mix.",
+    "dose": "Solo foglia essiccata: 2–3 g stimolano, da 5 g seda. Evita compresse e shot di 7-OH: agiscono come oppioidi forti.",
+    "prepare": "Prendi farmaci? Chiedi in farmacia: il kratom aumenta i livelli di molti medicinali. Con un lotto nuovo inizia basso.",
     "spacing": {
       "value": "2–3 giorni",
-      "label": "Non quotidiano",
-      "text": "L'uso quotidiano crea tolleranza oppioide in poche settimane e causa astinenza simil-influenzale, ansia e insonnia alla sospensione."
+      "label": "tra un uso e l'altro",
+      "text": "L'uso quotidiano crea tolleranza agli oppioidi in poche settimane, poi astinenza simil-influenzale, ansia e insonnia."
     },
-    "dependence": "L'uso quotidiano regolare porta a dipendenza fisica di tipo oppioide e astinenza; gli estratti concentrati di 7-OH accelerano molto la dipendenza.",
+    "dependence": "Ogni giorno dà dipendenza da oppioidi; con gli estratti di 7-OH molto prima.",
     "risks": [
       {
         "icon": "repeat-bold",
-        "title": "Dipendenza ed estratti 7-OH",
-        "text": "La foglia quotidiana causa astinenza oppioide; i prodotti isolati a 7-idrossimitraginina (7-OH) comportano rischi molto più alti di dipendenza e overdose."
+        "title": "Estratti",
+        "text": "I prodotti concentrati di 7-OH hanno un rischio molto più alto di dipendenza e overdose."
       },
       {
         "icon": "pill-fill",
-        "title": "Interazioni enzimatiche CYP",
-        "text": "Inibisce CYP2D6 e CYP3A4, potendo alzare pericolosamente i livelli ematici di oppioidi, benzodiazepine, antidepressivi e tramadolo."
+        "title": "Farmaci",
+        "text": "Può alzare pericolosamente i livelli di oppioidi, benzo, antidepressivi e tramadolo."
       },
       {
         "icon": "warning-fill",
-        "title": "Poliassunzione e tossicità rara",
-        "text": "La maggior parte dei decessi associati al kratom coinvolge mix con oppioidi, benzodiazepine o alcol. Segnalati rari danni epatici e convulsioni ad alte dosi."
+        "title": "Fegato e convulsioni",
+        "text": "Rari danni al fegato, e convulsioni a dosi alte."
       }
     ],
     "overdose": {
       "signs": [
-        "Nausea intensa, vomito, vertigini o vista instabile («wobbles»)",
-        "Sonnolenza estrema, parola impastata o respiro lento (specie in mix o con 7-OH)",
-        "Convulsioni, battito accelerato o forte agitazione"
+        "Forte sonnolenza, respiro lento",
+        "Vomito intenso, vertigini, vista tremolante",
+        "Convulsioni o forte agitazione"
       ],
       "actions": [
-        "Smetti di assumerne altro; riposa su un fianco e idratati lentamente",
-        "Somministra naloxone se incosciente o con respiro lento: inverte la depressione respiratoria μ-oppioide",
-        "Chiama il 112 per respiro lento, incoscienza, convulsioni o poliassunzione"
+        "Chiama il 112 per respiro lento, convulsioni o se non si sveglia",
+        "Somministra il naloxone se il respiro è lento",
+        "Posizione laterale di sicurezza e resta con la persona"
       ]
     },
     "effects": [
@@ -229,41 +233,42 @@
     ]
   },
   "poppers": {
-    "dose": "Fai 1–2 brevi inalazioni da seduto o sdraiato e respira aria fresca tra una presa e l'altra. Non ingoiare mai i poppers: anche un solo sorso può causare metaemoglobinemia fatale.",
-    "prepare": "MAI combinare con farmaci per la disfunzione erettile (sildenafil/Viagra, tadalafil/Cialis): il crollo della pressione può essere fatale. Evita il nitrito di isopropile (danni retinici).",
+    "key": "Mai con Viagra, Cialis o simili, e non ingerirli mai: entrambi possono uccidere.",
+    "dose": "Una o due inalazioni brevi, da seduti, con aria fresca in mezzo.",
+    "prepare": "Leggi l'etichetta: il nitrito di isopropile è legato a danni agli occhi. Lontano da pelle e fiamme.",
     "spacing": {
-      "value": "Fai pause",
-      "label": "Ossigenazione",
-      "text": "Distanzia le inalazioni e respira aria fresca tra un tiro e l'altro per limitare mal di testa, svenimenti e metaemoglobina."
+      "value": "Aria fresca",
+      "label": "tra un'inalazione e l'altra",
+      "text": "Inalare di continuo dà mal di testa e svenimenti e impedisce al sangue di trasportare ossigeno."
     },
-    "dependence": "Nessuna dipendenza fisica, ma l'uso ripetuto in una sessione aumenta mal di testa, svenimenti e rischio di metaemoglobinemia.",
+    "dependence": "Nessuna dipendenza fisica.",
     "risks": [
       {
         "icon": "prohibit-fill",
-        "title": "Fatale con Viagra / Cialis",
-        "text": "L'abbinamento con inibitori PDE5 (sildenafil, tadalafil, vardenafil) o farmaci nitrati per il cuore causa un crollo catastrofico della pressione."
+        "title": "Viagra e farmaci per il cuore",
+        "text": "Con farmaci per l'erezione o nitrati la pressione può crollare."
       },
       {
         "icon": "skull-fill",
-        "title": "Ingestione e metaemoglobinemia",
-        "text": "Bere il liquido — o inalazioni molto intense — ossida l'emoglobina impedendo il trasporto di ossigeno (labbra blu/pelle grigia). Fatale senza blu di metilene d'urgenza."
+        "title": "Ingerirli",
+        "text": "Il sangue non trasporta più ossigeno: pelle grigia, labbra blu. Può essere letale senza cure rapide."
       },
       {
         "icon": "eye-slash-fill",
-        "title": "Danni alla vista e ustioni",
-        "text": "Il nitrito di isopropile è fortemente legato alla «maculopatia da poppers» (macchia centrale). Il liquido ustiona pelle/labbra ed è molto infiammabile."
+        "title": "Occhi e ustioni",
+        "text": "Può lasciare una macchia cieca. Il liquido ustiona la pelle ed è molto infiammabile."
       }
     ],
     "overdose": {
       "signs": [
-        "Labbra, unghie o pelle blu-grigiastre che non migliorano respirando (metaemoglobinemia)",
-        "Forti vertigini, svenimento, dolore al petto o collasso pressorio",
-        "Ingestione accidentale di qualsiasi quantità, o improvvisa macchia gialla/sfocata centrale nella vista"
+        "Labbra o pelle blu o grigie che non migliorano",
+        "Svenimento, dolore al petto, collasso",
+        "Qualsiasi quantità ingerita, o vista improvvisamente sfocata"
       ],
       "actions": [
-        "Sdraia la persona con le gambe sollevate in caso di svenimento; porta all'aria fresca",
-        "Chiama subito il 112 per pelle blu-grigia, dolore al petto, collasso o QUALSIASI ingestione (antidoto: blu di metilene EV)",
-        "Non indurre il vomito se ingerito; sciacqua abbondantemente con acqua le ustioni cutanee"
+        "Chiama il 112 per pelle blu, dolore al petto, collasso o se ingeriti",
+        "Svenimento: aria fresca, sdraiare, gambe sollevate",
+        "Ingeriti: non far vomitare. Sulla pelle: sciacqua bene"
       ]
     },
     "effects": [
@@ -286,41 +291,42 @@
     ]
   },
   "salvia": {
-    "dose": "Preferisci la foglia secca semplice (250–500 mg fumata) o masticata per via sublinguale (2–4 g tenuti 15–30 min). Con gli estratti (5×–80×) usa un bilancino al milligrammo (10× ≈ 25–50 mg): le etichette «×» sono spesso imprecise.",
-    "prepare": "Non fumare mai da solo. Siediti o sdraiati al piano terra lontano da finestre, balconi, acqua, spigoli e fiamme; un sitter sobrio deve prendere pipa e accendino subito dopo il tiro.",
+    "key": "Puoi perdere ogni riferimento in pochi secondi: siediti per terra, con una persona sobria accanto.",
+    "dose": "Foglia essiccata: 250–500 mg fumati. Gli estratti sono molto più forti (10×: 25–50 mg) e spesso etichettati male: bilancina al milligrammo.",
+    "prepare": "Al piano terra, lontano da finestre, acqua e fiamme. Chi assiste prende pipa e accendino subito dopo il tiro.",
     "spacing": {
-      "value": "Integrare",
-      "label": "Radicamento",
-      "text": "Non sviluppa tolleranza rapida (talvolta si riporta sensibilizzazione), ma l'intensità dissociativa richiede pieno recupero psicologico prima di ripetere."
+      "value": "Fai pause",
+      "label": "il tempo di elaborare",
+      "text": "Quasi nessuna tolleranza, ma può turbare molto: ritrova l'equilibrio prima di rifarlo."
     },
-    "dependence": "Potenziale di dipendenza molto basso: l'agonismo κ-oppioide riduce la dopamina mesolimbica e risulta spesso disforico più che gratificante.",
+    "dependence": "Molto bassa: quasi nessuno ha voglia di ripetere presto.",
     "risks": [
       {
         "icon": "person-simple-run-fill",
-        "title": "Movimenti inconsapevoli e cadute",
-        "text": "Le dosi forti cancellano la percezione della stanza mentre il corpo può ancora alzarsi o correre alla cieca, causando cadute da finestre/balconi, ustioni e urti."
+        "title": "Muoversi senza saperlo",
+        "text": "Puoi alzarti, correre o cadere senza accorgertene: finestre, balconi, ustioni."
       },
       {
         "icon": "scales-fill",
-        "title": "Estratti travolgenti ed etichette imprecise",
-        "text": "Gli estratti concentrati (10×–80×) concentrano dosi fortissime in un pizzico, e le analisi forensi mostrano frequenti discrepanze rispetto alla potenza dichiarata."
+        "title": "Estratti",
+        "text": "Un pizzico minuscolo può travolgerti e la forza indicata è spesso sbagliata."
       },
       {
         "icon": "brain-fill",
-        "title": "Terrore acuto e psicosi persistente",
-        "text": "L'attivazione selettiva κ-oppioide è spesso brusca e disforica; grave panico, derealizzazione residua e casi clinici di psicosi persistente nei soggetti predisposti sono documentati."
+        "title": "Terrore e psicosi",
+        "text": "Il panico improvviso è comune. Raramente la psicosi persiste in chi è predisposto."
       }
     ],
     "overdose": {
       "signs": [
-        "Perdita totale di consapevolezza dell'ambiente tentando di alzarsi, correre o arrampicarsi",
-        "Terrore estremo, panico paranoide, sudorazione profusa o incapacità di parlare",
-        "Confusione psicotica, derealizzazione o agitazione che persiste oltre 30–60 minuti"
+        "Cerca di alzarsi o correre, ignaro della stanza",
+        "Terrore estremo, non riesce a parlare",
+        "Ancora confusione o agitazione dopo 30–60 minuti"
       ],
       "actions": [
-        "Rimuovi subito pipa, accendino a torcia e pericoli; accompagna delicatamente su un materasso o a terra",
-        "Parla con calma ed evita contenzioni forzate salvo pericolo immediato (il picco fumato svanisce in 5–15 min)",
-        "Chiama il 112 per traumi cranici, ustioni, poliassunzione rischiosa o psicosi che non si risolve"
+        "Togli pipa, fiamma e pericoli; accompagna con calma a terra",
+        "Parla piano, non bloccare: passa in 5–15 minuti",
+        "Chiama il 112 per trauma alla testa, ustioni o confusione che non passa"
       ]
     },
     "effects": [

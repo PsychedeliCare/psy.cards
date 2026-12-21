@@ -111,7 +111,6 @@ const allRoutes = [
   ...(data.primary ? [data.primary] : []),
   ...data.otherRoutes,
 ];
-const hasDoseDetails = allRoutes.length > 0 || Boolean(data.doseNote);
 const hasExternalLinks = Boolean(links?.experiences || links?.pihkal || links?.tihkal);
 const curatedEffects = data.content.effects ?? [];
 const reagents = getSubstanceReagents(data.key);
@@ -258,114 +257,129 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
 </div>
 
 <!-- Doses & all routes -->
-{hasDoseDetails && (
-  <div class="psy-popover" id={`${uid}-pop-routes`} popover="manual" data-popover-slug="doses">
-    <header class="psy-popover__head">
-      <div class="psy-popover__titles">
-        <p class="psy-popover__kicker">{displayName}</p>
-        <h3>{data.otherRoutes.length > 0 ? t(locale, ui, "card.otherRoutes") : t(locale, ui, "doseChart.title")}</h3>
-      </div>
-      <button type="button" class="psy-popover__close" popovertarget={`${uid}-pop-routes`} popovertargetaction="hide" aria-label={closeLabel}>
-        <Icon name="ph:x-bold" aria-hidden="true" />
-      </button>
-    </header>
+<div class="psy-popover" id={`${uid}-pop-routes`} popover="manual" data-popover-slug="doses">
+  <header class="psy-popover__head">
+    <div class="psy-popover__titles">
+      <p class="psy-popover__kicker">{displayName}</p>
+      <h3>{t(locale, ui, "doseChart.title")}</h3>
+    </div>
+    <button type="button" class="psy-popover__close" popovertarget={`${uid}-pop-routes`} popovertargetaction="hide" aria-label={closeLabel}>
+      <Icon name="ph:x-bold" aria-hidden="true" />
+    </button>
+  </header>
 
-    <div class="psy-popover__sheet">
-    <div class="psy-popover__body">
-      {allRoutes.map((chart, index) => (
-        <section class="psy-popover__route">
-          <p class="psy-route">
-            <Icon name={`ph:${getRouteIcon(chart.route)}`} aria-hidden="true" />
-            {getRouteLabel(chart.route)}
-            {chart.chartable && <span class="psy-route__unit">{chart.unit}</span>}
-            {index === 0 && data.referenceName && (
-              <span class="psy-ref">{data.referenceName}</span>
-            )}
-          </p>
-          {chart.chartable ? (
-            <>
-              <DoseScale chart={chart} locale={locale} widthEm={20.2} />
-              <dl class="psy-popover__dose-grid">
-                {chart.segments.map((segment) => (
-                  <div>
-                    <dt style={`--c: ${segment.color}`}>{segment.label}</dt>
-                    <dd>{segment.amount}</dd>
-                  </div>
-                ))}
-              </dl>
-            </>
-          ) : (
-            <dl class="psy-dose-list">
-              {chart.rows.map((row) => <div><dt>{row.level}</dt><dd>{row.amount}</dd></div>)}
+  <div class="psy-popover__sheet">
+  <div class="psy-popover__body">
+    {data.content.dose && (
+      <section class="psy-popover__tile">
+        <p class="psy-popover__lead">{data.content.dose}</p>
+      </section>
+    )}
+    {allRoutes.map((chart, index) => (
+      <section class="psy-popover__route">
+        <p class="psy-route">
+          <Icon name={`ph:${getRouteIcon(chart.route)}`} aria-hidden="true" />
+          {getRouteLabel(chart.route, (key) => t(locale, ui, key))}
+          {chart.chartable && <span class="psy-route__unit">{chart.unit}</span>}
+          {index === 0 && data.referenceName && (
+            <span class="psy-ref">{data.referenceName}</span>
+          )}
+        </p>
+        {chart.chartable ? (
+          <>
+            <DoseScale chart={chart} locale={locale} widthEm={20.2} />
+            <dl class="psy-popover__dose-grid">
+              {chart.segments.map((segment) => (
+                <div>
+                  <dt style={`--c: ${segment.color}`}>{segment.label}</dt>
+                  <dd>{segment.amount}</dd>
+                </div>
+              ))}
             </dl>
-          )}
-        </section>
-      ))}
-      {isMushrooms && (
-        <section class="psy-popover__tile psy-strain-potency">
-          <h4 class="psy-popover__subhead">{t(locale, ui, "card.mushroomPotencyTitle")}</h4>
-          <p class="psy-popover__note">{t(locale, ui, "card.mushroomPotencyLead")}</p>
-          <ul class="psy-strain-list">
-            {mushroomStrains.map((strain) => {
-              const lowPct = Math.min(100, Math.max(0, (strain.multiplier.low / 3.5) * 100));
-              const highPct = Math.min(100, Math.max(lowPct, (strain.multiplier.high / 3.5) * 100));
-              const multLabel =
-                strain.multiplier.low === strain.multiplier.high
-                  ? tFormat(locale, ui, "card.mushroomMultSingle", { value: String(strain.multiplier.low) })
-                  : tFormat(locale, ui, "card.mushroomMultRange", {
-                      low: String(strain.multiplier.low),
-                      high: String(strain.multiplier.high),
-                    });
-              return (
-                <li class="psy-strain-row">
-                  <span class="psy-strain-name">
-                    <strong>{t(locale, ui, `card.mushroomStrains.${strain.id}`)}</strong>
-                    {strain.kind === "species" && <em class="psy-strain-species">{strain.species}</em>}
-                  </span>
-                  <span class="psy-strain-bar" aria-hidden="true">
-                    <span style={`--low: ${lowPct.toFixed(1)}%; --high: ${highPct.toFixed(1)}%`}></span>
-                  </span>
-                  <span class="psy-strain-mult">{multLabel}</span>
-                </li>
-              );
-            })}
-          </ul>
-          <p class="psy-popover__note">{t(locale, ui, "card.mushroomPotencyCaveat")}</p>
-        </section>
-      )}
-      {data.doseNote && (
-        <section class="psy-popover__tile">
-          <p class="psy-popover__note">{data.doseNote}</p>
-        </section>
-      )}
-      {(mushroomsToolHref || powderHref) && (
-        <div class="psy-extra-row">
-          {mushroomsToolHref && (
-            <a class="psy-extra-btn" href={mushroomsToolHref}>
-              <Icon name="ph:plant-fill" aria-hidden="true" />
-              {t(locale, ui, "card.mushroomConverterOpen")}
-            </a>
-          )}
-          {powderHref && (
-            <a class="psy-extra-btn" href={powderHref}>
-              <Icon name="ph:scales-fill" aria-hidden="true" />
-              {t(locale, ui, "card.powderOpen")}
-            </a>
-          )}
-        </div>
-      )}
-    </div>
-
-    <footer class="psy-popover__foot">
-      <span class="psy-foot__brand">
-        <img src="/favicon.png" alt="" width="14" height="14" />
-        {t(locale, ui, "card.brand")}
-      </span>
-      <span class="psy-popover__foot-meta">{t(locale, ui, "card.dose")}</span>
-    </footer>
-    </div>
+          </>
+        ) : (
+          <dl class="psy-dose-list">
+            {chart.rows.map((row) => <div><dt>{row.level}</dt><dd>{row.amount}</dd></div>)}
+          </dl>
+        )}
+      </section>
+    ))}
+    {isMushrooms && (
+      <section class="psy-popover__tile psy-strain-potency">
+        <h4 class="psy-popover__subhead">{t(locale, ui, "card.mushroomPotencyTitle")}</h4>
+        <p class="psy-popover__note">{t(locale, ui, "card.mushroomPotencyLead")}</p>
+        <ul class="psy-strain-list">
+          {mushroomStrains.map((strain) => {
+            const lowPct = Math.min(100, Math.max(0, (strain.multiplier.low / 3.5) * 100));
+            const highPct = Math.min(100, Math.max(lowPct, (strain.multiplier.high / 3.5) * 100));
+            const multLabel =
+              strain.multiplier.low === strain.multiplier.high
+                ? tFormat(locale, ui, "card.mushroomMultSingle", { value: String(strain.multiplier.low) })
+                : tFormat(locale, ui, "card.mushroomMultRange", {
+                    low: String(strain.multiplier.low),
+                    high: String(strain.multiplier.high),
+                  });
+            return (
+              <li class="psy-strain-row">
+                <span class="psy-strain-name">
+                  <strong>{t(locale, ui, `card.mushroomStrains.${strain.id}`)}</strong>
+                  {strain.kind === "species" && <em class="psy-strain-species">{strain.species}</em>}
+                </span>
+                <span class="psy-strain-bar" aria-hidden="true">
+                  <span style={`--low: ${lowPct.toFixed(1)}%; --high: ${highPct.toFixed(1)}%`}></span>
+                </span>
+                <span class="psy-strain-mult">{multLabel}</span>
+              </li>
+            );
+          })}
+        </ul>
+        <p class="psy-popover__note">{t(locale, ui, "card.mushroomPotencyCaveat")}</p>
+      </section>
+    )}
+    {data.doseNote && (
+      <section class="psy-popover__tile">
+        <p class="psy-popover__note">{data.doseNote}</p>
+      </section>
+    )}
+    <section class:list={["psy-popover__tile psy-margin-summary", { "is-danger": data.marginDanger }]}>
+      <p class="psy-margin-summary__lead">
+        <Icon name={data.marginDanger ? "ph:warning-fill" : "ph:skull-fill"} aria-hidden="true" />
+        <strong>{marginText}</strong>
+        <button type="button" class="psy-chip-btn psy-margin-summary__compare" popovertarget={`${uid}-pop-margin`}>
+          {t(locale, ui, "card.marginCompare")}
+          <Icon name="ph:caret-right-bold" aria-hidden="true" />
+        </button>
+      </p>
+      {data.content.marginNote && <p class="psy-popover__note">{data.content.marginNote}</p>}
+      <p class="psy-popover__note">{t(locale, ui, "card.marginCaveat")}</p>
+    </section>
+    {(mushroomsToolHref || powderHref) && (
+      <div class="psy-extra-row">
+        {mushroomsToolHref && (
+          <a class="psy-extra-btn" href={mushroomsToolHref}>
+            <Icon name="ph:plant-fill" aria-hidden="true" />
+            {t(locale, ui, "card.mushroomConverterOpen")}
+          </a>
+        )}
+        {powderHref && (
+          <a class="psy-extra-btn" href={powderHref}>
+            <Icon name="ph:scales-fill" aria-hidden="true" />
+            {t(locale, ui, "card.powderOpen")}
+          </a>
+        )}
+      </div>
+    )}
   </div>
-)}
+
+  <footer class="psy-popover__foot">
+    <span class="psy-foot__brand">
+      <img src="/favicon.png" alt="" width="14" height="14" />
+      {t(locale, ui, "card.brand")}
+    </span>
+    <span class="psy-popover__foot-meta">{t(locale, ui, "card.dose")}</span>
+  </footer>
+  </div>
+</div>
 
 <!-- Body configurator (sex, weight & country) -->
 <div class="psy-popover psy-popover--body" id={`${uid}-pop-body`} popover="manual" data-popover-slug="body" data-body-card>
@@ -489,11 +503,11 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
       </p>
     </section>
     <section class="psy-popover__tile">
-      <MarginChart rows={data.gable} current={data.key} locale={locale} />
+      <p class="psy-popover__note">{t(locale, ui, "card.marginCaveat")}</p>
     </section>
     <section class="psy-popover__tile">
+      <MarginChart rows={data.gable} current={data.key} locale={locale} />
       <p class="psy-popover__note">{t(locale, ui, "card.marginChartNote")}</p>
-      <p class="psy-popover__note">{t(locale, ui, "card.marginCaveat")}</p>
     </section>
   </div>
 
@@ -541,10 +555,10 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
         <p class="psy-popover__lead">{spacing.text}</p>
       </section>
 
-      {data.content.prepare && (
+      {data.content.dependence && (
         <section class="psy-popover__tile">
-          <h4 class="psy-popover__subhead">{t(locale, ui, "card.prepare")}</h4>
-          <p>{data.content.prepare}</p>
+          <h4 class="psy-popover__subhead">{t(locale, ui, "card.dependence")}: {t(locale, ui, `card.dependenceLevels.${level}`)}</h4>
+          <p>{data.content.dependence}</p>
         </section>
       )}
 
@@ -599,9 +613,6 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
     <div class="psy-popover__body">
       <section class="psy-popover__tile">
         <p class="psy-popover__lead">{data.content.prepare}</p>
-        {(data.personal?.kind === "bac" || data.personal?.kind === "caffeine") && data.content.dose && (
-          <p class="psy-popover__note">{data.content.dose}</p>
-        )}
       </section>
 
       {reagents && reagents.reactions.length > 0 && (
@@ -827,6 +838,17 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
       </div>
       {data.content.dependence && <p class="psy-popover__lead">{data.content.dependence}</p>}
     </section>
+
+    {spacing && (
+      <section class="psy-popover__tile">
+        <h4 class="psy-popover__subhead">{t(locale, ui, "card.spacing")}</h4>
+        <p class="psy-spacing__value">
+          <strong>{spacing.value}</strong>
+          <span>{spacing.label}</span>
+        </p>
+        <p>{spacing.text}</p>
+      </section>
+    )}
 
     <section class="psy-popover__tile">
       <p class="psy-popover__note">{dependenceSource}</p>

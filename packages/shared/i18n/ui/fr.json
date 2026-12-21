@@ -176,6 +176,21 @@
     "sources": "Sources",
     "about": "À propos de {label}"
   },
+  "doseRoutes": {
+    "oral": "Avalé",
+    "insufflated": "Sniffé",
+    "smoked": "Fumé",
+    "vapourized": "Vaporisé",
+    "inhaled": "Inhalé",
+    "sublingual": "Sous la langue",
+    "buccal": "Dans la joue",
+    "rectal": "Voie rectale",
+    "intravenous": "En intraveineuse",
+    "intramuscular": "En intramusculaire",
+    "transdermal": "Sur la peau",
+    "intranasal": "Sniffé",
+    "iv": "En intraveineuse"
+  },
   "doseChart": {
     "title": "Doses",
     "chart": "Graphique",
@@ -348,7 +363,8 @@
     "marginChartTitle": "Dose létale ÷ dose habituelle",
     "marginChartNote": "Gable (2004). Barre plus longue = marge plus large. Pointillés = extrapolé de données animales.",
     "prepare": "Tester et préparer",
-    "spacing": "Espacement",
+    "keyTitle": "L'essentiel",
+    "spacing": "Fréquence",
     "spacingSpan": "{count} {unit}",
     "units": {
       "week": "semaines",
@@ -530,6 +546,7 @@
   },
   "review": {
     "badgeShort": "Non révisé",
+    "bannerShort": "Pas encore évalué par des pairs : vérifiez doses et risques.",
     "bannerTitle": "Pas encore évalué par des pairs",
     "bannerBody": "Cette fiche complète TripSit avec d'autres sources et n'a pas encore été évaluée par des pairs. Vérifiez les doses et risques séparément.",
     "comboBannerBody": "Cette interaction complète TripSit et n'a pas encore été évaluée par des pairs. Renseignez-vous soigneusement avant de combiner.",

@@ -21,7 +21,8 @@ const {
 } = Astro.props;
 
 const ui = getUiMessages(locale);
-const title = t(locale, ui, "review.bannerTitle");
+// On cards one line has to do: what it means, and what to do about it.
+const title = t(locale, ui, variant === "combo" ? "review.bannerTitle" : "review.bannerShort");
 const body =
   variant === "combo"
     ? t(locale, ui, "review.comboBannerBody")
@@ -36,7 +37,8 @@ const statusKey =
 const statusLabel = t(locale, ui, statusKey);
 const metaParts = [
   verificationStatus === "in-review" ? statusLabel : null,
-  lastUpdated ? lastUpdated : null,
+  // Card footers already carry the date.
+  variant === "combo" && lastUpdated ? lastUpdated : null,
 ].filter((part): part is string => Boolean(part));
 const metaText = metaParts.join(" · ");
 ---
@@ -53,6 +55,6 @@ const metaText = metaParts.join(" · ");
       <strong class="unreviewed-banner__title">{title}</strong>
       {metaText && <span class="unreviewed-banner__meta">{metaText}</span>}
     </div>
-    {variant !== "compact" && <p class="unreviewed-banner__body">{body}</p>}
+    {variant === "combo" && <p class="unreviewed-banner__body">{body}</p>}
   </div>
 </aside>

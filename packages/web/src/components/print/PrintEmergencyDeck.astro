@@ -1,0 +1,22 @@
+---
+import PrintEmergencyFace from "./PrintEmergencyFace.astro";
+import { emergencyOrder } from "../../lib/emergency-cards";
+import type { Locale } from "../../i18n/locales";
+
+interface Props {
+  locale?: Locale;
+  siteOrigin?: string;
+  spread?: boolean;
+}
+
+const { locale = "en", siteOrigin, spread = false } = Astro.props;
+const sheets = Array.from({ length: Math.ceil(emergencyOrder.length / 2) }, (_, i) =>
+  emergencyOrder.slice(i * 2, i * 2 + 2)
+);
+---
+
+{sheets.map((ids) => (
+  <div class:list={["print-sheet", { "print-sheet--spread": spread }]}>
+    {ids.map((id) => <PrintEmergencyFace id={id} locale={locale} siteOrigin={siteOrigin} />)}
+  </div>
+))}

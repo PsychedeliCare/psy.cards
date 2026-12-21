@@ -6,6 +6,7 @@
  *   pnpm print:pdf -- --locale en --all
  *   pnpm print:pdf -- --locale fr --substance lsd
  *   pnpm print:pdf -- --substance lsd,mushrooms --output ./cards.pdf
+ *   pnpm print:pdf -- --substance emergency
  *   pnpm print:pdf -- --all --url http://localhost:4321
  */
 
@@ -32,8 +33,9 @@ const MIME = {
 };
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const root = path.resolve(__dirname, "../..");
+const root = path.resolve(__dirname, "../../..");
 
+const EMERGENCY = { key: "emergency", slug: "emergency" };
 const LOCALES = ["en", "fr", "de", "it"];
 
 function printHelp() {
@@ -42,7 +44,7 @@ function printHelp() {
 Options:
   --locale <code>       Language: en, fr, de, it (default: en)
   --substance <slugs>   Comma-separated slugs or keys (e.g. lsd, ghb-gbl)
-  --all                 Generate PDFs for all matrix substances
+  --all                 Generate PDFs for all matrix substances and the emergency cards
   --output <path>       Output file or directory (default: dist/print)
   --url <base>          Base URL of built site (skips auto preview server)
   --port <number>       Preview port when auto-starting (default: 4455)
@@ -129,14 +131,24 @@ async function loadSubstanceSlugs(locale) {
     return key;
   });
 
-  return keys.map((key) => ({
+  // Substances added on top of combogen, such as salvia.
+  const extensions = JSON.parse(
+    await readFile(
+      path.join(root, "packages/shared/i18n/extensions/en/harm-reduction.json"),
+      "utf8"
+    )
+  );
+  keys.push(...Object.keys(extensions.substances ?? extensions));
+
+  return [...new Set(keys)].map((key) => ({
     key,
     slug: key.replace(/\//g, "-"),
   }));
 }
 
 function resolveSubstances(allSubstances, requested, useAll) {
-  if (useAll) return allSubstances;
+  // Substance cards refer to the emergency cards by number, so a full set starts with them.
+  if (useAll) return [EMERGENCY, ...allSubstances];
 
   if (!requested.length) {
     console.error("Specify --substance <slugs> or --all");
@@ -149,6 +161,10 @@ function resolveSubstances(allSubstances, requested, useAll) {
   const resolved = [];
   for (const token of requested) {
     const normalized = token.toLowerCase();
+    if (normalized === EMERGENCY.slug) {
+      resolved.push(EMERGENCY);
+      continue;
+    }
     const match =
       bySlug.get(normalized) ??
       byKey.get(normalized) ??

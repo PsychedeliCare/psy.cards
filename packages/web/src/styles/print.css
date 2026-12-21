@@ -77,8 +77,9 @@
   flex: 1 1 auto;
   min-height: 0;
   flex-direction: column;
-  padding: 3.4mm 4mm 3.6mm;
-  gap: 2mm;
+  padding: 2.8mm 3.2mm 2.8mm;
+  gap: 1.7mm;
+  justify-content: space-between;
   overflow: hidden;
   background: var(--print-paper);
   border: 0.15mm solid rgba(0, 0, 0, 0.16);
@@ -93,25 +94,16 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-height: 11.5mm;
-  padding: 2mm 22mm 2mm 3mm;
+  gap: 1.3mm;
+  min-height: 17mm;
+  padding: 6.9mm 25mm 2mm 3.4mm;
   overflow: hidden;
   color: #fff;
 }
 
 .print-header--back {
-  min-height: 11.5mm;
-  padding: 2mm 3mm;
-  gap: 0.4mm;
-}
-
-.print-kicker {
-  margin: 0;
-  font-size: 6pt;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.85);
+  min-height: 8.6mm;
+  padding: 1.6mm 3.4mm;
 }
 
 .print-title {
@@ -135,38 +127,44 @@
   letter-spacing: -0.025em;
 }
 
-.print-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1mm 1.8mm;
-  margin: 0;
+.print-title--back span {
+  margin-left: 1mm;
+  font-size: 0.8em;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  opacity: 0.86;
 }
 
 .print-group-pill {
-  flex: none;
-  padding: 0.55mm 1.9mm;
-  border-radius: 999px;
-  font-size: 5.5pt;
+  /* In the corner, with the same inset as the body below. */
+  position: absolute;
+  top: 1.4mm;
+  left: 0;
+  z-index: 1;
+  padding: 0.75mm 1.9mm 0.75mm 2mm;
+  border-radius: 3mm 1.9mm 1.9mm 1mm;
+  font-size: 6.8pt;
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.03em;
   line-height: 1.1;
-  text-transform: uppercase;
-  color: #141512;
-  background: var(--hue, #888);
+  color: #fff;
+  background: rgb(0 0 0 / 0.3);
 }
 
 .print-aliases {
-  font-size: 6.5pt;
-  line-height: 1.25;
-  color: var(--print-mute);
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-size: 7.8pt;
+  line-height: 1.2;
+  color: rgb(255 255 255 / 0.94);
 }
 
 /* ---------- Molecule artwork (white inside the coloured header) ---------- */
 
 .print-header .print-molecule,
 html[data-color-scheme="light"] .print-header .print-molecule {
-  --molecule-frame-size: 18mm;
+  --molecule-frame-size: 23mm;
   position: absolute;
   top: 50%;
   right: 2.2mm;
@@ -216,8 +214,8 @@ html[data-color-scheme="light"] .print-header .print-molecule {
 .print-block {
   display: flex;
   flex-direction: column;
-  gap: 1.3mm;
-  padding: 2mm 2.4mm;
+  gap: 1.1mm;
+  padding: 1.8mm 2.3mm;
   background: var(--print-surface);
   border: 0.15mm solid var(--print-rule);
   border-radius: 2mm;
@@ -235,9 +233,9 @@ html[data-color-scheme="light"] .print-header .print-molecule {
   align-items: center;
   gap: 1.2mm;
   margin: 0;
-  font-size: 5.8pt;
+  font-size: calc(6.8pt * var(--fs, 1));
   font-weight: 800;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--print-mute);
 }
@@ -247,7 +245,7 @@ html[data-color-scheme="light"] .print-header .print-molecule {
   border-radius: 999px;
   background: color-mix(in srgb, var(--hue, #888) 28%, transparent);
   color: var(--print-ink);
-  font-size: 5.4pt;
+  font-size: calc(6.8pt * var(--fs, 1));
   font-weight: 700;
   letter-spacing: 0.02em;
   text-transform: none;
@@ -257,9 +255,8 @@ html[data-color-scheme="light"] .print-header .print-molecule {
   display: inline-flex;
   align-items: center;
   gap: 1mm;
-  font-size: 6.2pt;
+  font-size: calc(7.4pt * var(--fs, 1));
   font-weight: 750;
-  text-transform: capitalize;
   color: var(--print-ink);
 }
 
@@ -268,27 +265,39 @@ html[data-color-scheme="light"] .print-header .print-molecule {
   border-radius: 1mm;
   background: rgba(20, 21, 18, 0.07);
   color: var(--print-mute);
-  font-size: 5.8pt;
+  font-size: calc(6.8pt * var(--fs, 1));
   font-weight: 700;
   text-transform: none;
 }
 
 .print-copy {
   margin: 0;
-  font-size: 6.6pt;
-  line-height: 1.35;
+  font-size: calc(7.8pt * var(--fs, 1));
+  line-height: 1.32;
   color: var(--print-ink-soft);
 }
 
 .print-copy--mute {
-  font-size: 6.1pt;
+  font-size: calc(7.4pt * var(--fs, 1));
   color: var(--print-mute);
 }
 
 .print-row-2 {
   display: grid;
-  grid-template-columns: 0.92fr 1.08fr;
-  gap: 2mm;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 1.7mm;
+}
+
+.print-row-2.is-single {
+  grid-template-columns: 1fr;
+}
+
+.print-row-2:not(:has(> *)) {
+  display: none;
+}
+
+.print-row-2.is-single .print-effects {
+  grid-template-columns: 1fr 1fr;
 }
 
 /* ---------- Front: collision-free dose scale ---------- */
@@ -303,7 +312,7 @@ html[data-color-scheme="light"] .print-header .print-molecule {
 .print-dose__labels,
 .print-dose__ticks {
   position: relative;
-  height: 2.7mm;
+  height: 3.1mm;
 }
 
 .print-dose__label,
@@ -312,7 +321,7 @@ html[data-color-scheme="light"] .print-header .print-molecule {
   top: 0;
   left: var(--x);
   transform: translateX(-50%);
-  font-size: 5.7pt;
+  font-size: 7.2pt;
   line-height: 1.1;
   white-space: nowrap;
 }
@@ -331,7 +340,7 @@ html[data-color-scheme="light"] .print-header .print-molecule {
 
 .print-dose__track {
   position: relative;
-  height: 2.1mm;
+  height: 2.5mm;
   margin: 0.4mm 0 0.5mm;
 }
 
@@ -388,7 +397,7 @@ html[data-color-scheme="light"] .print-header .print-molecule {
 .print-dose-list div {
   display: flex;
   justify-content: space-between;
-  font-size: 6.4pt;
+  font-size: calc(7.4pt * var(--fs, 1));
 }
 
 .print-dose-list dt {
@@ -402,17 +411,29 @@ html[data-color-scheme="light"] .print-header .print-molecule {
 }
 
 .print-margin {
-  margin: 0.2mm 0 0;
-  padding-top: 1.2mm;
-  border-top: 0.15mm dashed var(--print-rule);
-  font-size: 5.9pt;
-  font-weight: 600;
-  color: var(--print-mute);
+  margin: 0;
+  font-size: calc(7.2pt * var(--fs, 1));
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--print-danger);
 }
 
-.print-margin.is-danger {
-  color: var(--print-danger);
+/* ---------- Front: the one thing to know ---------- */
+
+.print-block--key {
+  gap: 0.9mm;
+  background: color-mix(in srgb, var(--hue, #888) 20%, var(--print-paper));
+  border: 0.35mm solid color-mix(in srgb, var(--hue, #888) 80%, #141512);
+}
+
+.print-key {
+  margin: 0;
+  font-size: calc(10pt * var(--fs, 1));
   font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+  color: var(--print-ink);
+  text-wrap: pretty;
 }
 
 /* ---------- Front: spacing & effects ---------- */
@@ -426,7 +447,7 @@ html[data-color-scheme="light"] .print-header .print-molecule {
 }
 
 .print-spacing__value strong {
-  font-size: 10pt;
+  font-size: calc(12pt * var(--fs, 1));
   font-weight: 850;
   letter-spacing: -0.02em;
   line-height: 1.05;
@@ -434,7 +455,7 @@ html[data-color-scheme="light"] .print-header .print-molecule {
 }
 
 .print-spacing__value span {
-  font-size: 5.8pt;
+  font-size: calc(7.4pt * var(--fs, 1));
   font-weight: 750;
   color: color-mix(in srgb, var(--hue, #888) 72%, #141512);
 }
@@ -449,12 +470,12 @@ html[data-color-scheme="light"] .print-header .print-molecule {
 
 .print-spacing__cells {
   display: inline-flex;
-  gap: 0.65mm;
+  gap: 0.55mm;
 }
 
 .print-spacing__cell {
-  width: 1.6mm;
-  height: 1.6mm;
+  width: 1.5mm;
+  height: 1.5mm;
   border-radius: 50%;
   background: rgba(20, 21, 18, 0.14);
 }
@@ -464,7 +485,7 @@ html[data-color-scheme="light"] .print-header .print-molecule {
 }
 
 .print-spacing__span {
-  font-size: 5.3pt;
+  font-size: calc(6.8pt * var(--fs, 1));
   color: var(--print-mute);
 }
 
@@ -480,7 +501,7 @@ html[data-color-scheme="light"] .print-header .print-molecule {
   display: flex;
   align-items: center;
   gap: 1.2mm;
-  font-size: 6.4pt;
+  font-size: calc(7.6pt * var(--fs, 1));
   font-weight: 650;
   line-height: 1.2;
   color: var(--print-ink);
@@ -488,8 +509,8 @@ html[data-color-scheme="light"] .print-header .print-molecule {
 
 .print-effects svg {
   flex: none;
-  width: 2.5mm;
-  height: 2.5mm;
+  width: 2.9mm;
+  height: 2.9mm;
   color: color-mix(in srgb, var(--hue, #888) 78%, #141512);
 }
 
@@ -534,7 +555,7 @@ html[data-color-scheme="light"] .print-header .print-molecule {
 
 .print-curve__labels {
   position: relative;
-  height: 2.5mm;
+  height: 3mm;
 }
 
 .print-curve__phase {
@@ -542,7 +563,7 @@ html[data-color-scheme="light"] .print-header .print-molecule {
   top: 0;
   left: var(--x);
   transform: translateX(-50%);
-  font-size: 5.4pt;
+  font-size: 6.8pt;
   font-weight: 800;
   line-height: 1.1;
   white-space: nowrap;
@@ -556,7 +577,7 @@ html[data-color-scheme="light"] .print-header .print-molecule {
 
 .print-curve__summary {
   margin: 0.2mm 0 0;
-  font-size: 5.7pt;
+  font-size: calc(6.8pt * var(--fs, 1));
   font-weight: 600;
   color: var(--print-mute);
 }
@@ -569,7 +590,7 @@ html[data-color-scheme="light"] .print-header .print-molecule {
 
 .print-risks {
   display: grid;
-  gap: 1.4mm;
+  gap: 1.1mm;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -600,8 +621,8 @@ html[data-color-scheme="light"] .print-header .print-molecule {
 
 .print-risks p {
   margin: 0;
-  font-size: 6.4pt;
-  line-height: 1.32;
+  font-size: calc(7.6pt * var(--fs, 1));
+  line-height: 1.27;
   color: var(--print-ink-soft);
 }
 
@@ -624,7 +645,7 @@ html[data-color-scheme="light"] .print-header .print-molecule {
   gap: 0.8mm;
   padding: 0.6mm 1.8mm 0.6mm 1.3mm;
   border-radius: 999px;
-  font-size: 6pt;
+  font-size: calc(7.2pt * var(--fs, 1));
   font-weight: 800;
   line-height: 1.1;
   color: var(--hue-ink, #fff);
@@ -638,8 +659,8 @@ html[data-color-scheme="light"] .print-header .print-molecule {
 
 .print-caution {
   margin: 0.3mm 0 0;
-  font-size: 6pt;
-  line-height: 1.3;
+  font-size: calc(7.2pt * var(--fs, 1));
+  line-height: 1.25;
   color: var(--print-mute);
 }
 
@@ -664,7 +685,7 @@ html[data-color-scheme="light"] .print-header .print-molecule {
   border-radius: 999px;
   background: var(--print-danger);
   color: #fff;
-  font-size: 6.2pt;
+  font-size: 8pt;
   font-weight: 850;
   line-height: 1;
 }
@@ -676,8 +697,8 @@ html[data-color-scheme="light"] .print-header .print-molecule {
 
 .print-emergency__signs {
   margin: 0;
-  font-size: 6.2pt;
-  line-height: 1.32;
+  font-size: calc(7.6pt * var(--fs, 1));
+  line-height: 1.27;
   color: var(--print-ink-soft);
 }
 
@@ -687,12 +708,50 @@ html[data-color-scheme="light"] .print-header .print-molecule {
 
 .print-emergency__actions {
   display: grid;
-  gap: 0.5mm;
+  gap: 0.4mm;
   margin: 0;
-  padding-left: 3.4mm;
-  font-size: 6.3pt;
-  line-height: 1.3;
+  padding-left: 4mm;
+  list-style: decimal;
+  font-size: calc(7.8pt * var(--fs, 1));
+  line-height: 1.25;
   color: var(--print-ink);
+}
+
+.print-emergency__actions.is-single {
+  padding-left: 0;
+  list-style: none;
+}
+
+.print-emergency__cards {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9mm 1.4mm;
+  margin: 0.5mm 0 0;
+  padding-top: 1.2mm;
+  border-top: 0.15mm solid rgba(198, 29, 36, 0.28);
+  font-size: calc(7.2pt * var(--fs, 1));
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--print-danger);
+}
+
+.print-em-ref {
+  display: inline-flex;
+  align-items: center;
+  gap: 1mm;
+  color: var(--print-ink);
+}
+
+.print-em-ref b {
+  display: grid;
+  place-items: center;
+  width: 1.7em;
+  height: 1.7em;
+  border-radius: 0.45em;
+  background: var(--print-danger);
+  color: #fff;
+  font-weight: 850;
 }
 
 .print-emergency__actions li::marker {
@@ -726,7 +785,7 @@ html[data-color-scheme="light"] .print-header .print-molecule {
 
 .print-meter__label {
   margin-left: auto;
-  font-size: 6.5pt;
+  font-size: calc(7.8pt * var(--fs, 1));
   font-weight: 800;
   color: var(--print-ink);
 }
@@ -739,7 +798,7 @@ html[data-color-scheme="light"] .print-header .print-molecule {
   align-items: center;
   justify-content: space-between;
   gap: 2.5mm;
-  padding-top: 1.6mm;
+  padding-top: 1.2mm;
   border-top: 0.15mm solid var(--print-rule);
 }
 
@@ -754,17 +813,7 @@ html[data-color-scheme="light"] .print-header .print-molecule {
   min-width: 0;
 }
 
-.print-brand-name {
-  display: inline-flex;
-  align-items: center;
-  gap: 1.1mm;
-  font-size: 6.6pt;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  color: var(--print-ink);
-}
-
-.print-brand-name img {
+.print-brand-url img {
   display: block;
   width: 3mm;
   height: 3mm;
@@ -772,16 +821,19 @@ html[data-color-scheme="light"] .print-header .print-molecule {
 }
 
 .print-brand-url {
+  display: flex;
+  align-items: center;
+  gap: 1.1mm;
   margin: 0;
-  font-size: 5.5pt;
+  font-size: 6.8pt;
   font-weight: 600;
   color: var(--print-mute);
 }
 
 .print-disclaimer {
   margin: 0;
-  font-size: 5.3pt;
-  line-height: 1.3;
+  font-size: 6.5pt;
+  line-height: 1.22;
   color: var(--print-mute);
 }
 
@@ -808,6 +860,238 @@ html[data-color-scheme="light"] .print-header .print-molecule {
   text-transform: uppercase;
   color: var(--print-mute);
   opacity: 0.65;
+}
+
+/* ---------- Emergency cards ---------- */
+
+.print-face--emergency,
+.print-face--emergency.print-face--back {
+  --hue: #c61d24;
+  --frame-hue: #b3171e;
+}
+
+.print-header--emergency {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2.6mm;
+  min-height: 13mm;
+  padding: 1.6mm 3.4mm;
+}
+
+.print-header--emergency .print-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.print-em-number {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 9mm;
+  height: 9mm;
+  border-radius: 2mm;
+  background: #fff;
+  color: #b3171e;
+  font-size: 17pt;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.print-em-icon {
+  flex: none;
+  width: 8mm;
+  height: 8mm;
+  color: #fff;
+}
+
+.print-em-signs,
+.print-em-note {
+  margin: 0;
+  font-size: calc(8pt * var(--fs, 1));
+  line-height: 1.3;
+  color: var(--print-ink-soft);
+}
+
+.print-em-signs strong {
+  color: var(--print-danger);
+}
+
+.print-em-note {
+  padding: 1.6mm 2.2mm;
+  border-radius: 2mm;
+  background: #fef3c7;
+  color: var(--print-ink);
+}
+
+.print-em-steps {
+  display: grid;
+  flex: 1 0 auto;
+  align-content: space-evenly;
+  gap: 1.5mm;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: em-step;
+}
+
+.print-em-steps li {
+  display: grid;
+  grid-template-columns: 5mm minmax(0, 1fr);
+  gap: 2mm;
+  counter-increment: em-step;
+}
+
+.print-em-steps li::before {
+  content: counter(em-step);
+  display: grid;
+  place-items: center;
+  width: 5mm;
+  height: 5mm;
+  border-radius: 50%;
+  background: var(--print-danger);
+  color: #fff;
+  font-size: 8.4pt;
+  font-weight: 850;
+  line-height: 1;
+}
+
+.print-em-steps p,
+.print-em-text p {
+  margin: 0;
+  font-size: calc(8.6pt * var(--fs, 1));
+  line-height: 1.28;
+  color: var(--print-ink-soft);
+}
+
+.print-em-steps strong {
+  color: var(--print-ink);
+  font-weight: 800;
+}
+
+.print-em-text {
+  display: grid;
+  gap: 2mm;
+}
+
+.print-em-dont {
+  display: grid;
+  gap: 1mm;
+  padding: 1.7mm 2.2mm;
+  border: 0.35mm solid var(--print-danger);
+  border-radius: 2mm;
+  background: #fdf2f2;
+}
+
+.print-em-dont ul {
+  display: grid;
+  gap: 0.6mm;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: calc(8pt * var(--fs, 1));
+  line-height: 1.25;
+  color: var(--print-ink);
+}
+
+.print-em-dont li {
+  display: grid;
+  grid-template-columns: 1em minmax(0, 1fr);
+  gap: 1.4mm;
+}
+
+.print-em-dont svg {
+  width: 0.95em;
+  height: 0.95em;
+  margin-top: 0.16em;
+  color: var(--print-danger);
+}
+
+.print-em-recovery {
+  display: grid;
+  flex: 1 0 auto;
+  align-content: space-evenly;
+  gap: 1.4mm;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.print-em-recovery li {
+  display: grid;
+  grid-template-columns: 39mm minmax(0, 1fr);
+  align-items: center;
+  gap: 2.4mm;
+}
+
+/* The artwork is white line art on transparency: inverted for paper. */
+.print-em-recovery img {
+  display: block;
+  width: 100%;
+  height: 20.5mm;
+  object-fit: cover;
+  filter: invert(1);
+}
+
+.print-em-recovery p {
+  margin: 0;
+  font-size: calc(8pt * var(--fs, 1));
+  line-height: 1.27;
+  color: var(--print-ink);
+}
+
+.print-em-recovery b {
+  color: var(--print-danger);
+  font-weight: 850;
+}
+
+.print-em-numbers {
+  display: grid;
+  gap: 4mm;
+  margin: 2mm 0;
+}
+
+.print-em-numbers div {
+  display: flex;
+  align-items: flex-end;
+  gap: 2mm;
+}
+
+.print-em-numbers dt {
+  font-size: 9pt;
+  font-weight: 800;
+}
+
+.print-em-numbers dd {
+  flex: 1;
+  height: 7mm;
+  margin: 0;
+  border-bottom: 0.3mm solid var(--print-ink);
+}
+
+.print-gallery-emergency {
+  max-width: 1200px;
+  margin: 0 auto 48px;
+}
+
+.print-gallery-emergency > h2 {
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.print-gallery-emergency > p {
+  margin: 0 0 18px;
+  font-size: 15px;
+  color: var(--color-fg-mute);
+}
+
+.print-gallery-emergency__sheets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8mm;
+  margin-bottom: 14px;
+  zoom: 0.66;
 }
 
 /* ---------- Sheet (front + back pair) ---------- */
@@ -1077,17 +1361,11 @@ html[data-color-scheme="light"] .print-header .print-molecule {
   border-radius: 1mm;
   background: #fef3c7;
   color: #78350f;
-  font-size: 5.5pt;
+  font-size: 6.8pt;
   font-weight: 850;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.04em;
   line-height: 1.15;
   text-transform: uppercase;
-}
-
-.print-draft-strip--footer {
-  margin-bottom: 0.7mm;
-  font-size: 5.1pt;
-  padding: 0.5mm 1.5mm;
 }
 
 .print-avoid__chip[data-unreviewed="true"] {

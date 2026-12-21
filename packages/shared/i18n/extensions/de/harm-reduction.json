@@ -1,40 +1,41 @@
 {
   "x-mmc": {
-    "dose": "Dosen mit einer Milligrammwaage abwiegen. Orale Einnahme (50–150 mg) wirkt länger und löst weniger zwanghaftes Nachlegen aus als Ziehen (20–60 mg).",
-    "prepare": "Wenn möglich im Labor testen lassen: Als „3-MMC“ verkauftes Pulver enthält oft 2-MMC, 3-CMC oder 4-CMC. Vorab ein festes Session-Limit abfüllen und den Rest wegschließen.",
+    "key": "Der Drang nachzulegen ist die Falle: vorher ein Limit setzen und den Rest wegschließen.",
+    "dose": "Abwiegen. Geschluckt (50–150 mg) wirkt es länger und macht weniger Verlangen als geschnupft (20–60 mg).",
+    "prepare": "Testen lassen: „3-MMC“ ist oft 2-MMC, 3-CMC oder 4-CMC.",
     "spacing": {
       "value": "4–6 Wo.",
-      "label": "Erholung",
-      "text": "Serotonerge Cathinone erschöpfen Monoamine und lösen starken Nachlegedrang aus. Mindestens einen Monat Pause einhalten und vorab ein Limit festlegen."
+      "label": "zwischen Sessions",
+      "text": "Mindestens einen Monat zwischen Sessions lassen, damit sich Stimmung und Schlaf erholen."
     },
-    "dependence": "Sehr starker Nachlegedrang beim raschen Abklingen; Sessions eskalieren leicht in den Grammbereich und zu psychischer Abhängigkeit.",
+    "dependence": "Starker Drang nachzulegen: Sessions eskalieren leicht auf mehrere Gramm.",
     "risks": [
       {
         "icon": "repeat-bold",
-        "title": "Zwanghaftes Nachlegen",
-        "text": "Die kurze Wirkdauer erzeugt starkes Craving. Mehrtägige Sessions erhöhen das Risiko für Psychosen, Erschöpfung und Herz-Kreislauf-Krisen deutlich."
+        "title": "Nachlegen",
+        "text": "Die Wirkung lässt schnell nach, das Verlangen ist stark. Binges führen zu Erschöpfung, Paranoia und Psychosen."
       },
       {
         "icon": "heartbeat-fill",
         "title": "Herz & Überhitzung",
-        "text": "Erhöht Puls, Blutdruck und Körpertemperatur. Starke Gefäßverengung kann kalte, bläuliche Gliedmaßen verursachen."
+        "text": "Puls, Blutdruck und Temperatur steigen. Hände und Knie können kalt und blau werden."
       },
       {
         "icon": "flask-fill",
-        "title": "Falsch deklarierte Analoga",
-        "text": "Als 3-MMC verkaufte Proben enthalten häufig 2-MMC oder chlorierte Cathinone (3-CMC/4-CMC) mit vermutet höherer Neurotoxizität."
+        "title": "Falsch deklariert",
+        "text": "Oft ein anderes Cathinon. 3-CMC und 4-CMC gelten als vermutlich giftiger."
       }
     ],
     "overdose": {
       "signs": [
-        "Brustschmerzen, rasender oder unregelmäßiger Puls",
-        "Hohes Fieber (>39 °C), starkes Schwitzen, Verwirrtheit",
-        "Krampfanfälle, extreme Unruhe oder paranoide Psychose"
+        "Brustschmerzen, rasendes oder unregelmäßiges Herz",
+        "Sehr hohes Fieber, Verwirrung",
+        "Krampfanfälle, extreme Unruhe, Paranoia"
       ],
       "actions": [
-        "Sofort aufhören nachzulegen; an einen kühlen, ruhigen Ort gehen",
-        "Körper mit feuchten Tüchern kühlen und langsam Wasser schluckweise trinken",
-        "Bei Brustschmerzen, Krampfanfällen, Kollaps oder hohem Fieber sofort 112 rufen"
+        "112 bei Brustschmerzen, Krampfanfällen, Kollaps oder hohem Fieber",
+        "An einem ruhigen Ort kühlen: nasse Tücher, Luft zufächeln",
+        "Wasser in kleinen Schlucken; Seitenlage, wenn nicht ansprechbar"
       ]
     },
     "effects": [
@@ -57,41 +58,42 @@
     ]
   },
   "amanita": {
-    "dose": "Die Wirkstoffstärke schwankt bis zum 10-Fachen pro Hut: getrocknete Hüte zu Pulver oder Tee homogenisieren und niedrig starten (1–3 g). Amanita pantherina ist 3–5× stärker.",
-    "prepare": "Niemals roh essen: Trocknen und saures Köcheln wandeln neuroexzitatorische Ibotensäure in Muscimol um. Unregulierte „Amanita-Gummies“ meiden — viele enthalten versteckte Synthetika.",
+    "key": "Nie einen Pilz essen, den du nicht sicher bestimmen kannst, und nie mit Alkohol oder Downern mischen.",
+    "dose": "Die Stärke schwankt bis zu 10× je Hut: getrocknete Hüte mahlen, gut mischen, mit 1–3 g beginnen. A. pantherina ist 3–5× stärker.",
+    "prepare": "Nie roh essen: Trocknen und Köcheln machen ihn weniger giftig. „Amanita-Gummies“ meiden: Viele enthalten andere Drogen.",
     "spacing": {
       "value": "1–2 Wo.",
-      "label": "Pause",
-      "text": "Häufigen Konsum vermeiden: unberechenbare Potenz und GABA-A-Toleranz können sich aufsummieren und den Schlaf stören."
+      "label": "zwischen den Malen",
+      "text": "Die Stärke ist unberechenbar und häufiger Konsum stört den Schlaf: mindestens eine Woche Abstand."
     },
-    "dependence": "Geringes zwanghaftes Suchtpotenzial, aber häufiger Hochdosiskonsum kann GABAerge Rebound-Angst oder Schlafstörungen auslösen.",
+    "dependence": "Gering, aber häufiger Konsum kann Angst und Schlafprobleme verursachen.",
     "risks": [
       {
         "icon": "skull-fill",
-        "title": "Tödliche Verwechslung & Streckmittel",
-        "text": "Niemals mit dem tödlichen Grünen Knollenblätterpilz (Amanita phalloides) verwechseln. Kommerzielle Gummies führten durch verstecktes 4-AcO-DMT oder Psilocybin zu Intensivaufenthalten."
+        "title": "Tödliche Doppelgänger",
+        "text": "Der Grüne Knollenblätterpilz zerstört die Leber. Nie einen Pilz essen, bei dem du unsicher bist."
       },
       {
         "icon": "brain-fill",
-        "title": "Delir & Gedankenschleifen",
-        "text": "Hohe Dosen oder nicht decarboxylierte Ibotensäure verursachen starke Verwirrtheit, Endlosschleifen, Muskelzuckungen und riskantes Schlafwandeln."
+        "title": "Delirium",
+        "text": "Hohe Dosen: starke Verwirrung, Muskelzucken, Verhalten wie beim Schlafwandeln."
       },
       {
         "icon": "wind-fill",
-        "title": "ZNS-Dämpfung",
-        "text": "Muscimol ist ein direkter GABA-A-Agonist: Mischen mit Alkohol, Benzodiazepinen, GHB oder Opioiden riskiert Blackouts, Erbrechen im Schlaf und Atemdepression."
+        "title": "Downer",
+        "text": "Mit Alkohol, Benzos, GHB oder Opioiden: Erbrechen bei Bewusstlosigkeit, Atemprobleme."
       }
     ],
     "overdose": {
       "signs": [
-        "Starke Verwirrtheit, Delir oder unkontrollierbare Unruhe",
-        "Unwillkürliche Muskelzuckungen oder Krampfanfälle (Ibotensäure)",
-        "Bewusstlosigkeit, langsame Atmung oder Erbrechen bei Sedierung"
+        "Starke Verwirrung oder Unruhe",
+        "Muskelzucken oder Krampfanfälle",
+        "Nicht weckbar; langsame Atmung"
       ],
       "actions": [
-        "Person nicht allein lassen; Gefahren entfernen und bei Sedierung in stabile Seitenlage bringen",
-        "Kein Erbrechen auslösen; Atemwege freihalten",
-        "Bei Krampfanfällen, Bewusstlosigkeit, Atemproblemen oder unsicherer Pilzart sofort 112 rufen"
+        "Seitenlage bei Benommenheit und dabeibleiben",
+        "112 bei Krampfanfällen, Atemproblemen oder wenn nicht weckbar",
+        "Auch anrufen, wenn es der falsche Pilz sein könnte: ein Stück aufheben"
       ]
     },
     "effects": [
@@ -114,42 +116,43 @@
     ]
   },
   "synthetic-cannabinoids": {
-    "dose": "Es gibt keine sichere Standarddosis: Moderne SCRAs wirken im Mikrogrammbereich und besprühte Kräuter haben unberechenbare „Hotspots“. Wenn überhaupt, nur einen winzigen Zug nehmen und 15+ Min. warten.",
-    "prepare": "CBD-/Nutzhanfblüten und billige „THC-Vapes“ (PTC / Buddha Blue) sind häufig mit SCRAs besprüht. Wenn möglich Drug-Checking nutzen und niemals allein konsumieren.",
+    "key": "Das ist kein Cannabis: Ein einziger Zug kann Krampfanfälle oder Atemstillstand auslösen.",
+    "dose": "Es gibt keine sichere Dosis: wirkt in Mikrogramm und ist ungleich aufgesprüht. Wenn überhaupt: ein winziger Zug, dann 15 Minuten warten.",
+    "prepare": "Oft versteckt in CBD-Blüten und billigen „THC“-Vapes. Drug-Checking nutzen und nie allein konsumieren.",
     "marginNote": "Sehr enge Sicherheitsbreite — plötzliche tödliche Überdosierungen dokumentiert",
     "spacing": {
       "value": "Nicht täglich",
-      "label": "Abhängigkeit",
-      "text": "CB1-Downregulation setzt rasch ein; täglicher Konsum führt schnell zu starkem Craving und schwerem körperlichem Entzug."
+      "label": "Abhängigkeitsrisiko",
+      "text": "Die Toleranz steigt schnell. Täglicher Konsum bringt rasch Verlangen und schweren Entzug."
     },
-    "dependence": "Rasche Toleranz und körperliche Abhängigkeit; abruptes Absetzen nach starkem Konsum kann schwere Entzugssymptome auslösen (Erbrechen, Zittern, Panik, Krampfanfälle).",
+    "dependence": "Macht schnell abhängig; Entzug mit Erbrechen, Panik und Krampfanfällen möglich.",
     "risks": [
       {
         "icon": "lightning-fill",
         "title": "Krampfanfälle & Psychosen",
-        "text": "Anders als natürliches Cannabis verursachen volle CB1-Agonisten häufig generalisierte Krampfanfälle, extreme Unruhe, Katatonie und akute Psychosen."
+        "text": "Viel häufiger als bei Cannabis, dazu extreme Unruhe."
       },
       {
         "icon": "heartbeat-fill",
-        "title": "Herz- & Organschäden",
-        "text": "Verknüpft mit schwerer Tachykardie, Rhythmusstörungen, Herzinfarkt, Schlaganfall und akutem Nierenversagen — selbst bei jungen, gesunden Menschen."
+        "title": "Herz",
+        "text": "Herzrasen, Rhythmusstörungen, Infarkt und Schlaganfall, auch bei jungen Menschen."
       },
       {
         "icon": "wind-fill",
-        "title": "Plötzlicher Kollaps & Atemstillstand",
-        "text": "Hochpotente Analoga (z. B. MDMB-4en-PINACA) können abrupten Bewusstseinsverlust und tödliche Atemdepression auslösen."
+        "title": "Plötzlicher Kollaps",
+        "text": "Starke Varianten können schlagartig bewusstlos machen und die Atmung stoppen."
       }
     ],
     "overdose": {
       "signs": [
-        "Krampfanfälle, extreme Panik oder heftige Verwirrtheit/Psychose",
-        "Bewusstlosigkeit, verlangsamte Atmung oder bläuliche Lippen",
-        "Starke Brustschmerzen, rasender/unregelmäßiger Puls oder anhaltendes Erbrechen"
+        "Krampfanfälle, heftige Verwirrung oder Panik",
+        "Nicht weckbar; langsame Atmung, blaue Lippen",
+        "Brustschmerzen, Herzstolpern, wiederholtes Erbrechen"
       ],
       "actions": [
-        "Sofort 112 rufen — Überdosierungen mit synthetischen Cannabinoiden können rasch lebensbedrohlich werden",
-        "Bei Bewusstlosigkeit stabile Seitenlage; bei Krampfanfall Kopf schützen (nicht festhalten)",
-        "Umgebung ruhig und abgedunkelt halten; Rettungskräften Verdacht auf synthetische Cannabinoide nennen"
+        "Sofort 112 anrufen und „synthetisches Cannabinoid“ sagen",
+        "Stabile Seitenlage bei Bewusstlosigkeit",
+        "Krampfanfall: Kopf schützen, nicht festhalten"
       ]
     },
     "effects": [
@@ -172,41 +175,42 @@
     ]
   },
   "kratom": {
-    "dose": "Reines getrocknetes Blattpulver abwiegen: 2–3 g wirken anregend, 3–5 g ausgewogen, ab 5 g sedierend. Konzentrierte 7-OH-Tabletten und -Shots meiden — sie wirken wie potente, stark süchtig machende Opioide.",
-    "prepare": "Ausreichend trinken und bei neuen Chargen niedrig starten. Kratom hemmt CYP2D6 und CYP3A4 stark — Wechselwirkungen mit Medikamenten vorher prüfen.",
+    "key": "Nie mit Opioiden, Benzos oder Alkohol: Die meisten Todesfälle betreffen Mischkonsum.",
+    "dose": "Nur getrocknetes Blatt: 2–3 g regen an, ab 5 g dämpft es. 7-OH-Tabletten und -Shots meiden: Sie wirken wie starke Opioide.",
+    "prepare": "Du nimmst Medikamente? Apotheke fragen: Kratom erhöht die Spiegel vieler Mittel. Neue Charge niedrig beginnen.",
     "spacing": {
       "value": "2–3 Tage",
-      "label": "Nicht täglich",
-      "text": "Täglicher Konsum baut innerhalb von Wochen Opioidtoleranz auf und verursacht beim Absetzen grippeähnlichen Entzug, Angst und Schlaflosigkeit."
+      "label": "zwischen den Malen",
+      "text": "Täglicher Konsum baut in Wochen Opioidtoleranz auf, dann folgen grippeähnlicher Entzug, Angst und Schlaflosigkeit."
     },
-    "dependence": "Regelmäßiger täglicher Konsum führt zu opioidartiger körperlicher Abhängigkeit und Entzug; konzentrierte 7-OH-Extrakte beschleunigen die Abhängigkeit stark.",
+    "dependence": "Täglich genommen macht es opioidartig abhängig; 7-OH-Extrakte viel schneller.",
     "risks": [
       {
         "icon": "repeat-bold",
-        "title": "Abhängigkeit & 7-OH-Extrakte",
-        "text": "Tägliches Blattpulver verursacht Opioidentzug; isolierte 7-Hydroxymitragynin-Produkte (7-OH) bergen ein deutlich höheres Sucht- und Überdosisrisiko."
+        "title": "Extrakte",
+        "text": "Konzentrierte 7-OH-Produkte bergen ein viel höheres Sucht- und Überdosisrisiko."
       },
       {
         "icon": "pill-fill",
-        "title": "CYP-Enzym-Wechselwirkungen",
-        "text": "Hemmt CYP2D6 und CYP3A4, wodurch Blutspiegel von Opioiden, Benzodiazepinen, Antidepressiva und Tramadol gefährlich ansteigen können."
+        "title": "Medikamente",
+        "text": "Kann Spiegel von Opioiden, Benzos, Antidepressiva und Tramadol gefährlich erhöhen."
       },
       {
         "icon": "warning-fill",
-        "title": "Mischkonsum & seltene Organtoxizität",
-        "text": "Die meisten Todesfälle im Zusammenhang mit Kratom betreffen Mischkonsum mit Opioiden, Benzodiazepinen oder Alkohol. Selten wurden Leberschäden und Krampfanfälle bei hohen Dosen berichtet."
+        "title": "Leber & Krampfanfälle",
+        "text": "Selten Leberschäden, bei hohen Dosen Krampfanfälle."
       }
     ],
     "overdose": {
       "signs": [
-        "Starke Übelkeit, Erbrechen, Schwindel oder Augenzittern („Wobbles“)",
-        "Extreme Schläfrigkeit, verwaschene Sprache oder langsame Atmung (v. a. bei Mischkonsum oder 7-OH)",
-        "Krampfanfälle, schneller Puls oder starke Unruhe"
+        "Sehr benommen, langsame Atmung",
+        "Starkes Erbrechen, Schwindel, zittrige Sicht",
+        "Krampfanfälle oder starke Unruhe"
       ],
       "actions": [
-        "Nichts weiter einnehmen; seitlich hinlegen und langsam Wasser trinken",
-        "Bei Bewusstlosigkeit oder langsamer Atmung Naloxon geben — es hebt μ-Opioid-Atemdepression auf",
-        "Bei langsamer Atmung, Bewusstlosigkeit, Krampfanfällen oder Mischkonsum 112 rufen"
+        "112 bei langsamer Atmung, Krampfanfällen oder wenn nicht weckbar",
+        "Naloxon geben, wenn die Atmung langsam ist",
+        "Stabile Seitenlage und dabeibleiben"
       ]
     },
     "effects": [
@@ -229,41 +233,42 @@
     ]
   },
   "poppers": {
-    "dose": "1–2 kurze Züge im Sitzen oder Liegen nehmen und dazwischen frische Luft atmen. Poppers niemals schlucken — schon ein einzelner Schluck kann eine tödliche Methämoglobinämie auslösen.",
-    "prepare": "NIEMALS mit Potenzmitteln (Sildenafil/Viagra, Tadalafil/Cialis) kombinieren — der Blutdruckabfall kann tödlich sein. Isopropylnitrit meiden (Risiko für Netzhautschäden).",
+    "key": "Nie mit Viagra, Cialis oder ähnlichen Pillen und nie schlucken: Beides kann töten.",
+    "dose": "Ein, zwei kurze Züge im Sitzen, dazwischen frische Luft.",
+    "prepare": "Etikett prüfen: Isopropylnitrit wird mit Augenschäden in Verbindung gebracht. Von Haut und Flammen fernhalten.",
     "spacing": {
-      "value": "Pausen",
-      "label": "Sauerstoff",
-      "text": "Zwischen den Zügen pausieren und frische Luft atmen, um Kopfschmerzen, Ohnmacht und Methämoglobin-Bildung zu begrenzen."
+      "value": "Frischluft",
+      "label": "zwischen den Zügen",
+      "text": "Häufiges Schnüffeln führt zu Kopfschmerzen und Ohnmacht und hindert das Blut daran, Sauerstoff zu transportieren."
     },
-    "dependence": "Keine körperliche Abhängigkeit, doch häufiges Nachlegen in einer Session erhöht das Risiko für Kopfschmerzen, Ohnmacht und Methämoglobinämie.",
+    "dependence": "Keine körperliche Abhängigkeit.",
     "risks": [
       {
         "icon": "prohibit-fill",
-        "title": "Tödlich mit Viagra / Cialis",
-        "text": "Kombination mit PDE5-Hemmern (Sildenafil, Tadalafil, Vardenafil) oder Nitrat-Herzmedikamenten verursacht einen lebensgefährlichen Blutdruckkollaps."
+        "title": "Viagra & Herzmittel",
+        "text": "Mit Potenzmitteln oder Nitraten kann der Blutdruck zusammenbrechen."
       },
       {
         "icon": "skull-fill",
-        "title": "Verschlucken & Methämoglobinämie",
-        "text": "Trinken der Flüssigkeit — oder starkes anhaltendes Inhalieren — oxidiert Hämoglobin, sodass Blut keinen Sauerstoff mehr transportiert (blaue Lippen/graue Haut). Ohne Notfall-Methylenblau tödlich."
+        "title": "Schlucken",
+        "text": "Das Blut transportiert keinen Sauerstoff mehr: graue Haut, blaue Lippen. Ohne schnelle Behandlung kann das tödlich sein."
       },
       {
         "icon": "eye-slash-fill",
-        "title": "Sehverlust & Verätzungen",
-        "text": "Isopropylnitrit ist stark mit der „Poppers-Makulopathie“ (zentraler Gesichtsfeldausfall) verknüpft. Flüssigkeit verätzt Haut/Lippen und ist leicht entzündlich."
+        "title": "Augen & Verätzungen",
+        "text": "Kann einen blinden Fleck hinterlassen. Die Flüssigkeit verätzt die Haut und ist leicht entzündlich."
       }
     ],
     "overdose": {
       "signs": [
-        "Bläuliche/graue Lippen, Fingernägel oder Haut, die sich durch Atmen nicht bessern (Methämoglobinämie)",
-        "Starker Schwindel, Ohnmacht, Brustschmerzen oder Kreislaufkollaps",
-        "Versehentliches Schlucken jeglicher Menge oder plötzlicher zentraler Sehverlust/Gelbfleck"
+        "Blaue oder graue Lippen oder Haut, die so bleiben",
+        "Ohnmacht, Brustschmerzen, Kollaps",
+        "Jede geschluckte Menge oder plötzlich verschwommene Sicht"
       ],
       "actions": [
-        "Person bei Schwäche flach hinlegen, Beine hochlagern und an frische Luft bringen",
-        "Bei blaugrauer Haut, Brustschmerzen, Kollaps oder JEDEM Verschlucken sofort 112 rufen (Antidot: Methylenblau i.v.)",
-        "Nach Verschlucken kein Erbrechen auslösen; Hautverätzungen gründlich mit Wasser spülen"
+        "112 bei blauer Haut, Brustschmerzen, Kollaps oder Verschlucken",
+        "Ohnmacht: frische Luft, flach hinlegen, Beine hoch",
+        "Geschluckt: kein Erbrechen auslösen. Auf der Haut: gut abspülen"
       ]
     },
     "effects": [
@@ -286,41 +291,42 @@
     ]
   },
   "salvia": {
-    "dose": "Reine getrocknete Blätter bevorzugen (250–500 mg geraucht) oder sublingual kauen (2–4 g für 15–30 Min.). Bei Extrakten (5×–80×) mit Milligrammwaage abwiegen (10× ≈ 25–50 mg) — „×“-Etiketten sind oft ungenau.",
-    "prepare": "Niemals allein rauchen. Im Erdgeschoss fern von Fenstern, Balkonen, Wasser, Kanten und Flammen sitzen oder liegen; ein nüchterner Sitter nimmt Pfeife und Feuerzeug sofort nach dem Zug ab.",
+    "key": "Du kannst in Sekunden vergessen, wo du bist: auf den Boden setzen, nüchterne Begleitung dabei.",
+    "dose": "Getrocknetes Blatt: 250–500 mg geraucht. Extrakte sind viel stärker (10×: 25–50 mg), Etiketten oft falsch: Milligrammwaage nutzen.",
+    "prepare": "Erdgeschoss, weg von Fenstern, Wasser und Flammen. Die Begleitung nimmt Pfeife und Feuerzeug gleich nach dem Zug.",
     "spacing": {
-      "value": "Integrieren",
-      "label": "Erdung",
-      "text": "Keine rasche Toleranzbildung (teils wird Sensibilisierung berichtet), doch die extremen dissoziativen Episoden erfordern vollständige psychische Verarbeitung vor einer Wiederholung."
+      "value": "Pausen",
+      "label": "Zeit zum Verarbeiten",
+      "text": "Kaum Toleranz, aber es kann sehr verstörend sein: erst wieder festen Boden spüren, dann wiederholen."
     },
-    "dependence": "Sehr geringes Suchtpotenzial: κ-Opioid-Agonismus hemmt mesolimbisches Dopamin und wirkt häufig eher dysphorisch als belohnend.",
+    "dependence": "Sehr gering: Die meisten wollen es nicht so bald wiederholen.",
     "risks": [
       {
         "icon": "person-simple-run-fill",
-        "title": "Unbewusstes Aufstehen & Stürze",
-        "text": "Durchbruchsdosen löschen die Raumwahrnehmung völlig aus, während der Körper blind aufstehen oder losrennen kann — Gefahr von Fensterstürzen, Verbrennungen und Kollisionen."
+        "title": "Unbewusste Bewegung",
+        "text": "Du kannst aufstehen, rennen oder fallen, ohne es zu merken: Fenster, Balkone, Verbrennungen."
       },
       {
         "icon": "scales-fill",
-        "title": "Überwältigende Extrakte & Fehldeklaration",
-        "text": "Hochkonzentrierte Extrakte (10×–80×) liefern Durchbruchsdosen in einer winzigen Prise; forensische Analysen belegen häufig falsch deklarierte Salvinorin-A-Gehalte."
+        "title": "Extrakte",
+        "text": "Eine winzige Prise kann überwältigen, und Stärkeangaben stimmen oft nicht."
       },
       {
         "icon": "brain-fill",
-        "title": "Akute Panik & anhaltende Psychose",
-        "text": "Selektive κ-Opioid-Aktivierung wirkt oft verstörend und dysphorisch; schwere Panik, nachhallende Derealisierung und Fallberichte anhaltender Psychosen bei Prädisposition sind dokumentiert."
+        "title": "Panik & Psychosen",
+        "text": "Plötzliche Panik ist häufig. Selten bleibt bei Veranlagten eine Psychose."
       }
     ],
     "overdose": {
       "signs": [
-        "Völliger Verlust des Umgebungsbewusstseins bei gleichzeitigem Aufstehen, Rennen oder Klettern",
-        "Extremer Schrecken, paranoide Panik, starkes Schwitzen oder Sprachverlust",
-        "Psychotische Verwirrtheit, Derealisierung oder Unruhe über 30–60 Minuten hinaus"
+        "Will aufstehen oder rennen, nimmt den Raum nicht wahr",
+        "Extreme Angst, kann nicht sprechen",
+        "Nach 30–60 Minuten noch verwirrt oder unruhig"
       ],
       "actions": [
-        "Sofort Pfeife, Sturmfeuerzeug und Gefahrenquellen entfernen; sanft auf Matratze oder Boden begleiten",
-        "Ruhig sprechen und nicht gewaltsam festhalten, außer zum Schutz vor Stürzen (Rauch-Peak klingt in 5–15 Min. ab)",
-        "Bei Kopfverletzungen, Verbrennungen, riskantem Mischkonsum oder anhaltender Psychose 112 rufen"
+        "Pfeife, Flamme und Gefahren entfernen; sanft auf den Boden führen",
+        "Leise sprechen, nicht festhalten: Es klingt in 5–15 Minuten ab",
+        "112 bei Kopfverletzung, Verbrennung oder anhaltender Verwirrung"
       ]
     },
     "effects": [

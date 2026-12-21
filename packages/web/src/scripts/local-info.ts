@@ -246,7 +246,8 @@ function applyToCard(card: HTMLElement, info: LocalInfo | null, code: string | u
   card.querySelectorAll<HTMLAnchorElement>("[data-local-call]").forEach((call) => {
     call.href = telHref(number);
     const label = call.querySelector("[data-local-call-label]");
-    if (label) label.textContent = fill(getUiString("card.call", "Call {number}"), { number });
+    if (label) label.textContent = number;
+    call.setAttribute("aria-label", fill(getUiString("card.call", "Call {number}"), { number }));
   });
   card.querySelectorAll<HTMLElement>("[data-emergency-text]").forEach((line) => {
     line.dataset.original ??= line.textContent ?? "";

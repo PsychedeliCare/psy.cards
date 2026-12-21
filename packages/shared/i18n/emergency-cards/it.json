@@ -1,0 +1,284 @@
+{
+  "ui": {
+    "deckTitle": "Carte di emergenza",
+    "deckIntro": "Cinque carte fronte-retro con il primo soccorso a cui rimanda ogni carta delle sostanze. Stampale con ogni mazzo.",
+    "see": "Carte di emergenza",
+    "signs": "Segnali",
+    "dont": "Da non fare",
+    "localNumbers": "I tuoi numeri locali",
+    "emergency": "Emergenza",
+    "poison": "Centro antiveleni"
+  },
+  "faces": {
+    "unconscious": {
+      "title": "Non si sveglia",
+      "signs": "Nessuna reazione se gridi e scuoti le spalle. Russare o gorgogliare è un segnale d'allarme, non sonno.",
+      "steps": [
+        [
+          "Chiama il {number}.",
+          "Metti il vivavoce: ti guideranno."
+        ],
+        [
+          "Controlla il respiro.",
+          "Inclina la testa all'indietro e solleva il mento. Guarda, ascolta e senti per 10 secondi al massimo."
+        ],
+        [
+          "Respira normalmente?",
+          "Posizione laterale di sicurezza: carta {recovery}, sul retro."
+        ],
+        [
+          "Non respira, boccheggia o hai dubbi?",
+          "Massaggio cardiaco: carta {cpr}."
+        ],
+        [
+          "Pupille minuscole o respiro molto lento?",
+          "Pensa agli oppioidi: carta {opioid}."
+        ],
+        [
+          "Resta e continua a controllare.",
+          "Il respiro può fermarsi più tardi."
+        ]
+      ],
+      "dont": [
+        "lasciare che «smaltisca» da sola",
+        "dare cibo, bevande, caffè o altre sostanze",
+        "far vomitare o mettere sotto la doccia fredda"
+      ]
+    },
+    "recovery": {
+      "title": "Posizione laterale",
+      "note": "Dopo una lesione grave, come una brutta caduta, non spostare la persona: chiedi al {number} cosa fare."
+    },
+    "cpr": {
+      "title": "Non respira",
+      "signs": "Nessuna reazione, e nessun respiro o solo rantoli. Nel dubbio, inizia: non fare nulla è peggio.",
+      "steps": [
+        [
+          "Chiama il {number} in vivavoce.",
+          "Manda qualcuno a cercare un defibrillatore (DAE)."
+        ],
+        [
+          "Mani al centro del petto.",
+          "La base di una mano, l'altra sopra, braccia tese."
+        ],
+        [
+          "Premi forte e veloce.",
+          "5–6 cm di profondità, circa due volte al secondo. Lascia risalire il petto ogni volta."
+        ],
+        [
+          "Sai fare le ventilazioni?",
+          "30 compressioni, 2 ventilazioni, e ripeti. Altrimenti continua a premere senza pause."
+        ],
+        [
+          "C'è un DAE?",
+          "Accendilo e segui le istruzioni. Non serve formazione."
+        ],
+        [
+          "Non fermarti",
+          "finché non subentrano i soccorsi o il respiro torna normale. Se potete, datevi il cambio ogni 2 minuti."
+        ]
+      ]
+    },
+    "opioid": {
+      "title": "Overdose da oppioidi",
+      "signs": "Respiro lento, irregolare o assente · Non si sveglia · Pupille minuscole · Labbra blu o grigie. Pillole false e polveri possono nascondere oppioidi.",
+      "steps": [
+        [
+          "Chiama il {number}.",
+          "Di' che la persona non respira o non si sveglia."
+        ],
+        [
+          "Somministra il naloxone.",
+          "Spray nasale: una dose intera in una narice."
+        ],
+        [
+          "Non respira normalmente?",
+          "Massaggio cardiaco: carta {cpr}."
+        ],
+        [
+          "Non migliora dopo 2–3 minuti?",
+          "Seconda dose, altra narice."
+        ],
+        [
+          "Respira normalmente?",
+          "Posizione laterale di sicurezza: carta {recovery}."
+        ],
+        [
+          "Resta con la persona.",
+          "Il naloxone svanisce dopo 30–90 minuti e il respiro può fermarsi di nuovo."
+        ]
+      ],
+      "dont": [
+        "lasciare che ne prenda ancora, anche in astinenza",
+        "aspettare l'effetto del naloxone prima di chiamare"
+      ]
+    },
+    "heat": {
+      "title": "Surriscaldamento",
+      "signs": "Pelle molto calda · Confusione o agitazione · Muscoli rigidi o a scatti · Collasso. Anche nella sindrome serotoninergica.",
+      "steps": [
+        [
+          "Chiama il {number}.",
+          "Di' cosa ha preso e che è surriscaldata."
+        ],
+        [
+          "Portala via dal caldo.",
+          "Ombra o una stanza fresca. Togli i vestiti in più."
+        ],
+        [
+          "Raffreddala subito, con quello che hai.",
+          "Bagna pelle e vestiti con acqua fredda e fai aria. Impacchi freddi avvolti in un panno su collo e ascelle."
+        ],
+        [
+          "Continua a raffreddare",
+          "finché arrivano i soccorsi o torna lucida."
+        ],
+        [
+          "È ben sveglia?",
+          "Piccoli sorsi d'acqua, non di più."
+        ],
+        [
+          "Non si sveglia o ha convulsioni?",
+          "Carte {unconscious} e {seizure}."
+        ]
+      ],
+      "dont": [
+        "lasciarla ballare o camminare",
+        "dare paracetamolo o aspirina: non abbassano questo calore"
+      ]
+    },
+    "seizure": {
+      "title": "Convulsioni",
+      "signs": "Rigidità improvvisa, scosse, nessuna reazione.",
+      "steps": [
+        [
+          "Chiama il {number}.",
+          "Le convulsioni dopo aver preso sostanze sono sempre un'emergenza."
+        ],
+        [
+          "Segna l'ora di inizio.",
+          "I soccorritori la chiederanno."
+        ],
+        [
+          "Proteggi la testa.",
+          "Qualcosa di morbido sotto. Sposta gli oggetti duri e allenta ciò che stringe il collo."
+        ],
+        [
+          "Quando finiscono, controlla il respiro.",
+          "Normale: posizione laterale, carta {recovery}. Non normale: carta {cpr}."
+        ],
+        [
+          "Resta finché non si è ripresa del tutto.",
+          "Parla con calma. Prima, niente cibo né bevande."
+        ]
+      ],
+      "dont": [
+        "bloccare la persona",
+        "metterle qualcosa in bocca"
+      ]
+    },
+    "chest": {
+      "title": "Dolore al petto",
+      "signs": "Dolore o pressione a petto, braccio, mandibola o schiena · Fiato corto · Sudore freddo. Con cocaina o altri stimolanti può essere un infarto a qualsiasi età.",
+      "steps": [
+        [
+          "Chiama il {number}.",
+          "Di' cosa ha preso, anche Viagra o poppers: alcuni farmaci per il cuore sono pericolosi insieme."
+        ],
+        [
+          "Falla sedere.",
+          "A terra, appoggiata a un muro. Non deve camminare."
+        ],
+        [
+          "Chiedi al {number} dell'aspirina.",
+          "300 mg da masticare, se non è allergica."
+        ],
+        [
+          "Tienila calma e al caldo.",
+          "Resta finché arrivano i soccorsi."
+        ],
+        [
+          "Perde i sensi?",
+          "Carta {unconscious}."
+        ]
+      ],
+      "dont": [
+        "prenderne ancora o bere alcol",
+        "aspettare che passi"
+      ],
+      "note": "Viso cadente, un braccio debole o parola confusa? Può essere un ictus: chiama subito il {number} e segna l'ora."
+    },
+    "panic": {
+      "title": "Panico o bad trip",
+      "signs": "Terrore, confusione, pensieri che corrono, ma è sveglia e respira normalmente.",
+      "steps": [
+        [
+          "Andate in un posto calmo.",
+          "Silenzioso, poca luce, non troppo caldo, lontano da finestre, strade e acqua."
+        ],
+        [
+          "Parla una persona sola.",
+          "Parole lente e semplici: «Hai preso qualcosa. Passerà. Resto con te.»"
+        ],
+        [
+          "Respirate insieme.",
+          "Piano, espirando più a lungo."
+        ],
+        [
+          "Asseconda, non discutere.",
+          "Offri acqua, una coperta, altra musica. Chiedi prima di toccare."
+        ],
+        [
+          "Resta finché è finita.",
+          "Non lasciarla mai sola."
+        ]
+      ],
+      "dont": [
+        "bloccare la persona, salvo pericolo",
+        "dare alcol o altre sostanze per calmarla"
+      ],
+      "note": "Chiama il {number} per dolore al petto, convulsioni, pelle molto calda o se non puoi garantirne la sicurezza."
+    },
+    "call": {
+      "title": "Chiamare il {number}",
+      "steps": [
+        [
+          "Dove sei.",
+          "Indirizzo, piano, ingresso. Manda qualcuno incontro all'ambulanza."
+        ],
+        [
+          "Cosa succede.",
+          "È sveglia? Respira? Convulsioni? È molto calda?"
+        ],
+        [
+          "Cosa è stato preso, e quanto.",
+          "Nel dubbio, la quantità massima possibile."
+        ],
+        [
+          "Quando e come.",
+          "Ingerito, sniffato, fumato, iniettato."
+        ],
+        [
+          "Cos'altro.",
+          "Alcol, farmaci, altre sostanze."
+        ],
+        [
+          "Chi.",
+          "Età e problemi di salute noti."
+        ]
+      ],
+      "note": "Riaggancia solo quando te lo dicono. I soccorritori sono lì per curare, non per giudicare: risposte sincere aiutano. Conserva i resti o la confezione."
+    },
+    "about": {
+      "title": "Come usare le carte",
+      "text": [
+        "Leggile prima di averne bisogno. Ogni carta delle sostanze indica i numeri delle carte di emergenza corrispondenti.",
+        "Il {number} funziona in tutta l'UE e in Svizzera. Altrove, scrivi qui i tuoi numeri:"
+      ],
+      "small": [
+        "Informazioni di riduzione del rischio, non un consiglio medico. Verifica dosi e rischi prima dell'uso. Queste carte non sostituiscono un corso di primo soccorso.",
+        "Primo soccorso basato sulle linee guida 2025 dell'European Resuscitation Council e del Resuscitation Council UK e sui consigli dell'NHS. Dati sulle sostanze: TripSit."
+      ]
+    }
+  }
+}
