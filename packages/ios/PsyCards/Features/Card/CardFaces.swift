@@ -1,6 +1,9 @@
 import SwiftUI
+import UIKit
 
-// MARK: - Front: dose & timing (A6 bento parity with web CardFront.astro)
+private let defaultCardVersionDate = "2026-12-21"
+
+// MARK: - Front: dose & timing (A6 105:148 bento parity with latest web CardFront.astro)
 
 struct CardFrontView: View {
     @Environment(DataPackStore.self) private var store
@@ -9,16 +12,11 @@ struct CardFrontView: View {
     let card: SubstanceCardData
     let moleculeAsset: String?
     var showsShadow: Bool = true
+    var showFlipButton: Bool = true
     var preview: Bool = false
     let onFlip: () -> Void
     let onOpenDetail: (CardDetailRoute) -> Void
     var onSpin: (() -> Void)? = nil
-
-    @State private var chipsSettled = false
-    @ScaledMetric(relativeTo: .largeTitle) private var displayTitleLarge: CGFloat = 32
-    @ScaledMetric(relativeTo: .title) private var displayTitleCompact: CGFloat = 25
-    @ScaledMetric(relativeTo: .title2) private var personalValueLarge: CGFloat = 22
-    @ScaledMetric(relativeTo: .title3) private var personalValueCompact: CGFloat = 18
 
     private var content: CardContent { card.content }
     private var face: Color { PsyCardsColors.cardFace(card.group, side: .front, unreviewed: card.isUnreviewed) }
@@ -27,6 +25,7 @@ struct CardFrontView: View {
         return card.isUnreviewed ? PsyCardsColors.ink3.mix(with: base, by: 0.48, in: .perceptual) : base
     }
     private var formattedName: String { PsyCardsColors.formattedDisplayName(card.displayName) }
+    private var hasHologram: Bool { HologramImageCache.hasHologram(forSlug: card.slug) }
 
     private var isPerKgChart: Bool {
         if case .perKgChart = card.personal { true } else { false }
@@ -45,87 +44,146 @@ struct CardFrontView: View {
         CardSurface(card: card, side: .front, showsShadow: showsShadow) {
             header
         } sheet: {
-            sheetContent
-        }
-        .onAppear {
-            guard !preview, !reduceMotion, !chipsSettled else {
-                chipsSettled = true
-                return
+            ViewThatFits(in: .vertical) {
+                sheetBody(compact: false)
+                sheetBody(compact: true)
             }
-            chipsSettled = true
         }
     }
 
-    private var sheetContent: some View {
-        VStack(alignment: .leading, spacing: 7) {
-            metaRow
-
+    private func sheetBody(compact: Bool) -> some View {
+        VStack(alignment: .leading, spacing: compact ? 4.5 : 5.5) {
             if card.isUnreviewed {
                 UnreviewedBanner(
-                    variant: .card,
+                    variant: .compact,
                     verificationStatus: card.verificationStatus,
                     lastUpdated: card.lastUpdated
                 )
             }
 
-            doseTile
+            // Top 7/5 bento row: Dose tile (7) + Iridescent Hologram stamp & category pill (5)
+            if hasHologram {
+                TileRow(weights: [7, 5], spacing: 6) {
+                    doseTile(narrow: true, compact: compact)
+                    HologramStampSlot(
+                        slug: card.slug,
+                        group: card.group,
+                        groupLabel: card.groupLabel,
+                        hue: hue,
+                        unreviewed: card.isUnreviewed
+                    )
+                }
+            } else {
+                HStack {
+                    Spacer(minLength: 0)
+                    Text(card.groupLabel)
+                        .font(.system(size: 8.5, weight: .black))
+                        .tracking(0.85)
+                        .textCase(.uppercase)
+                        .foregroundStyle(card.isUnreviewed ? PsyCardsColors.fg : PsyCardsColors.ink)
+                        .padding(.horizontal, 7.5)
+                        .padding(.vertical, 2.5)
+                        .background(hue, in: .capsule)
+                }
+                doseTile(narrow: false, compact: compact)
+            }
 
+            // Paired 7/5 row: Personal ("For you" / "Start low") + Spacing
             if showPersonalTile && content.spacing != nil {
-                AdaptiveTilePair(weights: [7, 5]) {
-                    personalTile
+                TileRow(weights: [7, 5], spacing: 6) {
+                    personalTile(compact: compact, grows: true)
                     if let spacing = content.spacing {
-                        SpacingTile(card: card, spacing: spacing, hue: hue) {
+                        SpacingTile(card: card, spacing: spacing, hue: hue, compact: compact, grows: true) {
                             onOpenDetail(.spacing)
                         }
                     }
                 }
+                .fixedSize(horizontal: false, vertical: true)
             } else if showPersonalTile {
-                personalTile
+                personalTile(compact: compact, grows: false)
             } else if let spacing = content.spacing {
-                SpacingTile(card: card, spacing: spacing, hue: hue) {
+                SpacingTile(card: card, spacing: spacing, hue: hue, compact: compact, grows: false) {
                     onOpenDetail(.spacing)
                 }
             }
 
+            // Paired 7/5 row: Effects over time + Effects
             if showTimelineTile && !effects.isEmpty {
-                AdaptiveTilePair(weights: [7, 5]) {
-                    effectsOverTimeTile
-                    effectsTile
+                TileRow(weights: [7, 5], spacing: 6) {
+                    effectsOverTimeTile(compact: compact, grows: true)
+                    effectsTile(compact: compact, grows: true)
                 }
+                .fixedSize(horizontal: false, vertical: true)
             } else if showTimelineTile {
-                effectsOverTimeTile
+                effectsOverTimeTile(compact: compact, grows: false)
             } else if !effects.isEmpty {
-                effectsTile
+                effectsTile(compact: compact, grows: false)
             }
 
+            // Test & prepare with inline colorimetric reagent preview dots
             if let prepare = content.prepare {
-                prepareTile(prepare)
+                prepareTile(prepare, compact: compact)
             }
 
             Spacer(minLength: 0)
+
             if !preview {
                 CardFooter(
+                    card: card,
+                    showFlipButton: showFlipButton,
                     sourcesAction: { onOpenDetail(.about) },
                     flipTitle: store.t("card.flipToSafety"),
                     flipIcon: "arrows-clockwise-bold",
                     prominent: true,
+                    alignFlipTrailing: true,
                     onFlip: onFlip,
                     onSpin: onSpin
                 )
             }
         }
-        .padding(.horizontal, 12)
-        .padding(.top, 11)
-        .padding(.bottom, 10)
+        .padding(.horizontal, compact ? 8.5 : 9.5)
+        .padding(.top, compact ? 6.5 : 8)
+        .padding(.bottom, compact ? 6 : 7.5)
     }
 
-    // MARK: Header (glowing white molecule & white title inside the coloured outer frame)
+    // MARK: Header (title + 2D floating synonym word cloud + glowing white molecule + info button)
 
     private var header: some View {
-        Button {
+        let isWrappedMultiWord = formattedName.count > 14 && formattedName.contains(" ")
+        let maxTitleWidth: CGFloat = moleculeAsset != nil ? (isWrappedMultiWord ? 150 : 168) : 225
+        let titleFontSize: CGFloat = if isWrappedMultiWord {
+            17.5
+        } else if formattedName.count > 13 {
+            19.5
+        } else if formattedName.count > 10 {
+            22
+        } else {
+            26
+        }
+
+        return Button {
             if !preview { onOpenDetail(.about) }
         } label: {
-            ZStack(alignment: .trailing) {
+            HStack(alignment: .center, spacing: 6) {
+                Text(formattedName)
+                    .font(.system(size: titleFontSize, weight: .black))
+                    .tracking(isWrappedMultiWord ? -0.5 : -0.8)
+                    .foregroundStyle(.white)
+                    .shadow(color: .black.opacity(0.2), radius: 2, y: 1)
+                    .lineLimit(isWrappedMultiWord ? 2 : 1)
+                    .minimumScaleFactor(0.66)
+                    .multilineTextAlignment(.leading)
+                    .frame(maxWidth: maxTitleWidth, alignment: .leading)
+                    .fixedSize(horizontal: true, vertical: false)
+
+                HeaderWordCloud(
+                    key: card.key,
+                    displayName: formattedName,
+                    aliases: card.aliases
+                )
+                .frame(maxWidth: .infinity)
+                .frame(height: 34)
+
                 if let moleculeAsset {
                     ZStack {
                         Circle()
@@ -134,47 +192,34 @@ struct CardFrontView: View {
                                     colors: [.white.opacity(0.24), .white.opacity(0.08), .clear],
                                     center: .center,
                                     startRadius: 0,
-                                    endRadius: 42
+                                    endRadius: 21
                                 )
                             )
-                            .frame(width: 84, height: 84)
+                            .frame(width: 42, height: 42)
                         Image(moleculeAsset)
                             .renderingMode(.template)
                             .resizable()
                             .scaledToFit()
                             .foregroundStyle(.white)
-                            .frame(width: 68, height: 68)
-                            .opacity(card.isUnreviewed ? 0.72 : 0.92)
-                            .shadow(color: .white.opacity(0.72), radius: 2.5)
-                            .shadow(color: .white.opacity(0.4), radius: 8)
+                            .frame(width: 36, height: 36)
+                            .opacity(card.isUnreviewed ? 0.74 : 0.94)
+                            .shadow(color: .white.opacity(0.55), radius: 2.5)
                     }
-                    .padding(.trailing, 34)
                     .allowsHitTesting(false)
                     .accessibilityHidden(true)
                 }
 
-                HStack(alignment: .center, spacing: 8) {
-                    Text(formattedName)
-                        .font(.system(size: formattedName.count > 11 ? displayTitleCompact : displayTitleLarge, weight: .heavy))
-                        .tracking(formattedName.count > 11 ? -0.6 : -1.1)
-                        .foregroundStyle(.white)
-                        .shadow(color: .black.opacity(0.2), radius: 2, y: 1)
-                        .lineLimit(2)
-                        .minimumScaleFactor(0.72)
-                        .multilineTextAlignment(.leading)
-                    Spacer(minLength: 4)
-                    if !preview {
-                        PhIcon("info-bold", size: 13)
-                            .foregroundStyle(.white.opacity(0.94))
-                            .frame(width: 30, height: 30)
-                            .background(.white.opacity(0.18), in: .circle)
-                            .overlay(Circle().strokeBorder(.white.opacity(0.32), lineWidth: 1))
-                    }
+                if !preview {
+                    PhIcon("info-bold", size: 12.5)
+                        .foregroundStyle(.white.opacity(0.94))
+                        .frame(width: 26, height: 26)
+                        .background(.white.opacity(0.18), in: .circle)
+                        .overlay(Circle().strokeBorder(.white.opacity(0.32), lineWidth: 1))
                 }
             }
-            .padding(.horizontal, 12)
-            .padding(.vertical, 8)
-            .frame(minHeight: 54, alignment: .leading)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 5)
+            .frame(minHeight: 40, alignment: .leading)
             .frame(maxWidth: .infinity, alignment: .leading)
             .contentShape(.rect)
         }
@@ -184,29 +229,6 @@ struct CardFrontView: View {
         .accessibilityAddTraits(preview ? [.isHeader] : [.isHeader, .isButton])
         .accessibilityHint(store.t("card.details", ["name": formattedName]))
         .accessibilityIdentifier("card-header-about")
-    }
-
-    private var metaRow: some View {
-        let shownAliases = Array(card.aliases.prefix(4))
-        let extraAliases = max(0, card.aliases.count - shownAliases.count)
-        return FlowLayout(spacing: 6, lineSpacing: 4) {
-            Text(card.groupLabel)
-                .font(.caption2.weight(.heavy))
-                .tracking(1.0)
-                .textCase(.uppercase)
-                .foregroundStyle(card.isUnreviewed ? PsyCardsColors.fg : PsyCardsColors.ink)
-                .padding(.horizontal, 8)
-                .padding(.vertical, 3)
-                .background(hue, in: .capsule)
-            if !shownAliases.isEmpty {
-                let suffix = extraAliases > 0 ? " · +\(extraAliases)" : ""
-                Text(shownAliases.joined(separator: " · ") + suffix)
-                    .font(.footnote)
-                    .foregroundStyle(PsyCardsColors.fgMute)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-        }
-        .padding(.bottom, 1)
     }
 
     // MARK: Dose (with LD50, Body & Routes header controls)
@@ -225,145 +247,145 @@ struct CardFrontView: View {
         !card.otherRoutes.isEmpty || card.doseNote != nil || card.primary != nil
     }
 
-    private var doseTile: some View {
-        CardTile {
-            ViewThatFits(in: .horizontal) {
-                HStack(spacing: 6) {
-                    doseHeadingGroup
-                    Spacer(minLength: 4)
+    private func doseTile(narrow: Bool, compact: Bool) -> some View {
+        CardTile(compact: narrow || compact) {
+            HStack(spacing: 4) {
+                TileHeading(icon: "scales-fill", title: store.t("card.dose"), iconColor: hue)
+                if !narrow, let reference = card.referenceName, card.primary?.chartable == true {
+                    Text(reference)
+                        .font(.system(size: 9.5, weight: .bold))
+                        .foregroundStyle(PsyCardsColors.fg)
+                        .padding(.horizontal, 6)
+                        .padding(.vertical, 1.5)
+                        .background(hue.opacity(0.22), in: .capsule)
+                        .lineLimit(1)
+                }
+                Spacer(minLength: 2)
+                if !preview {
                     doseHeaderControls
                 }
-                VStack(alignment: .leading, spacing: 6) {
-                    doseHeadingGroup
-                    HStack {
-                        doseHeaderControls
-                        Spacer(minLength: 0)
+            }
+
+            if narrow && (card.primary != nil || card.referenceName != nullReferenceCheck) {
+                FlowLayout(spacing: 5, lineSpacing: 2) {
+                    if let primary = card.primary {
+                        RouteLabel(
+                            chart: primary,
+                            unitOverride: perKgWeight.map { "mg · \(store.number($0)) kg" }
+                        )
+                    }
+                    if let reference = card.referenceName, card.primary?.chartable == true {
+                        Text(reference)
+                            .font(.system(size: 9.5, weight: .bold))
+                            .foregroundStyle(PsyCardsColors.fg)
+                            .padding(.horizontal, 5.5)
+                            .padding(.vertical, 1.5)
+                            .background(hue.opacity(0.22), in: .capsule)
+                            .lineLimit(1)
                     }
                 }
-            }
-            if let primary = card.primary {
+            } else if let primary = card.primary {
                 RouteLabel(
                     chart: primary,
                     unitOverride: perKgWeight.map { "mg · \(store.number($0)) kg" }
                 )
             }
+
             if let primary = card.primary, primary.chartable {
                 DoseScaleView(chart: primary, face: face, weightKg: perKgWeight, markerValue: markerValue)
-                    .padding(.horizontal, 2)
+                    .padding(.horizontal, 1)
             } else if let primary = card.primary, let rows = primary.rows {
                 DoseListView(rows: rows)
             } else if let dose = content.dose {
                 Text(dose)
-                    .font(.subheadline)
+                    .font(.system(size: 11.5))
                     .foregroundStyle(PsyCardsColors.fg)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
     }
 
-    private var doseHeadingGroup: some View {
-        HStack(spacing: 6) {
-            TileHeading(icon: "scales-fill", title: store.t("card.dose"), iconColor: hue)
-                .layoutPriority(1)
-            if let reference = card.referenceName, card.primary?.chartable == true {
-                Text(reference)
-                    .font(.caption2.weight(.bold))
-                    .foregroundStyle(PsyCardsColors.fg)
-                    .padding(.horizontal, 7)
-                    .padding(.vertical, 2)
-                    .background(hue.opacity(0.22), in: .capsule)
-                    .lineLimit(1)
-                    .accessibilityLabel(store.t("card.reference", ["name": reference]))
-            }
-        }
-    }
+    private var nullReferenceCheck: String? { nil }
 
     private var doseHeaderControls: some View {
-        HStack(spacing: 4) {
-            // 1. LD50 / Toxicity Margin button
+        HStack(spacing: 3) {
             Button {
                 onOpenDetail(.ld50)
             } label: {
-                HStack(spacing: 3) {
-                    PhIcon(card.marginDanger ? "warning-fill" : "skull-fill", size: 12)
+                HStack(spacing: 2.5) {
+                    PhIcon(card.marginDanger ? "warning-fill" : "skull-fill", size: 10)
                     Text("LD₅₀")
-                        .font(.caption2.weight(.heavy))
+                        .font(.system(size: 9.5, weight: .black))
                         .lineLimit(1)
                 }
                 .fixedSize()
-                .foregroundStyle(card.marginDanger ? PsyCardsColors.emergencyInk : PsyCardsColors.fg)
-                .padding(.horizontal, 8)
-                .frame(minHeight: 28)
+                .foregroundStyle(card.marginDanger ? PsyCardsColors.emergencyInk : PsyCardsColors.fgMute)
+                .padding(.horizontal, 5.5)
+                .frame(minHeight: 22)
                 .background(
                     Capsule().fill(card.marginDanger ? PsyCardsColors.emergency.opacity(0.22) : PsyCardsColors.fg.opacity(0.08))
                 )
                 .overlay(
                     Capsule().strokeBorder(card.marginDanger ? PsyCardsColors.emergency.opacity(0.55) : PsyCardsColors.tileEdge, lineWidth: 1)
                 )
-                .frame(minWidth: 44, minHeight: 44)
-                .contentShape(.rect)
+                .contentShape(.capsule)
             }
             .buttonStyle(.plain)
             .accessibilityLabel(store.t("card.margin"))
-            .accessibilityInputLabels(["LD50", "Toxicity", store.t("card.margin")])
             .accessibilityIdentifier("margin-compare")
 
-            // 2. Body configurator button (shows configured dot when sex or weight is set)
             Button {
                 onOpenDetail(.body)
             } label: {
                 ZStack(alignment: .topTrailing) {
-                    PhIcon("user-fill", size: 13)
-                        .foregroundStyle(profile.isEmpty ? PsyCardsColors.fg : hue)
-                        .frame(width: 30, height: 28)
+                    PhIcon("user-fill", size: 11)
+                        .foregroundStyle(profile.isEmpty ? PsyCardsColors.fgMute : hue)
+                        .frame(width: 22, height: 22)
                         .background(
-                            Capsule().fill(profile.isEmpty ? PsyCardsColors.fg.opacity(0.08) : hue.opacity(0.2))
+                            Circle().fill(profile.isEmpty ? PsyCardsColors.fg.opacity(0.08) : hue.opacity(0.22))
                         )
                         .overlay(
-                            Capsule().strokeBorder(profile.isEmpty ? PsyCardsColors.tileEdge : hue.opacity(0.5), lineWidth: 1)
+                            Circle().strokeBorder(profile.isEmpty ? PsyCardsColors.tileEdge : hue.opacity(0.55), lineWidth: 1)
                         )
                     if !profile.isEmpty {
                         Circle()
                             .fill(hue)
-                            .frame(width: 7, height: 7)
-                            .overlay(Circle().strokeBorder(face, lineWidth: 1.5))
-                            .offset(x: 1, y: -1)
+                            .frame(width: 6, height: 6)
+                            .overlay(Circle().strokeBorder(face, lineWidth: 1))
+                            .offset(x: 0.5, y: -0.5)
                     }
                 }
-                .frame(minWidth: 44, minHeight: 44)
-                .contentShape(.rect)
+                .contentShape(.circle)
             }
             .buttonStyle(.plain)
             .accessibilityLabel(store.t("body.title"))
             .accessibilityValue(bodyProfileSummary)
-            .accessibilityInputLabels([store.t("body.title"), "Body", "Personalise"])
             .accessibilityIdentifier("dose-body-button")
 
-            // 3. Routes / Dose details button
             if hasDoseDetail {
                 Button {
                     onOpenDetail(.doses)
                 } label: {
-                    HStack(spacing: 3) {
+                    HStack(spacing: 2) {
                         if !card.otherRoutes.isEmpty {
                             Text(store.t("card.otherRoutesCount", ["count": "\(card.otherRoutes.count)"]))
-                                .font(.caption2.weight(.heavy))
-                            PhIcon("caret-down-bold", size: 10)
+                                .font(.system(size: 9.5, weight: .bold))
+                                .lineLimit(1)
+                            PhIcon("caret-down-bold", size: 8)
                         } else {
-                            PhIcon("info-bold", size: 12)
+                            PhIcon("info-bold", size: 10.5)
                         }
                     }
+                    .fixedSize()
                     .foregroundStyle(PsyCardsColors.fg)
-                    .padding(.horizontal, card.otherRoutes.isEmpty ? 0 : 8)
-                    .frame(minWidth: 28, minHeight: 28)
+                    .padding(.horizontal, card.otherRoutes.isEmpty ? 0 : 5.5)
+                    .frame(minWidth: 22, minHeight: 22)
                     .background(Capsule().fill(PsyCardsColors.fg.opacity(0.08)))
                     .overlay(Capsule().strokeBorder(PsyCardsColors.tileEdge, lineWidth: 1))
-                    .frame(minWidth: 44, minHeight: 44)
-                    .contentShape(.rect)
+                    .contentShape(.capsule)
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(card.otherRoutes.isEmpty ? store.t("substanceCard.doses") : "\(store.t("card.otherRoutes")) (\(card.otherRoutes.count))")
-                .accessibilityInputLabels([store.t("card.otherRoutes"), "Routes", store.t("substanceCard.doses")])
                 .accessibilityIdentifier("other-routes")
             }
         }
@@ -383,13 +405,13 @@ struct CardFrontView: View {
     // MARK: Personal ("For you" / "Start low")
 
     @ViewBuilder
-    private var personalTile: some View {
-        if let personal = card.personal {
-            TappableCardTile(grows: true, action: { onOpenDetail(.body) }) {
+    private func personalTile(compact: Bool, grows: Bool) -> some View {
+        if let personal = card.personal, !preview {
+            TappableCardTile(compact: compact, grows: grows, action: { onOpenDetail(.body) }) {
                 HStack(spacing: 4) {
                     TileHeading(icon: "user-fill", title: store.t("card.forYou"), iconColor: hue)
-                    Spacer(minLength: 4)
-                    PhIcon("sliders-horizontal-bold", size: 13)
+                    Spacer(minLength: 2)
+                    PhIcon("sliders-horizontal-bold", size: 11.5)
                         .foregroundStyle(PsyCardsColors.fgMute)
                 }
                 personalBody(personal)
@@ -397,11 +419,16 @@ struct CardFrontView: View {
             .accessibilityElement(children: .combine)
             .accessibilityHint(store.t("body.hint"))
             .accessibilityIdentifier("tile-personal")
+        } else if let personal = card.personal {
+            CardTile(compact: compact, grows: grows) {
+                TileHeading(icon: "user-fill", title: store.t("card.forYou"), iconColor: hue)
+                personalBody(personal)
+            }
         } else {
-            CardTile(grows: true) {
+            CardTile(compact: compact, grows: grows) {
                 TileHeading(icon: "sparkle-fill", title: store.t("card.startLow"), iconColor: hue)
                 if let dose = content.dose {
-                    tileText(dose)
+                    tileText(dose, compact: compact)
                 }
             }
             .accessibilityElement(children: .combine)
@@ -414,33 +441,32 @@ struct CardFrontView: View {
             let lighter = profile.weightKg.map { PersonalDoseMath.lighterThanPct(referenceKg: reference, weightKg: $0) }
             let lighterLine = Text(lighterText(lighter).map { " " + $0 } ?? "").foregroundStyle(PsyCardsColors.fg).bold()
             Text("\(store.t("card.refWeight", ["weight": store.number(reference)]))\(lighterLine)")
-                .font(.footnote)
+                .font(.system(size: 11))
                 .foregroundStyle(PsyCardsColors.inkSoft)
                 .fixedSize(horizontal: false, vertical: true)
         } else if let result = PersonalResult.make(personal, profile: profile.snapshot, store: store) {
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: 1.5) {
                 Text(result.value)
-                    .font(.system(size: result.value.count > 9 ? personalValueCompact : personalValueLarge, weight: .heavy).monospacedDigit())
+                    .font(.system(size: result.value.count > 9 ? 16 : 19, weight: .black).monospacedDigit())
                     .tracking(-0.5)
                     .foregroundStyle(PsyCardsColors.fg)
                     .lineLimit(1)
-                    .minimumScaleFactor(0.65)
+                    .minimumScaleFactor(0.7)
                     .contentTransition(.numericText())
                 Text(result.label)
-                    .font(.caption.weight(.bold))
+                    .font(.system(size: 11, weight: .bold))
                     .foregroundStyle(PsyCardsColors.fg)
                 Text(result.formula)
-                    .font(.caption2.monospacedDigit())
+                    .font(.system(size: 9.5).monospacedDigit())
                     .foregroundStyle(PsyCardsColors.fgMute)
-                    .padding(.top, 2)
                     .contentTransition(.numericText())
             }
             .animation(.snappy, value: result)
         } else {
             switch personal {
-            case .bac: tileText(store.t("card.setBody"))
-            case .caffeine: tileText(store.t("card.setWeight"))
-            default: if let dose = content.dose { tileText(dose) }
+            case .bac: tileText(store.t("card.setBody"), compact: true)
+            case .caffeine: tileText(store.t("card.setWeight"), compact: true)
+            default: if let dose = content.dose { tileText(dose, compact: true) }
             }
         }
     }
@@ -452,49 +478,51 @@ struct CardFrontView: View {
 
     // MARK: Effects over time (compact 26+6 bar curve -> opens .timeline)
 
-    private var effectsOverTimeTile: some View {
+    private func effectsOverTimeTile(compact: Bool, grows: Bool) -> some View {
         let onsetText = card.timing.onset.map { EffectCurveMath.formatTimingRange($0, locale: store.swiftLocale) }
         let totalText = card.timing.duration.map { EffectCurveMath.formatTimingRange($0, locale: store.swiftLocale) }
         let peakHours = EffectCurveMath.buildEffectTimeline(card.timing).map { $0.peakEnd - $0.peakStart }
         let peakText = peakHours.map { EffectCurveMath.formatApproxHours($0, locale: store.swiftLocale) }
 
-        return TappableCardTile(grows: true, action: { onOpenDetail(.timeline) }) {
+        return TappableCardTile(compact: compact, grows: grows, action: { onOpenDetail(.timeline) }) {
             HStack(spacing: 4) {
                 TileHeading(icon: "clock-fill", title: store.t("card.effectsOverTime"), iconColor: hue)
-                Spacer(minLength: 4)
-                PhIcon("arrows-out-simple-bold", size: 12)
-                    .foregroundStyle(PsyCardsColors.fgMute)
+                Spacer(minLength: 2)
+                if !preview {
+                    PhIcon("arrows-out-simple-bold", size: 11.5)
+                        .foregroundStyle(PsyCardsColors.fgMute)
+                }
             }
             if let curve = effectCurve {
                 EffectMiniCurveView(curve: curve, hue: hue, isLSD: card.key == "lsd", preview: preview)
-                    .frame(height: 36)
+                    .frame(height: compact ? 28 : 34)
             }
-            HStack(alignment: .top, spacing: 8) {
+            HStack(alignment: .top, spacing: 6) {
                 if let onsetText {
-                    timingStat(label: store.t("card.phaseOnset"), value: onsetText.value, unit: onsetText.unit)
+                    timingStat(label: store.t("card.phaseOnset"), value: onsetText.value, unit: onsetText.unit, isTotal: false)
                 }
                 if let peakText {
-                    timingStat(label: store.t("card.phasePeak"), value: "≈ \(peakText.value)", unit: peakText.unit)
+                    timingStat(label: "≈ \(store.t("card.phasePeak"))", value: peakText.value, unit: peakText.unit, isTotal: false)
                 }
                 if let totalText {
-                    timingStat(label: store.t("timeline.total"), value: totalText.value, unit: totalText.unit)
+                    timingStat(label: store.t("timeline.total"), value: totalText.value, unit: totalText.unit, isTotal: true)
                 }
             }
         }
+        .allowsHitTesting(!preview)
         .accessibilityElement(children: .combine)
         .accessibilityHint(store.t("timeline.open"))
-        .accessibilityInputLabels(["Timeline", store.t("card.effectsOverTime")])
         .accessibilityIdentifier("tile-timeline")
     }
 
-    private func timingStat(label: String, value: String, unit: String) -> some View {
-        VStack(alignment: .leading, spacing: 1) {
+    private func timingStat(label: String, value: String, unit: String, isTotal: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 0.5) {
             Text(label)
-                .font(.caption2.weight(.semibold))
-                .foregroundStyle(PsyCardsColors.fgMute)
+                .font(.system(size: 9.5, weight: .bold))
+                .foregroundStyle(isTotal ? PsyCardsColors.fgMute : hue)
                 .lineLimit(1)
-            let unitPart = Text(" \(unit)").font(.caption2.weight(.semibold)).foregroundStyle(PsyCardsColors.fgMute)
-            Text("\(Text(value).font(.caption.weight(.heavy).monospacedDigit()))\(unitPart)")
+            Text("\(value) \(unit)")
+                .font(.system(size: 10.5, weight: .black).monospacedDigit())
                 .foregroundStyle(PsyCardsColors.fg)
                 .lineLimit(1)
                 .minimumScaleFactor(0.75)
@@ -505,78 +533,98 @@ struct CardFrontView: View {
     // MARK: Effects (-> opens .effects when pwEffects exist)
 
     @ViewBuilder
-    private var effectsTile: some View {
+    private func effectsTile(compact: Bool, grows: Bool) -> some View {
         let pwCount = card.details.pwEffects.count
-        if pwCount > 0 {
-            TappableCardTile(grows: true, action: { onOpenDetail(.effects) }) {
-                effectsTileBody(pwCount: pwCount)
+        if pwCount > 0 && !preview {
+            TappableCardTile(compact: compact, grows: grows, action: { onOpenDetail(.effects) }) {
+                effectsTileBody(pwCount: pwCount, compact: compact)
             }
             .accessibilityElement(children: .combine)
             .accessibilityHint(store.t("effects.tapToExplore"))
             .accessibilityIdentifier("tile-effects")
         } else {
-            CardTile(grows: true) {
-                effectsTileBody(pwCount: 0)
+            CardTile(compact: compact, grows: grows) {
+                effectsTileBody(pwCount: preview ? 0 : pwCount, compact: compact)
             }
             .accessibilityElement(children: .combine)
         }
     }
 
     @ViewBuilder
-    private func effectsTileBody(pwCount: Int) -> some View {
+    private func effectsTileBody(pwCount: Int, compact: Bool) -> some View {
         HStack(spacing: 4) {
             TileHeading(icon: "sparkle-fill", title: store.t("substanceCard.effects"), iconColor: hue)
-            Spacer(minLength: 4)
+            Spacer(minLength: 2)
             if pwCount > 0 {
-                Text("+\(pwCount)")
-                    .font(.caption2.weight(.heavy).monospacedDigit())
-                    .foregroundStyle(PsyCardsColors.fg)
-                    .padding(.horizontal, 6)
-                    .padding(.vertical, 2)
-                    .background(PsyCardsColors.fg.opacity(0.08), in: .capsule)
-                    .overlay(Capsule().strokeBorder(PsyCardsColors.tileEdge))
+                HStack(spacing: 2) {
+                    Text("+\(pwCount)")
+                        .font(.system(size: 9.5, weight: .black).monospacedDigit())
+                        .foregroundStyle(PsyCardsColors.fg)
+                    PhIcon("caret-right-bold", size: 8)
+                        .foregroundStyle(PsyCardsColors.fgMute)
+                }
+                .padding(.horizontal, 5.5)
+                .padding(.vertical, 1.5)
+                .background(PsyCardsColors.fg.opacity(0.08), in: .capsule)
+                .overlay(Capsule().strokeBorder(PsyCardsColors.tileEdge))
             }
         }
-        VStack(alignment: .leading, spacing: 5) {
-            ForEach(Array(effects.enumerated()), id: \.element.id) { index, effect in
-                let settled = preview || reduceMotion || chipsSettled
-                HStack(spacing: 6) {
-                    PhIcon(effect.icon, size: 13)
+        VStack(alignment: .leading, spacing: compact ? 2.5 : 3.5) {
+            ForEach(effects) { effect in
+                HStack(spacing: 5) {
+                    PhIcon(effect.icon, size: 12)
                         .foregroundStyle(hue)
-                        .frame(width: 15)
+                        .frame(width: 14)
                     Text(effect.label)
-                        .font(.footnote.weight(.semibold))
+                        .font(.system(size: compact ? 10.5 : 11, weight: .semibold))
                         .foregroundStyle(PsyCardsColors.fg)
+                        .lineLimit(2)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                .opacity(settled ? 1 : 0.72)
-                .offset(y: settled ? 0 : 5)
-                .scaleEffect(settled ? 1 : 0.985)
-                .animation(
-                    preview || reduceMotion
-                        ? nil
-                        : .timingCurve(0.22, 1, 0.36, 1, duration: 0.52).delay(Double(min(index, 7)) * 0.055),
-                    value: chipsSettled
-                )
             }
         }
     }
 
-    // MARK: Prepare
+    // MARK: Prepare (with colorimetric reagent dots -> opens .prepare)
 
-    private func prepareTile(_ prepare: String) -> some View {
-        CardTile {
-            TileHeading(icon: "test-tube-fill", title: store.t("card.prepare"), iconColor: hue)
-            tileText(prepare)
-            if let dose = content.dose, isBacOrCaffeine {
-                tileText(dose, color: PsyCardsColors.fgMute)
-                    .padding(.top, 6)
-                    .overlay(alignment: .top) {
-                        Line()
-                            .stroke(PsyCardsColors.tileEdge, style: StrokeStyle(lineWidth: 1, dash: [3, 3]))
-                            .frame(height: 1)
-                    }
+    @ViewBuilder
+    private func prepareTile(_ prepare: String, compact: Bool) -> some View {
+        let reactions = card.reagents?.reactions ?? []
+        if preview {
+            CardTile(compact: compact) {
+                prepareTileBody(prepare, reactions: reactions, compact: compact)
             }
+        } else {
+            TappableCardTile(compact: compact, action: { onOpenDetail(.prepare) }) {
+                prepareTileBody(prepare, reactions: reactions, compact: compact)
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("tile-prepare")
+        }
+    }
+
+    @ViewBuilder
+    private func prepareTileBody(_ prepare: String, reactions: [ReagentReaction], compact: Bool) -> some View {
+        HStack(spacing: 6) {
+            TileHeading(icon: "test-tube-fill", title: store.t("card.prepare"), iconColor: hue)
+            Spacer(minLength: 4)
+            if !reactions.isEmpty {
+                ReagentDotsPreview(reactions: Array(reactions.prefix(5)))
+            }
+            if !preview {
+                PhIcon("info-bold", size: 11.5)
+                    .foregroundStyle(PsyCardsColors.fgMute)
+            }
+        }
+        tileText(prepare, compact: compact, lineLimit: compact ? 2 : 3)
+        if let dose = content.dose, isBacOrCaffeine {
+            tileText(dose, color: PsyCardsColors.fgMute, compact: compact, lineLimit: 2)
+                .padding(.top, 4)
+                .overlay(alignment: .top) {
+                    Line()
+                        .stroke(PsyCardsColors.tileEdge, style: StrokeStyle(lineWidth: 1, dash: [3, 3]))
+                        .frame(height: 1)
+                }
         }
     }
 
@@ -584,6 +632,223 @@ struct CardFrontView: View {
         switch card.personal {
         case .bac, .caffeine: true
         default: false
+        }
+    }
+}
+
+// MARK: - 2D Floating Header Synonym Word Cloud (web CardFront.astro buildHeaderWordCloud)
+
+private struct HeaderWordCloud: View {
+    let key: String
+    let displayName: String
+    let aliases: [String]
+
+    private struct Candidate: Identifiable {
+        let id: Int
+        let text: String
+        let fontSize: CGFloat
+        let weight: UIFont.Weight
+        let swiftWeight: Font.Weight
+        let opacity: Double
+    }
+
+    private var candidates: [Candidate] {
+        let normTitle = displayName.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        let sizes: [CGFloat] = [9.0, 8.2, 8.8, 8.0, 8.5, 8.0]
+        let uiWeights: [UIFont.Weight] = [.bold, .semibold, .bold, .medium, .semibold, .medium]
+        let swWeights: [Font.Weight] = [.bold, .semibold, .bold, .medium, .semibold, .medium]
+        let opacities: [Double] = [0.84, 0.64, 0.76, 0.58, 0.72, 0.58]
+
+        var list: [Candidate] = []
+        for raw in aliases {
+            let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !trimmed.isEmpty, trimmed.lowercased() != normTitle, trimmed.count <= 16 else { continue }
+            let i = list.count
+            list.append(Candidate(
+                id: i,
+                text: trimmed,
+                fontSize: sizes[i % sizes.count],
+                weight: uiWeights[i % uiWeights.count],
+                swiftWeight: swWeights[i % swWeights.count],
+                opacity: opacities[i % opacities.count]
+            ))
+            if list.count == 6 { break }
+        }
+        return list
+    }
+
+    private var seed: Int {
+        var acc = 0
+        for scalar in key.unicodeScalars {
+            acc = (acc &* 31 &+ Int(scalar.value)) & 0x7FFFFFFF
+        }
+        return acc
+    }
+
+    var body: some View {
+        let items = candidates
+        if items.isEmpty {
+            Color.clear
+                .accessibilityHidden(true)
+        } else {
+            HeaderWordCloudLayout(seed: seed) {
+                ForEach(items) { item in
+                    Text(item.text)
+                        .font(.system(size: item.fontSize, weight: item.swiftWeight))
+                        .foregroundStyle(.white.opacity(item.opacity))
+                        .lineLimit(1)
+                        .fixedSize()
+                }
+            }
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+        }
+    }
+}
+
+private struct HeaderWordCloudLayout: Layout {
+    let seed: Int
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        CGSize(width: proposal.width ?? 80, height: proposal.height ?? 34)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let availW = bounds.width
+        let availH = bounds.height
+        guard availW >= 42, availH > 0, !subviews.isEmpty else {
+            for s in subviews { s.place(at: CGPoint(x: -9999, y: -9999), proposal: .zero) }
+            return
+        }
+
+        let gap: CGFloat = 9
+        let pad: CGFloat = 4
+        let sizes = subviews.map { $0.sizeThatFits(.unspecified) }
+        var lanes: [[Int]] = [[], []]
+        var laneWidths: [CGFloat] = [0, 0]
+        var placedSet = Set<Int>()
+
+        for (idx, sz) in sizes.enumerated() {
+            guard sz.width <= availW - pad * 2 else { continue }
+            let eligible = (0..<2).filter { lane in
+                lanes[lane].count < 2 &&
+                    laneWidths[lane] + (lanes[lane].isEmpty ? 0 : gap) + sz.width <= availW - pad * 2
+            }
+            guard !eligible.isEmpty else { continue }
+            let chosen = eligible.sorted { a, b in
+                if lanes[a].count != lanes[b].count { return lanes[a].count < lanes[b].count }
+                let remDiff = (availW - laneWidths[b]) - (availW - laneWidths[a])
+                if abs(remDiff) > 6 { return remDiff < 0 }
+                return ((a + seed) % 2) < ((b + seed) % 2)
+            }.first!
+            laneWidths[chosen] += (lanes[chosen].isEmpty ? 0 : gap) + sz.width
+            lanes[chosen].append(idx)
+            placedSet.insert(idx)
+        }
+
+        for idx in subviews.indices where !placedSet.contains(idx) {
+            subviews[idx].place(at: CGPoint(x: -9999, y: -9999), proposal: .zero)
+        }
+
+        let activeLanes = (0..<2).filter { !lanes[$0].isEmpty }
+        guard !activeLanes.isEmpty else { return }
+
+        if placedSet.count == 1, let only = placedSet.first {
+            let sz = sizes[only]
+            subviews[only].place(
+                at: CGPoint(x: bounds.midX - sz.width / 2, y: bounds.midY - sz.height / 2),
+                proposal: ProposedViewSize(sz)
+            )
+            return
+        }
+
+        let flip = (seed % 2 == 1) ? -1 : 1
+        let baseYs: [CGFloat] = activeLanes.count == 1 ? [0.50] : [0.27, 0.75]
+        let pairTemplates: [[Double]] = flip > 0
+            ? [[22.0, 74.0], [34.0, 84.0]]
+            : [[34.0, 84.0], [22.0, 74.0]]
+        let gapPct = Double(gap / max(availW, 1)) * 100.0
+
+        for (laneIdx, laneId) in activeLanes.enumerated() {
+            let indices = lanes[laneId]
+            let targets: [Double] = indices.count == 1
+                ? [((laneIdx + flip) % 2 == 0) ? 34.0 : 68.0]
+                : pairTemplates[laneIdx % 2]
+            let placed = LabelLayout.spread(
+                indices.enumerated().map { j, idx in
+                    LabelLayout.Box(
+                        pos: targets[j],
+                        width: Double(sizes[idx].width / availW) * 100.0,
+                        priority: 10 - idx
+                    )
+                },
+                gap: gapPct
+            )
+            let centerY = bounds.minY + availH * baseYs[laneIdx]
+            var renderedIndices = Set<Int>()
+            for item in placed {
+                let subIdx = indices[item.index]
+                renderedIndices.insert(subIdx)
+                let sz = sizes[subIdx]
+                let cx = bounds.minX + CGFloat(item.x / 100.0) * availW
+                let x = min(max(cx - sz.width / 2, bounds.minX + pad), max(bounds.minX + pad, bounds.maxX - sz.width - pad))
+                let y = min(max(centerY - sz.height / 2, bounds.minY), max(bounds.minY, bounds.maxY - sz.height))
+                subviews[subIdx].place(at: CGPoint(x: x, y: y), proposal: ProposedViewSize(sz))
+            }
+            for subIdx in indices where !renderedIndices.contains(subIdx) {
+                subviews[subIdx].place(at: CGPoint(x: -9999, y: -9999), proposal: .zero)
+            }
+        }
+    }
+}
+
+// MARK: - Inline Reagent Colour Dots Preview (web .psy-reagent-dots)
+
+struct ReagentDotsPreview: View {
+    let reactions: [ReagentReaction]
+
+    var body: some View {
+        HStack(spacing: 3.5) {
+            ForEach(reactions) { reaction in
+                ReagentDot(reaction: reaction)
+                    .frame(width: 9.5, height: 9.5)
+            }
+        }
+        .accessibilityHidden(true)
+    }
+}
+
+private struct ReagentDot: View {
+    let reaction: ReagentReaction
+
+    var body: some View {
+        if reaction.none || reaction.colors.isEmpty {
+            Circle()
+                .strokeBorder(
+                    PsyCardsColors.fg.opacity(0.4),
+                    style: StrokeStyle(lineWidth: 1, dash: [2, 1.8])
+                )
+        } else if reaction.colors.count == 1 {
+            Circle()
+                .fill(Color(hexString: reaction.colors[0]))
+                .overlay(Circle().strokeBorder(PsyCardsColors.fg.opacity(0.26), lineWidth: 0.9))
+        } else {
+            let c0 = Color(hexString: reaction.colors[0])
+            let c1 = Color(hexString: reaction.colors[1])
+            Circle()
+                .fill(
+                    LinearGradient(
+                        stops: [
+                            .init(color: c0, location: 0.0),
+                            .init(color: c0, location: 0.38),
+                            .init(color: c1, location: 0.62),
+                            .init(color: c1, location: 1.0),
+                        ],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+                )
+                .overlay(Circle().strokeBorder(PsyCardsColors.fg.opacity(0.26), lineWidth: 0.9))
         }
     }
 }
@@ -697,113 +962,117 @@ private struct BicycleSilhouette: Shape {
     }
 }
 
-// MARK: - Back: risks & safety (A6 bento parity with web CardBack.astro)
+// MARK: - Back: risks & safety (A6 105:148 bento parity with latest web CardBack.astro)
 
 struct CardBackView: View {
     @Environment(DataPackStore.self) private var store
     @Environment(LocalInfoStore.self) private var localInfo
     let card: SubstanceCardData
     var showsShadow: Bool = true
+    var showFlipButton: Bool = true
     let onFlip: () -> Void
     let onOpenDetail: (CardDetailRoute) -> Void
     let onSelectCombo: (String) -> Void
     var onSpin: (() -> Void)? = nil
-
-    @ScaledMetric(relativeTo: .title2) private var backHeaderSize: CGFloat = 22
 
     private var content: CardContent { card.content }
     private var hue: Color {
         let base = PsyCardsColors.group(card.group)
         return card.isUnreviewed ? PsyCardsColors.ink3.mix(with: base, by: 0.48, in: .perceptual) : base
     }
-    private static let maxAvoid = 7
-    private static let maxCaution = 6
 
     var body: some View {
         CardSurface(card: card, side: .back, showsShadow: showsShadow) {
             header
         } sheet: {
-            sheetContent
+            ViewThatFits(in: .vertical) {
+                sheetBody(compact: false)
+                sheetBody(compact: true)
+            }
         }
     }
 
-    private var sheetContent: some View {
+    private func sheetBody(compact: Bool) -> some View {
         let organisations = localInfo.organisations(for: card.key)
-        return VStack(alignment: .leading, spacing: 7) {
+        return VStack(alignment: .leading, spacing: compact ? 3.5 : 4.5) {
             if card.isUnreviewed {
                 UnreviewedBanner(variant: .compact)
             }
 
             if let risks = content.risks, !risks.isEmpty {
-                risksTile(risks)
+                risksTile(risks, compact: compact)
             }
 
-            avoidAndCautionTile
+            avoidAndCautionTile(compact: compact)
 
             if let overdose = content.overdose {
-                emergencyTile(overdose)
+                emergencyTile(overdose, compact: compact)
             }
 
-            AdaptiveTilePair(weights: [7, 5]) {
-                legalTile
-                dependenceTile
+            TileRow(weights: [7, 5], spacing: 6) {
+                legalTile(compact: compact)
+                dependenceTile(compact: compact)
             }
+            .fixedSize(horizontal: false, vertical: true)
 
             if !organisations.isEmpty {
-                helpStripTile(organisations)
+                helpStripTile(organisations, compact: compact)
             }
 
             Spacer(minLength: 0)
+
             CardFooter(
+                card: card,
+                showFlipButton: showFlipButton,
                 sourcesAction: { onOpenDetail(.about) },
                 flipTitle: store.t("card.faceDose"),
                 flipIcon: "arrows-counter-clockwise-bold",
                 prominent: false,
+                alignFlipTrailing: false,
                 onFlip: onFlip,
                 onSpin: onSpin
             )
         }
-        .padding(.horizontal, 12)
-        .padding(.top, 11)
-        .padding(.bottom, 10)
+        .padding(.horizontal, compact ? 8.5 : 9)
+        .padding(.top, compact ? 5.5 : 7)
+        .padding(.bottom, compact ? 5.5 : 6.5)
     }
 
     private var header: some View {
-        VStack(alignment: .leading, spacing: 2) {
+        VStack(alignment: .leading, spacing: 1) {
             Text(PsyCardsColors.formattedDisplayName(card.displayName))
-                .font(.caption.weight(.heavy))
-                .tracking(1.2)
+                .font(.system(size: 9.5, weight: .black))
+                .tracking(1.1)
                 .textCase(.uppercase)
                 .foregroundStyle(.white.opacity(0.84))
-                .shadow(color: .black.opacity(0.14), radius: 1, y: 1)
             Text(store.t("card.flipToSafety"))
-                .font(.system(size: backHeaderSize, weight: .heavy))
-                .tracking(-0.6)
+                .font(.system(size: 18, weight: .black))
+                .tracking(-0.5)
                 .foregroundStyle(.white)
-                .shadow(color: .black.opacity(0.18), radius: 2, y: 1)
                 .accessibilityAddTraits(.isHeader)
         }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 8)
-        .frame(minHeight: 54, alignment: .leading)
+        .padding(.horizontal, 10)
+        .padding(.vertical, 5.5)
+        .frame(minHeight: 40, alignment: .leading)
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     // MARK: Risks
 
-    private func risksTile(_ risks: [RiskItem]) -> some View {
-        CardTile {
+    private func risksTile(_ risks: [RiskItem], compact: Bool) -> some View {
+        CardTile(compact: true) {
             TileHeading(icon: "warning-fill", title: store.t("card.risks"), iconColor: hue)
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: compact ? 3.5 : 4.5) {
                 ForEach(risks) { risk in
-                    HStack(alignment: .top, spacing: 9) {
-                        PhIcon(risk.icon, size: 15)
+                    HStack(alignment: .top, spacing: 7) {
+                        PhIcon(risk.icon, size: 13)
                             .foregroundStyle(PsyCardsColors.riskIcon)
-                            .frame(width: 28, height: 28)
-                            .background(PsyCardsColors.riskIconWell, in: .rect(cornerRadius: 8, style: .continuous))
+                            .frame(width: 22, height: 22)
+                            .background(PsyCardsColors.riskIconWell, in: .rect(cornerRadius: 6, style: .continuous))
                         Text("\(Text("\(risk.title).").fontWeight(.bold).foregroundStyle(PsyCardsColors.fg)) \(risk.text)")
-                            .font(.footnote)
+                            .font(.system(size: compact ? 10.5 : 11))
                             .foregroundStyle(PsyCardsColors.inkSoft)
+                            .lineLimit(compact ? 2 : 3)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     .accessibilityElement(children: .combine)
@@ -814,37 +1083,41 @@ struct CardBackView: View {
 
     // MARK: Avoid + inline Caution
 
-    private var avoidAndCautionTile: some View {
-        let shownAvoid = card.avoid.count > Self.maxAvoid + 1 ? Array(card.avoid.prefix(Self.maxAvoid)) : card.avoid
+    private func avoidAndCautionTile(compact: Bool) -> some View {
+        let maxAvoid = compact ? 4 : 5
+        let maxCaution = compact ? 4 : 5
+        let shownAvoid = card.avoid.count > maxAvoid + 1 ? Array(card.avoid.prefix(maxAvoid)) : card.avoid
         let hiddenAvoid = card.avoid.count - shownAvoid.count
         let caution = card.cautionList
-        let shownCaution = caution.count > Self.maxCaution + 1 ? Array(caution.prefix(Self.maxCaution)) : caution
+        let shownCaution = caution.count > maxCaution + 1 ? Array(caution.prefix(maxCaution)) : caution
         let hiddenCaution = caution.count - shownCaution.count
 
-        return CardTile {
+        return CardTile(compact: true) {
             HStack(spacing: 6) {
                 TileHeading(icon: "prohibit-fill", title: store.t("card.avoid"), iconColor: hue)
                 Spacer(minLength: 4)
                 Button {
                     onOpenDetail(.combinations)
                 } label: {
-                    HStack(spacing: 3) {
+                    HStack(spacing: 2.5) {
                         Text(store.t("substanceCard.combos"))
-                        PhIcon("caret-right-bold", size: 9)
+                        PhIcon("caret-right-bold", size: 8.5)
                     }
-                    .font(.caption2.weight(.heavy))
-                    .foregroundStyle(PsyCardsColors.fgMute)
-                    .frame(minHeight: 32)
-                    .contentShape(.rect)
+                    .font(.system(size: 10, weight: .bold))
+                    .foregroundStyle(PsyCardsColors.fg)
+                    .padding(.horizontal, 7.5)
+                    .padding(.vertical, 3)
+                    .background(PsyCardsColors.fg.opacity(0.08), in: .capsule)
+                    .overlay(Capsule().strokeBorder(PsyCardsColors.tileEdge))
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("all-combinations")
             }
 
             if card.avoid.isEmpty {
-                tileText(store.t("card.avoidNone"))
+                tileText(store.t("card.avoidNone"), compact: compact)
             } else {
-                FlowLayout(spacing: 5, lineSpacing: 5) {
+                FlowLayout(spacing: 4, lineSpacing: 4) {
                     ForEach(shownAvoid) { combo in
                         Button {
                             onSelectCombo(combo.key)
@@ -853,15 +1126,15 @@ struct CardBackView: View {
                             let fill = combo.isUnreviewed
                                 ? PsyCardsColors.ink3.mix(with: baseColor, by: 0.45, in: .perceptual)
                                 : baseColor
-                            HStack(spacing: 4) {
-                                StatusIcon(name: combo.icon, size: 13)
+                            HStack(spacing: 3.5) {
+                                StatusIcon(name: combo.icon, size: 12)
                                 Text(combo.label)
-                                    .font(.caption.weight(.heavy))
+                                    .font(.system(size: 10.5, weight: .black))
                             }
                             .foregroundStyle(combo.isUnreviewed ? PsyCardsColors.fg : PsyCardsColors.ink(onStatus: combo.statusKey))
-                            .padding(.leading, 7)
-                            .padding(.trailing, 10)
-                            .frame(minHeight: 30)
+                            .padding(.leading, 6)
+                            .padding(.trailing, 8)
+                            .frame(minHeight: 23)
                             .background(fill, in: .capsule)
                             .overlay {
                                 if combo.isUnreviewed {
@@ -882,11 +1155,11 @@ struct CardBackView: View {
                             onOpenDetail(.combinations)
                         } label: {
                             Text(store.t("card.otherRoutesCount", ["count": "\(hiddenAvoid)"]))
-                                .font(.caption.weight(.heavy))
+                                .font(.system(size: 10, weight: .bold))
                                 .foregroundStyle(PsyCardsColors.fg)
-                                .padding(.horizontal, 10)
-                                .frame(minHeight: 30)
-                                .background(PsyCardsColors.fg.opacity(0.1), in: .capsule)
+                                .padding(.horizontal, 7.5)
+                                .frame(minHeight: 23)
+                                .background(PsyCardsColors.fg.opacity(0.09), in: .capsule)
                                 .overlay(Capsule().strokeBorder(PsyCardsColors.tileEdge))
                         }
                         .buttonStyle(.plain)
@@ -896,65 +1169,49 @@ struct CardBackView: View {
             }
 
             if !shownCaution.isEmpty {
-                VStack(alignment: .leading, spacing: 4) {
-                    FlowLayout(spacing: 4, lineSpacing: 4) {
-                        HStack(spacing: 3) {
-                            StatusIcon(name: "warning", size: 12)
-                                .foregroundStyle(PsyCardsColors.caution)
-                            Text("\(store.t("card.caution")):")
-                                .font(.caption.weight(.heavy))
+                FlowLayout(spacing: 3.5, lineSpacing: 2) {
+                    Text("\(store.t("card.caution")):")
+                        .font(.system(size: 10.5, weight: .black))
+                        .foregroundStyle(PsyCardsColors.caution)
+
+                    ForEach(Array(shownCaution.enumerated()), id: \.element.id) { index, item in
+                        Button {
+                            onSelectCombo(item.key)
+                        } label: {
+                            let comma = index < shownCaution.count - 1 ? "," : ""
+                            Text(item.label + comma)
+                                .font(.system(size: 10.5, weight: .semibold))
+                                .foregroundStyle(item.isUnreviewed ? PsyCardsColors.unreviewedBadgeFg : PsyCardsColors.inkSoft)
+                                .underline(true, pattern: item.isUnreviewed ? .dot : .solid, color: item.isUnreviewed ? PsyCardsColors.unreviewedBadgeBorder : PsyCardsColors.fg.opacity(0.3))
+                        }
+                        .buttonStyle(.plain)
+                    }
+                    if hiddenCaution > 0 {
+                        Button {
+                            onOpenDetail(.combinations)
+                        } label: {
+                            Text(store.t("card.otherRoutesCount", ["count": "\(hiddenCaution)"]))
+                                .font(.system(size: 10, weight: .bold))
                                 .foregroundStyle(PsyCardsColors.fgMute)
                         }
-                        .padding(.trailing, 2)
-
-                        ForEach(Array(shownCaution.enumerated()), id: \.element.id) { index, item in
-                            Button {
-                                onSelectCombo(item.key)
-                            } label: {
-                                let comma = index < shownCaution.count - 1 ? "," : ""
-                                Text(item.label + comma)
-                                    .font(.caption.weight(.semibold))
-                                    .foregroundStyle(item.isUnreviewed ? PsyCardsColors.fgMute : PsyCardsColors.inkSoft)
-                                    .underline(true, pattern: item.isUnreviewed ? .dot : .solid, color: item.isUnreviewed ? PsyCardsColors.unreviewedBadgeBorder : PsyCardsColors.fg.opacity(0.3))
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityLabel(item.isUnreviewed ? "\(item.label), \(item.statusLabel), \(store.t("review.badgeShort"))" : "\(item.label), \(item.statusLabel)")
-                        }
-                        if hiddenCaution > 0 {
-                            Button {
-                                onOpenDetail(.combinations)
-                            } label: {
-                                Text(store.t("card.otherRoutesCount", ["count": "\(hiddenCaution)"]))
-                                    .font(.caption2.weight(.heavy))
-                                    .foregroundStyle(PsyCardsColors.fgMute)
-                                    .padding(.horizontal, 6)
-                                    .padding(.vertical, 2)
-                                    .background(PsyCardsColors.fg.opacity(0.08), in: .capsule)
-                            }
-                            .buttonStyle(.plain)
-                        }
+                        .buttonStyle(.plain)
                     }
-                }
-                .padding(.top, 5)
-                .overlay(alignment: .top) {
-                    Line()
-                        .stroke(PsyCardsColors.tileEdge, style: StrokeStyle(lineWidth: 1, dash: [3, 3]))
-                        .frame(height: 1)
                 }
             }
         }
     }
 
-    // MARK: Emergency (CRITICAL VoiceOver fix: every numbered step is read!)
+    // MARK: Emergency
 
-    private func emergencyTile(_ overdose: Overdose) -> some View {
+    private func emergencyTile(_ overdose: Overdose, compact: Bool) -> some View {
         let number = localInfo.emergencyNumber
         let country = localInfo.current
         return CardTile(
             tint: PsyCardsColors.emergency.opacity(0.11),
-            edge: PsyCardsColors.emergency.opacity(0.45)
+            edge: PsyCardsColors.emergency.opacity(0.45),
+            compact: true
         ) {
-            HStack {
+            HStack(spacing: 6) {
                 TileHeading(
                     icon: "siren-fill",
                     title: store.t("card.emergency"),
@@ -964,57 +1221,60 @@ struct CardBackView: View {
                 Spacer(minLength: 4)
                 if let url = LocalInfoStore.telURL(number) {
                     Link(destination: url) {
-                        HStack(spacing: 5) {
-                            PhIcon("phone-call-fill", size: 15)
+                        HStack(spacing: 4) {
+                            PhIcon("phone-call-fill", size: 12.5)
                             Text(store.t("card.call", ["number": number]))
-                                .font(.footnote.weight(.heavy))
+                                .font(.system(size: 11, weight: .black))
                         }
                         .foregroundStyle(.white)
-                        .padding(.horizontal, 12)
-                        .frame(minHeight: 36)
+                        .padding(.horizontal, 9.5)
+                        .frame(minHeight: 25)
                         .background(PsyCardsColors.emergencyStrong, in: .capsule)
-                        .shadow(color: PsyCardsColors.emergencyStrong.opacity(0.6), radius: 8, y: 3)
-                        .frame(minHeight: 44)
-                        .contentShape(.rect)
+                        .shadow(color: PsyCardsColors.emergencyStrong.opacity(0.45), radius: 4, y: 2)
                     }
                 }
             }
 
             Text("\(Text("\(store.t("card.signs")):").fontWeight(.bold).foregroundStyle(PsyCardsColors.emergencyInk)) \(overdose.signs.joined(separator: " · "))")
-                .font(.footnote)
+                .font(.system(size: compact ? 10.5 : 11))
                 .foregroundStyle(PsyCardsColors.inkSoft)
+                .lineLimit(compact ? 2 : 3)
                 .fixedSize(horizontal: false, vertical: true)
 
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: 2) {
                 ForEach(Array(overdose.actions.enumerated()), id: \.offset) { index, action in
                     let localizedAction = action.replacingOccurrences(of: "112", with: number)
-                    HStack(alignment: .firstTextBaseline, spacing: 6) {
+                    HStack(alignment: .firstTextBaseline, spacing: 5) {
                         Text("\(index + 1).")
                             .fontWeight(.heavy)
                             .foregroundStyle(PsyCardsColors.emergencyMarker)
                             .monospacedDigit()
                         Text(localizedAction)
                             .foregroundStyle(PsyCardsColors.fg)
+                            .lineLimit(compact ? 1 : 2)
                             .fixedSize(horizontal: false, vertical: true)
                     }
-                    .font(.footnote)
+                    .font(.system(size: compact ? 10.5 : 11))
                     .accessibilityElement(children: .combine)
                     .accessibilityLabel("\(index + 1). \(localizedAction)")
                 }
             }
 
-            if let country, country.emergency.poison != nil || country.emergency.poisonNote != nil || country.callingForHelp != nil {
-                VStack(alignment: .leading, spacing: 4) {
-                    FlowLayout(spacing: 12, lineSpacing: 6) {
+            if let country, country.emergency.poison != nil || country.callingForHelp != nil || (!compact && country.emergency.poisonNote != nil) {
+                VStack(alignment: .leading, spacing: 3) {
+                    FlowLayout(spacing: 6, lineSpacing: 4) {
                         if let poison = country.emergency.poison, let url = LocalInfoStore.telURL(poison.phone) {
                             Link(destination: url) {
-                                HStack(spacing: 5) {
-                                    PhIcon("first-aid-kit-fill", size: 13)
+                                HStack(spacing: 4) {
+                                    PhIcon("first-aid-kit-fill", size: 11)
                                     Text(store.t("card.poisonCentre", ["number": poison.phone]))
-                                        .font(.caption.weight(.heavy))
+                                        .font(.system(size: 10, weight: .black))
                                 }
                                 .foregroundStyle(PsyCardsColors.emergencyInk)
-                                .frame(minHeight: 36)
+                                .padding(.horizontal, 7.5)
+                                .frame(minHeight: 23)
+                                .background(PsyCardsColors.emergency.opacity(0.16), in: .capsule)
+                                .overlay(Capsule().strokeBorder(PsyCardsColors.emergency.opacity(0.35)))
                             }
                             .accessibilityHint(poison.name)
                         }
@@ -1022,26 +1282,30 @@ struct CardBackView: View {
                             Button {
                                 onOpenDetail(.emergency)
                             } label: {
-                                HStack(spacing: 4) {
+                                HStack(spacing: 3) {
                                     Text(store.t("card.policeQuestion"))
-                                    PhIcon("caret-right-bold", size: 9)
+                                    PhIcon("caret-right-bold", size: 8.5)
                                 }
-                                .font(.caption.weight(.heavy))
+                                .font(.system(size: 10, weight: .bold))
                                 .foregroundStyle(PsyCardsColors.emergencyInk)
-                                .frame(minHeight: 36)
+                                .padding(.horizontal, 7.5)
+                                .frame(minHeight: 23)
+                                .background(PsyCardsColors.fg.opacity(0.08), in: .capsule)
+                                .overlay(Capsule().strokeBorder(PsyCardsColors.emergency.opacity(0.35)))
                             }
                             .buttonStyle(.plain)
                             .accessibilityIdentifier("police-question")
                         }
                     }
-                    if let poisonNote = country.emergency.poisonNote, !poisonNote.isEmpty {
+                    if !compact, let poisonNote = country.emergency.poisonNote, !poisonNote.isEmpty {
                         Text(poisonNote)
-                            .font(.caption2)
+                            .font(.system(size: 10))
                             .foregroundStyle(PsyCardsColors.emergencyInk.opacity(0.8))
+                            .lineLimit(2)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
-                .padding(.top, 4)
+                .padding(.top, 3)
                 .overlay(alignment: .top) {
                     Line()
                         .stroke(PsyCardsColors.emergency.opacity(0.35), style: StrokeStyle(lineWidth: 1, dash: [3, 3]))
@@ -1054,81 +1318,82 @@ struct CardBackView: View {
                 colors: [PsyCardsColors.emergency.opacity(0.24), .clear],
                 center: .topTrailing,
                 startRadius: 0,
-                endRadius: 260
+                endRadius: 220
             )
-            .clipShape(.rect(cornerRadius: 14, style: .continuous))
+            .clipShape(.rect(cornerRadius: 12, style: .continuous))
         }
     }
 
     // MARK: Legal status (paired 7/5 with Dependence)
 
-    private var legalTile: some View {
+    private func legalTile(compact: Bool) -> some View {
         let country = localInfo.current
         let entry = country?.substances[card.key]
-        return CardTile(grows: true) {
+        return CardTile(compact: true, grows: true) {
             HStack(spacing: 4) {
                 TileHeading(icon: "gavel-fill", title: store.t("card.legal"), iconColor: hue)
                     .layoutPriority(1)
-                Spacer(minLength: 4)
+                Spacer(minLength: 2)
                 CountryMenu()
             }
             if country != nil, let entry {
                 Button {
                     onOpenDetail(.legal)
                 } label: {
-                    VStack(alignment: .leading, spacing: 6) {
+                    VStack(alignment: .leading, spacing: 3.5) {
                         LegalStatusPill(status: entry.status)
                         if let note = entry.note {
                             Text(note)
-                                .font(.caption)
+                                .font(.system(size: 10))
                                 .foregroundStyle(PsyCardsColors.inkSoft)
-                                .lineLimit(2)
+                                .lineLimit(compact ? 1 : 2)
                                 .multilineTextAlignment(.leading)
                         }
                         Spacer(minLength: 0)
-                        HStack(spacing: 3) {
+                        HStack(spacing: 2.5) {
                             Text(store.t("card.legalDetails"))
-                            PhIcon("caret-right-bold", size: 9)
+                            PhIcon("caret-right-bold", size: 8.5)
                         }
-                        .font(.caption2.weight(.heavy))
+                        .font(.system(size: 10, weight: .heavy))
                         .foregroundStyle(PsyCardsColors.fg)
                     }
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
                     .contentShape(.rect)
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("legal-details")
             } else if let code = localInfo.code, country != nil {
                 let countryName = localInfo.name(of: code, locale: store.swiftLocale)
-                tileText(store.t("country.noSubstanceData", ["country": countryName]))
+                tileText(store.t("country.noSubstanceData", ["country": countryName]), compact: true, lineLimit: 2)
             } else {
-                tileText(store.t(localInfo.code == nil ? "country.prompt" : "country.noData"))
+                tileText(store.t(localInfo.code == nil ? "country.prompt" : "country.noData"), compact: true, lineLimit: 2)
             }
         }
     }
 
     // MARK: Dependence (paired 5/7 with Legal status)
 
-    private var dependenceTile: some View {
+    private func dependenceTile(compact: Bool) -> some View {
         let level = card.dependence.clampedLevel
         let label = store.t("card.dependenceLevels.\(level)")
-        return TappableCardTile(grows: true, action: { onOpenDetail(.dependence) }) {
+        return TappableCardTile(compact: true, grows: true, action: { onOpenDetail(.dependence) }) {
             HStack(spacing: 4) {
                 TileHeading(icon: "link-break-fill", title: store.t("card.dependence"), iconColor: hue)
                 Spacer(minLength: 0)
-                PhIcon("info-bold", size: 12)
+                PhIcon("info-bold", size: 11)
                     .foregroundStyle(PsyCardsColors.fgMute)
             }
-            DependenceMeter(level: level)
+            DependenceMeter(level: level, height: 6)
                 .accessibilityHidden(true)
             Text(label)
-                .font(.subheadline.weight(.heavy))
+                .font(.system(size: 13, weight: .black))
                 .foregroundStyle(PsyCardsColors.fg)
+                .lineLimit(1)
             if let text = content.dependence {
                 Text(text)
-                    .font(.caption)
+                    .font(.system(size: 10))
                     .foregroundStyle(PsyCardsColors.fgMute)
-                    .lineLimit(2)
+                    .lineLimit(compact ? 1 : 2)
                     .multilineTextAlignment(.leading)
             }
         }
@@ -1140,31 +1405,40 @@ struct CardBackView: View {
 
     // MARK: Compact Help & support strip
 
-    private func helpStripTile(_ organisations: [Organisation]) -> some View {
-        TappableCardTile(action: { onOpenDetail(.help) }) {
-            HStack(spacing: 6) {
-                TileHeading(icon: "hand-heart-fill", title: store.t("card.help"), iconColor: hue)
-                Spacer(minLength: 4)
-                HStack(spacing: 3) {
-                    Text(store.t("card.helpAll"))
-                    PhIcon("caret-right-bold", size: 9)
+    private func helpStripTile(_ organisations: [Organisation], compact: Bool) -> some View {
+        TappableCardTile(compact: true, action: { onOpenDetail(.help) }) {
+            if compact {
+                HStack(spacing: 6) {
+                    TileHeading(icon: "hand-heart-fill", title: store.t("card.help"), iconColor: hue)
+                    Text(organisations.prefix(2).map(\.name).joined(separator: " · "))
+                        .font(.system(size: 10, weight: .bold))
+                        .foregroundStyle(PsyCardsColors.fg)
+                        .lineLimit(1)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    PhIcon("caret-right-bold", size: 8.5)
+                        .foregroundStyle(PsyCardsColors.fgMute)
                 }
-                .font(.caption2.weight(.heavy))
-                .foregroundStyle(PsyCardsColors.fgMute)
-            }
-            FlowLayout(spacing: 8, lineSpacing: 5) {
-                ForEach(organisations) { org in
-                    HStack(spacing: 4) {
-                        Circle()
-                            .fill(hue.opacity(0.75))
-                            .frame(width: 5, height: 5)
-                        Text(org.name)
-                            .font(.caption.weight(.bold))
-                            .foregroundStyle(PsyCardsColors.fg)
-                        if org.scope == "regional", let city = org.city {
-                            Text("· \(city)")
-                                .font(.caption2)
-                                .foregroundStyle(PsyCardsColors.fgMute)
+            } else {
+                HStack(spacing: 6) {
+                    TileHeading(icon: "hand-heart-fill", title: store.t("card.help"), iconColor: hue)
+                    Spacer(minLength: 4)
+                    HStack(spacing: 2.5) {
+                        Text(store.t("card.helpAll"))
+                        PhIcon("caret-right-bold", size: 8.5)
+                    }
+                    .font(.system(size: 10, weight: .heavy))
+                    .foregroundStyle(PsyCardsColors.fgMute)
+                }
+                FlowLayout(spacing: 7, lineSpacing: 3) {
+                    ForEach(organisations.prefix(3)) { org in
+                        HStack(spacing: 4) {
+                            Circle()
+                                .fill(hue.opacity(0.75))
+                                .frame(width: 4.5, height: 4.5)
+                            Text(org.name)
+                                .font(.system(size: 10.5, weight: .bold))
+                                .foregroundStyle(PsyCardsColors.fg)
+                                .lineLimit(1)
                         }
                     }
                 }
@@ -1183,30 +1457,29 @@ private struct SpacingTile: View {
     let card: SubstanceCardData
     let spacing: SpacingText
     let hue: Color
+    var compact: Bool = false
+    var grows: Bool = true
     let onTap: () -> Void
 
-    @ScaledMetric(relativeTo: .title3) private var spacingValueSize: CGFloat = 20
-
     var body: some View {
-        TappableCardTile(grows: true, action: onTap) {
+        TappableCardTile(compact: compact, grows: grows, action: onTap) {
             HStack(spacing: 4) {
                 TileHeading(icon: "calendar-dots-fill", title: store.t("card.spacing"), iconColor: hue)
-                Spacer(minLength: 4)
-                Text(store.t("card.why"))
-                    .font(.caption2.weight(.bold))
+                Spacer(minLength: 2)
+                PhIcon("info-bold", size: 11.5)
                     .foregroundStyle(PsyCardsColors.fgMute)
             }
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: 1.5) {
                 Text(spacing.value)
-                    .font(.system(size: spacingValueSize, weight: .heavy))
+                    .font(.system(size: 17.5, weight: .black))
                     .tracking(-0.5)
                     .foregroundStyle(PsyCardsColors.fg)
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
                 Text(spacing.label)
-                    .font(.caption.weight(.heavy))
+                    .font(.system(size: 10.5, weight: .bold))
                     .foregroundStyle(hue)
-                    .lineLimit(1)
+                    .lineLimit(2)
             }
             SpacingCalendarView(spacing: card.spacing, hue: hue)
         }
@@ -1224,20 +1497,20 @@ struct SpacingCalendarView: View {
     var body: some View {
         let cells = spacing.cells
         if !cells.isEmpty {
-            VStack(alignment: .leading, spacing: 3) {
-                HStack(spacing: 3.5) {
+            VStack(alignment: .leading, spacing: 2.5) {
+                HStack(spacing: 3) {
                     ForEach(Array(cells.enumerated()), id: \.offset) { _, used in
                         Circle()
                             .fill(used ? hue : PsyCardsColors.fg.opacity(0.14))
-                            .frame(width: 7, height: 7)
-                            .shadow(color: used ? hue.opacity(0.65) : .clear, radius: 3)
+                            .frame(width: 6, height: 6)
+                            .shadow(color: used ? hue.opacity(0.6) : .clear, radius: 2.5)
                     }
                 }
                 Text(store.t("card.spacingSpan", [
                     "count": "\(cells.count)",
                     "unit": store.t("card.units.\(spacing.unit ?? "week")"),
                 ]))
-                .font(.caption2)
+                .font(.system(size: 9.5))
                 .foregroundStyle(PsyCardsColors.fgMute)
             }
             .accessibilityHidden(true)
@@ -1245,50 +1518,88 @@ struct SpacingCalendarView: View {
     }
 }
 
-// MARK: - Shared card footer & helpers
+// MARK: - Compact two-row card footer (web .psy-foot)
 
 struct CardFooter: View {
     @Environment(DataPackStore.self) private var store
+    let card: SubstanceCardData
+    var showFlipButton: Bool = true
     let sourcesAction: () -> Void
     let flipTitle: String
     let flipIcon: String
     let prominent: Bool
+    var alignFlipTrailing: Bool = true
     let onFlip: () -> Void
     var onSpin: (() -> Void)? = nil
 
+    private var versionDate: String {
+        if let raw = card.lastUpdated,
+           raw.range(of: #"^\d{4}-\d{2}-\d{2}$"#, options: .regularExpression) != nil {
+            return raw
+        }
+        return defaultCardVersionDate
+    }
+
+    private var shortUrl: String {
+        let prefix = store.locale == "en" ? "" : "/\(store.locale)"
+        return "\(store.t("card.brand"))\(prefix)/\(card.slug)"
+    }
+
+    private var sourcesLabel: String {
+        let raw = store.t("comboCard.sources")
+        return raw == "comboCard.sources" ? store.t("card.sources") : raw
+    }
+
     var body: some View {
-        HStack(spacing: 8) {
-            Button(action: sourcesAction) {
-                HStack(spacing: 5) {
+        VStack(spacing: 3.5) {
+            if showFlipButton {
+                HStack {
+                    if alignFlipTrailing { Spacer(minLength: 0) }
+                    FlipButton(title: flipTitle, icon: flipIcon, prominent: prominent, action: onFlip)
+                    if !alignFlipTrailing { Spacer(minLength: 0) }
+                }
+            }
+
+            HStack(spacing: 6) {
+                HStack(spacing: 4) {
                     Image("Logo")
                         .resizable()
                         .scaledToFit()
-                        .frame(width: 16, height: 16)
-                        .clipShape(.rect(cornerRadius: 4, style: .continuous))
-                    Text("\(store.t("card.brand")) · \(store.t("card.sources"))")
-                        .font(.caption2.weight(.bold))
+                        .frame(width: 13, height: 13)
+                        .clipShape(.rect(cornerRadius: 3, style: .continuous))
+                    Text("\(shortUrl) · \(versionDate)")
+                        .font(.system(size: 10, weight: .bold))
                         .foregroundStyle(PsyCardsColors.fgMute)
                         .lineLimit(1)
-                    PhIcon("caret-right-bold", size: 9)
-                        .foregroundStyle(PsyCardsColors.fgMute.opacity(0.7))
                 }
-                .frame(minHeight: 44)
-                .contentShape(.rect)
+                .frame(maxWidth: .infinity, alignment: .leading)
+
+                Button(action: sourcesAction) {
+                    HStack(spacing: 3) {
+                        Text(sourcesLabel)
+                            .font(.system(size: 10.5, weight: .bold))
+                            .foregroundStyle(PsyCardsColors.fgMute)
+                            .lineLimit(1)
+                        PhIcon("caret-right-bold", size: 8.5)
+                            .foregroundStyle(PsyCardsColors.fgMute.opacity(0.8))
+                    }
+                    .padding(.horizontal, 6)
+                    .padding(.vertical, 2.5)
+                    .contentShape(.capsule)
+                }
+                .buttonStyle(.plain)
+                .simultaneousGesture(
+                    LongPressGesture(minimumDuration: 0.45)
+                        .onEnded { _ in onSpin?() },
+                    isEnabled: onSpin != nil
+                )
             }
-            .buttonStyle(.plain)
-            .simultaneousGesture(
-                LongPressGesture(minimumDuration: 0.45)
-                    .onEnded { _ in onSpin?() },
-                isEnabled: onSpin != nil
-            )
-            Spacer(minLength: 4)
-            FlipButton(title: flipTitle, icon: flipIcon, prominent: prominent, action: onFlip)
         }
-        .padding(.top, 2)
+        .padding(.top, 1)
     }
 }
 
-/// Country chip on the card: picks the country for every card (44pt hit height).
+/// Compact country chip on the card back.
 struct CountryMenu: View {
     @Environment(DataPackStore.self) private var store
     @Environment(LocalInfoStore.self) private var localInfo
@@ -1302,21 +1613,34 @@ struct CountryMenu: View {
                 }
             }
         } label: {
-            HStack(spacing: 4) {
+            HStack(spacing: 3) {
                 Text(localInfo.code.map(LocalInfoStore.flag) ?? "🌍")
-                Text(localInfo.code.map { localInfo.name(of: $0, locale: store.swiftLocale) } ?? store.t("country.choose"))
-                    .lineLimit(1)
-                PhIcon("caret-down-bold", size: 9)
+                    .font(.system(size: 10.5))
+                if let code = localInfo.code {
+                    ViewThatFits(in: .horizontal) {
+                        Text(localInfo.name(of: code, locale: store.swiftLocale))
+                            .font(.system(size: 10, weight: .bold))
+                            .lineLimit(1)
+                            .fixedSize()
+                        Text(code.uppercased())
+                            .font(.system(size: 10, weight: .bold))
+                            .lineLimit(1)
+                            .fixedSize()
+                    }
+                } else {
+                    Text(store.t("country.choose"))
+                        .font(.system(size: 10, weight: .bold))
+                        .lineLimit(1)
+                }
+                PhIcon("caret-down-bold", size: 8)
                     .opacity(0.6)
             }
-            .font(.caption2.weight(.bold))
             .foregroundStyle(PsyCardsColors.fg)
-            .padding(.horizontal, 9)
-            .frame(minHeight: 28)
+            .padding(.horizontal, 7)
+            .frame(minHeight: 22)
             .background(PsyCardsColors.fg.opacity(0.07), in: .capsule)
             .overlay(Capsule().strokeBorder(PsyCardsColors.tileEdge))
-            .frame(minHeight: 44)
-            .contentShape(.rect)
+            .contentShape(.capsule)
         }
         .accessibilityLabel(store.t("country.title"))
         .accessibilityIdentifier("card-country")
@@ -1329,10 +1653,10 @@ struct LegalStatusPill: View {
 
     var body: some View {
         Text(store.t("card.legalStatus.\(status.rawValue)"))
-            .font(.caption2.weight(.heavy))
+            .font(.system(size: 10, weight: .black))
             .foregroundStyle(PsyCardsColors.ink)
-            .padding(.horizontal, 8)
-            .padding(.vertical, 3)
+            .padding(.horizontal, 7)
+            .padding(.vertical, 2)
             .background(status.color, in: .capsule)
             .fixedSize()
     }
@@ -1433,10 +1757,11 @@ struct OrganisationRow: View {
     }
 }
 
-private func tileText(_ text: String, color: Color = PsyCardsColors.inkSoft) -> some View {
+private func tileText(_ text: String, color: Color = PsyCardsColors.inkSoft, compact: Bool = false, lineLimit: Int? = nil) -> some View {
     Text(text)
-        .font(.footnote)
+        .font(.system(size: compact ? 10.5 : 11))
         .foregroundStyle(color)
+        .lineLimit(lineLimit)
         .fixedSize(horizontal: false, vertical: true)
 }
 
@@ -1449,7 +1774,7 @@ private struct Line: Shape {
     }
 }
 
-/// "Risks & safety ⟳" / "⟲ Dose" (web `.psy-flip`), ≥ 44pt accessible hit height.
+/// Compact single-line "Risks & safety ↻" / "↺ Dose" pill (web `.psy-flip`).
 struct FlipButton: View {
     let title: String
     let icon: String
@@ -1458,19 +1783,19 @@ struct FlipButton: View {
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: 6) {
-                if !prominent { PhIcon(icon, size: 14) }
+            HStack(spacing: 5) {
+                if !prominent { PhIcon(icon, size: 12.5) }
                 Text(title)
-                    .font(.footnote.weight(.heavy))
-                if prominent { PhIcon(icon, size: 14) }
+                    .font(.system(size: 11.5, weight: .black))
+                    .lineLimit(1)
+                if prominent { PhIcon(icon, size: 12.5) }
             }
             .foregroundStyle(prominent ? PsyCardsColors.ink : PsyCardsColors.fg)
-            .padding(.horizontal, 14)
-            .frame(minHeight: 38)
+            .padding(.horizontal, 12)
+            .frame(minHeight: 30)
             .background(prominent ? PsyCardsColors.fg : PsyCardsColors.fg.opacity(0.1), in: .capsule)
-            .shadow(color: prominent ? .black.opacity(0.45) : .clear, radius: 8, y: 4)
-            .frame(minHeight: 44)
-            .contentShape(.rect)
+            .shadow(color: prominent ? .black.opacity(0.35) : .clear, radius: 5, y: 2.5)
+            .contentShape(.capsule)
         }
         .buttonStyle(.plain)
     }
@@ -1478,7 +1803,7 @@ struct FlipButton: View {
 
 struct DependenceMeter: View {
     let level: Int
-    var height: CGFloat = 8
+    var height: CGFloat = 6
 
     var body: some View {
         HStack(spacing: 3) {

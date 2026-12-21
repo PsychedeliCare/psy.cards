@@ -101,24 +101,25 @@ enum LabelLayout {
 struct CardTile<Content: View>: View {
     var tint: Color? = nil
     var edge: Color? = nil
-    /// Absorbs the card's spare height (web `flex-grow: 1`).
+    var compact: Bool = false
+    /// Matches paired sibling height inside `TileRow`.
     var grows: Bool = false
     @ViewBuilder var content: Content
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 7) {
+        VStack(alignment: .leading, spacing: compact ? 4 : 5) {
             content
         }
-        .padding(.horizontal, 12)
-        .padding(.top, 10)
-        .padding(.bottom, 11)
+        .padding(.horizontal, compact ? 8.5 : 10)
+        .padding(.top, compact ? 6 : 7.5)
+        .padding(.bottom, compact ? 6.5 : 8)
         .frame(maxWidth: .infinity, maxHeight: grows ? .infinity : nil, alignment: .topLeading)
         .background {
-            RoundedRectangle(cornerRadius: 14, style: .continuous)
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
                 .fill(tint ?? PsyCardsColors.tile)
         }
         .overlay {
-            RoundedRectangle(cornerRadius: 14, style: .continuous)
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
                 .strokeBorder(edge ?? PsyCardsColors.tileEdge, lineWidth: 1)
         }
     }
@@ -128,13 +129,14 @@ struct CardTile<Content: View>: View {
 struct TappableCardTile<Content: View>: View {
     var tint: Color? = nil
     var edge: Color? = nil
+    var compact: Bool = false
     var grows: Bool = false
     let action: () -> Void
     @ViewBuilder var content: Content
 
     var body: some View {
         Button(action: action) {
-            CardTile(tint: tint, edge: edge, grows: grows) {
+            CardTile(tint: tint, edge: edge, compact: compact, grows: grows) {
                 content
             }
         }
@@ -159,19 +161,19 @@ struct TileHeading: View {
     let title: String
     var iconColor: Color = PsyCardsColors.fgMute
     var textColor: Color = PsyCardsColors.fgMute
-    @ScaledMetric(relativeTo: .caption2) private var iconSize: CGFloat = 14
+    @ScaledMetric(relativeTo: .caption2) private var iconSize: CGFloat = 12.5
 
     var body: some View {
-        HStack(spacing: 5) {
+        HStack(spacing: 4) {
             PhIcon(icon, size: iconSize)
                 .foregroundStyle(iconColor)
             Text(title)
-                .font(.caption2.weight(.heavy))
-                .tracking(1.0)
+                .font(.system(size: 10, weight: .heavy))
+                .tracking(0.9)
                 .textCase(.uppercase)
                 .foregroundStyle(textColor)
                 .lineLimit(1)
-                .minimumScaleFactor(0.65)
+                .minimumScaleFactor(0.7)
                 .allowsTightening(true)
         }
         .accessibilityElement(children: .combine)

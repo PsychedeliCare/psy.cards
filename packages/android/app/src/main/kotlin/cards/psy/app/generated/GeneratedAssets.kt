@@ -6,6 +6,7 @@ import cards.psy.app.R
 /** Phosphor icons (`ph:<name>`) and duotone combo status icons (`status:<name>`). */
 object GeneratedIcons {
     val byName: Map<String, Int> = mapOf(
+        "ph:aperture-bold" to R.drawable.ph_aperture_bold,
         "ph:armchair-fill" to R.drawable.ph_armchair_fill,
         "ph:arrow-down-fill" to R.drawable.ph_arrow_down_fill,
         "ph:arrow-left-bold" to R.drawable.ph_arrow_left_bold,
@@ -184,5 +185,42 @@ object GeneratedMolecules {
         "molecule_kratom" to R.drawable.molecule_kratom,
         "molecule_poppers" to R.drawable.molecule_poppers,
         "molecule_salvia" to R.drawable.molecule_salvia,
+    )
+}
+
+/** Transparent substance hologram linework masks, keyed by substance `slug`. */
+object GeneratedHolograms {
+    val bySlug: Map<String, Int> = mapOf(
+        "2c-t-x" to R.drawable.hologram_2c_t_x,
+        "2c-x" to R.drawable.hologram_2c_x,
+        "5-meo-xxt" to R.drawable.hologram_5_meo_xxt,
+        "alcohol" to R.drawable.hologram_alcohol,
+        "amanita" to R.drawable.hologram_amanita,
+        "amphetamines" to R.drawable.hologram_amphetamines,
+        "benzodiazepines" to R.drawable.hologram_benzodiazepines,
+        "caffeine" to R.drawable.hologram_caffeine,
+        "cannabis" to R.drawable.hologram_cannabis,
+        "cocaine" to R.drawable.hologram_cocaine,
+        "dmt" to R.drawable.hologram_dmt,
+        "dox" to R.drawable.hologram_dox,
+        "dxm" to R.drawable.hologram_dxm,
+        "ghb-gbl" to R.drawable.hologram_ghb_gbl,
+        "ketamine" to R.drawable.hologram_ketamine,
+        "kratom" to R.drawable.hologram_kratom,
+        "lsd" to R.drawable.hologram_lsd,
+        "maois" to R.drawable.hologram_maois,
+        "mdma" to R.drawable.hologram_mdma,
+        "mescaline" to R.drawable.hologram_mescaline,
+        "mushrooms" to R.drawable.hologram_mushrooms,
+        "mxe" to R.drawable.hologram_mxe,
+        "nbomes" to R.drawable.hologram_nbomes,
+        "nitrous" to R.drawable.hologram_nitrous,
+        "opioids" to R.drawable.hologram_opioids,
+        "poppers" to R.drawable.hologram_poppers,
+        "salvia" to R.drawable.hologram_salvia,
+        "ssris" to R.drawable.hologram_ssris,
+        "synthetic-cannabinoids" to R.drawable.hologram_synthetic_cannabinoids,
+        "tramadol" to R.drawable.hologram_tramadol,
+        "x-mmc" to R.drawable.hologram_x_mmc,
     )
 }

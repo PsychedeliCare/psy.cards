@@ -1,6 +1,6 @@
 import Foundation
 
-/// The 12 Level-1 detail cards for a substance, matching web `lib/card-routes.ts`.
+/// The 13 Level-1 detail cards for a substance, matching web `lib/card-routes.ts`.
 enum CardDetailRoute: String, Hashable, Identifiable, CaseIterable, Sendable {
     case about
     case body
@@ -9,6 +9,7 @@ enum CardDetailRoute: String, Hashable, Identifiable, CaseIterable, Sendable {
     case spacing
     case timeline
     case effects
+    case prepare
     case combinations
     case dependence
     case help
@@ -37,7 +38,7 @@ enum AppDeepLink: Equatable, Sendable {
     case combos
     case wheel
     case comboPair(slugA: String, slugB: String)
-    case substance(slug: String, detail: CardDetailRoute?, effectId: String?)
+    case substance(slug: String, side: CardSide = .front, detail: CardDetailRoute?, effectId: String?)
 
     struct Parsed: Equatable, Sendable {
         var locale: String?
@@ -98,7 +99,12 @@ enum AppDeepLink: Equatable, Sendable {
             return Parsed(locale: locale, target: .substance(slug: first, detail: nil, effectId: nil))
         }
 
-        guard let detail = CardDetailRoute(rawValue: rest[1].lowercased()) else {
+        let subSegment = rest[1].lowercased()
+        if subSegment == "safety" || subSegment == "back" {
+            return Parsed(locale: locale, target: .substance(slug: first, side: .back, detail: nil, effectId: nil))
+        }
+
+        guard let detail = CardDetailRoute(rawValue: subSegment) else {
             return Parsed(locale: locale, target: .substance(slug: first, detail: nil, effectId: nil))
         }
 

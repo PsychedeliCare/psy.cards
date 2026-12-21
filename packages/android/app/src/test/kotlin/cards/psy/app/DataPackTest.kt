@@ -71,12 +71,15 @@ class DataPackTest {
         val pack = loadTestPack()
         val card = pack.card("mdma")!!
         assertEquals("mg", card.primary?.unit)
-        assertEquals(listOf("maois", "dxm", "tramadol"), card.avoid.filter { it.origin == "tripsit" }.map { it.key })
+        assertEquals(listOf("tramadol", "maois", "dxm"), card.avoid.filter { it.origin == "tripsit" }.map { it.key })
         assertTrue(card.caution.isNotEmpty())
         assertEquals(PersonalDose.MgPerKg(male = 1.5, female = 1.3), card.personal)
         assertNotNull(card.plasticity)
         assertEquals(14.0, card.plasticity!!.window!!.openDays, 0.0)
         assertEquals(21.0, card.plasticity!!.window!!.closedByDays!!, 0.0)
+        assertNotNull(card.reagents)
+        assertEquals(5, card.reagents!!.reactions.size)
+        assertEquals(listOf("fentanyl"), card.reagents!!.strips)
     }
 
     @Test fun plasticityPresentOnSevenCards() {
@@ -168,7 +171,7 @@ class DataPackTest {
         val cols = pack.combosPack.columns
         val prefs = PreferencesStore(null)
         assertTrue(prefs.showUnreviewed)
-        assertEquals(BrowseMode.categories, prefs.browseMode)
+        assertEquals(BrowseMode.list, prefs.browseMode)
         assertEquals(10, prefs.visibleComboColumns(cols).size)
 
         prefs.setShowUnreviewed(false)

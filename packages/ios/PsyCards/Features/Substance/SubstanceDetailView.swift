@@ -60,7 +60,7 @@ struct SubstanceDetailView: View {
         .background {
             PsyCardsBackground(accent: PsyCardsColors.group(substance.group))
         }
-        .navigationTitle(PsyCardsColors.formattedDisplayName(substance.prettyName))
+        .navigationTitle("")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItemGroup(placement: .topBarTrailing) {

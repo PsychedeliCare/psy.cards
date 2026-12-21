@@ -52,6 +52,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
@@ -61,7 +62,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.constrainWidth
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.offset
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import cards.psy.app.data.Substance
@@ -170,32 +173,41 @@ fun CategoryStacksScreen(
                 bottom = contentPadding.calculateBottomPadding() + 24.dp,
             ),
             horizontalArrangement = Arrangement.spacedBy(gap),
-            verticalArrangement = Arrangement.spacedBy(if (wide) 28.dp else 22.dp),
+            verticalArrangement = Arrangement.spacedBy(if (wide) 22.dp else 16.dp),
             modifier = Modifier.fillMaxSize(),
         ) {
             item(key = "header", span = { GridItemSpan(maxLineSpan) }) {
-                Box(Modifier.padding(horizontal = (-16).dp)) { header() }
+                Box(
+                    Modifier.layout { measurable, constraints ->
+                        val bleed = 16.dp.roundToPx()
+                        val placeable = measurable.measure(constraints.offset(horizontal = bleed * 2))
+                        val width = constraints.constrainWidth((placeable.width - bleed * 2).coerceAtLeast(0))
+                        layout(width, placeable.height) {
+                            placeable.placeRelative(-bleed, 0)
+                        }
+                    },
+                ) { header() }
             }
 
             item(key = "search-bar", span = { GridItemSpan(maxLineSpan) }) {
                 Row(
                     Modifier
                         .fillMaxWidth()
-                        .defaultMinSize(minHeight = 48.dp)
+                        .defaultMinSize(minHeight = 40.dp)
                         .clip(CircleShape)
                         .background(PsyColors.ink3, CircleShape)
                         .border(1.dp, PsyColors.fg.copy(alpha = 0.09f), CircleShape)
                         .clickable(role = Role.Button, onClick = onOpenSearch)
-                        .padding(horizontal = 16.dp, vertical = 12.dp)
+                        .padding(horizontal = 14.dp, vertical = 8.dp)
                         .testTag("stacks-search-trigger"),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    horizontalArrangement = Arrangement.spacedBy(9.dp),
                 ) {
-                    PhIcon("magnifying-glass-bold", size = 18.dp, tint = PsyColors.fgMute)
+                    PhIcon("magnifying-glass-bold", size = 16.dp, tint = PsyColors.fgMute)
                     Text(
                         pack.t("search.placeholder"),
                         color = PsyColors.fgMute,
-                        fontSize = 15.sp,
+                        fontSize = 14.sp,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -203,9 +215,9 @@ fun CategoryStacksScreen(
             }
 
             item(key = "hero", span = { GridItemSpan(maxLineSpan) }) {
-                Column(Modifier.padding(vertical = 2.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(pack.t("landing.title"), fontSize = 26.sp, lineHeight = 30.sp, fontWeight = FontWeight.Black, color = PsyColors.fg)
-                    Text(pack.t("landing.lede"), fontSize = 14.sp, lineHeight = 19.sp, color = PsyColors.fgMute)
+                Column(Modifier.padding(vertical = 1.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                    Text(pack.t("landing.title"), fontSize = 22.sp, lineHeight = 25.sp, fontWeight = FontWeight.Black, color = PsyColors.fg)
+                    Text(pack.t("landing.lede"), fontSize = 13.sp, lineHeight = 17.5.sp, color = PsyColors.fgMute)
                 }
             }
 
@@ -264,7 +276,7 @@ private fun CategoryStackColumn(
                     color = PsyColors.fg,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f, fill = false),
+                    modifier = Modifier.weight(1f),
                 )
                 if (group == "antidepressant") {
                     Text(
@@ -280,7 +292,6 @@ private fun CategoryStackColumn(
                             .padding(horizontal = 5.dp, vertical = 2.dp),
                     )
                 }
-                Spacer(Modifier.weight(1f))
                 Text(
                     "${items.size}",
                     fontSize = 10.5.sp,
@@ -295,10 +306,10 @@ private fun CategoryStackColumn(
                 Text(
                     summary,
                     fontSize = 11.sp,
-                    lineHeight = 14.5.sp,
+                    lineHeight = 14.sp,
                     color = PsyColors.fgMute,
-                    minLines = 3,
-                    maxLines = 3,
+                    minLines = 2,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
@@ -397,7 +408,7 @@ private fun StackPreviewCard(
         1 -> 0.9f
         else -> 0.68f
     }
-    val refWidth = 360.dp
+    val refWidth = 384.dp
     val refHeight = refWidth * (148f / 105f)
     val previewShape = RoundedCornerShape(10.dp)
 
@@ -427,27 +438,15 @@ private fun StackPreviewCard(
                 if (depth == 0) contentDescription = formatSubstanceTitle(substance.prettyName)
             },
     ) {
-        val factor = (maxWidth / refWidth).coerceAtLeast(0.1f)
-        Box(
-            Modifier
-                .fillMaxSize()
-                .wrapContentSize(Alignment.TopStart, unbounded = true)
-                .requiredSize(refWidth, refHeight)
-                .graphicsLayer {
-                    scaleX = factor
-                    scaleY = factor
-                    transformOrigin = TransformOrigin(0f, 0f)
-                },
-        ) {
-            CardFront(
-                card = card,
-                moleculeAsset = if (card.details.hasStructure) substance.molecule?.assetName else null,
-                showFlipButton = false,
-                onFlip = {},
-                onOpenDetail = {},
-                preview = true,
-            )
-        }
+        CardFront(
+            card = card,
+            moleculeAsset = if (card.details.hasStructure) substance.molecule?.assetName else null,
+            showFlipButton = false,
+            onFlip = {},
+            onOpenDetail = {},
+            modifier = Modifier.fillMaxSize(),
+            preview = true,
+        )
     }
 }
 

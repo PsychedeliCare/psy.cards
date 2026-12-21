@@ -72,6 +72,7 @@ fun rememberDialer(): (String) -> Unit {
 fun HelpStrip(organisations: List<Organisation>, hue: Color, onShowAll: () -> Unit) {
     val pack = LocalPack.current
     CardTile(
+        compact = true,
         onClick = onShowAll,
         onClickLabel = pack.t("card.helpAll"),
         modifier = Modifier.testTag("tile-help"),
@@ -79,23 +80,23 @@ fun HelpStrip(organisations: List<Organisation>, hue: Color, onShowAll: () -> Un
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             TileHeading("hand-heart-fill", pack.t("card.help"), Modifier.weight(1f), iconColor = hue)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-                Text(pack.t("card.helpAll"), fontSize = 11.sp, fontWeight = FontWeight.Bold, color = PsyColors.fgMute)
-                PhIcon("caret-right-bold", size = 10.dp, tint = PsyColors.fgMute)
+                Text(pack.t("card.helpAll"), fontSize = 10.5.sp, fontWeight = FontWeight.Bold, color = PsyColors.fgMute)
+                PhIcon("caret-right-bold", size = 9.dp, tint = PsyColors.fgMute)
             }
         }
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             organisations.forEach { org ->
                 val city = org.city?.takeIf { org.scope == "regional" }
                 Row(
                     Modifier
                         .background(PsyColors.fg.copy(alpha = 0.06f), CircleShape)
-                        .padding(horizontal = 9.dp, vertical = 4.dp),
+                        .padding(horizontal = 7.5.dp, vertical = 2.5.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
-                    Text(org.name, fontSize = 11.5.sp, fontWeight = FontWeight.Bold, color = PsyColors.fg, maxLines = 1)
+                    Text(org.name, fontSize = 11.sp, fontWeight = FontWeight.Bold, color = PsyColors.fg, maxLines = 1)
                     if (city != null) {
-                        Text("· $city", fontSize = 10.5.sp, color = PsyColors.fgMute, maxLines = 1)
+                        Text("· $city", fontSize = 10.sp, color = PsyColors.fgMute, maxLines = 1)
                     }
                 }
             }
@@ -120,16 +121,16 @@ fun OrganisationRow(organisation: Organisation, hue: Color) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             val url = organisation.url
             Row(
-                (if (url != null) Modifier.clickable(role = Role.Button) { uri.openUri(url) }.defaultMinSize(minHeight = 48.dp) else Modifier).weight(1f, fill = false),
+                (if (url != null) Modifier.clip(RoundedCornerShape(4.dp)).clickable(role = Role.Button) { uri.openUri(url) }.padding(vertical = 2.dp) else Modifier).weight(1f, fill = false),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                Text(organisation.name, fontSize = 15.sp, fontWeight = FontWeight.Black, color = PsyColors.fg)
+                Text(organisation.name, fontSize = 14.5.sp, fontWeight = FontWeight.Black, color = PsyColors.fg)
                 if (url != null) PhIcon("arrow-up-right-bold", Modifier.alpha(0.75f), size = 12.dp, tint = PsyColors.safe)
             }
             val city = organisation.city
             if (organisation.scope == "regional" && city != null) {
-                Text(city, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = PsyColors.fgMute)
+                Text(city, fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold, color = PsyColors.fgMute)
             }
         }
         organisation.description(pack.locale)?.let {
@@ -156,12 +157,12 @@ fun OrganisationRow(organisation: Organisation, hue: Color) {
                     border = BorderStroke(1.dp, PsyColors.tileEdge),
                 ) {
                     Row(
-                        Modifier.defaultMinSize(minHeight = 32.dp).padding(horizontal = 9.dp, vertical = 4.dp),
+                        Modifier.defaultMinSize(minHeight = 26.dp).padding(horizontal = 8.dp, vertical = 3.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
                         PhIcon("phone-fill", size = 11.dp, tint = PsyColors.fg)
-                        Text(phone, fontSize = 12.sp, fontWeight = FontWeight.Black, style = TabularDigits)
+                        Text(phone, fontSize = 11.5.sp, fontWeight = FontWeight.Black, style = TabularDigits)
                     }
                 }
             }
@@ -174,12 +175,12 @@ fun OrganisationRow(organisation: Organisation, hue: Color) {
                     border = BorderStroke(1.dp, PsyColors.tileEdge),
                 ) {
                     Row(
-                        Modifier.defaultMinSize(minHeight = 32.dp).padding(horizontal = 9.dp, vertical = 4.dp),
+                        Modifier.defaultMinSize(minHeight = 26.dp).padding(horizontal = 8.dp, vertical = 3.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
                         PhIcon("arrow-square-out-bold", size = 11.dp, tint = PsyColors.safe)
-                        Text(pack.t("card.knowdrugs"), fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
+                        Text(pack.t("card.knowdrugs"), fontSize = 11.sp, fontWeight = FontWeight.Bold)
                     }
                 }
             }
@@ -203,11 +204,12 @@ fun LegalTile(
     val info = country.current
     val entry = info?.substances?.get(card.key)
     CardTile(
+        compact = true,
         modifier = modifier.testTag("tile-legal"),
         onClick = if (info != null && entry != null) onShowDetails else onPickCountry,
         onClickLabel = if (info != null && entry != null) pack.t("card.legalDetails") else pack.t("country.choose"),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
             TileHeading("gavel-fill", pack.t("card.legal"), Modifier.weight(1f), iconColor = hue)
             CountryChip(onPickCountry)
         }
@@ -215,15 +217,15 @@ fun LegalTile(
             info != null && entry != null -> {
                 LegalStatusPill(entry.status)
                 entry.note?.let {
-                    Text(it, fontSize = 11.5.sp, lineHeight = 15.sp, color = PsyColors.inkSoft, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(it, fontSize = 11.sp, lineHeight = 14.sp, color = PsyColors.inkSoft, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 Row(
                     Modifier.testTag("legal-details"),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(3.dp),
                 ) {
-                    Text(pack.t("card.legalDetails"), fontSize = 11.sp, fontWeight = FontWeight.Bold, color = PsyColors.fgMute)
-                    PhIcon("caret-right-bold", size = 9.dp, tint = PsyColors.fgMute)
+                    Text(pack.t("card.legalDetails"), fontSize = 10.5.sp, fontWeight = FontWeight.Bold, color = PsyColors.fgMute)
+                    PhIcon("caret-right-bold", size = 8.5.dp, tint = PsyColors.fgMute)
                 }
             }
             country.code == null -> TileText(pack.t("country.prompt"))
@@ -239,11 +241,11 @@ fun LegalTile(
 fun LegalStatusPill(status: LegalStatus) {
     Text(
         LocalPack.current.t("card.legalStatus.${status.name}"),
-        fontSize = 11.sp,
+        fontSize = 10.5.sp,
         fontWeight = FontWeight.Black,
         color = PsyColors.ink,
         maxLines = 1,
-        modifier = Modifier.background(PsyColors.legal(status), CircleShape).padding(horizontal = 8.dp, vertical = 3.dp),
+        modifier = Modifier.background(PsyColors.legal(status), CircleShape).padding(horizontal = 7.dp, vertical = 2.dp),
     )
 }
 
@@ -260,25 +262,25 @@ fun CountryChip(onClick: () -> Unit) {
         contentColor = PsyColors.fg,
         border = BorderStroke(1.dp, PsyColors.tileEdge),
         modifier = Modifier
-            .widthIn(max = 140.dp)
+            .widthIn(max = 112.dp)
             .testTag("card-country")
             .semantics { contentDescription = "${pack.t("country.title")}: ${code?.let { country.name(it, pack.javaLocale) } ?: pack.t("country.choose")}" },
     ) {
         Row(
-            Modifier.defaultMinSize(minHeight = 32.dp).padding(horizontal = 8.dp, vertical = 4.dp),
+            Modifier.defaultMinSize(minHeight = 23.dp).padding(horizontal = 6.dp, vertical = 2.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            horizontalArrangement = Arrangement.spacedBy(3.dp),
         ) {
-            Text(code?.let(LocalInfoStore::flag) ?: "🌍", fontSize = 12.sp)
+            Text(code?.let(LocalInfoStore::flag) ?: "🌍", fontSize = 10.5.sp)
             Text(
                 code?.let { country.name(it, pack.javaLocale) } ?: pack.t("country.choose"),
-                fontSize = 11.sp,
+                fontSize = 9.5.sp,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f, fill = false),
             )
-            PhIcon("caret-down-bold", Modifier.alpha(0.6f), size = 9.dp)
+            PhIcon("caret-down-bold", Modifier.alpha(0.6f), size = 8.dp)
         }
     }
 }

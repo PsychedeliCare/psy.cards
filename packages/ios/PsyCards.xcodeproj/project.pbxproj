@@ -47,6 +47,7 @@
 		DBF5C801DF60B49B894308E5 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AFDC5A4901A2E353550FE8D1 /* Assets.xcassets */; };
 		E37BB7D79F7939F26CA95E92 /* PsyCardsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 281AF71EBE7DB1407431CB71 /* PsyCardsApp.swift */; };
 		EB53ECA362F9D16A6EC763B0 /* EffectsModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30A6FD86DD21FA8341A7F5BE /* EffectsModels.swift */; };
+		F5BEA0EACF53A0F7560F52C2 /* HologramVisuals.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25F833C7178D180B608BE516 /* HologramVisuals.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -74,6 +75,7 @@
 		15A926A15F35D31E3F2C72E1 /* DoseScaleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoseScaleView.swift; sourceTree = "<group>"; };
 		16AFB7F1C2776662A0124924 /* CombosMatrixView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CombosMatrixView.swift; sourceTree = "<group>"; };
 		18CBE014C53CE4DB0BA567E0 /* PsyCardsUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PsyCardsUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		25F833C7178D180B608BE516 /* HologramVisuals.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HologramVisuals.swift; sourceTree = "<group>"; };
 		281AF71EBE7DB1407431CB71 /* PsyCardsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PsyCardsApp.swift; sourceTree = "<group>"; };
 		2A4DBA4815F947CC554D0205 /* en.lproj */ = {isa = PBXFileReference; path = en.lproj; sourceTree = "<group>"; };
 		30A6FD86DD21FA8341A7F5BE /* EffectsModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EffectsModels.swift; sourceTree = "<group>"; };
@@ -148,6 +150,7 @@
 				4DFC582EC374EF1EB3B962A6 /* CardFaces.swift */,
 				15A926A15F35D31E3F2C72E1 /* DoseScaleView.swift */,
 				0E1B069F5D3241AA2CF0CA88 /* EffectIllustrationView.swift */,
+				25F833C7178D180B608BE516 /* HologramVisuals.swift */,
 				54C268FC94CA3499BE07D592 /* MarginViews.swift */,
 				88C7523481C5DB3923AEF6EB /* SubjectiveExperienceView.swift */,
 				51062DC2513CD3D8D7EBF09D /* SubstanceCardDeck.swift */,
@@ -446,6 +449,7 @@
 				30FD4C3EEFC58AE7B5BB4629 /* EffectIllustrationView.swift in Sources */,
 				EB53ECA362F9D16A6EC763B0 /* EffectsModels.swift in Sources */,
 				610C11E47299579461A0B333 /* FloatingCardView.swift in Sources */,
+				F5BEA0EACF53A0F7560F52C2 /* HologramVisuals.swift in Sources */,
 				42675BC7458D696655EBDECC /* HorizontalSwipeGesture.swift in Sources */,
 				C01A4238484524EDE6A1086A /* LocalInfo.swift in Sources */,
 				B0FF3BE08BE867D94D0753D5 /* MarginViews.swift in Sources */,

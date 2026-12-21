@@ -41,6 +41,7 @@ enum class CardDetail {
     spacing,
     timeline,
     effects,
+    prepare,
     combinations,
     dependence,
     help,

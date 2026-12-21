@@ -14,8 +14,8 @@ struct DoseScaleView: View {
     /// Personal upper limit, in the chart's unit (MDMA).
     var markerValue: Double? = nil
 
-    @ScaledMetric(relativeTo: .caption2) private var fontSize: CGFloat = 11.5
-    @ScaledMetric(relativeTo: .caption2) private var trackHeight: CGFloat = 9
+    @ScaledMetric(relativeTo: .caption2) private var fontSize: CGFloat = 10.0
+    @ScaledMetric(relativeTo: .caption2) private var trackHeight: CGFloat = 7.5
 
     private var segments: [DoseSegment] { chart.segments ?? [] }
     private var scaleMax: Double { chart.scaleMax ?? 1 }
@@ -241,7 +241,7 @@ struct RouteLabel: View {
         HStack(spacing: 5) {
             PhIcon(chart.routeIcon, size: 14)
                 .foregroundStyle(PsyCardsColors.fgMute)
-            Text(chart.routeLabel.capitalized)
+            Text(chart.routeLabel)
                 .font(.caption.weight(.bold))
                 .foregroundStyle(PsyCardsColors.fg)
                 .lineLimit(1)

@@ -202,6 +202,23 @@ data class PlasticityFinding(
 )
 
 @Serializable
+data class SubstanceReagents(
+    val reactions: List<ReagentReaction> = emptyList(),
+    val strips: List<String> = emptyList(),
+    val caveatKey: String? = null,
+)
+
+@Serializable
+data class ReagentReaction(
+    val reagent: String,
+    val label: String,
+    val role: String = "confirm",
+    val colors: List<String> = emptyList(),
+    val colorKey: String,
+    val none: Boolean = false,
+)
+
+@Serializable
 data class SubstanceCard(
     val key: String,
     val slug: String,
@@ -220,6 +237,7 @@ data class SubstanceCard(
     val doseNote: String? = null,
     val timing: CardTiming,
     val plasticity: Neuroplasticity? = null,
+    val reagents: SubstanceReagents? = null,
     val margin: ToxicityMargin? = null,
     val marginDanger: Boolean = false,
     val dependence: DependenceRating,

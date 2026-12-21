@@ -25,6 +25,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -75,14 +76,14 @@ import cards.psy.app.ui.theme.TileHeadingStyle
  * matches the web and print cards exactly.
  */
 @Composable
-fun PhIcon(name: String, modifier: Modifier = Modifier, size: Dp = 16.dp, tint: Color = Color.Unspecified) {
+fun PhIcon(name: String, modifier: Modifier = Modifier, size: Dp = 16.dp, tint: Color = LocalContentColor.current) {
     val id = GeneratedIcons.byName["ph:$name"] ?: GeneratedIcons.byName.getValue("ph:sparkle-fill")
     Icon(painterResource(id), contentDescription = null, modifier = modifier.size(size), tint = tint)
 }
 
 /** Phosphor duotone combo-status icon (web `Icon.astro`). */
 @Composable
-fun StatusIcon(name: String, modifier: Modifier = Modifier, size: Dp = 16.dp, tint: Color = Color.Unspecified) {
+fun StatusIcon(name: String, modifier: Modifier = Modifier, size: Dp = 16.dp, tint: Color = LocalContentColor.current) {
     val id = GeneratedIcons.byName["status:$name"] ?: GeneratedIcons.byName.getValue("status:question")
     Icon(painterResource(id), contentDescription = null, modifier = modifier.size(size), tint = tint)
 }
@@ -116,11 +117,12 @@ fun CardTile(
     modifier: Modifier = Modifier,
     tint: Color = PsyColors.tile,
     edge: Color = PsyColors.tileEdge,
+    compact: Boolean = false,
     onClick: (() -> Unit)? = null,
     onClickLabel: String? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val shape = RoundedCornerShape(14.dp)
+    val shape = RoundedCornerShape(12.dp)
     val interactive = if (onClick != null) {
         Modifier
             .clip(shape)
@@ -134,8 +136,13 @@ fun CardTile(
             .then(interactive)
             .background(tint, shape)
             .border(1.dp, edge, shape)
-            .padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 11.dp),
-        verticalArrangement = Arrangement.spacedBy(7.dp),
+            .padding(
+                start = if (compact) 9.dp else 10.dp,
+                end = if (compact) 9.dp else 10.dp,
+                top = if (compact) 6.dp else 7.dp,
+                bottom = if (compact) 6.5.dp else 8.dp,
+            ),
+        verticalArrangement = Arrangement.spacedBy(if (compact) 3.5.dp else 4.5.dp),
         content = content,
     )
 }
@@ -152,15 +159,15 @@ fun TileHeading(
     Row(
         modifier = modifier.semantics(mergeDescendants = true) { heading() },
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        horizontalArrangement = Arrangement.spacedBy(5.dp),
     ) {
-        PhIcon(icon, size = 14.dp, tint = iconColor)
+        PhIcon(icon, size = 13.dp, tint = iconColor)
         BasicText(
             title.uppercase(),
             style = TileHeadingStyle.copy(color = textColor),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            autoSize = TextAutoSize.StepBased(minFontSize = 8.sp, maxFontSize = TileHeadingStyle.fontSize, stepSize = 0.5.sp),
+            autoSize = TextAutoSize.StepBased(minFontSize = 6.5.sp, maxFontSize = TileHeadingStyle.fontSize, stepSize = 0.5.sp),
         )
     }
 }
@@ -177,19 +184,19 @@ fun TileChip(
 ) {
     Surface(
         onClick = onClick,
-        modifier = modifier.defaultMinSize(minHeight = 32.dp),
+        modifier = modifier.defaultMinSize(minHeight = 25.dp),
         shape = CircleShape,
         color = containerColor,
         contentColor = contentColor,
         border = BorderStroke(1.dp, borderColor),
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp),
+            modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            horizontalArrangement = Arrangement.spacedBy(3.5.dp),
         ) {
             CompositionLocalProvider(
-                LocalTextStyle provides TextStyle(fontSize = 11.5.sp, fontWeight = FontWeight.Bold),
+                LocalTextStyle provides TextStyle(fontSize = 10.5.sp, fontWeight = FontWeight.Bold),
             ) { content() }
         }
     }
@@ -204,14 +211,14 @@ fun UnreviewedBadge(modifier: Modifier = Modifier) {
         modifier = modifier
             .background(PsyColors.unreviewedBg, shape)
             .dashedBorder(PsyColors.unreviewedBorder, cornerRadius = 999.dp, strokeWidth = 1.dp, dashLength = 3.dp, gapLength = 2.5.dp)
-            .padding(horizontal = 8.dp, vertical = 3.dp),
+            .padding(horizontal = 7.dp, vertical = 2.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(3.5.dp),
     ) {
-        PhIcon("flask-fill", size = 11.dp, tint = PsyColors.unreviewedFg)
+        PhIcon("flask-fill", size = 10.dp, tint = PsyColors.unreviewedFg)
         Text(
             pack.t("review.badgeShort"),
-            fontSize = 11.sp,
+            fontSize = 10.sp,
             fontWeight = FontWeight.Bold,
             color = PsyColors.unreviewedFg,
             maxLines = 1,
@@ -246,18 +253,18 @@ fun UnreviewedBanner(
             .fillMaxWidth()
             .background(PsyColors.unreviewedBg, shape)
             .dashedBorder(PsyColors.unreviewedBorder, cornerRadius = 12.dp, strokeWidth = 1.dp, dashLength = 5.dp, gapLength = 4.dp)
-            .padding(horizontal = 12.dp, vertical = 9.dp)
+            .padding(horizontal = 10.dp, vertical = 7.dp)
             .semantics(mergeDescendants = true) {},
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        verticalArrangement = Arrangement.spacedBy(3.dp),
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            horizontalArrangement = Arrangement.spacedBy(5.dp),
         ) {
-            PhIcon("flask-fill", size = 14.dp, tint = PsyColors.unreviewedFg)
+            PhIcon("flask-fill", size = 13.dp, tint = PsyColors.unreviewedFg)
             Text(
                 pack.t("review.bannerTitle"),
-                fontSize = 12.sp,
+                fontSize = 11.5.sp,
                 fontWeight = FontWeight.Black,
                 color = PsyColors.unreviewedFg,
                 modifier = Modifier.weight(1f, fill = false),
@@ -265,7 +272,7 @@ fun UnreviewedBanner(
             if (metaParts.isNotEmpty()) {
                 Text(
                     metaParts.joinToString(" · "),
-                    fontSize = 11.sp,
+                    fontSize = 10.5.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = PsyColors.unreviewedFg.copy(alpha = 0.78f),
                 )
@@ -273,8 +280,8 @@ fun UnreviewedBanner(
         }
         Text(
             pack.t(bodyKey),
-            fontSize = 12.sp,
-            lineHeight = 16.sp,
+            fontSize = 11.5.sp,
+            lineHeight = 15.sp,
             color = PsyColors.inkSoft,
         )
     }
@@ -341,22 +348,23 @@ fun SourceRow(source: CardSource) {
     Column(Modifier.semantics(mergeDescendants = true) {}) {
         Text(
             source.title,
-            fontSize = 14.sp,
-            lineHeight = 19.sp,
+            fontSize = 13.sp,
+            lineHeight = 17.5.sp,
             fontWeight = FontWeight.SemiBold,
             color = if (source.url != null) PsyColors.safe else PsyColors.fg,
             textDecoration = if (source.url != null) TextDecoration.Underline else null,
             modifier = if (source.url != null) {
                 Modifier
-                    .defaultMinSize(minHeight = 48.dp)
+                    .clip(RoundedCornerShape(4.dp))
                     .clickable(role = Role.Button) { uri.openUri(source.url) }
+                    .padding(vertical = 2.dp)
             } else {
                 Modifier
             },
         )
         val meta = listOfNotNull(source.author.takeIf { it.isNotBlank() }, source.publication?.takeIf { it.isNotBlank() }).joinToString(", ")
         if (meta.isNotBlank()) {
-            Text(meta, fontSize = 12.sp, lineHeight = 16.sp, color = PsyColors.fgMute)
+            Text(meta, fontSize = 11.5.sp, lineHeight = 15.sp, color = PsyColors.fgMute)
         }
     }
 }
@@ -374,7 +382,7 @@ fun ContributeFooter(modifier: Modifier = Modifier, origin: String = "tripsit") 
     val uri = LocalUriHandler.current
     val isExtension = origin == "extension"
     val repoUrl = if (isExtension) "https://github.com/psychedelicare/psy.cards" else "https://github.com/TripSit/drugs"
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Surface(
             onClick = { uri.openUri(repoUrl) },
             shape = CircleShape,
@@ -383,25 +391,25 @@ fun ContributeFooter(modifier: Modifier = Modifier, origin: String = "tripsit") 
             border = BorderStroke(1.dp, PsyColors.tileEdge),
         ) {
             Row(
-                Modifier.defaultMinSize(minHeight = 48.dp).padding(horizontal = 18.dp, vertical = 10.dp),
+                Modifier.defaultMinSize(minHeight = 36.dp).padding(horizontal = 14.dp, vertical = 7.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
-                Text(pack.t("footer.contributeOn"), fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-                PhIcon("github-logo-fill", size = 18.dp)
-                Text("GitHub", fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                Text(pack.t("footer.contributeOn"), fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                PhIcon("github-logo-fill", size = 16.dp)
+                Text("GitHub", fontSize = 13.sp, fontWeight = FontWeight.Bold)
             }
         }
         Text(
             pack.t(if (isExtension) "review.extensionContributeNote" else "cardContribute.communityNote"),
-            fontSize = 12.sp,
-            lineHeight = 16.sp,
+            fontSize = 11.5.sp,
+            lineHeight = 15.sp,
             color = PsyColors.fgMute,
         )
         Text(
             linkLine(pack.t("cardContribute.chartIssuePrefix"), pack.t("cardContribute.chartIssueLink"), "https://github.com/psychedelicare/psy.cards"),
-            fontSize = 12.sp,
-            lineHeight = 16.sp,
+            fontSize = 11.5.sp,
+            lineHeight = 15.sp,
             color = PsyColors.fgMute,
         )
     }

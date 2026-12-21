@@ -35,6 +35,7 @@ const sharedRoot = path.resolve(__dirname, "..");
 const iosRoot = path.join(monorepoRoot, "packages/ios/PsyCards");
 const dataPackRoot = path.join(iosRoot, "Resources/DataPack");
 const iosPhosphorRoot = path.join(iosRoot, "Resources/Assets.xcassets/Phosphor");
+const iosHologramsRoot = path.join(iosRoot, "Resources/Assets.xcassets/Holograms");
 const androidRoot = path.join(monorepoRoot, "packages/android/app/src/main");
 const hasAndroid = fs.existsSync(path.join(monorepoRoot, "packages/android"));
 
@@ -201,6 +202,8 @@ const UI_ICONS = [
   "check-bold",
   "shopping-cart-simple-fill",
   "squares-four-fill",
+  "aperture-bold",
+  "pill-fill",
 ];
 
 const LEGAL_STATUSES = ["legal", "medical", "decriminalised", "grey", "illegal", "unknown"];
@@ -1125,7 +1128,7 @@ function buildPlasticity(key, data, localeBundle, enBundle) {
   };
 }
 
-function buildCards({ localeBundle, enBundle, columns, matrix, drugs, hr, substancesData, subjectiveEffectsMeta, neuroplasticity, effectIcon, iconSet, extensions, knowdrugs }) {
+function buildCards({ localeBundle, enBundle, columns, matrix, drugs, hr, substancesData, subjectiveEffectsMeta, neuroplasticity, reagentsFile, effectIcon, iconSet, extensions, knowdrugs }) {
   const { t } = localeBundle;
   const en = enBundle.harmReduction;
   const local = localeBundle.locale === "en" ? {} : localeBundle.harmReduction;
@@ -1238,6 +1241,22 @@ function buildCards({ localeBundle, enBundle, columns, matrix, drugs, hr, substa
       if (chart) iconSet.add(chart.routeIcon);
     }
 
+    const rawReagent = reagentsFile?.substances?.[key];
+    const reagents = rawReagent
+      ? {
+          reactions: (rawReagent.reactions ?? []).map((r) => ({
+            reagent: r.reagent,
+            label: reagentsFile?.reagents?.[r.reagent]?.label ?? r.reagent,
+            role: reagentsFile?.reagents?.[r.reagent]?.role ?? "confirm",
+            colors: r.colors ?? [],
+            colorKey: r.colorKey,
+            none: Boolean(r.none),
+          })),
+          strips: rawReagent.strips ?? [],
+          caveatKey: rawReagent.caveatKey ?? null,
+        }
+      : null;
+
     cards[key] = {
       key,
       slug: column.slug,
@@ -1260,6 +1279,7 @@ function buildCards({ localeBundle, enBundle, columns, matrix, drugs, hr, substa
         after: pickTiming(timingDrug?.formatted_aftereffects, timingRoute),
       },
       plasticity: buildPlasticity(key, neuroplasticity, localeBundle, enBundle),
+      reagents,
       margin: data.margin ?? null,
       marginDanger: Boolean(data.marginDanger),
       dependence: data.dependence,
@@ -1592,9 +1612,11 @@ function writeIcons(iconSet, substancesData) {
       properties: { "preserves-vector-representation": true, "template-rendering-intent": "template" },
     });
   }
+  syncIosHolograms();
 
   if (hasAndroid) {
-    writeAndroidAssetIndex(icons.map(({ asset }) => asset), substancesData);
+    const hologramSlugs = syncAndroidHolograms();
+    writeAndroidAssetIndex(icons.map(({ asset }) => asset), substancesData, hologramSlugs);
     const drawables = path.join(androidRoot, "res/drawable");
     fs.mkdirSync(drawables, { recursive: true });
     for (const file of fs.readdirSync(drawables)) {
@@ -1608,15 +1630,68 @@ function writeIcons(iconSet, substancesData) {
 }
 
 /**
+ * Copies the web's monochrome transparent hologram masks (`public/assets/holograms/<slug>.png`)
+ * into iOS `Resources/Assets.xcassets/Holograms/hologram_<slug>.imageset`.
+ */
+function syncIosHolograms() {
+  const srcDir = path.join(monorepoRoot, "packages/web/public/assets/holograms");
+  fs.rmSync(iosHologramsRoot, { recursive: true, force: true });
+  if (!fs.existsSync(srcDir)) return;
+  fs.mkdirSync(iosHologramsRoot, { recursive: true });
+  writeJson(path.join(iosHologramsRoot, "Contents.json"), {
+    info: { author: "xcode", version: 1 },
+    properties: { "provides-namespace": false },
+  });
+  for (const file of fs.readdirSync(srcDir).filter((f) => f.endsWith(".png")).sort()) {
+    const slug = file.replace(/\.png$/, "");
+    const assetName = `hologram_${slug.replace(/-/g, "_")}`;
+    const dir = path.join(iosHologramsRoot, `${assetName}.imageset`);
+    fs.mkdirSync(dir, { recursive: true });
+    fs.copyFileSync(path.join(srcDir, file), path.join(dir, `${assetName}.png`));
+    writeJson(path.join(dir, "Contents.json"), {
+      images: [{ filename: `${assetName}.png`, idiom: "universal" }],
+      info: { author: "xcode", version: 1 },
+      properties: { "template-rendering-intent": "original" },
+    });
+  }
+}
+
+/**
+ * Copies the web's monochrome transparent hologram masks (`public/assets/holograms/<slug>.png`)
+ * into Android `res/drawable-nodpi/hologram_<slug>.png` for iridescent Compose rendering.
+ */
+function syncAndroidHolograms() {
+  const srcDir = path.join(monorepoRoot, "packages/web/public/assets/holograms");
+  const dstDir = path.join(androidRoot, "res/drawable-nodpi");
+  fs.mkdirSync(dstDir, { recursive: true });
+  for (const file of fs.readdirSync(dstDir)) {
+    if (/^hologram_.*\.png$/.test(file)) fs.rmSync(path.join(dstDir, file));
+  }
+  if (!fs.existsSync(srcDir)) return [];
+  const slugs = [];
+  for (const file of fs.readdirSync(srcDir).filter((f) => f.endsWith(".png")).sort()) {
+    const slug = file.replace(/\.png$/, "");
+    const resName = `hologram_${slug.replace(/-/g, "_")}`;
+    fs.copyFileSync(path.join(srcDir, file), path.join(dstDir, `${resName}.png`));
+    slugs.push(slug);
+  }
+  return slugs;
+}
+
+/**
  * Resource ids by name, so the app never resolves drawables reflectively
  * (which would also defeat resource shrinking).
  */
-function writeAndroidAssetIndex(iconAssets, substances) {
+function writeAndroidAssetIndex(iconAssets, substances, hologramSlugs = []) {
   const resName = (asset) => asset.replace(/-/g, "_");
   const icons = iconAssets.map((asset) => `        "${asset.replace(/^(ph|status)-/, "$1:")}" to R.drawable.${resName(asset)},`);
   const molecules = Object.keys(substances).map((key) => {
     const asset = `molecule_${keyToSlug(key).replace(/-/g, "_")}`;
     return `        "${asset}" to R.drawable.${asset},`;
+  });
+  const holograms = hologramSlugs.map((slug) => {
+    const asset = `hologram_${slug.replace(/-/g, "_")}`;
+    return `        "${slug}" to R.drawable.${asset},`;
   });
   const source = `// Generated by packages/shared/scripts/build-datapack.mjs. Do not edit directly.
 package cards.psy.app.generated
@@ -1634,6 +1709,13 @@ ${icons.join("\n")}
 object GeneratedMolecules {
     val byAsset: Map<String, Int> = mapOf(
 ${molecules.join("\n")}
+    )
+}
+
+/** Transparent substance hologram linework masks, keyed by substance \`slug\`. */
+object GeneratedHolograms {
+    val bySlug: Map<String, Int> = mapOf(
+${holograms.join("\n")}
     )
 }
 `;
@@ -1674,6 +1756,7 @@ function main() {
   const baseHr = readSharedJson("data/harm-reduction.json");
   const subjectiveEffectsMeta = readSharedJsonIfExists("data/subjective-effects.json", {});
   const neuroplasticity = readSharedJson("data/neuroplasticity.json");
+  const reagentsFile = readSharedJsonIfExists("data/reagents.json", { reagents: {}, substances: {} });
   const prices = readSharedJsonIfExists("data/prices.json", { sources: {}, countries: {} });
   const advocacyFile = readSharedJsonIfExists("data/advocacy.json", { organisations: [] });
   const knowdrugs = readSharedJsonIfExists("data/knowdrugs.json", {
@@ -1769,7 +1852,7 @@ function main() {
       )
     );
     const { matrix, pairs, legend } = buildCombos(columns, combos, localeBundle, comboDefs, combogen, extensions, comboSlangLookup);
-    const cards = buildCards({ localeBundle, enBundle, columns, matrix, drugs, hr, substancesData, subjectiveEffectsMeta, neuroplasticity, effectIcon, iconSet, extensions, knowdrugs });
+    const cards = buildCards({ localeBundle, enBundle, columns, matrix, drugs, hr, substancesData, subjectiveEffectsMeta, neuroplasticity, reagentsFile, effectIcon, iconSet, extensions, knowdrugs });
     const effectsCatalog = buildEffectsCatalog(localeBundle, enBundle, columns, subjectiveEffectsMeta);
     const labelOf = Object.fromEntries(columns.map((column) => [column.key, column.label]));
 

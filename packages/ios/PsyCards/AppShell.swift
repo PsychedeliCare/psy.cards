@@ -220,20 +220,21 @@ struct AppShell: View {
         }
     }
 
-    private func openSubstance(_ substance: Substance, detail: CardDetailRoute?, effectId: String?) {
+    private func openSubstance(_ substance: Substance, side: CardSide = .front, detail: CardDetailRoute?, effectId: String?) {
         selectedTab = .substances
         selectedSubstanceKey = substance.key
         let presentation = detail.map { CardDetailPresentation(detail: $0, initialEffectId: effectId) }
         let keys = store.browseSubstances.filter { prefs.showUnreviewed || !$0.isUnreviewed }.map(\.key)
         if usesSplitList {
             splitInitialPresentation = presentation
-            splitInitialSide = .front
+            splitInitialSide = side
             splitOrderedKeys = keys
         } else {
             floatingRequest = FloatingCardRequest(
                 substance: substance,
                 initialPresentation: presentation,
-                orderedKeys: keys
+                orderedKeys: keys,
+                initialSide: side
             )
         }
     }
@@ -283,7 +284,7 @@ struct AppShell: View {
                 deepLinkedPair = pair
             }
 
-        case let .substance(slug, detail, effectId):
+        case let .substance(slug, side, detail, effectId):
             guard let substance = store.substance(slug: slug) else { return }
             let hadSheet = deepLinkedPair != nil
             deepLinkedPair = nil
@@ -291,10 +292,10 @@ struct AppShell: View {
                 deepLinkTask = Task { @MainActor in
                     try? await Task.sleep(for: .milliseconds(320))
                     guard !Task.isCancelled else { return }
-                    openSubstance(substance, detail: detail, effectId: effectId)
+                    openSubstance(substance, side: side, detail: detail, effectId: effectId)
                 }
             } else {
-                openSubstance(substance, detail: detail, effectId: effectId)
+                openSubstance(substance, side: side, detail: detail, effectId: effectId)
             }
         }
     }

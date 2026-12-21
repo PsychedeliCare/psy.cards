@@ -57,13 +57,14 @@ struct DataPackDecodingTests {
         #expect(mdma.primary?.chartable == true)
         #expect(mdma.primary?.unit == "mg")
         let coreAvoid = mdma.avoid.filter { ($0.origin ?? "tripsit") == "tripsit" }.map(\.key)
-        #expect(coreAvoid == ["maois", "dxm", "tramadol"])
+        #expect(coreAvoid == ["tramadol", "maois", "dxm"])
         #expect(mdma.cautionList.isEmpty == false)
         #expect(mdma.plasticity != nil)
         #expect(mdma.plasticity?.window?.openDays == 14)
         #expect(mdma.plasticity?.findings.isEmpty == false)
         #expect(mdma.personal == .mgPerKg(male: 1.5, female: 1.3))
         #expect(mdma.content.overdose?.actions.isEmpty == false)
+        #expect(mdma.reagents?.reactions.isEmpty == false)
 
         let lsd = try #require(pack.cards["lsd"])
         #expect(lsd.details.pwEffects.isEmpty == false)
@@ -279,6 +280,9 @@ struct UniversalSearchAndRoutingTests {
 
         let wheelLink = try #require(AppDeepLink.parse(URL(string: "psycards://wheel")!))
         #expect(wheelLink.target == .wheel)
+
+        let prepareLink = try #require(AppDeepLink.parse(URL(string: "psycards://mdma/prepare")!))
+        #expect(prepareLink.target == .substance(slug: "mdma", detail: .prepare, effectId: nil))
     }
 
     @Test func searchReturns11DefaultsAndMatchesWikipediaSlang() throws {
@@ -374,12 +378,12 @@ struct LocalInfoAndPreferencesTests {
         #expect(prefs.visibleComboColumns(from: cols).count == 3)
     }
 
-    @Test func browseModeDefaultsToCategories() {
+    @Test func browseModeDefaultsToList() {
         let name = "psy.cards.prefs.browse.\(UUID().uuidString)"
         let defaults = UserDefaults(suiteName: name)!
         defaults.removePersistentDomain(forName: name)
         let prefs = AppPreferencesStore(defaults: defaults)
-        #expect(prefs.browseMode == .categories)
+        #expect(prefs.browseMode == .list)
     }
 
     @Test func localPackIncludesMarketAdvocacyKnowdrugsAndPoisonNotes() throws {

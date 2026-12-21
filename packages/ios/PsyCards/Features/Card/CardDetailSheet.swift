@@ -78,6 +78,7 @@ struct CardDetailSheet: View {
         case .spacing: "\(displayName) · \(store.t("card.spacing"))"
         case .timeline: "\(displayName) · \(store.t("card.effectsOverTime"))"
         case .effects: "\(displayName) · \(store.t("effects.subjectiveEffects"))"
+        case .prepare: "\(displayName) · \(store.t("card.prepare"))"
         case .combinations: "\(displayName) · \(store.t("substanceCard.combos"))"
         case .dependence: "\(displayName) · \(store.t("card.dependence"))"
         case .help: "\(displayName) · \(store.t("card.help"))"
@@ -96,6 +97,7 @@ struct CardDetailSheet: View {
         case .spacing: spacingDetail
         case .timeline: TimelineDetailView(card: card)
         case .effects: effectsDetail
+        case .prepare: prepareDetail
         case .combinations: combinationsDetail
         case .dependence: dependenceDetail
         case .help: helpDetail
@@ -538,6 +540,110 @@ struct CardDetailSheet: View {
         }
     }
 
+    // MARK: 7b. Test & prepare (reagent reaction chart + test strips + caveats)
+
+    private var prepareDetail: some View {
+        let reactions = card.reagents?.reactions ?? []
+        let strips = card.reagents?.strips ?? []
+        let caveatText: String? = card.reagents?.caveatKey.flatMap { key in
+            let resolved = store.t("reagents.substanceCaveats.\(key)")
+            return resolved == "reagents.substanceCaveats.\(key)" ? nil : resolved
+        }
+
+        return ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                if let prepareText = card.content.prepare {
+                    CardTile {
+                        Text(prepareText)
+                            .font(.subheadline)
+                            .foregroundStyle(PsyCardsColors.fg)
+                            .fixedSize(horizontal: false, vertical: true)
+                        if let dose = card.content.dose, isBacOrCaffeineCard {
+                            Divider().opacity(0.4)
+                            Text(dose)
+                                .font(.footnote)
+                                .foregroundStyle(PsyCardsColors.fgMute)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+                }
+
+                if !reactions.isEmpty {
+                    CardTile {
+                        Text(store.t("reagents.title"))
+                            .font(.caption.weight(.heavy))
+                            .tracking(1.0)
+                            .textCase(.uppercase)
+                            .foregroundStyle(PsyCardsColors.fgMute)
+                        VStack(spacing: 6) {
+                            ForEach(reactions) { reaction in
+                                ReagentReactionRow(reaction: reaction)
+                            }
+                        }
+                        Text(store.t("reagents.howTo"))
+                            .font(.caption)
+                            .foregroundStyle(PsyCardsColors.fgMute)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+
+                if !strips.isEmpty {
+                    CardTile {
+                        Text(store.t("reagents.stripTitle"))
+                            .font(.caption.weight(.heavy))
+                            .tracking(1.0)
+                            .textCase(.uppercase)
+                            .foregroundStyle(PsyCardsColors.fgMute)
+                        FlowLayout(spacing: 6, lineSpacing: 6) {
+                            ForEach(strips, id: \.self) { strip in
+                                HStack(spacing: 5) {
+                                    PhIcon("warning-fill", size: 13)
+                                        .foregroundStyle(PsyCardsColors.unsafe)
+                                    Text(store.t("reagents.strips.\(strip)"))
+                                        .font(.caption.weight(.semibold))
+                                        .foregroundStyle(PsyCardsColors.fg)
+                                }
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 5)
+                                .background(PsyCardsColors.unsafe.opacity(0.14), in: .capsule)
+                                .overlay(Capsule().strokeBorder(PsyCardsColors.unsafe.opacity(0.35)))
+                            }
+                        }
+                    }
+                }
+
+                if caveatText != nil || !reactions.isEmpty {
+                    CardTile {
+                        if let caveatText {
+                            Text(caveatText)
+                                .font(.footnote.weight(.medium))
+                                .foregroundStyle(PsyCardsColors.fg)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        if !reactions.isEmpty {
+                            Text(store.t("reagents.caveat"))
+                                .font(.caption)
+                                .foregroundStyle(PsyCardsColors.fgMute)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+                }
+
+                if let kdRaw = card.details.knowdrugsUrl, let kdURL = URL(string: kdRaw) {
+                    externalPillLink(store.t("card.knowdrugs"), url: kdURL)
+                }
+            }
+            .padding(20)
+        }
+    }
+
+    private var isBacOrCaffeineCard: Bool {
+        switch card.personal {
+        case .bac, .caffeine: true
+        default: false
+        }
+    }
+
     // MARK: 8. Combinations
 
     private var combinationsDetail: some View {
@@ -792,7 +898,73 @@ struct CardDetailSheet: View {
         }
     }
 
-    private func detailSection<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
+struct ReagentReactionRow: View {
+    @Environment(DataPackStore.self) private var store
+    let reaction: ReagentReaction
+
+    var body: some View {
+        HStack(spacing: 10) {
+            reagentSwatch
+                .frame(width: 28, height: 16)
+
+            Text(reaction.label)
+                .font(.footnote.weight(.bold))
+                .foregroundStyle(PsyCardsColors.fg)
+
+            Spacer(minLength: 4)
+
+            Text(store.t("reagents.colors.\(reaction.colorKey)"))
+                .font(reaction.none ? .footnote.italic() : .footnote)
+                .foregroundStyle(PsyCardsColors.inkSoft)
+                .multilineTextAlignment(.trailing)
+        }
+        .padding(.horizontal, 10)
+        .padding(.vertical, 7)
+        .background(PsyCardsColors.fg.opacity(0.045), in: .rect(cornerRadius: 9, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 9, style: .continuous)
+                .strokeBorder(PsyCardsColors.fg.opacity(0.08), lineWidth: 1)
+        )
+    }
+
+    @ViewBuilder
+    private var reagentSwatch: some View {
+        if reaction.none || reaction.colors.isEmpty {
+            ZStack {
+                HatchPattern(color: PsyCardsColors.fg.opacity(0.09), spacing: 4, lineWidth: 1)
+                Capsule()
+                    .strokeBorder(
+                        PsyCardsColors.fg.opacity(0.42),
+                        style: StrokeStyle(lineWidth: 1, dash: [3, 2.5])
+                    )
+            }
+            .clipShape(.capsule)
+        } else if reaction.colors.count == 1 {
+            Capsule()
+                .fill(Color(hexString: reaction.colors[0]))
+                .overlay(Capsule().strokeBorder(PsyCardsColors.fg.opacity(0.24), lineWidth: 1))
+        } else {
+            let c0 = Color(hexString: reaction.colors[0])
+            let c1 = Color(hexString: reaction.colors[1])
+            Capsule()
+                .fill(
+                    LinearGradient(
+                        stops: [
+                            .init(color: c0, location: 0.0),
+                            .init(color: c0, location: 0.38),
+                            .init(color: c1, location: 0.62),
+                            .init(color: c1, location: 1.0),
+                        ],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+                )
+                .overlay(Capsule().strokeBorder(PsyCardsColors.fg.opacity(0.24), lineWidth: 1))
+        }
+    }
+}
+
+private func detailSection<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(title)
                 .font(.caption.weight(.heavy))

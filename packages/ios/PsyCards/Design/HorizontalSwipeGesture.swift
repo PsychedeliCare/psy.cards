@@ -1,10 +1,10 @@
 import SwiftUI
 import UIKit
 
-/// A pan that only begins for clearly horizontal drags, so vertical drags
-/// that start on the card still scroll the page. (A SwiftUI `DragGesture`
-/// inside a `ScrollView` claims vertical pans too.)
+/// A pan that begins promptly for predominantly horizontal thumb arcs while
+/// letting vertical drags scroll the enclosing `ScrollView` without contention.
 struct HorizontalSwipeGesture: UIGestureRecognizerRepresentable {
+    var onBegan: (() -> Void)? = nil
     /// Horizontal translation while dragging.
     var onChanged: (CGFloat) -> Void
     /// Final translation and velocity (points per second).
@@ -24,6 +24,9 @@ struct HorizontalSwipeGesture: UIGestureRecognizerRepresentable {
     func handleUIGestureRecognizerAction(_ recognizer: UIPanGestureRecognizer, context: Context) {
         let translation = recognizer.translation(in: recognizer.view).x
         switch recognizer.state {
+        case .began:
+            onBegan?()
+            onChanged(translation)
         case .changed:
             onChanged(translation)
         case .ended:
@@ -40,7 +43,14 @@ struct HorizontalSwipeGesture: UIGestureRecognizerRepresentable {
         func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
             guard let pan = gestureRecognizer as? UIPanGestureRecognizer else { return false }
             let velocity = pan.velocity(in: pan.view)
-            return abs(velocity.x) > abs(velocity.y) * 1.4
+            return abs(velocity.x) > abs(velocity.y) * 0.85
+        }
+
+        func gestureRecognizer(
+            _ gestureRecognizer: UIGestureRecognizer,
+            shouldBeRequiredToFailBy otherGestureRecognizer: UIGestureRecognizer
+        ) -> Bool {
+            otherGestureRecognizer.view is UIScrollView
         }
     }
 }

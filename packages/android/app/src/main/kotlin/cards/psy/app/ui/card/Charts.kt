@@ -79,8 +79,8 @@ import kotlin.math.log10
 import kotlin.math.max
 import kotlin.math.min
 
-private val ScaleLabelStyle = TextStyle(fontSize = 11.5.sp, fontWeight = FontWeight.ExtraBold)
-private val ScaleTickStyle = TextStyle(fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum")
+private val ScaleLabelStyle = TextStyle(fontSize = 10.sp, fontWeight = FontWeight.ExtraBold)
+private val ScaleTickStyle = TextStyle(fontSize = 10.sp, fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum")
 
 /**
  * Linear dose chart (web `card/DoseScale.astro`): coloured ranges sitting on
@@ -110,19 +110,24 @@ fun DoseScale(
 
     BoxWithConstraints(modifier.fillMaxWidth().semantics { contentDescription = description }) {
         val widthPx = constraints.maxWidth.toFloat().coerceAtLeast(1f)
-        fun pct(px: Float) = (px / widthPx * 100).toDouble()
-        val labelPlacement = LabelLayout.spread(
-            chart.labels.map { label ->
-                LabelLayout.Box(label.pos, pct(measurer.measure(label.text.lowercase(), ScaleLabelStyle).size.width + with(density) { 3.dp.toPx() }), label.priority)
-            },
-            gap = pct(with(density) { 6.dp.toPx() }),
-        )
-        val tickPlacement = LabelLayout.spread(
-            chart.ticks.mapIndexed { index, tick ->
-                LabelLayout.Box(tick.pos, pct(measurer.measure(tickTexts[index], ScaleTickStyle).size.width + with(density) { 2.dp.toPx() }), tick.priority)
-            },
-            gap = pct(with(density) { 7.dp.toPx() }),
-        )
+        val labelPlacement = remember(chart, widthPx, density) {
+            fun pct(px: Float) = (px / widthPx * 100).toDouble()
+            LabelLayout.spread(
+                chart.labels.map { label ->
+                    LabelLayout.Box(label.pos, pct(measurer.measure(label.text.lowercase(), ScaleLabelStyle).size.width + with(density) { 2.dp.toPx() }), label.priority)
+                },
+                gap = pct(with(density) { 4.dp.toPx() }),
+            )
+        }
+        val tickPlacement = remember(chart, tickTexts, widthPx, density) {
+            fun pct(px: Float) = (px / widthPx * 100).toDouble()
+            LabelLayout.spread(
+                chart.ticks.mapIndexed { index, tick ->
+                    LabelLayout.Box(tick.pos, pct(measurer.measure(tickTexts[index], ScaleTickStyle).size.width + with(density) { 2.dp.toPx() }), tick.priority)
+                },
+                gap = pct(with(density) { 5.dp.toPx() }),
+            )
+        }
 
         Column {
             PlacedRow(labelPlacement.map { it.x }) {
@@ -131,7 +136,7 @@ fun DoseScale(
                     Text(label.text.lowercase(), style = ScaleLabelStyle, color = hexColor(label.color), maxLines = 1)
                 }
             }
-            Box(Modifier.padding(top = 5.dp, bottom = 3.dp).fillMaxWidth().height(TrackHeight + BracketGap + BracketHeight)) {
+            Box(Modifier.padding(top = 3.dp, bottom = 2.dp).fillMaxWidth().height(TrackHeight + BracketGap + BracketHeight)) {
                 DoseTrack(chart, face, Modifier.fillMaxWidth().height(TrackHeight + BracketGap + BracketHeight))
                 if (markerFraction >= 0f) {
                     val trackHeight = TrackHeight
@@ -160,8 +165,8 @@ fun DoseScale(
     }
 }
 
-private val TrackHeight = 9.dp
-private val BracketHeight = 5.dp
+private val TrackHeight = 8.dp
+private val BracketHeight = 4.dp
 private val BracketGap = 2.dp
 
 /** Positions each child centred at x% of the row (web `left: var(--x)` + translateX(-50%)). */
@@ -275,7 +280,7 @@ fun EffectCurveSparkline(
         }
     }
 
-    Canvas(modifier.fillMaxWidth().height(34.dp)) {
+    Canvas(modifier.fillMaxWidth().height(28.dp)) {
         val count = curve.bars.size
         if (count == 0) return@Canvas
         val gap = 1.6.dp.toPx()
@@ -387,11 +392,11 @@ fun DoseList(rows: List<DoseRow>, modifier: Modifier = Modifier) {
 /** Route name with its icon and the unit chip (web `.psy-route`). */
 @Composable
 fun RouteLabel(chart: DoseChart, unitOverride: String? = null) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-        PhIcon(chart.routeIcon, size = 14.dp, tint = PsyColors.fgMute)
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.5.dp)) {
+        PhIcon(chart.routeIcon, size = 12.dp, tint = PsyColors.fgMute)
         Text(
             chart.routeLabel.replaceFirstChar { it.uppercase() },
-            fontSize = 12.sp,
+            fontSize = 11.sp,
             fontWeight = FontWeight.Bold,
             color = PsyColors.fg,
             maxLines = 1,
@@ -401,13 +406,13 @@ fun RouteLabel(chart: DoseChart, unitOverride: String? = null) {
         if (chart.chartable && unit != null) {
             Text(
                 unit,
-                fontSize = 11.sp,
+                fontSize = 10.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = PsyColors.fgMute,
                 maxLines = 1,
                 modifier = Modifier
-                    .background(PsyColors.fg.copy(alpha = 0.08f), RoundedCornerShape(6.dp))
-                    .padding(horizontal = 6.dp, vertical = 2.dp),
+                    .background(PsyColors.fg.copy(alpha = 0.08f), RoundedCornerShape(5.dp))
+                    .padding(horizontal = 4.5.dp, vertical = 1.dp),
             )
         }
     }

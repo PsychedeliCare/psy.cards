@@ -1,13 +1,16 @@
 package cards.psy.app.ui.theme
 
+import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.sp
 import cards.psy.app.data.EffectPhase
 import cards.psy.app.data.LegalStatus
@@ -212,9 +215,13 @@ private val PsyTypography = Typography(
 )
 
 /** Tile headings (web `.psy-tile h3`): small, heavy, tracked uppercase. */
-val TileHeadingStyle = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 1.1.sp)
+val TileHeadingStyle = TextStyle(fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 0.95.sp)
 
 @Composable
 fun PsyCardsTheme(content: @Composable () -> Unit) {
-    MaterialTheme(colorScheme = PsyColorScheme, typography = PsyTypography, content = content)
+    MaterialTheme(colorScheme = PsyColorScheme, typography = PsyTypography) {
+        CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides Dp.Unspecified) {
+            content()
+        }
+    }
 }

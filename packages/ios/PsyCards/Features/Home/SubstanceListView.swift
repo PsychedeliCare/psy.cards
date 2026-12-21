@@ -207,8 +207,8 @@ struct SubstanceListView: View {
 
     private var browseModeToggle: some View {
         HStack(spacing: 2) {
-            modeButton(.categories, title: store.t("landing.viewCategories"), icon: "square.grid.2x2.fill")
             modeButton(.list, title: store.t("landing.viewList"), icon: "list.bullet")
+            modeButton(.categories, title: store.t("landing.viewCategories"), icon: "square.grid.2x2.fill")
             modeButton(.wheel, title: store.t("landing.viewWheel"), icon: "circle.hexagongrid")
         }
         .padding(3)
@@ -855,7 +855,7 @@ private struct CategoryStackColumn: View {
         let activeDragRot: Double = depth == 0 ? Double(dragX) * 0.04 : 0
 
         GeometryReader { geo in
-            let refWidth: CGFloat = 360
+            let refWidth: CGFloat = 390
             let refHeight: CGFloat = refWidth * 148.0 / 105.0
             let factor = geo.size.width / refWidth
 
@@ -865,6 +865,7 @@ private struct CategoryStackColumn: View {
                         card: card,
                         moleculeAsset: card.details.hasStructure ? substance.molecule?.assetName : nil,
                         showsShadow: depth == 0,
+                        showFlipButton: false,
                         preview: true,
                         onFlip: {},
                         onOpenDetail: { _ in }

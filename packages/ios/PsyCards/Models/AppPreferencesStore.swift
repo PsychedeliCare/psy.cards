@@ -2,8 +2,8 @@ import Foundation
 import Observation
 
 enum BrowseMode: String, Codable, CaseIterable, Sendable {
-    case categories
     case list
+    case categories
     case wheel
 }
 
@@ -60,7 +60,7 @@ final class AppPreferencesStore {
            let mode = BrowseMode(rawValue: rawBrowse) {
             self.browseMode = mode
         } else {
-            self.browseMode = .categories
+            self.browseMode = .list
         }
         if let rawCombo = defaults.string(forKey: Self.comboModeKey),
            let mode = ComboViewMode(rawValue: rawCombo) {

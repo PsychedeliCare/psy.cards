@@ -399,12 +399,12 @@ private fun HomeHeader(browseMode: BrowseMode, onBrowseMode: (BrowseMode) -> Uni
     val prefs = LocalPrefs.current
     val unreviewedCount = remember(pack) { pack.unreviewedBrowseCount }
     Row(
-        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
+        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Image(painterResource(R.drawable.logo), null, Modifier.size(26.dp).clip(RoundedCornerShape(6.dp)))
-        Text("psy.cards", fontSize = 18.sp, fontWeight = FontWeight.Black, maxLines = 1)
+        Image(painterResource(R.drawable.logo), null, Modifier.size(24.dp).clip(RoundedCornerShape(6.dp)))
+        Text("psy.cards", fontSize = 17.sp, fontWeight = FontWeight.Black, maxLines = 1)
         Spacer(Modifier.weight(1f))
         // Synced Unreviewed visibility toggle (eye-bold / eye-slash-bold + count)
         if (unreviewedCount > 0) {
@@ -415,49 +415,60 @@ private fun HomeHeader(browseMode: BrowseMode, onBrowseMode: (BrowseMode) -> Uni
                 contentColor = if (prefs.showUnreviewed) PsyColors.unreviewedFg else PsyColors.fgMute,
                 border = BorderStroke(1.dp, if (prefs.showUnreviewed) PsyColors.unreviewedBorder else PsyColors.tileEdge),
                 modifier = Modifier
-                    .defaultMinSize(minHeight = 40.dp)
+                    .defaultMinSize(minHeight = 32.dp)
                     .testTag("home-unreviewed-toggle")
                     .semantics { contentDescription = pack.t("landing.unreviewedToggleAria") },
             ) {
                 Row(
-                    Modifier.padding(horizontal = 9.dp, vertical = 8.dp),
+                    Modifier.padding(horizontal = 8.5.dp, vertical = 5.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
                     PhIcon(
                         if (prefs.showUnreviewed) "eye-bold" else "eye-slash-bold",
-                        size = 14.dp,
+                        size = 13.dp,
                         tint = if (prefs.showUnreviewed) PsyColors.unreviewedFg else PsyColors.fgMute,
                     )
-                    Text("$unreviewedCount", fontSize = 12.sp, fontWeight = FontWeight.Black)
+                    Text("$unreviewedCount", fontSize = 11.5.sp, fontWeight = FontWeight.Black)
                 }
             }
         }
-        SingleChoiceSegmentedButtonRow {
-            BrowseMode.entries.forEachIndexed { index, mode ->
+        // Sleek capsule view switcher (web `BrowseViewSwitcher.astro`)
+        Row(
+            Modifier
+                .background(PsyColors.ink2, CircleShape)
+                .padding(3.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(2.dp),
+        ) {
+            BrowseMode.entries.forEach { mode ->
                 val selected = browseMode == mode
                 val labelKey = when (mode) {
-                    BrowseMode.categories -> "landing.viewCategories"
                     BrowseMode.list -> "landing.viewList"
+                    BrowseMode.categories -> "landing.viewCategories"
                     BrowseMode.wheel -> "landing.viewWheel"
                 }
                 val iconName = when (mode) {
-                    BrowseMode.categories -> "squares-four-fill"
                     BrowseMode.list -> "list-bullets-bold"
+                    BrowseMode.categories -> "squares-four-fill"
                     BrowseMode.wheel -> "aperture-bold"
                 }
-                SegmentedButton(
-                    selected = selected,
+                Surface(
                     onClick = { onBrowseMode(mode) },
-                    shape = SegmentedButtonDefaults.itemShape(index, 3),
-                    icon = {},
-                    colors = SegmentedButtonDefaults.colors(activeContainerColor = PsyColors.fg, activeContentColor = PsyColors.ink),
+                    shape = CircleShape,
+                    color = if (selected) PsyColors.fg else Color.Transparent,
+                    contentColor = if (selected) PsyColors.ink else PsyColors.fgMute,
                     modifier = Modifier
+                        .defaultMinSize(minHeight = 28.dp)
                         .testTag("browse-${mode.name}")
                         .semantics { contentDescription = pack.t(labelKey) },
                 ) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                        PhIcon(iconName, size = 14.dp, tint = if (selected) PsyColors.ink else PsyColors.fg)
+                    Row(
+                        Modifier.padding(horizontal = if (selected) 10.dp else 8.dp, vertical = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                        PhIcon(iconName, size = 13.5.dp, tint = if (selected) PsyColors.ink else PsyColors.fgMute)
                         if (selected) {
                             Text(
                                 pack.t(labelKey),
@@ -473,8 +484,10 @@ private fun HomeHeader(browseMode: BrowseMode, onBrowseMode: (BrowseMode) -> Uni
     }
 }
 
-/** A substance's own page: clean M3 Scaffold + TopAppBar + two-sided A6 bento card with booklet paging. */
-@OptIn(ExperimentalMaterial3Api::class)
+/**
+ * A substance's own page: single compact top bar (`<` back + `Dose | Safety` tabs)
+ * with zero duplicated substance title above the two-sided A6 bento card.
+ */
 @Composable
 private fun SubstanceDetailScreen(
     initialKey: String,
@@ -496,41 +509,19 @@ private fun SubstanceDetailScreen(
     val rawHue = PsyColors.group(substance.group)
     val hue = if (substance.isUnreviewed) desaturate(rawHue, 0.36f) else rawHue
     val scroll = rememberScrollState()
-    val isScrolled by remember { derivedStateOf { scroll.value > 0 } }
+    val safeTop = WindowInsets.statusBars.union(WindowInsets.displayCutout).asPaddingValues().calculateTopPadding()
 
-    Scaffold(
-        containerColor = Color.Transparent,
-        topBar = {
-            TopAppBar(
-                title = {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text(formatSubstanceTitle(substance.prettyName), fontWeight = FontWeight.Bold)
-                        if (substance.isUnreviewed) UnreviewedBadge()
-                    }
-                },
-                navigationIcon = {
-                    IconButton(onClick = onBack, modifier = Modifier.size(48.dp).testTag("back")) {
-                        Icon(painterResource(R.drawable.ph_caret_left_bold), pack.t("layout.close"), Modifier.size(20.dp))
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = if (isScrolled) PsyColors.ink.copy(alpha = 0.96f) else Color.Transparent,
-                    titleContentColor = PsyColors.fg,
-                    navigationIconContentColor = PsyColors.fg,
-                ),
-            )
-        },
-        modifier = Modifier
+    Box(
+        Modifier
             .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(hue.copy(alpha = 0.14f), PsyColors.ink), endY = 1600f)),
-    ) { innerPadding ->
+            .background(Brush.verticalGradient(listOf(hue.copy(alpha = 0.14f), PsyColors.ink), endY = 1600f))
+            .windowInsetsPadding(WindowInsets.displayCutout.only(WindowInsetsSides.Horizontal)),
+    ) {
         Box(
             Modifier
                 .fillMaxSize()
-                .consumeWindowInsets(innerPadding)
                 .verticalScroll(scroll)
-                .padding(innerPadding)
-                .padding(horizontal = 16.dp, vertical = 12.dp),
+                .padding(top = safeTop + 6.dp, start = 12.dp, end = 12.dp, bottom = 20.dp),
             contentAlignment = Alignment.TopCenter,
         ) {
             SubstanceCardDeck(
@@ -548,7 +539,25 @@ private fun SubstanceDetailScreen(
                     onSelectedKey(nextKey)
                 },
                 overlayDepth = overlayDepth,
+                leadingTopBarAction = {
+                    Surface(
+                        onClick = onBack,
+                        shape = CircleShape,
+                        color = PsyColors.fg.copy(alpha = 0.07f),
+                        contentColor = PsyColors.fg,
+                        border = BorderStroke(1.dp, PsyColors.fg.copy(alpha = 0.12f)),
+                        modifier = Modifier
+                            .size(36.dp)
+                            .testTag("back")
+                            .semantics { contentDescription = pack.t("layout.close") },
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Icon(painterResource(R.drawable.ph_caret_left_bold), null, Modifier.size(16.dp))
+                        }
+                    }
+                },
             )
         }
+        StatusBarProtection()
     }
 }

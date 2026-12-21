@@ -74,9 +74,9 @@ struct FloatingCardView: View {
                         )
                         .frame(maxWidth: 1040)
                         .padding(.horizontal, 16)
-                        .padding(.top, 52)
-                        .padding(.bottom, 28)
-                        .frame(maxWidth: .infinity, minHeight: geo.size.height)
+                        .padding(.top, 12)
+                        .padding(.bottom, 20)
+                        .frame(maxWidth: .infinity, minHeight: geo.size.height, alignment: .top)
                         .background {
                             Color.clear
                                 .contentShape(.rect)
@@ -147,13 +147,13 @@ struct FloatingCardView: View {
             dismiss()
         } label: {
             Image(systemName: "xmark")
-                .font(.body.weight(.semibold))
-                .frame(width: 40, height: 40)
+                .font(.subheadline.weight(.bold))
+                .frame(width: 34, height: 34)
         }
         .buttonStyle(.glass)
         .buttonBorderShape(.circle)
         .padding(.trailing, 16)
-        .padding(.top, 8)
+        .padding(.top, 10)
         .accessibilityLabel(store.t("layout.close"))
         .accessibilityIdentifier("card-close")
     }

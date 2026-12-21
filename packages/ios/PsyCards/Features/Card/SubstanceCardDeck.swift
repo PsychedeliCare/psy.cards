@@ -6,8 +6,10 @@ enum CardSide: Hashable, Sendable {
 }
 
 enum CardMetrics {
-    static let cornerRadius: CGFloat = 26
-    static let framePad: CGFloat = 4
+    /// Strict printed A6 card aspect ratio (`105 × 148 mm`).
+    static let a6Aspect: CGFloat = 105.0 / 148.0
+    static let cornerRadius: CGFloat = 22
+    static let framePad: CGFloat = 3.5
     static let innerRadius: CGFloat = cornerRadius - framePad
 }
 
@@ -96,9 +98,9 @@ enum BookletPaging {
     }
 }
 
-/// Two-sided substance card (web `.psy-deck`). Narrow: one card that flips
-/// in 3D or pages like a booklet across `orderedKeys`. Wide: both sides
-/// side by side with a spread reveal animation.
+/// Two-sided substance card (web `.psy-deck`) locked to strict A6 (`105 : 148`) geometry.
+/// Narrow: one card that flips in 3D or pages like a booklet across `orderedKeys`.
+/// Wide: both sides side by side with a spread reveal animation.
 struct SubstanceCardDeck: View {
     @Environment(DataPackStore.self) private var store
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -111,23 +113,31 @@ struct SubstanceCardDeck: View {
     let onSelectCombo: (String) -> Void
     var onPageToSubstance: ((String, CardSide) -> Void)? = nil
 
-    /// Cumulative flip angle, so each turn follows the gesture direction.
+    /// Cumulative target flip angle (multiples of 180°).
     @State private var angle: Double = 0
     @State private var dragAngle: Double = 0
     @State private var dragOffsetX: CGFloat = 0
+    @State private var gestureStartSide: CardSide = .front
     @State private var spinCount = 0
     @State private var spreadRevealed = false
     @Namespace private var pickerNamespace
 
-    private static let flipAnimation = Animation.timingCurve(0.45, 0.05, 0.2, 1, duration: 0.62)
-    private static let spinAnimation = Animation.timingCurve(0.3, 0, 0.15, 1, duration: 1.15)
+    private static let tapFlipAnimation = Animation.spring(duration: 0.33, bounce: 0.06, blendDuration: 0.06)
+    private static let spinAnimation = Animation.timingCurve(0.22, 0.85, 0.2, 1, duration: 0.85)
     private static let spreadMinWidth: CGFloat = 760
-    /// A single card stays card-sized on wide screens (web: 29rem).
-    private static let maxCardWidth: CGFloat = 540
+    private static let maxCardWidth: CGFloat = 432
+
+    private static func side(forAngle deg: Double) -> CardSide {
+        let normalized = (deg.truncatingRemainder(dividingBy: 360) + 360).truncatingRemainder(dividingBy: 360)
+        return abs(normalized - 180) < 90 ? .back : .front
+    }
 
     private var side: CardSide {
-        let normalized = (angle.truncatingRemainder(dividingBy: 360) + 360).truncatingRemainder(dividingBy: 360)
-        return abs(normalized - 180) < 90 ? .back : .front
+        Self.side(forAngle: angle + dragAngle)
+    }
+
+    private var settledSide: CardSide {
+        Self.side(forAngle: angle)
     }
 
     private var effectiveKeys: [String] {
@@ -138,7 +148,6 @@ struct SubstanceCardDeck: View {
         BookletPaging.neighbours(keys: effectiveKeys, key: card.key, wrap: wrapPaging)
     }
 
-    /// Available width; both sides are shown once there is room for two cards.
     @State private var availableWidth: CGFloat = 0
     @State private var cardWidth: CGFloat = 360
 
@@ -155,16 +164,26 @@ struct SubstanceCardDeck: View {
         .frame(maxWidth: .infinity)
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { availableWidth = $0 }
         .onAppear {
-            angle = initialSide == .back ? 180 : 0
+            let startSide = initialSide
+            angle = startSide == .back ? 180 : 0
+            gestureStartSide = startSide
             dragAngle = 0
             dragOffsetX = 0
             triggerSpreadReveal()
         }
         .onChange(of: card.key) { _, _ in
-            angle = initialSide == .back ? 180 : 0
+            let startSide = initialSide
+            angle = startSide == .back ? 180 : 0
+            gestureStartSide = startSide
             dragAngle = 0
             dragOffsetX = 0
             triggerSpreadReveal()
+        }
+        .onChange(of: initialSide) { _, nextSide in
+            angle = nextSide == .back ? 180 : 0
+            gestureStartSide = nextSide
+            dragAngle = 0
+            dragOffsetX = 0
         }
         .onChange(of: availableWidth >= Self.spreadMinWidth) { _, isSpread in
             if isSpread {
@@ -180,7 +199,7 @@ struct SubstanceCardDeck: View {
             return
         }
         spreadRevealed = false
-        withAnimation(.timingCurve(0.22, 1, 0.36, 1, duration: 0.48).delay(0.03)) {
+        withAnimation(.timingCurve(0.22, 1, 0.36, 1, duration: 0.38).delay(0.02)) {
             spreadRevealed = true
         }
     }
@@ -221,36 +240,35 @@ struct SubstanceCardDeck: View {
     // MARK: Narrow
 
     private var single: some View {
-        VStack(spacing: 12) {
+        let edgeColor = edgeHue
+        return VStack(spacing: 10) {
             sidePicker
-            GeometryReader { geo in
-                Color.clear.preference(key: CardWidthKey.self, value: geo.size.width)
-            }
-            .frame(height: 0)
-            StackedFaces(visible: side == .front ? 0 : 1) {
+
+            StackedFaces {
                 frontFace
                     .modifier(FlipFace(
                         angle: angle + dragAngle,
                         isBack: false,
-                        accentHue: edgeHue,
+                        accentHue: edgeColor,
                         reduceMotion: reduceMotion
                     ))
                 backFace
                     .modifier(FlipFace(
                         angle: angle + dragAngle,
                         isBack: true,
-                        accentHue: edgeHue,
+                        accentHue: edgeColor,
                         reduceMotion: reduceMotion
                     ))
             }
+            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { cardWidth = max($0, 1) }
             .offset(x: dragOffsetX)
-            .rotationEffect(.degrees(Double(dragOffsetX / max(cardWidth, 1)) * 4))
-            .opacity(Double(max(0.55, 1 - abs(dragOffsetX) / max(cardWidth, 1) * 0.45)))
+            .rotationEffect(.degrees(Double(dragOffsetX / max(cardWidth, 1)) * 3.5))
+            .opacity(Double(max(0.58, 1 - abs(dragOffsetX) / max(cardWidth, 1) * 0.42)))
             .accessibilityIdentifier("card-deck")
             .gesture(bookletSwipeGesture)
-            .sensoryFeedback(.impact(weight: .light), trigger: side)
-            .accessibilityAction(named: Text(side == .front ? store.t("card.flipToSafety") : store.t("card.flipToDose"))) {
-                flip(direction: side == .front ? -1 : 1)
+            .sensoryFeedback(.impact(weight: .light), trigger: settledSide)
+            .accessibilityAction(named: Text(settledSide == .front ? store.t("card.flipToSafety") : store.t("card.flipToDose"))) {
+                flipTo(target: settledSide == .front ? .back : .front)
             }
             .accessibilityAction(named: Text(store.t("dial.previous"))) {
                 if let prev = pagingNeighbours.previous {
@@ -263,7 +281,6 @@ struct SubstanceCardDeck: View {
                 }
             }
         }
-        .onPreferenceChange(CardWidthKey.self) { cardWidth = $0 }
     }
 
     private var edgeHue: Color {
@@ -275,7 +292,8 @@ struct SubstanceCardDeck: View {
             card: card,
             moleculeAsset: moleculeAsset,
             showsShadow: true,
-            onFlip: { flip(direction: -1) },
+            showFlipButton: false,
+            onFlip: {},
             onOpenDetail: onOpenDetail,
             onSpin: spin
         )
@@ -285,7 +303,8 @@ struct SubstanceCardDeck: View {
         CardBackView(
             card: card,
             showsShadow: true,
-            onFlip: { flip(direction: 1) },
+            showFlipButton: false,
+            onFlip: {},
             onOpenDetail: onOpenDetail,
             onSelectCombo: onSelectCombo,
             onSpin: spin
@@ -297,7 +316,8 @@ struct SubstanceCardDeck: View {
             card: card,
             moleculeAsset: moleculeAsset,
             showsShadow: false,
-            onFlip: { flip(direction: -1) },
+            showFlipButton: true,
+            onFlip: { flipTo(target: .back) },
             onOpenDetail: onOpenDetail,
             onSpin: spin
         )
@@ -307,7 +327,8 @@ struct SubstanceCardDeck: View {
         CardBackView(
             card: card,
             showsShadow: false,
-            onFlip: { flip(direction: 1) },
+            showFlipButton: true,
+            onFlip: { flipTo(target: .front) },
             onOpenDetail: onOpenDetail,
             onSelectCombo: onSelectCombo,
             onSpin: spin
@@ -328,19 +349,18 @@ struct SubstanceCardDeck: View {
     private func sideButton(_ target: CardSide, title: String, icon: String) -> some View {
         let selected = side == target
         return Button {
-            guard side != target else { return }
-            flip(direction: target == .back ? -1 : 1)
+            flipTo(target: target)
         } label: {
-            HStack(spacing: 6) {
-                PhIcon(icon, size: 15)
+            HStack(spacing: 5) {
+                PhIcon(icon, size: 14)
                 Text(title)
-                    .font(.subheadline.weight(.bold))
+                    .font(.footnote.weight(.bold))
                     .lineLimit(1)
             }
             .foregroundStyle(selected ? PsyCardsColors.ink : PsyCardsColors.fgMute)
-            .padding(.horizontal, 16)
-            .padding(.vertical, 8)
-            .frame(minHeight: 40)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 6)
+            .frame(minHeight: 32)
             .background {
                 if selected {
                     Capsule()
@@ -357,8 +377,23 @@ struct SubstanceCardDeck: View {
 
     // MARK: Flip, Spin & Booklet Swipe
 
-    private func flip(direction: Double) {
-        let animation = reduceMotion ? Animation.easeInOut(duration: 0.2) : Self.flipAnimation
+    private func flipTo(target: CardSide) {
+        guard settledSide != target else { return }
+        flip(direction: target == .back ? -1 : 1)
+    }
+
+    private func flip(direction: Double, velocityPtPerSec: CGFloat = 0) {
+        let animation: Animation
+        if reduceMotion {
+            animation = .easeOut(duration: 0.16)
+        } else if abs(velocityPtPerSec) > 40 {
+            let remainingDeg = max(25.0, 180.0 - abs(dragAngle))
+            let degPerSec = abs(Double(velocityPtPerSec) / Double(max(cardWidth, 1)) * 195.0)
+            let normalizedV = min(8.0, degPerSec / remainingDeg)
+            animation = .interpolatingSpring(stiffness: 480, damping: 38, initialVelocity: normalizedV)
+        } else {
+            animation = Self.tapFlipAnimation
+        }
         withAnimation(animation) {
             angle += direction * 180
             dragAngle = 0
@@ -375,89 +410,99 @@ struct SubstanceCardDeck: View {
         }
     }
 
-    /// Booklet gesture: turns the card between front/back, or slides/pages to the
-    /// neighbouring substance with rubber-band resistance at the ends.
     private var bookletSwipeGesture: HorizontalSwipeGesture {
-        HorizontalSwipeGesture { dx in
-            guard !reduceMotion else { return }
-            let dir = BookletPaging.direction(dx: dx)
-            let state = BookletPaging.State(keys: effectiveKeys, key: card.key, side: side, spread: false, wrap: wrapPaging)
-            let step = BookletPaging.step(state: state, direction: dir)
-            switch step {
-            case .flip:
-                dragOffsetX = 0
-                dragAngle = max(-170, min(170, dx / max(cardWidth, 1) * 200))
-            case .page, .none:
-                dragAngle = 0
-                dragOffsetX = BookletPaging.dragOffset(dx: dx, step: step, width: cardWidth)
-            }
-        } onEnded: { dx, velocity in
-            let projected = dx + velocity * 0.2
-            let effectiveDx = BookletPaging.commits(dx: dx) ? dx : projected
-            let dir = BookletPaging.direction(dx: effectiveDx)
-            let state = BookletPaging.State(keys: effectiveKeys, key: card.key, side: side, spread: false, wrap: wrapPaging)
-            let step = BookletPaging.step(state: state, direction: dir)
-            let shouldCommit = BookletPaging.commits(dx: dx) || abs(projected) >= cardWidth * 0.45
-
-            if shouldCommit {
-                switch step {
-                case .flip:
-                    flip(direction: Double(dir.rawValue))
-                case let .page(nextKey, _, nextSide):
-                    withAnimation(reduceMotion ? nil : .spring(response: 0.26, dampingFraction: 0.86)) {
+        HorizontalSwipeGesture(
+            onBegan: {
+                gestureStartSide = settledSide
+            },
+            onChanged: { dx in
+                guard !reduceMotion else { return }
+                let dir = BookletPaging.direction(dx: dx)
+                let state = BookletPaging.State(keys: effectiveKeys, key: card.key, side: gestureStartSide, spread: false, wrap: wrapPaging)
+                let step = BookletPaging.step(state: state, direction: dir)
+                var tx = Transaction()
+                tx.disablesAnimations = true
+                withTransaction(tx) {
+                    switch step {
+                    case .flip:
                         dragOffsetX = 0
+                        dragAngle = max(-172, min(172, Double(dx / max(cardWidth, 1)) * 195))
+                    case .page, .none:
                         dragAngle = 0
+                        dragOffsetX = BookletPaging.dragOffset(dx: dx, step: step, width: cardWidth)
                     }
-                    onPageToSubstance?(nextKey, nextSide)
-                case .none:
+                }
+            },
+            onEnded: { dx, velocity in
+                let projected = dx + velocity * 0.24
+                let fastCommit = abs(dx) >= 32 || abs(projected) >= cardWidth * 0.28
+                let effectiveDx = abs(dx) >= 32 ? dx : projected
+                let dir = BookletPaging.direction(dx: effectiveDx)
+                let state = BookletPaging.State(keys: effectiveKeys, key: card.key, side: gestureStartSide, spread: false, wrap: wrapPaging)
+                let step = BookletPaging.step(state: state, direction: dir)
+
+                if fastCommit {
+                    switch step {
+                    case .flip:
+                        flip(direction: Double(dir.rawValue), velocityPtPerSec: velocity)
+                    case let .page(nextKey, _, nextSide):
+                        withAnimation(reduceMotion ? nil : .spring(duration: 0.24, bounce: 0.05)) {
+                            dragOffsetX = 0
+                            dragAngle = 0
+                        }
+                        onPageToSubstance?(nextKey, nextSide)
+                    case .none:
+                        springBack()
+                    }
+                } else {
                     springBack()
                 }
-            } else {
-                springBack()
             }
-        }
+        )
     }
 
     private var spreadSwipeGesture: HorizontalSwipeGesture {
-        HorizontalSwipeGesture { dx in
-            guard !reduceMotion, !effectiveKeys.isEmpty else { return }
-            let dir = BookletPaging.direction(dx: dx)
-            let state = BookletPaging.State(keys: effectiveKeys, key: card.key, side: .front, spread: true, wrap: wrapPaging)
-            let step = BookletPaging.step(state: state, direction: dir)
-            dragOffsetX = BookletPaging.dragOffset(dx: dx, step: step, width: availableWidth)
-        } onEnded: { dx, velocity in
-            guard !effectiveKeys.isEmpty else { return }
-            let projected = dx + velocity * 0.2
-            let effectiveDx = BookletPaging.commits(dx: dx) ? dx : projected
-            let dir = BookletPaging.direction(dx: effectiveDx)
-            let state = BookletPaging.State(keys: effectiveKeys, key: card.key, side: .front, spread: true, wrap: wrapPaging)
-            let step = BookletPaging.step(state: state, direction: dir)
-            if (BookletPaging.commits(dx: dx) || abs(projected) >= availableWidth * 0.35),
-               case let .page(nextKey, _, nextSide) = step {
-                dragOffsetX = 0
-                onPageToSubstance?(nextKey, nextSide)
-            } else {
-                springBack()
+        HorizontalSwipeGesture(
+            onChanged: { dx in
+                guard !reduceMotion, !effectiveKeys.isEmpty else { return }
+                let dir = BookletPaging.direction(dx: dx)
+                let state = BookletPaging.State(keys: effectiveKeys, key: card.key, side: .front, spread: true, wrap: wrapPaging)
+                let step = BookletPaging.step(state: state, direction: dir)
+                var tx = Transaction()
+                tx.disablesAnimations = true
+                withTransaction(tx) {
+                    dragOffsetX = BookletPaging.dragOffset(dx: dx, step: step, width: availableWidth)
+                }
+            },
+            onEnded: { dx, velocity in
+                guard !effectiveKeys.isEmpty else { return }
+                let projected = dx + velocity * 0.24
+                let effectiveDx = abs(dx) >= 34 ? dx : projected
+                let dir = BookletPaging.direction(dx: effectiveDx)
+                let state = BookletPaging.State(keys: effectiveKeys, key: card.key, side: .front, spread: true, wrap: wrapPaging)
+                let step = BookletPaging.step(state: state, direction: dir)
+                if (abs(dx) >= 34 || abs(projected) >= availableWidth * 0.28),
+                   case let .page(nextKey, _, nextSide) = step {
+                    dragOffsetX = 0
+                    onPageToSubstance?(nextKey, nextSide)
+                } else {
+                    springBack()
+                }
             }
-        }
+        )
     }
 
     private func springBack() {
-        withAnimation(reduceMotion ? nil : .spring(response: 0.35, dampingFraction: 0.8)) {
+        withAnimation(reduceMotion ? nil : .spring(duration: 0.28, bounce: 0.1)) {
             dragAngle = 0
             dragOffsetX = 0
         }
     }
 }
 
-private struct CardWidthKey: PreferenceKey {
-    static let defaultValue: CGFloat = 360
-    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = nextValue() }
-}
-
-/// Shows one face of the card depending on the (animated) flip angle, with
-/// subtle laminated cardstock thickness (~3pt) that emerges as the card turns
-/// edge-on near 90° and vanishes cleanly when flat at 0° / 180°.
+/// Lightweight 3D card turn modifier:
+/// - Uses a shape-backed shadow path instead of live-blurring all subviews every frame.
+/// - Avoids per-frame multi-slice perceptual color mixes.
 private struct FlipFace: ViewModifier, Animatable {
     var angle: Double
     let isBack: Bool
@@ -465,16 +510,21 @@ private struct FlipFace: ViewModifier, Animatable {
     let reduceMotion: Bool
 
     private static let thickness: CGFloat = 3.0
-    private static let sliceCount = 6
-    private static let perspective: CGFloat = 0.28
+    private static let perspective: CGFloat = 0.26
 
     nonisolated var animatableData: Double {
         get { angle }
         set { angle = newValue }
     }
 
-    private var faceAngle: Double { angle + (isBack ? 180 : 0) }
+    private var faceAngle: Double {
+        let raw = angle + (isBack ? 180 : 0)
+        let norm = ((raw.truncatingRemainder(dividingBy: 360) + 540).truncatingRemainder(dividingBy: 360)) - 180
+        return abs(norm) < 0.05 ? 0 : norm
+    }
+
     private var faceRad: Double { faceAngle * .pi / 180 }
+
     private var isVisible: Bool {
         let c = cos(faceRad)
         return isBack ? c > 0 : c >= 0
@@ -483,127 +533,61 @@ private struct FlipFace: ViewModifier, Animatable {
     func body(content: Content) -> some View {
         let sinAngle = reduceMotion ? 0 : sin(faceRad)
         let absSin = abs(sinAngle)
-        let halfT = Self.thickness / 2
-        let edgeOpacity = reduceMotion ? 0 : min(1, absSin * 6)
-        let showEdge = isVisible && edgeOpacity > 0.01
+        let showEdge = isVisible && absSin > 0.035
+        let shape = RoundedRectangle(cornerRadius: CardMetrics.cornerRadius, style: .continuous)
 
         content
+            .background {
+                shape
+                    .fill(Color.black)
+                    .shadow(color: .black.opacity(0.45), radius: 16, y: 10)
+            }
             .rotation3DEffect(
-                .degrees(reduceMotion ? 0 : faceAngle),
+                .degrees(reduceMotion || !isVisible ? 0 : faceAngle),
                 axis: (x: 0, y: 1, z: 0),
                 perspective: Self.perspective
             )
-            .offset(x: showEdge ? halfT * sinAngle : 0)
+            .offset(x: showEdge ? (Self.thickness * 0.5) * sinAngle : 0)
             .background {
                 if showEdge {
-                    cardstockEdge(sinAngle: sinAngle, absSin: absSin, edgeOpacity: edgeOpacity)
+                    shape
+                        .fill(Color(hex: 0x1E1E24))
+                        .overlay {
+                            shape.strokeBorder(accentHue.opacity(0.42), lineWidth: 1.2)
+                        }
+                        .rotation3DEffect(
+                            .degrees(faceAngle),
+                            axis: (x: 0, y: 1, z: 0),
+                            perspective: Self.perspective
+                        )
+                        .offset(x: -(Self.thickness * 0.5) * sinAngle)
+                        .allowsHitTesting(false)
+                        .accessibilityHidden(true)
                 }
             }
-            .shadow(color: .black.opacity(0.5), radius: 22, y: 16)
-            .shadow(color: .black.opacity(0.3), radius: 5, y: 3)
             .opacity(isVisible ? 1 : 0)
             .allowsHitTesting(isVisible)
             .accessibilityHidden(!isVisible)
     }
-
-    private func cardstockEdge(sinAngle: Double, absSin: Double, edgeOpacity: Double) -> some View {
-        let shape = RoundedRectangle(cornerRadius: CardMetrics.cornerRadius, style: .continuous)
-        let halfT = Self.thickness / 2
-        let step = Self.thickness / CGFloat(Self.sliceCount)
-
-        return ZStack {
-            // Paint back-to-front (from farthest rim slice to just behind the visible face).
-            ForEach((1...Self.sliceCount).reversed(), id: \.self) { index in
-                let depth = CGFloat(index) * step
-                let t = CGFloat(index) / CGFloat(Self.sliceCount)
-                let sliceColor = sliceFill(progress: t, edgeAngleAmount: absSin)
-                let rimStroke = sliceStroke(progress: t, edgeAngleAmount: absSin)
-
-                shape
-                    .fill(sliceColor)
-                    .overlay {
-                        shape.strokeBorder(rimStroke, lineWidth: 1.35)
-                    }
-                    .rotation3DEffect(
-                        .degrees(faceAngle),
-                        axis: (x: 0, y: 1, z: 0),
-                        perspective: Self.perspective
-                    )
-                    .offset(x: (halfT - depth) * sinAngle)
-            }
-        }
-        .opacity(edgeOpacity)
-        .allowsHitTesting(false)
-        .accessibilityHidden(true)
-    }
-
-    /// Subtle laminated black-core cardstock shading with soft category-hue rim tint.
-    private func sliceFill(progress t: CGFloat, edgeAngleAmount: Double) -> LinearGradient {
-        let sheen = 0.06 * edgeAngleAmount
-        let isCore = abs(t - 0.5) < 0.22
-        let baseTop = isCore
-            ? Color(hex: 0x3A3A42).mix(with: accentHue, by: 0.14, in: .perceptual)
-            : Color(hex: 0x26262C).mix(with: accentHue, by: t > 0.8 ? 0.34 : 0.22, in: .perceptual)
-        let baseMid = isCore
-            ? Color(hex: 0x222227)
-            : Color(hex: 0x19191E).mix(with: accentHue, by: 0.12, in: .perceptual)
-        let baseBottom = Color(hex: 0x141418).mix(with: accentHue, by: 0.08, in: .perceptual)
-
-        return LinearGradient(
-            colors: [
-                baseTop.mix(with: .white, by: sheen, in: .perceptual),
-                baseMid,
-                baseBottom,
-            ],
-            startPoint: .top,
-            endPoint: .bottom
-        )
-    }
-
-    private func sliceStroke(progress t: CGFloat, edgeAngleAmount: Double) -> LinearGradient {
-        let rimLight = 0.18 + 0.26 * edgeAngleAmount
-        let topTint: Color = (t > 0.8 || t < 0.25)
-            ? accentHue.mix(with: .white, by: 0.25, in: .perceptual).opacity(rimLight)
-            : Color.white.opacity(0.14 + 0.16 * edgeAngleAmount)
-        let midTint = accentHue.opacity(0.18 + 0.16 * edgeAngleAmount)
-        let bottomTint = Color.white.opacity(0.08)
-        return LinearGradient(
-            colors: [topTint, midTint, bottomTint],
-            startPoint: .top,
-            endPoint: .bottom
-        )
-    }
 }
 
-/// Both faces on top of each other. The card takes the height of the side
-/// that shows so the shorter side has no empty space at the bottom.
+/// Deterministic O(1) A6 (`105 : 148`) stage placing both faces in the exact same bounds.
 private struct StackedFaces: Layout {
-    var visible: Int
-
-    private func height(of subview: LayoutSubview, width: CGFloat) -> CGFloat {
-        max(subview.sizeThatFits(ProposedViewSize(width: width, height: nil)).height, width * 1.32)
-    }
-
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
         let width = proposal.width ?? 380
-        guard !subviews.isEmpty else { return CGSize(width: width, height: 0) }
-        let shown = subviews[min(visible, subviews.count - 1)]
-        return CGSize(width: width, height: height(of: shown, width: width))
+        return CGSize(width: width, height: width / CardMetrics.a6Aspect)
     }
 
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let exact = ProposedViewSize(width: bounds.width, height: bounds.height)
         for subview in subviews {
-            subview.place(
-                at: bounds.origin,
-                proposal: ProposedViewSize(width: bounds.width, height: height(of: subview, width: bounds.width))
-            )
+            subview.place(at: bounds.origin, proposal: exact)
         }
     }
 }
 
-/// Physical framed card (web `.psy-face` + `.psy-face__sheet`): all-around
-/// coloured outer frame holding the header, wrapping a concentric rounded dark
-/// inner sheet with soft radial light (and fine diagonal hatching on the back).
+/// Physical A6 framed card (`105 : 148`, web `.psy-face` + `.psy-face__sheet`)
+/// with concentric dark inner sheet and full-sheet holographic security-foil watermark.
 struct CardSurface<Header: View, Sheet: View>: View {
     let card: SubstanceCardData
     let side: CardSide
@@ -626,37 +610,47 @@ struct CardSurface<Header: View, Sheet: View>: View {
             header
                 .frame(maxWidth: .infinity, alignment: .leading)
 
-            sheet
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-                .background {
-                    ZStack {
-                        PsyCardsColors.cardFace(card.group, side: side, unreviewed: card.isUnreviewed)
-                        if side == .front {
-                            EllipticalGradient(
-                                colors: [hue.opacity(card.isUnreviewed ? 0.08 : 0.14), .clear],
-                                center: .topTrailing,
-                                startRadiusFraction: 0,
-                                endRadiusFraction: 0.72
-                            )
-                        } else {
-                            HatchPattern(color: PsyCardsColors.fg.opacity(0.022), spacing: 11, lineWidth: 1)
-                            EllipticalGradient(
-                                colors: [hue.opacity(card.isUnreviewed ? 0.05 : 0.09), .clear],
-                                center: .topLeading,
-                                startRadiusFraction: 0,
-                                endRadiusFraction: 0.65
-                            )
-                        }
+            ZStack(alignment: .top) {
+                ZStack {
+                    PsyCardsColors.cardFace(card.group, side: side, unreviewed: card.isUnreviewed)
+                    if side == .front {
+                        EllipticalGradient(
+                            colors: [hue.opacity(card.isUnreviewed ? 0.08 : 0.14), .clear],
+                            center: .topTrailing,
+                            startRadiusFraction: 0,
+                            endRadiusFraction: 0.72
+                        )
+                    } else {
+                        HatchPattern(color: PsyCardsColors.fg.opacity(0.022), spacing: 11, lineWidth: 1)
+                        EllipticalGradient(
+                            colors: [hue.opacity(card.isUnreviewed ? 0.05 : 0.09), .clear],
+                            center: .topLeading,
+                            startRadiusFraction: 0,
+                            endRadiusFraction: 0.65
+                        )
                     }
                 }
-                .clipShape(innerShape)
-                .overlay {
-                    innerShape.strokeBorder(Color.black.opacity(0.28), lineWidth: 1)
-                }
+
+                sheet
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+
+                HologramSheetOverlay(slug: card.slug, group: card.group, side: side)
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .clipShape(innerShape)
+            .overlay {
+                innerShape.strokeBorder(Color.black.opacity(0.28), lineWidth: 1)
+            }
         }
+        .dynamicTypeSize(.medium)
         .padding(.horizontal, CardMetrics.framePad)
         .padding(.bottom, CardMetrics.framePad)
-        .background(PsyCardsColors.frameGradient(card.group, side: side, unreviewed: card.isUnreviewed))
+        .aspectRatio(CardMetrics.a6Aspect, contentMode: .fit)
+        .background {
+            outerShape
+                .fill(PsyCardsColors.frameGradient(card.group, side: side, unreviewed: card.isUnreviewed))
+                .shadow(color: showsShadow ? .black.opacity(0.45) : .clear, radius: showsShadow ? 16 : 0, y: showsShadow ? 10 : 0)
+        }
         .clipShape(outerShape)
         .overlay {
             if card.isUnreviewed {
@@ -671,8 +665,6 @@ struct CardSurface<Header: View, Sheet: View>: View {
                 )
             }
         }
-        .shadow(color: showsShadow ? .black.opacity(0.5) : .clear, radius: showsShadow ? 22 : 0, y: showsShadow ? 16 : 0)
-        .shadow(color: showsShadow ? .black.opacity(0.3) : .clear, radius: showsShadow ? 5 : 0, y: showsShadow ? 3 : 0)
         .accessibilityElement(children: .contain)
     }
 }

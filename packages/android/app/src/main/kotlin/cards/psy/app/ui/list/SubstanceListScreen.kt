@@ -121,7 +121,7 @@ fun SubstanceListScreen(
                 ),
             ),
         contentPadding = contentPadding,
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+        verticalArrangement = Arrangement.spacedBy(7.dp),
     ) {
         item(key = "header") { header() }
 
@@ -130,21 +130,21 @@ fun SubstanceListScreen(
                 Modifier
                     .padding(horizontal = 16.dp)
                     .fillMaxWidth()
-                    .defaultMinSize(minHeight = 48.dp)
+                    .defaultMinSize(minHeight = 40.dp)
                     .clip(CircleShape)
                     .background(PsyColors.ink3, CircleShape)
                     .border(1.dp, PsyColors.fg.copy(alpha = 0.09f), CircleShape)
                     .clickable(role = Role.Button, onClick = onOpenSearch)
-                    .padding(horizontal = 16.dp, vertical = 12.dp)
+                    .padding(horizontal = 14.dp, vertical = 8.dp)
                     .testTag("search"),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                horizontalArrangement = Arrangement.spacedBy(9.dp),
             ) {
-                PhIcon("magnifying-glass-bold", size = 18.dp, tint = PsyColors.fgMute)
+                PhIcon("magnifying-glass-bold", size = 16.dp, tint = PsyColors.fgMute)
                 Text(
                     pack.t("search.placeholder"),
                     color = PsyColors.fgMute,
-                    fontSize = 15.sp,
+                    fontSize = 14.sp,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -176,9 +176,9 @@ fun SubstanceListScreen(
         }
 
         item(key = "hero") {
-            Column(Modifier.padding(horizontal = 16.dp, vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(pack.t("landing.title"), fontSize = 28.sp, lineHeight = 32.sp, fontWeight = FontWeight.Black, color = PsyColors.fg)
-                Text(pack.t("landing.lede"), fontSize = 14.5.sp, lineHeight = 20.sp, color = PsyColors.fgMute)
+            Column(Modifier.padding(horizontal = 16.dp, vertical = 2.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                Text(pack.t("landing.title"), fontSize = 22.sp, lineHeight = 25.sp, fontWeight = FontWeight.Black, color = PsyColors.fg)
+                Text(pack.t("landing.lede"), fontSize = 13.sp, lineHeight = 17.5.sp, color = PsyColors.fgMute)
             }
         }
 
@@ -210,21 +210,21 @@ private fun UnreviewedFilterChip(count: Int, selected: Boolean, onClick: () -> U
         color = if (selected) PsyColors.unreviewedAccent else PsyColors.unreviewedBg,
         contentColor = if (selected) PsyColors.ink else PsyColors.unreviewedFg,
         modifier = Modifier
-            .defaultMinSize(minHeight = 42.dp)
+            .defaultMinSize(minHeight = 32.dp)
             .then(if (!selected) Modifier.dashedBorder(PsyColors.unreviewedBorder, 999.dp, 1.dp, 4.dp, 3.dp) else Modifier)
             .testTag("tab-unreviewed")
             .semantics { this.selected = selected },
     ) {
         Row(
-            Modifier.padding(horizontal = 14.dp, vertical = 9.dp),
+            Modifier.padding(horizontal = 11.dp, vertical = 5.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            horizontalArrangement = Arrangement.spacedBy(5.dp),
         ) {
-            PhIcon("flask-fill", size = 14.dp, tint = if (selected) PsyColors.ink else PsyColors.unreviewedFg)
-            Text(pack.t("landing.tabUnreviewed"), fontSize = 14.sp, fontWeight = FontWeight.Bold)
+            PhIcon("flask-fill", size = 12.dp, tint = if (selected) PsyColors.ink else PsyColors.unreviewedFg)
+            Text(pack.t("landing.tabUnreviewed"), fontSize = 12.5.sp, fontWeight = FontWeight.Bold)
             Text(
                 "$count",
-                fontSize = 11.5.sp,
+                fontSize = 10.5.sp,
                 fontWeight = FontWeight.Black,
                 modifier = Modifier
                     .background(if (selected) PsyColors.ink.copy(alpha = 0.18f) else PsyColors.unreviewedAccent.copy(alpha = 0.22f), CircleShape)
@@ -242,22 +242,29 @@ private fun GroupChip(title: String, group: String?, selected: Boolean, onClick:
         shape = CircleShape,
         color = if (selected) hue else PsyColors.ink3,
         contentColor = if (selected) PsyColors.ink else PsyColors.fg,
-        border = if (selected) null else BorderStroke(1.dp, PsyColors.fg.copy(alpha = 0.08f)),
-        modifier = Modifier.defaultMinSize(minHeight = 42.dp).semantics { this.selected = selected },
+        border = if (selected) null else BorderStroke(1.dp, PsyColors.fg.copy(alpha = 0.09f)),
+        modifier = Modifier.defaultMinSize(minHeight = 32.dp).semantics { this.selected = selected },
     ) {
-        Column(Modifier.width(IntrinsicSize.Max).padding(horizontal = 14.dp, vertical = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(title, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+        Row(
+            Modifier.padding(horizontal = 12.dp, vertical = 5.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
             if (group != null) {
-                Spacer(Modifier.height(3.dp))
-                Box(Modifier.fillMaxWidth().height(3.dp).background(if (selected) PsyColors.ink.copy(alpha = 0.5f) else hue, CircleShape))
+                Box(
+                    Modifier
+                        .size(7.dp)
+                        .background(if (selected) PsyColors.ink.copy(alpha = 0.65f) else hue, CircleShape),
+                )
             }
+            Text(title, fontSize = 12.5.sp, fontWeight = FontWeight.Bold, maxLines = 1)
         }
     }
 }
 
 /**
  * List card (web `SubstanceListCard.astro`): narrow coloured outer frame
- * (`5.dp` top, `1.5.dp` sides/bottom), concentric dark inner sheet, 60×60
+ * (`3.5.dp` top, `1.5.dp` sides/bottom), concentric dark inner sheet, 46×46
  * deepened-hue molecule tile with crisp white artwork, up to 3 aliases + `+N`,
  * and timing/dose metadata.
  */
@@ -268,12 +275,12 @@ private fun SubstanceRow(substance: Substance, selected: Boolean, modifier: Modi
     val unreviewed = substance.isUnreviewed
     val rawHue = PsyColors.group(substance.group)
     val hue = if (unreviewed) desaturate(rawHue, 0.36f) else rawHue
-    val outerShape = RoundedCornerShape(18.dp)
-    val innerShape = RoundedCornerShape(15.dp)
+    val outerShape = RoundedCornerShape(15.dp)
+    val innerShape = RoundedCornerShape(13.dp)
     val borderMod = when {
         unreviewed -> Modifier.dashedBorder(
             if (selected) PsyColors.unreviewedAccent else PsyColors.unreviewedBorder,
-            18.dp, 1.2.dp, 6.dp, 4.dp,
+            15.dp, 1.2.dp, 6.dp, 4.dp,
         )
         selected -> Modifier.border(1.5.dp, hue.copy(alpha = 0.78f), outerShape)
         else -> Modifier
@@ -286,23 +293,23 @@ private fun SubstanceRow(substance: Substance, selected: Boolean, modifier: Modi
             .background(PsyColors.narrowFrameBrush(rawHue, unreviewed = unreviewed))
             .then(borderMod)
             .clickable(role = Role.Button, onClick = onClick)
-            .padding(top = 5.dp, start = 1.5.dp, end = 1.5.dp, bottom = 1.5.dp),
+            .padding(top = 3.5.dp, start = 1.5.dp, end = 1.5.dp, bottom = 1.5.dp),
     ) {
         Row(
             Modifier
                 .fillMaxWidth()
                 .clip(innerShape)
                 .background(PsyColors.face(substance.group, unreviewed = unreviewed))
-                .padding(11.dp),
+                .padding(horizontal = 10.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            // 60×60 deepened-hue gradient tile with crisp white molecule artwork
+            // 46×46 deepened-hue gradient tile with crisp white molecule artwork
             val molRes = substance.molecule?.assetName?.let { GeneratedMolecules.byAsset[it] }
             Box(
                 Modifier
-                    .size(60.dp)
-                    .clip(RoundedCornerShape(13.dp))
+                    .size(46.dp)
+                    .clip(RoundedCornerShape(10.dp))
                     .background(PsyColors.frameBrush(substance.group, front = true, unreviewed = unreviewed)),
                 contentAlignment = Alignment.Center,
             ) {
@@ -312,22 +319,23 @@ private fun SubstanceRow(substance: Substance, selected: Boolean, modifier: Modi
                         contentDescription = null,
                         contentScale = ContentScale.Fit,
                         colorFilter = ColorFilter.tint(androidx.compose.ui.graphics.Color.White),
-                        modifier = Modifier.size(46.dp).alpha(if (unreviewed) 0.85f else 0.96f),
+                        modifier = Modifier.size(36.dp).alpha(if (unreviewed) 0.85f else 0.96f),
                     )
                 } else {
-                    PhIcon("pill-fill", size = 24.dp, tint = androidx.compose.ui.graphics.Color.White)
+                    PhIcon("pill-fill", size = 20.dp, tint = androidx.compose.ui.graphics.Color.White)
                 }
             }
 
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                    verticalArrangement = Arrangement.spacedBy(3.dp),
                     itemVerticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
                         formatSubstanceTitle(substance.prettyName),
-                        fontSize = 19.sp,
+                        fontSize = 16.5.sp,
+                        lineHeight = 19.sp,
                         fontWeight = FontWeight.Black,
                         color = PsyColors.fg,
                     )
@@ -337,27 +345,27 @@ private fun SubstanceRow(substance: Substance, selected: Boolean, modifier: Modi
                 if (substance.listAliases.isNotEmpty()) {
                     val shownAliases = substance.listAliases.take(3)
                     val extra = (substance.aliases.size - shownAliases.size).coerceAtLeast(0)
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                         shownAliases.forEach { alias ->
                             Text(
                                 alias,
-                                fontSize = 11.5.sp,
+                                fontSize = 11.sp,
                                 fontWeight = FontWeight.Medium,
                                 color = PsyColors.inkSoft,
                                 maxLines = 1,
                                 modifier = Modifier
-                                    .clip(RoundedCornerShape(6.dp))
+                                    .clip(RoundedCornerShape(5.dp))
                                     .background(PsyColors.fg.copy(alpha = 0.08f))
-                                    .padding(horizontal = 6.dp, vertical = 2.dp),
+                                    .padding(horizontal = 5.5.dp, vertical = 1.5.dp),
                             )
                         }
                         if (extra > 0) {
                             Text(
                                 "+$extra",
-                                fontSize = 11.5.sp,
+                                fontSize = 11.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = PsyColors.fgMute,
-                                modifier = Modifier.padding(horizontal = 3.dp, vertical = 2.dp),
+                                modifier = Modifier.padding(horizontal = 2.dp, vertical = 1.5.dp),
                             )
                         }
                     }
@@ -365,7 +373,7 @@ private fun SubstanceRow(substance: Substance, selected: Boolean, modifier: Modi
 
                 val meta = substance.listMeta
                 if (!meta.isEmpty) {
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         meta.onset?.let { Meta("timer", it, pack.t("substanceCard.onset")) }
                         meta.duration?.let { Meta("hourglass-medium", it, pack.t("substanceCard.duration")) }
                         meta.commonDose?.let { Meta("pill", it, pack.t("doseChart.common")) }
@@ -380,10 +388,10 @@ private fun SubstanceRow(substance: Substance, selected: Boolean, modifier: Modi
 private fun Meta(icon: String, text: String, label: String) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(3.dp),
         modifier = Modifier.semantics(mergeDescendants = true) { contentDescription = "$label: $text" },
     ) {
-        PhIcon(icon, size = 13.dp, tint = PsyColors.fgMute)
-        Text(text, fontSize = 12.5.sp, fontWeight = FontWeight.Bold, color = PsyColors.fg)
+        PhIcon(icon, size = 11.5.dp, tint = PsyColors.fgMute)
+        Text(text, fontSize = 11.sp, fontWeight = FontWeight.Bold, color = PsyColors.fg)
     }
 }

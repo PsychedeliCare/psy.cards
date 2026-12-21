@@ -252,6 +252,7 @@ fun CombosScreen(
                                     onClick = { pull(row, id) },
                                     modifier = Modifier.testTag("combo-row-${row.slug}"),
                                 ) {
+                                    val oneWord = row.label.none { it == ' ' || it == '-' || it == '/' }
                                     BasicText(
                                         row.label,
                                         style = TextStyle(
@@ -260,8 +261,8 @@ fun CombosScreen(
                                             color = Color.White,
                                             lineHeight = 12.sp,
                                         ),
-                                        maxLines = 2,
-                                        autoSize = TextAutoSize.StepBased(minFontSize = 8.5.sp, maxFontSize = 11.sp, stepSize = 0.5.sp),
+                                        maxLines = if (oneWord) 1 else 2,
+                                        autoSize = TextAutoSize.StepBased(minFontSize = if (oneWord) 7.5.sp else 8.5.sp, maxFontSize = 11.sp, stepSize = 0.5.sp),
                                         modifier = Modifier.fillMaxWidth().padding(start = 7.dp, end = if (visibleColumns.size > 2) 22.dp else 7.dp),
                                     )
                                 }
@@ -425,32 +426,36 @@ private fun CombosControlBar(
     Row(
         Modifier
             .fillMaxWidth()
-            .padding(horizontal = 12.dp, vertical = 6.dp),
+            .padding(horizontal = 12.dp, vertical = 5.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        SingleChoiceSegmentedButtonRow(Modifier.weight(1f, fill = false)) {
-            val isCommon = prefs.comboViewMode == ComboViewMode.common
-            val isAll = prefs.comboViewMode == ComboViewMode.all
-            SegmentedButton(
-                selected = isCommon,
-                onClick = { prefs.setComboModeCommon() },
-                shape = SegmentedButtonDefaults.itemShape(0, 2),
-                icon = {},
-                colors = SegmentedButtonDefaults.colors(activeContainerColor = PsyColors.fg, activeContentColor = PsyColors.ink),
-                modifier = Modifier.testTag("combos-mode-common"),
-            ) {
-                Text(pack.t("categoryNav.mostCommon"), fontSize = 12.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            }
-            SegmentedButton(
-                selected = isAll,
-                onClick = { prefs.setComboModeAll() },
-                shape = SegmentedButtonDefaults.itemShape(1, 2),
-                icon = {},
-                colors = SegmentedButtonDefaults.colors(activeContainerColor = PsyColors.fg, activeContentColor = PsyColors.ink),
-                modifier = Modifier.testTag("combos-mode-all"),
-            ) {
-                Text(pack.t("categoryNav.all"), fontSize = 12.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+        val isCommon = prefs.comboViewMode == ComboViewMode.common
+        val isAll = prefs.comboViewMode == ComboViewMode.all
+        Row(
+            Modifier
+                .background(PsyColors.ink2, CircleShape)
+                .border(1.dp, PsyColors.tileEdge, CircleShape)
+                .padding(3.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(2.dp),
+        ) {
+            listOf(
+                Triple(isCommon, pack.t("categoryNav.mostCommon"), "combos-mode-common") to { prefs.setComboModeCommon() },
+                Triple(isAll, pack.t("categoryNav.all"), "combos-mode-all") to { prefs.setComboModeAll() },
+            ).forEach { (meta, action) ->
+                val (selected, label, tag) = meta
+                Surface(
+                    onClick = action,
+                    shape = CircleShape,
+                    color = if (selected) PsyColors.fg else Color.Transparent,
+                    contentColor = if (selected) PsyColors.ink else PsyColors.fgMute,
+                    modifier = Modifier.defaultMinSize(minHeight = 28.dp).testTag(tag),
+                ) {
+                    Box(Modifier.padding(horizontal = 12.dp, vertical = 4.dp), contentAlignment = Alignment.Center) {
+                        Text(label, fontSize = 12.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+                    }
+                }
             }
         }
 
@@ -462,11 +467,11 @@ private fun CombosControlBar(
             color = PsyColors.ink3,
             contentColor = PsyColors.fg,
             border = BorderStroke(1.dp, PsyColors.tileEdge),
-            modifier = Modifier.defaultMinSize(minHeight = 40.dp).testTag("combos-picker-btn"),
+            modifier = Modifier.defaultMinSize(minHeight = 34.dp).testTag("combos-picker-btn"),
         ) {
-            Row(Modifier.padding(horizontal = 10.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                PhIcon("plus-bold", size = 13.dp, tint = PsyColors.fg)
-                Text("$shownCount/$totalCount", fontSize = 12.sp, fontWeight = FontWeight.Black)
+            Row(Modifier.padding(horizontal = 10.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                PhIcon("plus-bold", size = 12.dp, tint = PsyColors.fg)
+                Text("$shownCount/$totalCount", fontSize = 11.5.sp, fontWeight = FontWeight.Black)
             }
         }
 
@@ -476,12 +481,12 @@ private fun CombosControlBar(
             color = if (activeFilterCount > 0) PsyColors.safe.copy(alpha = 0.2f) else PsyColors.ink3,
             contentColor = PsyColors.fg,
             border = BorderStroke(1.dp, if (activeFilterCount > 0) PsyColors.safe.copy(alpha = 0.5f) else PsyColors.tileEdge),
-            modifier = Modifier.defaultMinSize(minHeight = 40.dp).testTag("combos-filters-btn").semantics {
+            modifier = Modifier.defaultMinSize(minHeight = 34.dp).testTag("combos-filters-btn").semantics {
                 contentDescription = pack.t("categoryNav.settings")
             },
         ) {
-            Row(Modifier.padding(horizontal = 10.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                PhIcon("sliders-horizontal-bold", size = 14.dp, tint = PsyColors.fg)
+            Row(Modifier.padding(horizontal = 9.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                PhIcon("sliders-horizontal-bold", size = 13.5.dp, tint = PsyColors.fg)
                 if (activeFilterCount > 0) {
                     Text("$activeFilterCount", fontSize = 11.5.sp, fontWeight = FontWeight.Black)
                 }

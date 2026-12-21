@@ -72,6 +72,7 @@ struct SubstanceCardData: Codable, Hashable, Sendable, Identifiable, ReviewBeari
     var personal: PersonalDose?
     var avoid: [AvoidCombo]
     var caution: [AvoidCombo]?
+    var reagents: SubstanceReagents?
     var sources: [CardSource]
     var details: CardDetails
 
@@ -84,6 +85,23 @@ struct SubstanceCardData: Codable, Hashable, Sendable, Identifiable, ReviewBeari
         charts.append(contentsOf: otherRoutes)
         return charts
     }
+}
+
+struct SubstanceReagents: Codable, Hashable, Sendable {
+    var reactions: [ReagentReaction]
+    var strips: [String]
+    var caveatKey: String?
+}
+
+struct ReagentReaction: Codable, Hashable, Sendable, Identifiable {
+    var reagent: String
+    var label: String
+    var role: String?
+    var colorKey: String
+    var colors: [String]
+    var none: Bool
+
+    var id: String { reagent }
 }
 
 struct Neuroplasticity: Codable, Hashable, Sendable {

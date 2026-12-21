@@ -96,6 +96,8 @@ import cards.psy.app.data.ComboStatusGroup
 import cards.psy.app.data.LegalStatus
 import cards.psy.app.data.LocalInfoStore
 import cards.psy.app.data.LocalPriceItem
+import cards.psy.app.data.PersonalDose
+import cards.psy.app.data.ReagentReaction
 import cards.psy.app.data.Sex
 import cards.psy.app.data.SubstanceCard
 import cards.psy.app.data.WeightUnit
@@ -106,6 +108,7 @@ import cards.psy.app.ui.LocalPack
 import cards.psy.app.ui.components.CardTile
 import cards.psy.app.ui.components.ContributeFooter
 import cards.psy.app.ui.components.DashedDivider
+import cards.psy.app.ui.components.HatchPattern
 import cards.psy.app.ui.components.PhIcon
 import cards.psy.app.ui.components.SourceRow
 import cards.psy.app.ui.components.StatusIcon
@@ -116,6 +119,7 @@ import cards.psy.app.ui.components.linkLine
 import cards.psy.app.ui.theme.PsyColors
 import cards.psy.app.ui.theme.desaturate
 import cards.psy.app.ui.theme.formatSubstanceTitle
+import cards.psy.app.ui.theme.hexColor
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -172,15 +176,15 @@ fun DetailSheetFrame(
         Row(
             Modifier
                 .fillMaxWidth()
-                .padding(start = if (leadingAction != null) 8.dp else 20.dp, end = 12.dp, top = 12.dp, bottom = 12.dp),
+                .padding(start = if (leadingAction != null) 8.dp else 18.dp, end = 10.dp, top = 9.dp, bottom = 9.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             leadingAction?.invoke()
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
                 Text(
                     kicker.uppercase(),
-                    fontSize = 11.sp,
+                    fontSize = 10.5.sp,
                     fontWeight = FontWeight.Black,
                     letterSpacing = 1.1.sp,
                     color = if (hasFrameTint) Color.White.copy(alpha = 0.82f) else PsyColors.fgMute,
@@ -189,8 +193,8 @@ fun DetailSheetFrame(
                 )
                 Text(
                     title,
-                    fontSize = 20.sp,
-                    lineHeight = 24.sp,
+                    fontSize = 18.5.sp,
+                    lineHeight = 22.sp,
                     fontWeight = FontWeight.Black,
                     color = if (hasFrameTint) Color.White else PsyColors.fg,
                     modifier = Modifier.semantics { heading() },
@@ -198,7 +202,7 @@ fun DetailSheetFrame(
             }
             Box(
                 Modifier
-                    .size(48.dp)
+                    .size(40.dp)
                     .clip(CircleShape)
                     .clickable(role = Role.Button, onClick = onClose)
                     .testTag("sheet-close")
@@ -207,14 +211,14 @@ fun DetailSheetFrame(
             ) {
                 Box(
                     Modifier
-                        .size(32.dp)
+                        .size(30.dp)
                         .background(
                             if (hasFrameTint) Color.White.copy(alpha = 0.22f) else PsyColors.fg.copy(alpha = 0.08f),
                             CircleShape,
                         ),
                     contentAlignment = Alignment.Center,
                 ) {
-                    PhIcon("x-bold", size = 15.dp, tint = if (hasFrameTint) Color.White else PsyColors.fgMute)
+                    PhIcon("x-bold", size = 14.dp, tint = if (hasFrameTint) Color.White else PsyColors.fgMute)
                 }
             }
         }
@@ -223,7 +227,7 @@ fun DetailSheetFrame(
         Column(
             Modifier
                 .fillMaxWidth()
-                .padding(horizontal = if (hasFrameTint) 5.dp else 0.dp)
+                .padding(horizontal = if (hasFrameTint) 4.dp else 0.dp)
                 .clip(innerShape)
                 .background(sheetSurface),
         ) {
@@ -233,15 +237,15 @@ fun DetailSheetFrame(
                     .fillMaxWidth()
                     .weight(1f, fill = false)
                     .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 18.dp, vertical = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(14.dp),
+                    .padding(horizontal = 14.dp, vertical = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
                 content = content,
             )
 
             if (footerMeta != null) {
                 HorizontalDivider(color = PsyColors.fg.copy(alpha = 0.08f))
                 Row(
-                    Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 10.dp),
+                    Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Image(painterResource(R.drawable.logo), null, Modifier.size(15.dp).clip(RoundedCornerShape(3.dp)))
@@ -273,6 +277,7 @@ fun CardDetailSheetDispatcher(
         CardDetail.spacing -> SpacingDetailSheet(card, onClose)
         CardDetail.timeline -> TimelineDetailSheet(card, onClose)
         CardDetail.effects -> EffectsDetailSheet(card, onOpenEffect, onClose)
+        CardDetail.prepare -> PrepareDetailSheet(card, onClose)
         CardDetail.combinations -> CombinationsDetailSheet(card, onSelectCombo, onClose)
         CardDetail.dependence -> DependenceDetailSheet(card, onClose)
         CardDetail.help -> HelpDetailSheet(card, onClose)
@@ -1561,13 +1566,170 @@ private fun ExternalLinkChip(label: String, onClick: () -> Unit) {
         border = BorderStroke(1.dp, PsyColors.tileEdge),
     ) {
         Row(
-            Modifier.defaultMinSize(minHeight = 40.dp).padding(horizontal = 12.dp, vertical = 8.dp),
+            Modifier.defaultMinSize(minHeight = 32.dp).padding(horizontal = 11.dp, vertical = 5.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(5.dp),
         ) {
-            Text(label, fontSize = 13.sp, fontWeight = FontWeight.Bold)
-            PhIcon("arrow-up-right-bold", size = 13.dp, tint = PsyColors.safe)
+            Text(label, fontSize = 12.5.sp, fontWeight = FontWeight.Bold)
+            PhIcon("arrow-up-right-bold", size = 12.dp, tint = PsyColors.safe)
         }
+    }
+}
+
+// -------------------------------------------------- 13. Test & prepare (reagents)
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun PrepareDetailSheet(card: SubstanceCard, onClose: () -> Unit) {
+    val pack = LocalPack.current
+    val uri = LocalUriHandler.current
+    val hue = cardAccent(card)
+    val name = formatSubstanceTitle(card.displayName)
+    val reagents = card.reagents
+    val reactions = reagents?.reactions.orEmpty()
+    val strips = reagents?.strips.orEmpty()
+    val caveatText = reagents?.caveatKey?.let { key ->
+        pack.t("reagents.caveats.$key").takeIf { it != "reagents.caveats.$key" }
+    }
+    val footerMeta = if (reactions.isNotEmpty()) pack.t("reagents.sourceLabel") else pack.t("card.prepare")
+
+    DetailSheetFrame(
+        kicker = name,
+        title = pack.t("card.prepare"),
+        accent = hue,
+        accentGroup = card.group,
+        unreviewed = card.isUnreviewed,
+        footerMeta = footerMeta,
+        onClose = onClose,
+    ) {
+        card.content.prepare?.let { prepareText ->
+            CardTile {
+                Text(prepareText, fontSize = 14.sp, lineHeight = 20.sp, color = PsyColors.fg)
+                val personal = card.personal
+                if (card.content.dose != null && (personal is PersonalDose.Bac || personal is PersonalDose.Caffeine)) {
+                    DashedDivider()
+                    Text(card.content.dose, fontSize = 12.5.sp, lineHeight = 17.sp, color = PsyColors.fgMute)
+                }
+            }
+        }
+
+        if (reactions.isNotEmpty()) {
+            CardTile {
+                Subhead(pack.t("reagents.title"))
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    reactions.forEach { reaction ->
+                        ReagentReactionRow(reaction)
+                    }
+                }
+                Text(pack.t("reagents.howTo"), fontSize = 12.sp, lineHeight = 16.sp, color = PsyColors.fgMute)
+            }
+        }
+
+        if (strips.isNotEmpty()) {
+            CardTile {
+                Subhead(pack.t("reagents.stripTitle"))
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    strips.forEach { strip ->
+                        val stripColor = PsyColors.status("unsafe")
+                        Row(
+                            Modifier
+                                .background(stripColor.copy(alpha = 0.14f), CircleShape)
+                                .border(1.dp, stripColor.copy(alpha = 0.35f), CircleShape)
+                                .padding(horizontal = 10.dp, vertical = 5.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(5.dp),
+                        ) {
+                            PhIcon("warning-fill", size = 13.dp, tint = stripColor)
+                            Text(
+                                pack.t("reagents.strips.$strip"),
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = PsyColors.fg,
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
+        if (caveatText != null || reactions.isNotEmpty()) {
+            CardTile {
+                if (caveatText != null) {
+                    Text(caveatText, fontSize = 12.5.sp, lineHeight = 17.sp, fontWeight = FontWeight.Medium, color = PsyColors.fg)
+                }
+                if (reactions.isNotEmpty()) {
+                    Text(pack.t("reagents.caveat"), fontSize = 12.sp, lineHeight = 16.sp, color = PsyColors.fgMute)
+                }
+            }
+        }
+
+        card.details.knowdrugsUrl?.let { kdUrl ->
+            ExternalLinkChip(pack.t("card.knowdrugs")) { uri.openUri(kdUrl) }
+        }
+    }
+}
+
+@Composable
+private fun ReagentReactionRow(reaction: ReagentReaction) {
+    val pack = LocalPack.current
+    val shape = RoundedCornerShape(9.dp)
+    val swatchShape = CircleShape
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .background(PsyColors.fg.copy(alpha = 0.045f), shape)
+            .border(1.dp, PsyColors.fg.copy(alpha = 0.08f), shape)
+            .padding(horizontal = 10.dp, vertical = 7.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Box(
+            Modifier
+                .width(28.dp)
+                .height(16.dp)
+                .clip(swatchShape)
+                .then(
+                    if (reaction.none || reaction.colors.isEmpty()) {
+                        Modifier.dashedBorder(PsyColors.fg.copy(alpha = 0.42f), 999.dp, 1.dp, 3.dp, 2.5.dp)
+                    } else if (reaction.colors.size == 1) {
+                        Modifier
+                            .background(hexColor(reaction.colors[0]), swatchShape)
+                            .border(1.dp, PsyColors.fg.copy(alpha = 0.24f), swatchShape)
+                    } else {
+                        val c0 = hexColor(reaction.colors[0])
+                        val c1 = hexColor(reaction.colors[1])
+                        Modifier
+                            .background(
+                                Brush.linearGradient(
+                                    0.0f to c0,
+                                    0.38f to c0,
+                                    0.62f to c1,
+                                    1.0f to c1,
+                                ),
+                                swatchShape,
+                            )
+                            .border(1.dp, PsyColors.fg.copy(alpha = 0.24f), swatchShape)
+                    },
+                ),
+        ) {
+            if (reaction.none || reaction.colors.isEmpty()) {
+                HatchPattern(PsyColors.fg.copy(alpha = 0.09f), Modifier.matchParentSize(), spacing = 4.dp)
+            }
+        }
+        Text(
+            reaction.label,
+            fontSize = 13.sp,
+            fontWeight = FontWeight.Bold,
+            color = PsyColors.fg,
+        )
+        Spacer(Modifier.weight(1f))
+        Text(
+            pack.t("reagents.colors.${reaction.colorKey}"),
+            fontSize = 12.5.sp,
+            fontStyle = if (reaction.none) FontStyle.Italic else FontStyle.Normal,
+            color = PsyColors.inkSoft,
+            textAlign = TextAlign.End,
+        )
     }
 }
 
