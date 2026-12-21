@@ -334,7 +334,7 @@ const cloudWords = buildHeaderWordCloud();
     )}
 
     <div class="psy-bento">
-    <section class:list={["psy-tile psy-tile--dose", hologramSlug ? "psy-span-6" : "psy-span-12"]} aria-labelledby={`${uid}-dose`}>
+    <section class:list={["psy-tile psy-tile--dose", hologramSlug ? "psy-span-7" : "psy-span-12"]} aria-labelledby={`${uid}-dose`}>
       <div class="psy-tile__head">
         <h3 id={`${uid}-dose`}>
           <Icon name="ph:scales-fill" aria-hidden="true" />
@@ -396,7 +396,7 @@ const cloudWords = buildHeaderWordCloud();
         </div>
       </div>
       {primary ? (
-        <DoseScale chart={primary} locale={locale} markerMgPerKg={mdmaMarker} widthEm={hologramSlug ? 9.5 : 19.6} />
+        <DoseScale chart={primary} locale={locale} markerMgPerKg={mdmaMarker} widthEm={hologramSlug ? 11.1 : 19.6} />
       ) : data.primary ? (
         <dl class="psy-dose-list">
           {(data.primary as { rows: { level: string; amount: string }[] }).rows.map((row) => (
@@ -409,7 +409,7 @@ const cloudWords = buildHeaderWordCloud();
     </section>
 
     {(hologramSlug || groupLabel) && (
-      <div class="psy-holo-slot psy-span-6">
+      <div class="psy-holo-slot psy-span-5">
         {groupLabel && <span class="psy-head__group category-surface cell-text">{groupLabel}</span>}
         {hologramSlug && (
           <span class="psy-holo-box" style={`--mask: url(/assets/holograms/${hologramSlug}.png)`} aria-hidden="true"></span>

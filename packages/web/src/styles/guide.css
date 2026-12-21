@@ -330,8 +330,8 @@ html:has(.gd-body-root) { transition: --gd-hue 1.1s ease; }
 .gd-survey__name::before { content: ""; display: inline-block; width: 0.5em; aspect-ratio: 1; margin-right: 0.5em; border-radius: 2px; background: var(--hue); }
 .gd-survey__track { position: relative; height: 100%; margin: 0 calc(var(--e) * 0.8); }
 .gd-survey__span { position: absolute; top: calc(50% - 1.5px); left: var(--lo); right: calc(100% - var(--hi)); height: 3px; border-radius: 2px; background: color-mix(in oklab, var(--color-fg) 32%, transparent); transform-origin: 0 50%; }
-.gd-survey__dot { position: absolute; top: 50%; left: var(--b); width: calc(var(--e) * 1.2); aspect-ratio: 1; border: 1.5px solid var(--color-ink-2); border-radius: 50%; background: var(--gd-series-b); translate: -50% -50%; }
-.gd-survey__dot--intimacy { left: var(--a); background: var(--gd-series-a); width: calc(var(--e) * 0.82); }
+.gd-survey__dot { --dot: calc(var(--e) * 1.2); position: absolute; top: 50%; left: var(--b); width: var(--dot); height: var(--dot); border: 1.5px solid var(--color-ink-2); border-radius: 50%; background: var(--gd-series-b); translate: -50% -50%; }
+.gd-survey__dot--intimacy { --dot: calc(var(--e) * 0.82); left: var(--a); background: var(--gd-series-a); }
 .gd-survey__value { white-space: nowrap; font-size: calc(var(--e) * 0.9); font-variant-numeric: tabular-nums; font-weight: 650; text-align: right; border-bottom: 0; }
 .gd-survey__value::after { content: ""; display: inline-block; width: 0.42em; aspect-ratio: 1; margin-left: 0.3em; vertical-align: 0.12em; border-radius: 50%; background: var(--gd-series-a); }
 .gd-survey__value--desire::after { background: var(--gd-series-b); }

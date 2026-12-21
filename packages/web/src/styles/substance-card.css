@@ -836,51 +836,51 @@ html[data-color-scheme="light"] .psy-head .molecule-figure {
   gap: 0.3em 0.4em;
 }
 
-.psy-tile--dose.psy-span-6 {
+.psy-tile--dose.psy-span-7 {
   min-height: 6.8em;
   padding-inline: 0.54em;
 }
 
-.psy-tile--dose.psy-span-6 .psy-tile__head {
+.psy-tile--dose.psy-span-7 .psy-tile__head {
   gap: 0.24em 0.32em;
 }
 
-.psy-tile--dose.psy-span-6 .psy-tile__head h3 {
+.psy-tile--dose.psy-span-7 .psy-tile__head h3 {
   flex-wrap: wrap;
   gap: 0.26em;
 }
 
-.psy-tile--dose.psy-span-6 .psy-route {
+.psy-tile--dose.psy-span-7 .psy-route {
   font-size: 0.63em;
   gap: 0.22em;
 }
 
-.psy-tile--dose.psy-span-6 .psy-dose-actions {
+.psy-tile--dose.psy-span-7 .psy-dose-actions {
   gap: 0.18em;
 }
 
-.psy-tile--dose.psy-span-6 :is(.psy-chip-btn, .psy-info-btn) {
+.psy-tile--dose.psy-span-7 :is(.psy-chip-btn, .psy-info-btn) {
   min-height: 1.95em;
   font-size: 0.6em;
 }
 
-.psy-tile--dose.psy-span-6 .psy-chip-btn {
+.psy-tile--dose.psy-span-7 .psy-chip-btn {
   padding: 0 0.48em;
 }
 
-.psy-tile--dose.psy-span-6 .psy-info-btn {
+.psy-tile--dose.psy-span-7 .psy-info-btn {
   width: 1.95em;
 }
 
-.psy-tile--dose.psy-span-6 .psy-dose {
+.psy-tile--dose.psy-span-7 .psy-dose {
   padding: 0 0.16em;
 }
 
-.psy-tile--dose.psy-span-6 .psy-dose__track::before {
+.psy-tile--dose.psy-span-7 .psy-dose__track::before {
   inset: 50% -0.16em auto;
 }
 
-.psy-tile--dose.psy-span-6 > .psy-tile__text--lead {
+.psy-tile--dose.psy-span-7 > .psy-tile__text--lead {
   font-size: 0.76em;
   line-height: 1.34;
 }
@@ -2799,15 +2799,15 @@ html[data-color-scheme="light"] .psy-head .molecule-figure {
     font-size: 0.74em;
   }
 
-  .psy-face--front .psy-tile--dose.psy-span-6 {
+  .psy-face--front .psy-tile--dose.psy-span-7 {
     padding-inline: 0.62em;
   }
 
-  .psy-face--front .psy-tile--dose.psy-span-6 :is(.psy-dose__label, .psy-dose__tick) {
+  .psy-face--front .psy-tile--dose.psy-span-7 :is(.psy-dose__label, .psy-dose__tick) {
     font-size: 0.66em;
   }
 
-  .psy-face--front .psy-tile--dose.psy-span-6 > .psy-tile__text--lead {
+  .psy-face--front .psy-tile--dose.psy-span-7 > .psy-tile__text--lead {
     font-size: 0.8em;
     line-height: 1.36;
   }
@@ -4333,7 +4333,7 @@ html[data-card-paging] {
     position: absolute;
     top: -0.54em;
     right: -0.22em;
-    width: 88%;
+    width: 106%;
     max-width: 10.6em;
     aspect-ratio: 1 / 1;
     background: color-mix(in oklab, #000 30%, transparent);
@@ -4343,7 +4343,7 @@ html[data-card-paging] {
 
   .psy-card[data-unreviewed="true"] .psy-holo-box {
     top: -0.34em;
-    width: 84%;
+    width: 100%;
     max-width: 10em;
   }
 }
@@ -4375,7 +4375,7 @@ html[data-card-paging] {
     position: absolute;
     top: -0.58em;
     right: -0.24em;
-    width: 88%;
+    width: 106%;
     max-width: 10.6em;
     aspect-ratio: 1 / 1;
     pointer-events: none;
@@ -4417,7 +4417,7 @@ html[data-card-paging] {
 
   .psy-card[data-unreviewed="true"] .psy-holo-box {
     top: -0.36em;
-    width: 84%;
+    width: 100%;
     max-width: 10em;
   }
 
