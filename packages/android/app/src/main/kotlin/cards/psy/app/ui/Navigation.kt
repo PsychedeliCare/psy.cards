@@ -60,7 +60,12 @@ sealed interface AppRoute : NavKey
 @Serializable data object SettingsRoute : AppRoute
 
 @Serializable
-data class SubstanceRoute(val key: String, val initialBack: Boolean = false) : AppRoute
+data class SubstanceRoute(
+    val key: String,
+    val initialBack: Boolean = false,
+    val orderedKeys: List<String> = emptyList(),
+    val wrapPaging: Boolean = false,
+) : AppRoute
 
 @Serializable
 data class CardDetailRoute(val key: String, val detail: CardDetail) : AppRoute
@@ -166,13 +171,18 @@ class PsyNavigator(val state: PsyNavigationState) {
     }
 
     /** Replaces any open overlay sheets and opens a substance cleanly. */
-    fun openSubstance(key: String, initialBack: Boolean = false) {
+    fun openSubstance(
+        key: String,
+        initialBack: Boolean = false,
+        orderedKeys: List<String> = emptyList(),
+        wrapPaging: Boolean = false,
+    ) {
         val stack = state.currentStack
         while (stack.size > 1 && stack.last().isOverlayRoute()) {
             stack.removeAt(stack.lastIndex)
         }
         if ((stack.lastOrNull() as? SubstanceRoute)?.key == key) return
-        stack.add(SubstanceRoute(key, initialBack))
+        stack.add(SubstanceRoute(key, initialBack, orderedKeys, wrapPaging))
     }
 
     /** Dismisses all stacked card detail modals (`SubjectiveEffectRoute` + `CardDetailRoute`). */

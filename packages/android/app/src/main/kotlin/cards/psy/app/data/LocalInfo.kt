@@ -35,6 +35,8 @@ data class CountryInfo(
     val drugChecking: String? = null,
     val substances: Map<String, LegalEntry> = emptyMap(),
     val organisations: List<Organisation> = emptyList(),
+    val market: LocalMarket? = null,
+    val advocacy: List<AdvocacyOrganisation> = emptyList(),
 ) {
     @Serializable
     data class Emergency(
@@ -82,6 +84,66 @@ data class Organisation(
     val phone: String? = null,
     val substances: List<String> = listOf("all"),
     val featured: Boolean = false,
+    val description: Map<String, String> = emptyMap(),
+    val knowdrugs: Map<String, String>? = null,
+) {
+    fun description(locale: String) = description[locale] ?: description["en"]
+    fun knowdrugsUrl(locale: String): String? = knowdrugs?.get(locale) ?: knowdrugs?.get("en")
+}
+
+@Serializable
+data class LocalMarket(
+    val currency: String,
+    val items: List<LocalPriceItem> = emptyList(),
+)
+
+@Serializable
+data class LocalPriceItem(
+    val substance: String,
+    val product: String,
+    val productKey: String,
+    val unit: String,
+    val price: MarketStats? = null,
+    val purity: PurityStats? = null,
+    val year: Int,
+    val sourceTitle: String,
+    val sourceUrl: String = "",
+)
+
+@Serializable
+data class MarketStats(
+    val min: Double? = null,
+    val max: Double? = null,
+    val mean: Double? = null,
+    val median: Double? = null,
+    val mode: Double? = null,
+    val typical: Double? = null,
+    val iqrLow: Double? = null,
+    val iqrHigh: Double? = null,
+)
+
+@Serializable
+data class PurityStats(
+    val min: Double? = null,
+    val max: Double? = null,
+    val mean: Double? = null,
+    val median: Double? = null,
+    val mode: Double? = null,
+    val typical: Double? = null,
+    val iqrLow: Double? = null,
+    val iqrHigh: Double? = null,
+    val unit: String,
+    val n: Int? = null,
+    val expressedAs: String? = null,
+)
+
+@Serializable
+data class AdvocacyOrganisation(
+    val id: String,
+    val name: String,
+    val country: String,
+    val url: String,
+    val focus: List<String> = emptyList(),
     val description: Map<String, String> = emptyMap(),
 ) {
     fun description(locale: String) = description[locale] ?: description["en"]
@@ -135,12 +197,10 @@ class LocalInfoStore(
     }
 
     /**
-     * Substance-specific services first, then general ones (not poison
-     * centres, which the emergency tile already shows). Within each bucket,
-     * featured services and national/online scopes rank first (web
-     * `selectOrganisations`).
+     * All matching services (excluding poison centres), ranked with
+     * substance-specific entries first (web `orderedOrganisations`).
      */
-    fun organisations(key: String): List<Organisation> {
+    fun allOrganisations(key: String): List<Organisation> {
         val shown = current?.organisations?.filter { "poison-centre" !in it.services } ?: return emptyList()
         fun score(org: Organisation): Int {
             val featuredBoost = if (org.featured) 4 else 0
@@ -153,8 +213,13 @@ class LocalInfoStore(
         }
         val specific = shown.filter { key in it.substances }.sortedByDescending(::score)
         val general = shown.filter { "all" in it.substances && key !in it.substances }.sortedByDescending(::score)
-        return (specific + general).distinctBy { it.id }.take(MAX_ORGANISATIONS)
+        return (specific + general).distinctBy { it.id }
     }
+
+    /**
+     * Top 3 services for the compact card-back strip (web `MAX_ORGS = 3`).
+     */
+    fun organisations(key: String): List<Organisation> = allOrganisations(key).take(MAX_ORGANISATIONS)
 
     companion object {
         private const val STORAGE_KEY = "psy.cards:country"

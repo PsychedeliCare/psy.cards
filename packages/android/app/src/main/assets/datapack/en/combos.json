@@ -222,6 +222,17 @@
       "lastUpdated": null
     },
     {
+      "key": "salvia",
+      "slug": "salvia",
+      "label": "Salvia",
+      "group": "dissociative",
+      "common": false,
+      "origin": "extension",
+      "verificationStatus": "unreviewed",
+      "peerReviewed": false,
+      "lastUpdated": "2026-12-21"
+    },
+    {
       "key": "alcohol",
       "slug": "alcohol",
       "label": "Alcohol",
@@ -505,6 +516,15 @@
         "peerReviewed": true,
         "lastUpdated": null
       },
+      "salvia": {
+        "statusKey": "caution",
+        "label": "Caution",
+        "icon": "warning",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
+      },
       "alcohol": {
         "statusKey": "unsafe",
         "label": "Unsafe",
@@ -767,6 +787,15 @@
         "verificationStatus": "peer-reviewed",
         "peerReviewed": true,
         "lastUpdated": null
+      },
+      "salvia": {
+        "statusKey": "safe",
+        "label": "Low Risk & No Synergy",
+        "icon": "arrow-fat-line-right",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
       },
       "alcohol": {
         "statusKey": "caution",
@@ -1031,6 +1060,15 @@
         "peerReviewed": true,
         "lastUpdated": null
       },
+      "salvia": {
+        "statusKey": "caution",
+        "label": "Caution",
+        "icon": "warning",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
+      },
       "alcohol": {
         "statusKey": "caution",
         "label": "Caution",
@@ -1293,6 +1331,15 @@
         "verificationStatus": "peer-reviewed",
         "peerReviewed": true,
         "lastUpdated": null
+      },
+      "salvia": {
+        "statusKey": "unsafe",
+        "label": "Unsafe",
+        "icon": "heartbeat",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
       },
       "alcohol": {
         "statusKey": "unsafe",
@@ -1557,6 +1604,15 @@
         "peerReviewed": true,
         "lastUpdated": null
       },
+      "salvia": {
+        "statusKey": "safe",
+        "label": "Low Risk & No Synergy",
+        "icon": "arrow-fat-line-right",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
+      },
       "alcohol": {
         "statusKey": "safe",
         "label": "Low Risk & No Synergy",
@@ -1819,6 +1875,15 @@
         "verificationStatus": "unreviewed",
         "peerReviewed": false,
         "lastUpdated": "2026-12-17"
+      },
+      "salvia": {
+        "statusKey": "unsafe",
+        "label": "Unsafe",
+        "icon": "heartbeat",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
       },
       "alcohol": {
         "statusKey": "caution",
@@ -2083,6 +2148,15 @@
         "peerReviewed": true,
         "lastUpdated": null
       },
+      "salvia": {
+        "statusKey": "caution",
+        "label": "Caution",
+        "icon": "warning",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
+      },
       "alcohol": {
         "statusKey": "caution",
         "label": "Caution",
@@ -2345,6 +2419,15 @@
         "verificationStatus": "peer-reviewed",
         "peerReviewed": true,
         "lastUpdated": null
+      },
+      "salvia": {
+        "statusKey": "caution",
+        "label": "Caution",
+        "icon": "warning",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
       },
       "alcohol": {
         "statusKey": "decrease",
@@ -2609,6 +2692,15 @@
         "peerReviewed": true,
         "lastUpdated": null
       },
+      "salvia": {
+        "statusKey": "caution",
+        "label": "Caution",
+        "icon": "warning",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
+      },
       "alcohol": {
         "statusKey": "decrease",
         "label": "Low Risk & Decrease",
@@ -2871,6 +2963,15 @@
         "verificationStatus": "peer-reviewed",
         "peerReviewed": true,
         "lastUpdated": null
+      },
+      "salvia": {
+        "statusKey": "caution",
+        "label": "Caution",
+        "icon": "warning",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
       },
       "alcohol": {
         "statusKey": "decrease",
@@ -3135,6 +3236,15 @@
         "peerReviewed": true,
         "lastUpdated": null
       },
+      "salvia": {
+        "statusKey": "caution",
+        "label": "Caution",
+        "icon": "warning",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
+      },
       "alcohol": {
         "statusKey": "decrease",
         "label": "Low Risk & Decrease",
@@ -3397,6 +3507,15 @@
         "verificationStatus": "peer-reviewed",
         "peerReviewed": true,
         "lastUpdated": null
+      },
+      "salvia": {
+        "statusKey": "unsafe",
+        "label": "Unsafe",
+        "icon": "heartbeat",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
       },
       "alcohol": {
         "statusKey": "decrease",
@@ -3661,6 +3780,15 @@
         "peerReviewed": true,
         "lastUpdated": null
       },
+      "salvia": {
+        "statusKey": "unsafe",
+        "label": "Unsafe",
+        "icon": "heartbeat",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
+      },
       "alcohol": {
         "statusKey": "decrease",
         "label": "Low Risk & Decrease",
@@ -3923,6 +4051,15 @@
         "verificationStatus": "peer-reviewed",
         "peerReviewed": true,
         "lastUpdated": null
+      },
+      "salvia": {
+        "statusKey": "caution",
+        "label": "Caution",
+        "icon": "warning",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
       },
       "alcohol": {
         "statusKey": "decrease",
@@ -4187,6 +4324,15 @@
         "peerReviewed": true,
         "lastUpdated": null
       },
+      "salvia": {
+        "statusKey": "unsafe",
+        "label": "Unsafe",
+        "icon": "heartbeat",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
+      },
       "alcohol": {
         "statusKey": "decrease",
         "label": "Low Risk & Decrease",
@@ -4449,6 +4595,15 @@
         "verificationStatus": "peer-reviewed",
         "peerReviewed": true,
         "lastUpdated": null
+      },
+      "salvia": {
+        "statusKey": "unsafe",
+        "label": "Unsafe",
+        "icon": "heartbeat",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
       },
       "alcohol": {
         "statusKey": "decrease",
@@ -4713,6 +4868,15 @@
         "peerReviewed": true,
         "lastUpdated": null
       },
+      "salvia": {
+        "statusKey": "caution",
+        "label": "Caution",
+        "icon": "warning",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
+      },
       "alcohol": {
         "statusKey": "dangerous",
         "label": "Dangerous",
@@ -4975,6 +5139,15 @@
         "verificationStatus": "peer-reviewed",
         "peerReviewed": true,
         "lastUpdated": null
+      },
+      "salvia": {
+        "statusKey": "unsafe",
+        "label": "Unsafe",
+        "icon": "heartbeat",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
       },
       "alcohol": {
         "statusKey": "dangerous",
@@ -5239,6 +5412,15 @@
         "peerReviewed": true,
         "lastUpdated": null
       },
+      "salvia": {
+        "statusKey": "unsafe",
+        "label": "Unsafe",
+        "icon": "heartbeat",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
+      },
       "alcohol": {
         "statusKey": "dangerous",
         "label": "Dangerous",
@@ -5502,6 +5684,15 @@
         "peerReviewed": true,
         "lastUpdated": null
       },
+      "salvia": {
+        "statusKey": "caution",
+        "label": "Caution",
+        "icon": "warning",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
+      },
       "alcohol": {
         "statusKey": "caution",
         "label": "Caution",
@@ -5591,6 +5782,278 @@
         "verificationStatus": "unreviewed",
         "peerReviewed": false,
         "lastUpdated": "2026-12-17"
+      }
+    },
+    "salvia": {
+      "maois": {
+        "statusKey": "caution",
+        "label": "Caution",
+        "icon": "warning",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
+      },
+      "ssris": {
+        "statusKey": "safe",
+        "label": "Low Risk & No Synergy",
+        "icon": "arrow-fat-line-right",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
+      },
+      "amphetamines": {
+        "statusKey": "caution",
+        "label": "Caution",
+        "icon": "warning",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
+      },
+      "cocaine": {
+        "statusKey": "unsafe",
+        "label": "Unsafe",
+        "icon": "heartbeat",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
+      },
+      "caffeine": {
+        "statusKey": "safe",
+        "label": "Low Risk & No Synergy",
+        "icon": "arrow-fat-line-right",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
+      },
+      "x-mmc": {
+        "statusKey": "unsafe",
+        "label": "Unsafe",
+        "icon": "heartbeat",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
+      },
+      "mdma": {
+        "statusKey": "caution",
+        "label": "Caution",
+        "icon": "warning",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
+      },
+      "lsd": {
+        "statusKey": "caution",
+        "label": "Caution",
+        "icon": "warning",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
+      },
+      "mushrooms": {
+        "statusKey": "caution",
+        "label": "Caution",
+        "icon": "warning",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
+      },
+      "dmt": {
+        "statusKey": "caution",
+        "label": "Caution",
+        "icon": "warning",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
+      },
+      "mescaline": {
+        "statusKey": "caution",
+        "label": "Caution",
+        "icon": "warning",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
+      },
+      "dox": {
+        "statusKey": "unsafe",
+        "label": "Unsafe",
+        "icon": "heartbeat",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
+      },
+      "nbomes": {
+        "statusKey": "unsafe",
+        "label": "Unsafe",
+        "icon": "heartbeat",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
+      },
+      "2c-x": {
+        "statusKey": "caution",
+        "label": "Caution",
+        "icon": "warning",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
+      },
+      "2c-t-x": {
+        "statusKey": "unsafe",
+        "label": "Unsafe",
+        "icon": "heartbeat",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
+      },
+      "5-meo-xxt": {
+        "statusKey": "unsafe",
+        "label": "Unsafe",
+        "icon": "heartbeat",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
+      },
+      "ketamine": {
+        "statusKey": "caution",
+        "label": "Caution",
+        "icon": "warning",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
+      },
+      "mxe": {
+        "statusKey": "unsafe",
+        "label": "Unsafe",
+        "icon": "heartbeat",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
+      },
+      "dxm": {
+        "statusKey": "unsafe",
+        "label": "Unsafe",
+        "icon": "heartbeat",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
+      },
+      "nitrous": {
+        "statusKey": "caution",
+        "label": "Caution",
+        "icon": "warning",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
+      },
+      "alcohol": {
+        "statusKey": "unsafe",
+        "label": "Unsafe",
+        "icon": "heartbeat",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
+      },
+      "ghb/gbl": {
+        "statusKey": "unsafe",
+        "label": "Unsafe",
+        "icon": "heartbeat",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
+      },
+      "benzodiazepines": {
+        "statusKey": "decrease",
+        "label": "Low Risk & Decrease",
+        "icon": "arrow-fat-line-down",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
+      },
+      "amanita": {
+        "statusKey": "unsafe",
+        "label": "Unsafe",
+        "icon": "heartbeat",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
+      },
+      "poppers": {
+        "statusKey": "caution",
+        "label": "Caution",
+        "icon": "warning",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
+      },
+      "opioids": {
+        "statusKey": "unsafe",
+        "label": "Unsafe",
+        "icon": "heartbeat",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
+      },
+      "tramadol": {
+        "statusKey": "unsafe",
+        "label": "Unsafe",
+        "icon": "heartbeat",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
+      },
+      "kratom": {
+        "statusKey": "caution",
+        "label": "Caution",
+        "icon": "warning",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
+      },
+      "cannabis": {
+        "statusKey": "caution",
+        "label": "Caution",
+        "icon": "warning",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
+      },
+      "synthetic-cannabinoids": {
+        "statusKey": "dangerous",
+        "label": "Dangerous",
+        "icon": "warning-octagon",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
       }
     },
     "alcohol": {
@@ -5773,6 +6236,15 @@
         "verificationStatus": "peer-reviewed",
         "peerReviewed": true,
         "lastUpdated": null
+      },
+      "salvia": {
+        "statusKey": "unsafe",
+        "label": "Unsafe",
+        "icon": "heartbeat",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
       },
       "ghb/gbl": {
         "statusKey": "dangerous",
@@ -6037,6 +6509,15 @@
         "peerReviewed": true,
         "lastUpdated": null
       },
+      "salvia": {
+        "statusKey": "unsafe",
+        "label": "Unsafe",
+        "icon": "heartbeat",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
+      },
       "alcohol": {
         "statusKey": "dangerous",
         "label": "Dangerous",
@@ -6299,6 +6780,15 @@
         "verificationStatus": "peer-reviewed",
         "peerReviewed": true,
         "lastUpdated": null
+      },
+      "salvia": {
+        "statusKey": "decrease",
+        "label": "Low Risk & Decrease",
+        "icon": "arrow-fat-line-down",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
       },
       "alcohol": {
         "statusKey": "dangerous",
@@ -6563,6 +7053,15 @@
         "peerReviewed": false,
         "lastUpdated": "2026-12-17"
       },
+      "salvia": {
+        "statusKey": "unsafe",
+        "label": "Unsafe",
+        "icon": "heartbeat",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
+      },
       "alcohol": {
         "statusKey": "dangerous",
         "label": "Dangerous",
@@ -6825,6 +7324,15 @@
         "verificationStatus": "unreviewed",
         "peerReviewed": false,
         "lastUpdated": "2026-12-17"
+      },
+      "salvia": {
+        "statusKey": "caution",
+        "label": "Caution",
+        "icon": "warning",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
       },
       "alcohol": {
         "statusKey": "unsafe",
@@ -7089,6 +7597,15 @@
         "peerReviewed": true,
         "lastUpdated": null
       },
+      "salvia": {
+        "statusKey": "unsafe",
+        "label": "Unsafe",
+        "icon": "heartbeat",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
+      },
       "alcohol": {
         "statusKey": "dangerous",
         "label": "Dangerous",
@@ -7351,6 +7868,15 @@
         "verificationStatus": "peer-reviewed",
         "peerReviewed": true,
         "lastUpdated": null
+      },
+      "salvia": {
+        "statusKey": "unsafe",
+        "label": "Unsafe",
+        "icon": "heartbeat",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
       },
       "alcohol": {
         "statusKey": "dangerous",
@@ -7615,6 +8141,15 @@
         "peerReviewed": false,
         "lastUpdated": "2026-12-17"
       },
+      "salvia": {
+        "statusKey": "caution",
+        "label": "Caution",
+        "icon": "warning",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
+      },
       "alcohol": {
         "statusKey": "unsafe",
         "label": "Unsafe",
@@ -7878,6 +8413,15 @@
         "peerReviewed": true,
         "lastUpdated": null
       },
+      "salvia": {
+        "statusKey": "caution",
+        "label": "Caution",
+        "icon": "warning",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
+      },
       "alcohol": {
         "statusKey": "synergy",
         "label": "Low Risk & Synergy",
@@ -8140,6 +8684,15 @@
         "verificationStatus": "unreviewed",
         "peerReviewed": false,
         "lastUpdated": "2026-12-17"
+      },
+      "salvia": {
+        "statusKey": "dangerous",
+        "label": "Dangerous",
+        "icon": "warning-octagon",
+        "origin": "extension",
+        "verificationStatus": "unreviewed",
+        "peerReviewed": false,
+        "lastUpdated": "2026-12-21"
       },
       "alcohol": {
         "statusKey": "dangerous",
@@ -8613,6 +9166,36 @@
       "verificationStatus": "peer-reviewed",
       "peerReviewed": true,
       "lastUpdated": null,
+      "primarySlang": null,
+      "slang": [],
+      "searchTerms": []
+    },
+    {
+      "id": "maois~salvia",
+      "a": "maois",
+      "b": "salvia",
+      "statusKey": "caution",
+      "label": "Caution",
+      "icon": "warning",
+      "emoji": "⚠️",
+      "definition": "These combinations are not usually physically harmful, but may produce undesirable  effects, such as physical discomfort or overstimulation. Extreme use may cause physical health issues. Synergistic effects may be unpredictable. Care should be taken when choosing to use this combination.",
+      "note": "Salvinorin A is a non-nitrogenous diterpene hydrolyzed by esterases rather than MAO, making classic monoamine toxicity unlikely, but human interaction data are lacking and caution is warranted.",
+      "sources": [
+        {
+          "author": "Roth BL, Baner K, Westkaemper R, Siebert D, Rice KC, Steinberg S, Ernsberger P, Rothman RB",
+          "title": "Salvinorin A: A potent naturally occurring nonnitrogenous κ opioid selective agonist",
+          "url": "https://doi.org/10.1073/pnas.182234399"
+        },
+        {
+          "author": "Brito-da-Costa AM, Dias-da-Silva D, Gomes NGM, Dinis-Oliveira RJ, Madureira-Carvalho Á",
+          "title": "Pharmacokinetics and Pharmacodynamics of Salvinorin A and Salvia divinorum: Clinical and Forensic Aspects",
+          "url": "https://doi.org/10.3390/ph14020116"
+        }
+      ],
+      "origin": "extension",
+      "verificationStatus": "unreviewed",
+      "peerReviewed": false,
+      "lastUpdated": "2026-12-21",
       "primarySlang": null,
       "slang": [],
       "searchTerms": []
@@ -9201,6 +9784,41 @@
       "verificationStatus": "peer-reviewed",
       "peerReviewed": true,
       "lastUpdated": null,
+      "primarySlang": null,
+      "slang": [],
+      "searchTerms": []
+    },
+    {
+      "id": "ssris~salvia",
+      "a": "ssris",
+      "b": "salvia",
+      "statusKey": "safe",
+      "label": "Low Risk & No Synergy",
+      "icon": "arrow-fat-line-right",
+      "emoji": "➡",
+      "definition": "Effects are additive. The combination is unlikely to cause any adverse or undesirable reaction beyond those that might ordinarily be expected from these drugs.",
+      "note": "Salvinorin A acts selectively at κ-opioid receptors without serotonergic transport or 5-HT2A activity (no serotonin syndrome mechanism), though underlying psychiatric vulnerability still warrants caution.",
+      "sources": [
+        {
+          "author": "Roth BL, Baner K, Westkaemper R, Siebert D, Rice KC, Steinberg S, Ernsberger P, Rothman RB",
+          "title": "Salvinorin A: A potent naturally occurring nonnitrogenous κ opioid selective agonist",
+          "url": "https://doi.org/10.1073/pnas.182234399"
+        },
+        {
+          "author": "Maqueda AE, Valle M, Addy PH, Antonijoan RM, Puntes M, Coimbra J, Ballester MR, Garrido M, González M, Claramunt J, Barker S, Lomnicka I, Waguespack M, Johnson MW, Griffiths RR, Riba J",
+          "title": "Naltrexone but Not Ketanserin Antagonizes the Subjective, Cardiovascular, and Neuroendocrine Effects of Salvinorin-A in Humans",
+          "url": "https://doi.org/10.1093/ijnp/pyw016"
+        },
+        {
+          "author": "Przekop P, Lee T",
+          "title": "Persistent psychosis associated with Salvia divinorum use",
+          "url": "https://doi.org/10.1176/appi.ajp.2009.08121759"
+        }
+      ],
+      "origin": "extension",
+      "verificationStatus": "unreviewed",
+      "peerReviewed": false,
+      "lastUpdated": "2026-12-21",
       "primarySlang": null,
       "slang": [],
       "searchTerms": []
@@ -9852,6 +10470,36 @@
       "verificationStatus": "peer-reviewed",
       "peerReviewed": true,
       "lastUpdated": null,
+      "primarySlang": null,
+      "slang": [],
+      "searchTerms": []
+    },
+    {
+      "id": "amphetamines~salvia",
+      "a": "amphetamines",
+      "b": "salvia",
+      "statusKey": "caution",
+      "label": "Caution",
+      "icon": "warning",
+      "emoji": "⚠️",
+      "definition": "These combinations are not usually physically harmful, but may produce undesirable  effects, such as physical discomfort or overstimulation. Extreme use may cause physical health issues. Synergistic effects may be unpredictable. Care should be taken when choosing to use this combination.",
+      "note": "κ-Opioid activation suppresses phasic dopamine release in the nucleus accumbens while stimulants drive sympathetic arousal, increasing risk of acute dysphoria, paranoid panic, and agitated flight behavior.",
+      "sources": [
+        {
+          "author": "Ebner SR, Roitman MF, Potter DN, Rachlin AB, Chartoff EH",
+          "title": "Depressive-like effects of the kappa opioid receptor agonist salvinorin A are associated with decreased phasic dopamine release in the nucleus accumbens",
+          "url": "https://doi.org/10.1007/s00213-010-1836-5"
+        },
+        {
+          "author": "Vohra R, Seefeld A, Cantrell FL, Clark RF",
+          "title": "Salvia divinorum: exposures reported to a statewide poison control system over 10 years",
+          "url": "https://doi.org/10.1016/j.jemermed.2009.05.019"
+        }
+      ],
+      "origin": "extension",
+      "verificationStatus": "unreviewed",
+      "peerReviewed": false,
+      "lastUpdated": "2026-12-21",
       "primarySlang": null,
       "slang": [],
       "searchTerms": []
@@ -10536,6 +11184,36 @@
       "verificationStatus": "peer-reviewed",
       "peerReviewed": true,
       "lastUpdated": null,
+      "primarySlang": null,
+      "slang": [],
+      "searchTerms": []
+    },
+    {
+      "id": "cocaine~salvia",
+      "a": "cocaine",
+      "b": "salvia",
+      "statusKey": "unsafe",
+      "label": "Unsafe",
+      "icon": "heartbeat",
+      "emoji": "🛑",
+      "definition": "There is considerable risk of physical harm when taking these combinations, they  should be avoided where possible.",
+      "note": "κ-Opioid suppression of nucleus accumbens dopamine clashes abruptly with cocaine's dopaminergic surge and sympathetic drive, risking severe dysphoric panic, agitated thrashing, and cardiovascular strain.",
+      "sources": [
+        {
+          "author": "Ebner SR, Roitman MF, Potter DN, Rachlin AB, Chartoff EH",
+          "title": "Depressive-like effects of the kappa opioid receptor agonist salvinorin A are associated with decreased phasic dopamine release in the nucleus accumbens",
+          "url": "https://doi.org/10.1007/s00213-010-1836-5"
+        },
+        {
+          "author": "Vohra R, Seefeld A, Cantrell FL, Clark RF",
+          "title": "Salvia divinorum: exposures reported to a statewide poison control system over 10 years",
+          "url": "https://doi.org/10.1016/j.jemermed.2009.05.019"
+        }
+      ],
+      "origin": "extension",
+      "verificationStatus": "unreviewed",
+      "peerReviewed": false,
+      "lastUpdated": "2026-12-21",
       "primarySlang": null,
       "slang": [],
       "searchTerms": []
@@ -11301,6 +11979,36 @@
       "searchTerms": []
     },
     {
+      "id": "caffeine~salvia",
+      "a": "caffeine",
+      "b": "salvia",
+      "statusKey": "safe",
+      "label": "Low Risk & No Synergy",
+      "icon": "arrow-fat-line-right",
+      "emoji": "➡",
+      "definition": "Effects are additive. The combination is unlikely to cause any adverse or undesirable reaction beyond those that might ordinarily be expected from these drugs.",
+      "note": "No known pharmacological interaction; high caffeine intake beforehand may slightly worsen physical jitteriness or anxious dysphoria.",
+      "sources": [
+        {
+          "author": "Johnson MW, MacLean KA, Reissig CJ, Prisinzano TE, Griffiths RR",
+          "title": "Human psychopharmacology and dose-effects of salvinorin A, a kappa opioid agonist hallucinogen present in the plant Salvia divinorum",
+          "url": "https://doi.org/10.1016/j.drugalcdep.2010.11.005"
+        },
+        {
+          "author": "EFSA Panel on Dietetic Products, Nutrition and Allergies",
+          "title": "Scientific Opinion on the safety of caffeine",
+          "url": "https://doi.org/10.2903/j.efsa.2015.4102"
+        }
+      ],
+      "origin": "extension",
+      "verificationStatus": "unreviewed",
+      "peerReviewed": false,
+      "lastUpdated": "2026-12-21",
+      "primarySlang": null,
+      "slang": [],
+      "searchTerms": []
+    },
+    {
       "id": "caffeine~alcohol",
       "a": "caffeine",
       "b": "alcohol",
@@ -12005,6 +12713,41 @@
       "verificationStatus": "unreviewed",
       "peerReviewed": false,
       "lastUpdated": "2026-12-17",
+      "primarySlang": null,
+      "slang": [],
+      "searchTerms": []
+    },
+    {
+      "id": "x-mmc~salvia",
+      "a": "x-mmc",
+      "b": "salvia",
+      "statusKey": "unsafe",
+      "label": "Unsafe",
+      "icon": "heartbeat",
+      "emoji": "🛑",
+      "definition": "There is considerable risk of physical harm when taking these combinations, they  should be avoided where possible.",
+      "note": "Cathinone monoamine surges clash abruptly with κ-opioid dopamine suppression, risking intense dysphoric panic, agitated thrashing, cardiovascular strain, and erratic injury.",
+      "sources": [
+        {
+          "author": "Luethi D, Kolaczynska KE, Docci L, Krähenbühl S, Hoener MC, Liechti ME",
+          "title": "Pharmacological profile of mephedrone analogs and related new psychoactive substances",
+          "url": "https://doi.org/10.1016/j.neuropharm.2017.07.026"
+        },
+        {
+          "author": "Ebner SR, Roitman MF, Potter DN, Rachlin AB, Chartoff EH",
+          "title": "Depressive-like effects of the kappa opioid receptor agonist salvinorin A are associated with decreased phasic dopamine release in the nucleus accumbens",
+          "url": "https://doi.org/10.1007/s00213-010-1836-5"
+        },
+        {
+          "author": "Vohra R, Seefeld A, Cantrell FL, Clark RF",
+          "title": "Salvia divinorum: exposures reported to a statewide poison control system over 10 years",
+          "url": "https://doi.org/10.1016/j.jemermed.2009.05.019"
+        }
+      ],
+      "origin": "extension",
+      "verificationStatus": "unreviewed",
+      "peerReviewed": false,
+      "lastUpdated": "2026-12-21",
       "primarySlang": null,
       "slang": [],
       "searchTerms": []
@@ -12759,6 +13502,36 @@
       "searchTerms": []
     },
     {
+      "id": "mdma~salvia",
+      "a": "mdma",
+      "b": "salvia",
+      "statusKey": "caution",
+      "label": "Caution",
+      "icon": "warning",
+      "emoji": "⚠️",
+      "definition": "These combinations are not usually physically harmful, but may produce undesirable  effects, such as physical discomfort or overstimulation. Extreme use may cause physical health issues. Synergistic effects may be unpredictable. Care should be taken when choosing to use this combination.",
+      "note": "κ-Opioid dopamine suppression and jarring dysphoria clash sharply with MDMA's empathogenic state, risking sudden confusion, anxiety, and emotional destabilization.",
+      "sources": [
+        {
+          "author": "Ebner SR, Roitman MF, Potter DN, Rachlin AB, Chartoff EH",
+          "title": "Depressive-like effects of the kappa opioid receptor agonist salvinorin A are associated with decreased phasic dopamine release in the nucleus accumbens",
+          "url": "https://doi.org/10.1007/s00213-010-1836-5"
+        },
+        {
+          "author": "MacLean KA, Johnson MW, Reissig CJ, Prisinzano TE, Griffiths RR",
+          "title": "Dose-related effects of salvinorin A in humans: dissociative, hallucinogenic, and memory effects",
+          "url": "https://doi.org/10.1007/s00213-012-2912-9"
+        }
+      ],
+      "origin": "extension",
+      "verificationStatus": "unreviewed",
+      "peerReviewed": false,
+      "lastUpdated": "2026-12-21",
+      "primarySlang": null,
+      "slang": [],
+      "searchTerms": []
+    },
+    {
       "id": "mdma~alcohol",
       "a": "mdma",
       "b": "alcohol",
@@ -13501,6 +14274,36 @@
       "searchTerms": []
     },
     {
+      "id": "lsd~salvia",
+      "a": "lsd",
+      "b": "salvia",
+      "statusKey": "caution",
+      "label": "Caution",
+      "icon": "warning",
+      "emoji": "⚠️",
+      "definition": "These combinations are not usually physically harmful, but may produce undesirable  effects, such as physical discomfort or overstimulation. Extreme use may cause physical health issues. Synergistic effects may be unpredictable. Care should be taken when choosing to use this combination.",
+      "note": "Physiologically non-toxic together (5-HT2A vs κ-opioid), but Salvia during an LSD trip can trigger overwhelming dysphoric dissociation that destabilizes the remainder of a multi-hour psychedelic state.",
+      "sources": [
+        {
+          "author": "Maqueda AE, Valle M, Addy PH, Antonijoan RM, Puntes M, Coimbra J, Ballester MR, Garrido M, González M, Claramunt J, Barker S, Lomnicka I, Waguespack M, Johnson MW, Griffiths RR, Riba J",
+          "title": "Naltrexone but Not Ketanserin Antagonizes the Subjective, Cardiovascular, and Neuroendocrine Effects of Salvinorin-A in Humans",
+          "url": "https://doi.org/10.1093/ijnp/pyw016"
+        },
+        {
+          "author": "Przekop P, Lee T",
+          "title": "Persistent psychosis associated with Salvia divinorum use",
+          "url": "https://doi.org/10.1176/appi.ajp.2009.08121759"
+        }
+      ],
+      "origin": "extension",
+      "verificationStatus": "unreviewed",
+      "peerReviewed": false,
+      "lastUpdated": "2026-12-21",
+      "primarySlang": null,
+      "slang": [],
+      "searchTerms": []
+    },
+    {
       "id": "lsd~alcohol",
       "a": "lsd",
       "b": "alcohol",
@@ -14044,6 +14847,36 @@
       "verificationStatus": "peer-reviewed",
       "peerReviewed": true,
       "lastUpdated": null,
+      "primarySlang": null,
+      "slang": [],
+      "searchTerms": []
+    },
+    {
+      "id": "mushrooms~salvia",
+      "a": "mushrooms",
+      "b": "salvia",
+      "statusKey": "caution",
+      "label": "Caution",
+      "icon": "warning",
+      "emoji": "⚠️",
+      "definition": "These combinations are not usually physically harmful, but may produce undesirable  effects, such as physical discomfort or overstimulation. Extreme use may cause physical health issues. Synergistic effects may be unpredictable. Care should be taken when choosing to use this combination.",
+      "note": "Distinct receptor pathways (5-HT2A vs κ-opioid), yet smoking Salvia on psilocybin frequently induces jarring reality-loss, panic, and psychological destabilization through the remaining mushroom plateau.",
+      "sources": [
+        {
+          "author": "Maqueda AE, Valle M, Addy PH, Antonijoan RM, Puntes M, Coimbra J, Ballester MR, Garrido M, González M, Claramunt J, Barker S, Lomnicka I, Waguespack M, Johnson MW, Griffiths RR, Riba J",
+          "title": "Naltrexone but Not Ketanserin Antagonizes the Subjective, Cardiovascular, and Neuroendocrine Effects of Salvinorin-A in Humans",
+          "url": "https://doi.org/10.1093/ijnp/pyw016"
+        },
+        {
+          "author": "MacLean KA, Johnson MW, Reissig CJ, Prisinzano TE, Griffiths RR",
+          "title": "Dose-related effects of salvinorin A in humans: dissociative, hallucinogenic, and memory effects",
+          "url": "https://doi.org/10.1007/s00213-012-2912-9"
+        }
+      ],
+      "origin": "extension",
+      "verificationStatus": "unreviewed",
+      "peerReviewed": false,
+      "lastUpdated": "2026-12-21",
       "primarySlang": null,
       "slang": [],
       "searchTerms": []
@@ -14614,6 +15447,36 @@
       ]
     },
     {
+      "id": "dmt~salvia",
+      "a": "dmt",
+      "b": "salvia",
+      "statusKey": "caution",
+      "label": "Caution",
+      "icon": "warning",
+      "emoji": "⚠️",
+      "definition": "These combinations are not usually physically harmful, but may produce undesirable  effects, such as physical discomfort or overstimulation. Extreme use may cause physical health issues. Synergistic effects may be unpredictable. Care should be taken when choosing to use this combination.",
+      "note": "Distinct mechanisms (5-HT2A vs κ-opioid) without direct physiological toxicity, but simultaneous breakthrough dissociation causes extreme ontological shock, terror, and total loss of motor control.",
+      "sources": [
+        {
+          "author": "Maqueda AE, Valle M, Addy PH, Antonijoan RM, Puntes M, Coimbra J, Ballester MR, Garrido M, González M, Claramunt J, Barker S, Lomnicka I, Waguespack M, Johnson MW, Griffiths RR, Riba J",
+          "title": "Naltrexone but Not Ketanserin Antagonizes the Subjective, Cardiovascular, and Neuroendocrine Effects of Salvinorin-A in Humans",
+          "url": "https://doi.org/10.1093/ijnp/pyw016"
+        },
+        {
+          "author": "MacLean KA, Johnson MW, Reissig CJ, Prisinzano TE, Griffiths RR",
+          "title": "Dose-related effects of salvinorin A in humans: dissociative, hallucinogenic, and memory effects",
+          "url": "https://doi.org/10.1007/s00213-012-2912-9"
+        }
+      ],
+      "origin": "extension",
+      "verificationStatus": "unreviewed",
+      "peerReviewed": false,
+      "lastUpdated": "2026-12-21",
+      "primarySlang": null,
+      "slang": [],
+      "searchTerms": []
+    },
+    {
       "id": "dmt~alcohol",
       "a": "dmt",
       "b": "alcohol",
@@ -15064,6 +15927,36 @@
       "searchTerms": []
     },
     {
+      "id": "mescaline~salvia",
+      "a": "mescaline",
+      "b": "salvia",
+      "statusKey": "caution",
+      "label": "Caution",
+      "icon": "warning",
+      "emoji": "⚠️",
+      "definition": "These combinations are not usually physically harmful, but may produce undesirable  effects, such as physical discomfort or overstimulation. Extreme use may cause physical health issues. Synergistic effects may be unpredictable. Care should be taken when choosing to use this combination.",
+      "note": "No direct receptor toxicity, but abrupt κ-opioid sensory disconnection atop a long phenethylamine experience can provoke nausea, severe disorientation, and lasting anxiety.",
+      "sources": [
+        {
+          "author": "Maqueda AE, Valle M, Addy PH, Antonijoan RM, Puntes M, Coimbra J, Ballester MR, Garrido M, González M, Claramunt J, Barker S, Lomnicka I, Waguespack M, Johnson MW, Griffiths RR, Riba J",
+          "title": "Naltrexone but Not Ketanserin Antagonizes the Subjective, Cardiovascular, and Neuroendocrine Effects of Salvinorin-A in Humans",
+          "url": "https://doi.org/10.1093/ijnp/pyw016"
+        },
+        {
+          "author": "MacLean KA, Johnson MW, Reissig CJ, Prisinzano TE, Griffiths RR",
+          "title": "Dose-related effects of salvinorin A in humans: dissociative, hallucinogenic, and memory effects",
+          "url": "https://doi.org/10.1007/s00213-012-2912-9"
+        }
+      ],
+      "origin": "extension",
+      "verificationStatus": "unreviewed",
+      "peerReviewed": false,
+      "lastUpdated": "2026-12-21",
+      "primarySlang": null,
+      "slang": [],
+      "searchTerms": []
+    },
+    {
       "id": "mescaline~alcohol",
       "a": "mescaline",
       "b": "alcohol",
@@ -15482,6 +16375,36 @@
       "searchTerms": []
     },
     {
+      "id": "dox~salvia",
+      "a": "dox",
+      "b": "salvia",
+      "statusKey": "unsafe",
+      "label": "Unsafe",
+      "icon": "heartbeat",
+      "emoji": "🛑",
+      "definition": "There is considerable risk of physical harm when taking these combinations, they  should be avoided where possible.",
+      "note": "Long-acting stimulant psychedelics carry high vasoconstrictive and psychological load; adding acute κ-opioid dysphoria and spatial amnesia risks severe panic and prolonged destabilization.",
+      "sources": [
+        {
+          "author": "MacLean KA, Johnson MW, Reissig CJ, Prisinzano TE, Griffiths RR",
+          "title": "Dose-related effects of salvinorin A in humans: dissociative, hallucinogenic, and memory effects",
+          "url": "https://doi.org/10.1007/s00213-012-2912-9"
+        },
+        {
+          "author": "Przekop P, Lee T",
+          "title": "Persistent psychosis associated with Salvia divinorum use",
+          "url": "https://doi.org/10.1176/appi.ajp.2009.08121759"
+        }
+      ],
+      "origin": "extension",
+      "verificationStatus": "unreviewed",
+      "peerReviewed": false,
+      "lastUpdated": "2026-12-21",
+      "primarySlang": null,
+      "slang": [],
+      "searchTerms": []
+    },
+    {
       "id": "dox~alcohol",
       "a": "dox",
       "b": "alcohol",
@@ -15873,6 +16796,36 @@
       "searchTerms": []
     },
     {
+      "id": "nbomes~salvia",
+      "a": "nbomes",
+      "b": "salvia",
+      "statusKey": "unsafe",
+      "label": "Unsafe",
+      "icon": "heartbeat",
+      "emoji": "🛑",
+      "definition": "There is considerable risk of physical harm when taking these combinations, they  should be avoided where possible.",
+      "note": "NBOMes carry seizure, vasoconstriction, and severe agitation hazards; adding abrupt κ-opioid terror and uncoordinated thrashing markedly elevates medical and trauma risk.",
+      "sources": [
+        {
+          "author": "Vohra R, Seefeld A, Cantrell FL, Clark RF",
+          "title": "Salvia divinorum: exposures reported to a statewide poison control system over 10 years",
+          "url": "https://doi.org/10.1016/j.jemermed.2009.05.019"
+        },
+        {
+          "author": "Przekop P, Lee T",
+          "title": "Persistent psychosis associated with Salvia divinorum use",
+          "url": "https://doi.org/10.1176/appi.ajp.2009.08121759"
+        }
+      ],
+      "origin": "extension",
+      "verificationStatus": "unreviewed",
+      "peerReviewed": false,
+      "lastUpdated": "2026-12-21",
+      "primarySlang": null,
+      "slang": [],
+      "searchTerms": []
+    },
+    {
       "id": "nbomes~alcohol",
       "a": "nbomes",
       "b": "alcohol",
@@ -16241,6 +17194,36 @@
       "searchTerms": []
     },
     {
+      "id": "2c-x~salvia",
+      "a": "2c-x",
+      "b": "salvia",
+      "statusKey": "caution",
+      "label": "Caution",
+      "icon": "warning",
+      "emoji": "⚠️",
+      "definition": "These combinations are not usually physically harmful, but may produce undesirable  effects, such as physical discomfort or overstimulation. Extreme use may cause physical health issues. Synergistic effects may be unpredictable. Care should be taken when choosing to use this combination.",
+      "note": "No direct serotonergic receptor conflict (salvinorin A acts selectively at κ-opioid receptors), but stacking Salvia onto 2C-x sharply intensifies disorientation, dysphoria, and fall risk.",
+      "sources": [
+        {
+          "author": "Maqueda AE, Valle M, Addy PH, Antonijoan RM, Puntes M, Coimbra J, Ballester MR, Garrido M, González M, Claramunt J, Barker S, Lomnicka I, Waguespack M, Johnson MW, Griffiths RR, Riba J",
+          "title": "Naltrexone but Not Ketanserin Antagonizes the Subjective, Cardiovascular, and Neuroendocrine Effects of Salvinorin-A in Humans",
+          "url": "https://doi.org/10.1093/ijnp/pyw016"
+        },
+        {
+          "author": "MacLean KA, Johnson MW, Reissig CJ, Prisinzano TE, Griffiths RR",
+          "title": "Dose-related effects of salvinorin A in humans: dissociative, hallucinogenic, and memory effects",
+          "url": "https://doi.org/10.1007/s00213-012-2912-9"
+        }
+      ],
+      "origin": "extension",
+      "verificationStatus": "unreviewed",
+      "peerReviewed": false,
+      "lastUpdated": "2026-12-21",
+      "primarySlang": null,
+      "slang": [],
+      "searchTerms": []
+    },
+    {
       "id": "2c-x~alcohol",
       "a": "2c-x",
       "b": "alcohol",
@@ -16563,6 +17546,36 @@
       "searchTerms": []
     },
     {
+      "id": "2c-t-x~salvia",
+      "a": "2c-t-x",
+      "b": "salvia",
+      "statusKey": "unsafe",
+      "label": "Unsafe",
+      "icon": "heartbeat",
+      "emoji": "🛑",
+      "definition": "There is considerable risk of physical harm when taking these combinations, they  should be avoided where possible.",
+      "note": "2C-T-x compounds carry unpredictable physical and autonomic sensitivity; adding abrupt κ-opioid motor loss, panic, and total spatial disorientation risks erratic trauma.",
+      "sources": [
+        {
+          "author": "Roth BL, Baner K, Westkaemper R, Siebert D, Rice KC, Steinberg S, Ernsberger P, Rothman RB",
+          "title": "Salvinorin A: A potent naturally occurring nonnitrogenous κ opioid selective agonist",
+          "url": "https://doi.org/10.1073/pnas.182234399"
+        },
+        {
+          "author": "Vohra R, Seefeld A, Cantrell FL, Clark RF",
+          "title": "Salvia divinorum: exposures reported to a statewide poison control system over 10 years",
+          "url": "https://doi.org/10.1016/j.jemermed.2009.05.019"
+        }
+      ],
+      "origin": "extension",
+      "verificationStatus": "unreviewed",
+      "peerReviewed": false,
+      "lastUpdated": "2026-12-21",
+      "primarySlang": null,
+      "slang": [],
+      "searchTerms": []
+    },
+    {
       "id": "2c-t-x~alcohol",
       "a": "2c-t-x",
       "b": "alcohol",
@@ -16848,6 +17861,36 @@
       "verificationStatus": "peer-reviewed",
       "peerReviewed": true,
       "lastUpdated": null,
+      "primarySlang": null,
+      "slang": [],
+      "searchTerms": []
+    },
+    {
+      "id": "5-meo-xxt~salvia",
+      "a": "5-meo-xxt",
+      "b": "salvia",
+      "statusKey": "unsafe",
+      "label": "Unsafe",
+      "icon": "heartbeat",
+      "emoji": "🛑",
+      "definition": "There is considerable risk of physical harm when taking these combinations, they  should be avoided where possible.",
+      "note": "Both induce abrupt, overwhelming loss of motor control and environmental awareness within seconds; combining 5-MeO autonomic surges and vomiting risk with Salvia thrashing risks aspiration and severe trauma.",
+      "sources": [
+        {
+          "author": "MacLean KA, Johnson MW, Reissig CJ, Prisinzano TE, Griffiths RR",
+          "title": "Dose-related effects of salvinorin A in humans: dissociative, hallucinogenic, and memory effects",
+          "url": "https://doi.org/10.1007/s00213-012-2912-9"
+        },
+        {
+          "author": "Vohra R, Seefeld A, Cantrell FL, Clark RF",
+          "title": "Salvia divinorum: exposures reported to a statewide poison control system over 10 years",
+          "url": "https://doi.org/10.1016/j.jemermed.2009.05.019"
+        }
+      ],
+      "origin": "extension",
+      "verificationStatus": "unreviewed",
+      "peerReviewed": false,
+      "lastUpdated": "2026-12-21",
       "primarySlang": null,
       "slang": [],
       "searchTerms": []
@@ -17223,6 +18266,36 @@
       ]
     },
     {
+      "id": "ketamine~salvia",
+      "a": "ketamine",
+      "b": "salvia",
+      "statusKey": "caution",
+      "label": "Caution",
+      "icon": "warning",
+      "emoji": "⚠️",
+      "definition": "These combinations are not usually physically harmful, but may produce undesirable  effects, such as physical discomfort or overstimulation. Extreme use may cause physical health issues. Synergistic effects may be unpredictable. Care should be taken when choosing to use this combination.",
+      "note": "Combining NMDA-antagonist and κ-opioid dissociation produces extreme loss of body ownership, amnesia, and motor impairment; remain lying down with a sitter to prevent falls or aspiration.",
+      "sources": [
+        {
+          "author": "MacLean KA, Johnson MW, Reissig CJ, Prisinzano TE, Griffiths RR",
+          "title": "Dose-related effects of salvinorin A in humans: dissociative, hallucinogenic, and memory effects",
+          "url": "https://doi.org/10.1007/s00213-012-2912-9"
+        },
+        {
+          "author": "Doss MK, May DG, Johnson MW, Clifton JM, Hedrick SL, Prisinzano TE, Griffiths RR, Barrett FS",
+          "title": "The Acute Effects of the Atypical Dissociative Hallucinogen Salvinorin A on Functional Connectivity in the Human Brain",
+          "url": "https://doi.org/10.1038/s41598-020-73216-8"
+        }
+      ],
+      "origin": "extension",
+      "verificationStatus": "unreviewed",
+      "peerReviewed": false,
+      "lastUpdated": "2026-12-21",
+      "primarySlang": null,
+      "slang": [],
+      "searchTerms": []
+    },
+    {
       "id": "ketamine~alcohol",
       "a": "ketamine",
       "b": "alcohol",
@@ -17558,6 +18631,36 @@
       ]
     },
     {
+      "id": "mxe~salvia",
+      "a": "mxe",
+      "b": "salvia",
+      "statusKey": "unsafe",
+      "label": "Unsafe",
+      "icon": "heartbeat",
+      "emoji": "🛑",
+      "definition": "There is considerable risk of physical harm when taking these combinations, they  should be avoided where possible.",
+      "note": "Potent, prolonged NMDA dissociation combined with acute κ-opioid sensory blackout severely compounds motor loss, confusion, amnesia, and accidental trauma risk.",
+      "sources": [
+        {
+          "author": "MacLean KA, Johnson MW, Reissig CJ, Prisinzano TE, Griffiths RR",
+          "title": "Dose-related effects of salvinorin A in humans: dissociative, hallucinogenic, and memory effects",
+          "url": "https://doi.org/10.1007/s00213-012-2912-9"
+        },
+        {
+          "author": "Vohra R, Seefeld A, Cantrell FL, Clark RF",
+          "title": "Salvia divinorum: exposures reported to a statewide poison control system over 10 years",
+          "url": "https://doi.org/10.1016/j.jemermed.2009.05.019"
+        }
+      ],
+      "origin": "extension",
+      "verificationStatus": "unreviewed",
+      "peerReviewed": false,
+      "lastUpdated": "2026-12-21",
+      "primarySlang": null,
+      "slang": [],
+      "searchTerms": []
+    },
+    {
       "id": "mxe~alcohol",
       "a": "mxe",
       "b": "alcohol",
@@ -17817,6 +18920,36 @@
       ]
     },
     {
+      "id": "dxm~salvia",
+      "a": "dxm",
+      "b": "salvia",
+      "statusKey": "unsafe",
+      "label": "Unsafe",
+      "icon": "heartbeat",
+      "emoji": "🛑",
+      "definition": "There is considerable risk of physical harm when taking these combinations, they  should be avoided where possible.",
+      "note": "Stacking NMDA/serotonergic dissociation (DXM) with κ-opioid dissociation causes profound confusion, heavy ataxia, nausea or vomiting while unresponsive, and high accidental injury risk.",
+      "sources": [
+        {
+          "author": "MacLean KA, Johnson MW, Reissig CJ, Prisinzano TE, Griffiths RR",
+          "title": "Dose-related effects of salvinorin A in humans: dissociative, hallucinogenic, and memory effects",
+          "url": "https://doi.org/10.1007/s00213-012-2912-9"
+        },
+        {
+          "author": "Vohra R, Seefeld A, Cantrell FL, Clark RF",
+          "title": "Salvia divinorum: exposures reported to a statewide poison control system over 10 years",
+          "url": "https://doi.org/10.1016/j.jemermed.2009.05.019"
+        }
+      ],
+      "origin": "extension",
+      "verificationStatus": "unreviewed",
+      "peerReviewed": false,
+      "lastUpdated": "2026-12-21",
+      "primarySlang": null,
+      "slang": [],
+      "searchTerms": []
+    },
+    {
       "id": "dxm~alcohol",
       "a": "dxm",
       "b": "alcohol",
@@ -18045,6 +19178,36 @@
       "searchTerms": []
     },
     {
+      "id": "nitrous~salvia",
+      "a": "nitrous",
+      "b": "salvia",
+      "statusKey": "caution",
+      "label": "Caution",
+      "icon": "warning",
+      "emoji": "⚠️",
+      "definition": "These combinations are not usually physically harmful, but may produce undesirable  effects, such as physical discomfort or overstimulation. Extreme use may cause physical health issues. Synergistic effects may be unpredictable. Care should be taken when choosing to use this combination.",
+      "note": "Both produce rapid, brief dissociative peaks and immediate loss of postural control; co-use creates acute fall, burn, and hypoxia hazards if a balloon or dispenser is mishandled.",
+      "sources": [
+        {
+          "author": "MacLean KA, Johnson MW, Reissig CJ, Prisinzano TE, Griffiths RR",
+          "title": "Dose-related effects of salvinorin A in humans: dissociative, hallucinogenic, and memory effects",
+          "url": "https://doi.org/10.1007/s00213-012-2912-9"
+        },
+        {
+          "author": "Vohra R, Seefeld A, Cantrell FL, Clark RF",
+          "title": "Salvia divinorum: exposures reported to a statewide poison control system over 10 years",
+          "url": "https://doi.org/10.1016/j.jemermed.2009.05.019"
+        }
+      ],
+      "origin": "extension",
+      "verificationStatus": "unreviewed",
+      "peerReviewed": false,
+      "lastUpdated": "2026-12-21",
+      "primarySlang": null,
+      "slang": [],
+      "searchTerms": []
+    },
+    {
       "id": "nitrous~alcohol",
       "a": "nitrous",
       "b": "alcohol",
@@ -18259,6 +19422,326 @@
       "verificationStatus": "unreviewed",
       "peerReviewed": false,
       "lastUpdated": "2026-12-17",
+      "primarySlang": null,
+      "slang": [],
+      "searchTerms": []
+    },
+    {
+      "id": "salvia~alcohol",
+      "a": "salvia",
+      "b": "alcohol",
+      "statusKey": "unsafe",
+      "label": "Unsafe",
+      "icon": "heartbeat",
+      "emoji": "🛑",
+      "definition": "There is considerable risk of physical harm when taking these combinations, they  should be avoided where possible.",
+      "note": "Poison-control case series link Salvia and alcohol co-use to higher complication rates: compounded ataxia, nausea or vomiting during dissociative unresponsiveness (aspiration hazard), and traumatic falls.",
+      "sources": [
+        {
+          "author": "Vohra R, Seefeld A, Cantrell FL, Clark RF",
+          "title": "Salvia divinorum: exposures reported to a statewide poison control system over 10 years",
+          "url": "https://doi.org/10.1016/j.jemermed.2009.05.019"
+        },
+        {
+          "author": "Brito-da-Costa AM, Dias-da-Silva D, Gomes NGM, Dinis-Oliveira RJ, Madureira-Carvalho Á",
+          "title": "Pharmacokinetics and Pharmacodynamics of Salvinorin A and Salvia divinorum: Clinical and Forensic Aspects",
+          "url": "https://doi.org/10.3390/ph14020116"
+        }
+      ],
+      "origin": "extension",
+      "verificationStatus": "unreviewed",
+      "peerReviewed": false,
+      "lastUpdated": "2026-12-21",
+      "primarySlang": null,
+      "slang": [],
+      "searchTerms": []
+    },
+    {
+      "id": "salvia~ghb-gbl",
+      "a": "salvia",
+      "b": "ghb/gbl",
+      "statusKey": "unsafe",
+      "label": "Unsafe",
+      "icon": "heartbeat",
+      "emoji": "🛑",
+      "definition": "There is considerable risk of physical harm when taking these combinations, they  should be avoided where possible.",
+      "note": "Steep GHB sedation and vomiting risk combined with abrupt κ-opioid loss of environmental awareness and motor control creates serious fall, blackout, and airway-aspiration hazards.",
+      "sources": [
+        {
+          "author": "Vohra R, Seefeld A, Cantrell FL, Clark RF",
+          "title": "Salvia divinorum: exposures reported to a statewide poison control system over 10 years",
+          "url": "https://doi.org/10.1016/j.jemermed.2009.05.019"
+        },
+        {
+          "author": "Brito-da-Costa AM, Dias-da-Silva D, Gomes NGM, Dinis-Oliveira RJ, Madureira-Carvalho Á",
+          "title": "Pharmacokinetics and Pharmacodynamics of Salvinorin A and Salvia divinorum: Clinical and Forensic Aspects",
+          "url": "https://doi.org/10.3390/ph14020116"
+        }
+      ],
+      "origin": "extension",
+      "verificationStatus": "unreviewed",
+      "peerReviewed": false,
+      "lastUpdated": "2026-12-21",
+      "primarySlang": null,
+      "slang": [],
+      "searchTerms": []
+    },
+    {
+      "id": "salvia~benzodiazepines",
+      "a": "salvia",
+      "b": "benzodiazepines",
+      "statusKey": "decrease",
+      "label": "Low Risk & Decrease",
+      "icon": "arrow-fat-line-down",
+      "emoji": "↘",
+      "definition": "Effects are subtractive. The combination is unlikely to cause any adverse or  undesirable reaction beyond those that might ordinarily be expected from these drugs.",
+      "note": "Benzodiazepines dampen anxiety and can calm post-Salvia panic or agitation, though co-use increases ataxia, amnesia, and fall risk during acute dissociation.",
+      "sources": [
+        {
+          "author": "Vohra R, Seefeld A, Cantrell FL, Clark RF",
+          "title": "Salvia divinorum: exposures reported to a statewide poison control system over 10 years",
+          "url": "https://doi.org/10.1016/j.jemermed.2009.05.019"
+        },
+        {
+          "author": "MacLean KA, Johnson MW, Reissig CJ, Prisinzano TE, Griffiths RR",
+          "title": "Dose-related effects of salvinorin A in humans: dissociative, hallucinogenic, and memory effects",
+          "url": "https://doi.org/10.1007/s00213-012-2912-9"
+        }
+      ],
+      "origin": "extension",
+      "verificationStatus": "unreviewed",
+      "peerReviewed": false,
+      "lastUpdated": "2026-12-21",
+      "primarySlang": null,
+      "slang": [],
+      "searchTerms": []
+    },
+    {
+      "id": "salvia~amanita",
+      "a": "salvia",
+      "b": "amanita",
+      "statusKey": "unsafe",
+      "label": "Unsafe",
+      "icon": "heartbeat",
+      "emoji": "🛑",
+      "definition": "There is considerable risk of physical harm when taking these combinations, they  should be avoided where possible.",
+      "note": "Combining GABA-A/NMDA sedation and sleepwalking-like delirium (muscimol/ibotenic acid) with κ-opioid sensory blackout severely compounds uncoordinated wandering, vomiting, and injury risk.",
+      "sources": [
+        {
+          "author": "Michelot D, Melendez-Howell LM",
+          "title": "Amanita muscaria: chemistry, biology, toxicology, and ethnomycology",
+          "url": "https://doi.org/10.1017/s0953756203007305"
+        },
+        {
+          "author": "MacLean KA, Johnson MW, Reissig CJ, Prisinzano TE, Griffiths RR",
+          "title": "Dose-related effects of salvinorin A in humans: dissociative, hallucinogenic, and memory effects",
+          "url": "https://doi.org/10.1007/s00213-012-2912-9"
+        },
+        {
+          "author": "Vohra R, Seefeld A, Cantrell FL, Clark RF",
+          "title": "Salvia divinorum: exposures reported to a statewide poison control system over 10 years",
+          "url": "https://doi.org/10.1016/j.jemermed.2009.05.019"
+        }
+      ],
+      "origin": "extension",
+      "verificationStatus": "unreviewed",
+      "peerReviewed": false,
+      "lastUpdated": "2026-12-21",
+      "primarySlang": null,
+      "slang": [],
+      "searchTerms": []
+    },
+    {
+      "id": "salvia~poppers",
+      "a": "salvia",
+      "b": "poppers",
+      "statusKey": "caution",
+      "label": "Caution",
+      "icon": "warning",
+      "emoji": "⚠️",
+      "definition": "These combinations are not usually physically harmful, but may produce undesirable  effects, such as physical discomfort or overstimulation. Extreme use may cause physical health issues. Synergistic effects may be unpredictable. Care should be taken when choosing to use this combination.",
+      "note": "Rapid poppers vasodilation and orthostatic dizziness combined with immediate Salvia motor loss increases risk of sudden syncope, falls, or spilling caustic nitrite liquid.",
+      "sources": [
+        {
+          "author": "Romanelli F, Smith KM, Thornton AC, Pomeroy C",
+          "title": "Poppers: epidemiology and clinical management of inhaled nitrite abuse",
+          "url": "https://doi.org/10.1592/phco.24.1.69.34801"
+        },
+        {
+          "author": "MacLean KA, Johnson MW, Reissig CJ, Prisinzano TE, Griffiths RR",
+          "title": "Dose-related effects of salvinorin A in humans: dissociative, hallucinogenic, and memory effects",
+          "url": "https://doi.org/10.1007/s00213-012-2912-9"
+        }
+      ],
+      "origin": "extension",
+      "verificationStatus": "unreviewed",
+      "peerReviewed": false,
+      "lastUpdated": "2026-12-21",
+      "primarySlang": null,
+      "slang": [],
+      "searchTerms": []
+    },
+    {
+      "id": "salvia~opioids",
+      "a": "salvia",
+      "b": "opioids",
+      "statusKey": "unsafe",
+      "label": "Unsafe",
+      "icon": "heartbeat",
+      "emoji": "🛑",
+      "definition": "There is considerable risk of physical harm when taking these combinations, they  should be avoided where possible.",
+      "note": "κ-Opioid agonism functionally opposes μ-opioid euphoria (potentially tempting dangerous opioid redosing) while compounding sedation, confusion, unresponsiveness, and aspiration risk.",
+      "sources": [
+        {
+          "author": "Roth BL, Baner K, Westkaemper R, Siebert D, Rice KC, Steinberg S, Ernsberger P, Rothman RB",
+          "title": "Salvinorin A: A potent naturally occurring nonnitrogenous κ opioid selective agonist",
+          "url": "https://doi.org/10.1073/pnas.182234399"
+        },
+        {
+          "author": "Vohra R, Seefeld A, Cantrell FL, Clark RF",
+          "title": "Salvia divinorum: exposures reported to a statewide poison control system over 10 years",
+          "url": "https://doi.org/10.1016/j.jemermed.2009.05.019"
+        }
+      ],
+      "origin": "extension",
+      "verificationStatus": "unreviewed",
+      "peerReviewed": false,
+      "lastUpdated": "2026-12-21",
+      "primarySlang": null,
+      "slang": [],
+      "searchTerms": []
+    },
+    {
+      "id": "salvia~tramadol",
+      "a": "salvia",
+      "b": "tramadol",
+      "statusKey": "unsafe",
+      "label": "Unsafe",
+      "icon": "heartbeat",
+      "emoji": "🛑",
+      "definition": "There is considerable risk of physical harm when taking these combinations, they  should be avoided where possible.",
+      "note": "Combines μ-opioid/SNRI activity and lowered seizure threshold from tramadol with κ-opioid dissociation, opposition of μ-opioid analgesia, confusion, and high fall/injury hazard.",
+      "sources": [
+        {
+          "author": "Sansone RA, Sansone LA",
+          "title": "Tramadol: seizures, serotonin syndrome, and coadministered antidepressants",
+          "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2714818/"
+        },
+        {
+          "author": "Roth BL, Baner K, Westkaemper R, Siebert D, Rice KC, Steinberg S, Ernsberger P, Rothman RB",
+          "title": "Salvinorin A: A potent naturally occurring nonnitrogenous κ opioid selective agonist",
+          "url": "https://doi.org/10.1073/pnas.182234399"
+        },
+        {
+          "author": "Vohra R, Seefeld A, Cantrell FL, Clark RF",
+          "title": "Salvia divinorum: exposures reported to a statewide poison control system over 10 years",
+          "url": "https://doi.org/10.1016/j.jemermed.2009.05.019"
+        }
+      ],
+      "origin": "extension",
+      "verificationStatus": "unreviewed",
+      "peerReviewed": false,
+      "lastUpdated": "2026-12-21",
+      "primarySlang": null,
+      "slang": [],
+      "searchTerms": []
+    },
+    {
+      "id": "salvia~kratom",
+      "a": "salvia",
+      "b": "kratom",
+      "statusKey": "caution",
+      "label": "Caution",
+      "icon": "warning",
+      "emoji": "⚠️",
+      "definition": "These combinations are not usually physically harmful, but may produce undesirable  effects, such as physical discomfort or overstimulation. Extreme use may cause physical health issues. Synergistic effects may be unpredictable. Care should be taken when choosing to use this combination.",
+      "note": "κ-Opioid agonism functionally opposes mitragynine's μ-opioid euphoria while compounding dizziness, nausea, sedation, and potential CYP2D6 metabolic overlap.",
+      "sources": [
+        {
+          "author": "Roth BL, Baner K, Westkaemper R, Siebert D, Rice KC, Steinberg S, Ernsberger P, Rothman RB",
+          "title": "Salvinorin A: A potent naturally occurring nonnitrogenous κ opioid selective agonist",
+          "url": "https://doi.org/10.1073/pnas.182234399"
+        },
+        {
+          "author": "Kruegel AC, Grundmann O",
+          "title": "The medicinal chemistry and neuropharmacology of kratom: A preliminary discussion of a promising medicinal plant and analysis of its potential for abuse",
+          "url": "https://doi.org/10.1016/j.neuropharm.2017.08.026"
+        },
+        {
+          "author": "Brito-da-Costa AM, Dias-da-Silva D, Gomes NGM, Dinis-Oliveira RJ, Madureira-Carvalho Á",
+          "title": "Pharmacokinetics and Pharmacodynamics of Salvinorin A and Salvia divinorum: Clinical and Forensic Aspects",
+          "url": "https://doi.org/10.3390/ph14020116"
+        }
+      ],
+      "origin": "extension",
+      "verificationStatus": "unreviewed",
+      "peerReviewed": false,
+      "lastUpdated": "2026-12-21",
+      "primarySlang": null,
+      "slang": [],
+      "searchTerms": []
+    },
+    {
+      "id": "salvia~cannabis",
+      "a": "salvia",
+      "b": "cannabis",
+      "statusKey": "caution",
+      "label": "Caution",
+      "icon": "warning",
+      "emoji": "⚠️",
+      "definition": "These combinations are not usually physically harmful, but may produce undesirable  effects, such as physical discomfort or overstimulation. Extreme use may cause physical health issues. Synergistic effects may be unpredictable. Care should be taken when choosing to use this combination.",
+      "note": "Preclinical studies show functional cross-talk between κ-opioid and CB1 cannabinoid signaling; co-use intensifies and prolongs dissociation, anxiety, and post-acute derealization.",
+      "sources": [
+        {
+          "author": "Braida D, Limonta V, Capurro V, Fadda P, Rubino T, Mascia P, Zani A, Gori E, Fratta W, Parolaro D, Sala M",
+          "title": "Involvement of kappa-opioid and endocannabinoid system on Salvinorin A-induced reward",
+          "url": "https://doi.org/10.1016/j.biopsych.2007.07.020"
+        },
+        {
+          "author": "Vohra R, Seefeld A, Cantrell FL, Clark RF",
+          "title": "Salvia divinorum: exposures reported to a statewide poison control system over 10 years",
+          "url": "https://doi.org/10.1016/j.jemermed.2009.05.019"
+        }
+      ],
+      "origin": "extension",
+      "verificationStatus": "unreviewed",
+      "peerReviewed": false,
+      "lastUpdated": "2026-12-21",
+      "primarySlang": null,
+      "slang": [],
+      "searchTerms": []
+    },
+    {
+      "id": "salvia~synthetic-cannabinoids",
+      "a": "salvia",
+      "b": "synthetic-cannabinoids",
+      "statusKey": "dangerous",
+      "label": "Dangerous",
+      "icon": "warning-octagon",
+      "emoji": "☠️",
+      "definition": "These combinations are considered extremely harmful and should always be avoided. Reactions to these drugs taken in combination are highly unpredictable and have a potential to cause death.",
+      "note": "Ultra-potent full CB1 agonists carry seizure, arrhythmia, and acute psychosis hazards; κ-opioid/CB1 cross-talk plus abrupt dissociative motor blackout creates severe psychiatric and physical danger.",
+      "sources": [
+        {
+          "author": "Tait RJ, Caldicott D, Mountain D, Hill SL, Lenton S",
+          "title": "A systematic review of adverse events arising from the use of synthetic cannabinoids and their associated treatment",
+          "url": "https://doi.org/10.3109/15563650.2015.1110590"
+        },
+        {
+          "author": "Braida D, Limonta V, Capurro V, Fadda P, Rubino T, Mascia P, Zani A, Gori E, Fratta W, Parolaro D, Sala M",
+          "title": "Involvement of kappa-opioid and endocannabinoid system on Salvinorin A-induced reward",
+          "url": "https://doi.org/10.1016/j.biopsych.2007.07.020"
+        },
+        {
+          "author": "Przekop P, Lee T",
+          "title": "Persistent psychosis associated with Salvia divinorum use",
+          "url": "https://doi.org/10.1176/appi.ajp.2009.08121759"
+        }
+      ],
+      "origin": "extension",
+      "verificationStatus": "unreviewed",
+      "peerReviewed": false,
+      "lastUpdated": "2026-12-21",
       "primarySlang": null,
       "slang": [],
       "searchTerms": []

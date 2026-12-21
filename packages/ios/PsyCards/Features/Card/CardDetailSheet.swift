@@ -17,6 +17,7 @@ struct CardDetailSheet: View {
 
     @State private var effectPath: [String] = []
     @State private var didApplyInitialEffect = false
+    @State private var showMarketCart = false
 
     private var hue: Color { PsyCardsColors.group(card.group) }
     private var displayName: String { PsyCardsColors.formattedDisplayName(card.displayName) }
@@ -26,6 +27,8 @@ struct CardDetailSheet: View {
             detailContent
                 .navigationTitle(navigationTitle)
                 .navigationBarTitleDisplayMode(.inline)
+                .toolbarBackground(PsyCardsColors.frameHue(card.group, unreviewed: card.isUnreviewed).opacity(0.32), for: .navigationBar)
+                .toolbarBackground(.visible, for: .navigationBar)
                 .toolbar {
                     ToolbarItem(placement: .topBarTrailing) {
                         Button(role: .close) { dismiss() }
@@ -59,6 +62,10 @@ struct CardDetailSheet: View {
                 didApplyInitialEffect = true
                 effectPath = [initialId]
             }
+        }
+        .sheet(isPresented: $showMarketCart) {
+            MarketCartSheet(card: card)
+                .psyCardsSheetPresentation(detents: [.medium, .large])
         }
     }
 
@@ -183,6 +190,28 @@ struct CardDetailSheet: View {
                     }
                 }
 
+                if let kdRaw = card.details.knowdrugsUrl, let kdURL = URL(string: kdRaw) {
+                    CardTile {
+                        Link(destination: kdURL) {
+                            HStack(spacing: 8) {
+                                PhIcon("arrow-square-out-bold", size: 15)
+                                    .foregroundStyle(hue)
+                                Text("\(displayName): \(store.t("card.knowdrugs"))")
+                                    .font(.subheadline.weight(.bold))
+                                    .foregroundStyle(PsyCardsColors.fg)
+                                Spacer(minLength: 4)
+                                PhIcon("arrow-up-right-bold", size: 12)
+                                    .foregroundStyle(PsyCardsColors.fgMute)
+                            }
+                            .frame(minHeight: 36)
+                        }
+                        Text(store.t("card.knowdrugsNote"))
+                            .font(.caption)
+                            .foregroundStyle(PsyCardsColors.fgMute)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+
                 if card.details.hasStructure {
                     Text(linkLine(store.t("smilesCitation.prefix") + " ", link: store.t("smilesCitation.tool"), url: "https://github.com/reymond-group/smilesDrawer"))
                         .font(.caption)
@@ -256,6 +285,68 @@ struct CardDetailSheet: View {
                         } else if let rows = chart.rows {
                             DoseListView(rows: rows)
                         }
+                    }
+                }
+                if card.key == "mushrooms" && !store.mushroomStrains.isEmpty {
+                    CardTile {
+                        Text(store.t("card.mushroomPotencyTitle"))
+                            .font(.caption.weight(.heavy))
+                            .tracking(1.0)
+                            .textCase(.uppercase)
+                            .foregroundStyle(PsyCardsColors.fgMute)
+                        Text(store.t("card.mushroomPotencyLead"))
+                            .font(.caption)
+                            .foregroundStyle(PsyCardsColors.fgMute)
+                            .fixedSize(horizontal: false, vertical: true)
+                        VStack(alignment: .leading, spacing: 9) {
+                            ForEach(store.mushroomStrains) { strain in
+                                let lowFrac = min(1.0, max(0.0, strain.multiplier.low / 3.5))
+                                let highFrac = min(1.0, max(lowFrac, strain.multiplier.high / 3.5))
+                                let multText = strain.multiplier.low == strain.multiplier.high
+                                    ? store.t("card.mushroomMultSingle", ["value": store.number(strain.multiplier.low, digits: strain.multiplier.low.truncatingRemainder(dividingBy: 1) == 0 ? 0 : 1)])
+                                    : store.t("card.mushroomMultRange", [
+                                        "low": store.number(strain.multiplier.low, digits: strain.multiplier.low.truncatingRemainder(dividingBy: 1) == 0 ? 0 : 1),
+                                        "high": store.number(strain.multiplier.high, digits: strain.multiplier.high.truncatingRemainder(dividingBy: 1) == 0 ? 0 : 1),
+                                    ])
+                                HStack(spacing: 8) {
+                                    VStack(alignment: .leading, spacing: 1) {
+                                        Text(store.t("card.mushroomStrains.\(strain.id)"))
+                                            .font(.caption.weight(.bold))
+                                            .foregroundStyle(PsyCardsColors.fg)
+                                        if strain.kind == "species" {
+                                            Text(strain.species)
+                                                .font(.caption2.italic())
+                                                .foregroundStyle(PsyCardsColors.fgMute)
+                                        }
+                                    }
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+
+                                    GeometryReader { barGeo in
+                                        ZStack(alignment: .leading) {
+                                            Capsule()
+                                                .fill(PsyCardsColors.fg.opacity(0.1))
+                                                .frame(height: 6)
+                                            Capsule()
+                                                .fill(hue)
+                                                .frame(width: max(6, barGeo.size.width * CGFloat(highFrac - lowFrac)), height: 6)
+                                                .offset(x: barGeo.size.width * CGFloat(lowFrac))
+                                        }
+                                        .frame(maxHeight: .infinity, alignment: .center)
+                                    }
+                                    .frame(width: 72, height: 14)
+
+                                    Text(multText)
+                                        .font(.caption.weight(.heavy).monospacedDigit())
+                                        .foregroundStyle(PsyCardsColors.fg)
+                                        .frame(minWidth: 46, alignment: .trailing)
+                                }
+                            }
+                        }
+                        .padding(.vertical, 2)
+                        Text(store.t("card.mushroomPotencyCaveat"))
+                            .font(.caption)
+                            .foregroundStyle(PsyCardsColors.fgMute)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                 }
                 if let note = card.doseNote ?? card.details.doseNote {
@@ -509,7 +600,7 @@ struct CardDetailSheet: View {
     // MARK: 10. Help & support
 
     private var helpDetail: some View {
-        let orgs = localInfo.organisations(for: card.key)
+        let orgs = localInfo.allOrganisations(for: card.key)
         return ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 ForEach(orgs) { org in
@@ -525,9 +616,10 @@ struct CardDetailSheet: View {
     // MARK: 11. Emergency ("Will police come?")
 
     private var emergencyDetail: some View {
-        ScrollView {
+        let country = localInfo.current
+        return ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                if let calling = localInfo.current?.callingForHelp {
+                if let calling = country?.callingForHelp {
                     CardTile(
                         tint: PsyCardsColors.emergency.opacity(0.1),
                         edge: PsyCardsColors.emergency.opacity(0.35)
@@ -542,6 +634,64 @@ struct CardDetailSheet: View {
                             .font(.body)
                             .foregroundStyle(PsyCardsColors.fg)
                             .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                if let em = country?.emergency {
+                    CardTile {
+                        FlowLayout(spacing: 8, lineSpacing: 8) {
+                            if let url = LocalInfoStore.telURL(em.number) {
+                                Link(destination: url) {
+                                    HStack(spacing: 6) {
+                                        PhIcon("phone-call-fill", size: 15)
+                                        Text(store.t("card.call", ["number": em.number]))
+                                            .font(.subheadline.weight(.heavy))
+                                    }
+                                    .foregroundStyle(.white)
+                                    .padding(.horizontal, 14)
+                                    .frame(minHeight: 40)
+                                    .background(PsyCardsColors.emergencyStrong, in: .capsule)
+                                }
+                            }
+                            if let general = em.general, general != em.number, let url = LocalInfoStore.telURL(general) {
+                                Link(destination: url) {
+                                    Text(general)
+                                        .font(.subheadline.weight(.bold).monospacedDigit())
+                                        .foregroundStyle(PsyCardsColors.fg)
+                                        .padding(.horizontal, 12)
+                                        .frame(minHeight: 40)
+                                        .background(PsyCardsColors.fg.opacity(0.08), in: .capsule)
+                                        .overlay(Capsule().strokeBorder(PsyCardsColors.tileEdge))
+                                }
+                            }
+                        }
+                        if let poison = em.poison, let url = LocalInfoStore.telURL(poison.phone) {
+                            Divider().opacity(0.4)
+                            Link(destination: url) {
+                                HStack(alignment: .top, spacing: 8) {
+                                    PhIcon("first-aid-kit-fill", size: 16)
+                                        .foregroundStyle(PsyCardsColors.emergencyIcon)
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text("\(poison.name) · \(poison.phone)")
+                                            .font(.subheadline.weight(.bold))
+                                            .foregroundStyle(PsyCardsColors.fg)
+                                        if let note = em.poisonNote, !note.isEmpty {
+                                            Text(note)
+                                                .font(.caption)
+                                                .foregroundStyle(PsyCardsColors.fgMute)
+                                                .fixedSize(horizontal: false, vertical: true)
+                                        }
+                                    }
+                                    Spacer(minLength: 0)
+                                }
+                                .frame(minHeight: 44)
+                            }
+                        } else if let note = em.poisonNote, !note.isEmpty {
+                            Divider().opacity(0.4)
+                            Text(note)
+                                .font(.caption)
+                                .foregroundStyle(PsyCardsColors.fgMute)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
                     }
                 }
                 Text(store.t("card.legalDisclaimer"))
@@ -609,6 +759,20 @@ struct CardDetailSheet: View {
                             }
                         }
                     }
+                    Button {
+                        showMarketCart = true
+                    } label: {
+                        HStack(spacing: 7) {
+                            PhIcon("shopping-cart-simple-fill", size: 15)
+                            Text(store.t("card.cart"))
+                                .font(.subheadline.weight(.bold))
+                        }
+                        .foregroundStyle(PsyCardsColors.fg)
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                    }
+                    .buttonStyle(.glass)
+                    .accessibilityIdentifier("legal-market-cart")
+
                     Text("\(store.t("card.legalDisclaimer")) (\(country.asOf))")
                         .font(.caption)
                         .foregroundStyle(PsyCardsColors.fgMute)
@@ -900,6 +1064,265 @@ func linkLine(_ prefix: String, link: String, url: String) -> AttributedString {
     linked.link = URL(string: url)
     linked.underlineStyle = .single
     return AttributedString(prefix) + linked
+}
+
+// MARK: - Market Cart Sheet ("Your cart is empty, by law", web scripts/market-cart.ts)
+
+struct MarketCartSheet: View {
+    @Environment(DataPackStore.self) private var store
+    @Environment(LocalInfoStore.self) private var localInfo
+    @Environment(\.dismiss) private var dismiss
+    let card: SubstanceCardData
+
+    private var displayName: String { PsyCardsColors.formattedDisplayName(card.displayName) }
+
+    var body: some View {
+        let country = localInfo.current
+        let code = localInfo.code
+        let countryName = code.map { localInfo.name(of: $0, locale: store.swiftLocale) }
+        let legal = country?.substances[card.key]
+        let isLegal = legal?.status == .legal
+
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    HStack(alignment: .top, spacing: 12) {
+                        PhIcon("shopping-cart-simple-fill", size: 24)
+                            .foregroundStyle(PsyCardsColors.fg)
+                            .frame(width: 44, height: 44)
+                            .background(PsyCardsColors.fg.opacity(0.08), in: .circle)
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(displayName)
+                                .font(.caption.weight(.heavy))
+                                .tracking(1.0)
+                                .textCase(.uppercase)
+                                .foregroundStyle(PsyCardsColors.fgMute)
+                            Text(store.t(isLegal ? "cart.titleLegal" : "cart.title"))
+                                .font(.title3.weight(.heavy))
+                                .foregroundStyle(PsyCardsColors.fg)
+                            Text(store.t(isLegal ? "cart.leadLegal" : "cart.lead"))
+                                .font(.footnote)
+                                .foregroundStyle(PsyCardsColors.fgMute)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+
+                    if let country, let countryName {
+                        let items = (country.market?.items ?? []).filter { $0.substance == card.key }
+                        let currency = country.market?.currency ?? "EUR"
+                        let checking = localInfo.allOrganisations(for: card.key)
+                            .filter { $0.services.contains("drug-checking") && $0.link != nil }
+                            .prefix(4)
+                        let reform = (country.advocacy ?? []).prefix(4)
+
+                        // Legal status
+                        CardTile {
+                            cartHeading(store.t("cart.status", ["country": countryName]))
+                            if let legal {
+                                HStack(alignment: .top, spacing: 8) {
+                                    LegalStatusPill(status: legal.status)
+                                    if let note = legal.note, !note.isEmpty {
+                                        Text(note)
+                                            .font(.footnote)
+                                            .foregroundStyle(PsyCardsColors.inkSoft)
+                                            .fixedSize(horizontal: false, vertical: true)
+                                    }
+                                }
+                            } else {
+                                Text(store.t("cart.statusUnknown", ["country": countryName]))
+                                    .font(.footnote)
+                                    .foregroundStyle(PsyCardsColors.fgMute)
+                            }
+                        }
+
+                        // Street price
+                        let priceRows = items.compactMap { formatPriceLine($0, currency: currency) }
+                        CardTile {
+                            cartHeading(store.t("cart.price"))
+                            if priceRows.isEmpty {
+                                Text(store.t("cart.noPrice", ["country": countryName]))
+                                    .font(.footnote)
+                                    .foregroundStyle(PsyCardsColors.fgMute)
+                            } else {
+                                ForEach(Array(priceRows.prefix(3).enumerated()), id: \.offset) { _, row in
+                                    VStack(alignment: .leading, spacing: 1) {
+                                        Text(row.value)
+                                            .font(.subheadline.weight(.bold).monospacedDigit())
+                                            .foregroundStyle(PsyCardsColors.fg)
+                                        Text(row.meta)
+                                            .font(.caption2)
+                                            .foregroundStyle(PsyCardsColors.fgMute)
+                                    }
+                                }
+                            }
+                        }
+
+                        // Purity
+                        let purityRows = items.compactMap { formatPurityLine($0) }
+                        if !purityRows.isEmpty {
+                            CardTile {
+                                cartHeading(store.t("cart.purity"))
+                                ForEach(Array(purityRows.prefix(3).enumerated()), id: \.offset) { _, row in
+                                    VStack(alignment: .leading, spacing: 1) {
+                                        Text(row.value)
+                                            .font(.subheadline.weight(.bold).monospacedDigit())
+                                            .foregroundStyle(PsyCardsColors.fg)
+                                        Text(row.meta)
+                                            .font(.caption2)
+                                            .foregroundStyle(PsyCardsColors.fgMute)
+                                    }
+                                }
+                            }
+                        }
+
+                        // Drug checking
+                        CardTile {
+                            cartHeading(store.t("cart.checking"))
+                            if !checking.isEmpty {
+                                ForEach(Array(checking)) { org in
+                                    if let link = org.link {
+                                        Link(destination: link) {
+                                            HStack(spacing: 4) {
+                                                Text(org.scope == "regional" && org.city != nil ? "\(org.name), \(org.city!)" : org.name)
+                                                    .font(.footnote.weight(.semibold))
+                                                PhIcon("arrow-up-right-bold", size: 10).opacity(0.65)
+                                            }
+                                        }
+                                    }
+                                }
+                            } else {
+                                Text(country.drugChecking ?? store.t("cart.noChecking", ["country": countryName]))
+                                    .font(.footnote)
+                                    .foregroundStyle(PsyCardsColors.fgMute)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                        }
+
+                        // Reform organisations
+                        CardTile {
+                            cartHeading(store.t("cart.reform"))
+                            if !reform.isEmpty {
+                                VStack(alignment: .leading, spacing: 8) {
+                                    ForEach(Array(reform)) { org in
+                                        VStack(alignment: .leading, spacing: 2) {
+                                            if let link = org.link {
+                                                Link(destination: link) {
+                                                    HStack(spacing: 4) {
+                                                        Text(org.name)
+                                                            .font(.footnote.weight(.bold))
+                                                        PhIcon("arrow-up-right-bold", size: 10).opacity(0.65)
+                                                    }
+                                                }
+                                            } else {
+                                                Text(org.name)
+                                                    .font(.footnote.weight(.bold))
+                                                    .foregroundStyle(PsyCardsColors.fg)
+                                            }
+                                            if let desc = org.description(locale: store.locale) {
+                                                Text(desc)
+                                                    .font(.caption)
+                                                    .foregroundStyle(PsyCardsColors.fgMute)
+                                                    .fixedSize(horizontal: false, vertical: true)
+                                            }
+                                        }
+                                    }
+                                }
+                            } else {
+                                Text(store.t("cart.noReform", ["country": countryName]))
+                                    .font(.footnote)
+                                    .foregroundStyle(PsyCardsColors.fgMute)
+                            }
+                        }
+                    } else {
+                        CardTile {
+                            Text(store.t("cart.noCountry"))
+                                .font(.subheadline)
+                                .foregroundStyle(PsyCardsColors.inkSoft)
+                            CountryMenu()
+                        }
+                    }
+                }
+                .padding(20)
+            }
+            .navigationTitle(store.t("card.cart"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(role: .close) { dismiss() }
+                        .accessibilityLabel(store.t("layout.close"))
+                }
+            }
+        }
+    }
+
+    private func cartHeading(_ text: String) -> some View {
+        Text(text)
+            .font(.caption2.weight(.heavy))
+            .tracking(1.0)
+            .textCase(.uppercase)
+            .foregroundStyle(PsyCardsColors.fgMute)
+    }
+
+    private func formatMoney(_ value: Double, currency: String) -> String {
+        let formatter = NumberFormatter()
+        formatter.numberStyle = .currency
+        formatter.currencyCode = currency
+        formatter.locale = store.swiftLocale
+        formatter.maximumFractionDigits = value.truncatingRemainder(dividingBy: 1) == 0 ? 0 : 2
+        return formatter.string(from: NSNumber(value: value)) ?? "\(value) \(currency)"
+    }
+
+    private func formatPriceLine(_ item: LocalPriceItem, currency: String) -> (value: String, meta: String)? {
+        guard let p = item.price else { return nil }
+        let unit = store.t("cart.units.\(item.unit)")
+        let perUnit = store.t("cart.per", ["unit": unit])
+        let value: String
+        let kind: String
+        if let v = p.typical ?? p.median ?? p.mean ?? p.mode {
+            let kindKey = p.typical != nil ? "typical" : p.median != nil ? "median" : p.mean != nil ? "mean" : "mode"
+            let range = (p.min != nil && p.max != nil && p.min != p.max) ? " (\(formatMoney(p.min!, currency: currency))–\(formatMoney(p.max!, currency: currency)))" : ""
+            value = "\(formatMoney(v, currency: currency)) \(perUnit)\(range)"
+            kind = store.t("cart.stats.\(kindKey)")
+        } else if let lo = p.min, let hi = p.max {
+            value = "\(formatMoney(lo, currency: currency))–\(formatMoney(hi, currency: currency)) \(perUnit)"
+            kind = store.t("cart.stats.range")
+        } else if let hi = p.max {
+            value = "≤ \(formatMoney(hi, currency: currency)) \(perUnit)"
+            kind = store.t("cart.stats.max")
+        } else {
+            return nil
+        }
+        let product = store.t("cart.products.\(item.productKey)")
+        let sourceLine = store.t("cart.priceSource", ["source": item.sourceTitle, "year": String(item.year)])
+        return (value, "\(product) · \(kind) · \(sourceLine)")
+    }
+
+    private func formatPurityLine(_ item: LocalPriceItem) -> (value: String, meta: String)? {
+        guard let p = item.purity else { return nil }
+        func fmt(_ v: Double) -> String {
+            let digits = v.truncatingRemainder(dividingBy: 1) == 0 ? 0 : 1
+            return p.unit == "%" ? "\(store.number(v, digits: digits))%" : "\(store.number(v, digits: digits)) \(p.unit)"
+        }
+        let value: String
+        let kind: String
+        if let v = p.typical ?? p.median ?? p.mean ?? p.mode {
+            let kindKey = p.typical != nil ? "typical" : p.median != nil ? "median" : p.mean != nil ? "mean" : "mode"
+            let range = (p.min != nil && p.max != nil && p.min != p.max) ? " (\(fmt(p.min!))–\(fmt(p.max!)))" : ""
+            value = "\(fmt(v))\(range)"
+            kind = store.t("cart.stats.\(kindKey)")
+        } else if let lo = p.min, let hi = p.max {
+            value = "\(fmt(lo))–\(fmt(hi))"
+            kind = store.t("cart.stats.range")
+        } else if let hi = p.max {
+            value = "≤ \(fmt(hi))"
+            kind = store.t("cart.stats.max")
+        } else {
+            return nil
+        }
+        let product = store.t("cart.products.\(item.productKey)")
+        let sourceLine = store.t("cart.priceSource", ["source": item.sourceTitle, "year": String(item.year)])
+        return (value, "\(product) · \(kind) · \(sourceLine)")
+    }
 }
 
 struct ComboStatusRow: View {

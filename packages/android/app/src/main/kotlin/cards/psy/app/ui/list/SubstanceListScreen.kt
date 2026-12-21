@@ -69,14 +69,14 @@ private const val FILTER_UNREVIEWED = "__unreviewed__"
 /**
  * Substances list screen (web `IndexPage.astro`):
  * - Tappable search trigger opening Universal Search (substances + combos + slang)
- * - Filter chips: All, Unreviewed (5) (hidden when `showUnreviewed` is OFF), 7 visible categories
- * - Alphabetical list of visible substances (28 total; excludes `antidepressant`)
- * - 60×60 category-tinted molecule tile, unreviewed badge/dashed styling, up to 3 aliases + `+N`, meta row
+ * - Filter chips: All, Unreviewed (5) (hidden when `showUnreviewed` is OFF), 8 categories
+ * - Alphabetical list of browse substances (30 total; includes `antidepressant`)
+ * - Narrow coloured outer frame + concentric dark inner sheet + 60×60 deepened-hue white molecule tile
  */
 @Composable
 fun SubstanceListScreen(
     selectedKey: String?,
-    onOpen: (String) -> Unit,
+    onOpen: (key: String, orderedKeys: List<String>) -> Unit,
     onOpenSearch: () -> Unit,
     header: @Composable () -> Unit,
     contentPadding: PaddingValues,
@@ -94,9 +94,9 @@ fun SubstanceListScreen(
     }
 
     val visibleAll = remember(pack, prefs.showUnreviewed) {
-        pack.visibleSubstances(prefs.showUnreviewed)
+        pack.browseSubstances(prefs.showUnreviewed)
     }
-    val unreviewedCount = remember(pack) { pack.unreviewedVisibleCount }
+    val unreviewedCount = remember(pack) { pack.unreviewedBrowseCount }
     val filtered = remember(visibleAll, activeFilter) {
         when (activeFilter) {
             null -> visibleAll
@@ -169,7 +169,7 @@ fun SubstanceListScreen(
                         )
                     }
                 }
-                items(pack.visibleGroups, key = { it }) { g ->
+                items(pack.browseGroups, key = { it }) { g ->
                     GroupChip(pack.groupLabel(g), g, activeFilter == g) { activeFilter = g }
                 }
             }
@@ -188,7 +188,7 @@ fun SubstanceListScreen(
                 selected = substance.key == selectedKey,
                 modifier = Modifier.padding(horizontal = 16.dp).testTag("row-${substance.slug}"),
             ) {
-                onOpen(substance.key)
+                onOpen(substance.key, filtered.map { it.key })
             }
         }
 
@@ -256,8 +256,10 @@ private fun GroupChip(title: String, group: String?, selected: Boolean, onClick:
 }
 
 /**
- * List card (web `SubstanceListCard.astro`): 60×60 category-tinted molecule tile,
- * name + unreviewed badge, up to 3 aliases + `+N`, and timing/dose metadata.
+ * List card (web `SubstanceListCard.astro`): narrow coloured outer frame
+ * (`5.dp` top, `1.5.dp` sides/bottom), concentric dark inner sheet, 60×60
+ * deepened-hue molecule tile with crisp white artwork, up to 3 aliases + `+N`,
+ * and timing/dose metadata.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -266,42 +268,42 @@ private fun SubstanceRow(substance: Substance, selected: Boolean, modifier: Modi
     val unreviewed = substance.isUnreviewed
     val rawHue = PsyColors.group(substance.group)
     val hue = if (unreviewed) desaturate(rawHue, 0.36f) else rawHue
-    val shape = RoundedCornerShape(18.dp)
-    val borderMod = if (unreviewed) {
-        Modifier.dashedBorder(if (selected) PsyColors.unreviewedAccent else PsyColors.unreviewedBorder, 18.dp, 1.2.dp, 6.dp, 4.dp)
-    } else {
-        Modifier.border(1.dp, if (selected) hue.copy(alpha = 0.65f) else PsyColors.fg.copy(alpha = 0.1f), shape)
+    val outerShape = RoundedCornerShape(18.dp)
+    val innerShape = RoundedCornerShape(15.dp)
+    val borderMod = when {
+        unreviewed -> Modifier.dashedBorder(
+            if (selected) PsyColors.unreviewedAccent else PsyColors.unreviewedBorder,
+            18.dp, 1.2.dp, 6.dp, 4.dp,
+        )
+        selected -> Modifier.border(1.5.dp, hue.copy(alpha = 0.78f), outerShape)
+        else -> Modifier
     }
 
-    Surface(
-        onClick = onClick,
-        shape = shape,
-        color = PsyColors.ink2.copy(alpha = if (unreviewed) 0.72f else 0.88f),
-        contentColor = PsyColors.fg,
-        modifier = modifier.fillMaxWidth().then(borderMod),
+    Box(
+        modifier
+            .fillMaxWidth()
+            .clip(outerShape)
+            .background(PsyColors.narrowFrameBrush(rawHue, unreviewed = unreviewed))
+            .then(borderMod)
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(top = 5.dp, start = 1.5.dp, end = 1.5.dp, bottom = 1.5.dp),
     ) {
         Row(
             Modifier
-                .background(
-                    Brush.linearGradient(
-                        listOf(
-                            hue.copy(alpha = if (selected) 0.28f else if (unreviewed) 0.07f else 0.11f),
-                            hue.copy(alpha = if (selected) 0.10f else 0.02f),
-                        ),
-                    ),
-                )
-                .padding(12.dp),
+                .fillMaxWidth()
+                .clip(innerShape)
+                .background(PsyColors.face(substance.group, unreviewed = unreviewed))
+                .padding(11.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            // 60×60 molecule tile
+            // 60×60 deepened-hue gradient tile with crisp white molecule artwork
             val molRes = substance.molecule?.assetName?.let { GeneratedMolecules.byAsset[it] }
             Box(
                 Modifier
                     .size(60.dp)
                     .clip(RoundedCornerShape(13.dp))
-                    .background(hue.copy(alpha = if (unreviewed) 0.14f else 0.22f))
-                    .border(1.dp, hue.copy(alpha = 0.32f), RoundedCornerShape(13.dp)),
+                    .background(PsyColors.frameBrush(substance.group, front = true, unreviewed = unreviewed)),
                 contentAlignment = Alignment.Center,
             ) {
                 if (molRes != null) {
@@ -309,11 +311,11 @@ private fun SubstanceRow(substance: Substance, selected: Boolean, modifier: Modi
                         painterResource(molRes),
                         contentDescription = null,
                         contentScale = ContentScale.Fit,
-                        colorFilter = ColorFilter.tint(PsyColors.fg),
-                        modifier = Modifier.size(46.dp).alpha(if (unreviewed) 0.72f else 0.92f),
+                        colorFilter = ColorFilter.tint(androidx.compose.ui.graphics.Color.White),
+                        modifier = Modifier.size(46.dp).alpha(if (unreviewed) 0.85f else 0.96f),
                     )
                 } else {
-                    PhIcon("pill-fill", size = 24.dp, tint = hue)
+                    PhIcon("pill-fill", size = 24.dp, tint = androidx.compose.ui.graphics.Color.White)
                 }
             }
 

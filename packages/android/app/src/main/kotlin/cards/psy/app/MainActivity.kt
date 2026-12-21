@@ -29,11 +29,11 @@ import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.core.content.edit
 import androidx.core.os.LocaleListCompat
 import cards.psy.app.data.BodyProfileStore
+import cards.psy.app.data.BrowseMode
 import cards.psy.app.data.DataPack
 import cards.psy.app.data.LocalInfoStore
 import cards.psy.app.data.PreferencesStore
 import cards.psy.app.data.SupportedLocales
-import cards.psy.app.ui.BrowseMode
 import cards.psy.app.ui.CardDetail
 import cards.psy.app.ui.CardDetailRoute
 import cards.psy.app.ui.ComboPairRoute
@@ -110,12 +110,6 @@ class MainActivity : AppCompatActivity() {
                     val country = remember(countries) { LocalInfoStore(countries, prefs, regions) }
                     val navigationState = rememberPsyNavigationState(SubstancesRoute)
                     val navigator = remember(navigationState) { PsyNavigator(navigationState) }
-                    var browseMode by remember {
-                        mutableStateOf(
-                            runCatching { BrowseMode.valueOf(prefs.getString(BROWSE_KEY, null) ?: "list") }
-                                .getOrDefault(BrowseMode.list),
-                        )
-                    }
                     var selectedKey by remember { mutableStateOf(prefs.getString(SELECTED_KEY, null)) }
 
                     val incomingUri = pendingLink.value
@@ -126,10 +120,7 @@ class MainActivity : AppCompatActivity() {
                                 uri = incomingUri,
                                 pack = pack,
                                 navigator = navigator,
-                                onBrowseMode = {
-                                    browseMode = it
-                                    prefs.edit { putString(BROWSE_KEY, it.name) }
-                                },
+                                onBrowseMode = { appPrefs.updateBrowseMode(it) },
                                 onSelect = {
                                     selectedKey = it
                                     prefs.edit { putString(SELECTED_KEY, it) }
@@ -148,11 +139,6 @@ class MainActivity : AppCompatActivity() {
                             PsyCardsApp(
                                 navigationState = navigationState,
                                 navigator = navigator,
-                                browseMode = browseMode,
-                                onBrowseMode = {
-                                    browseMode = it
-                                    prefs.edit { putString(BROWSE_KEY, it.name) }
-                                },
                                 selectedKey = selectedKey,
                                 onSelectedKey = {
                                     selectedKey = it
@@ -245,7 +231,6 @@ class MainActivity : AppCompatActivity() {
     }
 
     private companion object {
-        const val BROWSE_KEY = "substances.browseMode"
         const val SELECTED_KEY = "substances.selected"
         @Volatile
         var cachedCountries: Map<String, cards.psy.app.data.CountryInfo>? = null

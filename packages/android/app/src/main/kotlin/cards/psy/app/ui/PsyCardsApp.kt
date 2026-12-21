@@ -52,7 +52,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -69,6 +71,7 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.ui.NavDisplay
 import cards.psy.app.R
+import cards.psy.app.data.BrowseMode
 import cards.psy.app.ui.card.CardDetailSheetDispatcher
 import cards.psy.app.ui.card.CountryPickerSheetContent
 import cards.psy.app.ui.card.SubjectiveEffectSheet
@@ -78,6 +81,7 @@ import cards.psy.app.ui.combos.CombosScreen
 import cards.psy.app.ui.components.PhIcon
 import cards.psy.app.ui.components.StatusBarProtection
 import cards.psy.app.ui.components.UnreviewedBadge
+import cards.psy.app.ui.list.CategoryStacksScreen
 import cards.psy.app.ui.list.SubstanceListScreen
 import cards.psy.app.ui.search.UniversalSearchSheet
 import cards.psy.app.ui.settings.SettingsScreen
@@ -86,19 +90,16 @@ import cards.psy.app.ui.theme.desaturate
 import cards.psy.app.ui.theme.formatSubstanceTitle
 import cards.psy.app.ui.wheel.WheelScreen
 
-enum class BrowseMode { list, wheel }
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PsyCardsApp(
     navigationState: PsyNavigationState,
     navigator: PsyNavigator,
-    browseMode: BrowseMode,
-    onBrowseMode: (BrowseMode) -> Unit,
     selectedKey: String?,
     onSelectedKey: (String) -> Unit,
 ) {
     val pack = LocalPack.current
+    val prefs = LocalPrefs.current
     val overlayStrategy = remember { PsyOverlaySceneStrategy() }
     val itemColors = NavigationSuiteDefaults.itemColors(
         navigationBarItemColors = NavigationBarItemDefaults.colors(
@@ -141,14 +142,14 @@ fun PsyCardsApp(
     val entryProvider = entryProvider<NavKey> {
         entry<SubstancesRoute> {
             SubstancesHome(
-                browseMode = browseMode,
-                onBrowseMode = onBrowseMode,
+                browseMode = prefs.browseMode,
+                onBrowseMode = { prefs.updateBrowseMode(it) },
                 selectedKey = selectedKey,
                 onSelectedKey = onSelectedKey,
                 overlayDepth = navigationState.overlayDepth,
-                onOpenSubstance = { key ->
+                onOpenSubstance = { key, orderedKeys, wrapPaging ->
                     onSelectedKey(key)
-                    navigator.push(SubstanceRoute(key))
+                    navigator.push(SubstanceRoute(key, orderedKeys = orderedKeys, wrapPaging = wrapPaging))
                 },
                 onOpenDetail = { key, detail -> navigator.push(CardDetailRoute(key, detail)) },
                 onSelectCombo = { a, b -> navigator.push(ComboPairRoute(a, b)) },
@@ -158,12 +159,15 @@ fun PsyCardsApp(
         }
         entry<SubstanceRoute> { route ->
             SubstanceDetailScreen(
-                key = route.key,
+                initialKey = route.key,
                 initialBack = route.initialBack,
+                orderedKeys = route.orderedKeys,
+                wrapPaging = route.wrapPaging,
                 overlayDepth = navigationState.overlayDepth,
                 onBack = { navigator.pop() },
-                onOpenDetail = { detail -> navigator.push(CardDetailRoute(route.key, detail)) },
-                onSelectCombo = { partner -> navigator.push(ComboPairRoute(route.key, partner)) },
+                onSelectedKey = onSelectedKey,
+                onOpenDetail = { key, detail -> navigator.push(CardDetailRoute(key, detail)) },
+                onSelectCombo = { key, partner -> navigator.push(ComboPairRoute(key, partner)) },
                 onPickCountry = { navigator.push(CountryPickerRoute(allowNone = false)) },
             )
         }
@@ -176,9 +180,9 @@ fun PsyCardsApp(
                     .padding(top = safeTop),
             ) {
                 CombosScreen(
-                    onOpenSubstance = { key ->
+                    onOpenSubstance = { key, orderedKeys ->
                         onSelectedKey(key)
-                        navigator.push(SubstanceRoute(key))
+                        navigator.push(SubstanceRoute(key, orderedKeys = orderedKeys))
                     },
                     onOpenCombo = { a, b -> navigator.push(ComboPairRoute(a, b)) },
                     onOpenSearch = { navigator.push(SearchRoute) },
@@ -287,7 +291,7 @@ fun PsyCardsApp(
     }
 }
 
-/** Substances tab: list or wheel, list-detail side by side on wide screens. */
+/** Substances tab: categories (default), list (list-detail on wide screens), or wheel. */
 @Composable
 private fun SubstancesHome(
     browseMode: BrowseMode,
@@ -295,7 +299,7 @@ private fun SubstancesHome(
     selectedKey: String?,
     onSelectedKey: (String) -> Unit,
     overlayDepth: Int,
-    onOpenSubstance: (String) -> Unit,
+    onOpenSubstance: (key: String, orderedKeys: List<String>, wrapPaging: Boolean) -> Unit,
     onOpenDetail: (String, CardDetail) -> Unit,
     onSelectCombo: (String, String) -> Unit,
     onPickCountry: () -> Unit,
@@ -304,7 +308,7 @@ private fun SubstancesHome(
     val pack = LocalPack.current
     val prefs = LocalPrefs.current
     val top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
-    val visible = remember(pack, prefs.showUnreviewed) { pack.visibleSubstances(prefs.showUnreviewed) }
+    val visible = remember(pack, prefs.showUnreviewed) { pack.browseSubstances(prefs.showUnreviewed) }
 
     // If unreviewed was toggled off while an unreviewed card is selected on wide screen, fall back to first reviewed.
     LaunchedEffect(prefs.showUnreviewed, selectedKey) {
@@ -318,10 +322,19 @@ private fun SubstancesHome(
     Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.displayCutout.only(WindowInsetsSides.Horizontal))) {
         BoxWithConstraints(Modifier.fillMaxSize()) {
             when {
+                browseMode == BrowseMode.categories -> CategoryStacksScreen(
+                    onOpen = { key, orderedKeys ->
+                        onSelectedKey(key)
+                        onOpenSubstance(key, orderedKeys, false)
+                    },
+                    onOpenSearch = onOpenSearch,
+                    header = header,
+                    contentPadding = PaddingValues(top = top, bottom = 24.dp),
+                )
                 browseMode == BrowseMode.wheel -> WheelScreen(
                     selectedKey = selectedKey ?: visible.firstOrNull()?.key,
                     onSelect = onSelectedKey,
-                    onOpenSubstance = onOpenSubstance,
+                    onOpenSubstance = { key, orderedKeys -> onOpenSubstance(key, orderedKeys, true) },
                     onOpenDetail = onOpenDetail,
                     onSelectCombo = onSelectCombo,
                     onPickCountry = onPickCountry,
@@ -332,7 +345,7 @@ private fun SubstancesHome(
                 maxWidth >= 840.dp -> Row(Modifier.fillMaxSize()) {
                     SubstanceListScreen(
                         selectedKey = selectedKey,
-                        onOpen = onSelectedKey,
+                        onOpen = { key, _ -> onSelectedKey(key) },
                         onOpenSearch = onOpenSearch,
                         header = header,
                         contentPadding = PaddingValues(top = top, bottom = 24.dp),
@@ -357,6 +370,8 @@ private fun SubstancesHome(
                                 onOpenDetail = { detail -> onOpenDetail(sub.key, detail) },
                                 onSelectCombo = { partner -> onSelectCombo(sub.key, partner) },
                                 onPickCountry = onPickCountry,
+                                orderedKeys = visible.map { it.key },
+                                onPageToSubstance = { nextKey, _ -> onSelectedKey(nextKey) },
                                 overlayDepth = overlayDepth,
                             )
                         }
@@ -364,7 +379,10 @@ private fun SubstancesHome(
                 }
                 else -> SubstanceListScreen(
                     selectedKey = selectedKey,
-                    onOpen = { onSelectedKey(it); onOpenSubstance(it) },
+                    onOpen = { key, orderedKeys ->
+                        onSelectedKey(key)
+                        onOpenSubstance(key, orderedKeys, false)
+                    },
                     onOpenSearch = onOpenSearch,
                     header = header,
                     contentPadding = PaddingValues(top = top, bottom = 24.dp),
@@ -379,14 +397,14 @@ private fun SubstancesHome(
 private fun HomeHeader(browseMode: BrowseMode, onBrowseMode: (BrowseMode) -> Unit) {
     val pack = LocalPack.current
     val prefs = LocalPrefs.current
-    val unreviewedCount = remember(pack) { pack.unreviewedVisibleCount }
+    val unreviewedCount = remember(pack) { pack.unreviewedBrowseCount }
     Row(
         Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Image(painterResource(R.drawable.logo), null, Modifier.size(26.dp).clip(RoundedCornerShape(6.dp)))
-        Text("psy.cards", fontSize = 18.sp, fontWeight = FontWeight.Black)
+        Text("psy.cards", fontSize = 18.sp, fontWeight = FontWeight.Black, maxLines = 1)
         Spacer(Modifier.weight(1f))
         // Synced Unreviewed visibility toggle (eye-bold / eye-slash-bold + count)
         if (unreviewedCount > 0) {
@@ -402,9 +420,9 @@ private fun HomeHeader(browseMode: BrowseMode, onBrowseMode: (BrowseMode) -> Uni
                     .semantics { contentDescription = pack.t("landing.unreviewedToggleAria") },
             ) {
                 Row(
-                    Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+                    Modifier.padding(horizontal = 9.dp, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(5.dp),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
                     PhIcon(
                         if (prefs.showUnreviewed) "eye-bold" else "eye-slash-bold",
@@ -417,34 +435,64 @@ private fun HomeHeader(browseMode: BrowseMode, onBrowseMode: (BrowseMode) -> Uni
         }
         SingleChoiceSegmentedButtonRow {
             BrowseMode.entries.forEachIndexed { index, mode ->
+                val selected = browseMode == mode
+                val labelKey = when (mode) {
+                    BrowseMode.categories -> "landing.viewCategories"
+                    BrowseMode.list -> "landing.viewList"
+                    BrowseMode.wheel -> "landing.viewWheel"
+                }
+                val iconName = when (mode) {
+                    BrowseMode.categories -> "squares-four-fill"
+                    BrowseMode.list -> "list-bullets-bold"
+                    BrowseMode.wheel -> "aperture-bold"
+                }
                 SegmentedButton(
-                    selected = browseMode == mode,
+                    selected = selected,
                     onClick = { onBrowseMode(mode) },
-                    shape = SegmentedButtonDefaults.itemShape(index, 2),
+                    shape = SegmentedButtonDefaults.itemShape(index, 3),
                     icon = {},
                     colors = SegmentedButtonDefaults.colors(activeContainerColor = PsyColors.fg, activeContentColor = PsyColors.ink),
-                    modifier = Modifier.testTag("browse-${mode.name}"),
-                ) { Text(pack.t(if (mode == BrowseMode.list) "landing.viewList" else "landing.viewWheel"), fontSize = 13.sp, fontWeight = FontWeight.SemiBold) }
+                    modifier = Modifier
+                        .testTag("browse-${mode.name}")
+                        .semantics { contentDescription = pack.t(labelKey) },
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        PhIcon(iconName, size = 14.dp, tint = if (selected) PsyColors.ink else PsyColors.fg)
+                        if (selected) {
+                            Text(
+                                pack.t(labelKey),
+                                fontSize = 11.5.sp,
+                                fontWeight = FontWeight.Bold,
+                                maxLines = 1,
+                            )
+                        }
+                    }
+                }
             }
         }
     }
 }
 
-/** A substance's own page: clean M3 Scaffold + TopAppBar + two-sided A6 bento card (no below-card details). */
+/** A substance's own page: clean M3 Scaffold + TopAppBar + two-sided A6 bento card with booklet paging. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun SubstanceDetailScreen(
-    key: String,
+    initialKey: String,
     initialBack: Boolean,
+    orderedKeys: List<String>,
+    wrapPaging: Boolean,
     overlayDepth: Int,
     onBack: () -> Unit,
-    onOpenDetail: (CardDetail) -> Unit,
-    onSelectCombo: (String) -> Unit,
+    onSelectedKey: (String) -> Unit,
+    onOpenDetail: (String, CardDetail) -> Unit,
+    onSelectCombo: (String, String) -> Unit,
     onPickCountry: () -> Unit,
 ) {
     val pack = LocalPack.current
-    val substance = pack.substance(key) ?: return
-    val card = pack.card(key) ?: return
+    var currentKey by remember(initialKey) { mutableStateOf(initialKey) }
+    var currentBack by remember(initialKey, initialBack) { mutableStateOf(initialBack) }
+    val substance = pack.substance(currentKey) ?: return
+    val card = pack.card(currentKey) ?: return
     val rawHue = PsyColors.group(substance.group)
     val hue = if (substance.isUnreviewed) desaturate(rawHue, 0.36f) else rawHue
     val scroll = rememberScrollState()
@@ -488,10 +536,17 @@ private fun SubstanceDetailScreen(
             SubstanceCardDeck(
                 card = card,
                 moleculeAsset = if (card.details.hasStructure) substance.molecule?.assetName else null,
-                onOpenDetail = onOpenDetail,
-                onSelectCombo = onSelectCombo,
+                onOpenDetail = { detail -> onOpenDetail(currentKey, detail) },
+                onSelectCombo = { partner -> onSelectCombo(currentKey, partner) },
                 onPickCountry = onPickCountry,
-                initialBack = initialBack,
+                initialBack = currentBack,
+                orderedKeys = orderedKeys,
+                wrapPaging = wrapPaging,
+                onPageToSubstance = { nextKey, showBack ->
+                    currentKey = nextKey
+                    currentBack = showBack
+                    onSelectedKey(nextKey)
+                },
                 overlayDepth = overlayDepth,
             )
         }

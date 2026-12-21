@@ -4,6 +4,9 @@ import SwiftUI
 struct FloatingCardRequest: Identifiable, Equatable {
     var substance: Substance
     var initialPresentation: CardDetailPresentation? = nil
+    var orderedKeys: [String] = []
+    var wrapPaging: Bool = false
+    var initialSide: CardSide = .front
     var token: UUID = UUID()
 
     var id: String {
@@ -25,6 +28,7 @@ struct FloatingCardView: View {
     let request: FloatingCardRequest
 
     @State private var currentSubstance: Substance
+    @State private var currentSide: CardSide
     @State private var activeDetail: CardDetailPresentation?
     @State private var selectedPair: ComboPair?
     @State private var didApplyInitialPresentation = false
@@ -32,12 +36,14 @@ struct FloatingCardView: View {
     init(request: FloatingCardRequest) {
         self.request = request
         _currentSubstance = State(initialValue: request.substance)
+        _currentSide = State(initialValue: request.initialSide)
     }
 
-    init(substance: Substance, initialPresentation: CardDetailPresentation? = nil) {
-        let req = FloatingCardRequest(substance: substance, initialPresentation: initialPresentation)
+    init(substance: Substance, initialPresentation: CardDetailPresentation? = nil, orderedKeys: [String] = [], wrapPaging: Bool = false, initialSide: CardSide = .front) {
+        let req = FloatingCardRequest(substance: substance, initialPresentation: initialPresentation, orderedKeys: orderedKeys, wrapPaging: wrapPaging, initialSide: initialSide)
         self.request = req
         _currentSubstance = State(initialValue: substance)
+        _currentSide = State(initialValue: initialSide)
     }
 
     var body: some View {
@@ -48,11 +54,22 @@ struct FloatingCardView: View {
                         SubstanceCardDeck(
                             card: card,
                             moleculeAsset: card.details.hasStructure ? currentSubstance.molecule?.assetName : nil,
+                            initialSide: currentSide,
+                            orderedKeys: request.orderedKeys,
+                            wrapPaging: request.wrapPaging,
                             onOpenDetail: { detail in
                                 activeDetail = CardDetailPresentation(detail: detail)
                             },
                             onSelectCombo: { partnerKey in
                                 selectedPair = store.pair(a: currentSubstance.key, b: partnerKey)
+                            },
+                            onPageToSubstance: { nextKey, landingSide in
+                                if let next = store.substance(key: nextKey) {
+                                    withAnimation(.spring(response: 0.28, dampingFraction: 0.88)) {
+                                        currentSide = landingSide
+                                        currentSubstance = next
+                                    }
+                                }
                             }
                         )
                         .frame(maxWidth: 1040)
@@ -87,6 +104,7 @@ struct FloatingCardView: View {
         }
         .onChange(of: request) { _, next in
             currentSubstance = next.substance
+            currentSide = next.initialSide
             selectedPair = nil
             activeDetail = next.initialPresentation
         }
@@ -164,10 +182,12 @@ extension View {
     func floatingCard(
         item: Binding<Substance?>,
         zoomNamespace: Namespace.ID? = nil,
-        sourceID: String? = nil
+        sourceID: String? = nil,
+        orderedKeys: [String] = [],
+        wrapPaging: Bool = false
     ) -> some View {
         fullScreenCover(item: item) { substance in
-            FloatingCardView(substance: substance)
+            FloatingCardView(substance: substance, orderedKeys: orderedKeys, wrapPaging: wrapPaging)
                 .presentationBackground { FloatingCardBackdrop() }
                 .modifier(ZoomTransition(sourceID: sourceID ?? substance.key, namespace: zoomNamespace))
         }

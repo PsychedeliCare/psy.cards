@@ -5,18 +5,23 @@ import SwiftUI
 struct CardFrontView: View {
     @Environment(DataPackStore.self) private var store
     @Environment(BodyProfileStore.self) private var profile
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let card: SubstanceCardData
     let moleculeAsset: String?
+    var showsShadow: Bool = true
+    var preview: Bool = false
     let onFlip: () -> Void
     let onOpenDetail: (CardDetailRoute) -> Void
+    var onSpin: (() -> Void)? = nil
 
-    @ScaledMetric(relativeTo: .largeTitle) private var displayTitleLarge: CGFloat = 34
-    @ScaledMetric(relativeTo: .title) private var displayTitleCompact: CGFloat = 27
+    @State private var chipsSettled = false
+    @ScaledMetric(relativeTo: .largeTitle) private var displayTitleLarge: CGFloat = 32
+    @ScaledMetric(relativeTo: .title) private var displayTitleCompact: CGFloat = 25
     @ScaledMetric(relativeTo: .title2) private var personalValueLarge: CGFloat = 22
     @ScaledMetric(relativeTo: .title3) private var personalValueCompact: CGFloat = 18
 
     private var content: CardContent { card.content }
-    private var face: Color { PsyCardsColors.face(card.group, unreviewed: card.isUnreviewed) }
+    private var face: Color { PsyCardsColors.cardFace(card.group, side: .front, unreviewed: card.isUnreviewed) }
     private var hue: Color {
         let base = PsyCardsColors.group(card.group)
         return card.isUnreviewed ? PsyCardsColors.ink3.mix(with: base, by: 0.48, in: .perceptual) : base
@@ -37,9 +42,23 @@ struct CardFrontView: View {
     private var showTimelineTile: Bool { effectCurve != nil || card.hasTiming }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        CardSurface(card: card, side: .front, showsShadow: showsShadow) {
             header
-                .padding(.bottom, 2)
+        } sheet: {
+            sheetContent
+        }
+        .onAppear {
+            guard !preview, !reduceMotion, !chipsSettled else {
+                chipsSettled = true
+                return
+            }
+            chipsSettled = true
+        }
+    }
+
+    private var sheetContent: some View {
+        VStack(alignment: .leading, spacing: 7) {
+            metaRow
 
             if card.isUnreviewed {
                 UnreviewedBanner(
@@ -84,91 +103,110 @@ struct CardFrontView: View {
             }
 
             Spacer(minLength: 0)
-            CardFooter(
-                sourcesAction: { onOpenDetail(.about) },
-                flipTitle: store.t("card.flipToSafety"),
-                flipIcon: "arrows-clockwise-bold",
-                prominent: true,
-                onFlip: onFlip
-            )
-        }
-        .padding(.horizontal, 14)
-        .padding(.top, 18)
-        .padding(.bottom, 12)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-        .background(alignment: .topTrailing) {
-            if let moleculeAsset {
-                Image(moleculeAsset)
-                    .renderingMode(.template)
-                    .resizable()
-                    .scaledToFit()
-                    .foregroundStyle(PsyCardsColors.fg.opacity(0.085))
-                    .frame(width: 196, height: 196)
-                    .mask {
-                        EllipticalGradient(
-                            colors: [.white, .white.opacity(0.55), .clear],
-                            center: UnitPoint(x: 0.65, y: 0.35),
-                            startRadiusFraction: 0.05,
-                            endRadiusFraction: 0.72
-                        )
-                    }
-                    .offset(x: 16, y: -4)
-                    .allowsHitTesting(false)
-                    .accessibilityHidden(true)
+            if !preview {
+                CardFooter(
+                    sourcesAction: { onOpenDetail(.about) },
+                    flipTitle: store.t("card.flipToSafety"),
+                    flipIcon: "arrows-clockwise-bold",
+                    prominent: true,
+                    onFlip: onFlip,
+                    onSpin: onSpin
+                )
             }
         }
+        .padding(.horizontal, 12)
+        .padding(.top, 11)
+        .padding(.bottom, 10)
     }
 
-    // MARK: Header (tappable -> .about)
+    // MARK: Header (glowing white molecule & white title inside the coloured outer frame)
 
     private var header: some View {
-        let shownAliases = Array(card.aliases.prefix(4))
-        let extraAliases = max(0, card.aliases.count - shownAliases.count)
-        return Button {
-            onOpenDetail(.about)
+        Button {
+            if !preview { onOpenDetail(.about) }
         } label: {
-            VStack(alignment: .leading, spacing: 6) {
-                HStack(alignment: .firstTextBaseline, spacing: 8) {
+            ZStack(alignment: .trailing) {
+                if let moleculeAsset {
+                    ZStack {
+                        Circle()
+                            .fill(
+                                RadialGradient(
+                                    colors: [.white.opacity(0.24), .white.opacity(0.08), .clear],
+                                    center: .center,
+                                    startRadius: 0,
+                                    endRadius: 42
+                                )
+                            )
+                            .frame(width: 84, height: 84)
+                        Image(moleculeAsset)
+                            .renderingMode(.template)
+                            .resizable()
+                            .scaledToFit()
+                            .foregroundStyle(.white)
+                            .frame(width: 68, height: 68)
+                            .opacity(card.isUnreviewed ? 0.72 : 0.92)
+                            .shadow(color: .white.opacity(0.72), radius: 2.5)
+                            .shadow(color: .white.opacity(0.4), radius: 8)
+                    }
+                    .padding(.trailing, 34)
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+                }
+
+                HStack(alignment: .center, spacing: 8) {
                     Text(formattedName)
                         .font(.system(size: formattedName.count > 11 ? displayTitleCompact : displayTitleLarge, weight: .heavy))
-                        .tracking(formattedName.count > 11 ? -0.6 : -1.2)
-                        .foregroundStyle(PsyCardsColors.fg)
+                        .tracking(formattedName.count > 11 ? -0.6 : -1.1)
+                        .foregroundStyle(.white)
+                        .shadow(color: .black.opacity(0.2), radius: 2, y: 1)
                         .lineLimit(2)
                         .minimumScaleFactor(0.72)
                         .multilineTextAlignment(.leading)
                     Spacer(minLength: 4)
-                    PhIcon("info-bold", size: 13)
-                        .foregroundStyle(PsyCardsColors.fgMute)
-                        .frame(width: 30, height: 30)
-                        .background(PsyCardsColors.fg.opacity(0.08), in: .circle)
-                        .overlay(Circle().strokeBorder(PsyCardsColors.tileEdge))
-                }
-                FlowLayout(spacing: 6, lineSpacing: 4) {
-                    Text(card.groupLabel)
-                        .font(.caption2.weight(.heavy))
-                        .tracking(1.0)
-                        .textCase(.uppercase)
-                        .foregroundStyle(card.isUnreviewed ? PsyCardsColors.fg : PsyCardsColors.ink)
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 3)
-                        .background(hue, in: .capsule)
-                    if !shownAliases.isEmpty {
-                        let suffix = extraAliases > 0 ? " · +\(extraAliases)" : ""
-                        Text(shownAliases.joined(separator: " · ") + suffix)
-                            .font(.footnote)
-                            .foregroundStyle(PsyCardsColors.fgMute)
-                            .fixedSize(horizontal: false, vertical: true)
+                    if !preview {
+                        PhIcon("info-bold", size: 13)
+                            .foregroundStyle(.white.opacity(0.94))
+                            .frame(width: 30, height: 30)
+                            .background(.white.opacity(0.18), in: .circle)
+                            .overlay(Circle().strokeBorder(.white.opacity(0.32), lineWidth: 1))
                     }
                 }
             }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
+            .frame(minHeight: 54, alignment: .leading)
             .frame(maxWidth: .infinity, alignment: .leading)
             .contentShape(.rect)
         }
         .buttonStyle(.plain)
+        .allowsHitTesting(!preview)
         .accessibilityElement(children: .combine)
-        .accessibilityAddTraits([.isHeader, .isButton])
+        .accessibilityAddTraits(preview ? [.isHeader] : [.isHeader, .isButton])
         .accessibilityHint(store.t("card.details", ["name": formattedName]))
         .accessibilityIdentifier("card-header-about")
+    }
+
+    private var metaRow: some View {
+        let shownAliases = Array(card.aliases.prefix(4))
+        let extraAliases = max(0, card.aliases.count - shownAliases.count)
+        return FlowLayout(spacing: 6, lineSpacing: 4) {
+            Text(card.groupLabel)
+                .font(.caption2.weight(.heavy))
+                .tracking(1.0)
+                .textCase(.uppercase)
+                .foregroundStyle(card.isUnreviewed ? PsyCardsColors.fg : PsyCardsColors.ink)
+                .padding(.horizontal, 8)
+                .padding(.vertical, 3)
+                .background(hue, in: .capsule)
+            if !shownAliases.isEmpty {
+                let suffix = extraAliases > 0 ? " · +\(extraAliases)" : ""
+                Text(shownAliases.joined(separator: " · ") + suffix)
+                    .font(.footnote)
+                    .foregroundStyle(PsyCardsColors.fgMute)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .padding(.bottom, 1)
     }
 
     // MARK: Dose (with LD50, Body & Routes header controls)
@@ -428,7 +466,7 @@ struct CardFrontView: View {
                     .foregroundStyle(PsyCardsColors.fgMute)
             }
             if let curve = effectCurve {
-                EffectMiniCurveView(curve: curve, hue: hue)
+                EffectMiniCurveView(curve: curve, hue: hue, isLSD: card.key == "lsd", preview: preview)
                     .frame(height: 36)
             }
             HStack(alignment: .top, spacing: 8) {
@@ -500,7 +538,8 @@ struct CardFrontView: View {
             }
         }
         VStack(alignment: .leading, spacing: 5) {
-            ForEach(effects) { effect in
+            ForEach(Array(effects.enumerated()), id: \.element.id) { index, effect in
+                let settled = preview || reduceMotion || chipsSettled
                 HStack(spacing: 6) {
                     PhIcon(effect.icon, size: 13)
                         .foregroundStyle(hue)
@@ -510,6 +549,15 @@ struct CardFrontView: View {
                         .foregroundStyle(PsyCardsColors.fg)
                         .fixedSize(horizontal: false, vertical: true)
                 }
+                .opacity(settled ? 1 : 0.72)
+                .offset(y: settled ? 0 : 5)
+                .scaleEffect(settled ? 1 : 0.985)
+                .animation(
+                    preview || reduceMotion
+                        ? nil
+                        : .timingCurve(0.22, 1, 0.36, 1, duration: 0.52).delay(Double(min(index, 7)) * 0.055),
+                    value: chipsSettled
+                )
             }
         }
     }
@@ -540,36 +588,112 @@ struct CardFrontView: View {
     }
 }
 
-// MARK: - Compact Effects-Over-Time Mini Curve (26 + 6 bars)
+// MARK: - Compact Effects-Over-Time Mini Curve (26 + 6 bars) + Bicycle Day (19 April)
 
 struct EffectMiniCurveView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let curve: EffectCurve
     let hue: Color
+    var isLSD: Bool = false
+    var preview: Bool = false
+
+    @State private var bikeProgress: CGFloat = 0
+    @State private var didRideBike = false
+
+    private static var isBicycleDay: Bool {
+        let components = Calendar.current.dateComponents([.month, .day], from: Date())
+        return components.month == 4 && components.day == 19
+    }
 
     var body: some View {
-        Canvas { context, size in
-            let count = curve.bars.count
-            guard count > 0 else { return }
-            let gap: CGFloat = 2
-            let barWidth = max(2, (size.width - gap * CGFloat(count - 1)) / CGFloat(count))
+        let showBike = isLSD && !preview && !reduceMotion && Self.isBicycleDay
+        GeometryReader { geo in
+            let size = geo.size
+            ZStack(alignment: .topLeading) {
+                Canvas { context, sz in
+                    let count = curve.bars.count
+                    guard count > 0 else { return }
+                    let gap: CGFloat = 2
+                    let barWidth = max(2, (sz.width - gap * CGFloat(count - 1)) / CGFloat(count))
 
-            for (index, bar) in curve.bars.enumerated() {
-                let x = CGFloat(index) * (barWidth + gap)
-                let h = max(3, size.height * CGFloat(bar.height))
-                let rect = CGRect(x: x, y: size.height - h, width: barWidth, height: h)
-                let opacity: Double = switch bar.phase {
-                case .onset: 0.62
-                case .peak: 1.0
-                case .comedown: 0.52
-                case .after: 0.28
+                    for (index, bar) in curve.bars.enumerated() {
+                        let x = CGFloat(index) * (barWidth + gap)
+                        let h = max(3, sz.height * CGFloat(bar.height))
+                        let rect = CGRect(x: x, y: sz.height - h, width: barWidth, height: h)
+                        let opacity: Double = switch bar.phase {
+                        case .onset: 0.62
+                        case .peak: 1.0
+                        case .comedown: 0.52
+                        case .after: 0.28
+                        }
+                        context.fill(
+                            Path(roundedRect: rect, cornerRadius: barWidth / 2),
+                            with: .color(hue.opacity(opacity))
+                        )
+                    }
                 }
-                context.fill(
-                    Path(roundedRect: rect, cornerRadius: barWidth / 2),
-                    with: .color(hue.opacity(opacity))
-                )
+
+                if showBike && curve.bars.count >= 2 && size.width > 0 {
+                    let count = curve.bars.count
+                    let t = Double(bikeProgress)
+                    let fIndex = t * Double(count - 1)
+                    let i0 = min(count - 1, max(0, Int(floor(fIndex))))
+                    let i1 = min(count - 1, i0 + 1)
+                    let frac = fIndex - Double(i0)
+                    let h0 = CGFloat(curve.bars[i0].height)
+                    let h1 = CGFloat(curve.bars[i1].height)
+                    let y = size.height - max(3, size.height * (h0 + (h1 - h0) * CGFloat(frac)))
+                    let x = size.width * CGFloat(t)
+                    let dx = max(1, size.width / CGFloat(count - 1))
+                    let dy = -(h1 - h0) * size.height
+                    let slope = min(32, max(-32, atan2(dy, dx) * 180 / .pi))
+                    let fadeIn = min(1.0, t / 0.08)
+                    let fadeOut = min(1.0, (1.0 - t) / 0.08)
+
+                    BicycleSilhouette()
+                        .stroke(PsyCardsColors.fg, style: StrokeStyle(lineWidth: 1.3, lineCap: .round, lineJoin: .round))
+                        .frame(width: 18, height: 12)
+                        .shadow(color: .black.opacity(0.7), radius: 1.5)
+                        .rotationEffect(.degrees(Double(slope)), anchor: .bottom)
+                        .position(x: x, y: max(6, y - 6))
+                        .opacity(fadeIn * fadeOut)
+                        .allowsHitTesting(false)
+                }
             }
         }
         .accessibilityHidden(true)
+        .onAppear {
+            guard showBike && !didRideBike else { return }
+            didRideBike = true
+            bikeProgress = 0
+            withAnimation(.linear(duration: 5.6).delay(0.4)) {
+                bikeProgress = 1
+            }
+        }
+    }
+}
+
+private struct BicycleSilhouette: Shape {
+    func path(in rect: CGRect) -> Path {
+        let sx = rect.width / 24
+        let sy = rect.height / 16
+        var p = Path()
+        p.addEllipse(in: CGRect(x: 1.1 * sx, y: 7.1 * sy, width: 7.8 * sx, height: 7.8 * sy))
+        p.addEllipse(in: CGRect(x: 15.1 * sx, y: 7.1 * sy, width: 7.8 * sx, height: 7.8 * sy))
+        p.move(to: CGPoint(x: 5 * sx, y: 11 * sy))
+        p.addLine(to: CGPoint(x: 9 * sx, y: 4.5 * sy))
+        p.addLine(to: CGPoint(x: 16 * sx, y: 4.5 * sy))
+        p.addLine(to: CGPoint(x: 19 * sx, y: 11 * sy))
+        p.move(to: CGPoint(x: 9 * sx, y: 4.5 * sy))
+        p.addLine(to: CGPoint(x: 11.6 * sx, y: 11 * sy))
+        p.addLine(to: CGPoint(x: 5 * sx, y: 11 * sy))
+        p.move(to: CGPoint(x: 11.6 * sx, y: 11 * sy))
+        p.addLine(to: CGPoint(x: 16 * sx, y: 4.5 * sy))
+        p.move(to: CGPoint(x: 7.6 * sx, y: 3.6 * sy))
+        p.addLine(to: CGPoint(x: 10.6 * sx, y: 3.6 * sy))
+        p.move(to: CGPoint(x: 15.4 * sx, y: 2.8 * sy))
+        p.addLine(to: CGPoint(x: 17.8 * sx, y: 2.8 * sy))
+        return p
     }
 }
 
@@ -579,11 +703,13 @@ struct CardBackView: View {
     @Environment(DataPackStore.self) private var store
     @Environment(LocalInfoStore.self) private var localInfo
     let card: SubstanceCardData
+    var showsShadow: Bool = true
     let onFlip: () -> Void
     let onOpenDetail: (CardDetailRoute) -> Void
     let onSelectCombo: (String) -> Void
+    var onSpin: (() -> Void)? = nil
 
-    @ScaledMetric(relativeTo: .title2) private var backHeaderSize: CGFloat = 24
+    @ScaledMetric(relativeTo: .title2) private var backHeaderSize: CGFloat = 22
 
     private var content: CardContent { card.content }
     private var hue: Color {
@@ -594,10 +720,19 @@ struct CardBackView: View {
     private static let maxCaution = 6
 
     var body: some View {
-        let organisations = localInfo.organisations(for: card.key)
-        VStack(alignment: .leading, spacing: 8) {
+        CardSurface(card: card, side: .back, showsShadow: showsShadow) {
             header
-                .padding(.bottom, 2)
+        } sheet: {
+            sheetContent
+        }
+    }
+
+    private var sheetContent: some View {
+        let organisations = localInfo.organisations(for: card.key)
+        return VStack(alignment: .leading, spacing: 7) {
+            if card.isUnreviewed {
+                UnreviewedBanner(variant: .compact)
+            }
 
             if let risks = content.risks, !risks.isEmpty {
                 risksTile(risks)
@@ -624,34 +759,34 @@ struct CardBackView: View {
                 flipTitle: store.t("card.faceDose"),
                 flipIcon: "arrows-counter-clockwise-bold",
                 prominent: false,
-                onFlip: onFlip
+                onFlip: onFlip,
+                onSpin: onSpin
             )
         }
-        .padding(.horizontal, 14)
-        .padding(.top, 18)
-        .padding(.bottom, 12)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        .padding(.horizontal, 12)
+        .padding(.top, 11)
+        .padding(.bottom, 10)
     }
 
     private var header: some View {
-        HStack(alignment: .top, spacing: 8) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(PsyCardsColors.formattedDisplayName(card.displayName))
-                    .font(.caption.weight(.heavy))
-                    .tracking(1.2)
-                    .textCase(.uppercase)
-                    .foregroundStyle(hue)
-                Text(store.t("card.flipToSafety"))
-                    .font(.system(size: backHeaderSize, weight: .heavy))
-                    .tracking(-0.7)
-                    .foregroundStyle(PsyCardsColors.fg)
-                    .accessibilityAddTraits(.isHeader)
-            }
-            Spacer(minLength: 4)
-            if card.isUnreviewed {
-                UnreviewedBanner(variant: .compact)
-            }
+        VStack(alignment: .leading, spacing: 2) {
+            Text(PsyCardsColors.formattedDisplayName(card.displayName))
+                .font(.caption.weight(.heavy))
+                .tracking(1.2)
+                .textCase(.uppercase)
+                .foregroundStyle(.white.opacity(0.84))
+                .shadow(color: .black.opacity(0.14), radius: 1, y: 1)
+            Text(store.t("card.flipToSafety"))
+                .font(.system(size: backHeaderSize, weight: .heavy))
+                .tracking(-0.6)
+                .foregroundStyle(.white)
+                .shadow(color: .black.opacity(0.18), radius: 2, y: 1)
+                .accessibilityAddTraits(.isHeader)
         }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 8)
+        .frame(minHeight: 54, alignment: .leading)
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     // MARK: Risks
@@ -868,34 +1003,42 @@ struct CardBackView: View {
                 }
             }
 
-            if let country, country.emergency.poison != nil || country.callingForHelp != nil {
-                FlowLayout(spacing: 12, lineSpacing: 6) {
-                    if let poison = country.emergency.poison, let url = LocalInfoStore.telURL(poison.phone) {
-                        Link(destination: url) {
-                            HStack(spacing: 5) {
-                                PhIcon("first-aid-kit-fill", size: 13)
-                                Text(store.t("card.poisonCentre", ["number": poison.phone]))
-                                    .font(.caption.weight(.heavy))
+            if let country, country.emergency.poison != nil || country.emergency.poisonNote != nil || country.callingForHelp != nil {
+                VStack(alignment: .leading, spacing: 4) {
+                    FlowLayout(spacing: 12, lineSpacing: 6) {
+                        if let poison = country.emergency.poison, let url = LocalInfoStore.telURL(poison.phone) {
+                            Link(destination: url) {
+                                HStack(spacing: 5) {
+                                    PhIcon("first-aid-kit-fill", size: 13)
+                                    Text(store.t("card.poisonCentre", ["number": poison.phone]))
+                                        .font(.caption.weight(.heavy))
+                                }
+                                .foregroundStyle(PsyCardsColors.emergencyInk)
+                                .frame(minHeight: 36)
                             }
-                            .foregroundStyle(PsyCardsColors.emergencyInk)
-                            .frame(minHeight: 36)
+                            .accessibilityHint(poison.name)
                         }
-                        .accessibilityHint(poison.name)
+                        if country.callingForHelp != nil {
+                            Button {
+                                onOpenDetail(.emergency)
+                            } label: {
+                                HStack(spacing: 4) {
+                                    Text(store.t("card.policeQuestion"))
+                                    PhIcon("caret-right-bold", size: 9)
+                                }
+                                .font(.caption.weight(.heavy))
+                                .foregroundStyle(PsyCardsColors.emergencyInk)
+                                .frame(minHeight: 36)
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityIdentifier("police-question")
+                        }
                     }
-                    if country.callingForHelp != nil {
-                        Button {
-                            onOpenDetail(.emergency)
-                        } label: {
-                            HStack(spacing: 4) {
-                                Text(store.t("card.policeQuestion"))
-                                PhIcon("caret-right-bold", size: 9)
-                            }
-                            .font(.caption.weight(.heavy))
-                            .foregroundStyle(PsyCardsColors.emergencyInk)
-                            .frame(minHeight: 36)
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityIdentifier("police-question")
+                    if let poisonNote = country.emergency.poisonNote, !poisonNote.isEmpty {
+                        Text(poisonNote)
+                            .font(.caption2)
+                            .foregroundStyle(PsyCardsColors.emergencyInk.opacity(0.8))
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                 }
                 .padding(.top, 4)
@@ -1111,6 +1254,7 @@ struct CardFooter: View {
     let flipIcon: String
     let prominent: Bool
     let onFlip: () -> Void
+    var onSpin: (() -> Void)? = nil
 
     var body: some View {
         HStack(spacing: 8) {
@@ -1132,6 +1276,11 @@ struct CardFooter: View {
                 .contentShape(.rect)
             }
             .buttonStyle(.plain)
+            .simultaneousGesture(
+                LongPressGesture(minimumDuration: 0.45)
+                    .onEnded { _ in onSpin?() },
+                isEnabled: onSpin != nil
+            )
             Spacer(minLength: 4)
             FlipButton(title: flipTitle, icon: flipIcon, prominent: prominent, action: onFlip)
         }
@@ -1260,6 +1409,20 @@ struct OrganisationRow: View {
                             .foregroundStyle(PsyCardsColors.fg)
                             .padding(.horizontal, 8)
                             .padding(.vertical, 3)
+                            .overlay(Capsule().strokeBorder(PsyCardsColors.tileEdge))
+                        }
+                    }
+                    if let kdURL = organisation.knowdrugsLink(locale: store.locale) {
+                        Link(destination: kdURL) {
+                            HStack(spacing: 3) {
+                                PhIcon("arrow-square-out-bold", size: 10)
+                                Text(store.t("card.knowdrugs"))
+                            }
+                            .font(.caption2.weight(.heavy))
+                            .foregroundStyle(PsyCardsColors.fg)
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 3)
+                            .background(PsyCardsColors.fg.opacity(0.06), in: .capsule)
                             .overlay(Capsule().strokeBorder(PsyCardsColors.tileEdge))
                         }
                     }

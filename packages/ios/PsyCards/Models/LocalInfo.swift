@@ -18,6 +18,8 @@ struct CountryInfo: Decodable, Hashable, Sendable, Identifiable {
     var drugChecking: String?
     var substances: [String: LegalEntry]
     var organisations: [Organisation]
+    var market: LocalMarket?
+    var advocacy: [AdvocacyOrganisation]?
 
     var id: String { country }
 
@@ -70,6 +72,7 @@ struct Organisation: Decodable, Hashable, Sendable, Identifiable {
     var substances: [String]
     var featured: Bool
     var description: [String: String]
+    var knowdrugs: [String: String]? = nil
 
     var link: URL? { url.flatMap(URL.init(string:)) }
 
@@ -77,6 +80,69 @@ struct Organisation: Decodable, Hashable, Sendable, Identifiable {
     var rankScore: Int {
         (featured ? 4 : 0) + (scope == "national" ? 2 : scope == "online" ? 1 : 0)
     }
+
+    func description(locale: String) -> String? {
+        description[locale] ?? description["en"]
+    }
+
+    func knowdrugsLink(locale: String) -> URL? {
+        (knowdrugs?[locale] ?? knowdrugs?["en"]).flatMap(URL.init(string:))
+    }
+}
+
+struct LocalMarket: Decodable, Hashable, Sendable {
+    var currency: String
+    var items: [LocalPriceItem]
+}
+
+struct LocalPriceItem: Decodable, Hashable, Sendable, Identifiable {
+    var substance: String
+    var product: String
+    var productKey: String
+    var unit: String
+    var price: MarketStats?
+    var purity: PurityStats?
+    var year: Int
+    var sourceTitle: String
+    var sourceUrl: String
+
+    var id: String { "\(substance)-\(productKey)-\(year)-\(sourceTitle)" }
+}
+
+struct MarketStats: Decodable, Hashable, Sendable {
+    var min: Double?
+    var max: Double?
+    var mean: Double?
+    var median: Double?
+    var mode: Double?
+    var typical: Double?
+    var iqrLow: Double?
+    var iqrHigh: Double?
+}
+
+struct PurityStats: Decodable, Hashable, Sendable {
+    var min: Double?
+    var max: Double?
+    var mean: Double?
+    var median: Double?
+    var mode: Double?
+    var typical: Double?
+    var iqrLow: Double?
+    var iqrHigh: Double?
+    var unit: String
+    var n: Int?
+    var expressedAs: String?
+}
+
+struct AdvocacyOrganisation: Decodable, Hashable, Sendable, Identifiable {
+    var id: String
+    var name: String
+    var country: String
+    var url: String
+    var focus: [String]
+    var description: [String: String]
+
+    var link: URL? { URL(string: url) }
 
     func description(locale: String) -> String? {
         description[locale] ?? description["en"]
@@ -161,21 +227,26 @@ final class LocalInfoStore {
         }
     }
 
-    /// Substance-specific services first, then general ones (not poison
-    /// centres, which the emergency tile already shows), ranked by
-    /// `featured*4 + (national?2:online?1:0)` matching web `local-info.ts`.
-    func organisations(for key: String, limit: Int? = nil) -> [Organisation] {
+    /// All matching services (excluding poison centres), ranked with
+    /// substance-specific entries first (web `orderedOrganisations`).
+    func allOrganisations(for key: String) -> [Organisation] {
         guard let current else { return [] }
-        let cap = limit ?? Self.maxOrganisations
         let shown = current.organisations.filter { !$0.services.contains("poison-centre") }
         let specific = Self.rank(shown.filter { $0.substances.contains(key) })
         let general = Self.rank(shown.filter { $0.substances.contains("all") })
         var picked: [Organisation] = []
         for org in specific + general where !picked.contains(org) {
             picked.append(org)
-            if picked.count == cap { break }
         }
         return picked
+    }
+
+    /// Substance-specific services first, then general ones (not poison
+    /// centres, which the emergency tile already shows), ranked by
+    /// `featured*4 + (national?2:online?1:0)` matching web `local-info.ts`.
+    func organisations(for key: String, limit: Int? = nil) -> [Organisation] {
+        let cap = limit ?? Self.maxOrganisations
+        return Array(allOrganisations(for: key).prefix(cap))
     }
 
     static func rank(_ orgs: [Organisation]) -> [Organisation] {

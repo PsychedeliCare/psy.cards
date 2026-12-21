@@ -102,11 +102,71 @@ enum PsyCardsColors {
 
     // MARK: Card surfaces (web styles/substance-card.css)
 
-    /// Card face: ink-2 with a 6% wash of the category hue (desaturated for unreviewed).
+    /// Card face: ink-2 with a 5% wash of the category hue (desaturated for unreviewed).
     static func face(_ group: String, unreviewed: Bool = false) -> Color {
         let hue = self.group(group)
         let mixed = unreviewed ? ink3.mix(with: hue, by: 0.34, in: .perceptual) : hue
-        return ink2.mix(with: mixed, by: 0.06, in: .perceptual)
+        return ink2.mix(with: mixed, by: 0.055, in: .perceptual)
+    }
+
+    /// Face surface per card side (front slightly brighter than back, matching `substance-card.css`).
+    static func cardFace(_ group: String, side: CardSide, unreviewed: Bool = false) -> Color {
+        let hue = self.group(group)
+        let mixed = unreviewed ? ink3.mix(with: hue, by: 0.34, in: .perceptual) : hue
+        if side == .back {
+            return Color(hex: 0x0C0C0E).mix(with: mixed, by: 0.04, in: .perceptual)
+        }
+        return ink2.mix(with: mixed, by: 0.05, in: .perceptual)
+    }
+
+    /// Deepened, saturated outer frame hue for front cards and popovers.
+    static func frameHue(_ group: String, unreviewed: Bool = false) -> Color {
+        let base = self.group(group)
+        if unreviewed {
+            return Color(hex: 0x4D4E55).mix(with: base, by: 0.28, in: .perceptual)
+        }
+        return base.mix(with: .black, by: 0.26, in: .perceptual)
+    }
+
+    /// Darkened outer frame hue for card reverse faces.
+    static func backFrameHue(_ group: String, unreviewed: Bool = false) -> Color {
+        let base = self.group(group)
+        if unreviewed {
+            return Color(hex: 0x26272C).mix(with: base, by: 0.18, in: .perceptual)
+        }
+        return Color(hex: 0x18181D).mix(with: base, by: 0.42, in: .perceptual)
+    }
+
+    /// 155° gradient for the coloured outer frame wrapping substance cards and popovers.
+    static func frameGradient(_ group: String, side: CardSide = .front, unreviewed: Bool = false) -> LinearGradient {
+        let hue = side == .back ? backFrameHue(group, unreviewed: unreviewed) : frameHue(group, unreviewed: unreviewed)
+        let darkenTop = side == .back ? 0.08 : 0.05
+        let darkenBottom = side == .back ? 0.18 : 0.14
+        return LinearGradient(
+            stops: [
+                .init(color: hue.mix(with: .black, by: darkenTop, in: .perceptual), location: 0),
+                .init(color: hue, location: 0.44),
+                .init(color: hue.mix(with: .black, by: darkenBottom, in: .perceptual), location: 1),
+            ],
+            startPoint: .topLeading,
+            endPoint: .bottomTrailing
+        )
+    }
+
+    /// Narrow outer frame gradient for an arbitrary hue (used by list rows and combo cards).
+    static func narrowFrameGradient(_ baseHue: Color, unreviewed: Bool = false) -> LinearGradient {
+        let hue = unreviewed
+            ? Color(hex: 0x4D4E55).mix(with: baseHue, by: 0.28, in: .perceptual)
+            : baseHue.mix(with: .black, by: 0.26, in: .perceptual)
+        return LinearGradient(
+            stops: [
+                .init(color: hue.mix(with: .black, by: 0.05, in: .perceptual), location: 0),
+                .init(color: hue, location: 0.44),
+                .init(color: hue.mix(with: .black, by: 0.14, in: .perceptual), location: 1),
+            ],
+            startPoint: .topLeading,
+            endPoint: .bottomTrailing
+        )
     }
 
     static let tile = fg.opacity(0.045)

@@ -1,11 +1,26 @@
 package cards.psy.app.ui.card
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import cards.psy.app.generated.GeneratedMolecules
+import kotlinx.coroutines.delay
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -109,9 +124,12 @@ fun CardFront(
     onOpenDetail: (CardDetail) -> Unit,
     modifier: Modifier = Modifier,
     minHeight: Dp = 0.dp,
+    preview: Boolean = false,
+    onSpin: (() -> Unit)? = null,
 ) {
     val pack = LocalPack.current
     val body = LocalBody.current
+    val context = LocalContext.current
     val content = card.content
     val unreviewed = card.isUnreviewed
     val rawHue = PsyColors.group(card.group)
@@ -131,89 +149,136 @@ fun CardFront(
     } else null
     val bodyConfigured = !body.isEmpty
     val formattedName = remember(card.displayName) { formatSubstanceTitle(card.displayName) }
-
-    Box(modifier) {
-        if (moleculeAsset != null) {
-            MoleculeWatermark(
-                assetName = moleculeAsset,
-                alpha = if (unreviewed) 0.08f else 0.12f,
-                modifier = Modifier
-                    .align(Alignment.TopEnd)
-                    .padding(top = 6.dp, end = 6.dp)
-                    .size(152.dp),
-            )
+    val reduceMotion = android.provider.Settings.Global.getFloat(
+        context.contentResolver,
+        android.provider.Settings.Global.ANIMATOR_DURATION_SCALE,
+        1f,
+    ) == 0f
+    var chipsSettled by remember(card.key) { mutableStateOf(preview || reduceMotion) }
+    LaunchedEffect(card.key) {
+        if (!preview && !reduceMotion && !chipsSettled) {
+            delay(40)
+            chipsSettled = true
         }
-        Column(
-            Modifier
-                .fillMaxWidth()
-                .heightIn(min = minHeight)
-                .padding(start = 14.dp, end = 14.dp, top = 18.dp, bottom = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            // Tappable header -> opens `about` detail modal
-            Column(
+    }
+
+    CardSurface(
+        card = card,
+        front = true,
+        showsShadow = !preview,
+        modifier = modifier,
+        header = {
+            val molRes = moleculeAsset?.let { GeneratedMolecules.byAsset[it] }
+            Box(
                 Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(12.dp))
-                    .clickable(role = Role.Button, onClickLabel = pack.t("card.details", "name" to card.displayName)) {
-                        onOpenDetail(CardDetail.about)
-                    }
-                    .padding(bottom = 2.dp)
+                    .then(
+                        if (!preview) {
+                            Modifier.clickable(role = Role.Button, onClickLabel = pack.t("card.details", "name" to card.displayName)) {
+                                onOpenDetail(CardDetail.about)
+                            }
+                        } else Modifier,
+                    )
+                    .padding(horizontal = 12.dp, vertical = 9.dp)
                     .testTag("card-header"),
-                verticalArrangement = Arrangement.spacedBy(5.dp),
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (molRes != null) {
+                    Box(
+                        Modifier
+                            .align(Alignment.CenterEnd)
+                            .padding(end = if (preview) 4.dp else 36.dp)
+                            .size(62.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Box(
+                            Modifier
+                                .size(62.dp)
+                                .background(
+                                    Brush.radialGradient(
+                                        listOf(Color.White.copy(alpha = 0.24f), Color.White.copy(alpha = 0.08f), Color.Transparent),
+                                    ),
+                                    CircleShape,
+                                ),
+                        )
+                        Image(
+                            painterResource(molRes),
+                            contentDescription = null,
+                            contentScale = ContentScale.Fit,
+                            colorFilter = ColorFilter.tint(Color.White),
+                            modifier = Modifier.size(54.dp).alpha(if (unreviewed) 0.72f else 0.92f),
+                        )
+                    }
+                }
+                Row(
+                    Modifier.fillMaxWidth().heightIn(min = 38.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
                     val long = formattedName.length > 11
                     Text(
                         formattedName,
-                        fontSize = if (long) 28.sp else 34.sp,
-                        lineHeight = if (long) 31.sp else 37.sp,
+                        fontSize = if (long) 25.sp else 32.sp,
+                        lineHeight = if (long) 28.sp else 35.sp,
                         fontWeight = FontWeight.Black,
-                        letterSpacing = if (long) (-0.7).sp else (-1.2).sp,
-                        color = PsyColors.fg,
+                        letterSpacing = if (long) (-0.6).sp else (-1.1).sp,
+                        color = Color.White,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false).semantics { heading() },
                     )
-                    Box(
-                        Modifier
-                            .size(30.dp)
-                            .background(PsyColors.fg.copy(alpha = 0.08f), CircleShape)
-                            .border(1.dp, PsyColors.tileEdge, CircleShape),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        PhIcon("info-bold", size = 14.dp, tint = PsyColors.fgMute)
+                    Spacer(Modifier.weight(1f))
+                    if (!preview) {
+                        Box(
+                            Modifier
+                                .size(30.dp)
+                                .background(Color.White.copy(alpha = 0.18f), CircleShape)
+                                .border(1.dp, Color.White.copy(alpha = 0.32f), CircleShape),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            PhIcon("info-bold", size = 14.dp, tint = Color.White.copy(alpha = 0.94f))
+                        }
                     }
                 }
-                // Category pill inline with up to 4 street names (+N overflow)
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                    itemVerticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        card.groupLabel.uppercase(),
-                        fontSize = 10.sp,
-                        fontWeight = FontWeight.Black,
-                        letterSpacing = 1.sp,
-                        color = PsyColors.ink,
-                        modifier = Modifier
-                            .background(hue, CircleShape)
-                            .padding(horizontal = 8.dp, vertical = 3.dp),
-                    )
-                    if (card.aliases.isNotEmpty()) {
-                        val shownAliases = card.aliases.take(4)
-                        val extraCount = card.aliases.size - shownAliases.size
-                        val aliasLine = buildString {
-                            append(shownAliases.joinToString(" · "))
-                            if (extraCount > 0) append(" · +$extraCount")
-                        }
-                        Text(
-                            aliasLine,
-                            fontSize = 12.sp,
-                            color = PsyColors.fgMute,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
-                        )
+            }
+        },
+    ) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .heightIn(min = (minHeight - 60.dp).coerceAtLeast(0.dp))
+                .padding(horizontal = 12.dp, vertical = 10.dp),
+            verticalArrangement = Arrangement.spacedBy(7.dp),
+        ) {
+            // Category pill inline with up to 4 street names (+N overflow) inside the inner sheet
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+                itemVerticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    card.groupLabel.uppercase(),
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.Black,
+                    letterSpacing = 1.sp,
+                    color = if (unreviewed) PsyColors.fg else PsyColors.ink,
+                    modifier = Modifier
+                        .background(hue, CircleShape)
+                        .padding(horizontal = 8.dp, vertical = 3.dp),
+                )
+                if (card.aliases.isNotEmpty()) {
+                    val shownAliases = card.aliases.take(4)
+                    val extraCount = card.aliases.size - shownAliases.size
+                    val aliasLine = buildString {
+                        append(shownAliases.joinToString(" · "))
+                        if (extraCount > 0) append(" · +$extraCount")
                     }
+                    Text(
+                        aliasLine,
+                        fontSize = 12.sp,
+                        color = PsyColors.fgMute,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
             }
 
@@ -336,7 +401,7 @@ fun CardFront(
                             onClick = if (canExpandTimeline) ({ onOpenDetail(CardDetail.timeline) }) else null,
                             onClickLabel = pack.t("timeline.open"),
                         ) {
-                            EffectsOverTimeTile(card, curve, hue)
+                            EffectsOverTimeTile(card, curve, hue, preview = preview)
                         }
                     }
                     if (showEffects) {
@@ -345,7 +410,7 @@ fun CardFront(
                             onClick = if (pwEffectCount > 0) ({ onOpenDetail(CardDetail.effects) }) else null,
                             onClickLabel = pack.t("effects.subjectiveEffects"),
                         ) {
-                            EffectsTileBody(effects, pwEffectCount, hue)
+                            EffectsTileBody(effects, pwEffectCount, hue, settled = chipsSettled, animate = !preview && !reduceMotion)
                         }
                     }
                 }
@@ -363,17 +428,20 @@ fun CardFront(
                 }
             }
 
-            Spacer(Modifier.weight(1f))
+            if (!preview) {
+                Spacer(Modifier.weight(1f))
 
-            // Footer
-            CardFooter(
-                showFlipButton = showFlipButton,
-                flipLabel = pack.t("card.flipToSafety"),
-                flipIcon = "arrows-clockwise-bold",
-                flipProminent = true,
-                onOpenSources = { onOpenDetail(CardDetail.about) },
-                onFlip = onFlip,
-            )
+                // Footer
+                CardFooter(
+                    showFlipButton = showFlipButton,
+                    flipLabel = pack.t("card.flipToSafety"),
+                    flipIcon = "arrows-clockwise-bold",
+                    flipProminent = true,
+                    onOpenSources = { onOpenDetail(CardDetail.about) },
+                    onFlip = onFlip,
+                    onSpin = onSpin,
+                )
+            }
         }
     }
 }
@@ -518,7 +586,7 @@ private fun ColumnScope.SpacingTileCompact(card: SubstanceCard, spacing: Spacing
 
 /** Front face "Effects over time" tile: mini 26+6 bar curve + come-up / ≈ peak / total stats. */
 @Composable
-private fun ColumnScope.EffectsOverTimeTile(card: SubstanceCard, curve: cards.psy.app.data.EffectCurveData?, hue: Color) {
+private fun ColumnScope.EffectsOverTimeTile(card: SubstanceCard, curve: cards.psy.app.data.EffectCurveData?, hue: Color, preview: Boolean = false) {
     val pack = LocalPack.current
     val timeline = remember(card.key, card.timing) { EffectCurveMath.buildTimeline(card.timing) }
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -528,7 +596,7 @@ private fun ColumnScope.EffectsOverTimeTile(card: SubstanceCard, curve: cards.ps
         }
     }
     if (curve != null) {
-        EffectCurveSparkline(curve, hue)
+        EffectCurveSparkline(curve, hue, isLsd = card.key == "lsd", preview = preview)
     }
     val stats = buildList {
         card.timing.onset?.let {
@@ -556,7 +624,13 @@ private fun ColumnScope.EffectsOverTimeTile(card: SubstanceCard, curve: cards.ps
 
 /** Curated effects list + `+N` Subjective Experience chip button. */
 @Composable
-private fun ColumnScope.EffectsTileBody(effects: List<CardEffect>, pwEffectCount: Int, hue: Color) {
+private fun ColumnScope.EffectsTileBody(
+    effects: List<CardEffect>,
+    pwEffectCount: Int,
+    hue: Color,
+    settled: Boolean = true,
+    animate: Boolean = false,
+) {
     val pack = LocalPack.current
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         TileHeading("sparkle-fill", pack.t("substanceCard.effects"), modifier = Modifier.weight(1f), iconColor = hue)
@@ -573,8 +647,27 @@ private fun ColumnScope.EffectsTileBody(effects: List<CardEffect>, pwEffectCount
         }
     }
     Column(Modifier.semantics(mergeDescendants = true) {}, verticalArrangement = Arrangement.spacedBy(5.dp)) {
-        effects.forEach { effect ->
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        effects.forEachIndexed { index, effect ->
+            val p by animateFloatAsState(
+                targetValue = if (settled) 1f else 0f,
+                animationSpec = tween(
+                    durationMillis = if (animate) 520 else 0,
+                    delayMillis = if (animate) index.coerceAtMost(7) * 55 else 0,
+                    easing = CubicBezierEasing(0.22f, 1f, 0.36f, 1f),
+                ),
+                label = "chip-settle-$index",
+            )
+            Row(
+                Modifier.graphicsLayer {
+                    alpha = 0.72f + 0.28f * p
+                    translationY = 5.dp.toPx() * (1f - p)
+                    val s = 0.985f + 0.015f * p
+                    scaleX = s
+                    scaleY = s
+                },
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
                 Box(Modifier.width(15.dp), contentAlignment = Alignment.Center) { PhIcon(effect.icon, size = 13.dp, tint = hue) }
                 Text(effect.label, fontSize = 12.sp, lineHeight = 15.sp, fontWeight = FontWeight.SemiBold, color = PsyColors.fg)
             }
@@ -604,6 +697,7 @@ fun CardBack(
     onPickCountry: () -> Unit,
     modifier: Modifier = Modifier,
     minHeight: Dp = 0.dp,
+    onSpin: (() -> Unit)? = null,
 ) {
     val pack = LocalPack.current
     val country = LocalCountry.current
@@ -619,29 +713,46 @@ fun CardBack(
     val hiddenCaution = card.caution.size - shownCaution.size
     val organisations = country.organisations(card.key)
 
-    Column(
-        modifier
-            .fillMaxWidth()
-            .heightIn(min = minHeight)
-            .padding(start = 14.dp, end = 14.dp, top = 18.dp, bottom = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        Row(Modifier.padding(bottom = 2.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(formatSubstanceTitle(card.displayName).uppercase(), fontSize = 11.sp, fontWeight = FontWeight.Black, letterSpacing = 1.2.sp, color = hue)
+    CardSurface(
+        card = card,
+        front = false,
+        modifier = modifier,
+        header = {
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 12.dp, vertical = 9.dp)
+                    .heightIn(min = 38.dp),
+                verticalArrangement = Arrangement.spacedBy(2.dp),
+            ) {
+                Text(
+                    formatSubstanceTitle(card.displayName).uppercase(),
+                    fontSize = 10.5.sp,
+                    fontWeight = FontWeight.Black,
+                    letterSpacing = 1.2.sp,
+                    color = Color.White.copy(alpha = 0.84f),
+                )
                 Text(
                     pack.t("card.flipToSafety"),
-                    fontSize = 24.sp,
+                    fontSize = 22.sp,
                     fontWeight = FontWeight.Black,
-                    letterSpacing = (-0.7).sp,
-                    color = PsyColors.fg,
+                    letterSpacing = (-0.6).sp,
+                    color = Color.White,
                     modifier = Modifier.semantics { heading() },
                 )
             }
+        },
+    ) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .heightIn(min = (minHeight - 60.dp).coerceAtLeast(0.dp))
+                .padding(horizontal = 12.dp, vertical = 10.dp),
+            verticalArrangement = Arrangement.spacedBy(7.dp),
+        ) {
             if (unreviewed) {
                 UnreviewedBanner(variant = UnreviewedBannerVariant.Compact)
             }
-        }
 
         // 1. Key risks
         content.risks?.takeIf { it.isNotEmpty() }?.let { risks ->
@@ -816,10 +927,13 @@ fun CardBack(
             flipProminent = false,
             onOpenSources = { onOpenDetail(CardDetail.about) },
             onFlip = onFlip,
+            onSpin = onSpin,
         )
+        }
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun CardFooter(
     showFlipButton: Boolean,
@@ -828,13 +942,18 @@ private fun CardFooter(
     flipProminent: Boolean,
     onOpenSources: () -> Unit,
     onFlip: () -> Unit,
+    onSpin: (() -> Unit)? = null,
 ) {
     val pack = LocalPack.current
     Row(Modifier.fillMaxWidth().padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         Row(
             Modifier
                 .clip(CircleShape)
-                .clickable(role = Role.Button, onClick = onOpenSources)
+                .combinedClickable(
+                    role = Role.Button,
+                    onClick = onOpenSources,
+                    onLongClick = onSpin,
+                )
                 .defaultMinSize(minHeight = 48.dp)
                 .padding(horizontal = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -947,8 +1066,9 @@ private fun EmergencyTile(overdose: Overdose, onOpenEmergencyInfo: () -> Unit) {
             }
         }
         val poison = info?.emergency?.poison
+        val poisonNote = info?.emergency?.poisonNote
         val calling = info?.callingForHelp
-        if (poison != null || calling != null) {
+        if (poison != null || !poisonNote.isNullOrBlank() || calling != null) {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 DashedDivider(color = PsyColors.emergency.copy(alpha = 0.35f))
                 FlowRow(
@@ -993,6 +1113,9 @@ private fun EmergencyTile(overdose: Overdose, onOpenEmergencyInfo: () -> Unit) {
                             }
                         }
                     }
+                }
+                if (!poisonNote.isNullOrBlank()) {
+                    Text(poisonNote, fontSize = 11.sp, lineHeight = 14.5.sp, color = PsyColors.emergencyInk.copy(alpha = 0.8f))
                 }
             }
         }

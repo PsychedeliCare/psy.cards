@@ -11,7 +11,11 @@ struct SubstanceDetailView: View {
 
     let substance: Substance
     var initialPresentation: CardDetailPresentation? = nil
+    var initialSide: CardSide = .front
+    var orderedKeys: [String] = []
+    var wrapPaging: Bool = false
     var onSelectSubstance: ((String) -> Void)? = nil
+    var onPageToSubstance: ((String, CardSide) -> Void)? = nil
     var onOpenSearch: (() -> Void)? = nil
 
     @State private var activeDetail: CardDetailPresentation?
@@ -24,11 +28,23 @@ struct SubstanceDetailView: View {
                 SubstanceCardDeck(
                     card: card,
                     moleculeAsset: card.details.hasStructure ? substance.molecule?.assetName : nil,
+                    initialSide: initialSide,
+                    orderedKeys: orderedKeys,
+                    wrapPaging: wrapPaging,
                     onOpenDetail: { detail in
                         activeDetail = CardDetailPresentation(detail: detail)
                     },
                     onSelectCombo: { partnerKey in
                         selectedPair = store.pair(a: substance.key, b: partnerKey)
+                    },
+                    onPageToSubstance: { nextKey, landingSide in
+                        if let onPageToSubstance {
+                            onPageToSubstance(nextKey, landingSide)
+                        } else if let onSelectSubstance {
+                            onSelectSubstance(nextKey)
+                        } else if let next = store.substance(key: nextKey) {
+                            pushedSubstance = next
+                        }
                     }
                 )
                 .frame(maxWidth: 1100)

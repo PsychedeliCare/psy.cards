@@ -119,6 +119,11 @@ import cards.psy.app.ui.components.linkLine
 import cards.psy.app.ui.theme.PsyColors
 import cards.psy.app.ui.theme.desaturate
 import cards.psy.app.ui.theme.formatSubstanceTitle
+import cards.psy.app.generated.GeneratedMolecules
+import androidx.compose.foundation.Image
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
@@ -138,7 +143,7 @@ private val ColumnHeaderHeight = 52.dp
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CombosScreen(
-    onOpenSubstance: (String) -> Unit,
+    onOpenSubstance: (key: String, orderedKeys: List<String>) -> Unit,
     onOpenCombo: (String, String) -> Unit,
     onOpenSearch: () -> Unit,
     modifier: Modifier = Modifier,
@@ -174,6 +179,7 @@ fun CombosScreen(
     var scale by rememberSaveable { mutableFloatStateOf(1f) }
     var showPicker by remember { mutableStateOf(false) }
     var showFilters by remember { mutableStateOf(false) }
+    var activeLegendKey by remember { mutableStateOf<String?>(null) }
     val horizontal = rememberScrollState()
     val vertical = rememberScrollState()
     val cell = (BaseCellSize * scale).roundToInt().dp
@@ -190,9 +196,10 @@ fun CombosScreen(
         if (pulled != null) return
         pulled = id
         haptics.performHapticFeedback(HapticFeedbackType.ContextClick)
+        val keys = visibleColumns.map { it.key }
         scope.launch {
             delay(130)
-            onOpenSubstance(column.key)
+            onOpenSubstance(column.key, keys)
         }
     }
 
@@ -206,135 +213,169 @@ fun CombosScreen(
             onOpenFilters = { showFilters = true },
         )
 
-        Box(
-            Modifier
-                .weight(1f)
-                .fillMaxWidth()
-                .pointerInput(Unit) {
-                    awaitEachGesture {
-                        awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
-                        do {
-                            val event = awaitPointerEvent(PointerEventPass.Initial)
-                            if (event.changes.count { it.pressed } >= 2) {
-                                val zoom = event.calculateZoom()
-                                if (zoom != 1f) scale = (scale * zoom).coerceIn(0.6f, 1.8f)
-                                event.changes.forEach { it.consume() }
+        Row(Modifier.weight(1f).fillMaxWidth()) {
+            Box(
+                Modifier
+                    .weight(1f)
+                    .fillMaxSize()
+                    .pointerInput(Unit) {
+                        awaitEachGesture {
+                            awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+                            do {
+                                val event = awaitPointerEvent(PointerEventPass.Initial)
+                                if (event.changes.count { it.pressed } >= 2) {
+                                    val zoom = event.calculateZoom()
+                                    if (zoom != 1f) scale = (scale * zoom).coerceIn(0.6f, 1.8f)
+                                    event.changes.forEach { it.consume() }
+                                }
+                            } while (event.changes.any { it.pressed })
+                        }
+                    },
+            ) {
+                Column(Modifier.fillMaxSize().verticalScroll(vertical).padding(top = ColumnHeaderHeight)) {
+                    Row {
+                        // Row headers: pinned horizontally, scroll with cells
+                        Column(Modifier.width(RowHeaderWidth).background(PsyColors.ink)) {
+                            visibleColumns.forEachIndexed { index, row ->
+                                val id = "row-${row.key}"
+                                val molAsset = pack.substance(row.key)?.molecule?.assetName
+                                StackCard(
+                                    column = row,
+                                    moleculeAsset = molAsset,
+                                    axis = StackAxis.Row,
+                                    slotWidth = RowHeaderWidth,
+                                    slotHeight = cell,
+                                    extends = index < visibleColumns.lastIndex,
+                                    pulled = pulled == id,
+                                    canHide = visibleColumns.size > 2,
+                                    onHide = { prefs.hideComboSubstance(row.key, allColumns) },
+                                    onClick = { pull(row, id) },
+                                    modifier = Modifier.testTag("combo-row-${row.slug}"),
+                                ) {
+                                    BasicText(
+                                        row.label,
+                                        style = TextStyle(
+                                            fontSize = 11.sp,
+                                            fontWeight = FontWeight.Black,
+                                            color = Color.White,
+                                            lineHeight = 12.sp,
+                                        ),
+                                        maxLines = 2,
+                                        autoSize = TextAutoSize.StepBased(minFontSize = 8.5.sp, maxFontSize = 11.sp, stepSize = 0.5.sp),
+                                        modifier = Modifier.fillMaxWidth().padding(start = 7.dp, end = if (visibleColumns.size > 2) 22.dp else 7.dp),
+                                    )
+                                }
                             }
-                        } while (event.changes.any { it.pressed })
+                            // "+" Add substances tail card on row axis
+                            AddAxisCard(
+                                width = RowHeaderWidth - 4.dp,
+                                height = cell,
+                                onClick = { showPicker = true },
+                                tag = "combo-add-row",
+                            )
+                        }
+                        Box(Modifier.horizontalScroll(horizontal)) {
+                            ComboGrid(visibleColumns, cellLookup, cell) { row, col ->
+                                onOpenCombo(row.key, col.key)
+                            }
+                        }
                     }
-                },
-        ) {
-            Column(Modifier.fillMaxSize().verticalScroll(vertical).padding(top = ColumnHeaderHeight)) {
-                Row {
-                    // Row headers: pinned horizontally, scroll with cells
-                    Column(Modifier.width(RowHeaderWidth).background(PsyColors.ink)) {
-                        visibleColumns.forEachIndexed { index, row ->
-                            val id = "row-${row.key}"
+
+                    CombosFooterNote(Modifier.padding(horizontal = 16.dp).padding(top = 18.dp, bottom = 32.dp))
+                }
+
+                // Column headers: pinned vertically, scroll with cells
+                Row(Modifier.fillMaxWidth().height(ColumnHeaderHeight).background(PsyColors.ink)) {
+                    // Top-left corner Search button
+                    Box(
+                        Modifier
+                            .width(RowHeaderWidth)
+                            .height(ColumnHeaderHeight)
+                            .padding(start = 6.dp, end = 8.dp, top = 6.dp, bottom = 4.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(PsyColors.ink3)
+                            .border(1.dp, PsyColors.tileEdge, RoundedCornerShape(10.dp))
+                            .clickable(role = Role.Button, onClick = onOpenSearch)
+                            .testTag("combos-corner-search"),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                            PhIcon("magnifying-glass-bold", size = 14.dp, tint = PsyColors.fgMute)
+                            Text(pack.t("comboTable.search"), fontSize = 11.5.sp, fontWeight = FontWeight.Bold, color = PsyColors.fgMute, maxLines = 1)
+                        }
+                    }
+                    Row(Modifier.horizontalScroll(horizontal)) {
+                        visibleColumns.forEachIndexed { index, column ->
+                            val id = "col-${column.key}"
+                            val oneWord = column.label.none { it == ' ' || it == '-' || it == '/' }
+                            val molAsset = pack.substance(column.key)?.molecule?.assetName
                             StackCard(
-                                column = row,
-                                axis = StackAxis.Row,
-                                slotWidth = RowHeaderWidth,
-                                slotHeight = cell,
+                                column = column,
+                                moleculeAsset = molAsset,
+                                axis = StackAxis.Column,
+                                slotWidth = cell,
+                                slotHeight = ColumnHeaderHeight,
                                 extends = index < visibleColumns.lastIndex,
                                 pulled = pulled == id,
                                 canHide = visibleColumns.size > 2,
-                                onHide = { prefs.hideComboSubstance(row.key, allColumns) },
-                                onClick = { pull(row, id) },
-                                modifier = Modifier.testTag("combo-row-${row.slug}"),
+                                onHide = { prefs.hideComboSubstance(column.key, allColumns) },
+                                onClick = { pull(column, id) },
+                                modifier = Modifier.testTag("combo-col-${column.slug}"),
                             ) {
                                 BasicText(
-                                    row.label,
+                                    column.label,
                                     style = TextStyle(
-                                        fontSize = 11.sp,
+                                        fontSize = 10.sp,
                                         fontWeight = FontWeight.Black,
-                                        color = if (row.isUnreviewed) PsyColors.fg else PsyColors.ink,
-                                        lineHeight = 12.sp,
+                                        color = Color.White,
+                                        lineHeight = 11.sp,
+                                        textAlign = TextAlign.Center,
                                     ),
-                                    maxLines = 2,
-                                    autoSize = TextAutoSize.StepBased(minFontSize = 8.5.sp, maxFontSize = 11.sp, stepSize = 0.5.sp),
-                                    modifier = Modifier.fillMaxWidth().padding(start = 8.dp, end = 20.dp),
+                                    maxLines = if (oneWord) 1 else 2,
+                                    autoSize = TextAutoSize.StepBased(minFontSize = if (oneWord) 6.sp else 8.sp, maxFontSize = 10.sp, stepSize = 0.5.sp),
+                                    modifier = Modifier.fillMaxWidth().padding(horizontal = 3.dp),
                                 )
                             }
                         }
-                        // "+" Add substances tail card on row axis
                         AddAxisCard(
-                            width = RowHeaderWidth - 4.dp,
-                            height = cell,
+                            width = cell,
+                            height = ColumnHeaderHeight - ColumnHeadroom,
                             onClick = { showPicker = true },
-                            tag = "combo-add-row",
+                            tag = "combo-add-col",
+                            modifier = Modifier.padding(top = ColumnHeadroom),
                         )
                     }
-                    Box(Modifier.horizontalScroll(horizontal)) {
-                        ComboGrid(visibleColumns, cellLookup, cell) { row, col ->
-                            onOpenCombo(row.key, col.key)
-                        }
-                    }
                 }
 
-                Legend(pack.combosPack.legend, Modifier.padding(horizontal = 16.dp).padding(top = 20.dp, bottom = 16.dp))
-                CombosFooterNote(Modifier.padding(horizontal = 16.dp).padding(bottom = 32.dp))
-            }
-
-            // Column headers: pinned vertically, scroll with cells
-            Row(Modifier.fillMaxWidth().height(ColumnHeaderHeight).background(PsyColors.ink)) {
-                // Top-left corner Search button
-                Box(
-                    Modifier
-                        .width(RowHeaderWidth)
-                        .height(ColumnHeaderHeight)
-                        .padding(start = 6.dp, end = 8.dp, top = 6.dp, bottom = 4.dp)
-                        .clip(RoundedCornerShape(10.dp))
-                        .background(PsyColors.ink3)
-                        .border(1.dp, PsyColors.tileEdge, RoundedCornerShape(10.dp))
-                        .clickable(role = Role.Button, onClick = onOpenSearch)
-                        .testTag("combos-corner-search"),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                        PhIcon("magnifying-glass-bold", size = 14.dp, tint = PsyColors.fgMute)
-                        Text(pack.t("comboTable.search"), fontSize = 11.5.sp, fontWeight = FontWeight.Bold, color = PsyColors.fgMute, maxLines = 1)
-                    }
-                }
-                Row(Modifier.horizontalScroll(horizontal)) {
-                    visibleColumns.forEachIndexed { index, column ->
-                        val id = "col-${column.key}"
-                        val oneWord = column.label.none { it == ' ' || it == '-' || it == '/' }
-                        StackCard(
-                            column = column,
-                            axis = StackAxis.Column,
-                            slotWidth = cell,
-                            slotHeight = ColumnHeaderHeight,
-                            extends = index < visibleColumns.lastIndex,
-                            pulled = pulled == id,
-                            canHide = visibleColumns.size > 2,
-                            onHide = { prefs.hideComboSubstance(column.key, allColumns) },
-                            onClick = { pull(column, id) },
-                            modifier = Modifier.testTag("combo-col-${column.slug}"),
-                        ) {
-                            BasicText(
-                                column.label,
-                                style = TextStyle(
-                                    fontSize = 10.sp,
-                                    fontWeight = FontWeight.Black,
-                                    color = if (column.isUnreviewed) PsyColors.fg else PsyColors.ink,
-                                    lineHeight = 11.sp,
-                                    textAlign = TextAlign.Center,
-                                ),
-                                maxLines = if (oneWord) 1 else 2,
-                                autoSize = TextAutoSize.StepBased(minFontSize = if (oneWord) 6.sp else 8.sp, maxFontSize = 10.sp, stepSize = 0.5.sp),
-                                modifier = Modifier.fillMaxWidth().padding(horizontal = 3.dp),
-                            )
-                        }
-                    }
-                    AddAxisCard(
-                        width = cell,
-                        height = ColumnHeaderHeight - ColumnHeadroom,
-                        onClick = { showPicker = true },
-                        tag = "combo-add-col",
-                        modifier = Modifier.padding(top = ColumnHeadroom),
+                // Dismiss backdrop when a LegendRail tooltip is open
+                if (activeLegendKey != null) {
+                    Box(
+                        Modifier
+                            .fillMaxSize()
+                            .clickable(
+                                interactionSource = remember { MutableInteractionSource() },
+                                indication = null,
+                            ) { activeLegendKey = null },
+                    )
+                    LegendTooltipCard(
+                        legend = pack.combosPack.legend,
+                        activeKey = activeLegendKey!!,
+                        onDismiss = { activeLegendKey = null },
+                        modifier = Modifier
+                            .align(Alignment.TopEnd)
+                            .padding(top = 12.dp, end = 8.dp),
                     )
                 }
             }
+
+            // Pinned trailing 44dp vertical LegendRail
+            LegendRail(
+                legend = pack.combosPack.legend,
+                activeKey = activeLegendKey,
+                onToggle = { key ->
+                    activeLegendKey = if (activeLegendKey == key) null else key
+                },
+            )
         }
     }
 
@@ -475,6 +516,7 @@ private val StackShape = RoundedCornerShape(8.dp)
 @Composable
 private fun StackCard(
     column: ComboColumn,
+    moleculeAsset: String?,
     axis: StackAxis,
     slotWidth: Dp,
     slotHeight: Dp,
@@ -488,8 +530,6 @@ private fun StackCard(
 ) {
     val pack = LocalPack.current
     val unreviewed = column.isUnreviewed
-    val rawHue = PsyColors.group(column.group)
-    val hue = if (unreviewed) lerp(PsyColors.ink3, desaturate(rawHue, 0.36f), 0.55f) else rawHue
     val isRow = axis == StackAxis.Row
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
@@ -502,6 +542,11 @@ private fun StackCard(
         if (pulled || pressed) spring(dampingRatio = 0.72f, stiffness = 815f) else spring(dampingRatio = 0.58f, stiffness = 340f),
         label = "lift",
     )
+    val pullX by animateDpAsState(
+        if (!isRow && (pulled || pressed)) (-4).dp else 0.dp,
+        spring(dampingRatio = 0.72f, stiffness = 815f),
+        label = "pullX",
+    )
     val lifted = (lift / (-7).dp).coerceIn(0f, 1f)
     val overlap = when {
         !extends -> 0.dp
@@ -510,11 +555,14 @@ private fun StackCard(
     }
     val visibleWidth = if (isRow) slotWidth - 4.dp else slotWidth
     val visibleHeight = if (isRow) slotHeight else slotHeight - ColumnHeadroom
+    val outerBrush = PsyColors.frameBrush(column.group, front = true, unreviewed = unreviewed)
+    val innerFace = PsyColors.face(column.group, unreviewed = unreviewed)
     val borderMod = if (unreviewed) {
         Modifier.dashedBorder(PsyColors.unreviewedBorder, cornerRadius = 8.dp, strokeWidth = 1.dp, dashLength = 4.dp, gapLength = 3.dp)
     } else {
-        Modifier.border(BorderStroke(1.dp, Brush.linearGradient(0f to Color.White.copy(alpha = 0.38f), 0.5f to Color.Transparent)), StackShape)
+        Modifier.border(BorderStroke(0.75.dp, Color.White.copy(alpha = 0.24f)), StackShape)
     }
+    val molRes = moleculeAsset?.let { GeneratedMolecules.byAsset[it] }
 
     Box(
         modifier
@@ -532,9 +580,14 @@ private fun StackCard(
                 }
             },
     ) {
-        Box(
+        Column(
             Modifier
-                .offset { IntOffset(0, ((if (isRow) 0.dp else ColumnHeadroom) + lift).roundToPx()) }
+                .offset {
+                    IntOffset(
+                        pullX.roundToPx(),
+                        ((if (isRow) 0.dp else ColumnHeadroom) + lift).roundToPx(),
+                    )
+                }
                 .wrapContentSize(Alignment.TopStart, unbounded = true)
                 .requiredSize(visibleWidth + if (isRow) 0.dp else overlap, visibleHeight + if (isRow) overlap else 0.dp)
                 .dropShadow(StackShape) {
@@ -544,27 +597,85 @@ private fun StackCard(
                     offset = if (isRow) Offset(0f, (-2).dp.toPx()) else Offset((-2).dp.toPx(), (5 * lifted).dp.toPx())
                 }
                 .clip(StackShape)
-                .background(Brush.verticalGradient(listOf(lerp(hue, Color.White, 0.06f), hue, lerp(hue, Color.Black, 0.08f))))
+                .background(outerBrush)
                 .then(borderMod)
                 .clickable(interactionSource = interaction, indication = null, role = Role.Button, onClickLabel = pack.t("search.substanceCard"), onClick = onClick)
                 .padding(bottom = if (isRow) overlap else 0.dp, end = if (isRow) 0.dp else overlap),
-            contentAlignment = if (isRow) Alignment.CenterStart else Alignment.Center,
         ) {
-            label()
-            if (isRow && canHide) {
-                Box(
-                    Modifier
-                        .align(Alignment.CenterEnd)
-                        .size(width = 32.dp, height = visibleHeight)
-                        .clip(RoundedCornerShape(topEnd = 8.dp, bottomEnd = 8.dp))
-                        .clickable(
-                            role = Role.Button,
-                            onClickLabel = pack.t("comboTable.hideSubstance", "label" to column.label),
-                            onClick = onHide,
-                        ),
-                    contentAlignment = Alignment.Center,
+            // Taller coloured header band (~56%) with white label + subtle white molecule silhouette
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .weight(0.56f),
+                contentAlignment = if (isRow) Alignment.CenterStart else Alignment.Center,
+            ) {
+                if (molRes != null) {
+                    Image(
+                        painterResource(molRes),
+                        contentDescription = null,
+                        contentScale = ContentScale.Fit,
+                        colorFilter = ColorFilter.tint(Color.White),
+                        modifier = Modifier
+                            .align(Alignment.CenterEnd)
+                            .padding(end = if (isRow && canHide) 18.dp else 3.dp)
+                            .size(if (isRow) 26.dp else 22.dp)
+                            .alpha(0.24f),
+                    )
+                }
+                label()
+                if (isRow && canHide) {
+                    Box(
+                        Modifier
+                            .align(Alignment.CenterEnd)
+                            .size(width = 26.dp, height = visibleHeight * 0.56f)
+                            .clip(RoundedCornerShape(topEnd = 8.dp))
+                            .clickable(
+                                role = Role.Button,
+                                onClickLabel = pack.t("comboTable.hideSubstance", "label" to column.label),
+                                onClick = onHide,
+                            ),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        PhIcon("x-bold", size = 9.5.dp, tint = Color.White.copy(alpha = 0.85f))
+                    }
+                }
+            }
+
+            // Concentric dark skeleton inner sheet below
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .weight(0.44f)
+                    .padding(horizontal = 2.dp)
+                    .padding(bottom = 2.dp)
+                    .clip(RoundedCornerShape(bottomStart = 6.dp, bottomEnd = 6.dp, topStart = 4.dp, topEnd = 4.dp))
+                    .background(innerFace)
+                    .padding(horizontal = 5.dp, vertical = 3.dp),
+            ) {
+                Column(
+                    Modifier.fillMaxSize(),
+                    verticalArrangement = Arrangement.spacedBy(2.5.dp, Alignment.CenterVertically),
                 ) {
-                    PhIcon("x-bold", size = 10.dp, tint = (if (unreviewed) PsyColors.fg else PsyColors.ink).copy(alpha = 0.6f))
+                    Box(
+                        Modifier
+                            .fillMaxWidth(0.74f)
+                            .height(2.5.dp)
+                            .background(Color.White.copy(alpha = 0.14f), CircleShape),
+                    )
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+                        Box(
+                            Modifier
+                                .weight(0.6f)
+                                .height(2.dp)
+                                .background(Color.White.copy(alpha = 0.08f), CircleShape),
+                        )
+                        Box(
+                            Modifier
+                                .weight(0.4f)
+                                .height(2.dp)
+                                .background(Color.White.copy(alpha = 0.06f), CircleShape),
+                        )
+                    }
                 }
             }
         }
@@ -851,48 +962,125 @@ private fun CombosFilterSheetContent(onClose: () -> Unit) {
 
 // -------------------------------------------------- Legend & Combo Card
 
-@OptIn(ExperimentalLayoutApi::class)
+private const val LEGEND_UNREVIEWED_KEY = "__unreviewed__"
+
+/** Pinned trailing 44dp vertical icon rail replacing the bottom legend block. */
 @Composable
-fun Legend(legend: List<StatusDefinition>, modifier: Modifier = Modifier) {
+private fun LegendRail(
+    legend: List<StatusDefinition>,
+    activeKey: String?,
+    onToggle: (String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val pack = LocalPack.current
-    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text(
-            pack.t("legend.ariaLabel").uppercase(),
-            fontSize = 12.5.sp,
-            fontWeight = FontWeight.Black,
-            letterSpacing = 1.2.sp,
-            color = PsyColors.fgMute,
-            modifier = Modifier.semantics { heading() },
-        )
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            legend.forEach { item ->
-                Row(
-                    Modifier
-                        .background(PsyColors.status(item.statusKey).copy(alpha = 0.35f), CircleShape)
-                        .padding(horizontal = 10.dp, vertical = 6.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(5.dp),
-                ) {
-                    StatusIcon(item.icon, size = 14.dp, tint = PsyColors.fg)
-                    Text(item.label, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = PsyColors.fg)
-                }
-            }
-            // 7th Legend item: Not yet peer-reviewed
+    Column(
+        modifier
+            .width(44.dp)
+            .fillMaxSize()
+            .background(PsyColors.ink2)
+            .border(width = 0.5.dp, color = PsyColors.fg.copy(alpha = 0.08f))
+            .verticalScroll(rememberScrollState())
+            .padding(vertical = 8.dp)
+            .testTag("legend-rail"),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        legend.forEach { item ->
+            val selected = activeKey == item.statusKey
+            val color = PsyColors.status(item.statusKey)
             Box(
                 Modifier
-                    .clip(CircleShape)
-                    .background(PsyColors.unreviewedBg)
-                    .dashedBorder(PsyColors.unreviewedBorder, 999.dp, 1.dp, 4.dp, 3.dp),
+                    .size(32.dp)
+                    .clip(RoundedCornerShape(9.dp))
+                    .background(color.copy(alpha = if (selected) 1f else 0.85f))
+                    .then(
+                        if (selected) Modifier.border(1.5.dp, Color.White, RoundedCornerShape(9.dp))
+                        else Modifier,
+                    )
+                    .clickable(role = Role.Button) { onToggle(item.statusKey) }
+                    .semantics { contentDescription = item.label }
+                    .testTag("legend-item-${item.statusKey}"),
+                contentAlignment = Alignment.Center,
             ) {
-                HatchPattern(PsyColors.unreviewedAccent.copy(alpha = 0.14f), Modifier.matchParentSize(), spacing = 6.dp)
-                Row(
-                    Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(5.dp),
-                ) {
-                    PhIcon("flask-fill", size = 13.dp, tint = PsyColors.unreviewedFg)
-                    Text(pack.t("review.legendLabel"), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = PsyColors.unreviewedFg)
+                StatusIcon(item.icon, size = 16.dp, tint = PsyColors.inkOnStatus(item.statusKey))
+            }
+        }
+
+        // 7th item: Not yet peer-reviewed
+        val selected = activeKey == LEGEND_UNREVIEWED_KEY
+        Box(
+            Modifier
+                .size(32.dp)
+                .clip(RoundedCornerShape(9.dp))
+                .background(PsyColors.unreviewedBg)
+                .dashedBorder(
+                    if (selected) PsyColors.unreviewedAccent else PsyColors.unreviewedBorder,
+                    9.dp,
+                    if (selected) 1.5.dp else 1.dp,
+                    4.dp,
+                    3.dp,
+                )
+                .clickable(role = Role.Button) { onToggle(LEGEND_UNREVIEWED_KEY) }
+                .semantics { contentDescription = pack.t("review.legendLabel") }
+                .testTag("legend-item-unreviewed"),
+            contentAlignment = Alignment.Center,
+        ) {
+            HatchPattern(PsyColors.unreviewedAccent.copy(alpha = 0.16f), Modifier.matchParentSize(), spacing = 5.dp)
+            PhIcon("flask-fill", size = 15.dp, tint = PsyColors.unreviewedFg)
+        }
+    }
+}
+
+@Composable
+private fun LegendTooltipCard(
+    legend: List<StatusDefinition>,
+    activeKey: String,
+    onDismiss: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val pack = LocalPack.current
+    val isUnreviewed = activeKey == LEGEND_UNREVIEWED_KEY
+    val item = if (isUnreviewed) null else legend.firstOrNull { it.statusKey == activeKey }
+    val title = if (isUnreviewed) pack.t("review.legendLabel") else item?.label ?: return
+    val definition = if (isUnreviewed) pack.t("review.legendDefinition") else item?.definition ?: ""
+    val accent = if (isUnreviewed) PsyColors.unreviewedAccent else PsyColors.status(activeKey)
+
+    Surface(
+        onClick = onDismiss,
+        shape = RoundedCornerShape(14.dp),
+        color = PsyColors.ink3,
+        contentColor = PsyColors.fg,
+        border = BorderStroke(1.dp, accent.copy(alpha = 0.65f)),
+        shadowElevation = 10.dp,
+        modifier = modifier
+            .width(240.dp)
+            .testTag("legend-tooltip"),
+    ) {
+        Column(
+            Modifier.padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(5.dp),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+                if (isUnreviewed) {
+                    PhIcon("flask-fill", size = 15.dp, tint = PsyColors.unreviewedFg)
+                } else if (item != null) {
+                    StatusIcon(item.icon, size = 15.dp, tint = accent)
                 }
+                Text(
+                    title,
+                    fontSize = 13.5.sp,
+                    fontWeight = FontWeight.Black,
+                    color = if (isUnreviewed) PsyColors.unreviewedFg else PsyColors.fg,
+                    modifier = Modifier.weight(1f),
+                )
+            }
+            if (definition.isNotBlank()) {
+                Text(
+                    definition,
+                    fontSize = 12.sp,
+                    lineHeight = 17.sp,
+                    color = PsyColors.inkSoft,
+                )
             }
         }
     }
@@ -939,6 +1127,7 @@ fun ComboPairSheetContent(
         kicker = pack.t("landing.navCombos"),
         title = title,
         accent = effectiveColor,
+        unreviewed = pair.isUnreviewed,
         footerMeta = pair.label,
         onClose = onDismiss,
     ) {

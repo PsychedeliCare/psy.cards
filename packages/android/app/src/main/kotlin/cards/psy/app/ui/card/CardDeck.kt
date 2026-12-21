@@ -62,6 +62,12 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
+import androidx.compose.foundation.layout.padding
+import kotlinx.coroutines.delay
+import cards.psy.app.data.BookletPaging
+import cards.psy.app.data.BookletState
+import cards.psy.app.data.CardSide
+import cards.psy.app.data.PageStep
 import cards.psy.app.data.SubstanceCard
 import cards.psy.app.ui.CardDetail
 import cards.psy.app.ui.LocalPack
@@ -77,9 +83,13 @@ import kotlin.math.roundToInt
 import kotlin.math.sin
 
 private val FlipEasing = CubicBezierEasing(0.45f, 0.05f, 0.2f, 1f)
+private val SpinEasing = CubicBezierEasing(0.3f, 0f, 0.15f, 1f)
+private val SpreadRevealEasing = CubicBezierEasing(0.22f, 1f, 0.36f, 1f)
 private val SpreadMinWidth = 760.dp
 private val MaxCardWidth = 540.dp
 private val CardCornerRadius = 26.dp
+private val CardFramePad = 4.dp
+private val CardInnerRadius = CardCornerRadius - CardFramePad
 private val CardThickness = 3.dp
 private const val EdgeSliceCount = 6
 
@@ -128,9 +138,8 @@ internal object CardFlipGeometry {
 
 /**
  * Two-sided substance card (web `.psy-deck`). Narrow: one card that flips
- * in 3D from the side picker, flip buttons, or horizontal swipe, revealing a
- * subtle laminated cardstock edge as it turns. Wide: both sides side by side.
- * Recedes subtly when detail modals stack above it.
+ * in 3D or pages like a booklet across `orderedKeys`. Wide: both sides side
+ * by side with a spread reveal animation.
  */
 @Composable
 fun SubstanceCardDeck(
@@ -142,7 +151,18 @@ fun SubstanceCardDeck(
     modifier: Modifier = Modifier,
     initialBack: Boolean = false,
     overlayDepth: Int = 0,
+    orderedKeys: List<String> = emptyList(),
+    wrapPaging: Boolean = false,
+    onPageToSubstance: ((String, Boolean) -> Unit)? = null,
 ) {
+    val context = LocalContext.current
+    val density = LocalDensity.current
+    val scope = rememberCoroutineScope()
+    val haptics = LocalHapticFeedback.current
+    val pack = LocalPack.current
+    val reduceMotion = Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
+    val effectiveKeys = if (onPageToSubstance == null) emptyList() else orderedKeys
+
     val recededScale by animateFloatAsState(
         targetValue = when (overlayDepth) {
             0 -> 1f
@@ -172,43 +192,132 @@ fun SubstanceCardDeck(
         contentAlignment = Alignment.TopCenter,
     ) {
         if (maxWidth >= SpreadMinWidth) {
+            val reveal = remember(card.key) { Animatable(if (reduceMotion) 1f else 0f) }
+            LaunchedEffect(card.key, reduceMotion) {
+                if (reduceMotion) reveal.snapTo(1f)
+                else {
+                    reveal.snapTo(0f)
+                    delay(30)
+                    reveal.animateTo(1f, tween(480, easing = SpreadRevealEasing))
+                }
+            }
+            var spreadDragX by remember(card.key) { mutableFloatStateOf(0f) }
+            val containerWidthPx = with(density) { maxWidth.toPx() }.coerceAtLeast(1f)
+            val halfShiftPx = with(density) { (minOf(MaxCardWidth, (maxWidth - 20.dp) / 2f) / 2f + 10.dp).toPx() }
+            val (prevKey, nextKey) = BookletPaging.neighbours(effectiveKeys, card.key, wrapPaging)
+
             Row(
-                Modifier.widthIn(max = MaxCardWidth * 2 + 20.dp),
+                Modifier
+                    .widthIn(max = MaxCardWidth * 2 + 20.dp)
+                    .graphicsLayer {
+                        translationX = spreadDragX
+                        rotationZ = (spreadDragX / containerWidthPx) * 2.5f
+                    }
+                    .draggable(
+                        orientation = Orientation.Horizontal,
+                        enabled = effectiveKeys.size >= 2,
+                        state = rememberDraggableState { delta ->
+                            val candidate = spreadDragX + delta
+                            val step = BookletPaging.step(
+                                BookletState(effectiveKeys, card.key, CardSide.Front, spread = true, wrap = wrapPaging),
+                                BookletPaging.direction(candidate),
+                            )
+                            spreadDragX = BookletPaging.dragOffset(candidate, step, containerWidthPx)
+                        },
+                        onDragStopped = { velocity ->
+                            val projected = spreadDragX + velocity * 0.2f
+                            val commitPx = with(density) { BookletPaging.SWIPE_COMMIT_DP.dp.toPx() }
+                            val effectiveDx = if (BookletPaging.commits(spreadDragX, commitPx)) spreadDragX else projected
+                            val step = BookletPaging.step(
+                                BookletState(effectiveKeys, card.key, CardSide.Front, spread = true, wrap = wrapPaging),
+                                BookletPaging.direction(effectiveDx),
+                            )
+                            if ((BookletPaging.commits(spreadDragX, commitPx) || abs(projected) >= containerWidthPx * 0.35f) && step is PageStep.Page) {
+                                haptics.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick)
+                                spreadDragX = 0f
+                                onPageToSubstance?.invoke(step.key, false)
+                            } else {
+                                scope.launch {
+                                    val start = spreadDragX
+                                    Animatable(start).animateTo(0f, spring(Spring.DampingRatioMediumBouncy, Spring.StiffnessMediumLow)) {
+                                        spreadDragX = value
+                                    }
+                                }
+                            }
+                        },
+                    )
+                    .semantics {
+                        val actions = buildList {
+                            if (prevKey != null) {
+                                add(CustomAccessibilityAction(pack.t("dial.previous")) {
+                                    onPageToSubstance?.invoke(prevKey, false)
+                                    true
+                                })
+                            }
+                            if (nextKey != null) {
+                                add(CustomAccessibilityAction(pack.t("dial.next")) {
+                                    onPageToSubstance?.invoke(nextKey, false)
+                                    true
+                                })
+                            }
+                        }
+                        if (actions.isNotEmpty()) customActions = actions
+                    },
                 horizontalArrangement = Arrangement.spacedBy(20.dp),
             ) {
                 var height by remember(card.key) { mutableIntStateOf(0) }
-                val minHeight = with(LocalDensity.current) { height.toDp() }
-                val measure = Modifier.weight(1f).onSizeChanged { if (it.height > height) height = it.height }
-                CardSurface(card, front = true, modifier = measure) {
-                    CardFront(
-                        card = card,
-                        moleculeAsset = moleculeAsset,
-                        showFlipButton = false,
-                        onFlip = {},
-                        onOpenDetail = onOpenDetail,
-                        minHeight = minHeight,
-                    )
-                }
-                CardSurface(card, front = false, modifier = measure) {
-                    CardBack(
-                        card = card,
-                        showFlipButton = false,
-                        onFlip = {},
-                        onOpenDetail = onOpenDetail,
-                        onSelectCombo = onSelectCombo,
-                        onPickCountry = onPickCountry,
-                        minHeight = minHeight,
-                    )
-                }
+                val minHeight = with(density) { height.toDp() }
+                val p = reveal.value
+                val measureFront = Modifier
+                    .weight(1f)
+                    .zIndex(2f)
+                    .graphicsLayer { translationX = halfShiftPx * (1f - p) }
+                    .onSizeChanged { if (it.height > height) height = it.height }
+                val measureBack = Modifier
+                    .weight(1f)
+                    .zIndex(1f)
+                    .graphicsLayer {
+                        translationX = -halfShiftPx * (1f - p)
+                        translationY = with(density) { 8.dp.toPx() } * (1f - p)
+                        val s = 0.955f + 0.045f * p
+                        scaleX = s
+                        scaleY = s
+                        rotationY = -14f * (1f - p)
+                        cameraDistance = 14f * density.density
+                        alpha = p
+                    }
+                    .onSizeChanged { if (it.height > height) height = it.height }
+                CardFront(
+                    card = card,
+                    moleculeAsset = moleculeAsset,
+                    showFlipButton = false,
+                    onFlip = {},
+                    onOpenDetail = onOpenDetail,
+                    modifier = measureFront,
+                    minHeight = minHeight,
+                )
+                CardBack(
+                    card = card,
+                    showFlipButton = false,
+                    onFlip = {},
+                    onOpenDetail = onOpenDetail,
+                    onSelectCombo = onSelectCombo,
+                    onPickCountry = onPickCountry,
+                    modifier = measureBack,
+                    minHeight = minHeight,
+                )
             }
         } else {
             SingleCard(
                 card = card,
                 moleculeAsset = moleculeAsset,
                 initialBack = initialBack,
+                orderedKeys = effectiveKeys,
+                wrapPaging = wrapPaging,
                 onOpenDetail = onOpenDetail,
                 onSelectCombo = onSelectCombo,
                 onPickCountry = onPickCountry,
+                onPageToSubstance = onPageToSubstance,
                 modifier = Modifier.widthIn(max = MaxCardWidth),
             )
         }
@@ -220,9 +329,12 @@ private fun SingleCard(
     card: SubstanceCard,
     moleculeAsset: String?,
     initialBack: Boolean,
+    orderedKeys: List<String>,
+    wrapPaging: Boolean,
     onOpenDetail: (CardDetail) -> Unit,
     onSelectCombo: (String) -> Unit,
     onPickCountry: () -> Unit,
+    onPageToSubstance: ((String, Boolean) -> Unit)?,
     modifier: Modifier,
 ) {
     val pack = LocalPack.current
@@ -231,17 +343,21 @@ private fun SingleCard(
     val haptics = LocalHapticFeedback.current
     val density = LocalDensity.current
     val angle = remember(card.key, initialBack) { Animatable(if (initialBack) 180f else 0f) }
-    var drag by remember(card.key) { mutableFloatStateOf(0f) }
+    var dragAngle by remember(card.key) { mutableFloatStateOf(0f) }
+    var dragOffsetX by remember(card.key) { mutableFloatStateOf(0f) }
+    var rawDragDx by remember(card.key) { mutableFloatStateOf(0f) }
     var widthPx by remember { mutableFloatStateOf(1f) }
     var frontHeight by remember(card.key) { mutableIntStateOf(0) }
     var backHeight by remember(card.key) { mutableIntStateOf(0) }
-    val total = angle.value + drag
+    val total = angle.value + dragAngle
     val showingBack = CardFlipGeometry.isBack(total)
-    val settledBack = CardFlipGeometry.isBack(angle.targetValue + drag)
+    val settledBack = CardFlipGeometry.isBack(angle.targetValue + dragAngle)
+    val currentSide = if (showingBack) CardSide.Back else CardSide.Front
     val deckHeight = remember(card.key) { Animatable(0f) }
     val targetHeight = if (settledBack) backHeight else frontHeight
     val reduceMotion = Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
     val thicknessPx = with(density) { CardThickness.toPx() }
+    val (prevKey, nextKey) = BookletPaging.neighbours(orderedKeys, card.key, wrapPaging)
 
     LaunchedEffect(targetHeight) {
         if (targetHeight == 0) return@LaunchedEffect
@@ -251,8 +367,10 @@ private fun SingleCard(
 
     fun flip(direction: Int) {
         scope.launch {
-            val start = angle.value + drag
-            drag = 0f
+            val start = angle.value + dragAngle
+            dragAngle = 0f
+            dragOffsetX = 0f
+            rawDragDx = 0f
             angle.snapTo(start)
             val target = ((start / 180).roundToInt() + direction) * 180f
             if (reduceMotion) {
@@ -262,6 +380,37 @@ private fun SingleCard(
             }
         }
         haptics.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick)
+    }
+
+    fun spin() {
+        if (reduceMotion) return
+        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+        scope.launch {
+            val start = angle.value + dragAngle
+            dragAngle = 0f
+            angle.snapTo(start)
+            angle.animateTo(start + 360f, tween(1150, easing = SpinEasing))
+        }
+    }
+
+    fun springBack() {
+        val startAngle = dragAngle
+        val startOffset = dragOffsetX
+        rawDragDx = 0f
+        if (startAngle != 0f) {
+            scope.launch {
+                Animatable(startAngle).animateTo(0f, spring(Spring.DampingRatioMediumBouncy, Spring.StiffnessMediumLow)) {
+                    dragAngle = value
+                }
+            }
+        }
+        if (startOffset != 0f) {
+            scope.launch {
+                Animatable(startOffset).animateTo(0f, spring(Spring.DampingRatioMediumBouncy, Spring.StiffnessMediumLow)) {
+                    dragOffsetX = value
+                }
+            }
+        }
     }
 
     Column(modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -290,30 +439,77 @@ private fun SingleCard(
                 .fillMaxWidth()
                 .onSizeChanged { widthPx = it.width.toFloat().coerceAtLeast(1f) }
                 .testTag("card-deck")
+                .graphicsLayer {
+                    translationX = dragOffsetX
+                    rotationZ = (dragOffsetX / widthPx) * 4f
+                    alpha = (1f - (abs(dragOffsetX) / widthPx) * 0.45f).coerceIn(0.55f, 1f)
+                }
                 .draggable(
                     orientation = Orientation.Horizontal,
                     state = rememberDraggableState { delta ->
-                        drag = (drag + delta / widthPx * 200).coerceIn(-170f, 170f)
+                        rawDragDx += delta
+                        val dir = BookletPaging.direction(rawDragDx)
+                        val step = BookletPaging.step(
+                            BookletState(orderedKeys, card.key, currentSide, spread = false, wrap = wrapPaging),
+                            dir,
+                        )
+                        when (step) {
+                            is PageStep.Flip -> {
+                                dragOffsetX = 0f
+                                dragAngle = (rawDragDx / widthPx * 200f).coerceIn(-170f, 170f)
+                            }
+                            is PageStep.Page, PageStep.None -> {
+                                dragAngle = 0f
+                                dragOffsetX = BookletPaging.dragOffset(rawDragDx, step, widthPx)
+                            }
+                        }
                     },
                     onDragStopped = { velocity ->
-                        val dxPx = drag / 200 * widthPx
+                        val dxPx = rawDragDx
                         val projected = dxPx + velocity * 0.2f
-                        val minSwipe = with(density) { 48.dp.toPx() }
-                        if (abs(dxPx) >= minSwipe || abs(projected) >= widthPx * 0.45f) {
-                            flip(if ((if (abs(dxPx) >= minSwipe) dxPx else projected) < 0) -1 else 1)
+                        val commitPx = with(density) { BookletPaging.SWIPE_COMMIT_DP.dp.toPx() }
+                        val effectiveDx = if (BookletPaging.commits(dxPx, commitPx)) dxPx else projected
+                        val dir = BookletPaging.direction(effectiveDx)
+                        val step = BookletPaging.step(
+                            BookletState(orderedKeys, card.key, currentSide, spread = false, wrap = wrapPaging),
+                            dir,
+                        )
+                        if (BookletPaging.commits(dxPx, commitPx) || abs(projected) >= widthPx * 0.45f) {
+                            when (step) {
+                                is PageStep.Flip -> flip(dir.delta)
+                                is PageStep.Page -> {
+                                    haptics.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick)
+                                    rawDragDx = 0f
+                                    dragOffsetX = 0f
+                                    dragAngle = 0f
+                                    onPageToSubstance?.invoke(step.key, step.side == CardSide.Back)
+                                }
+                                PageStep.None -> springBack()
+                            }
                         } else {
-                            val start = drag
-                            Animatable(start).animateTo(0f, spring(Spring.DampingRatioMediumBouncy, Spring.StiffnessMediumLow)) { drag = value }
+                            springBack()
                         }
                     },
                 )
                 .semantics {
-                    customActions = listOf(
-                        CustomAccessibilityAction(pack.t(if (showingBack) "card.flipToDose" else "card.flipToSafety")) {
+                    customActions = buildList {
+                        add(CustomAccessibilityAction(pack.t(if (showingBack) "card.flipToDose" else "card.flipToSafety")) {
                             flip(if (showingBack) 1 else -1)
                             true
-                        },
-                    )
+                        })
+                        if (prevKey != null) {
+                            add(CustomAccessibilityAction(pack.t("dial.previous")) {
+                                onPageToSubstance?.invoke(prevKey, true)
+                                true
+                            })
+                        }
+                        if (nextKey != null) {
+                            add(CustomAccessibilityAction(pack.t("dial.next")) {
+                                onPageToSubstance?.invoke(nextKey, false)
+                                true
+                            })
+                        }
+                    }
                 },
         ) {
             val minHeight = with(density) { (widthPx * 1.38f).toDp() }
@@ -330,29 +526,29 @@ private fun SingleCard(
                 },
             ) {
                 Face(total, back = false, thicknessPx = thicknessPx, reduceMotion = reduceMotion) {
-                    CardSurface(card, front = true, modifier = Modifier.onSizeChanged { frontHeight = it.height }) {
-                        CardFront(
-                            card = card,
-                            moleculeAsset = moleculeAsset,
-                            showFlipButton = true,
-                            onFlip = { flip(-1) },
-                            onOpenDetail = onOpenDetail,
-                            minHeight = minHeight,
-                        )
-                    }
+                    CardFront(
+                        card = card,
+                        moleculeAsset = moleculeAsset,
+                        showFlipButton = true,
+                        onFlip = { flip(-1) },
+                        onOpenDetail = onOpenDetail,
+                        onSpin = ::spin,
+                        modifier = Modifier.onSizeChanged { frontHeight = it.height },
+                        minHeight = minHeight,
+                    )
                 }
                 Face(total, back = true, thicknessPx = thicknessPx, reduceMotion = reduceMotion) {
-                    CardSurface(card, front = false, modifier = Modifier.onSizeChanged { backHeight = it.height }) {
-                        CardBack(
-                            card = card,
-                            showFlipButton = true,
-                            onFlip = { flip(1) },
-                            onOpenDetail = onOpenDetail,
-                            onSelectCombo = onSelectCombo,
-                            onPickCountry = onPickCountry,
-                            minHeight = minHeight,
-                        )
-                    }
+                    CardBack(
+                        card = card,
+                        showFlipButton = true,
+                        onFlip = { flip(1) },
+                        onOpenDetail = onOpenDetail,
+                        onSelectCombo = onSelectCombo,
+                        onPickCountry = onPickCountry,
+                        onSpin = ::spin,
+                        modifier = Modifier.onSizeChanged { backHeight = it.height },
+                        minHeight = minHeight,
+                    )
                 }
             }
         }
@@ -503,47 +699,57 @@ private fun Face(
 }
 
 /**
- * The physical card: hue-washed face, accent band along the top edge, soft
- * radial light and (on the back) fine diagonal hatching. Unreviewed extension
- * cards receive desaturated accent & dashed amber-tinted edge.
+ * Physical framed card (web `.psy-face` + `.psy-face__sheet`): all-around
+ * coloured outer frame holding the header, wrapping a concentric rounded dark
+ * inner sheet with soft radial light (and fine diagonal hatching on the back).
  */
 @Composable
-fun CardSurface(card: SubstanceCard, front: Boolean, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+fun CardSurface(
+    card: SubstanceCard,
+    front: Boolean,
+    header: @Composable () -> Unit,
+    modifier: Modifier = Modifier,
+    showsShadow: Boolean = true,
+    content: @Composable () -> Unit,
+) {
     val unreviewed = card.isUnreviewed
     val rawHue = PsyColors.group(card.group)
     val hue = if (unreviewed) desaturate(rawHue, 0.36f) else rawHue
-    val faceColor = PsyColors.face(card.group, unreviewed)
-    val shape = RoundedCornerShape(CardCornerRadius)
+    val frameColor = if (front) PsyColors.frameHue(card.group, unreviewed) else PsyColors.backFrameHue(card.group, unreviewed)
+    val faceColor = if (front) PsyColors.face(card.group, unreviewed) else PsyColors.backFace(card.group, unreviewed)
+    val outerShape = RoundedCornerShape(CardCornerRadius)
+    val innerShape = RoundedCornerShape(CardInnerRadius)
     val borderMod = if (unreviewed) {
         Modifier.dashedBorder(PsyColors.unreviewedBorder, cornerRadius = CardCornerRadius, strokeWidth = 1.5.dp, dashLength = 7.dp, gapLength = 5.dp)
     } else {
-        Modifier.border(1.dp, PsyColors.faceEdge, shape)
+        Modifier.border(1.dp, lerp(frameColor, Color.White, if (front) 0.18f else 0.14f), outerShape)
     }
-    Box(
+    Column(
         modifier
             .fillMaxWidth()
-            .shadow(22.dp, shape, ambientColor = Color.Black, spotColor = Color.Black)
-            .clip(shape)
-            .background(faceColor)
-            .drawBehind {
-                if (front) {
-                    drawRect(Brush.radialGradient(listOf(hue.copy(alpha = if (unreviewed) 0.12f else 0.2f), Color.Transparent), center = Offset(size.width, 0f), radius = size.width * 1.1f))
-                    drawRect(Brush.radialGradient(listOf(hue.copy(alpha = if (unreviewed) 0.05f else 0.08f), Color.Transparent), center = Offset(0f, size.height), radius = size.width * 0.8f))
-                } else {
-                    drawRect(Brush.radialGradient(listOf(hue.copy(alpha = if (unreviewed) 0.08f else 0.13f), Color.Transparent), center = Offset.Zero, radius = size.width * 0.9f))
-                }
-            }
-            .then(borderMod),
+            .then(if (showsShadow) Modifier.shadow(22.dp, outerShape, ambientColor = Color.Black, spotColor = Color.Black) else Modifier)
+            .clip(outerShape)
+            .background(PsyColors.frameBrush(card.group, front = front, unreviewed = unreviewed))
+            .then(borderMod)
+            .padding(start = CardFramePad, end = CardFramePad, bottom = CardFramePad),
     ) {
-        if (!front) HatchPattern(PsyColors.fg.copy(alpha = 0.022f), Modifier.matchParentSize(), spacing = 11.dp)
+        header()
         Box(
             Modifier
                 .fillMaxWidth()
-                .background(
-                    Brush.horizontalGradient(listOf(lerp(hue, Color.Black, 0.1f), hue, lerp(hue, Color.White, 0.18f))),
-                )
-                .heightIn(min = 5.dp, max = 5.dp),
-        )
-        content()
+                .clip(innerShape)
+                .background(faceColor)
+                .drawBehind {
+                    if (front) {
+                        drawRect(Brush.radialGradient(listOf(hue.copy(alpha = if (unreviewed) 0.08f else 0.14f), Color.Transparent), center = Offset(size.width, 0f), radius = size.width * 1.1f))
+                    } else {
+                        drawRect(Brush.radialGradient(listOf(hue.copy(alpha = if (unreviewed) 0.05f else 0.09f), Color.Transparent), center = Offset.Zero, radius = size.width * 0.9f))
+                    }
+                }
+                .border(1.dp, Color.Black.copy(alpha = 0.28f), innerShape),
+        ) {
+            if (!front) HatchPattern(PsyColors.fg.copy(alpha = 0.022f), Modifier.matchParentSize(), spacing = 11.dp)
+            content()
+        }
     }
 }

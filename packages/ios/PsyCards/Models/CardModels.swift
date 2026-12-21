@@ -6,7 +6,20 @@ struct CardsPack: Decodable, Sendable {
     var locale: String
     var sources: [String: CardSource]
     var gable: [GableRow]
+    var mushroomStrains: [MushroomStrain]?
     var cards: [String: SubstanceCardData]
+}
+
+struct MushroomStrain: Codable, Hashable, Sendable, Identifiable {
+    var id: String
+    var species: String
+    var kind: String
+    var multiplier: MultiplierRange
+
+    struct MultiplierRange: Codable, Hashable, Sendable {
+        var low: Double
+        var high: Double
+    }
 }
 
 /// Card sources carry their registry id; entries of the top-level registry don't.
@@ -210,6 +223,7 @@ struct CardDetails: Codable, Hashable, Sendable {
     var doseCharts: [DoseChart]
     var doseNote: String?
     var hasStructure: Bool
+    var knowdrugsUrl: String?
 }
 
 struct EffectItem: Codable, Hashable, Sendable, Identifiable {

@@ -14,6 +14,8 @@ struct AppShell: View {
     @State private var selectedTab: AppTab = .substances
     @State private var selectedSubstanceKey: String?
     @State private var splitInitialPresentation: CardDetailPresentation?
+    @State private var splitInitialSide: CardSide = .front
+    @State private var splitOrderedKeys: [String] = []
     @State private var floatingRequest: FloatingCardRequest?
     @State private var deepLinkedPair: ComboPair?
     @State private var showsWheel = false
@@ -136,6 +138,14 @@ struct AppShell: View {
                     onChoose: { key in
                         selectedSubstanceKey = key
                         splitInitialPresentation = nil
+                        splitInitialSide = .front
+                    },
+                    onChooseWithContext: { key, keys, wrap in
+                        selectedSubstanceKey = key
+                        splitInitialPresentation = nil
+                        splitInitialSide = .front
+                        splitOrderedKeys = keys
+                        _ = wrap
                     },
                     onLongPress: showWheel,
                     onOpenSearch: { showsSearch = true }
@@ -147,9 +157,18 @@ struct AppShell: View {
                         SubstanceDetailView(
                             substance: substance,
                             initialPresentation: splitInitialPresentation,
+                            initialSide: splitInitialSide,
+                            orderedKeys: splitOrderedKeys.isEmpty ? store.browseSubstances.filter { prefs.showUnreviewed || !$0.isUnreviewed }.map(\.key) : splitOrderedKeys,
+                            wrapPaging: prefs.browseMode == .wheel,
                             onSelectSubstance: { targetKey in
                                 selectedSubstanceKey = targetKey
                                 splitInitialPresentation = nil
+                                splitInitialSide = .front
+                            },
+                            onPageToSubstance: { nextKey, landingSide in
+                                selectedSubstanceKey = nextKey
+                                splitInitialPresentation = nil
+                                splitInitialSide = landingSide
                             },
                             onOpenSearch: { showsSearch = true }
                         )
@@ -173,7 +192,24 @@ struct AppShell: View {
                     onChoose: { key in
                         guard !showsWheel else { return }
                         if let substance = store.substance(key: key) {
-                            floatingRequest = FloatingCardRequest(substance: substance)
+                            let keys = (prefs.browseMode == .wheel ? store.visibleSubstances : store.browseSubstances)
+                                .filter { prefs.showUnreviewed || !$0.isUnreviewed }
+                                .map(\.key)
+                            floatingRequest = FloatingCardRequest(
+                                substance: substance,
+                                orderedKeys: keys,
+                                wrapPaging: prefs.browseMode == .wheel
+                            )
+                        }
+                    },
+                    onChooseWithContext: { key, keys, wrap in
+                        guard !showsWheel else { return }
+                        if let substance = store.substance(key: key) {
+                            floatingRequest = FloatingCardRequest(
+                                substance: substance,
+                                orderedKeys: keys,
+                                wrapPaging: wrap
+                            )
                         }
                     },
                     onLongPress: showWheel,
@@ -188,10 +224,17 @@ struct AppShell: View {
         selectedTab = .substances
         selectedSubstanceKey = substance.key
         let presentation = detail.map { CardDetailPresentation(detail: $0, initialEffectId: effectId) }
+        let keys = store.browseSubstances.filter { prefs.showUnreviewed || !$0.isUnreviewed }.map(\.key)
         if usesSplitList {
             splitInitialPresentation = presentation
+            splitInitialSide = .front
+            splitOrderedKeys = keys
         } else {
-            floatingRequest = FloatingCardRequest(substance: substance, initialPresentation: presentation)
+            floatingRequest = FloatingCardRequest(
+                substance: substance,
+                initialPresentation: presentation,
+                orderedKeys: keys
+            )
         }
     }
 
@@ -258,6 +301,6 @@ struct AppShell: View {
 
     private func selectDefaultSubstanceIfNeeded() {
         guard selectedSubstanceKey == nil else { return }
-        selectedSubstanceKey = store.visibleSubstances.first?.key ?? store.substances.first?.key
+        selectedSubstanceKey = store.browseSubstances.first?.key ?? store.substances.first?.key
     }
 }

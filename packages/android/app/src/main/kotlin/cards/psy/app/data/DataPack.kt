@@ -34,7 +34,9 @@ class DataPack(
     val substances get() = substancesPack.substances
     val groups get() = substancesPack.groups
     val visibleGroups get() = substancesPack.groups.filter { it != "antidepressant" }
+    val browseGroups: List<String> get() = visibleGroups + listOfNotNull("antidepressant".takeIf { substances.any { s -> s.group == "antidepressant" } })
     val gable get() = cardsPack.gable
+    val mushroomStrains get() = cardsPack.mushroomStrains
     val javaLocale: Locale = Locale.forLanguageTag(locale)
     val effectCategoryOrder: List<String>
         get() = meta.effectCategoryOrder.ifEmpty {
@@ -68,7 +70,7 @@ class DataPack(
         return fallbackKey?.let { illustrationsPack.illustrations[it] } ?: emptyList()
     }
 
-    /** Visible substances for landing list (excludes `antidepressant`), sorted alphabetically. */
+    /** Visible substances for the Drug Wheel (excludes `antidepressant`), sorted alphabetically. */
     fun visibleSubstances(showUnreviewed: Boolean): List<Substance> {
         val collator = Collator.getInstance(javaLocale).apply { strength = Collator.PRIMARY }
         return substances
@@ -76,8 +78,20 @@ class DataPack(
             .sortedWith { a, b -> collator.compare(a.prettyName, b.prettyName) }
     }
 
+    /** Substances for Categories & List browse views (all 8 categories including `antidepressant`). */
+    fun browseSubstances(showUnreviewed: Boolean): List<Substance> {
+        val collator = Collator.getInstance(javaLocale).apply { strength = Collator.PRIMARY }
+        val allowed = browseGroups.toSet()
+        return substances
+            .filter { it.group in allowed && (showUnreviewed || !it.isUnreviewed) }
+            .sortedWith { a, b -> collator.compare(a.prettyName, b.prettyName) }
+    }
+
     val unreviewedVisibleCount: Int
         get() = substances.count { it.group != "antidepressant" && it.isUnreviewed }
+
+    val unreviewedBrowseCount: Int
+        get() = substances.count { it.isUnreviewed }
 
     /** UI string from the shared i18n JSON, with named `{placeholders}`. */
     fun t(key: String, vararg vars: Pair<String, String>): String {

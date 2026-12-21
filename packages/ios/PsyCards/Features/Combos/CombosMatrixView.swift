@@ -37,66 +37,66 @@ struct CombosMatrixView: View {
     private var legendWidth: CGFloat { max(viewportWidth - 2 * PsyCardsSpacing.m, 0) }
 
     var body: some View {
-        ScrollView([.horizontal, .vertical]) {
-            VStack(alignment: .leading, spacing: legendGap) {
-                if columns.isEmpty {
-                    emptyMatrixState
-                        .frame(width: max(legendWidth, 300))
-                        .padding(.top, 40)
-                        .padding(.horizontal, PsyCardsSpacing.m)
-                } else {
-                    ZStack(alignment: .topLeading) {
-                        ComboGrid(columns: columns, cellSize: cellSize) { row, col in
-                            selectedPair = store.pair(a: row.key, b: col.key)
+        HStack(spacing: 0) {
+            ScrollView([.horizontal, .vertical]) {
+                VStack(alignment: .leading, spacing: legendGap) {
+                    if columns.isEmpty {
+                        emptyMatrixState
+                            .frame(width: max(legendWidth, 300))
+                            .padding(.top, 40)
+                            .padding(.horizontal, PsyCardsSpacing.m)
+                    } else {
+                        ZStack(alignment: .topLeading) {
+                            ComboGrid(columns: columns, cellSize: cellSize) { row, col in
+                                selectedPair = store.pair(a: row.key, b: col.key)
+                            }
+                            .equatable()
+                            .frame(width: gridSide, height: gridSide, alignment: .topLeading)
+                            .offset(x: rowHeaderWidth, y: columnHeaderHeight)
+
+                            rowHeaders
+                                .offset(x: offset.x, y: columnHeaderHeight)
+                                .zIndex(1)
+                            columnHeaders
+                                .offset(x: rowHeaderWidth, y: offset.y)
+                                .zIndex(2)
+                            cornerSearchCell
+                                .frame(width: rowHeaderWidth, height: columnHeaderHeight)
+                                .offset(x: offset.x, y: offset.y)
+                                .zIndex(3)
                         }
-                        .equatable()
-                        .frame(width: gridSide, height: gridSide, alignment: .topLeading)
-                        .offset(x: rowHeaderWidth, y: columnHeaderHeight)
-
-                        rowHeaders
-                            .offset(x: offset.x, y: columnHeaderHeight)
-                            .zIndex(1)
-                        columnHeaders
-                            .offset(x: rowHeaderWidth, y: offset.y)
-                            .zIndex(2)
-                        cornerSearchCell
-                            .frame(width: rowHeaderWidth, height: columnHeaderHeight)
-                            .offset(x: offset.x, y: offset.y)
-                            .zIndex(3)
+                        .frame(
+                            width: rowHeaderWidth + gridSide + addTailSize + 12,
+                            height: columnHeaderHeight + gridSide + addTailSize + 12,
+                            alignment: .topLeading
+                        )
                     }
-                    .frame(
-                        width: rowHeaderWidth + gridSide + addTailSize + 12,
-                        height: columnHeaderHeight + gridSide + addTailSize + 12,
-                        alignment: .topLeading
-                    )
-                }
-
-                if let legend = store.combosPack?.legend {
-                    legendView(legend)
-                        .frame(width: max(legendWidth, 280), alignment: .leading)
-                        .offset(x: offset.x + PsyCardsSpacing.m)
                 }
             }
-        }
-        .contentMargins(.bottom, PsyCardsSpacing.xl, for: .scrollContent)
-        .scrollIndicators(.hidden)
-        .scrollEdgeEffectHidden(true, for: .top)
-        .onScrollGeometryChange(for: ScrollGeometry.self) { $0 } action: { _, geometry in
-            offset = CGPoint(
-                x: geometry.contentOffset.x + geometry.contentInsets.leading,
-                y: geometry.contentOffset.y + geometry.contentInsets.top
+            .contentMargins(.bottom, PsyCardsSpacing.xl, for: .scrollContent)
+            .scrollIndicators(.hidden)
+            .scrollEdgeEffectHidden(true, for: .top)
+            .onScrollGeometryChange(for: ScrollGeometry.self) { $0 } action: { _, geometry in
+                offset = CGPoint(
+                    x: geometry.contentOffset.x + geometry.contentInsets.leading,
+                    y: geometry.contentOffset.y + geometry.contentInsets.top
+                )
+                viewportWidth = geometry.containerSize.width
+            }
+            .simultaneousGesture(
+                MagnifyGesture()
+                    .onChanged { value in
+                        let base = pinchBase ?? scale
+                        pinchBase = base
+                        scale = min(1.8, max(0.6, base * value.magnification))
+                    }
+                    .onEnded { _ in pinchBase = nil }
             )
-            viewportWidth = geometry.containerSize.width
+
+            if let legend = store.combosPack?.legend {
+                LegendRail(legend: legend)
+            }
         }
-        .simultaneousGesture(
-            MagnifyGesture()
-                .onChanged { value in
-                    let base = pinchBase ?? scale
-                    pinchBase = base
-                    scale = min(1.8, max(0.6, base * value.magnification))
-                }
-                .onEnded { _ in pinchBase = nil }
-        )
         .background(PsyCardsColors.ink.ignoresSafeArea())
         .safeAreaBar(edge: .top, spacing: 0) {
             controlBar
@@ -127,7 +127,7 @@ struct CombosMatrixView: View {
             ComboFiltersSheet()
                 .psyCardsSheetPresentation(detents: [.medium, .large])
         }
-        .floatingCard(item: $selectedSubstance, zoomNamespace: deckZoom, sourceID: presentedSourceID)
+        .floatingCard(item: $selectedSubstance, zoomNamespace: deckZoom, sourceID: presentedSourceID, orderedKeys: columns.map(\.key))
         .onChange(of: selectedSubstance) { _, substance in
             guard substance == nil, pulledID != nil else { return }
             pullTask?.cancel()
@@ -326,7 +326,7 @@ struct CombosMatrixView: View {
                                 }
                             } label: {
                                 PhIcon("x-bold", size: 9)
-                                    .foregroundStyle((row.isUnreviewed ? PsyCardsColors.fg : PsyCardsColors.ink).opacity(0.7))
+                                    .foregroundStyle(.white.opacity(0.8))
                                     .frame(width: 24, height: 24)
                                     .contentShape(.rect)
                             }
@@ -368,12 +368,14 @@ struct CombosMatrixView: View {
         @ViewBuilder label: () -> HeaderLabel
     ) -> some View {
         let id = "\(axis == .row ? "row" : "col")-\(column.key)"
+        let moleculeAsset = store.substance(key: column.key)?.molecule?.assetName
         return Button {
             pull(column, id: id)
         } label: {
             StackCard(
                 axis: axis,
-                hue: PsyCardsColors.group(column.group),
+                group: column.group,
+                moleculeAsset: moleculeAsset,
                 isUnreviewed: column.isUnreviewed,
                 slot: slot,
                 extends: column.key != columns.last?.key,
@@ -419,51 +421,119 @@ struct CombosMatrixView: View {
         }
     }
 
-    // MARK: Legend (6 interaction statuses + 7th Not yet peer-reviewed)
+    // MARK: Trailing Vertical Legend Rail (web legend-rail.css)
 
-    private func legendView(_ legend: [StatusDefinition]) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text(store.t("legend.ariaLabel"))
-                .font(.footnote.weight(.heavy))
-                .tracking(1.2)
-                .textCase(.uppercase)
-                .foregroundStyle(PsyCardsColors.fgMute)
-                .accessibilityAddTraits(.isHeader)
-            FlowLayout(spacing: 8, lineSpacing: 8) {
+    private struct LegendRail: View {
+        @Environment(DataPackStore.self) private var store
+        let legend: [StatusDefinition]
+        @State private var activeItem: StatusDefinition?
+        @State private var showUnreviewed = false
+
+        var body: some View {
+            VStack(spacing: 6) {
+                Spacer(minLength: 0)
                 ForEach(legend) { item in
-                    Label {
-                        Text(item.label)
-                    } icon: {
-                        StatusIcon(name: item.icon, size: 14)
+                    let color = PsyCardsColors.status(item.statusKey)
+                    Button {
+                        activeItem = item
+                    } label: {
+                        StatusIcon(name: item.icon, size: 20)
+                            .foregroundStyle(color)
+                            .frame(width: 34, height: 34)
+                            .background(
+                                activeItem?.id == item.id ? color.opacity(0.18) : .clear,
+                                in: .rect(cornerRadius: 8, style: .continuous)
+                            )
                     }
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(PsyCardsColors.fg)
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 6)
-                    .glassEffect(
-                        .regular.tint(PsyCardsColors.status(item.statusKey).opacity(0.35)),
-                        in: .capsule
-                    )
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(item.label)
+                    .popover(
+                        isPresented: Binding(
+                            get: { activeItem?.id == item.id },
+                            set: { if !$0 && activeItem?.id == item.id { activeItem = nil } }
+                        ),
+                        arrowEdge: .trailing
+                    ) {
+                        VStack(alignment: .leading, spacing: 6) {
+                            HStack(spacing: 8) {
+                                StatusIcon(name: item.icon, size: 18)
+                                    .foregroundStyle(color)
+                                Text(item.label)
+                                    .font(.subheadline.weight(.heavy))
+                                    .foregroundStyle(PsyCardsColors.fg)
+                            }
+                            Text(item.definition)
+                                .font(.caption)
+                                .foregroundStyle(PsyCardsColors.inkSoft)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        .padding(14)
+                        .frame(width: 240, alignment: .leading)
+                        .presentationCompactAdaptation(.popover)
+                    }
                 }
+
+                // 7th Legend item: Not yet peer-reviewed
+                Button {
+                    showUnreviewed = true
+                } label: {
+                    ZStack {
+                        RoundedRectangle(cornerRadius: 5, style: .continuous)
+                            .fill(PsyCardsColors.unreviewedBadgeBg)
+                        HatchPattern(color: PsyCardsColors.unreviewedBadgeFg.opacity(0.14), spacing: 5, lineWidth: 1, reverse: true)
+                            .clipShape(.rect(cornerRadius: 5, style: .continuous))
+                        PhIcon("flask-fill", size: 12)
+                            .foregroundStyle(PsyCardsColors.unreviewedBadgeFg)
+                    }
+                    .frame(width: 24, height: 24)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 5, style: .continuous)
+                            .strokeBorder(PsyCardsColors.unreviewedBadgeBorder, style: StrokeStyle(lineWidth: 1.5, dash: [3, 2]))
+                    )
+                    .frame(width: 34, height: 34)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(store.t("review.legendLabel"))
+                .popover(isPresented: $showUnreviewed, arrowEdge: .trailing) {
+                    VStack(alignment: .leading, spacing: 6) {
+                        HStack(spacing: 6) {
+                            PhIcon("flask-fill", size: 14)
+                                .foregroundStyle(PsyCardsColors.unreviewedBadgeFg)
+                            Text(store.t("review.legendLabel"))
+                                .font(.subheadline.weight(.heavy))
+                                .foregroundStyle(PsyCardsColors.unreviewedBadgeFg)
+                        }
+                        Text(store.t("review.legendDefinition"))
+                            .font(.caption)
+                            .foregroundStyle(PsyCardsColors.inkSoft)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .padding(14)
+                    .frame(width: 240, alignment: .leading)
+                    .presentationCompactAdaptation(.popover)
+                }
+                Spacer(minLength: 0)
             }
-            UnreviewedLegendRow()
-                .padding(12)
-                .background(PsyCardsColors.tile, in: .rect(cornerRadius: 14, style: .continuous))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 14, style: .continuous)
-                        .strokeBorder(PsyCardsColors.unreviewedBadgeBorder, style: StrokeStyle(lineWidth: 1, dash: [4, 3]))
-                )
+            .padding(.horizontal, 5)
+            .frame(width: 44)
+            .background(PsyCardsColors.ink)
+            .overlay(alignment: .leading) {
+                Rectangle()
+                    .fill(PsyCardsColors.fg.opacity(0.1))
+                    .frame(width: 1)
+            }
         }
     }
 }
 
-// MARK: - Overlapping Stacked Header Card
+// MARK: - Overlapping Framed Skeleton Header Card (web ComboTable.astro)
 
 private enum StackAxis { case row, column }
 
 private struct StackCard<Label: View>: View {
     let axis: StackAxis
-    let hue: Color
+    let group: String
+    let moleculeAsset: String?
     let isUnreviewed: Bool
     let slot: CGSize
     let extends: Bool
@@ -472,60 +542,104 @@ private struct StackCard<Label: View>: View {
     let zoomNamespace: Namespace.ID
     @ViewBuilder let label: Label
 
-    private let radius: CGFloat = 8
+    private let radius: CGFloat = 9
+    private let framePad: CGFloat = 2
     private let columnHeadroom: CGFloat = 5
 
     private var overlap: CGFloat {
         guard extends else { return 0 }
-        return axis == .row ? (slot.height * 0.5).rounded() : (slot.width * 0.4).rounded()
+        return axis == .row ? (slot.height * 0.45).rounded() : (slot.width * 0.36).rounded()
     }
 
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
-        let fillHue = isUnreviewed ? PsyCardsColors.ink3.mix(with: hue, by: 0.38, in: .perceptual) : hue
+        let innerShape = RoundedRectangle(cornerRadius: radius - framePad, style: .continuous)
         let visible = axis == .row
             ? CGSize(width: slot.width - 4, height: slot.height)
             : CGSize(width: slot.width, height: slot.height - columnHeadroom)
-        label
-            .foregroundStyle(isUnreviewed ? PsyCardsColors.fg : PsyCardsColors.ink)
-            .frame(width: visible.width, height: visible.height)
-            .padding(.bottom, axis == .row ? overlap : 0)
-            .padding(.trailing, axis == .column ? overlap : 0)
-            .background {
-                shape.fill(
-                    LinearGradient(
-                        colors: [fillHue.mix(with: .white, by: 0.06), fillHue, fillHue.mix(with: .black, by: 0.08)],
-                        startPoint: .top,
-                        endPoint: .bottom
-                    )
+        let bandHeight = max(24, (visible.height * 0.56).rounded())
+
+        VStack(spacing: 0) {
+            ZStack(alignment: .trailing) {
+                if let moleculeAsset {
+                    Image(moleculeAsset)
+                        .renderingMode(.template)
+                        .resizable()
+                        .scaledToFit()
+                        .foregroundStyle(.white.opacity(axis == .column ? 0.38 : 0.62))
+                        .frame(width: 22, height: 22)
+                        .shadow(color: .white.opacity(0.5), radius: 2)
+                        .padding(.trailing, axis == .column ? 4 : 6)
+                        .allowsHitTesting(false)
+                }
+                label
+                    .foregroundStyle(.white)
+                    .shadow(color: .black.opacity(0.24), radius: 1.5, y: 1)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
+            .frame(height: bandHeight)
+
+            // Monochrome collapsed card skeleton sheet
+            VStack(alignment: .leading, spacing: 3) {
+                HStack(spacing: 3) {
+                    Capsule()
+                        .fill(PsyCardsColors.fg.opacity(0.14))
+                        .frame(width: 14, height: 3.5)
+                    Capsule()
+                        .fill(PsyCardsColors.fg.opacity(0.08))
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 3)
+                }
+                HStack(spacing: 3) {
+                    RoundedRectangle(cornerRadius: 2, style: .continuous)
+                        .fill(PsyCardsColors.fg.opacity(0.07))
+                    RoundedRectangle(cornerRadius: 2, style: .continuous)
+                        .fill(PsyCardsColors.fg.opacity(0.05))
+                        .frame(width: visible.width * 0.32)
+                }
+                .frame(maxHeight: .infinity)
+            }
+            .padding(.horizontal, 5)
+            .padding(.vertical, 4)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(PsyCardsColors.ink2)
+            .clipShape(innerShape)
+            .padding(.horizontal, framePad)
+            .padding(.bottom, framePad)
+        }
+        .frame(width: visible.width, height: visible.height)
+        .padding(.bottom, axis == .row ? overlap : 0)
+        .padding(.trailing, axis == .column ? overlap : 0)
+        .background(PsyCardsColors.frameGradient(group, side: .front, unreviewed: isUnreviewed))
+        .overlay {
+            if isUnreviewed {
+                shape.strokeBorder(
+                    PsyCardsColors.unreviewedBadgeBorder,
+                    style: StrokeStyle(lineWidth: 1, dash: [3, 2])
+                )
+            } else {
+                shape.strokeBorder(
+                    PsyCardsColors.frameHue(group).mix(with: .white, by: 0.18, in: .perceptual),
+                    lineWidth: 1
                 )
             }
-            .overlay {
-                if isUnreviewed {
-                    shape.strokeBorder(
-                        PsyCardsColors.unreviewedBadgeBorder,
-                        style: StrokeStyle(lineWidth: 1, dash: [3, 2])
-                    )
-                } else {
-                    shape.strokeBorder(
-                        LinearGradient(colors: [.white.opacity(0.38), .clear], startPoint: .topLeading, endPoint: .center),
-                        lineWidth: 1
-                    )
-                }
-            }
-            .clipShape(shape)
-            .matchedTransitionSource(id: zoomID, in: zoomNamespace) { source in
-                source.clipShape(shape)
-            }
-            .shadow(
-                color: .black.opacity(pulled ? 0.6 : 0.5),
-                radius: pulled ? 8 : 3,
-                x: axis == .column ? -2 : 0,
-                y: axis == .row ? -2 : (pulled ? 5 : 0)
-            )
-            .offset(y: (axis == .column ? columnHeadroom : 0) + (pulled ? -7 : 0))
-            .frame(width: slot.width, height: slot.height, alignment: .topLeading)
-            .contentShape(.rect)
+        }
+        .clipShape(shape)
+        .matchedTransitionSource(id: zoomID, in: zoomNamespace) { source in
+            source.clipShape(shape)
+        }
+        .shadow(
+            color: .black.opacity(pulled ? 0.6 : 0.45),
+            radius: pulled ? 8 : 3,
+            x: axis == .column ? -2 : 0,
+            y: axis == .row ? -2 : (pulled ? 5 : 0)
+        )
+        .offset(
+            x: (axis == .column && pulled) ? -4 : 0,
+            y: (axis == .column ? columnHeadroom : 0) + (pulled ? -7 : 0)
+        )
+        .frame(width: slot.width, height: slot.height, alignment: .topLeading)
+        .contentShape(.rect)
     }
 }
 
@@ -937,7 +1051,25 @@ struct ComboPairSheet: View {
 
                     ContributeFooter(isExtension: pair.isExtension || isUnreviewed)
                 }
-                .padding(PsyCardsSpacing.l)
+                .padding(18)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(PsyCardsColors.ink2)
+                .clipShape(.rect(cornerRadius: 19, style: .continuous))
+                .padding(.top, 6)
+                .padding(.horizontal, 1.5)
+                .padding(.bottom, 1.5)
+                .background(PsyCardsColors.narrowFrameGradient(PsyCardsColors.status(pair.statusKey), unreviewed: isUnreviewed))
+                .clipShape(.rect(cornerRadius: 20, style: .continuous))
+                .overlay {
+                    if isUnreviewed {
+                        RoundedRectangle(cornerRadius: 20, style: .continuous)
+                            .strokeBorder(PsyCardsColors.unreviewedBadgeBorder, style: StrokeStyle(lineWidth: 1.25, dash: [6, 4]))
+                    } else {
+                        RoundedRectangle(cornerRadius: 20, style: .continuous)
+                            .strokeBorder(PsyCardsColors.status(pair.statusKey).mix(with: .white, by: 0.14, in: .perceptual).opacity(0.55), lineWidth: 1)
+                    }
+                }
+                .padding(12)
             }
             .background(alignment: .topTrailing) {
                 dualMoleculeWatermark

@@ -5,54 +5,140 @@ import SwiftUI
 /// `Canvas` with category-accent tinting, rotations, dashed strokes, and full
 /// SVG path `d` support (`M/m/L/l/H/h/V/v/C/c/S/s/Q/q/T/t/A/a/Z/z`).
 struct EffectIllustrationView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let primitives: [IllustrationPrimitive]
     let accent: Color
+    var illustrationKey: String? = nil
     var viewBoxWidth: Double = 280
     var viewBoxHeight: Double = 112
 
+    @State private var touchOffset: CGSize = .zero
+
+    private enum MotionMode {
+        case crawl, swell, turn, beat, flicker, shift
+    }
+
+    private var motionMode: MotionMode {
+        let key = (illustrationKey ?? "").lowercased()
+        if ["tracer", "drift", "flow", "ripple", "stream", "loop", "warp", "afterimage", "symmetry", "wave", "current"].contains(where: key.contains) {
+            return .crawl
+        }
+        if ["geometry", "mandala", "kaleidoscope", "vortex", "spiral", "orbit", "wheel", "spin", "tunnel"].contains(where: key.contains) {
+            return .turn
+        }
+        if ["heartbeat", "tachycardia", "stim", "rhythm", "buzz", "tremor", "vibrat"].contains(where: key.contains) {
+            return .beat
+        }
+        if ["flicker", "flash", "spark", "static", "glitch", "snow", "dissociat", "noise", "strobe"].contains(where: key.contains) {
+            return .flicker
+        }
+        if ["breathe", "enhance", "expand", "magnify", "halo", "bloom", "dilat", "glow", "pulse", "acuity", "depth", "ego", "unity"].contains(where: key.contains) {
+            return .swell
+        }
+        return .shift
+    }
+
+    private func layerParallax(_ role: IllustrationRole) -> Double {
+        switch role {
+        case .ghost: 0.4
+        case .line: 0.8
+        case .accent: 1.3
+        case .dot: 1.7
+        }
+    }
+
     var body: some View {
-        Canvas { context, size in
-            guard viewBoxWidth > 0, viewBoxHeight > 0 else { return }
-            let scaleX = size.width / viewBoxWidth
-            let scaleY = size.height / viewBoxHeight
-            let scale = min(scaleX, scaleY)
-            let offsetX = (size.width - viewBoxWidth * scale) / 2
-            let offsetY = (size.height - viewBoxHeight * scale) / 2
+        TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: reduceMotion)) { timeline in
+            let t = reduceMotion ? 0 : timeline.date.timeIntervalSinceReferenceDate
+            let mode = motionMode
+            Canvas { context, size in
+                guard viewBoxWidth > 0, viewBoxHeight > 0 else { return }
+                let scaleX = size.width / viewBoxWidth
+                let scaleY = size.height / viewBoxHeight
+                let scale = min(scaleX, scaleY)
+                let offsetX = (size.width - viewBoxWidth * scale) / 2
+                let offsetY = (size.height - viewBoxHeight * scale) / 2
+                let centerX = viewBoxWidth / 2
+                let centerY = viewBoxHeight / 2
 
-            var base = context
-            base.translateBy(x: offsetX, y: offsetY)
-            base.scaleBy(x: scale, y: scale)
+                var base = context
+                base.translateBy(x: offsetX, y: offsetY)
+                base.scaleBy(x: scale, y: scale)
 
-            for primitive in primitives {
-                var ctx = base
-                if let rot = primitive.rotate {
-                    ctx.translateBy(x: rot.cx, y: rot.cy)
-                    ctx.rotate(by: .degrees(rot.angle))
-                    ctx.translateBy(x: -rot.cx, y: -rot.cy)
-                }
+                for (index, primitive) in primitives.enumerated() {
+                    var ctx = base
+                    let phase = Double(index) * 0.65
+                    let factor = layerParallax(primitive.role)
+                    if !reduceMotion {
+                        ctx.translateBy(
+                            x: Double(touchOffset.width) * factor,
+                            y: Double(touchOffset.height) * factor
+                        )
+                        switch mode {
+                        case .swell:
+                            if primitive.role == .accent || primitive.role == .ghost {
+                                let s = 1.0 + 0.045 * sin(t * 1.4 + phase)
+                                ctx.translateBy(x: centerX, y: centerY)
+                                ctx.scaleBy(x: s, y: s)
+                                ctx.translateBy(x: -centerX, y: -centerY)
+                            }
+                        case .turn:
+                            if primitive.role != .line {
+                                let deg = (t * 8.0) * (primitive.role == .ghost ? -0.6 : 1.0)
+                                ctx.translateBy(x: centerX, y: centerY)
+                                ctx.rotate(by: .degrees(deg))
+                                ctx.translateBy(x: -centerX, y: -centerY)
+                            }
+                        case .beat:
+                            let cyc = t.truncatingRemainder(dividingBy: 1.6) / 1.6
+                            let bump: Double = cyc < 0.14 ? sin(cyc / 0.14 * .pi) : (cyc > 0.2 && cyc < 0.32 ? 0.65 * sin((cyc - 0.2) / 0.12 * .pi) : 0)
+                            let s = 1.0 + 0.08 * bump
+                            ctx.translateBy(x: centerX, y: centerY)
+                            ctx.scaleBy(x: s, y: s)
+                            ctx.translateBy(x: -centerX, y: -centerY)
+                        case .shift:
+                            let dy = 1.8 * factor * sin(t * 1.15 + phase)
+                            let dx = 1.0 * factor * cos(t * 0.8 + phase)
+                            ctx.translateBy(x: dx, y: dy)
+                        case .crawl, .flicker:
+                            break
+                        }
+                    }
 
-                guard let path = buildPath(for: primitive) else { continue }
-                switch primitive.role {
-                case .dot:
-                    ctx.fill(path, with: .color(accent))
-                case .accent:
-                    ctx.stroke(
-                        path,
-                        with: .color(accent),
-                        style: strokeStyle(lineWidth: 1.75, dash: primitive.dash)
-                    )
-                case .line:
-                    ctx.stroke(
-                        path,
-                        with: .color(PsyCardsColors.fg.opacity(0.72)),
-                        style: strokeStyle(lineWidth: 1.45, dash: primitive.dash)
-                    )
-                case .ghost:
-                    ctx.stroke(
-                        path,
-                        with: .color(PsyCardsColors.fg.opacity(0.28)),
-                        style: strokeStyle(lineWidth: 1.15, dash: primitive.dash ?? [2.5, 3.5])
-                    )
+                    if let rot = primitive.rotate {
+                        ctx.translateBy(x: rot.cx, y: rot.cy)
+                        ctx.rotate(by: .degrees(rot.angle))
+                        ctx.translateBy(x: -rot.cx, y: -rot.cy)
+                    }
+
+                    guard let path = buildPath(for: primitive) else { continue }
+                    let dashPhase: CGFloat = (!reduceMotion && mode == .crawl) ? CGFloat(-t * 10.0) : 0
+                    let flickerAlpha: Double = (!reduceMotion && mode == .flicker && primitive.role != .line)
+                        ? 0.55 + 0.45 * (0.5 + 0.5 * sin(t * 3.8 + phase * 1.9))
+                        : 1.0
+
+                    switch primitive.role {
+                    case .dot:
+                        ctx.fill(path, with: .color(accent.opacity(flickerAlpha)))
+                    case .accent:
+                        ctx.stroke(
+                            path,
+                            with: .color(accent.opacity(flickerAlpha)),
+                            style: strokeStyle(lineWidth: 1.75, dash: primitive.dash, dashPhase: dashPhase)
+                        )
+                    case .line:
+                        ctx.stroke(
+                            path,
+                            with: .color(PsyCardsColors.fg.opacity(0.72)),
+                            style: strokeStyle(lineWidth: 1.45, dash: primitive.dash, dashPhase: dashPhase * 0.5)
+                        )
+                    case .ghost:
+                        ctx.stroke(
+                            path,
+                            with: .color(PsyCardsColors.fg.opacity(0.28 * flickerAlpha)),
+                            style: strokeStyle(lineWidth: 1.15, dash: primitive.dash ?? [2.5, 3.5], dashPhase: dashPhase)
+                        )
+                    }
                 }
             }
         }
@@ -73,16 +159,32 @@ struct EffectIllustrationView: View {
             RoundedRectangle(cornerRadius: 16, style: .continuous)
                 .strokeBorder(PsyCardsColors.tileEdge, lineWidth: 1)
         }
+        .gesture(
+            DragGesture(minimumDistance: 0)
+                .onChanged { value in
+                    guard !reduceMotion else { return }
+                    touchOffset = CGSize(
+                        width: max(-5, min(5, value.translation.width * 0.08)),
+                        height: max(-5, min(5, value.translation.height * 0.08))
+                    )
+                }
+                .onEnded { _ in
+                    withAnimation(.spring(response: 0.4, dampingFraction: 0.78)) {
+                        touchOffset = .zero
+                    }
+                }
+        )
         .accessibilityHidden(true)
     }
 
-    private func strokeStyle(lineWidth: CGFloat, dash: [Double]?) -> StrokeStyle {
+    private func strokeStyle(lineWidth: CGFloat, dash: [Double]?, dashPhase: CGFloat = 0) -> StrokeStyle {
         if let dash, !dash.isEmpty {
             return StrokeStyle(
                 lineWidth: lineWidth,
                 lineCap: .round,
                 lineJoin: .round,
-                dash: dash.map { CGFloat($0) }
+                dash: dash.map { CGFloat($0) },
+                dashPhase: dashPhase
             )
         }
         return StrokeStyle(lineWidth: lineWidth, lineCap: .round, lineJoin: .round)

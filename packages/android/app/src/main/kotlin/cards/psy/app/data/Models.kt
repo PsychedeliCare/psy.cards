@@ -144,8 +144,20 @@ data class CardsPack(
     val locale: String,
     val sources: Map<String, CardSource>,
     val gable: List<GableRow>,
+    val mushroomStrains: List<MushroomStrain> = emptyList(),
     val cards: Map<String, SubstanceCard>,
 )
+
+@Serializable
+data class MushroomStrain(
+    val id: String,
+    val species: String,
+    val kind: String,
+    val multiplier: MultiplierRange,
+) {
+    @Serializable
+    data class MultiplierRange(val low: Double, val high: Double)
+}
 
 @Serializable
 data class CardSource(
@@ -323,6 +335,7 @@ data class CardDetails(
     val doseCharts: List<DoseChart> = emptyList(),
     val doseNote: String? = null,
     val hasStructure: Boolean = false,
+    val knowdrugsUrl: String? = null,
 )
 
 @Serializable

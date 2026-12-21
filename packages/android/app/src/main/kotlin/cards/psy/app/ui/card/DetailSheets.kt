@@ -32,8 +32,10 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
@@ -42,6 +44,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -55,8 +58,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalFocusManager
@@ -75,6 +80,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -87,7 +93,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import cards.psy.app.R
 import cards.psy.app.data.ComboStatusGroup
+import cards.psy.app.data.LegalStatus
 import cards.psy.app.data.LocalInfoStore
+import cards.psy.app.data.LocalPriceItem
 import cards.psy.app.data.Sex
 import cards.psy.app.data.SubstanceCard
 import cards.psy.app.data.WeightUnit
@@ -103,6 +111,7 @@ import cards.psy.app.ui.components.SourceRow
 import cards.psy.app.ui.components.StatusIcon
 import cards.psy.app.ui.components.TileHeading
 import cards.psy.app.ui.components.UnreviewedBadge
+import cards.psy.app.ui.components.dashedBorder
 import cards.psy.app.ui.components.linkLine
 import cards.psy.app.ui.theme.PsyColors
 import cards.psy.app.ui.theme.desaturate
@@ -111,10 +120,13 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.text.Collator
+import java.text.NumberFormat
+import java.util.Currency
 
 /**
- * Shared A6-inspired Material 3 modal sheet frame with category top accent bar,
- * kicker/title header, 48dp close button, IME-safe scrolling body, and footer.
+ * Shared A6-inspired Material 3 modal sheet frame with a coloured outer frame
+ * header tint, white kicker/title, translucent white 48dp close button,
+ * concentric dark inner sheet, IME-safe scrolling body, and footer.
  */
 @Composable
 fun DetailSheetFrame(
@@ -122,31 +134,47 @@ fun DetailSheetFrame(
     title: String,
     onClose: () -> Unit,
     accent: Color = PsyColors.fgMute,
+    accentGroup: String? = null,
+    unreviewed: Boolean = false,
     leadingAction: (@Composable () -> Unit)? = null,
     footerMeta: String? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val pack = LocalPack.current
+    val hasFrameTint = accentGroup != null || accent != PsyColors.fgMute
+    val frameBrush: Brush = when {
+        accentGroup != null -> PsyColors.frameBrush(accentGroup, front = true, unreviewed = unreviewed)
+        hasFrameTint -> PsyColors.narrowFrameBrush(accent, unreviewed = unreviewed)
+        else -> SolidColor(PsyColors.ink3)
+    }
+    val innerShape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp)
+    val sheetSurface = if (accentGroup != null) PsyColors.face(accentGroup, unreviewed = unreviewed) else PsyColors.ink2
+
     Column(
         Modifier
             .fillMaxWidth()
+            .background(frameBrush)
+            .then(
+                if (hasFrameTint && unreviewed) {
+                    Modifier.dashedBorder(
+                        PsyColors.unreviewedBorder,
+                        0.dp,
+                        1.2.dp,
+                        6.dp,
+                        4.dp,
+                    )
+                } else Modifier,
+            )
             .imePadding()
             .navigationBarsPadding(),
     ) {
-        // Accent hairline + drag indicator
-        Box(
-            Modifier
-                .fillMaxWidth()
-                .height(4.dp)
-                .background(accent.copy(alpha = 0.85f)),
-        )
-        // Header
+        // Coloured outer header
         Row(
             Modifier
                 .fillMaxWidth()
-                .padding(start = if (leadingAction != null) 8.dp else 20.dp, end = 8.dp, top = 12.dp, bottom = 10.dp),
+                .padding(start = if (leadingAction != null) 8.dp else 20.dp, end = 12.dp, top = 12.dp, bottom = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             leadingAction?.invoke()
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -155,7 +183,7 @@ fun DetailSheetFrame(
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Black,
                     letterSpacing = 1.1.sp,
-                    color = accent,
+                    color = if (hasFrameTint) Color.White.copy(alpha = 0.82f) else PsyColors.fgMute,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -164,44 +192,64 @@ fun DetailSheetFrame(
                     fontSize = 20.sp,
                     lineHeight = 24.sp,
                     fontWeight = FontWeight.Black,
-                    color = PsyColors.fg,
+                    color = if (hasFrameTint) Color.White else PsyColors.fg,
                     modifier = Modifier.semantics { heading() },
                 )
             }
-            IconButton(
-                onClick = onClose,
-                modifier = Modifier
+            Box(
+                Modifier
                     .size(48.dp)
+                    .clip(CircleShape)
+                    .clickable(role = Role.Button, onClick = onClose)
                     .testTag("sheet-close")
                     .semantics { contentDescription = pack.t("layout.close") },
+                contentAlignment = Alignment.Center,
             ) {
-                PhIcon("x-bold", size = 18.dp, tint = PsyColors.fgMute)
+                Box(
+                    Modifier
+                        .size(32.dp)
+                        .background(
+                            if (hasFrameTint) Color.White.copy(alpha = 0.22f) else PsyColors.fg.copy(alpha = 0.08f),
+                            CircleShape,
+                        ),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    PhIcon("x-bold", size = 15.dp, tint = if (hasFrameTint) Color.White else PsyColors.fgMute)
+                }
             }
         }
-        HorizontalDivider(color = PsyColors.fg.copy(alpha = 0.08f))
 
-        // Scrollable content
+        // Concentric dark inner sheet
         Column(
             Modifier
                 .fillMaxWidth()
-                .weight(1f, fill = false)
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp, vertical = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
-            content = content,
-        )
+                .padding(horizontal = if (hasFrameTint) 5.dp else 0.dp)
+                .clip(innerShape)
+                .background(sheetSurface),
+        ) {
+            // Scrollable content
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .weight(1f, fill = false)
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = 18.dp, vertical = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp),
+                content = content,
+            )
 
-        if (footerMeta != null) {
-            HorizontalDivider(color = PsyColors.fg.copy(alpha = 0.08f))
-            Row(
-                Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 10.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Image(painterResource(R.drawable.logo), null, Modifier.size(15.dp).clip(RoundedCornerShape(3.dp)))
-                Spacer(Modifier.width(6.dp))
-                Text(pack.t("card.brand"), fontSize = 11.5.sp, fontWeight = FontWeight.Bold, color = PsyColors.fgMute)
-                Spacer(Modifier.weight(1f))
-                Text(footerMeta, fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold, color = PsyColors.fgMute)
+            if (footerMeta != null) {
+                HorizontalDivider(color = PsyColors.fg.copy(alpha = 0.08f))
+                Row(
+                    Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Image(painterResource(R.drawable.logo), null, Modifier.size(15.dp).clip(RoundedCornerShape(3.dp)))
+                    Spacer(Modifier.width(6.dp))
+                    Text(pack.t("card.brand"), fontSize = 11.5.sp, fontWeight = FontWeight.Bold, color = PsyColors.fgMute)
+                    Spacer(Modifier.weight(1f))
+                    Text(footerMeta, fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold, color = PsyColors.fgMute)
+                }
             }
         }
     }
@@ -229,7 +277,7 @@ fun CardDetailSheetDispatcher(
         CardDetail.dependence -> DependenceDetailSheet(card, onClose)
         CardDetail.help -> HelpDetailSheet(card, onClose)
         CardDetail.emergency -> EmergencyDetailSheet(card, onClose)
-        CardDetail.legal -> LegalDetailSheet(card, onClose)
+        CardDetail.legal -> LegalDetailSheet(card, onPickCountry, onClose)
     }
 }
 
@@ -254,6 +302,8 @@ private fun AboutDetailSheet(card: SubstanceCard, onClose: () -> Unit) {
         kicker = "$name · ${card.groupLabel}",
         title = pack.t("card.details", "name" to name),
         accent = hue,
+        accentGroup = card.group,
+        unreviewed = card.isUnreviewed,
         footerMeta = name,
         onClose = onClose,
     ) {
@@ -325,6 +375,30 @@ private fun AboutDetailSheet(card: SubstanceCard, onClose: () -> Unit) {
             }
         }
 
+        details.knowdrugsUrl?.let { kdUrl ->
+            CardTile(
+                onClick = { uri.openUri(kdUrl) },
+                onClickLabel = pack.t("card.knowdrugs"),
+            ) {
+                Row(
+                    Modifier.fillMaxWidth().defaultMinSize(minHeight = 36.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    PhIcon("arrow-square-out-bold", size = 15.dp, tint = hue)
+                    Text(
+                        "$name: ${pack.t("card.knowdrugs")}",
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = PsyColors.fg,
+                        modifier = Modifier.weight(1f),
+                    )
+                    PhIcon("arrow-up-right-bold", size = 12.dp, tint = PsyColors.fgMute)
+                }
+                Text(pack.t("card.knowdrugsNote"), fontSize = 12.sp, lineHeight = 16.sp, color = PsyColors.fgMute)
+            }
+        }
+
         if (details.hasStructure) {
             Text(
                 linkLine("${pack.t("smilesCitation.prefix")} ", pack.t("smilesCitation.tool"), "https://github.com/reymond-group/smilesDrawer"),
@@ -346,7 +420,15 @@ private fun DosesDetailSheet(card: SubstanceCard, onClose: () -> Unit) {
     val name = formatSubstanceTitle(card.displayName)
     val title = if (card.otherRoutes.isNotEmpty()) pack.t("card.otherRoutes") else pack.t("doseChart.title")
 
-    DetailSheetFrame(kicker = name, title = title, accent = hue, footerMeta = name, onClose = onClose) {
+    DetailSheetFrame(
+        kicker = name,
+        title = title,
+        accent = hue,
+        accentGroup = card.group,
+        unreviewed = card.isUnreviewed,
+        footerMeta = name,
+        onClose = onClose,
+    ) {
         card.allRoutes.forEachIndexed { index, chart ->
             CardTile {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -371,6 +453,77 @@ private fun DosesDetailSheet(card: SubstanceCard, onClose: () -> Unit) {
                 } else {
                     DoseList(chart.rows)
                 }
+            }
+        }
+        if (card.key == "mushrooms" && pack.mushroomStrains.isNotEmpty()) {
+            CardTile {
+                Subhead(pack.t("card.mushroomPotencyTitle"))
+                Text(pack.t("card.mushroomPotencyLead"), fontSize = 12.sp, lineHeight = 16.sp, color = PsyColors.fgMute)
+                Column(verticalArrangement = Arrangement.spacedBy(9.dp), modifier = Modifier.padding(vertical = 2.dp)) {
+                    pack.mushroomStrains.forEach { strain ->
+                        val lowFrac = (strain.multiplier.low / 3.5).coerceIn(0.0, 1.0).toFloat()
+                        val highFrac = (strain.multiplier.high / 3.5).coerceIn(lowFrac.toDouble(), 1.0).toFloat()
+                        val loText = pack.number(strain.multiplier.low, if (strain.multiplier.low % 1.0 == 0.0) 0 else 1)
+                        val hiText = pack.number(strain.multiplier.high, if (strain.multiplier.high % 1.0 == 0.0) 0 else 1)
+                        val multText = if (strain.multiplier.low == strain.multiplier.high) {
+                            pack.t("card.mushroomMultSingle", "value" to loText)
+                        } else {
+                            pack.t("card.mushroomMultRange", "low" to loText, "high" to hiText)
+                        }
+                        Row(
+                            Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
+                                Text(
+                                    pack.t("card.mushroomStrains.${strain.id}"),
+                                    fontSize = 12.5.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = PsyColors.fg,
+                                )
+                                if (strain.kind == "species") {
+                                    Text(
+                                        strain.species,
+                                        fontSize = 11.sp,
+                                        fontStyle = FontStyle.Italic,
+                                        color = PsyColors.fgMute,
+                                    )
+                                }
+                            }
+                            Box(
+                                Modifier
+                                    .width(72.dp)
+                                    .height(14.dp),
+                                contentAlignment = Alignment.CenterStart,
+                            ) {
+                                Box(
+                                    Modifier
+                                        .fillMaxWidth()
+                                        .height(6.dp)
+                                        .background(PsyColors.fg.copy(alpha = 0.1f), CircleShape),
+                                )
+                                Box(
+                                    Modifier
+                                        .padding(start = (72f * lowFrac).dp)
+                                        .width((72f * (highFrac - lowFrac)).coerceAtLeast(6f).dp)
+                                        .height(6.dp)
+                                        .background(hue, CircleShape),
+                                )
+                            }
+                            Text(
+                                multText,
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Black,
+                                color = PsyColors.fg,
+                                textAlign = TextAlign.End,
+                                style = TextStyle(fontFeatureSettings = "tnum"),
+                                modifier = Modifier.defaultMinSize(minWidth = 46.dp),
+                            )
+                        }
+                    }
+                }
+                Text(pack.t("card.mushroomPotencyCaveat"), fontSize = 12.sp, lineHeight = 16.sp, color = PsyColors.fgMute)
             }
         }
         card.doseNote?.let { Text(it, fontSize = 13.sp, lineHeight = 18.sp, color = PsyColors.fgMute) }
@@ -919,13 +1072,15 @@ private fun HelpDetailSheet(card: SubstanceCard, onClose: () -> Unit) {
     val country = LocalCountry.current
     val hue = cardAccent(card)
     val name = formatSubstanceTitle(card.displayName)
-    val orgs = country.organisations(card.key)
+    val orgs = country.allOrganisations(card.key)
     val countryName = country.code?.let { country.name(it, pack.javaLocale) } ?: ""
 
     DetailSheetFrame(
         kicker = if (countryName.isNotBlank()) "$name · $countryName" else name,
         title = pack.t("card.help"),
         accent = hue,
+        accentGroup = card.group,
+        unreviewed = card.isUnreviewed,
         footerMeta = countryName.ifBlank { name },
         onClose = onClose,
     ) {
@@ -983,7 +1138,8 @@ private fun EmergencyDetailSheet(card: SubstanceCard, onClose: () -> Unit) {
                         }
                     }
                 }
-                em.poison?.let { poison ->
+                val poison = em.poison
+                if (poison != null) {
                     DashedDivider()
                     Row(
                         Modifier
@@ -996,8 +1152,13 @@ private fun EmergencyDetailSheet(card: SubstanceCard, onClose: () -> Unit) {
                         PhIcon("first-aid-kit-fill", size = 16.dp, tint = PsyColors.emergencyIcon)
                         Column {
                             Text("${poison.name} · ${poison.phone}", fontSize = 13.5.sp, fontWeight = FontWeight.Bold, color = PsyColors.fg)
-                            em.poisonNote?.let { Text(it, fontSize = 12.sp, color = PsyColors.fgMute) }
+                            em.poisonNote?.takeIf { it.isNotBlank() }?.let { Text(it, fontSize = 12.sp, color = PsyColors.fgMute) }
                         }
+                    }
+                } else {
+                    em.poisonNote?.takeIf { it.isNotBlank() }?.let { note ->
+                        DashedDivider()
+                        Text(note, fontSize = 12.sp, lineHeight = 16.sp, color = PsyColors.fgMute)
                     }
                 }
             }
@@ -1008,8 +1169,9 @@ private fun EmergencyDetailSheet(card: SubstanceCard, onClose: () -> Unit) {
 
 // -------------------------------------------------- 12. Legal Details
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun LegalDetailSheet(card: SubstanceCard, onClose: () -> Unit) {
+private fun LegalDetailSheet(card: SubstanceCard, onPickCountry: () -> Unit, onClose: () -> Unit) {
     val pack = LocalPack.current
     val country = LocalCountry.current
     val uri = LocalUriHandler.current
@@ -1018,11 +1180,14 @@ private fun LegalDetailSheet(card: SubstanceCard, onClose: () -> Unit) {
     val entry = info?.substances?.get(card.key)
     val countryName = country.code?.let { country.name(it, pack.javaLocale) } ?: ""
     val name = formatSubstanceTitle(card.displayName)
+    var showCart by remember { mutableStateOf(false) }
 
     DetailSheetFrame(
         kicker = if (countryName.isNotBlank()) "$name · $countryName" else name,
         title = pack.t("card.legal"),
         accent = hue,
+        accentGroup = card.group,
+        unreviewed = card.isUnreviewed,
         footerMeta = info?.asOf?.let { pack.t("card.legalAsOf", "date" to it) },
         onClose = onClose,
     ) {
@@ -1066,8 +1231,297 @@ private fun LegalDetailSheet(card: SubstanceCard, onClose: () -> Unit) {
                 }
             }
         }
+        Surface(
+            onClick = { showCart = true },
+            shape = CircleShape,
+            color = PsyColors.fg.copy(alpha = 0.08f),
+            contentColor = PsyColors.fg,
+            border = BorderStroke(1.dp, PsyColors.tileEdge),
+            modifier = Modifier.fillMaxWidth().testTag("legal-market-cart"),
+        ) {
+            Row(
+                Modifier.defaultMinSize(minHeight = 44.dp).padding(horizontal = 16.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(7.dp, Alignment.CenterHorizontally),
+            ) {
+                PhIcon("shopping-cart-simple-fill", size = 15.dp, tint = PsyColors.fg)
+                Text(pack.t("card.cart"), fontSize = 13.5.sp, fontWeight = FontWeight.Bold)
+            }
+        }
         Text(pack.t("card.legalDisclaimer"), fontSize = 12.sp, lineHeight = 16.sp, color = PsyColors.fgMute)
     }
+
+    if (showCart) {
+        ModalBottomSheet(
+            onDismissRequest = { showCart = false },
+            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+            containerColor = PsyColors.ink2,
+            contentColor = PsyColors.fg,
+            dragHandle = null,
+        ) {
+            MarketCartSheetContent(
+                card = card,
+                onPickCountry = {
+                    showCart = false
+                    onPickCountry()
+                },
+                onClose = { showCart = false },
+            )
+        }
+    }
+}
+
+// -------------------------------------------------- Market Cart ("Your cart is empty, by law")
+
+@Composable
+private fun MarketCartSheetContent(
+    card: SubstanceCard,
+    onPickCountry: () -> Unit,
+    onClose: () -> Unit,
+) {
+    val pack = LocalPack.current
+    val country = LocalCountry.current
+    val uri = LocalUriHandler.current
+    val info = country.current
+    val code = country.code
+    val countryName = code?.let { country.name(it, pack.javaLocale) }
+    val legal = info?.substances?.get(card.key)
+    val isLegal = legal?.status == LegalStatus.legal
+    val name = formatSubstanceTitle(card.displayName)
+    val hue = cardAccent(card)
+
+    DetailSheetFrame(
+        kicker = name,
+        title = pack.t("card.cart"),
+        accent = hue,
+        accentGroup = card.group,
+        unreviewed = card.isUnreviewed,
+        onClose = onClose,
+    ) {
+        Row(
+            verticalAlignment = Alignment.Top,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Box(
+                Modifier.size(44.dp).background(PsyColors.fg.copy(alpha = 0.08f), CircleShape),
+                contentAlignment = Alignment.Center,
+            ) {
+                PhIcon("shopping-cart-simple-fill", size = 22.dp, tint = PsyColors.fg)
+            }
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(
+                    pack.t(if (isLegal) "cart.titleLegal" else "cart.title"),
+                    fontSize = 18.sp,
+                    lineHeight = 22.sp,
+                    fontWeight = FontWeight.Black,
+                    color = PsyColors.fg,
+                )
+                Text(
+                    pack.t(if (isLegal) "cart.leadLegal" else "cart.lead"),
+                    fontSize = 12.5.sp,
+                    lineHeight = 17.sp,
+                    color = PsyColors.fgMute,
+                )
+            }
+        }
+
+        if (info != null && countryName != null) {
+            val items = (info.market?.items ?: emptyList()).filter { it.substance == card.key }
+            val currency = info.market?.currency ?: "EUR"
+            val checking = country.allOrganisations(card.key)
+                .filter { "drug-checking" in it.services && it.url != null }
+                .take(4)
+            val reform = info.advocacy.take(4)
+
+            // Legal status
+            CardTile {
+                Subhead(pack.t("cart.status", "country" to countryName))
+                if (legal != null) {
+                    Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        LegalStatusPill(legal.status)
+                        legal.note?.takeIf { it.isNotBlank() }?.let { note ->
+                            Text(note, fontSize = 13.sp, lineHeight = 18.sp, color = PsyColors.inkSoft, modifier = Modifier.weight(1f))
+                        }
+                    }
+                } else {
+                    Text(pack.t("cart.statusUnknown", "country" to countryName), fontSize = 13.sp, color = PsyColors.fgMute)
+                }
+            }
+
+            // Street price
+            val priceRows = items.mapNotNull { formatPriceLine(it, currency, pack) }
+            CardTile {
+                Subhead(pack.t("cart.price"))
+                if (priceRows.isEmpty()) {
+                    Text(pack.t("cart.noPrice", "country" to countryName), fontSize = 13.sp, color = PsyColors.fgMute)
+                } else {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        priceRows.take(3).forEach { (value, meta) ->
+                            Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
+                                Text(value, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = PsyColors.fg, style = TextStyle(fontFeatureSettings = "tnum"))
+                                Text(meta, fontSize = 11.5.sp, lineHeight = 15.sp, color = PsyColors.fgMute)
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Purity
+            val purityRows = items.mapNotNull { formatPurityLine(it, pack) }
+            if (purityRows.isNotEmpty()) {
+                CardTile {
+                    Subhead(pack.t("cart.purity"))
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        purityRows.take(3).forEach { (value, meta) ->
+                            Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
+                                Text(value, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = PsyColors.fg, style = TextStyle(fontFeatureSettings = "tnum"))
+                                Text(meta, fontSize = 11.5.sp, lineHeight = 15.sp, color = PsyColors.fgMute)
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Drug checking
+            CardTile {
+                Subhead(pack.t("cart.checking"))
+                if (checking.isNotEmpty()) {
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        checking.forEach { org ->
+                            val url = org.url ?: return@forEach
+                            val label = if (org.scope == "regional" && org.city != null) "${org.name}, ${org.city}" else org.name
+                            Row(
+                                Modifier
+                                    .clickable(role = Role.Button) { uri.openUri(url) }
+                                    .defaultMinSize(minHeight = 32.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                            ) {
+                                Text(label, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = PsyColors.safe)
+                                PhIcon("arrow-up-right-bold", size = 11.dp, tint = PsyColors.safe)
+                            }
+                        }
+                    }
+                } else {
+                    Text(
+                        info.drugChecking ?: pack.t("cart.noChecking", "country" to countryName),
+                        fontSize = 13.sp,
+                        lineHeight = 18.sp,
+                        color = PsyColors.fgMute,
+                    )
+                }
+            }
+
+            // Reform organisations
+            CardTile {
+                Subhead(pack.t("cart.reform"))
+                if (reform.isNotEmpty()) {
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        reform.forEach { org ->
+                            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                Row(
+                                    Modifier
+                                        .clickable(role = Role.Button) { uri.openUri(org.url) }
+                                        .defaultMinSize(minHeight = 28.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                                ) {
+                                    Text(org.name, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = PsyColors.safe)
+                                    PhIcon("arrow-up-right-bold", size = 11.dp, tint = PsyColors.safe)
+                                }
+                                org.description(pack.locale)?.let { desc ->
+                                    Text(desc, fontSize = 12.sp, lineHeight = 16.sp, color = PsyColors.fgMute)
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    Text(pack.t("cart.noReform", "country" to countryName), fontSize = 13.sp, color = PsyColors.fgMute)
+                }
+            }
+        } else {
+            CardTile(
+                onClick = onPickCountry,
+                onClickLabel = pack.t("country.choose"),
+            ) {
+                Text(pack.t("cart.noCountry"), fontSize = 13.5.sp, lineHeight = 19.sp, color = PsyColors.inkSoft)
+                CountryChip(onPickCountry)
+            }
+        }
+    }
+}
+
+private fun formatMoney(value: Double, currency: String, locale: java.util.Locale): String = runCatching {
+    val fmt = NumberFormat.getCurrencyInstance(locale)
+    fmt.currency = Currency.getInstance(currency)
+    fmt.maximumFractionDigits = if (value % 1.0 == 0.0) 0 else 2
+    fmt.format(value)
+}.getOrElse { "$value $currency" }
+
+private fun formatPriceLine(item: LocalPriceItem, currency: String, pack: cards.psy.app.data.DataPack): Pair<String, String>? {
+    val p = item.price ?: return null
+    val unit = pack.t("cart.units.${item.unit}")
+    val perUnit = pack.t("cart.per", "unit" to unit)
+    val main = p.typical ?: p.median ?: p.mean ?: p.mode
+    val value: String
+    val kind: String
+    if (main != null) {
+        val kindKey = when {
+            p.typical != null -> "typical"
+            p.median != null -> "median"
+            p.mean != null -> "mean"
+            else -> "mode"
+        }
+        val range = if (p.min != null && p.max != null && p.min != p.max) {
+            " (${formatMoney(p.min, currency, pack.javaLocale)}–${formatMoney(p.max, currency, pack.javaLocale)})"
+        } else ""
+        value = "${formatMoney(main, currency, pack.javaLocale)} $perUnit$range"
+        kind = pack.t("cart.stats.$kindKey")
+    } else if (p.min != null && p.max != null) {
+        value = "${formatMoney(p.min, currency, pack.javaLocale)}–${formatMoney(p.max, currency, pack.javaLocale)} $perUnit"
+        kind = pack.t("cart.stats.range")
+    } else if (p.max != null) {
+        value = "≤ ${formatMoney(p.max, currency, pack.javaLocale)} $perUnit"
+        kind = pack.t("cart.stats.max")
+    } else {
+        return null
+    }
+    val product = pack.t("cart.products.${item.productKey}")
+    val sourceLine = pack.t("cart.priceSource", "source" to item.sourceTitle, "year" to "${item.year}")
+    return value to "$product · $kind · $sourceLine"
+}
+
+private fun formatPurityLine(item: LocalPriceItem, pack: cards.psy.app.data.DataPack): Pair<String, String>? {
+    val p = item.purity ?: return null
+    fun fmt(v: Double): String {
+        val digits = if (v % 1.0 == 0.0) 0 else 1
+        return if (p.unit == "%") "${pack.number(v, digits)}%" else "${pack.number(v, digits)} ${p.unit}"
+    }
+    val main = p.typical ?: p.median ?: p.mean ?: p.mode
+    val value: String
+    val kind: String
+    if (main != null) {
+        val kindKey = when {
+            p.typical != null -> "typical"
+            p.median != null -> "median"
+            p.mean != null -> "mean"
+            else -> "mode"
+        }
+        val range = if (p.min != null && p.max != null && p.min != p.max) " (${fmt(p.min)}–${fmt(p.max)})" else ""
+        value = "${fmt(main)}$range"
+        kind = pack.t("cart.stats.$kindKey")
+    } else if (p.min != null && p.max != null) {
+        value = "${fmt(p.min)}–${fmt(p.max)}"
+        kind = pack.t("cart.stats.range")
+    } else if (p.max != null) {
+        value = "≤ ${fmt(p.max)}"
+        kind = pack.t("cart.stats.max")
+    } else {
+        return null
+    }
+    val product = pack.t("cart.products.${item.productKey}")
+    val sourceLine = pack.t("cart.priceSource", "source" to item.sourceTitle, "year" to "${item.year}")
+    return value to "$product · $kind · $sourceLine"
 }
 
 // -------------------------------------------------- Helpers

@@ -54,7 +54,45 @@ object PsyColors {
     // Card surfaces (web styles/substance-card.css)
     fun face(group: String, unreviewed: Boolean = false): Color {
         val hue = if (unreviewed) desaturate(group(group), 0.36f) else group(group)
-        return lerp(ink2, hue, if (unreviewed) 0.045f else 0.06f)
+        return lerp(ink2, hue, if (unreviewed) 0.045f else 0.055f)
+    }
+
+    fun backFace(group: String, unreviewed: Boolean = false): Color {
+        val hue = if (unreviewed) desaturate(group(group), 0.34f) else group(group)
+        return lerp(Color(0xFF0C0C0E), hue, 0.04f)
+    }
+
+    fun frameHue(group: String, unreviewed: Boolean = false): Color {
+        val base = group(group)
+        return if (unreviewed) lerp(Color(0xFF4D4E55), base, 0.28f)
+        else lerp(base, Color.Black, 0.26f)
+    }
+
+    fun backFrameHue(group: String, unreviewed: Boolean = false): Color {
+        val base = group(group)
+        return if (unreviewed) lerp(Color(0xFF26272C), base, 0.18f)
+        else lerp(Color(0xFF18181D), base, 0.42f)
+    }
+
+    fun frameBrush(group: String, front: Boolean = true, unreviewed: Boolean = false): androidx.compose.ui.graphics.Brush {
+        val hue = if (front) frameHue(group, unreviewed) else backFrameHue(group, unreviewed)
+        val topDark = if (front) 0.05f else 0.08f
+        val botDark = if (front) 0.14f else 0.18f
+        return androidx.compose.ui.graphics.Brush.linearGradient(
+            0f to lerp(hue, Color.Black, topDark),
+            0.44f to hue,
+            1f to lerp(hue, Color.Black, botDark),
+        )
+    }
+
+    fun narrowFrameBrush(baseHue: Color, unreviewed: Boolean = false): androidx.compose.ui.graphics.Brush {
+        val hue = if (unreviewed) lerp(Color(0xFF4D4E55), baseHue, 0.28f)
+        else lerp(baseHue, Color.Black, 0.26f)
+        return androidx.compose.ui.graphics.Brush.linearGradient(
+            0f to lerp(hue, Color.Black, 0.05f),
+            0.44f to hue,
+            1f to lerp(hue, Color.Black, 0.14f),
+        )
     }
 
     val tile = fg.copy(alpha = 0.045f)

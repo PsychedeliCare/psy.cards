@@ -36,11 +36,14 @@ final class DataPackStore {
 
     let supportedLocales = ["en", "fr", "de", "it"]
 
-    /// Visible categories on the Substances List & Wheel (excludes `antidepressant`).
+    /// Visible categories on the Drug Wheel (excludes `antidepressant`).
     static let visibleGroupOrder = [
         "stimulant", "empathogen", "psychedelic", "dissociative",
         "depressant", "opioid", "cannabinoid",
     ]
+
+    /// All 8 browse categories (7 Drug Wheel + `antidepressant` medications).
+    static let allBrowseGroupOrder = visibleGroupOrder + ["antidepressant"]
 
     init(locale: String? = nil, preloadSynchronously: Bool = false) {
         let saved = UserDefaults.standard.string(forKey: Self.localeDefaultsKey)
@@ -65,13 +68,23 @@ final class DataPackStore {
         substancesPack?.substances ?? []
     }
 
-    /// Substances shown on the Substances List & Wheel (excludes `antidepressant`).
+    /// Substances shown on the Drug Wheel (excludes `antidepressant`).
     var visibleSubstances: [Substance] {
         substances.filter { $0.group != "antidepressant" }
     }
 
+    /// Substances shown across Categories & List browse views (all 8 categories including `antidepressant`).
+    var browseSubstances: [Substance] {
+        let allowed = Set(Self.allBrowseGroupOrder)
+        return substances.filter { allowed.contains($0.group) }
+    }
+
     var unreviewedVisibleCount: Int {
         visibleSubstances.count(where: \.isUnreviewed)
+    }
+
+    var unreviewedBrowseCount: Int {
+        browseSubstances.count(where: \.isUnreviewed)
     }
 
     var groups: [String] {
@@ -81,6 +94,15 @@ final class DataPackStore {
     var visibleGroups: [String] {
         let available = Set(visibleSubstances.map(\.group))
         return Self.visibleGroupOrder.filter { available.contains($0) }
+    }
+
+    var browseGroups: [String] {
+        let available = Set(browseSubstances.map(\.group))
+        return Self.allBrowseGroupOrder.filter { available.contains($0) }
+    }
+
+    var mushroomStrains: [MushroomStrain] {
+        cardsPack?.mushroomStrains ?? []
     }
 
     var gable: [GableRow] {

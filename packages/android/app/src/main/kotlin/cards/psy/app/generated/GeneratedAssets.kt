@@ -105,6 +105,7 @@ object GeneratedIcons {
         "ph:repeat-fill" to R.drawable.ph_repeat_fill,
         "ph:scales-fill" to R.drawable.ph_scales_fill,
         "ph:shield-warning-fill" to R.drawable.ph_shield_warning_fill,
+        "ph:shopping-cart-simple-fill" to R.drawable.ph_shopping_cart_simple_fill,
         "ph:siren-fill" to R.drawable.ph_siren_fill,
         "ph:skull-fill" to R.drawable.ph_skull_fill,
         "ph:sliders-horizontal-bold" to R.drawable.ph_sliders_horizontal_bold,
@@ -117,6 +118,7 @@ object GeneratedIcons {
         "ph:snowflake-fill" to R.drawable.ph_snowflake_fill,
         "ph:sparkle-fill" to R.drawable.ph_sparkle_fill,
         "ph:sphere-fill" to R.drawable.ph_sphere_fill,
+        "ph:squares-four-fill" to R.drawable.ph_squares_four_fill,
         "ph:star-four-fill" to R.drawable.ph_star_four_fill,
         "ph:sun-fill" to R.drawable.ph_sun_fill,
         "ph:sun-horizon-fill" to R.drawable.ph_sun_horizon_fill,
@@ -181,5 +183,6 @@ object GeneratedMolecules {
         "molecule_synthetic_cannabinoids" to R.drawable.molecule_synthetic_cannabinoids,
         "molecule_kratom" to R.drawable.molecule_kratom,
         "molecule_poppers" to R.drawable.molecule_poppers,
+        "molecule_salvia" to R.drawable.molecule_salvia,
     )
 }

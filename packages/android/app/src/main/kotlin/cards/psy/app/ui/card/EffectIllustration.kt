@@ -1,13 +1,24 @@
 package cards.psy.app.ui.card
 
+import android.provider.Settings
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateOffsetAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
@@ -22,6 +33,8 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.withTransform
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import cards.psy.app.data.IllustrationPrimitive
 import cards.psy.app.ui.LocalPack
@@ -35,9 +48,37 @@ import kotlin.math.sin
 import kotlin.math.sqrt
 import kotlin.math.tan
 
+private enum class IllustrationMotionMode { crawl, swell, turn, beat, flicker, shift }
+
+private fun illustrationMotionMode(key: String?): IllustrationMotionMode {
+    val k = key.orEmpty().lowercase()
+    return when {
+        listOf("tracer", "drift", "flow", "ripple", "stream", "loop", "warp", "afterimage", "symmetry", "wave", "current").any { it in k } ->
+            IllustrationMotionMode.crawl
+        listOf("geometry", "mandala", "kaleidoscope", "vortex", "spiral", "orbit", "wheel", "spin", "tunnel").any { it in k } ->
+            IllustrationMotionMode.turn
+        listOf("heartbeat", "tachycardia", "stim", "rhythm", "buzz", "tremor", "vibrat").any { it in k } ->
+            IllustrationMotionMode.beat
+        listOf("flicker", "flash", "spark", "static", "glitch", "snow", "dissociat", "noise", "strobe").any { it in k } ->
+            IllustrationMotionMode.flicker
+        listOf("breathe", "enhance", "expand", "magnify", "halo", "bloom", "dilat", "glow", "pulse", "acuity", "depth", "ego", "unity").any { it in k } ->
+            IllustrationMotionMode.swell
+        else -> IllustrationMotionMode.shift
+    }
+}
+
+private fun layerParallax(role: String): Float = when (role) {
+    "ghost" -> 0.4f
+    "line" -> 0.8f
+    "accent" -> 1.3f
+    "dot" -> 1.7f
+    else -> 0.8f
+}
+
 /**
  * Renders any of the 48 minimalist `280 × 112` panoramic subjective-effect
- * illustrations from `effect-illustrations.json` natively in Compose Canvas.
+ * illustrations from `effect-illustrations.json` natively in Compose Canvas,
+ * with continuous idle motion by motif family and touch depth parallax.
  */
 @Composable
 fun EffectIllustrationCanvas(
@@ -47,6 +88,12 @@ fun EffectIllustrationCanvas(
     modifier: Modifier = Modifier,
 ) {
     val pack = LocalPack.current
+    val context = LocalContext.current
+    val reduceMotion = remember(context) {
+        runCatching {
+            Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
+        }.getOrDefault(false)
+    }
     val primitives = remember(pack, illustrationKey, category) {
         pack.illustrationPrimitives(illustrationKey, category)
     }
@@ -57,6 +104,24 @@ fun EffectIllustrationCanvas(
             if (prim.type == "path" && !prim.d.isNullOrBlank()) SvgPathParser.parse(prim.d) else null
         }
     }
+    val mode = remember(illustrationKey) { illustrationMotionMode(illustrationKey) }
+    var elapsedSec by remember(illustrationKey) { mutableFloatStateOf(0f) }
+    var targetDrag by remember { mutableStateOf(Offset.Zero) }
+    val touchOffset by animateOffsetAsState(
+        targetValue = targetDrag,
+        animationSpec = spring(stiffness = Spring.StiffnessMediumLow, dampingRatio = 0.78f),
+        label = "illustrationParallax",
+    )
+
+    LaunchedEffect(reduceMotion, illustrationKey) {
+        if (reduceMotion) return@LaunchedEffect
+        val start = withFrameNanos { it }
+        while (true) {
+            val now = withFrameNanos { it }
+            elapsedSec = (now - start) / 1_000_000_000f
+        }
+    }
+
     val shape = RoundedCornerShape(14.dp)
 
     Canvas(
@@ -69,20 +134,79 @@ fun EffectIllustrationCanvas(
                     colors = listOf(accent.copy(alpha = 0.12f), PsyColors.fg.copy(alpha = 0.03f)),
                 ),
             )
-            .border(1.dp, PsyColors.tileEdge, shape),
+            .border(1.dp, PsyColors.tileEdge, shape)
+            .pointerInput(reduceMotion) {
+                if (reduceMotion) return@pointerInput
+                detectDragGestures(
+                    onDragEnd = { targetDrag = Offset.Zero },
+                    onDragCancel = { targetDrag = Offset.Zero },
+                    onDrag = { change, dragAmount ->
+                        change.consume()
+                        targetDrag = Offset(
+                            x = (targetDrag.x + dragAmount.x * 0.08f).coerceIn(-5f, 5f),
+                            y = (targetDrag.y + dragAmount.y * 0.08f).coerceIn(-5f, 5f),
+                        )
+                    },
+                )
+            },
     ) {
         val sx = size.width / viewW
         val sy = size.height / viewH
         val s = minOf(sx, sy)
         val dx = (size.width - viewW * s) / 2f
         val dy = (size.height - viewH * s) / 2f
+        val center = Offset(viewW / 2f, viewH / 2f)
+        val t = if (reduceMotion) 0f else elapsedSec
 
         withTransform({
             translate(dx, dy)
             scale(s, s, Offset.Zero)
         }) {
             primitives.forEachIndexed { index, prim ->
-                drawPrimitive(prim, parsedPaths[index], accent)
+                val phase = index * 0.65f
+                val factor = layerParallax(prim.role)
+                val dashPhase = if (!reduceMotion && mode == IllustrationMotionMode.crawl) -t * 10f else 0f
+                val flickerAlpha = if (!reduceMotion && mode == IllustrationMotionMode.flicker && prim.role != "line") {
+                    0.55f + 0.45f * (0.5f + 0.5f * sin((t * 3.8f + phase * 1.9f).toDouble()).toFloat())
+                } else 1f
+
+                withTransform({
+                    if (!reduceMotion) {
+                        translate(touchOffset.x * factor, touchOffset.y * factor)
+                        when (mode) {
+                            IllustrationMotionMode.swell -> {
+                                if (prim.role == "accent" || prim.role == "ghost") {
+                                    val sc = 1f + 0.045f * sin((t * 1.4f + phase).toDouble()).toFloat()
+                                    scale(sc, sc, center)
+                                }
+                            }
+                            IllustrationMotionMode.turn -> {
+                                if (prim.role != "line") {
+                                    val deg = (t * 8f) * (if (prim.role == "ghost") -0.6f else 1f)
+                                    rotate(deg, center)
+                                }
+                            }
+                            IllustrationMotionMode.beat -> {
+                                val cyc = (t % 1.6f) / 1.6f
+                                val bump = when {
+                                    cyc < 0.14f -> sin((cyc / 0.14f * PI)).toFloat()
+                                    cyc in 0.2f..0.32f -> 0.65f * sin(((cyc - 0.2f) / 0.12f * PI)).toFloat()
+                                    else -> 0f
+                                }
+                                val sc = 1f + 0.08f * bump
+                                scale(sc, sc, center)
+                            }
+                            IllustrationMotionMode.shift -> {
+                                val ox = 1f * factor * cos((t * 0.8f + phase).toDouble()).toFloat()
+                                val oy = 1.8f * factor * sin((t * 1.15f + phase).toDouble()).toFloat()
+                                translate(ox, oy)
+                            }
+                            IllustrationMotionMode.crawl, IllustrationMotionMode.flicker -> Unit
+                        }
+                    }
+                }) {
+                    drawPrimitive(prim, parsedPaths[index], accent, dashPhase, flickerAlpha)
+                }
             }
         }
     }
@@ -92,13 +216,15 @@ private fun DrawScope.drawPrimitive(
     prim: IllustrationPrimitive,
     parsedPath: Path?,
     accent: Color,
+    dashPhase: Float = 0f,
+    alphaScale: Float = 1f,
 ) {
     val drawBody: DrawScope.() -> Unit = {
         val isDot = prim.role == "dot"
         val color = when (prim.role) {
-            "accent" -> accent
-            "ghost" -> PsyColors.fg.copy(alpha = 0.24f)
-            "dot" -> accent
+            "accent" -> accent.copy(alpha = accent.alpha * alphaScale)
+            "ghost" -> PsyColors.fg.copy(alpha = 0.24f * alphaScale)
+            "dot" -> accent.copy(alpha = accent.alpha * alphaScale)
             else -> PsyColors.fg.copy(alpha = 0.86f)
         }
         val strokeWidth = when (prim.role) {
@@ -108,11 +234,12 @@ private fun DrawScope.drawPrimitive(
         }
         val dashArray = prim.dash?.takeIf { it.isNotEmpty() }?.toFloatArray()
             ?: if (prim.role == "ghost") floatArrayOf(2.5f, 3.5f) else null
+        val phaseScaled = if (prim.role == "line") dashPhase * 0.5f else dashPhase
         val stroke = Stroke(
             width = strokeWidth,
             cap = StrokeCap.Round,
             join = StrokeJoin.Round,
-            pathEffect = dashArray?.let { PathEffect.dashPathEffect(it) },
+            pathEffect = dashArray?.let { PathEffect.dashPathEffect(it, phaseScaled) },
         )
 
         when (prim.type) {
@@ -151,7 +278,7 @@ private fun DrawScope.drawPrimitive(
                     end = Offset(prim.x2 ?: 0f, prim.y2 ?: 0f),
                     strokeWidth = strokeWidth,
                     cap = StrokeCap.Round,
-                    pathEffect = dashArray?.let { PathEffect.dashPathEffect(it) },
+                    pathEffect = dashArray?.let { PathEffect.dashPathEffect(it, phaseScaled) },
                 )
             }
             "polygon", "polyline" -> {

@@ -1,6 +1,20 @@
 package cards.psy.app.ui.card
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.platform.LocalContext
+import java.util.Calendar
+import kotlin.math.PI
+import kotlin.math.atan2
+import kotlin.math.floor
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -233,9 +247,34 @@ private fun DoseTrack(chart: DoseChart, face: Color, modifier: Modifier) {
     }
 }
 
-/** Compact 26+6 bar sparkline on the card front's "Effects over time" tile. */
+/** Compact 26+6 bar sparkline on the card front's "Effects over time" tile, with Bicycle Day (19 April) Easter egg on LSD. */
 @Composable
-fun EffectCurveSparkline(curve: EffectCurveData, hue: Color, modifier: Modifier = Modifier) {
+fun EffectCurveSparkline(
+    curve: EffectCurveData,
+    hue: Color,
+    modifier: Modifier = Modifier,
+    isLsd: Boolean = false,
+    preview: Boolean = false,
+) {
+    val context = LocalContext.current
+    val isBicycleDay = remember {
+        val cal = Calendar.getInstance()
+        cal.get(Calendar.MONTH) == Calendar.APRIL && cal.get(Calendar.DAY_OF_MONTH) == 19
+    }
+    val reduceMotion = android.provider.Settings.Global.getFloat(
+        context.contentResolver,
+        android.provider.Settings.Global.ANIMATOR_DURATION_SCALE,
+        1f,
+    ) == 0f
+    val showBike = isLsd && !preview && !reduceMotion && isBicycleDay
+    val bikeProgress = remember { Animatable(0f) }
+    LaunchedEffect(showBike) {
+        if (showBike) {
+            kotlinx.coroutines.delay(400)
+            bikeProgress.animateTo(1f, tween(5600, easing = LinearEasing))
+        }
+    }
+
     Canvas(modifier.fillMaxWidth().height(34.dp)) {
         val count = curve.bars.size
         if (count == 0) return@Canvas
@@ -251,6 +290,51 @@ fun EffectCurveSparkline(curve: EffectCurveData, hue: Color, modifier: Modifier 
                 size = Size(barW, h),
                 cornerRadius = radius,
             )
+        }
+
+        if (showBike && count >= 2 && bikeProgress.value > 0f && bikeProgress.value < 1f) {
+            val t = bikeProgress.value
+            val fIndex = t * (count - 1)
+            val i0 = floor(fIndex).toInt().coerceIn(0, count - 1)
+            val i1 = (i0 + 1).coerceIn(0, count - 1)
+            val frac = fIndex - i0
+            val h0 = curve.bars[i0].height
+            val h1 = curve.bars[i1].height
+            val y = size.height - (size.height * (h0 + (h1 - h0) * frac)).coerceAtLeast(3.dp.toPx())
+            val x = size.width * t
+            val dx = (size.width / (count - 1)).coerceAtLeast(1f)
+            val dy = -(h1 - h0) * size.height
+            val slope = (atan2(dy, dx) * 180.0 / PI).toFloat().coerceIn(-32f, 32f)
+            val alpha = minOf(1f, t / 0.08f) * minOf(1f, (1f - t) / 0.08f)
+            val bikeW = 16.dp.toPx()
+            val bikeH = 11.dp.toPx()
+            val sx = bikeW / 24f
+            val sy = bikeH / 16f
+
+            translate(left = x - bikeW / 2f, top = (y - bikeH).coerceAtLeast(0f)) {
+                rotate(degrees = slope, pivot = Offset(bikeW / 2f, bikeH)) {
+                    val stroke = Stroke(width = 1.3.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
+                    val color = PsyColors.fg.copy(alpha = alpha)
+                    drawCircle(color, 3.9f * sx, Offset(5f * sx, 11f * sy), style = stroke)
+                    drawCircle(color, 3.9f * sx, Offset(19f * sx, 11f * sy), style = stroke)
+                    val frame = Path().apply {
+                        moveTo(5f * sx, 11f * sy)
+                        lineTo(9f * sx, 4.5f * sy)
+                        lineTo(16f * sx, 4.5f * sy)
+                        lineTo(19f * sx, 11f * sy)
+                        moveTo(9f * sx, 4.5f * sy)
+                        lineTo(11.6f * sx, 11f * sy)
+                        lineTo(5f * sx, 11f * sy)
+                        moveTo(11.6f * sx, 11f * sy)
+                        lineTo(16f * sx, 4.5f * sy)
+                        moveTo(7.6f * sx, 3.6f * sy)
+                        lineTo(10.6f * sx, 3.6f * sy)
+                        moveTo(15.4f * sx, 2.8f * sy)
+                        lineTo(17.8f * sx, 2.8f * sy)
+                    }
+                    drawPath(frame, color, style = stroke)
+                }
+            }
         }
     }
 }

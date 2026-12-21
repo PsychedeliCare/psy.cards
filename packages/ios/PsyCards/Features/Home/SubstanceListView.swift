@@ -9,10 +9,12 @@ enum SubstanceFilter: Hashable {
 struct SubstanceListView: View {
     @Environment(DataPackStore.self) private var store
     @Environment(AppPreferencesStore.self) private var prefs
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Binding var selectedKey: String?
     /// Rows become zoom sources for the floating card when given.
     var zoomNamespace: Namespace.ID? = nil
     var onChoose: ((String) -> Void)? = nil
+    var onChooseWithContext: ((String, [String], Bool) -> Void)? = nil
     var onLongPress: (() -> Void)? = nil
     var onOpenSearch: (() -> Void)? = nil
 
@@ -22,7 +24,7 @@ struct SubstanceListView: View {
     @Namespace private var filterGlassNS
 
     private var visibleBase: [Substance] {
-        let base = store.visibleSubstances
+        let base = store.browseSubstances
         return prefs.showUnreviewed ? base : base.filter { !$0.isUnreviewed }
     }
 
@@ -64,12 +66,37 @@ struct SubstanceListView: View {
 
     var body: some View {
         Group {
-            if prefs.browseMode == .wheel {
+            switch prefs.browseMode {
+            case .categories:
+                CategoryStacksView(
+                    substances: visibleBase,
+                    selectedKey: $selectedKey,
+                    zoomNamespace: zoomNamespace,
+                    onChoose: { key, groupKeys in
+                        selectedKey = key
+                        if let onChooseWithContext {
+                            onChooseWithContext(key, groupKeys, false)
+                        } else {
+                            onChoose?(key)
+                        }
+                    },
+                    onOpenSearch: onOpenSearch
+                )
+            case .wheel:
                 WheelBrowserView(
                     selectedKey: $selectedKey,
-                    onChoose: onChoose
+                    onChoose: { key in
+                        let wheelKeys = store.visibleSubstances
+                            .filter { prefs.showUnreviewed || !$0.isUnreviewed }
+                            .map(\.key)
+                        if let onChooseWithContext {
+                            onChooseWithContext(key, wheelKeys, true)
+                        } else {
+                            onChoose?(key)
+                        }
+                    }
                 )
-            } else {
+            case .list:
                 listContent
             }
         }
@@ -111,7 +138,11 @@ struct SubstanceListView: View {
                     ForEach(items) { substance in
                         Button {
                             selectedKey = substance.key
-                            onChoose?(substance.key)
+                            if let onChooseWithContext {
+                                onChooseWithContext(substance.key, items.map(\.key), false)
+                            } else {
+                                onChoose?(substance.key)
+                            }
                         } label: {
                             SubstanceRow(substance: substance, isSelected: selectedKey == substance.key)
                                 .zoomSource(id: substance.key, in: zoomNamespace)
@@ -146,7 +177,7 @@ struct SubstanceListView: View {
             GlassEffectContainer(spacing: 6) {
                 HStack(spacing: 6) {
                     browseModeToggle
-                    if store.unreviewedVisibleCount > 0 {
+                    if store.unreviewedBrowseCount > 0 {
                         unreviewedEyeToggle
                     }
                 }
@@ -176,6 +207,7 @@ struct SubstanceListView: View {
 
     private var browseModeToggle: some View {
         HStack(spacing: 2) {
+            modeButton(.categories, title: store.t("landing.viewCategories"), icon: "square.grid.2x2.fill")
             modeButton(.list, title: store.t("landing.viewList"), icon: "list.bullet")
             modeButton(.wheel, title: store.t("landing.viewWheel"), icon: "circle.hexagongrid")
         }
@@ -187,6 +219,7 @@ struct SubstanceListView: View {
 
     private func modeButton(_ mode: BrowseMode, title: String, icon: String) -> some View {
         let selected = prefs.browseMode == mode
+        let compact = horizontalSizeClass == .compact
         return Button {
             withAnimation(.spring(response: 0.32, dampingFraction: 0.85)) {
                 prefs.browseMode = mode
@@ -195,18 +228,21 @@ struct SubstanceListView: View {
             HStack(spacing: 4) {
                 Image(systemName: icon)
                     .font(.caption.weight(.bold))
-                Text(title)
-                    .font(.caption.weight(.bold))
-                    .lineLimit(1)
+                if !compact || selected {
+                    Text(title)
+                        .font(.caption.weight(.bold))
+                        .lineLimit(1)
+                }
             }
             .fixedSize(horizontal: true, vertical: false)
             .foregroundStyle(selected ? PsyCardsColors.ink : PsyCardsColors.fg)
-            .padding(.horizontal, 9)
+            .padding(.horizontal, compact && !selected ? 8 : 9)
             .frame(minHeight: 34)
             .background(selected ? PsyCardsColors.fg : .clear, in: .capsule)
             .contentShape(.capsule)
         }
         .buttonStyle(.plain)
+        .accessibilityLabel(title)
         .accessibilityAddTraits(selected ? [.isSelected] : [])
         .accessibilityIdentifier("browse-mode-\(mode.rawValue)")
     }
@@ -220,7 +256,7 @@ struct SubstanceListView: View {
         } label: {
             HStack(spacing: 4) {
                 PhIcon(on ? "eye-bold" : "eye-slash-bold", size: 14)
-                Text("\(store.unreviewedVisibleCount)")
+                Text("\(store.unreviewedBrowseCount)")
                     .font(.caption.weight(.heavy).monospacedDigit())
                     .lineLimit(1)
             }
@@ -236,7 +272,7 @@ struct SubstanceListView: View {
             in: .capsule
         )
         .accessibilityLabel(store.t("landing.unreviewedToggleAria"))
-        .accessibilityValue(on ? "On, \(store.unreviewedVisibleCount)" : "Off")
+        .accessibilityValue(on ? "On, \(store.unreviewedBrowseCount)" : "Off")
         .accessibilityAddTraits(.isToggle)
         .accessibilityIdentifier("toggle-unreviewed")
     }
@@ -302,9 +338,9 @@ struct SubstanceListView: View {
                     chip(title: store.t("landing.tabAll"), filter: .all, accent: nil, isDashed: false)
                         .glassEffectID("filter-all", in: filterGlassNS)
 
-                    if prefs.showUnreviewed && store.unreviewedVisibleCount > 0 {
+                    if prefs.showUnreviewed && store.unreviewedBrowseCount > 0 {
                         chip(
-                            title: "\(store.t("landing.tabUnreviewed")) (\(store.unreviewedVisibleCount))",
+                            title: "\(store.t("landing.tabUnreviewed")) (\(store.unreviewedBrowseCount))",
                             filter: .unreviewed,
                             accent: PsyCardsColors.caution,
                             isDashed: true
@@ -313,7 +349,7 @@ struct SubstanceListView: View {
                         .glassEffectTransition(.matchedGeometry)
                     }
 
-                    ForEach(store.visibleGroups, id: \.self) { group in
+                    ForEach(store.browseGroups, id: \.self) { group in
                         chip(
                             title: store.groupLabel(group),
                             filter: .group(group),
@@ -406,52 +442,69 @@ private struct RowPressStyle: ButtonStyle {
     }
 }
 
-/// List card (web `SubstanceListCard.astro`): 60×60 category-tinted white
-/// molecule tile, name + unreviewed badge, up to 3 curated aliases (+N),
-/// timing & common oral dose.
+/// List card (web `SubstanceListCard.astro` + `.list-card-shell`): narrow
+/// coloured outer frame wrapping a concentric dark rounded inner sheet, with a
+/// 60×60 deepened-hue gradient category tile and crisp white molecule artwork.
 struct SubstanceRow: View {
     @Environment(DataPackStore.self) private var store
     let substance: Substance
     var isSelected: Bool = false
 
     private static let aliasLimit = 3
+    private static let outerRadius: CGFloat = 16
+    private static let innerRadius: CGFloat = 14.5
 
     var body: some View {
         let rawHue = PsyCardsColors.group(substance.group)
         let hue = substance.isUnreviewed
             ? PsyCardsColors.ink3.mix(with: rawHue, by: 0.36, in: .perceptual)
             : rawHue
+        let tileHue = hue.mix(with: .black, by: 0.18, in: .perceptual)
         let shownAliases = Array(substance.listAliases.prefix(Self.aliasLimit))
         let extraAliases = max(0, substance.aliases.count - shownAliases.count)
+        let outerShape = RoundedRectangle(cornerRadius: Self.outerRadius, style: .continuous)
+        let innerShape = RoundedRectangle(cornerRadius: Self.innerRadius, style: .continuous)
 
-        HStack(alignment: .center, spacing: 14) {
-            // 60×60 category-tinted tile with white molecule artwork (web SubstanceListCard)
+        HStack(alignment: .center, spacing: 12) {
+            // 60×60 deepened-hue gradient tile with white molecule artwork
             ZStack {
-                RoundedRectangle(cornerRadius: 14, style: .continuous)
-                    .fill(hue.opacity(substance.isUnreviewed ? 0.22 : 0.28))
+                RoundedRectangle(cornerRadius: 11, style: .continuous)
+                    .fill(
+                        LinearGradient(
+                            colors: [
+                                tileHue.mix(with: .white, by: 0.08, in: .perceptual),
+                                tileHue.mix(with: .black, by: 0.14, in: .perceptual),
+                            ],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        )
+                    )
                 if let info = substance.molecule {
                     Image(info.assetName)
                         .renderingMode(.template)
                         .resizable()
                         .scaledToFit()
-                        .foregroundStyle(.white.opacity(substance.isUnreviewed ? 0.72 : 0.92))
-                        .padding(7)
+                        .foregroundStyle(.white.opacity(substance.isUnreviewed ? 0.72 : 0.96))
+                        .padding(6)
                 } else {
                     Image(systemName: PsyCardsColors.groupSymbol(substance.group))
                         .font(.title3.weight(.semibold))
-                        .foregroundStyle(.white.opacity(0.85))
+                        .foregroundStyle(.white.opacity(0.9))
                 }
             }
             .frame(width: 60, height: 60)
             .overlay {
                 if substance.isUnreviewed {
-                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    RoundedRectangle(cornerRadius: 11, style: .continuous)
                         .strokeBorder(PsyCardsColors.unreviewedBadgeBorder, style: StrokeStyle(lineWidth: 1, dash: [3, 2]))
+                } else {
+                    RoundedRectangle(cornerRadius: 11, style: .continuous)
+                        .strokeBorder(.white.opacity(0.14), lineWidth: 1)
                 }
             }
             .accessibilityHidden(true)
 
-            VStack(alignment: .leading, spacing: 6) {
+            VStack(alignment: .leading, spacing: 5) {
                 HStack(spacing: 6) {
                     Text(PsyCardsColors.formattedDisplayName(substance.prettyName))
                         .font(.headline.weight(.heavy))
@@ -462,7 +515,7 @@ struct SubstanceRow: View {
                     }
                 }
                 if !shownAliases.isEmpty {
-                    FlowLayout(spacing: 5, lineSpacing: 4) {
+                    FlowLayout(spacing: 4, lineSpacing: 4) {
                         ForEach(shownAliases, id: \.self) { alias in
                             Text(alias)
                                 .font(.caption.weight(.medium))
@@ -470,13 +523,13 @@ struct SubstanceRow: View {
                                 .lineLimit(1)
                                 .padding(.horizontal, 6)
                                 .padding(.vertical, 2)
-                                .background(PsyCardsColors.fg.opacity(0.08), in: .rect(cornerRadius: 6, style: .continuous))
+                                .background(PsyCardsColors.fg.opacity(0.06), in: .rect(cornerRadius: 5, style: .continuous))
                         }
                         if extraAliases > 0 {
                             Text("+\(extraAliases)")
                                 .font(.caption2.weight(.bold))
                                 .foregroundStyle(PsyCardsColors.fgMute)
-                                .padding(.horizontal, 5)
+                                .padding(.horizontal, 4)
                                 .padding(.vertical, 2)
                         }
                     }
@@ -490,32 +543,31 @@ struct SubstanceRow: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 12)
+        .padding(.horizontal, 9)
+        .padding(.vertical, 8)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background {
-            LinearGradient(
-                colors: [hue.opacity(isSelected ? 0.28 : 0.09), hue.opacity(isSelected ? 0.1 : 0.02)],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
-        }
-        .background(PsyCardsColors.ink2.opacity(0.8))
-        .clipShape(.rect(cornerRadius: 18, style: .continuous))
+        .background(isSelected ? hue.mix(with: PsyCardsColors.ink2, by: 0.9, in: .perceptual) : PsyCardsColors.ink2)
+        .clipShape(innerShape)
+        .padding(.top, 5)
+        .padding(.horizontal, 1.5)
+        .padding(.bottom, 1.5)
+        .background(PsyCardsColors.narrowFrameGradient(rawHue, unreviewed: substance.isUnreviewed))
+        .clipShape(outerShape)
         .overlay {
             if substance.isUnreviewed {
-                RoundedRectangle(cornerRadius: 18, style: .continuous)
-                    .strokeBorder(
-                        isSelected ? hue.opacity(0.75) : PsyCardsColors.unreviewedBadgeBorder,
-                        style: StrokeStyle(lineWidth: 1, dash: [5, 3])
-                    )
+                outerShape.strokeBorder(
+                    isSelected ? hue.opacity(0.85) : PsyCardsColors.unreviewedBadgeBorder,
+                    style: StrokeStyle(lineWidth: 1, dash: [5, 3])
+                )
             } else {
-                RoundedRectangle(cornerRadius: 18, style: .continuous)
-                    .strokeBorder(isSelected ? hue.opacity(0.65) : PsyCardsColors.fg.opacity(0.1), lineWidth: 1)
+                outerShape.strokeBorder(
+                    isSelected ? rawHue.opacity(0.7) : PsyCardsColors.frameHue(substance.group).mix(with: .white, by: 0.18, in: .perceptual),
+                    lineWidth: 1
+                )
             }
         }
-        .opacity(substance.isUnreviewed && !isSelected ? 0.82 : 1)
-        .contentShape(.rect(cornerRadius: 18))
+        .opacity(substance.isUnreviewed && !isSelected ? 0.78 : 1)
+        .contentShape(outerShape)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(isSelected ? [.isSelected, .isButton] : .isButton)
     }
@@ -545,5 +597,301 @@ struct SubstanceRow: View {
         .fixedSize()
         .accessibilityElement(children: .combine)
         .accessibilityLabel("\(label): \(text)")
+    }
+}
+
+// MARK: - 8-Category Swipeable Card Stacks (web /substances default view)
+
+enum CategoryStackOrder {
+    private static let priority: [String: [String]] = [
+        "stimulant": ["amphetamines", "cocaine", "caffeine"],
+        "empathogen": ["mdma"],
+        "psychedelic": ["lsd", "mushrooms", "2c-x", "dmt", "mescaline"],
+        "dissociative": ["ketamine", "nitrous", "dxm", "mxe"],
+        "depressant": ["alcohol", "benzodiazepines", "ghb/gbl", "poppers"],
+        "opioid": ["opioids", "tramadol"],
+        "cannabinoid": ["cannabis"],
+        "antidepressant": ["ssris", "maois"],
+    ]
+
+    private static let commonKeys: Set<String> = [
+        "amphetamines", "cocaine", "mdma", "lsd", "mushrooms",
+        "ketamine", "alcohol", "ghb/gbl", "benzodiazepines", "cannabis",
+    ]
+
+    static func sort(_ substances: [Substance], group: String) -> [Substance] {
+        let ranks = Dictionary(uniqueKeysWithValues: (priority[group] ?? []).enumerated().map { ($0.element, $0.offset) })
+        return substances.sorted { a, b in
+            if a.isUnreviewed != b.isUnreviewed {
+                return !a.isUnreviewed
+            }
+            let rankA = ranks[a.key] ?? Int.max
+            let rankB = ranks[b.key] ?? Int.max
+            if rankA != rankB {
+                return rankA < rankB
+            }
+            let commonA = commonKeys.contains(a.key)
+            let commonB = commonKeys.contains(b.key)
+            if commonA != commonB {
+                return commonA
+            }
+            return a.prettyName.localizedStandardCompare(b.prettyName) == .orderedAscending
+        }
+    }
+}
+
+struct CategoryStacksView: View {
+    @Environment(DataPackStore.self) private var store
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    let substances: [Substance]
+    @Binding var selectedKey: String?
+    var zoomNamespace: Namespace.ID? = nil
+    let onChoose: (String, [String]) -> Void
+    var onOpenSearch: (() -> Void)? = nil
+
+    private var decks: [(group: String, items: [Substance])] {
+        store.browseGroups.compactMap { group in
+            let items = CategoryStackOrder.sort(
+                substances.filter { $0.group == group },
+                group: group
+            )
+            return items.isEmpty ? nil : (group, items)
+        }
+    }
+
+    var body: some View {
+        let columnCount = horizontalSizeClass == .regular ? 4 : 2
+        let columns = Array(repeating: GridItem(.flexible(), spacing: horizontalSizeClass == .regular ? 20 : 14, alignment: .top), count: columnCount)
+
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                if let onOpenSearch {
+                    Button(action: onOpenSearch) {
+                        HStack(spacing: 8) {
+                            Image(systemName: "magnifyingglass")
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(PsyCardsColors.fgMute)
+                            Text(store.t("search.placeholder"))
+                                .font(.subheadline)
+                                .foregroundStyle(PsyCardsColors.fgMute)
+                            Spacer(minLength: 0)
+                        }
+                        .padding(.horizontal, 14)
+                        .frame(minHeight: 44)
+                        .contentShape(.capsule)
+                    }
+                    .buttonStyle(.plain)
+                    .glassEffect(.regular.interactive(), in: .capsule)
+                    .accessibilityLabel(store.t("comboTable.searchAriaLabel"))
+                    .accessibilityIdentifier("stacks-search-trigger")
+                }
+
+                LazyVGrid(columns: columns, alignment: .leading, spacing: horizontalSizeClass == .regular ? 32 : 24) {
+                    ForEach(decks, id: \.group) { deck in
+                        CategoryStackColumn(
+                            group: deck.group,
+                            items: deck.items,
+                            zoomNamespace: zoomNamespace,
+                            onOpen: { key in
+                                onChoose(key, deck.items.map(\.key))
+                            }
+                        )
+                    }
+                }
+            }
+            .padding(.horizontal, PsyCardsSpacing.m)
+            .padding(.top, 6)
+            .padding(.bottom, 100)
+        }
+    }
+}
+
+private struct CategoryStackColumn: View {
+    @Environment(DataPackStore.self) private var store
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    let group: String
+    let items: [Substance]
+    var zoomNamespace: Namespace.ID? = nil
+    let onOpen: (String) -> Void
+
+    @State private var topIndex = 0
+    @State private var dragX: CGFloat = 0
+    @State private var cycleTick = 0
+
+    private var hue: Color { PsyCardsColors.group(group) }
+    private var safeTop: Int { items.isEmpty ? 0 : (topIndex % items.count + items.count) % items.count }
+
+    var body: some View {
+        let summaryKey = "groupSummaries.\(group)"
+        let summary = store.t(summaryKey)
+
+        VStack(alignment: .leading, spacing: 10) {
+            // Header
+            VStack(alignment: .leading, spacing: 4) {
+                HStack(spacing: 6) {
+                    Circle()
+                        .fill(hue)
+                        .frame(width: 9, height: 9)
+                        .shadow(color: hue.opacity(0.6), radius: 4)
+                    Text(store.groupLabel(group))
+                        .font(.subheadline.weight(.heavy))
+                        .foregroundStyle(PsyCardsColors.fg)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                    if group == "antidepressant" {
+                        Text(store.t("categoryNav.medication"))
+                            .font(.system(size: 8.5, weight: .heavy))
+                            .tracking(0.4)
+                            .textCase(.uppercase)
+                            .foregroundStyle(PsyCardsColors.fg)
+                            .padding(.horizontal, 5)
+                            .padding(.vertical, 2)
+                            .background(hue.opacity(0.18), in: .capsule)
+                            .overlay(Capsule().strokeBorder(hue.opacity(0.45), lineWidth: 1))
+                            .lineLimit(1)
+                    }
+                    Spacer(minLength: 2)
+                    Text("\(items.count)")
+                        .font(.caption2.weight(.heavy).monospacedDigit())
+                        .foregroundStyle(PsyCardsColors.fgMute)
+                        .padding(.horizontal, 6)
+                        .padding(.vertical, 2)
+                        .background(PsyCardsColors.fg.opacity(0.08), in: .capsule)
+                }
+
+                if summary != summaryKey {
+                    Text(summary)
+                        .font(.caption2)
+                        .foregroundStyle(PsyCardsColors.fgMute)
+                        .lineLimit(3, reservesSpace: true)
+                }
+            }
+
+            // Swipeable A6 card stack (renders top 3 depths only)
+            ZStack {
+                ForEach((0..<min(3, items.count)).reversed(), id: \.self) { depth in
+                    let idx = (safeTop + depth) % items.count
+                    let substance = items[idx]
+                    stackCard(substance: substance, depth: depth)
+                }
+            }
+            .aspectRatio(105.0 / 148.0, contentMode: .fit)
+            .padding(.bottom, 12)
+            .gesture(
+                DragGesture(minimumDistance: 12)
+                    .onChanged { value in
+                        guard items.count > 1, abs(value.translation.width) > abs(value.translation.height) else { return }
+                        dragX = value.translation.width
+                    }
+                    .onEnded { value in
+                        guard items.count > 1 else {
+                            dragX = 0
+                            return
+                        }
+                        let dx = value.translation.width
+                        if abs(dx) >= 36 {
+                            step(by: dx < 0 ? 1 : -1)
+                        }
+                        withAnimation(reduceMotion ? nil : .spring(response: 0.3, dampingFraction: 0.8)) {
+                            dragX = 0
+                        }
+                    }
+            )
+            .sensoryFeedback(.impact(weight: .light), trigger: cycleTick)
+
+            // Prev / index / Next controls
+            if items.count > 1 {
+                HStack(spacing: 8) {
+                    Spacer(minLength: 0)
+                    Button {
+                        step(by: -1)
+                    } label: {
+                        PhIcon("caret-left-bold", size: 12)
+                            .foregroundStyle(PsyCardsColors.fg)
+                            .frame(width: 28, height: 28)
+                            .background(PsyCardsColors.ink2, in: .circle)
+                            .overlay(Circle().strokeBorder(PsyCardsColors.fg.opacity(0.14), lineWidth: 1))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(store.t("dial.previous"))
+
+                    Text("\(safeTop + 1) / \(items.count)")
+                        .font(.caption2.weight(.bold).monospacedDigit())
+                        .foregroundStyle(PsyCardsColors.fgMute)
+                        .frame(minWidth: 36)
+
+                    Button {
+                        step(by: 1)
+                    } label: {
+                        PhIcon("caret-right-bold", size: 12)
+                            .foregroundStyle(PsyCardsColors.fg)
+                            .frame(width: 28, height: 28)
+                            .background(PsyCardsColors.ink2, in: .circle)
+                            .overlay(Circle().strokeBorder(PsyCardsColors.fg.opacity(0.14), lineWidth: 1))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(store.t("dial.next"))
+                    Spacer(minLength: 0)
+                }
+            }
+        }
+    }
+
+    private func step(by delta: Int) {
+        guard items.count > 1 else { return }
+        cycleTick += 1
+        withAnimation(reduceMotion ? nil : .timingCurve(0.22, 1, 0.36, 1, duration: 0.3)) {
+            topIndex = (topIndex + delta + items.count) % items.count
+        }
+    }
+
+    @ViewBuilder
+    private func stackCard(substance: Substance, depth: Int) -> some View {
+        let yOffset: CGFloat = depth == 0 ? 0 : (depth == 1 ? 7 : 13)
+        let scale: CGFloat = depth == 0 ? 1 : (depth == 1 ? 0.955 : 0.91)
+        let rotation: Double = depth == 0 ? 0 : (depth == 1 ? -1.2 : 1.3)
+        let opacity: Double = depth == 0 ? 1 : (depth == 1 ? 0.9 : 0.68)
+        let activeDragX: CGFloat = depth == 0 ? dragX : 0
+        let activeDragRot: Double = depth == 0 ? Double(dragX) * 0.04 : 0
+
+        GeometryReader { geo in
+            let refWidth: CGFloat = 360
+            let refHeight: CGFloat = refWidth * 148.0 / 105.0
+            let factor = geo.size.width / refWidth
+
+            ZStack(alignment: .topLeading) {
+                if let card = store.card(key: substance.key) {
+                    CardFrontView(
+                        card: card,
+                        moleculeAsset: card.details.hasStructure ? substance.molecule?.assetName : nil,
+                        showsShadow: depth == 0,
+                        preview: true,
+                        onFlip: {},
+                        onOpenDetail: { _ in }
+                    )
+                    .frame(width: refWidth, height: refHeight, alignment: .top)
+                    .clipped()
+                    .scaleEffect(factor, anchor: .topLeading)
+                    .allowsHitTesting(false)
+                }
+            }
+            .frame(width: geo.size.width, height: geo.size.height, alignment: .topLeading)
+            .contentShape(.rect)
+            .onTapGesture {
+                if depth == 0 {
+                    onOpen(substance.key)
+                }
+            }
+            .zoomSource(id: substance.key, in: depth == 0 ? zoomNamespace : nil)
+        }
+        .zIndex(Double(4 - depth))
+        .opacity(opacity)
+        .scaleEffect(scale)
+        .rotationEffect(.degrees(rotation + activeDragRot), anchor: .bottom)
+        .offset(x: activeDragX, y: yOffset)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(PsyCardsColors.formattedDisplayName(substance.prettyName))
+        .accessibilityAddTraits(depth == 0 ? [.isButton] : [])
+        .accessibilityHidden(depth != 0)
     }
 }

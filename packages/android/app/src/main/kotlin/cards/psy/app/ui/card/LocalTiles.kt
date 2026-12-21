@@ -165,6 +165,24 @@ fun OrganisationRow(organisation: Organisation, hue: Color) {
                     }
                 }
             }
+            organisation.knowdrugsUrl(pack.locale)?.let { kdUrl ->
+                Surface(
+                    onClick = { uri.openUri(kdUrl) },
+                    shape = CircleShape,
+                    color = PsyColors.fg.copy(alpha = 0.06f),
+                    contentColor = PsyColors.safe,
+                    border = BorderStroke(1.dp, PsyColors.tileEdge),
+                ) {
+                    Row(
+                        Modifier.defaultMinSize(minHeight = 32.dp).padding(horizontal = 9.dp, vertical = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                        PhIcon("arrow-square-out-bold", size = 11.dp, tint = PsyColors.safe)
+                        Text(pack.t("card.knowdrugs"), fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
+                    }
+                }
+            }
         }
     }
 }

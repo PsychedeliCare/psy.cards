@@ -10,6 +10,7 @@ import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.json.Json
 
 enum class ComboViewMode { common, all, custom }
+enum class BrowseMode { categories, list, wheel }
 
 /**
  * Synced on-device UI preferences shared across List, Wheel, Combos, Search
@@ -18,6 +19,9 @@ enum class ComboViewMode { common, all, custom }
 class PreferencesStore(private val prefs: SharedPreferences?) {
     private var _showUnreviewed by mutableStateOf(prefs?.getBoolean(KEY_SHOW_UNREVIEWED, true) ?: true)
     val showUnreviewed: Boolean get() = _showUnreviewed
+
+    var browseMode by mutableStateOf(loadBrowseMode())
+        private set
 
     var comboViewMode by mutableStateOf(loadComboMode())
         private set
@@ -37,6 +41,16 @@ class PreferencesStore(private val prefs: SharedPreferences?) {
     }
 
     fun toggleShowUnreviewed() = setShowUnreviewed(!_showUnreviewed)
+
+    fun updateBrowseMode(mode: BrowseMode) {
+        browseMode = mode
+        prefs?.edit { putString(KEY_BROWSE_MODE, mode.name) }
+    }
+
+    private fun loadBrowseMode(): BrowseMode {
+        val raw = prefs?.getString(KEY_BROWSE_MODE, null) ?: return BrowseMode.categories
+        return BrowseMode.entries.firstOrNull { it.name == raw } ?: BrowseMode.categories
+    }
 
     fun setShowMedication(show: Boolean) {
         _showMedication = show
@@ -164,6 +178,7 @@ class PreferencesStore(private val prefs: SharedPreferences?) {
 
     companion object {
         private const val KEY_SHOW_UNREVIEWED = "psy-show-unreviewed"
+        private const val KEY_BROWSE_MODE = "psy-browse-mode"
         private const val KEY_COMBO_SUBSTANCES = "psy-combo-substances"
         private const val KEY_SHOW_MEDICATION = "psy-combo-medication"
         private const val KEY_HIDDEN_GROUPS = "psy-combo-hidden-groups"

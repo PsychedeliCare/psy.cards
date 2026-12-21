@@ -1,12 +1,18 @@
 package cards.psy.app
 
 import cards.psy.app.data.BodyProfileStore
+import cards.psy.app.data.BookletPaging
+import cards.psy.app.data.BookletState
+import cards.psy.app.data.BrowseMode
+import cards.psy.app.data.CardSide
 import cards.psy.app.data.ComboGrouping
 import cards.psy.app.data.CountryInfo
 import cards.psy.app.data.DataPack
 import cards.psy.app.data.LegalStatus
 import cards.psy.app.data.LocalInfoStore
 import cards.psy.app.data.Organisation
+import cards.psy.app.data.PageDirection
+import cards.psy.app.data.PageStep
 import cards.psy.app.data.PersonalDose
 import cards.psy.app.data.PersonalDoseMath
 import cards.psy.app.data.PreferencesStore
@@ -16,6 +22,7 @@ import cards.psy.app.data.WeightUnit
 import cards.psy.app.ui.card.CardFlipGeometry
 import cards.psy.app.ui.card.SvgPathParser
 import cards.psy.app.ui.components.LabelLayout
+import cards.psy.app.ui.list.sortCategoryStack
 import cards.psy.app.ui.wheel.buildDial
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -45,7 +52,7 @@ internal fun loadTestPack(locale: String = "en"): DataPack {
 class DataPackTest {
     @Test fun everyLocaleDecodesWithAllCardsEffectsAndMetadata() {
         val basePack = loadTestPack("en")
-        assertEquals(30, basePack.substances.size)
+        assertEquals(31, basePack.substances.size)
         assertEquals(48, basePack.illustrationsPack.illustrations.size)
         assertEquals(518, basePack.timezoneCoords.size)
         assertEquals(10, basePack.meta.commonSubstanceKeys.size)
@@ -54,7 +61,7 @@ class DataPackTest {
 
         SupportedLocales.forEach { locale ->
             val pack = loadTestPack(locale)
-            assertEquals(locale, 30, pack.cardsPack.cards.size)
+            assertEquals(locale, 31, pack.cardsPack.cards.size)
             assertEquals(locale, 147, pack.effectsPack.effects.size)
             assertTrue(locale, pack.cardsPack.cards.values.all { it.content.overdose != null || it.content.risks != null })
         }
@@ -81,11 +88,14 @@ class DataPackTest {
     @Test fun unreviewedExtensionsDecodeWithLastUpdated() {
         val pack = loadTestPack()
         val unreviewed = pack.substances.filter { it.isUnreviewed }
-        assertEquals(5, unreviewed.size)
+        assertEquals(6, unreviewed.size)
         assertTrue(unreviewed.all { !it.lastUpdated.isNullOrBlank() })
         val kratomCard = pack.card("kratom")!!
         assertTrue(kratomCard.isUnreviewed)
         assertFalse(kratomCard.lastUpdated.isNullOrBlank())
+        val salviaCard = pack.card("salvia")!!
+        assertTrue(salviaCard.isUnreviewed)
+        assertFalse(salviaCard.lastUpdated.isNullOrBlank())
     }
 
     @Test fun effectsCatalogAndAll48IllustrationsParseCleanly() {
@@ -158,6 +168,7 @@ class DataPackTest {
         val cols = pack.combosPack.columns
         val prefs = PreferencesStore(null)
         assertTrue(prefs.showUnreviewed)
+        assertEquals(BrowseMode.categories, prefs.browseMode)
         assertEquals(10, prefs.visibleComboColumns(cols).size)
 
         prefs.setShowUnreviewed(false)
@@ -166,6 +177,34 @@ class DataPackTest {
         // Picking an unreviewed substance automatically lifts the unreviewed filter
         assertTrue(prefs.showUnreviewed)
         assertTrue(prefs.visibleComboColumns(cols).any { it.key == "kratom" })
+    }
+
+    @Test fun cardsPackIncludesKnowdrugsMushroomStrainsAndEightBrowseGroups() {
+        val pack = loadTestPack()
+        assertNotNull(pack.card("mdma")?.details?.knowdrugsUrl)
+        assertTrue(pack.mushroomStrains.isNotEmpty())
+        assertEquals(8, pack.browseGroups.size)
+        assertTrue("antidepressant" in pack.browseGroups)
+    }
+
+    @Test fun categoryStacksLeadWithCommonSubstances() {
+        SupportedLocales.forEach { locale ->
+            val pack = loadTestPack(locale)
+            fun stack(group: String) = sortCategoryStack(
+                pack.substances.filter { it.group == group },
+                group,
+                pack.javaLocale,
+            ).map { it.key }
+
+            assertEquals(locale, listOf("lsd", "mushrooms", "2c-x"), stack("psychedelic").take(3))
+            assertEquals(locale, "ketamine", stack("dissociative").first())
+            assertEquals(locale, "amphetamines", stack("stimulant").first())
+            assertEquals(locale, "mdma", stack("empathogen").first())
+            assertEquals(locale, "alcohol", stack("depressant").first())
+            assertEquals(locale, "opioids", stack("opioid").first())
+            assertEquals(locale, "cannabis", stack("cannabinoid").first())
+            assertEquals(locale, "ssris", stack("antidepressant").first())
+        }
     }
 
     @Test fun namedPlaceholdersSurviveReordering() {
@@ -230,6 +269,17 @@ class LocalInfoTest {
         val store = LocalInfoStore(synthetic, prefs = null, regions = listOf("XX"))
         val picked = store.organisations("mdma")
         assertEquals(listOf("spec", "feat", "nat"), picked.map { it.id })
+        assertEquals(4, store.allOrganisations("mdma").size)
+    }
+
+    @Test fun localInfoIncludesMarketAdvocacyKnowdrugsAndPoisonNotes() {
+        val nl = countries.getValue("NL")
+        assertTrue(nl.market?.items?.isNotEmpty() == true)
+        assertTrue(nl.advocacy.isNotEmpty())
+        assertTrue(countries.values.any { c -> c.organisations.any { !it.knowdrugs.isNullOrEmpty() } })
+        listOf("BY", "MD", "NL", "SI", "UA").forEach { code ->
+            assertFalse("Expected poisonNote on $code", countries.getValue(code).emergency.poisonNote.isNullOrBlank())
+        }
     }
 
     @Test fun localNumbersAndNames() {
@@ -348,5 +398,42 @@ class CardFlipGeometryTest {
         assertEquals(0f, CardFlipGeometry.faceShiftPx(faceAngle, 9f, reduceMotion = true), 0.0f)
         assertTrue(CardFlipGeometry.sliceShiftsPx(faceAngle, 9f, reduceMotion = true).isEmpty())
         assertEquals(0f, CardFlipGeometry.spineAlpha(faceAngle, reduceMotion = true), 0.0f)
+    }
+}
+
+class BookletPagingTest {
+    private val keys = listOf("lsd", "mdma", "ketamine")
+
+    @Test fun flipsBeforePagingInSingleCardMode() {
+        val front = BookletState(keys = keys, key = "mdma", side = CardSide.Front)
+        assertEquals(PageStep.Flip(CardSide.Back), BookletPaging.step(front, PageDirection.Forward))
+        assertEquals(PageStep.Page("lsd", 0, CardSide.Back), BookletPaging.step(front, PageDirection.Backward))
+
+        val back = BookletState(keys = keys, key = "mdma", side = CardSide.Back)
+        assertEquals(PageStep.Flip(CardSide.Front), BookletPaging.step(back, PageDirection.Backward))
+        assertEquals(PageStep.Page("ketamine", 2, CardSide.Front), BookletPaging.step(back, PageDirection.Forward))
+    }
+
+    @Test fun spreadModePagesDirectlyBetweenSubstances() {
+        val spread = BookletState(keys = keys, key = "mdma", side = CardSide.Front, spread = true)
+        assertEquals(PageStep.Page("ketamine", 2, CardSide.Front), BookletPaging.step(spread, PageDirection.Forward))
+        assertEquals(PageStep.Page("lsd", 0, CardSide.Front), BookletPaging.step(spread, PageDirection.Backward))
+    }
+
+    @Test fun wrapVsEdgeRubberBandAndCommitThreshold() {
+        val end = BookletState(keys = keys, key = "ketamine", side = CardSide.Back, wrap = false)
+        assertEquals(PageStep.None, BookletPaging.step(end, PageDirection.Forward))
+
+        val wrapped = BookletState(keys = keys, key = "ketamine", side = CardSide.Back, wrap = true)
+        assertEquals(PageStep.Page("lsd", 0, CardSide.Front), BookletPaging.step(wrapped, PageDirection.Forward))
+
+        val rubber = BookletPaging.dragOffset(-120f, PageStep.None, 360f)
+        assertTrue(rubber < 0f && kotlin.math.abs(rubber) < 60f)
+        assertEquals(0f, BookletPaging.dragOffset(-120f, PageStep.Flip(CardSide.Back), 360f), 0f)
+        assertEquals(-120f, BookletPaging.dragOffset(-120f, PageStep.Page("lsd", 0, CardSide.Front), 360f), 0f)
+
+        assertFalse(BookletPaging.commits(47f))
+        assertTrue(BookletPaging.commits(48f))
+        assertTrue(BookletPaging.commits(-50f))
     }
 }

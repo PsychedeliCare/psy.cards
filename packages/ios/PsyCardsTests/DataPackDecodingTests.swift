@@ -5,7 +5,7 @@ import Testing
 struct DataPackDecodingTests {
     @Test func substancesPackDecodes() throws {
         let pack = try decodePack(SubstancesPack.self, "substances")
-        #expect(pack.substances.count == 30)
+        #expect(pack.substances.count == 31)
         let mdma = try #require(pack.substances.first { $0.key == "mdma" })
         #expect((1...6).contains(mdma.listAliases.count))
         #expect(mdma.listMeta.commonDose != nil)
@@ -18,10 +18,10 @@ struct DataPackDecodingTests {
 
     @Test func combosPackDecodesWithCommonAndSlang() throws {
         let pack = try decodePack(CombosPack.self, "combos")
-        #expect(pack.columns.count == 30)
+        #expect(pack.columns.count == 31)
         #expect(pack.columns.count(where: \.isCommon) == 10)
         #expect(!pack.legend.isEmpty)
-        #expect(pack.pairs.count == 435)
+        #expect(pack.pairs.count == 465)
 
         let candyFlip = try #require(pack.pairs.first {
             ($0.a == "mdma" && $0.b == "lsd") || ($0.a == "lsd" && $0.b == "mdma")
@@ -50,7 +50,7 @@ struct DataPackDecodingTests {
         let substances = try decodePack(SubstancesPack.self, "substances")
         let pack = try decodePack(CardsPack.self, "cards")
         #expect(pack.cards.count == substances.substances.count)
-        #expect(pack.cards.count == 30)
+        #expect(pack.cards.count == 31)
         #expect(!pack.gable.isEmpty)
 
         let mdma = try #require(pack.cards["mdma"])
@@ -372,6 +372,131 @@ struct LocalInfoAndPreferencesTests {
         #expect(prefs.showUnreviewed == true)
         #expect(prefs.showMedication == true)
         #expect(prefs.visibleComboColumns(from: cols).count == 3)
+    }
+
+    @Test func browseModeDefaultsToCategories() {
+        let name = "psy.cards.prefs.browse.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: name)!
+        defaults.removePersistentDomain(forName: name)
+        let prefs = AppPreferencesStore(defaults: defaults)
+        #expect(prefs.browseMode == .categories)
+    }
+
+    @Test func localPackIncludesMarketAdvocacyKnowdrugsAndPoisonNotes() throws {
+        let url = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .appendingPathComponent("PsyCards/Resources/DataPack/local.json")
+        let data = try Data(contentsOf: url)
+        let pack = try JSONDecoder().decode(LocalInfoPack.self, from: data)
+        #expect(pack.countries.count >= 40)
+
+        let nl = try #require(pack.countries["NL"])
+        #expect(nl.market?.items.isEmpty == false)
+        #expect(nl.advocacy?.isEmpty == false)
+        #expect(pack.countries.values.contains { $0.organisations.contains { $0.knowdrugs?.isEmpty == false } })
+
+        for code in ["BY", "MD", "NL", "SI", "UA"] {
+            let country = try #require(pack.countries[code], "Missing country \(code)")
+            #expect(country.emergency.poisonNote?.isEmpty == false, "Expected poisonNote on \(code)")
+        }
+
+        let synthetic = CountryInfo(
+            country: "XX",
+            name: "Testland",
+            asOf: "2026",
+            summary: nil,
+            emergency: CountryInfo.Emergency(number: "112", general: nil, poison: nil, poisonNote: nil),
+            callingForHelp: nil,
+            drugChecking: nil,
+            substances: [:],
+            organisations: [
+                Organisation(id: "o1", name: "O1", city: nil, scope: "national", services: [], url: nil, phone: nil, substances: ["all"], featured: true, description: [:]),
+                Organisation(id: "o2", name: "O2", city: nil, scope: "national", services: [], url: nil, phone: nil, substances: ["all"], featured: false, description: [:]),
+                Organisation(id: "o3", name: "O3", city: nil, scope: "online", services: [], url: nil, phone: nil, substances: ["all"], featured: false, description: [:]),
+                Organisation(id: "o4", name: "O4", city: "City", scope: "regional", services: [], url: nil, phone: nil, substances: ["all"], featured: false, description: [:]),
+            ],
+            market: nil,
+            advocacy: nil
+        )
+        let defaults = UserDefaults(suiteName: "psy.cards.local.\(UUID().uuidString)")!
+        let localStore = LocalInfoStore(defaults: defaults, countries: ["XX": synthetic])
+        localStore.setCountry("XX")
+        #expect(localStore.organisations(for: "mdma").count == 3)
+        #expect(localStore.allOrganisations(for: "mdma").count == 4)
+    }
+
+    @Test func cardsPackIncludesKnowdrugsAndMushroomStrains() throws {
+        let root = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .appendingPathComponent("PsyCards/Resources/DataPack/en/cards.json")
+        let pack = try JSONDecoder().decode(CardsPack.self, from: Data(contentsOf: root))
+        #expect(pack.cards["mdma"]?.details.knowdrugsUrl != nil)
+        #expect((pack.mushroomStrains?.isEmpty ?? true) == false)
+    }
+
+    @Test func browseGroupsContainAllEightCategories() {
+        #expect(DataPackStore.allBrowseGroupOrder.count == 8)
+        #expect(DataPackStore.allBrowseGroupOrder.contains("antidepressant"))
+    }
+
+    @Test func categoryStacksLeadWithCommonSubstances() throws {
+        for locale in ["en", "fr", "de", "it"] {
+            let url = URL(fileURLWithPath: #filePath)
+                .deletingLastPathComponent()
+                .deletingLastPathComponent()
+                .appendingPathComponent("PsyCards/Resources/DataPack/\(locale)/substances.json")
+            let pack = try JSONDecoder().decode(SubstancesPack.self, from: Data(contentsOf: url))
+            func stack(_ group: String) -> [String] {
+                CategoryStackOrder.sort(pack.substances.filter { $0.group == group }, group: group).map(\.key)
+            }
+            #expect(Array(stack("psychedelic").prefix(3)) == ["lsd", "mushrooms", "2c-x"])
+            #expect(stack("dissociative").first == "ketamine")
+            #expect(stack("stimulant").first == "amphetamines")
+            #expect(stack("empathogen").first == "mdma")
+            #expect(stack("depressant").first == "alcohol")
+            #expect(stack("opioid").first == "opioids")
+            #expect(stack("cannabinoid").first == "cannabis")
+            #expect(stack("antidepressant").first == "ssris")
+        }
+    }
+}
+
+struct BookletPagingTests {
+    private let keys = ["lsd", "mdma", "ketamine"]
+
+    @Test func flipsBeforePagingInSingleCardMode() {
+        let front = BookletPaging.State(keys: keys, key: "mdma", side: .front)
+        #expect(BookletPaging.step(state: front, direction: .forward) == .flip(.back))
+        #expect(BookletPaging.step(state: front, direction: .backward) == .page(key: "lsd", index: 0, side: .back))
+
+        let back = BookletPaging.State(keys: keys, key: "mdma", side: .back)
+        #expect(BookletPaging.step(state: back, direction: .backward) == .flip(.front))
+        #expect(BookletPaging.step(state: back, direction: .forward) == .page(key: "ketamine", index: 2, side: .front))
+    }
+
+    @Test func spreadModePagesDirectlyBetweenSubstances() {
+        let spread = BookletPaging.State(keys: keys, key: "mdma", side: .front, spread: true)
+        #expect(BookletPaging.step(state: spread, direction: .forward) == .page(key: "ketamine", index: 2, side: .front))
+        #expect(BookletPaging.step(state: spread, direction: .backward) == .page(key: "lsd", index: 0, side: .front))
+    }
+
+    @Test func wrapVsEdgeRubberBandAndCommitThreshold() {
+        let end = BookletPaging.State(keys: keys, key: "ketamine", side: .back, wrap: false)
+        #expect(BookletPaging.step(state: end, direction: .forward) == .none)
+
+        let wrapped = BookletPaging.State(keys: keys, key: "ketamine", side: .back, wrap: true)
+        #expect(BookletPaging.step(state: wrapped, direction: .forward) == .page(key: "lsd", index: 0, side: .front))
+
+        let rubber = BookletPaging.dragOffset(dx: -120, step: .none, width: 360)
+        #expect(rubber < 0 && abs(rubber) < 60)
+        #expect(BookletPaging.dragOffset(dx: -120, step: .flip(.back), width: 360) == 0)
+        #expect(BookletPaging.dragOffset(dx: -120, step: .page(key: "lsd", index: 0, side: .front), width: 360) == -120)
+
+        #expect(BookletPaging.commits(dx: 47) == false)
+        #expect(BookletPaging.commits(dx: 48) == true)
+        #expect(BookletPaging.commits(dx: -50) == true)
     }
 }
 

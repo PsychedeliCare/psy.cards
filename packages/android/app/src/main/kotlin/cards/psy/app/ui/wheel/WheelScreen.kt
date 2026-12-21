@@ -402,7 +402,7 @@ private fun DrawScope.drawDial(
 fun WheelScreen(
     selectedKey: String?,
     onSelect: (String) -> Unit,
-    onOpenSubstance: (String) -> Unit,
+    onOpenSubstance: (key: String, orderedKeys: List<String>) -> Unit,
     onOpenDetail: (String, CardDetail) -> Unit,
     onSelectCombo: (String, String) -> Unit,
     onPickCountry: () -> Unit,
@@ -425,7 +425,9 @@ fun WheelScreen(
     val explorer: @Composable (Dp) -> Unit = { diameter ->
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Box(contentAlignment = Alignment.CenterEnd) {
-                SubstanceDial(categories, diameter, effectiveSelected, onSelect, onOpenSubstance)
+                SubstanceDial(categories, diameter, effectiveSelected, onSelect) { key ->
+                    onOpenSubstance(key, validKeys)
+                }
                 Canvas(Modifier.offset(x = 14.dp).size(9.dp, 12.dp)) {
                     drawPath(Path().apply { moveTo(size.width, 0f); lineTo(0f, size.height / 2); lineTo(size.width, size.height); close() }, PsyColors.fg)
                 }
@@ -445,6 +447,9 @@ fun WheelScreen(
                     onOpenDetail = { detail -> onOpenDetail(substance.key, detail) },
                     onSelectCombo = { partner -> onSelectCombo(substance.key, partner) },
                     onPickCountry = onPickCountry,
+                    orderedKeys = validKeys,
+                    wrapPaging = true,
+                    onPageToSubstance = { nextKey, _ -> onSelect(nextKey) },
                     overlayDepth = overlayDepth,
                 )
             }

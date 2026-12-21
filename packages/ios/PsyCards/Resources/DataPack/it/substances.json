@@ -1842,6 +1842,101 @@
       }
     },
     {
+      "key": "salvia",
+      "slug": "salvia",
+      "label": "Salvia",
+      "prettyName": "Salvia",
+      "group": "dissociative",
+      "origin": "extension",
+      "verificationStatus": "unreviewed",
+      "peerReviewed": false,
+      "lastUpdated": "2026-12-21",
+      "aliases": [
+        "Sally D",
+        "diviner's sage",
+        "ska María Pastora",
+        "salvinorin A",
+        "Salvia divinorum",
+        "seer's sage",
+        "magic mint",
+        "Maria Pastora"
+      ],
+      "listAliases": [
+        "Sally D",
+        "diviner's sage",
+        "ska María Pastora",
+        "salvinorin A",
+        "Salvia divinorum",
+        "seer's sage"
+      ],
+      "listMeta": {
+        "onset": "15-60 seconds",
+        "duration": "5-20 minutes",
+        "commonDose": null
+      },
+      "searchTerms": [
+        "salvia",
+        "Sally D",
+        "diviner's sage",
+        "ska María Pastora",
+        "salvinorin A",
+        "Salvia divinorum",
+        "seer's sage",
+        "magic mint",
+        "Maria Pastora",
+        "dissociative",
+        "deliriant"
+      ],
+      "summary": "Menta etnobotanica di Oaxaca (Salvia divinorum) il cui principio attivo, la salvinorina A, è un diterpene non azotato che agisce esclusivamente come potente agonista selettivo dei recettori κ-oppioidi (KOR), privo di affinità 5-HT2A o NMDA. Negli studi clinici in doppio cieco sull'uomo (0,375–21 µg/kg inalati; effetti bloccati dal naltrexone ma non dalla ketanserina), il picco si raggiunge in ~2 minuti e si risolve entro ~20 minuti senza aumenti significativi di battito o pressione. Nonostante la bassa tossicità d'organo diretta, gli estratti fumati cancellano bruscamente la consapevolezza dell'ambiente lasciando attiva la motricità, con gravi rischi di cadute o ustioni e rari casi di psicosi persistente nei soggetti predisposti.",
+      "isClass": false,
+      "classDescription": "Salvia divinorum is an Oaxacan mint containing salvinorin A, a non-nitrogenous neoclerodane diterpene and potent selective κ-opioid receptor agonist that produces ultra-rapid, atypical dissociative visions unlike serotonergic psychedelics or NMDA dissociatives.",
+      "dose": {
+        "Smoked": {
+          "Threshold": "100 mg",
+          "Light": "100-250 mg",
+          "Common": "250-500 mg",
+          "Strong": "500-750 mg",
+          "Heavy": "750 mg+"
+        },
+        "Sublingual": {
+          "Threshold": "1 g",
+          "Light": "1-2 g",
+          "Common": "2-4 g",
+          "Strong": "4-6 g",
+          "Heavy": "6 g+"
+        }
+      },
+      "doseNote": null,
+      "onset": {
+        "_unit": "seconds",
+        "Smoked": "15-60"
+      },
+      "duration": {
+        "_unit": "minutes",
+        "Smoked": "5-20",
+        "Sublingual": "30-90"
+      },
+      "afterEffects": "15–60 minutes (mild headache, fatigue, lingering derealization or reflective calm)",
+      "effects": [
+        "Intense dissociation",
+        "Shifts in gravity and bodily form",
+        "Immersive internal visions",
+        "Amnesia of surroundings",
+        "Dysphoria or panic",
+        "Uncontrollable laughter",
+        "Loss of motor coordination",
+        "Profuse sweating"
+      ],
+      "avoid": "Synthetic Cannabinoids, Alcohol, GHB/GBL, Opioids, Tramadol, Cocaine, x-MMC, DXM, MXE, Amanita, 5-MeO-xxT, DOx, NBOMes, 2C-T-x",
+      "halfLife": null,
+      "molecule": {
+        "smiles": "COC(=O)[C@@H]1C[C@H](OC(C)=O)C(=O)[C@H]2[C@@]1(C)CC[C@H]1C(=O)O[C@H](c3ccoc3)C[C@]21C",
+        "compound": "Salvinorin A",
+        "representative": false,
+        "assetName": "molecule_salvia"
+      }
+    },
+    {
       "key": "alcohol",
       "slug": "alcohol",
       "label": "Alcool",
