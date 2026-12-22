@@ -411,3 +411,54 @@ test("card-feel drives hologram sheen on both full decks and scaled preview stac
   assert.equal(previewInner.dataset.tilt, undefined, "preview card inner must not tilt in 3D");
   assert.equal(previewInner.style.getPropertyValue("--tilt-a"), "");
 });
+
+test("every substance has alpha Gain-Map HDR AVIF molecule & illustration assets wired with dynamic-range-limit", () => {
+  const slugByKey = collectAllSubstanceSlugs();
+  for (const [key, slug] of slugByKey.entries()) {
+    for (const kind of ["molecules", "holograms"]) {
+      const avifUrl = new URL(`public/assets/hdr/${kind}/${slug}.avif`, webRoot);
+      assert.ok(
+        existsSync(avifUrl),
+        `${key} (${slug}): missing HDR gain-map AVIF at public/assets/hdr/${kind}/${slug}.avif`
+      );
+      const bytes = readFileSync(avifUrl);
+      assert.ok(bytes.length > 512, `${kind}/${slug}.avif: unexpectedly small (${bytes.length} bytes)`);
+      assert.equal(bytes.subarray(4, 12).toString("ascii"), "ftypavif", `${kind}/${slug}.avif: must have ftypavif header`);
+      assert.ok(bytes.includes(Buffer.from("tmap", "ascii")), `${kind}/${slug}.avif: must embed ISO 21496-1 tmap gain map`);
+      assert.ok(
+        bytes.includes(Buffer.from("urn:mpeg:mpegB:cicp:systems:auxiliary:alpha", "ascii")),
+        `${kind}/${slug}.avif: must include auxiliary alpha plane`
+      );
+    }
+  }
+
+  const moleculeFigure = readFileSync(new URL("src/components/MoleculeFigure.astro", webRoot), "utf8");
+  const cardFront = readFileSync(new URL("src/components/card/CardFront.astro", webRoot), "utf8");
+  const substanceCss = readFileSync(new URL("src/styles/substance-card.css", webRoot), "utf8");
+  const cardsCss = readFileSync(new URL("src/styles/cards.css", webRoot), "utf8");
+  const landingCss = readFileSync(new URL("src/styles/landing.css", webRoot), "utf8");
+
+  assert.ok(
+    moleculeFigure.includes("/assets/hdr/molecules/${hdrSlug}.avif") &&
+      moleculeFigure.includes('media="screen and (dynamic-range: high)"'),
+    "MoleculeFigure must serve gain-map HDR AVIF on dynamic-range: high displays"
+  );
+  assert.ok(
+    cardFront.includes("/assets/hdr/holograms/${hologramSlug}.avif") &&
+      cardFront.includes('class="psy-holo-hdr"'),
+    "CardFront .psy-holo-slot must serve gain-map HDR AVIF illustration on dynamic-range: high displays"
+  );
+  assert.ok(
+    substanceCss.includes("dynamic-range-limit: no-limit") &&
+      substanceCss.includes("dynamic-range-limit: standard"),
+    "substance-card.css must unlock HDR on detail cards (no-limit) and restrain previews/stacks (standard)"
+  );
+  assert.ok(
+    cardsCss.includes("dynamic-range-limit: no-limit"),
+    "cards.css must allow extended HDR headroom on WebGPU .substance-hologram canvases"
+  );
+  assert.ok(
+    landingCss.includes("dynamic-range-limit: standard"),
+    "landing.css must restrain .list-card-tile molecule thumbnails to SDR-equivalent output"
+  );
+});

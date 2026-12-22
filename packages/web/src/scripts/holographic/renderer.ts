@@ -13,6 +13,49 @@ async function loadMask(url: string, signal: AbortSignal): Promise<ImageBitmap> 
   return createImageBitmap(await response.blob());
 }
 
+function configureHdrSurface(context: Gpu, canvas: HTMLCanvasElement) {
+  const prefersHdr =
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(dynamic-range: high)").matches;
+  if (prefersHdr) {
+    let hdrOutput: ReturnType<typeof surface> | undefined;
+    try {
+      hdrOutput = surface(context, canvas, {
+        dpr: [1, 2],
+        format: "rgba16float",
+        colorSpace: "display-p3",
+        alphaMode: "premultiplied",
+        clearColor: [0, 0, 0, 0],
+      });
+      const usage = globalThis.GPUTextureUsage
+        ? globalThis.GPUTextureUsage.RENDER_ATTACHMENT |
+          globalThis.GPUTextureUsage.TEXTURE_BINDING |
+          globalThis.GPUTextureUsage.COPY_SRC
+        : undefined;
+      hdrOutput.context.configure({
+        device: context.device.gpu,
+        format: "rgba16float",
+        colorSpace: "display-p3",
+        alphaMode: "premultiplied",
+        toneMapping: { mode: "extended" },
+        ...(usage !== undefined ? { usage } : {}),
+      } as GPUCanvasConfiguration);
+      return { output: hdrOutput, hdr: true };
+    } catch {
+      hdrOutput?.dispose();
+    }
+  }
+  return {
+    output: surface(context, canvas, {
+      dpr: [1, 2],
+      alphaMode: "premultiplied",
+      clearColor: [0, 0, 0, 0],
+    }),
+    hdr: false,
+  };
+}
+
 /** The source is supplied by the entry module, keeping the lifecycle testable without Vite. */
 export function createRenderer(
   canvas: HTMLCanvasElement,
@@ -73,10 +116,9 @@ export function createRenderer(
     let output;
     let shader;
     try {
-      output = surface(context, canvas, {
-        dpr: [1, 2], alphaMode: "premultiplied", clearColor: [0, 0, 0, 0],
-      });
-      shader = createScene(context, output, bitmap, source);
+      const configured = configureHdrSurface(context, canvas);
+      output = configured.output;
+      shader = createScene(context, output, bitmap, source, configured.hdr);
     } finally {
       bitmap.close();
     }

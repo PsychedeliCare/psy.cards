@@ -8,6 +8,7 @@
   },
   "scripts": {
     "molecules:web": "pnpm --filter @psy.cards/shared molecules:web",
+    "hdr:web": "pnpm --filter @psy.cards/shared hdr:web",
     "test:holograms": "pnpm --filter @psy.cards/web test:holograms",
     "test:cards": "pnpm --filter @psy.cards/web test:cards",
     "test:tools": "pnpm --filter @psy.cards/web test:tools",

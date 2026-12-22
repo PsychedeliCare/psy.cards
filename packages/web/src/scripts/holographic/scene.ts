@@ -6,7 +6,7 @@ export function artworkGeometry(output: Surface) {
   return [width - size / 2 - 8 * output.dpr, size / 2 + 8 * output.dpr, size, size];
 }
 
-export function createScene(gpu: Gpu, output: Surface, bitmap: ImageBitmap, source: string) {
+export function createScene(gpu: Gpu, output: Surface, bitmap: ImageBitmap, source: string, hdr = false) {
   const molecule = texture(gpu, {
     kind: "2d", size: [bitmap.width, bitmap.height], format: "rgba8unorm",
     usage: ["texture_binding", "copy_dst", "render_attachment"], label: "substance-molecule-mask",
@@ -19,7 +19,7 @@ export function createScene(gpu: Gpu, output: Surface, bitmap: ImageBitmap, sour
     set: {
       params: {
         resolution: output.size, tilt: [0, 0], pointer: [0.2, -0.25], hover: 0,
-        lightScheme: 0, artwork: artworkGeometry(output), boost: 0, mono: 0,
+        lightScheme: 0, artwork: artworkGeometry(output), boost: 0, mono: 0, hdr: hdr ? 1 : 0,
       },
       molecule,
       linear: sampler(gpu, { minFilter: "linear", magFilter: "linear" }),

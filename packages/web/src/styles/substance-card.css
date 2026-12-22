@@ -280,6 +280,7 @@
 .psy-face__sheet {
   position: relative;
   z-index: 1;
+  isolation: isolate;
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
@@ -4283,7 +4284,7 @@ html[data-card-paging] {
 
 .psy-holo-slot {
   position: relative;
-  z-index: 0;
+  z-index: 4;
   flex: none;
   width: 5.6em;
   height: 5.6em;
@@ -4293,13 +4294,19 @@ html[data-card-paging] {
   pointer-events: none;
 }
 
+.psy-holo-hdr-pic {
+  display: contents;
+}
+
 .psy-holo,
-.psy-holo-box {
+.psy-holo-box,
+.psy-holo-hdr {
   display: none;
 }
 
 @media print {
-  .psy-holo {
+  .psy-holo,
+  .psy-holo-hdr {
     display: none !important;
   }
 
@@ -4619,6 +4626,69 @@ html[data-card-paging] {
       transparent 78%
     );
     background-blend-mode: normal;
+  }
+}
+
+/* ---------- Gain-map HDR AVIF molecule & substance illustration layers ---------- */
+
+@media screen and (dynamic-range: high) {
+  /* Resting 0.92 alpha is baked directly into the 10-bit AVIF alpha plane so
+     .molecule-figure stays at opacity: 1 (preventing offscreen SDR clamping). */
+  .psy-head .molecule-figure:has(.molecule-hdr:not([data-hdr-failed])),
+  html[data-color-scheme="light"] .psy-head .molecule-figure:has(.molecule-hdr:not([data-hdr-failed])) {
+    opacity: 1;
+  }
+
+  .psy-head .molecule-hdr:not([data-hdr-failed]) {
+    display: block;
+    dynamic-range-limit: no-limit;
+  }
+
+  .psy-head .molecule-hdr:not([data-hdr-failed]) ~ .molecule-svg {
+    visibility: hidden;
+  }
+
+  /* Constrain HDR to SDR-equivalent output in preview stacks, receded cards, and unreviewed entries. */
+  .psy-card--preview .psy-head .molecule-hdr,
+  .psy-deck[data-stack-depth] .psy-head .molecule-hdr,
+  .psy-card[data-unreviewed="true"] .psy-head .molecule-hdr {
+    dynamic-range-limit: standard;
+  }
+
+  .psy-card[data-unreviewed="true"] .psy-head .molecule-figure:has(.molecule-hdr:not([data-hdr-failed])) {
+    opacity: 0.72;
+  }
+
+  .psy-holo-hdr:not([data-hdr-failed]) {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+    dynamic-range-limit: no-limit;
+  }
+
+  /* Keep pointer-driven diffraction interactive over the HDR illustration
+     without forcing an at-rest mix-blend-mode backdrop pass. */
+  .psy-holo-slot:has(.psy-holo-hdr:not([data-hdr-failed])) > .psy-holo-box,
+  html[data-color-scheme="light"] .psy-holo-slot:has(.psy-holo-hdr:not([data-hdr-failed])) > .psy-holo-box {
+    mix-blend-mode: normal;
+    opacity: calc(var(--sheen, 0) * 0.45);
+  }
+
+  .psy-deck:is([data-flipping], [data-spinning], [data-stack-depth])
+    .psy-holo-slot:has(.psy-holo-hdr:not([data-hdr-failed])) > .psy-holo-box {
+    opacity: 0;
+  }
+
+  .psy-card--preview .psy-holo-hdr,
+  .psy-deck[data-stack-depth] .psy-holo-hdr,
+  .psy-card[data-unreviewed="true"] .psy-holo-hdr {
+    dynamic-range-limit: standard;
   }
 }
 

@@ -8,7 +8,7 @@ export const PWA_BACKGROUND_COLOR = "#0b0b0c";
 export const PWA_START_URL = "/";
 
 export const PWA_GLOB_PATTERNS = [
-  "**/*.{html,js,css,woff2,svg,png,jpg,webp,json}",
+  "**/*.{html,js,css,woff2,svg,png,jpg,webp,avif,json}",
 ];
 
 /**

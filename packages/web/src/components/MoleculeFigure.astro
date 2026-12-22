@@ -1,5 +1,6 @@
 ---
 import { getSubstanceStructure } from "../data/substances";
+import { keyToSlug } from "../data/slug";
 
 interface Props {
   /** Single substance column key. */
@@ -17,6 +18,10 @@ const keys = substanceKeys ?? (substanceKey ? [substanceKey] : []);
 const dataAttr = keys.join("|");
 const smilesAttr = keys.map((key) => getSubstanceStructure(key)?.smiles ?? "").join("|");
 const hasStructure = keys.some((key) => getSubstanceStructure(key));
+const hdrSlug =
+  layout === "single" && substanceKey && hasStructure ? keyToSlug(substanceKey) : undefined;
+const EMPTY_PIXEL =
+  "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
 ---
 
 {
@@ -39,6 +44,21 @@ const hasStructure = keys.some((key) => getSubstanceStructure(key));
         </>
       ) : (
         <div class="molecule-frame">
+          {hdrSlug && (
+            <picture class="molecule-hdr-pic">
+              <source
+                media="screen and (dynamic-range: high)"
+                srcset={`/assets/hdr/molecules/${hdrSlug}.avif`}
+                type="image/avif"
+              />
+              <img
+                class="molecule-hdr"
+                src={EMPTY_PIXEL}
+                alt=""
+                decoding="async"
+              />
+            </picture>
+          )}
           <svg class="molecule-svg" />
         </div>
       )}

@@ -278,3 +278,51 @@ test("cards far out of view release their renderer and get a new one when they r
   far.notify(); near.notify(); await flush();
   assert.equal(creates, 2);
 });
+
+test("WebGPU surface configures rgba16float + extended toneMapping on HDR displays and falls back to SDR if unsupported", async (t) => {
+  const env = environment(t), { host, canvas } = env.card();
+  const fixture = await gpuFixture(canvas);
+  const configs = [];
+  const createTexture = fixture.gpu.gpu.createTexture.bind(fixture.gpu.gpu);
+  let currentFormat = "bgra8unorm";
+  canvas.getContext = () => ({
+    configure(cfg) {
+      configs.push(cfg);
+      currentFormat = cfg.format;
+    },
+    unconfigure() {},
+    getCurrentTexture: () => createTexture({ size: [600, 300], format: currentFormat, usage: 16 }),
+  });
+
+  window.matchMedia("(dynamic-range: high)").change(true);
+  const renderer = createRenderer(canvas, host, "mask", shader, assert.fail, fixture.dependencies);
+  await renderer.ready;
+  await env.tick(2);
+  assert.equal(canvas.dataset.hologramReady, "true");
+  assert.equal(configs.at(-1)?.format, "rgba16float");
+  assert.equal(configs.at(-1)?.colorSpace, "display-p3");
+  assert.deepEqual(configs.at(-1)?.toneMapping, { mode: "extended" });
+  renderer.dispose();
+
+  // Simulate an older WebGPU implementation that rejects extended toneMapping
+  const { host: host2, canvas: canvas2 } = env.card();
+  const fixture2 = await gpuFixture(canvas2);
+  const fallbackConfigs = [];
+  const createTexture2 = fixture2.gpu.gpu.createTexture.bind(fixture2.gpu.gpu);
+  let format2 = "bgra8unorm";
+  canvas2.getContext = () => ({
+    configure(cfg) {
+      if (cfg.toneMapping?.mode === "extended") throw new TypeError("toneMapping unsupported");
+      fallbackConfigs.push(cfg);
+      format2 = cfg.format;
+    },
+    unconfigure() {},
+    getCurrentTexture: () => createTexture2({ size: [600, 300], format: format2, usage: 16 }),
+  });
+  const renderer2 = createRenderer(canvas2, host2, "mask", shader, assert.fail, fixture2.dependencies);
+  await renderer2.ready;
+  await env.tick(2);
+  assert.equal(canvas2.dataset.hologramReady, "true");
+  assert.equal(fallbackConfigs.at(-1)?.format, "bgra8unorm");
+  renderer2.dispose();
+});

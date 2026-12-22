@@ -572,8 +572,26 @@ function handleSeen(entries: IntersectionObserverEntry[]): void {
   }
 }
 
+/** Marks any failed HDR illustration `<img>` so CSS falls back cleanly to `.psy-holo-box`. */
+function guardHoloHdrImages(root: ParentNode = document): void {
+  for (const img of root.querySelectorAll<HTMLImageElement>(".psy-holo-hdr")) {
+    if (img.dataset.hdrGuarded === "true") continue;
+    img.dataset.hdrGuarded = "true";
+    const fail = () => {
+      if (img.currentSrc && img.currentSrc.endsWith(".avif")) {
+        img.dataset.hdrFailed = "true";
+      }
+    };
+    img.addEventListener("error", fail, { once: true });
+    if (img.complete && img.naturalWidth === 0 && img.currentSrc.endsWith(".avif")) {
+      img.dataset.hdrFailed = "true";
+    }
+  }
+}
+
 /** Looks after the cards in `root`; called whenever cards are added to the page. */
 export function feelDecks(root: ParentNode = document): void {
+  guardHoloHdrImages(root);
   if (!seenObserver || reducedMotion()) return;
   const bicycleDay = !bikeRidden && isBicycleDay();
   for (const deck of root.querySelectorAll<HTMLElement>(DECK)) {
@@ -597,6 +615,7 @@ export function initCardFeel(): void {
   initialised = true;
   fine = window.matchMedia(fineQuery);
   reduced = window.matchMedia(reducedQuery);
+  guardHoloHdrImages(document);
   seenObserver = new IntersectionObserver(handleSeen, { threshold: 0.6 });
   document.addEventListener("change", handleSideChange);
   document.addEventListener("pointerdown", handleTouchStart, { passive: true });

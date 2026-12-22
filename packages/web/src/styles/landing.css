@@ -536,6 +536,18 @@ html[data-color-scheme="light"] .list-card-tile .molecule-figure {
   fill: #fff;
 }
 
+@media screen and (dynamic-range: high) {
+  .list-card-tile .molecule-hdr:not([data-hdr-failed]) {
+    display: block;
+    /* Restrain gallery/list tiles to SDR so HDR headroom is reserved for detail cards. */
+    dynamic-range-limit: standard;
+  }
+
+  .list-card-tile .molecule-hdr:not([data-hdr-failed]) ~ .molecule-svg {
+    visibility: hidden;
+  }
+}
+
 /* The selection only means something next to the desktop reading pane. */
 @media (min-width: 821px) {
   .list-card.is-selected .list-card-shell {

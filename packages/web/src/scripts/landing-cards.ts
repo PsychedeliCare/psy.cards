@@ -480,12 +480,17 @@ function handlePopState(): void {
 
 function preloadHologramMask(slug: string): Promise<void> {
   if (!slug || typeof Image === "undefined") return Promise.resolve();
+  const isHdr =
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("screen and (dynamic-range: high)").matches;
+  const src = isHdr ? `/assets/hdr/holograms/${slug}.avif` : `/assets/holograms/${slug}.png`;
   return new Promise((resolve) => {
     const img = new Image();
     const done = () => resolve();
     img.onload = done;
     img.onerror = done;
-    img.src = `/assets/holograms/${slug}.png`;
+    img.src = src;
     if (img.complete) {
       resolve();
       return;

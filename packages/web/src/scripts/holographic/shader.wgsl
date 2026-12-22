@@ -11,6 +11,8 @@ struct Params {
   boost: f32,
   // 1 = monochrome silver foil (the card's reverse).
   mono: f32,
+  // 1 = extended-range HDR WebGPU surface (`rgba16float` + `toneMapping: { mode: "extended" }`).
+  hdr: f32,
 }
 @group(0) @binding(0) var<uniform> params: Params;
 @group(0) @binding(1) var molecule: texture_2d<f32>;
@@ -124,7 +126,8 @@ fn fs_main(@location(0) uv: vec2f) -> @location(0) vec4f {
   let region = exp(-dot(p * vec2f(0.6, 0.7), p * vec2f(0.6, 0.7)) * 0.55);
   let fade = smoothstep(0.0, 0.6, uv.x) * (1.0 - smoothstep(0.68, 1.0, uv.y));
   let alpha = (moleculeAlpha + echo + engraving + wash) * region * fade;
-  let color = (mix(ink, foilInk, hover * 0.65 + light * 0.25) * moleculeAlpha
-    + foilInk * (echo + engraving + wash)) * region * fade;
+  let hdrPeak = 1.0 + params.hdr * (light * 1.85 + glint * hover * 1.35 + sparkle * 2.2 + burst * 1.5);
+  let color = ((mix(ink, foilInk, hover * 0.65 + light * 0.25) * moleculeAlpha
+    + foilInk * (echo + engraving + wash)) * hdrPeak) * region * fade;
   return vec4f(color, alpha);
 }

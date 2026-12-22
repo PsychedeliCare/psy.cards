@@ -8,6 +8,7 @@
   },
   "scripts": {
     "molecules:web": "node scripts/render-molecules.mjs --web",
+    "hdr:web": "node scripts/render-hdr-assets.mjs",
     "datapack": "node scripts/build-datapack.mjs && node scripts/render-molecules.mjs",
     "datapack:json": "node scripts/build-datapack.mjs",
     "datapack:molecules": "node scripts/render-molecules.mjs"

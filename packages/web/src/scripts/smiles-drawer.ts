@@ -513,7 +513,23 @@ async function drawSmiles(
   });
 }
 
+function guardHdrImage(root: HTMLElement): void {
+  const img = root.querySelector<HTMLImageElement>(".molecule-hdr");
+  if (!img || img.dataset.hdrGuarded === "true") return;
+  img.dataset.hdrGuarded = "true";
+  const fail = () => {
+    if (img.currentSrc && img.currentSrc.endsWith(".avif")) {
+      img.dataset.hdrFailed = "true";
+    }
+  };
+  img.addEventListener("error", fail, { once: true });
+  if (img.complete && img.naturalWidth === 0 && img.currentSrc.endsWith(".avif")) {
+    img.dataset.hdrFailed = "true";
+  }
+}
+
 async function renderMoleculeFigure(root: HTMLElement): Promise<void> {
+  guardHdrImage(root);
   if (root.dataset.moleculeRendered === "true") return;
 
   const smilesList = parseSmilesList(root);

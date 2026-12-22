@@ -250,6 +250,19 @@ const cloudWords = buildHeaderWordCloud();
     <div class="psy-lead psy-span-12">
       {hologramSlug && (
         <div class="psy-holo-slot">
+          <picture class="psy-holo-hdr-pic" aria-hidden="true">
+            <source
+              media="screen and (dynamic-range: high)"
+              srcset={`/assets/hdr/holograms/${hologramSlug}.avif`}
+              type="image/avif"
+            />
+            <img
+              class="psy-holo-hdr"
+              src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+              alt=""
+              decoding="async"
+            />
+          </picture>
           <span class="psy-holo-box" style={`--mask: url(/assets/holograms/${hologramSlug}.png)`} aria-hidden="true"></span>
         </div>
       )}
