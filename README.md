@@ -95,10 +95,9 @@ running `pnpm sources:refresh` so file dates identify real committed revisions.
 
 See the [data, localization and review audit](docs/data-and-localization-audit.md)
 for current translation limitations, reproducible enrichment, GitHub review
-workflows and the roadmap to 24 languages. The legacy `i18n:extract` command can
-overwrite translations; its paths and non-destructive behavior must be repaired
-before use. The existing `i18n:check` currently produces false success when it
-cannot find input files and must not be treated as publication validation.
+workflows and the roadmap to 24 languages. `pnpm i18n:check` finds missing,
+outdated and untranslated strings in every language; it does not judge the
+quality of a translation and is not publication validation.
 
 ## Acknowledgements
 

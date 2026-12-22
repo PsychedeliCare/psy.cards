@@ -45,4 +45,4 @@ For dose/timing UI: translate section headings (`Doses`, `Onset`, `Duration`) an
 }
 ```
 
-When upstream English changes, re-run `pnpm i18n:extract` and compare `_source` fields.
+When the English overlay changes, `pnpm i18n:check` reports every translation whose `_source` no longer matches.

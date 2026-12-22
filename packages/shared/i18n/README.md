@@ -5,14 +5,11 @@ Multilingual overlay system for FR, DE, and IT on top of TripSit submodule data.
 ## Quick start
 
 ```bash
-# Regenerate English source overlays from upstream data
-pnpm i18n:extract
-
-# Fill FR/DE/IT overlays (machine-assisted via MyMemory API)
-pnpm i18n:fill
-
-# Check translation coverage
+# Find missing, outdated and untranslated strings
 pnpm i18n:check
+
+# Also list differing numbers and text identical to English
+pnpm i18n:check --verbose
 ```
 
 ## Architecture

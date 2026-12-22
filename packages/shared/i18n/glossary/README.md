@@ -29,8 +29,8 @@ Use this file together with the per-language glossaries (`fr.md`, `de.md`, `it.m
 
 ## Review workflow
 
-1. Run `pnpm i18n:extract` after upstream English changes
-2. Translate overlay files or run `pnpm i18n:fill` for machine-assisted first pass
+1. After an English change, run `pnpm i18n:check` to list the strings to translate
+2. Translate only those, and set `_source` to the new English
 3. Human-review medical-adjacent strings before merge
 4. Flag uncertainty with a `<!-- REVIEW -->` comment in overlay JSON (as a sibling key `_review: true` if needed)
 5. Run `pnpm i18n:check` before committing
