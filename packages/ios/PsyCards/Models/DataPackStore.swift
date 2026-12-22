@@ -8,6 +8,7 @@ private struct DecodedLocaleBundle: Sendable {
     var cards: CardsPack
     var meta: MetaPack
     var effects: EffectsPack
+    var uiStrings: [String: String]
     var index: PackIndex
 }
 
@@ -81,6 +82,8 @@ final class DataPackStore {
     /// The selected locale's `.lproj`, so UI strings follow the in-app
     /// language picker rather than only the system language.
     private var strings: Bundle = .main
+    /// Flattened UI strings from `<locale>/ui.json` (supports OTA string updates).
+    private var uiStrings: [String: String] = [:]
     private var loadGeneration = 0
     private let features: FeatureFlags
 
@@ -238,6 +241,14 @@ final class DataPackStore {
         }
     }
 
+    /// Reloads both the current locale pack and shared illustrations/timezones
+    /// (used after installing or resetting an OTA DataPack update).
+    func reloadAll() async {
+        illustrationsPack = nil
+        timezoneCoords = [:]
+        await loadCurrentLocale()
+    }
+
     private func install(_ bundle: DecodedLocaleBundle) {
         index = bundle.index
         substancesPack = bundle.substances
@@ -245,6 +256,7 @@ final class DataPackStore {
         cardsPack = bundle.cards
         meta = bundle.meta
         effectsPack = bundle.effects
+        uiStrings = bundle.uiStrings
     }
 
     /// Synchronous helper for Swift Testing unit tests.
@@ -262,13 +274,19 @@ final class DataPackStore {
         }
     }
 
-    /// UI string from the shared i18n JSON (generated into `Localizable.strings`),
+    /// UI string from the shared i18n JSON (`ui.json` overlay first so OTA
+    /// updates apply immediately, falling back to `Localizable.strings`),
     /// with named `{placeholders}` so translations may reorder arguments.
     func t(_ key: String, _ vars: [String: String] = [:]) -> String {
         _ = locale // Observation: re-render string readers on locale change.
-        var text = strings.localizedString(forKey: key, value: nil, table: nil)
-        if text == key, strings !== Bundle.main {
-            text = Bundle.main.localizedString(forKey: key, value: key, table: nil)
+        var text: String
+        if let override = uiStrings[key] {
+            text = override
+        } else {
+            text = strings.localizedString(forKey: key, value: nil, table: nil)
+            if text == key, strings !== Bundle.main {
+                text = Bundle.main.localizedString(forKey: key, value: key, table: nil)
+            }
         }
         for (name, value) in vars {
             text = text.replacingOccurrences(of: "{\(name)}", with: value)
@@ -335,11 +353,23 @@ final class DataPackStore {
         Bundle.main.path(forResource: locale, ofType: "lproj").flatMap(Bundle.init(path:)) ?? .main
     }
 
-    private nonisolated static func decodeLocaleBundle(_ locale: String, features: FeatureFlags) throws -> DecodedLocaleBundle {
-        var substances: SubstancesPack = try decode("substances", locale: locale)
-        var combos: CombosPack = try decode("combos", locale: locale)
-        var cards: CardsPack = try decode("cards", locale: locale)
-        var effects: EffectsPack = try decode("effects", locale: locale)
+    nonisolated static func validateLocaleDirectory(_ directory: URL, locale: String, features: FeatureFlags) throws -> Bool {
+        _ = try decodeLocaleBundle(locale, features: features, explicitDirectory: directory)
+        return true
+    }
+
+    private nonisolated static func decodeLocaleBundle(
+        _ locale: String,
+        features: FeatureFlags,
+        explicitDirectory: URL? = nil
+    ) throws -> DecodedLocaleBundle {
+        let overlay = explicitDirectory ?? DataPackUpdater.activeOverlayDirectory()
+        let allowFallback = explicitDirectory == nil
+        var substances: SubstancesPack = try decode("substances", locale: locale, overlay: overlay, allowBundleFallback: allowFallback)
+        var combos: CombosPack = try decode("combos", locale: locale, overlay: overlay, allowBundleFallback: allowFallback)
+        var cards: CardsPack = try decode("cards", locale: locale, overlay: overlay, allowBundleFallback: allowFallback)
+        var effects: EffectsPack = try decode("effects", locale: locale, overlay: overlay, allowBundleFallback: allowFallback)
+        let uiMap: [String: String] = (try? decode("ui", locale: locale, overlay: overlay, allowBundleFallback: allowFallback)) ?? [:]
         features.strip(&substances)
         let matrixKeys = Set(substances.substances.map(\.key))
         let allCardKeys = matrixKeys.union((substances.specialSubstances ?? []).map(\.key))
@@ -350,8 +380,9 @@ final class DataPackStore {
             substances: substances,
             combos: combos,
             cards: cards,
-            meta: try decode("meta", locale: locale),
+            meta: try decode("meta", locale: locale, overlay: overlay, allowBundleFallback: allowFallback),
             effects: effects,
+            uiStrings: uiMap,
             index: PackIndex(
                 substances: substances.substances,
                 specialSubstances: substances.specialSubstances ?? [],
@@ -361,12 +392,34 @@ final class DataPackStore {
     }
 
     private nonisolated static func decodeSharedAssets() throws -> DecodedSharedAssets {
-        let illustrations: EffectIllustrationsPack = try decodeRoot("effect-illustrations")
-        let timezones: [String: [Double]] = try decodeRoot("timezone-coords")
+        let overlay = DataPackUpdater.activeOverlayDirectory()
+        let illustrations: EffectIllustrationsPack = try decodeRoot("effect-illustrations", overlay: overlay)
+        let timezones: [String: [Double]] = try decodeRoot("timezone-coords", overlay: overlay)
         return DecodedSharedAssets(illustrations: illustrations, timezones: timezones)
     }
 
-    private nonisolated static func decode<T: Decodable>(_ name: String, locale: String) throws -> T {
+    private nonisolated static func decode<T: Decodable>(
+        _ name: String,
+        locale: String,
+        overlay: URL? = nil,
+        allowBundleFallback: Bool = true
+    ) throws -> T {
+        if let overlay {
+            let overlayFile = overlay.appendingPathComponent("\(locale)/\(name).json")
+            if FileManager.default.fileExists(atPath: overlayFile.path) {
+                if allowBundleFallback {
+                    if let data = try? Data(contentsOf: overlayFile),
+                       let decoded = try? JSONDecoder().decode(T.self, from: data) {
+                        return decoded
+                    }
+                } else {
+                    let data = try Data(contentsOf: overlayFile)
+                    return try JSONDecoder().decode(T.self, from: data)
+                }
+            } else if !allowBundleFallback {
+                throw DataPackError.missingFile("\(locale)/\(name).json")
+            }
+        }
         let candidates = [
             Bundle.main.bundleURL.appendingPathComponent("DataPack/\(locale)/\(name).json"),
             Bundle.main.url(forResource: name, withExtension: "json", subdirectory: "DataPack/\(locale)"),
@@ -379,7 +432,15 @@ final class DataPackStore {
         return try JSONDecoder().decode(T.self, from: data)
     }
 
-    private nonisolated static func decodeRoot<T: Decodable>(_ name: String) throws -> T {
+    private nonisolated static func decodeRoot<T: Decodable>(_ name: String, overlay: URL? = nil) throws -> T {
+        if let overlay {
+            let overlayFile = overlay.appendingPathComponent("\(name).json")
+            if FileManager.default.fileExists(atPath: overlayFile.path),
+               let data = try? Data(contentsOf: overlayFile),
+               let decoded = try? JSONDecoder().decode(T.self, from: data) {
+                return decoded
+            }
+        }
         let candidates = [
             Bundle.main.bundleURL.appendingPathComponent("DataPack/\(name).json"),
             Bundle.main.url(forResource: name, withExtension: "json", subdirectory: "DataPack"),

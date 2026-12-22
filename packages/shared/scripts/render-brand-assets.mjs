@@ -34,12 +34,14 @@ try {
   sharp = require(path.join(pnpmDir, sharpEntry, "node_modules/sharp"));
 }
 
-async function renderPng(svgString, size, outPath) {
+async function renderPng(svgString, size, outPath, { flattenBg = null } = {}) {
   await fs.mkdir(path.dirname(outPath), { recursive: true });
-  await sharp(Buffer.from(svgString), { density: Math.max(300, Math.round((size / 256) * 144)) })
-    .resize(size, size)
-    .png({ compressionLevel: 9 })
-    .toFile(outPath);
+  let pipeline = sharp(Buffer.from(svgString), { density: Math.max(300, Math.round((size / 256) * 144)) })
+    .resize(size, size);
+  if (flattenBg) {
+    pipeline = pipeline.flatten({ background: flattenBg }).removeAlpha();
+  }
+  await pipeline.png({ compressionLevel: 9 }).toFile(outPath);
 }
 
 /** Android 13+ monochrome adaptive icon vector drawable (108dp × 108dp viewport, 66dp safe zone). */
@@ -120,12 +122,13 @@ async function main() {
   const webAppIconSvg = renderAppIconSvg({ uid: "webicon", fullBleed: false });
   await renderPng(webAppIconSvg, 512, path.join(ROOT, "packages/web/public/appicon.png"));
 
-  // 4. iOS Universal AppIcon (1024×1024 full-bleed opaque slate-glass so iOS superellipse mask has zero dark border artifacts)
+  // 4. iOS Universal AppIcon (1024×1024 full-bleed opaque 24-bit RGB without alpha channel for App Store ITMS-90717 compliance)
   const iosAppIconSvg = renderAppIconSvg({ uid: "iosicon", fullBleed: true });
   await renderPng(
     iosAppIconSvg,
     1024,
     path.join(ROOT, "packages/ios/PsyCards/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png"),
+    { flattenBg: "#0B0E14" },
   );
 
   // 5. Android Adaptive Icon Foreground (432×432, scaled to 0.64 inside 108dp viewport so 66dp circular mask frames it cleanly)

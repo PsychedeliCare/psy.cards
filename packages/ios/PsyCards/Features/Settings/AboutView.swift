@@ -2,6 +2,7 @@ import SwiftUI
 
 struct AboutView: View {
     @Environment(DataPackStore.self) private var store
+    @Environment(DataPackUpdater.self) private var updater
     @Environment(BodyProfileStore.self) private var profile
     @Environment(LocalInfoStore.self) private var localInfo
     @Environment(AppPreferencesStore.self) private var prefs
@@ -40,7 +41,33 @@ struct AboutView: View {
                         }
                     }
                 }
+
+                Button {
+                    prefs.replayTour()
+                } label: {
+                    HStack(spacing: 12) {
+                        Label {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(store.t("tour.replay"))
+                                    .foregroundStyle(PsyCardsColors.fg)
+                                Text(store.t("tour.replayHint"))
+                                    .font(.caption)
+                                    .foregroundStyle(PsyCardsColors.fgMute)
+                            }
+                        } icon: {
+                            Image(systemName: "sparkles.rectangle.stack.fill")
+                                .foregroundStyle(PsyCardsColors.dissociative)
+                        }
+                        Spacer()
+                        Image(systemName: "chevron.right")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(PsyCardsColors.fgMute)
+                    }
+                }
+                .accessibilityIdentifier("replay-guided-tour")
             }
+
+            dataPackSection
 
             countrySection
 
@@ -117,9 +144,163 @@ struct AboutView: View {
             PsyCardsBackground()
         }
         .navigationTitle(store.t("categoryNav.settings"))
+        .task {
+            await updater.refreshLocalMetadata()
+        }
         .onAppear(perform: syncWeightText)
         .onChange(of: profile.snapshot) { _, _ in
             if !weightFocused { syncWeightText() }
+        }
+    }
+
+    private var dataPackSection: some View {
+        Section {
+            HStack(alignment: .top, spacing: 12) {
+                Image(systemName: "checkmark.shield.fill")
+                    .font(.title3)
+                    .foregroundStyle(PsyCardsColors.psychedelic)
+                    .padding(.top, 2)
+                    .accessibilityHidden(true)
+
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(store.t("datapack.offlineReadyTitle"))
+                        .font(.subheadline.weight(.semibold))
+                    Text(
+                        store.t(
+                            "datapack.offlineReadyBody",
+                            [
+                                "substances": "\(store.browseSubstances.filter { prefs.showUnreviewed || !$0.isUnreviewed }.count)",
+                                "countries": "\(max(localInfo.countries.count, updater.activeManifest?.countryCount ?? 50))",
+                            ]
+                        )
+                    )
+                    .font(.footnote)
+                    .foregroundStyle(PsyCardsColors.fgMute)
+
+                    let dateText = updater.formattedActiveDate(locale: store.locale)
+                    Text(
+                        store.t(
+                            updater.isUsingDownloadedOverlay ? "datapack.sourceUpdated" : "datapack.sourceBundled",
+                            ["date": dateText]
+                        )
+                    )
+                    .font(.caption.weight(.medium))
+                    .foregroundStyle(updater.isUsingDownloadedOverlay ? PsyCardsColors.safe : PsyCardsColors.fgMute)
+                    .padding(.top, 2)
+                }
+            }
+            .padding(.vertical, 4)
+            .accessibilityElement(children: .combine)
+
+            Toggle(
+                isOn: Binding(
+                    get: { updater.autoCheckEnabled },
+                    set: { updater.autoCheckEnabled = $0 }
+                )
+            ) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(store.t("datapack.autoCheckTitle"))
+                    Text(store.t("datapack.autoCheckSubtitle"))
+                        .font(.caption)
+                        .foregroundStyle(PsyCardsColors.fgMute)
+                }
+            }
+
+            if let statusLine = updaterStatusMessage {
+                HStack(spacing: 8) {
+                    if updater.isBusy {
+                        ProgressView()
+                            .controlSize(.small)
+                    } else {
+                        Image(systemName: updaterStatusSymbol)
+                            .foregroundStyle(updaterStatusColor)
+                            .accessibilityHidden(true)
+                    }
+                    Text(statusLine)
+                        .font(.footnote)
+                        .foregroundStyle(updaterStatusColor)
+                }
+            }
+
+            if updater.hasPendingUpdate {
+                Button {
+                    Task {
+                        await updater.downloadAndInstallUpdate(locale: store.locale) {
+                            await store.reloadAll()
+                            await localInfo.reload()
+                        }
+                    }
+                } label: {
+                    Label(store.t("datapack.downloadNow"), systemImage: "icloud.and.arrow.down.fill")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(PsyCardsColors.safe)
+                }
+                .disabled(updater.isBusy)
+                .accessibilityIdentifier("datapack-download-now")
+            } else {
+                Button {
+                    Task {
+                        await updater.checkForUpdates(locale: store.locale)
+                    }
+                } label: {
+                    Label(store.t("datapack.checkNow"), systemImage: "arrow.triangle.2.circlepath")
+                }
+                .disabled(updater.isBusy)
+                .accessibilityIdentifier("datapack-check-updates")
+            }
+
+            if updater.isUsingDownloadedOverlay {
+                Button(role: .destructive) {
+                    Task {
+                        await updater.resetToBundled {
+                            await store.reloadAll()
+                            await localInfo.reload()
+                        }
+                    }
+                } label: {
+                    Text(store.t("datapack.resetBundled"))
+                }
+                .disabled(updater.isBusy)
+                .accessibilityIdentifier("datapack-reset-bundled")
+            }
+        } header: {
+            Text(store.t("datapack.sectionTitle"))
+        } footer: {
+            Text(store.t("datapack.privacyFooter"))
+        }
+    }
+
+    private var updaterStatusMessage: String? {
+        switch updater.status {
+        case .idle: nil
+        case .checking: store.t("datapack.checking")
+        case .downloading: store.t("datapack.downloading")
+        case .upToDate(let date): store.t("datapack.upToDate", ["date": date])
+        case .updateAvailable(let date): store.t("datapack.updateAvailable", ["date": date])
+        case .updated(let date): store.t("datapack.updatedSuccess", ["date": date])
+        case .offlineError: store.t("datapack.errorOffline")
+        case .verifyError: store.t("datapack.errorVerify")
+        case .resetDone: store.t("datapack.resetDone")
+        }
+    }
+
+    private var updaterStatusSymbol: String {
+        switch updater.status {
+        case .upToDate, .updated, .resetDone: "checkmark.circle.fill"
+        case .updateAvailable: "arrow.down.circle.fill"
+        case .offlineError: "wifi.slash"
+        case .verifyError: "exclamationmark.triangle.fill"
+        case .idle, .checking, .downloading: "info.circle.fill"
+        }
+    }
+
+    private var updaterStatusColor: Color {
+        switch updater.status {
+        case .upToDate, .updated, .resetDone: PsyCardsColors.psychedelic
+        case .updateAvailable: PsyCardsColors.safe
+        case .offlineError: PsyCardsColors.caution
+        case .verifyError: PsyCardsColors.emergency
+        case .idle, .checking, .downloading: PsyCardsColors.fgMute
         }
     }
 

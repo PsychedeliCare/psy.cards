@@ -87,6 +87,7 @@ fun PsyCardsApp(
     navigator: PsyNavigator,
     selectedKey: String?,
     onSelectedKey: (String) -> Unit,
+    onReloadDataPack: suspend () -> Unit = {},
 ) {
     val pack = LocalPack.current
     val prefs = LocalPrefs.current
@@ -185,6 +186,7 @@ fun PsyCardsApp(
                 SettingsScreen(
                     contentPadding = PaddingValues(top = safeTop, bottom = 24.dp),
                     onPickCountry = { navigator.push(CountryPickerRoute(allowNone = true)) },
+                    onReloadDataPack = onReloadDataPack,
                 )
                 StatusBarProtection()
             }

@@ -5,6 +5,7 @@ import kotlinx.serialization.builtins.MapSerializer
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.json.Json
+import java.io.File
 import java.text.Collator
 import java.text.Normalizer
 import java.text.NumberFormat
@@ -137,24 +138,70 @@ class DataPack(
 
         fun getCached(locale: String): DataPack? = cached?.takeIf { it.first == locale }?.second
 
-        fun load(assets: AssetManager, locale: String): DataPack {
+        fun invalidateCache() {
+            cached = null
+        }
+
+        fun load(assets: AssetManager, locale: String, overlayDir: File? = null): DataPack {
             val resolved = locale.takeIf { it in SupportedLocales } ?: "en"
             getCached(resolved)?.let { return it }
-            fun read(path: String) = assets.open(path).bufferedReader().use { it.readText() }
-            fun readOptional(path: String) = runCatching { read(path) }.getOrNull()
-            val pack = fromJson(
-                locale = resolved,
-                substances = read("datapack/$resolved/substances.json"),
-                combos = read("datapack/$resolved/combos.json"),
-                cards = read("datapack/$resolved/cards.json"),
-                meta = read("datapack/$resolved/meta.json"),
-                ui = read("datapack/$resolved/ui.json"),
-                effects = readOptional("datapack/$resolved/effects.json"),
-                illustrations = readOptional("datapack/effect-illustrations.json"),
-                timezoneCoords = readOptional("datapack/timezone-coords.json"),
-            )
+            fun readBundled(logicalPath: String) =
+                assets.open("datapack/$logicalPath").bufferedReader().use { it.readText() }
+            fun read(logicalPath: String): String {
+                if (overlayDir != null) {
+                    val candidate = File(overlayDir, logicalPath)
+                    if (candidate.isFile) {
+                        runCatching { candidate.readText(Charsets.UTF_8) }.getOrNull()?.let { return it }
+                    }
+                }
+                return readBundled(logicalPath)
+            }
+            fun readOptional(logicalPath: String) = runCatching { read(logicalPath) }.getOrNull()
+
+            val pack = runCatching {
+                fromJson(
+                    locale = resolved,
+                    substances = read("$resolved/substances.json"),
+                    combos = read("$resolved/combos.json"),
+                    cards = read("$resolved/cards.json"),
+                    meta = read("$resolved/meta.json"),
+                    ui = read("$resolved/ui.json"),
+                    effects = readOptional("$resolved/effects.json"),
+                    illustrations = readOptional("effect-illustrations.json"),
+                    timezoneCoords = readOptional("timezone-coords.json"),
+                )
+            }.getOrElse {
+                // Unbreakable offline guarantee: if an overlay file fails to decode, fall back to bundled APK assets.
+                fromJson(
+                    locale = resolved,
+                    substances = readBundled("$resolved/substances.json"),
+                    combos = readBundled("$resolved/combos.json"),
+                    cards = readBundled("$resolved/cards.json"),
+                    meta = readBundled("$resolved/meta.json"),
+                    ui = readBundled("$resolved/ui.json"),
+                    effects = runCatching { readBundled("$resolved/effects.json") }.getOrNull(),
+                    illustrations = runCatching { readBundled("effect-illustrations.json") }.getOrNull(),
+                    timezoneCoords = runCatching { readBundled("timezone-coords.json") }.getOrNull(),
+                )
+            }
             cached = resolved to pack
             return pack
+        }
+
+        internal fun validateDirectory(directory: File, locale: String): DataPack {
+            fun readStrict(logicalPath: String) = File(directory, logicalPath).readText(Charsets.UTF_8)
+            fun readOpt(logicalPath: String) = File(directory, logicalPath).takeIf { it.isFile }?.readText(Charsets.UTF_8)
+            return fromJson(
+                locale = locale,
+                substances = readStrict("$locale/substances.json"),
+                combos = readStrict("$locale/combos.json"),
+                cards = readStrict("$locale/cards.json"),
+                meta = readStrict("$locale/meta.json"),
+                ui = readStrict("$locale/ui.json"),
+                effects = readOpt("$locale/effects.json"),
+                illustrations = readOpt("effect-illustrations.json"),
+                timezoneCoords = readOpt("timezone-coords.json"),
+            )
         }
 
         fun fromJson(

@@ -175,6 +175,10 @@ final class LocalInfoStore {
 
     func loadIfNeeded() async {
         guard !isLoaded else { return }
+        await reload()
+    }
+
+    func reload() async {
         let decoded = await Task.detached(priority: .userInitiated) {
             (try? Self.decodeFromBundle())?.countries ?? [:]
         }.value
@@ -281,6 +285,14 @@ final class LocalInfoStore {
     }
 
     private nonisolated static func decodeFromBundle() throws -> LocalInfoPack {
+        if let overlay = DataPackUpdater.activeOverlayDirectory() {
+            let overlayFile = overlay.appendingPathComponent("local.json")
+            if FileManager.default.fileExists(atPath: overlayFile.path),
+               let data = try? Data(contentsOf: overlayFile),
+               let decoded = try? JSONDecoder().decode(LocalInfoPack.self, from: data) {
+                return decoded
+            }
+        }
         let candidates = [
             Bundle.main.bundleURL.appendingPathComponent("DataPack/local.json"),
             Bundle.main.url(forResource: "local", withExtension: "json", subdirectory: "DataPack"),

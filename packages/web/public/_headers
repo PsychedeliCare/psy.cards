@@ -8,6 +8,14 @@
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
+# Native iOS & Android OTA DataPack manifest (revalidated) and content-hashed files (immutable).
+/datapack/manifest.json
+  ! Cache-Control
+  Cache-Control: public, max-age=300, must-revalidate
+/datapack/files/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
 # How clients find out about a new version: never from a cache.
 /sw.js
   ! Cache-Control

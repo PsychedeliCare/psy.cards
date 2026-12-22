@@ -316,6 +316,12 @@ const checks = [
 	{ url: "https://psy.cards/preview/instagram/media/chemsex/de/01.mp4?v=1", headers: { range: "bytes=2-5" }, status: 206, bodyIncludes: ["2345"] },
 	{ url: "https://psy.cards/preview/instagram/media/chemsex/de/02.mp4", status: 404 },
 	{ url: "https://psy.cards/preview/instagram/media/chemsex/de/post.json", status: 404 },
+	// Native OTA DataPack endpoints, Privacy Policy, and internal Store Publication Studio.
+	{ url: "https://psy.cards/datapack/manifest.json", status: 200, assetPath: "/datapack/manifest.json" },
+	{ url: "https://psy.cards/datapack/files/local.abc12345.json", status: 200, assetPath: "/datapack/files/local.abc12345.json" },
+	{ url: "https://psy.cards/datapack/files/gone.abc12345.json", status: 404, cacheControl: "no-store" },
+	{ url: "https://psy.cards/privacy/", status: 200, assetPath: "/privacy/" },
+	{ url: "https://psy.cards/admin/publish/", status: 200, assetPath: "/admin/publish/" },
 ];
 
 const bucket = new Map([

@@ -17,16 +17,25 @@ extension ReviewBearing {
     }
 }
 
+struct DataPackFileEntry: Codable, Hashable, Sendable {
+    var sha256: String
+    var size: Int
+    var url: String
+}
+
 struct DataPackManifest: Codable, Sendable {
     var version: Int
+    var contentHash: String?
     var generatedAt: String
     var locales: [String]
     var substanceCount: Int
     var coreSubstanceCount: Int?
     var extensionSubstanceCount: Int?
+    var countryCount: Int?
     var effectCount: Int?
     var illustrationCount: Int?
     var timezoneCount: Int?
+    var files: [String: DataPackFileEntry]?
 }
 
 struct SubstancesPack: Codable, Sendable {

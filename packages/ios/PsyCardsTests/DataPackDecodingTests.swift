@@ -153,6 +153,23 @@ struct DataPackDecodingTests {
         #expect(pack.effectCategoryOrder?.count == 8)
     }
 
+    @Test func manifestContainsSha256ChecksumsMatchingBundledFiles() throws {
+        let manifest = try decodeRoot(DataPackManifest.self, "manifest")
+        #expect(manifest.version == DataPackUpdater.supportedSchemaVersion)
+        #expect(manifest.contentHash?.count == 64)
+        #expect(manifest.countryCount == 50)
+        let files = try #require(manifest.files)
+        #expect(files.count == 27)
+
+        for (logicalPath, meta) in files {
+            let clean = logicalPath.replacingOccurrences(of: ".json", with: "")
+            let fileURL = try #require(fixtureURL(clean), "Missing bundled file \(logicalPath)")
+            let raw = try Data(contentsOf: fileURL)
+            #expect(DataPackUpdater.sha256Hex(of: raw) == meta.sha256)
+            #expect(raw.count == meta.size)
+        }
+    }
+
     private func decodePack<T: Decodable>(_ type: T.Type, _ name: String, locale: String = "en") throws -> T {
         let url = try #require(fixtureURL("\(locale)/\(name)"))
         return try JSONDecoder().decode(T.self, from: Data(contentsOf: url))
@@ -421,6 +438,24 @@ struct LocalInfoAndPreferencesTests {
         defaults.removePersistentDomain(forName: name)
         let prefs = AppPreferencesStore(defaults: defaults)
         #expect(prefs.browseMode == .categories)
+    }
+
+    @Test func guidedTourCompletionAndReplayPersistCleanly() {
+        let name = "psy.cards.prefs.tour.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: name)!
+        defaults.removePersistentDomain(forName: name)
+        defaults.set(true, forKey: "psy.cards:showTour")
+
+        let prefs = AppPreferencesStore(defaults: defaults)
+        #expect(prefs.hasCompletedTour == false)
+        #expect(prefs.isShowingTour == true)
+
+        prefs.completeTour()
+        #expect(prefs.hasCompletedTour == true)
+        #expect(prefs.isShowingTour == false)
+
+        prefs.replayTour()
+        #expect(prefs.isShowingTour == true)
     }
 
     @Test func localPackIncludesMarketAdvocacyKnowdrugsAndPoisonNotes() throws {

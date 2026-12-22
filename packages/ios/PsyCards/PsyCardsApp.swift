@@ -3,6 +3,7 @@ import SwiftUI
 @main
 struct PsyCardsApp: App {
     @State private var store = DataPackStore()
+    @State private var updater = DataPackUpdater()
     @State private var bodyProfile = BodyProfileStore()
     @State private var localInfo = LocalInfoStore()
     @State private var preferences = AppPreferencesStore()
@@ -11,6 +12,7 @@ struct PsyCardsApp: App {
         WindowGroup {
             AppShell()
                 .environment(store)
+                .environment(updater)
                 .environment(bodyProfile)
                 .environment(localInfo)
                 .environment(preferences)
@@ -20,6 +22,7 @@ struct PsyCardsApp: App {
                     async let packLoad: Void = store.loadInitial()
                     async let localLoad: Void = localInfo.loadIfNeeded()
                     _ = await (packLoad, localLoad)
+                    await updater.maybeAutoCheckOnLaunch(locale: store.locale)
                 }
         }
     }

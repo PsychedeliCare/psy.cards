@@ -8,6 +8,8 @@ import cards.psy.app.data.CardSide
 import cards.psy.app.data.ComboGrouping
 import cards.psy.app.data.CountryInfo
 import cards.psy.app.data.DataPack
+import cards.psy.app.data.DataPackManifest
+import cards.psy.app.data.DataPackUpdater
 import cards.psy.app.data.LegalStatus
 import cards.psy.app.data.LocalInfoStore
 import cards.psy.app.data.Organisation
@@ -26,6 +28,7 @@ import cards.psy.app.ui.list.sortCategoryStack
 import cards.psy.app.ui.wheel.buildDial
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -253,6 +256,39 @@ class DataPackTest {
             assertTrue(locale, !kambo.content.breakdown.isNullOrEmpty())
             assertTrue(locale, kambo.content.contraindications?.avoid?.isNotEmpty() == true)
         }
+    }
+
+    @Test fun otaManifestChecksumsAndTourStringsResolveAcrossAllLocales() {
+        val manifestFile = File("src/main/assets/datapack/manifest.json")
+        val manifest = DataPackUpdater.readManifestFile(manifestFile)!!
+        assertEquals(DataPackUpdater.SUPPORTED_SCHEMA_VERSION, manifest.version)
+        assertEquals(64, manifest.contentHash?.length)
+        assertEquals(27, manifest.files.size)
+
+        manifest.files.forEach { (logicalPath, meta) ->
+            val bytes = File("src/main/assets/datapack/$logicalPath").readBytes()
+            assertEquals(logicalPath, meta.sha256, DataPackUpdater.sha256Hex(bytes))
+            assertEquals(logicalPath, meta.size, bytes.size)
+        }
+
+        val older = DataPackManifest(contentHash = "aaa", generatedAt = "2026-12-01T00:00:00Z")
+        val newer = DataPackManifest(contentHash = "bbb", generatedAt = "2026-12-22T00:00:00Z")
+        assertTrue(DataPackUpdater.isNewer(newer, older.contentHash, older.generatedAt))
+        assertFalse(DataPackUpdater.isNewer(newer, newer.contentHash, newer.generatedAt))
+
+        SupportedLocales.forEach { locale ->
+            val pack = loadTestPack(locale)
+            assertNotEquals("tour.step1Title", pack.t("tour.step1Title"))
+            assertNotEquals("datapack.offlineReadyTitle", pack.t("datapack.offlineReadyTitle"))
+        }
+
+        val prefs = PreferencesStore(null)
+        assertFalse(prefs.hasCompletedTour)
+        prefs.replayTour()
+        assertTrue(prefs.isShowingTour)
+        prefs.completeTour()
+        assertTrue(prefs.hasCompletedTour)
+        assertFalse(prefs.isShowingTour)
     }
 }
 

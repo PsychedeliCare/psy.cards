@@ -39,7 +39,7 @@ struct SubjectiveExperienceView: View {
                     EffectIllustrationView(
                         primitives: primitives,
                         accent: accent,
-                        illustrationKey: effect.illustrationKey ?? effect.id,
+                        illustrationKey: effect.illustrationKey.isEmpty ? effect.id : effect.illustrationKey,
                         viewBoxWidth: viewBoxW,
                         viewBoxHeight: viewBoxH
                     )

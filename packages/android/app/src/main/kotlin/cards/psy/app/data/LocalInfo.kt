@@ -12,6 +12,7 @@ import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
 import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 import kotlinx.serialization.json.Json
+import java.io.File
 import java.text.Collator
 import java.util.Locale
 
@@ -228,9 +229,19 @@ class LocalInfoStore(
 
         fun decode(raw: String): LocalInfoPack = json.decodeFromString(raw)
 
-        fun load(assets: AssetManager): Map<String, CountryInfo> =
-            runCatching { decode(assets.open("datapack/local.json").bufferedReader().use { it.readText() }).countries }
+        fun load(assets: AssetManager, overlayDir: File? = null): Map<String, CountryInfo> {
+            if (overlayDir != null) {
+                val overlayFile = File(overlayDir, "local.json")
+                if (overlayFile.isFile) {
+                    runCatching { decode(overlayFile.readText(Charsets.UTF_8)).countries }
+                        .getOrNull()
+                        ?.takeIf { it.isNotEmpty() }
+                        ?.let { return it }
+                }
+            }
+            return runCatching { decode(assets.open("datapack/local.json").bufferedReader().use { it.readText() }).countries }
                 .getOrDefault(emptyMap())
+        }
 
         /** Regional indicator symbols: "CH" → 🇨🇭. */
         fun flag(code: String) = code.uppercase(Locale.ROOT).map { String(Character.toChars(0x1F1E6 + (it - 'A'))) }.joinToString("")

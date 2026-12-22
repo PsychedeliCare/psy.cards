@@ -35,6 +35,22 @@ class PreferencesStore(private val prefs: SharedPreferences?) {
     var hiddenComboGroups by mutableStateOf(loadHiddenGroups())
         private set
 
+    private var _hasCompletedTour by mutableStateOf(prefs?.getBoolean(KEY_COMPLETED_TOUR, false) ?: false)
+    val hasCompletedTour: Boolean get() = _hasCompletedTour
+
+    var isShowingTour by mutableStateOf(prefs != null && !_hasCompletedTour)
+        private set
+
+    fun completeTour() {
+        _hasCompletedTour = true
+        isShowingTour = false
+        prefs?.edit { putBoolean(KEY_COMPLETED_TOUR, true) }
+    }
+
+    fun replayTour() {
+        isShowingTour = true
+    }
+
     fun setShowUnreviewed(show: Boolean) {
         _showUnreviewed = show
         prefs?.edit { putBoolean(KEY_SHOW_UNREVIEWED, show) }
@@ -182,6 +198,7 @@ class PreferencesStore(private val prefs: SharedPreferences?) {
         private const val KEY_COMBO_SUBSTANCES = "psy-combo-substances"
         private const val KEY_SHOW_MEDICATION = "psy-combo-medication"
         private const val KEY_HIDDEN_GROUPS = "psy-combo-hidden-groups"
+        private const val KEY_COMPLETED_TOUR = "psy-has-completed-tour"
         private val json = Json { ignoreUnknownKeys = true }
     }
 }

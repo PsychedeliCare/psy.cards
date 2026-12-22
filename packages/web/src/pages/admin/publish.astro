@@ -1,0 +1,2097 @@
+---
+/**
+ * Internal Store Publication & Compliance Studio (`/admin/publish`):
+ *   1. Readiness & Technical Audit (iOS project.yml/PrivacyInfo/FeatureFlags, Android SDK 36/Permissions, Offline + SHA-256 OTA DataPack)
+ *   2. Multilingual Store Listing Copy (EN, FR, DE, IT × Apple App Store Connect & Google Play Console with live character limits & 1-click copy)
+ *   3. Product Images, Typography & Store Screenshot Studio (Satoshi Variable 900 + Liquid Glass Ψ lotus + real captured UI frames + live high-DPI PNG exporter for 1024×500, 1320×2868, 2064×2752, 1080×1920, 1600×2560, 1024×1024, 512×512)
+ *   4. Compliance Toolkit (Apple Review Notes, Privacy & iOS 26 Accessibility Nutrition Labels, Google Play Data Safety CSV + Health Declaration, Age Rating Matrix, Fastlane JSON bundle export)
+ *
+ * Static prerendered, English internal UI, not indexed, excluded from visitor PWA offline cache.
+ */
+import Layout from "../../components/Layout.astro";
+import Footer from "../../components/Footer.astro";
+import {
+  buildStorePublicationSnapshot,
+  type StoreLocale,
+} from "../../data/store-publication";
+
+export const prerender = true;
+
+const snap = buildStorePublicationSnapshot();
+const locales: StoreLocale[] = ["en", "fr", "de", "it"];
+const localeLabels: Record<StoreLocale, string> = {
+  en: "English (en-US)",
+  fr: "Français (fr-FR)",
+  de: "Deutsch (de-DE)",
+  it: "Italiano (it-IT)",
+};
+
+const passCount = snap.gates.filter((g) => g.status === "pass").length;
+const formatMB = (bytes: number) => `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+
+const combinedGoogleReleaseNotes = locales
+  .map((loc) => {
+    const entry = snap.googleListings[loc];
+    return `<${entry.storeLocale}>\n${entry.releaseNotes}\n</${entry.storeLocale}>`;
+  })
+  .join("\n\n");
+
+const studioClientPayload = JSON.stringify({
+  ios: snap.ios,
+  android: snap.android,
+  datapack: snap.datapack,
+  appleListings: snap.appleListings,
+  googleListings: snap.googleListings,
+  slides: snap.slides,
+  featureGraphic: snap.featureGraphic,
+  brandMarkSvg: snap.brandMarkSvg,
+  iosIconSvg: snap.iosIconSvg,
+  playIconSvg: snap.playIconSvg,
+  googlePlayDataSafetyCsv: snap.googlePlayDataSafetyCsv,
+  appleReviewNotes: snap.appleReviewNotes,
+  preRendered: snap.preRenderedStoreAssets,
+}).replaceAll("<", "\\u003c");
+---
+
+<Layout
+  locale="en"
+  title="Store Publication Studio — psy.cards"
+  description="Internal Apple App Store Connect and Google Play Console copy, product graphics, screenshots, and compliance toolkit."
+  showLanguageSwitcher={false}
+  noindex
+>
+  <main class="pub">
+    <header class="hero">
+      <div class="hero__top">
+        <p class="eyebrow">Internal · App Store &amp; Google Play Launchpad</p>
+        <nav class="quick-links" aria-label="Internal tools">
+          <a href="/admin">← Dataset Admin</a>
+          <a href="/datapack/manifest.json" target="_blank">OTA Manifest</a>
+          <a href="/privacy" target="_blank">Privacy &amp; Support</a>
+          <a href="/sources" target="_blank">Sources</a>
+        </nav>
+      </div>
+
+      <div class="hero__brand-row">
+        <div class="hero__mark" set:html={snap.brandMarkSvg} />
+        <div>
+          <h1>Store Publication &amp; Compliance Studio</h1>
+          <p class="lede">
+            Multilingual store listings, Satoshi Variable product imagery &amp; framed screenshots,
+            App Review &amp; Google Play Health declarations, and SHA-256 offline/OTA DataPack verification.
+          </p>
+        </div>
+      </div>
+
+      <ul class="kpi-strip" aria-label="Release readiness">
+        <li class:list={["kpi", passCount === snap.gates.length ? "is-ok" : "is-warn"]}>
+          <span class="kpi__label">Readiness gates</span>
+          <strong class="kpi__value">{passCount}/{snap.gates.length}</strong>
+          <span class="kpi__sub">automated checks passing</span>
+        </li>
+        <li class="kpi">
+          <span class="kpi__label">iOS App Store</span>
+          <strong class="kpi__value">v{snap.ios.marketingVersion} ({snap.ios.buildNumber})</strong>
+          <span class="kpi__sub"><code>{snap.ios.bundleId}</code> · {snap.datapack.coreSubstances} core cards</span>
+        </li>
+        <li class="kpi">
+          <span class="kpi__label">Google Play</span>
+          <strong class="kpi__value">v{snap.android.versionName} ({snap.android.versionCode})</strong>
+          <span class="kpi__sub"><code>{snap.android.applicationId}</code> · API {snap.android.targetSdk}</span>
+        </li>
+        <li class="kpi is-ok">
+          <span class="kpi__label">Offline + OTA Pack</span>
+          <strong class="kpi__value">v{snap.datapack.version} · {snap.datapack.fileCount} files</strong>
+          <span class="kpi__sub">{formatMB(snap.datapack.totalBytes)} · SHA-256 <code>{snap.datapack.contentHash.slice(0, 8)}</code></span>
+        </li>
+        <li class="kpi">
+          <span class="kpi__label">Store Locales</span>
+          <strong class="kpi__value">EN · FR · DE · IT</strong>
+          <span class="kpi__sub">{snap.datapack.countries} country emergency guides</span>
+        </li>
+      </ul>
+
+      <div class="toolbar-main">
+        <div class="tabs" role="tablist" aria-label="Publication Studio tabs" data-pub-tabs>
+          <button type="button" role="tab" aria-selected="true" data-tab="copy">
+            1. Store Texts &amp; ASO
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-tab="visuals">
+            2. Product Images &amp; Screenshots
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-tab="compliance">
+            3. Compliance &amp; Review Toolkit
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-tab="readiness">
+            4. Offline, OTA &amp; Binary Audit
+          </button>
+        </div>
+
+        <div class="export-actions">
+          <button type="button" class="btn btn--ghost" id="btn-download-datasafety">
+            Download Play Data Safety CSV
+          </button>
+          <button type="button" class="btn btn--primary" id="btn-download-bundle">
+            Export Full Metadata JSON
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===================== TAB 1: STORE TEXTS & ASO ===================== -->
+    <section class="panel" data-panel="copy">
+      <div class="controls-bar">
+        <div class="seg-group" role="group" aria-label="Select store platform">
+          <button type="button" class="seg is-active" data-copy-store="apple">
+            Apple App Store Connect <span class="seg-sub">(AppStore safe profile)</span>
+          </button>
+          <button type="button" class="seg" data-copy-store="google">
+            Google Play Console <span class="seg-sub">(Full Release profile)</span>
+          </button>
+        </div>
+
+        <div class="seg-group" role="group" aria-label="Select store language">
+          {locales.map((loc, idx) => (
+            <button
+              type="button"
+              class:list={["seg", { "is-active": idx === 0 }]}
+              data-copy-locale={loc}
+            >
+              {loc.toUpperCase()}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- APPLE LISTINGS -->
+      {locales.map((loc, idx) => {
+        const item = snap.appleListings[loc];
+        return (
+          <div
+            class="copy-deck"
+            data-deck-store="apple"
+            data-deck-locale={loc}
+            hidden={idx !== 0}
+          >
+            <div class="notice notice--info">
+              <strong>Guideline 2.3.1 Binary-to-Metadata Parity ({localeLabels[loc]}):</strong>
+              This Apple listing is automatically calibrated to the <code>AppStore</code> build configuration
+              (quoting <strong>{snap.datapack.coreSubstances} peer-reviewed substances</strong> &amp; <strong>{snap.datapack.corePairs}+ pairs</strong>,
+              omitting disabled <code>personalDose</code> and <code>streetPrices</code> modules so reviewers never encounter missing advertised features).
+            </div>
+
+            <div class="field-grid field-grid--2">
+              <div class="copy-field">
+                <div class="copy-field__head">
+                  <label>App Name</label>
+                  <div class="copy-field__meta">
+                    <span class="char-pill" data-limit="30">{item.name.length}/30</span>
+                    <button type="button" class="btn-copy" data-copy-target={`apple-name-${loc}`}>Copy</button>
+                  </div>
+                </div>
+                <input id={`apple-name-${loc}`} type="text" value={item.name} data-live-count="30" />
+              </div>
+
+              <div class="copy-field">
+                <div class="copy-field__head">
+                  <label>Subtitle</label>
+                  <div class="copy-field__meta">
+                    <span class="char-pill" data-limit="30">{item.subtitle.length}/30</span>
+                    <button type="button" class="btn-copy" data-copy-target={`apple-sub-${loc}`}>Copy</button>
+                  </div>
+                </div>
+                <input id={`apple-sub-${loc}`} type="text" value={item.subtitle} data-live-count="30" />
+              </div>
+            </div>
+
+            <div class="field-grid field-grid--2">
+              <div class="copy-field">
+                <div class="copy-field__head">
+                  <label>Promotional Text <span class="muted">(editable anytime without review)</span></label>
+                  <div class="copy-field__meta">
+                    <span class="char-pill" data-limit="170">{item.promotionalText.length}/170</span>
+                    <button type="button" class="btn-copy" data-copy-target={`apple-promo-${loc}`}>Copy</button>
+                  </div>
+                </div>
+                <textarea id={`apple-promo-${loc}`} rows="3" data-live-count="170">{item.promotionalText}</textarea>
+              </div>
+
+              <div class="copy-field">
+                <div class="copy-field__head">
+                  <label>Keywords <span class="muted">(comma-separated, no spaces, no title duplicates)</span></label>
+                  <div class="copy-field__meta">
+                    <span class="char-pill" data-limit="100">{item.keywords.length}/100</span>
+                    <button type="button" class="btn-copy" data-copy-target={`apple-kw-${loc}`}>Copy</button>
+                  </div>
+                </div>
+                <textarea id={`apple-kw-${loc}`} rows="3" data-live-count="100">{item.keywords}</textarea>
+              </div>
+            </div>
+
+            <div class="copy-field">
+              <div class="copy-field__head">
+                <label>App Store Description</label>
+                <div class="copy-field__meta">
+                  <span class="char-pill" data-limit="4000">{item.description.length}/4000</span>
+                  <button type="button" class="btn-copy" data-copy-target={`apple-desc-${loc}`}>Copy</button>
+                </div>
+              </div>
+              <textarea id={`apple-desc-${loc}`} rows="16" data-live-count="4000">{item.description}</textarea>
+            </div>
+
+            <div class="field-grid field-grid--2">
+              <div class="copy-field">
+                <div class="copy-field__head">
+                  <label>What's New in This Version (v{snap.ios.marketingVersion})</label>
+                  <div class="copy-field__meta">
+                    <span class="char-pill" data-limit="4000">{item.whatsNew.length}/4000</span>
+                    <button type="button" class="btn-copy" data-copy-target={`apple-new-${loc}`}>Copy</button>
+                  </div>
+                </div>
+                <textarea id={`apple-new-${loc}`} rows="6" data-live-count="4000">{item.whatsNew}</textarea>
+              </div>
+
+              <div class="card kv-card">
+                <h3>App Store Connect URLs &amp; Categories</h3>
+                <dl class="kv">
+                  <div><dt>Primary Category</dt><dd><strong>{snap.ios.primaryCategory}</strong> (recommended over Medical to avoid clinical-device classification)</dd></div>
+                  <div><dt>Secondary Category</dt><dd><strong>{snap.ios.secondaryCategory}</strong></dd></div>
+                  <div><dt>Privacy Policy URL</dt><dd><code>{snap.ios.privacyPolicyUrl}</code></dd></div>
+                  <div><dt>Support URL</dt><dd><code>{snap.ios.supportUrl}</code></dd></div>
+                  <div><dt>Marketing URL</dt><dd><code>{snap.ios.marketingUrl}</code></dd></div>
+                  <div><dt>Copyright</dt><dd>{snap.ios.copyright}</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        );
+      })}
+
+      <!-- GOOGLE PLAY LISTINGS -->
+      {locales.map((loc) => {
+        const item = snap.googleListings[loc];
+        return (
+          <div
+            class="copy-deck"
+            data-deck-store="google"
+            data-deck-locale={loc}
+            hidden
+          >
+            <div class="notice notice--ok">
+              <strong>Google Play Public-Health Harm-Reduction Framing ({localeLabels[loc]}):</strong>
+              Structured for Google Play's Controlled Substances &amp; Health Content policies — clear non-medical/non-commercial
+              disclaimers, zero keyword stuffing, and accurate coverage of all <strong>{snap.datapack.allSubstances} cards</strong> &amp; <strong>{snap.datapack.allPairs}+ interactions</strong>.
+            </div>
+
+            <div class="field-grid field-grid--2">
+              <div class="copy-field">
+                <div class="copy-field__head">
+                  <label>App Name / Title</label>
+                  <div class="copy-field__meta">
+                    <span class="char-pill" data-limit="30">{item.title.length}/30</span>
+                    <button type="button" class="btn-copy" data-copy-target={`google-title-${loc}`}>Copy</button>
+                  </div>
+                </div>
+                <input id={`google-title-${loc}`} type="text" value={item.title} data-live-count="30" />
+              </div>
+
+              <div class="copy-field">
+                <div class="copy-field__head">
+                  <label>Short Description</label>
+                  <div class="copy-field__meta">
+                    <span class="char-pill" data-limit="80">{item.shortDescription.length}/80</span>
+                    <button type="button" class="btn-copy" data-copy-target={`google-short-${loc}`}>Copy</button>
+                  </div>
+                </div>
+                <input id={`google-short-${loc}`} type="text" value={item.shortDescription} data-live-count="80" />
+              </div>
+            </div>
+
+            <div class="copy-field">
+              <div class="copy-field__head">
+                <label>Full Description</label>
+                <div class="copy-field__meta">
+                  <span class="char-pill" data-limit="4000">{item.fullDescription.length}/4000</span>
+                  <button type="button" class="btn-copy" data-copy-target={`google-desc-${loc}`}>Copy</button>
+                </div>
+              </div>
+              <textarea id={`google-desc-${loc}`} rows="16" data-live-count="4000">{item.fullDescription}</textarea>
+            </div>
+
+            <div class="field-grid field-grid--2">
+              <div class="copy-field">
+                <div class="copy-field__head">
+                  <label>Release Notes ({item.storeLocale} · max 500 chars)</label>
+                  <div class="copy-field__meta">
+                    <span class="char-pill" data-limit="500">{item.releaseNotes.length}/500</span>
+                    <button type="button" class="btn-copy" data-copy-target={`google-rel-${loc}`}>Copy</button>
+                  </div>
+                </div>
+                <textarea id={`google-rel-${loc}`} rows="6" data-live-count="500">{item.releaseNotes}</textarea>
+              </div>
+
+              <div class="copy-field">
+                <div class="copy-field__head">
+                  <label>Multi-Locale Play Console Release Block (all 4 languages)</label>
+                  <div class="copy-field__meta">
+                    <button type="button" class="btn-copy" data-copy-target={`google-rel-all-${loc}`}>Copy XML Block</button>
+                  </div>
+                </div>
+                <textarea id={`google-rel-all-${loc}`} rows="6" readonly>{combinedGoogleReleaseNotes}</textarea>
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </section>
+
+    <!-- ============ TAB 2: PRODUCT IMAGES, TYPOGRAPHY & SCREENSHOTS ============ -->
+    <section class="panel" data-panel="visuals" hidden>
+      <div class="controls-bar">
+        <div class="seg-group" role="group" aria-label="Select visual asset family">
+          <button type="button" class="seg is-active" data-vis-target="iphone-69">
+            iPhone 6.9" <span class="seg-sub">1320×2868</span>
+          </button>
+          <button type="button" class="seg" data-vis-target="ipad-13">
+            iPad 13" <span class="seg-sub">2064×2752</span>
+          </button>
+          <button type="button" class="seg" data-vis-target="android-phone">
+            Play Phone <span class="seg-sub">1080×1920</span>
+          </button>
+          <button type="button" class="seg" data-vis-target="android-tablet">
+            Play 10" Tablet <span class="seg-sub">1600×2560</span>
+          </button>
+          <button type="button" class="seg" data-vis-target="feature-graphic">
+            Feature Graphic &amp; Icons <span class="seg-sub">1024×500 · 1024² · 512²</span>
+          </button>
+        </div>
+
+        <div class="seg-group" role="group" aria-label="Select visual language">
+          {locales.map((loc, idx) => (
+            <button
+              type="button"
+              class:list={["seg", { "is-active": idx === 0 }]}
+              data-vis-locale={loc}
+            >
+              {loc.toUpperCase()}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="studio-banner">
+        <div>
+          <strong>App Visual Language &amp; Satoshi Variable Typography Compositor</strong>
+          <p class="muted">
+            Every slide uses Satoshi Black (900) tight optical headlines, OKLCH category auroras,
+            the Liquid Glass Ψ lotus mark, and real high-DPI app captures (App Store builds automatically
+            use compliance-stripped card captures). Edit any headline below and export crisp, exact-pixel PNGs!
+          </p>
+        </div>
+        <div class="studio-banner__actions">
+          <button type="button" class="btn btn--primary" id="btn-export-all-slides">
+            Download Current Set as PNGs
+          </button>
+        </div>
+      </div>
+
+      <!-- 6-SLIDE SCREENSHOT DECK -->
+      <div id="screenshot-studio-grid" class="shot-grid">
+        {snap.slides.map((slide) => (
+          <article class="shot-card" data-slide-id={slide.id}>
+            <div class="shot-card__canvas-wrap">
+              <canvas
+                class="shot-canvas"
+                data-slide-canvas={slide.id}
+                width="660"
+                height="1434"
+              ></canvas>
+            </div>
+            <div class="shot-card__controls">
+              <div class="shot-card__top">
+                <span class="pill pill--muted">Slide 0{slide.index}</span>
+                <span class="shot-dim-label" data-dim-label>1320 × 2868 px</span>
+                <button
+                  type="button"
+                  class="btn-copy"
+                  data-export-slide={slide.id}
+                >
+                  Download PNG
+                </button>
+              </div>
+              <input
+                type="text"
+                class="shot-input shot-input--eyebrow"
+                data-slide-eyebrow={slide.id}
+                value={slide.eyebrow.en}
+                aria-label={`Slide ${slide.index} eyebrow`}
+              />
+              <input
+                type="text"
+                class="shot-input shot-input--headline"
+                data-slide-headline={slide.id}
+                value={slide.headline.en}
+                aria-label={`Slide ${slide.index} headline`}
+              />
+              <textarea
+                rows="2"
+                class="shot-input shot-input--caption"
+                data-slide-caption={slide.id}
+                aria-label={`Slide ${slide.index} caption`}
+              >{slide.caption.en}</textarea>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <!-- FEATURE GRAPHIC & STORE ICONS -->
+      <div id="feature-graphic-studio" class="promo-studio" hidden>
+        <div class="card promo-card">
+          <div class="promo-card__head">
+            <div>
+              <p class="card__eyebrow">Google Play Store Mandatory Header</p>
+              <h3>Feature Graphic — 1024 × 500 px</h3>
+            </div>
+            <button type="button" class="btn btn--primary" id="btn-export-feature-graphic">
+              Download 1024×500 PNG
+            </button>
+          </div>
+          <div class="feature-canvas-wrap">
+            <canvas id="canvas-feature-graphic" width="1024" height="500"></canvas>
+          </div>
+          <div class="field-grid field-grid--3">
+            <div class="copy-field">
+              <label>Eyebrow</label>
+              <input type="text" id="fg-eyebrow" value={snap.featureGraphic.eyebrow.en} />
+            </div>
+            <div class="copy-field">
+              <label>Display Headline (Satoshi Black)</label>
+              <input type="text" id="fg-headline" value={snap.featureGraphic.headline.en} />
+            </div>
+            <div class="copy-field">
+              <label>Subline</label>
+              <input type="text" id="fg-subline" value={snap.featureGraphic.subline.en} />
+            </div>
+          </div>
+        </div>
+
+        <div class="card promo-card">
+          <div class="promo-card__head">
+            <div>
+              <p class="card__eyebrow">16:9 Editorial Promo / App Preview Poster</p>
+              <h3>Hero Showcase Banner — 1920 × 1080 px</h3>
+            </div>
+            <button type="button" class="btn btn--ghost" id="btn-export-hero-banner">
+              Download 1920×1080 PNG
+            </button>
+          </div>
+          <div class="hero-canvas-wrap">
+            <canvas id="canvas-hero-banner" width="1920" height="1080"></canvas>
+          </div>
+        </div>
+
+        <div class="field-grid field-grid--2">
+          <div class="card icon-card">
+            <div class="icon-preview icon-preview--ios" set:html={snap.iosIconSvg} />
+            <div class="icon-card__body">
+              <p class="card__eyebrow">Apple App Store Connect</p>
+              <h3>1024 × 1024 Opaque RGB Icon</h3>
+              <p class="muted">
+                Full-bleed 24-bit opaque slate-glass canvas with zero alpha transparency,
+                preventing iOS superellipse dark-border artifacts and ITMS-90717 alpha rejections.
+              </p>
+              <button type="button" class="btn btn--ghost" data-export-icon="ios">
+                Download 1024×1024 Opaque PNG
+              </button>
+            </div>
+          </div>
+
+          <div class="card icon-card">
+            <div class="icon-preview" set:html={snap.playIconSvg} />
+            <div class="icon-card__body">
+              <p class="card__eyebrow">Google Play Console</p>
+              <h3>512 × 512 Hi-Res Store Icon</h3>
+              <p class="muted">
+                32-bit PNG under 1024 KB with balanced safe-zone framing for Google Play's
+                automatic rounded-square &amp; shadow treatment.
+              </p>
+              <button type="button" class="btn btn--ghost" data-export-icon="play">
+                Download 512×512 PNG
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TAB 3: COMPLIANCE & REVIEW TOOLKIT ============ -->
+    <section class="panel" data-panel="compliance" hidden>
+      <div class="field-grid field-grid--2">
+        <div class="card">
+          <div class="card__head">
+            <div>
+              <p class="card__eyebrow">Apple App Store Connect → App Review Information</p>
+              <h3>Ready-to-Paste App Review Notes</h3>
+            </div>
+            <button type="button" class="btn-copy" data-copy-target="apple-review-notes">Copy Notes</button>
+          </div>
+          <p class="muted">
+            Addresses Guidelines <code>1.4.1</code> (academic citations), <code>1.4.2</code> &amp; <code>5.1.3</code> (no dosage/BAC calculator in AppStore build),
+            <code>1.4.3</code> (harm-reduction framing), <code>2.5.2</code> (static JSON updates), and <code>2.5.19</code> (no remote feature switches).
+          </p>
+          <textarea id="apple-review-notes" rows="15" readonly>{snap.appleReviewNotes}</textarea>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <div>
+              <p class="card__eyebrow">Google Play Console → App Content</p>
+              <h3>Data Safety &amp; Health Apps Declarations</h3>
+            </div>
+            <button type="button" class="btn-copy" id="btn-download-datasafety-2">Download CSV</button>
+          </div>
+          <dl class="kv">
+            <div>
+              <dt>Data Collection &amp; Sharing</dt>
+              <dd><strong>No</strong> — Does your app collect or share any of the required user data types? → <strong>No</strong></dd>
+            </div>
+            <div>
+              <dt>Advertising ID (<code>AD_ID</code>)</dt>
+              <dd><strong>No</strong> — App does not include <code>com.google.android.gms.permission.AD_ID</code> or any ad SDK</dd>
+            </div>
+            <div>
+              <dt>Health Apps Declaration</dt>
+              <dd>Select <strong>“Medical reference and education”</strong> &amp; <strong>“Public health and disease prevention”</strong>. Confirm the app is <em>not</em> a medical device and connects to zero hardware sensors.</dd>
+            </div>
+            <div>
+              <dt>Apple Privacy Nutrition Label</dt>
+              <dd>Select <strong>“No, we do not collect data from this app”</strong>. Verified by <code>PrivacyInfo.xcprivacy</code> (<code>NSPrivacyTracking = false</code>, <code>UserDefaults = CA92.1</code>).</dd>
+            </div>
+            <div>
+              <dt>Government / Financial / COVID</dt>
+              <dd><strong>No</strong> across all special regulated app categories.</dd>
+            </div>
+            <div>
+              <dt>App Access / Login Credentials</dt>
+              <dd><strong>All functionality is available without special access</strong> (no accounts or sign-in).</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head">
+          <div>
+            <p class="card__eyebrow">App Store Connect · iOS 26+ Product Page</p>
+            <h3>Apple Accessibility Nutrition Labels Matrix</h3>
+          </div>
+          <span class="pill pill--ok">7 Claimable · 2 N/A</span>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Accessibility Label</th>
+                <th>Declaration</th>
+                <th>Summary</th>
+                <th>Common-Task Verification Evidence</th>
+              </tr>
+            </thead>
+            <tbody>
+              {snap.accessibilityLabels.map((row) => (
+                <tr>
+                  <td><strong>{row.label}</strong></td>
+                  <td>
+                    <span class:list={[
+                      "pill",
+                      row.supported === "claim" ? "pill--ok" : "pill--muted",
+                    ]}>
+                      {row.supported === "claim" ? "Claim Supported" : "Do Not Claim (N/A)"}
+                    </span>
+                  </td>
+                  <td>{row.summary}</td>
+                  <td class="muted">{row.commonTasksEvidence}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head">
+          <div>
+            <p class="card__eyebrow">Content &amp; Age Rating Questionnaires</p>
+            <h3>Apple Age Rating (17+) &amp; Google Play IARC Answer Key</h3>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Questionnaire</th>
+                <th>Question / Topic</th>
+                <th>Recommended Answer</th>
+                <th>Why This Prevents Review Rejections</th>
+              </tr>
+            </thead>
+            <tbody>
+              {snap.ageRatings.map((row) => (
+                <tr>
+                  <td><span class="pill pill--info">{row.system}</span></td>
+                  <td><strong>{row.topic}</strong></td>
+                  <td><code>{row.recommendedAnswer}</code></td>
+                  <td class="muted">{row.rationale}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TAB 4: OFFLINE, OTA & BINARY AUDIT ============ -->
+    <section class="panel" data-panel="readiness" hidden>
+      <div class="card-grid">
+        {snap.gates.map((gate) => (
+          <article class="card">
+            <div class="card__head">
+              <div>
+                <p class="card__eyebrow">{gate.platform}</p>
+                <h3>{gate.title}</h3>
+              </div>
+              <span class:list={[
+                "pill",
+                gate.status === "pass"
+                  ? "pill--ok"
+                  : gate.status === "warn"
+                    ? "pill--warn"
+                    : "pill--bad",
+              ]}>
+                {gate.status === "pass" ? "Ready" : gate.status === "warn" ? "Check" : "Blocker"}
+              </span>
+            </div>
+            <p class="muted">{gate.detail}</p>
+            <p class="file-hint"><code>{gate.fileHint}</code></p>
+          </article>
+        ))}
+      </div>
+
+      <div class="card">
+        <h3>Release Build &amp; Archive Commands</h3>
+        <pre class="cmd-block"><code># 1. Refresh &amp; verify shared offline DataPack + SHA-256 manifest + store screenshots
+pnpm datapack
+pnpm build
+pnpm store:assets
+
+# 2. Apple App Store Archive (uses AppStore config with PSY_DISABLED_FEATURES)
+pnpm ios:generate
+cd packages/ios &amp;&amp; xcodebuild -scheme "PsyCards App Store" -configuration AppStore -archivePath build/PsyCards.xcarchive archive
+
+# 3. Google Play Release App Bundle (.aab) &amp; Unit Tests
+pnpm android:test
+cd packages/android &amp;&amp; ./gradlew :app:bundleRelease</code></pre>
+      </div>
+    </section>
+
+    <Footer locale="en" variant="wide" />
+  </main>
+
+  <script id="pub-studio-data" type="application/json" set:html={studioClientPayload}></script>
+
+  <script>
+    type LocaleCode = "en" | "fr" | "de" | "it";
+    type TargetPreset = "iphone-69" | "ipad-13" | "android-phone" | "android-tablet" | "feature-graphic";
+
+    const rawEl = document.getElementById("pub-studio-data");
+    const STUDIO = rawEl ? JSON.parse(rawEl.textContent || "{}") : {};
+
+    const PRESETS: Record<Exclude<TargetPreset, "feature-graphic">, { w: number; h: number; label: string; isApple: boolean; isTablet: boolean }> = {
+      "iphone-69": { w: 1320, h: 2868, label: "1320 × 2868 px (iPhone 6.9\")", isApple: true, isTablet: false },
+      "ipad-13": { w: 2064, h: 2752, label: "2064 × 2752 px (iPad 13\")", isApple: true, isTablet: true },
+      "android-phone": { w: 1080, h: 1920, label: "1080 × 1920 px (Play Phone)", isApple: false, isTablet: false },
+      "android-tablet": { w: 1600, h: 2560, label: "1600 × 2560 px (Play 10\" Tablet)", isApple: false, isTablet: true },
+    };
+
+    let activeCopyStore: "apple" | "google" = "apple";
+    let activeCopyLocale: LocaleCode = "en";
+    let activeVisTarget: TargetPreset = "iphone-69";
+    let activeVisLocale: LocaleCode = "en";
+
+    const imageCache = new Map<string, HTMLImageElement | null>();
+
+    function loadImage(src: string): Promise<HTMLImageElement | null> {
+      if (imageCache.has(src)) return Promise.resolve(imageCache.get(src) ?? null);
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => {
+          imageCache.set(src, img);
+          resolve(img);
+        };
+        img.onerror = () => {
+          imageCache.set(src, null);
+          resolve(null);
+        };
+        img.src = src;
+      });
+    }
+
+    function svgToDataUrl(svg: string): string {
+      return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+    }
+
+    // 1. Top-level Tabs
+    document.querySelectorAll<HTMLButtonElement>("[data-pub-tabs] [data-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll<HTMLButtonElement>("[data-pub-tabs] [data-tab]").forEach((b) => {
+          b.setAttribute("aria-selected", String(b === btn));
+        });
+        document.querySelectorAll<HTMLElement>("[data-panel]").forEach((panel) => {
+          panel.hidden = panel.dataset.panel !== target;
+        });
+        if (target === "visuals") {
+          void renderAllVisuals();
+        }
+      });
+    });
+
+    // 2. Store Copy Switchers & Character Counters
+    function syncCopyDecks() {
+      document.querySelectorAll<HTMLElement>(".copy-deck").forEach((deck) => {
+        deck.hidden =
+          deck.dataset.deckStore !== activeCopyStore ||
+          deck.dataset.deckLocale !== activeCopyLocale;
+      });
+    }
+
+    document.querySelectorAll<HTMLButtonElement>("[data-copy-store]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeCopyStore = (btn.dataset.copyStore as "apple" | "google") || "apple";
+        document.querySelectorAll<HTMLButtonElement>("[data-copy-store]").forEach((b) =>
+          b.classList.toggle("is-active", b === btn)
+        );
+        syncCopyDecks();
+      });
+    });
+
+    document.querySelectorAll<HTMLButtonElement>("[data-copy-locale]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeCopyLocale = (btn.dataset.copyLocale as LocaleCode) || "en";
+        document.querySelectorAll<HTMLButtonElement>("[data-copy-locale]").forEach((b) =>
+          b.classList.toggle("is-active", b === btn)
+        );
+        syncCopyDecks();
+      });
+    });
+
+    document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("[data-live-count]").forEach((input) => {
+      const update = () => {
+        const limit = Number(input.dataset.liveCount || 0);
+        const pill = input.closest(".copy-field")?.querySelector<HTMLElement>(".char-pill");
+        if (!pill) return;
+        const len = input.value.length;
+        pill.textContent = `${len}/${limit}`;
+        pill.classList.toggle("is-over", len > limit);
+      };
+      update();
+      input.addEventListener("input", update);
+    });
+
+    document.querySelectorAll<HTMLButtonElement>("[data-copy-target]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const id = btn.dataset.copyTarget;
+        const target = id ? (document.getElementById(id) as HTMLInputElement | HTMLTextAreaElement | null) : null;
+        if (!target) return;
+        await navigator.clipboard.writeText(target.value);
+        const prev = btn.textContent;
+        btn.textContent = "Copied ✓";
+        setTimeout(() => {
+          btn.textContent = prev;
+        }, 1400);
+      });
+    });
+
+    // 3. Downloads: Google Play Data Safety CSV & Full Metadata Bundle
+    function triggerDownload(filename: string, blob: Blob) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2500);
+    }
+
+    const downloadCsv = () => {
+      triggerDownload(
+        "psy-cards-google-play-data-safety.csv",
+        new Blob([STUDIO.googlePlayDataSafetyCsv || ""], { type: "text/csv;charset=utf-8" })
+      );
+    };
+    document.getElementById("btn-download-datasafety")?.addEventListener("click", downloadCsv);
+    document.getElementById("btn-download-datasafety-2")?.addEventListener("click", downloadCsv);
+
+    document.getElementById("btn-download-bundle")?.addEventListener("click", () => {
+      const bundle = {
+        exportedAt: new Date().toISOString(),
+        ios: STUDIO.ios,
+        android: STUDIO.android,
+        datapack: STUDIO.datapack,
+        appleAppStoreConnect: STUDIO.appleListings,
+        googlePlayConsole: STUDIO.googleListings,
+        appleReviewNotes: STUDIO.appleReviewNotes,
+      };
+      triggerDownload(
+        `psy-cards-store-metadata-v${STUDIO.ios?.marketingVersion || "0.1.0"}.json`,
+        new Blob([JSON.stringify(bundle, null, 2)], { type: "application/json;charset=utf-8" })
+      );
+    });
+
+    // 4. Visual Studio & High-DPI Satoshi Canvas Compositor
+    function wrapLines(ctx: CanvasRenderingContext2D, text: string, maxWidth: number): string[] {
+      const words = text.trim().split(/\s+/).filter(Boolean);
+      const lines: string[] = [];
+      let current = "";
+      for (const word of words) {
+        const candidate = current ? `${current} ${word}` : word;
+        if (ctx.measureText(candidate).width <= maxWidth || !current) {
+          current = candidate;
+        } else {
+          lines.push(current);
+          current = word;
+        }
+      }
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    function roundRectPath(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, r);
+    }
+
+    function drawFallbackCardMockup(
+      ctx: CanvasRenderingContext2D,
+      x: number,
+      y: number,
+      w: number,
+      h: number,
+      accentHex: string,
+      preset: string
+    ) {
+      const pad = Math.round(w * 0.06);
+      ctx.fillStyle = "#141416";
+      roundRectPath(ctx, x, y, w, h, Math.round(w * 0.06));
+      ctx.fill();
+
+      // Header band
+      ctx.fillStyle = accentHex;
+      ctx.font = `900 ${Math.round(w * 0.032)}px "Satoshi-Variable", system-ui, sans-serif`;
+      ctx.fillText(preset === "combos" ? "INTERACTION MATRIX" : "PSYCHEDELICS · A6 CARD", x + pad, y + pad * 1.35);
+
+      ctx.fillStyle = "#f5f5f5";
+      ctx.font = `900 ${Math.round(w * 0.082)}px "Satoshi-Variable", system-ui, sans-serif`;
+      ctx.fillText(
+        preset === "card-back" ? "MDMA · Safety" : preset === "combos" ? "LSD + MDMA" : preset === "local" ? "Switzerland · 144" : "LSD · 50–150 µg",
+        x + pad,
+        y + pad * 2.55
+      );
+
+      // Dose / Matrix Bento Tiles
+      const colors = ["#38bdf8", "#4ade80", "#facc15", "#fb923c", "#f87171"];
+      const barY = y + pad * 3.3;
+      const barW = (w - pad * 2 - 16) / 5;
+      colors.forEach((col, idx) => {
+        ctx.fillStyle = col;
+        roundRectPath(ctx, x + pad + idx * (barW + 4), barY, barW, Math.round(h * 0.025), 6);
+        ctx.fill();
+      });
+
+      for (let row = 0; row < 4; row++) {
+        const ty = barY + Math.round(h * 0.065) + row * Math.round(h * 0.125);
+        ctx.fillStyle = "rgba(245,245,245,0.055)";
+        roundRectPath(ctx, x + pad, ty, w - pad * 2, Math.round(h * 0.105), 18);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(245,245,245,0.10)";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+    }
+
+    async function drawSlideToCanvas(
+      canvas: HTMLCanvasElement,
+      slide: any,
+      presetKey: Exclude<TargetPreset, "feature-graphic">,
+      locale: LocaleCode,
+      targetW: number,
+      targetH: number
+    ) {
+      await document.fonts.ready;
+      canvas.width = targetW;
+      canvas.height = targetH;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      const spec = PRESETS[presetKey];
+      const eyebrowInput = document.querySelector<HTMLInputElement>(`[data-slide-eyebrow="${slide.id}"]`);
+      const headlineInput = document.querySelector<HTMLInputElement>(`[data-slide-headline="${slide.id}"]`);
+      const captionInput = document.querySelector<HTMLTextAreaElement>(`[data-slide-caption="${slide.id}"]`);
+
+      const eyebrow = eyebrowInput?.value ?? slide.eyebrow[locale];
+      const headline = headlineInput?.value ?? slide.headline[locale];
+      const caption = captionInput?.value ?? slide.caption[locale];
+      const accent = slide.accentHex || "#63addd";
+
+      // 1. Deep Ink + Multi-layered OKLCH-inspired Radial Aurora Backdrop
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, targetH);
+      bgGrad.addColorStop(0, "#121722");
+      bgGrad.addColorStop(0.55, "#0b0b0c");
+      bgGrad.addColorStop(1, "#08090c");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, targetW, targetH);
+
+      const topGlow = ctx.createRadialGradient(
+        targetW * 0.5,
+        targetH * 0.14,
+        10,
+        targetW * 0.5,
+        targetH * 0.14,
+        targetW * 0.82
+      );
+      topGlow.addColorStop(0, `${accent}44`);
+      topGlow.addColorStop(0.55, `${accent}14`);
+      topGlow.addColorStop(1, "transparent");
+      ctx.fillStyle = topGlow;
+      ctx.fillRect(0, 0, targetW, targetH);
+
+      const bottomGlow = ctx.createRadialGradient(
+        targetW * 0.82,
+        targetH * 0.78,
+        10,
+        targetW * 0.82,
+        targetH * 0.78,
+        targetW * 0.7
+      );
+      bottomGlow.addColorStop(0, "#63addd28");
+      bottomGlow.addColorStop(1, "transparent");
+      ctx.fillStyle = bottomGlow;
+      ctx.fillRect(0, 0, targetW, targetH);
+
+      const padX = Math.round(targetW * (spec.isTablet ? 0.085 : 0.078));
+      let cursorY = Math.round(targetH * (spec.isTablet ? 0.055 : 0.062));
+
+      // 2. Brand Lockup + Eyebrow Pill
+      const brandImg = await loadImage(svgToDataUrl(STUDIO.brandMarkSvg));
+      const logoSize = Math.round(targetW * (spec.isTablet ? 0.042 : 0.058));
+      if (brandImg) {
+        ctx.drawImage(brandImg, padX, cursorY, logoSize, logoSize);
+      }
+      ctx.fillStyle = "#f5f5f5";
+      ctx.font = `900 ${Math.round(logoSize * 0.44)}px "Satoshi-Variable", system-ui, sans-serif`;
+      ctx.textBaseline = "middle";
+      ctx.fillText("PSY.CARDS", padX + logoSize + Math.round(logoSize * 0.24), cursorY + logoSize * 0.52);
+
+      // Eyebrow capsule on right
+      ctx.font = `800 ${Math.round(targetW * (spec.isTablet ? 0.017 : 0.023))}px "Satoshi-Variable", system-ui, sans-serif`;
+      const eyeW = ctx.measureText(eyebrow).width + Math.round(targetW * 0.048);
+      const eyeH = Math.round(logoSize * 0.72);
+      const eyeX = targetW - padX - eyeW;
+      const eyeY = cursorY + (logoSize - eyeH) / 2;
+      ctx.fillStyle = `${accent}24`;
+      roundRectPath(ctx, eyeX, eyeY, eyeW, eyeH, eyeH / 2);
+      ctx.fill();
+      ctx.strokeStyle = `${accent}80`;
+      ctx.lineWidth = Math.max(2, Math.round(targetW * 0.0018));
+      ctx.stroke();
+      ctx.fillStyle = accent;
+      ctx.textAlign = "center";
+      ctx.fillText(eyebrow, eyeX + eyeW / 2, eyeY + eyeH * 0.52);
+      ctx.textAlign = "left";
+
+      cursorY += logoSize + Math.round(targetH * 0.026);
+
+      // 3. Stunning Satoshi Black Display Headline
+      const headSize = Math.round(targetW * (spec.isTablet ? 0.054 : 0.068));
+      const headLineH = Math.round(headSize * 1.06);
+      ctx.font = `900 ${headSize}px "Satoshi-Variable", system-ui, sans-serif`;
+      ctx.fillStyle = "#ffffff";
+      ctx.textBaseline = "top";
+      const headLines = wrapLines(ctx, headline, targetW - padX * 2);
+      for (const line of headLines.slice(0, 3)) {
+        ctx.fillText(line, padX, cursorY);
+        cursorY += headLineH;
+      }
+
+      cursorY += Math.round(targetH * 0.012);
+
+      // 4. Editorial Subcaption
+      const capSize = Math.round(targetW * (spec.isTablet ? 0.024 : 0.031));
+      const capLineH = Math.round(capSize * 1.36);
+      ctx.font = `500 ${capSize}px "Satoshi-Variable", system-ui, sans-serif`;
+      ctx.fillStyle = "rgba(245, 245, 245, 0.76)";
+      const capLines = wrapLines(ctx, caption, targetW - padX * 2);
+      for (const line of capLines.slice(0, 3)) {
+        ctx.fillText(line, padX, cursorY);
+        cursorY += capLineH;
+      }
+
+      cursorY += Math.round(targetH * 0.028);
+
+      // 5. Titanium / Obsidian Device Frame + Real Pre-rendered Capture (or Vector Fallback)
+      const frameX = Math.round(targetW * (spec.isTablet ? 0.09 : 0.075));
+      const frameW = targetW - frameX * 2;
+      const frameH = targetH - cursorY - Math.round(targetH * 0.035);
+      const outerR = Math.round(frameW * (spec.isTablet ? 0.042 : 0.088));
+      const bezel = Math.round(frameW * (spec.isTablet ? 0.018 : 0.024));
+
+      ctx.save();
+      ctx.shadowColor = "rgba(0, 0, 0, 0.78)";
+      ctx.shadowBlur = Math.round(targetW * 0.055);
+      ctx.shadowOffsetY = Math.round(targetH * 0.014);
+
+      const bezelGrad = ctx.createLinearGradient(frameX, cursorY, frameX + frameW, cursorY + frameH);
+      bezelGrad.addColorStop(0, accent);
+      bezelGrad.addColorStop(0.38, "#2a2d36");
+      bezelGrad.addColorStop(1, "#14161c");
+      ctx.fillStyle = bezelGrad;
+      roundRectPath(ctx, frameX, cursorY, frameW, frameH, outerR);
+      ctx.fill();
+      ctx.restore();
+
+      const screenX = frameX + bezel;
+      const screenY = cursorY + bezel;
+      const screenW = frameW - bezel * 2;
+      const screenH = frameH - bezel * 2;
+      const innerR = Math.max(12, outerR - bezel);
+
+      ctx.save();
+      roundRectPath(ctx, screenX, screenY, screenW, screenH, innerR);
+      ctx.clip();
+      ctx.fillStyle = "#0b0b0c";
+      ctx.fillRect(screenX, screenY, screenW, screenH);
+
+      const statusBarH = Math.round(screenW * (spec.isTablet ? 0.036 : 0.072));
+      ctx.fillStyle = "#0b0b0c";
+      ctx.fillRect(screenX, screenY, screenW, statusBarH);
+
+      // Clean Status Bar (Apple 9:41 + Dynamic Island on Apple Phone; clean clock on Android/iPad)
+      ctx.fillStyle = "#f5f5f5";
+      ctx.font = `700 ${Math.round(statusBarH * 0.36)}px "Satoshi-Variable", system-ui, sans-serif`;
+      ctx.textBaseline = "middle";
+      ctx.fillText("09:41", screenX + Math.round(screenW * 0.055), screenY + statusBarH * 0.52);
+
+      if (spec.isApple && !spec.isTablet) {
+        const islW = Math.round(screenW * 0.27);
+        const islH = Math.round(statusBarH * 0.52);
+        ctx.fillStyle = "#000000";
+        roundRectPath(ctx, screenX + (screenW - islW) / 2, screenY + (statusBarH - islH) / 2, islW, islH, islH / 2);
+        ctx.fill();
+      }
+
+      ctx.fillStyle = "rgba(245,245,245,0.82)";
+      ctx.textAlign = "right";
+      ctx.fillText("100%", screenX + screenW - Math.round(screenW * 0.055), screenY + statusBarH * 0.52);
+      ctx.textAlign = "left";
+
+      // Load pre-rendered Playwright UI capture if available
+      const profileTag = spec.isApple ? "appstore" : "play";
+      const formTag = spec.isTablet ? "tablet" : "phone";
+      const captureUrl = `/assets/store/raw/${profileTag}-${formTag}-${locale}-${slide.id}.png`;
+      const enFallbackUrl = `/assets/store/raw/${profileTag}-${formTag}-en-${slide.id}.png`;
+      const rawShot = (await loadImage(captureUrl)) || (await loadImage(enFallbackUrl));
+
+      const contentY = screenY + statusBarH;
+      const contentH = screenH - statusBarH;
+      if (rawShot) {
+        const scale = Math.max(screenW / rawShot.width, contentH / rawShot.height);
+        const drawW = rawShot.width * scale;
+        const drawH = rawShot.height * scale;
+        const drawX = screenX + (screenW - drawW) / 2;
+        ctx.drawImage(rawShot, drawX, contentY, drawW, drawH);
+      } else {
+        drawFallbackCardMockup(ctx, screenX + 20, contentY + 16, screenW - 40, contentH - 32, accent, slide.capturePreset);
+      }
+      ctx.restore();
+
+      // Subtle inner glass rim around device screen
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.16)";
+      ctx.lineWidth = Math.max(2, Math.round(targetW * 0.0015));
+      roundRectPath(ctx, frameX, cursorY, frameW, frameH, outerR);
+      ctx.stroke();
+    }
+
+    async function drawPromoBanner(canvas: HTMLCanvasElement, w: number, h: number) {
+      await document.fonts.ready;
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      const eyebrow = (document.getElementById("fg-eyebrow") as HTMLInputElement | null)?.value || "";
+      const headline = (document.getElementById("fg-headline") as HTMLInputElement | null)?.value || "";
+      const subline = (document.getElementById("fg-subline") as HTMLInputElement | null)?.value || "";
+      const badges: string[] = STUDIO.featureGraphic?.badges?.[activeVisLocale] || [];
+
+      const scale = w / 1024;
+
+      // Rich Dark Ink + 3-lobe Aurora Backdrop
+      const bg = ctx.createLinearGradient(0, 0, w, h);
+      bg.addColorStop(0, "#121a28");
+      bg.addColorStop(0.55, "#0b0c10");
+      bg.addColorStop(1, "#130f18");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const lobes: Array<[number, number, number, string]> = [
+        [0.78, 0.36, 0.48, "#63addd45"],
+        [0.92, 0.84, 0.42, "#f47a4238"],
+        [0.18, 0.12, 0.40, "#99c65928"],
+      ];
+      for (const [cx, cy, r, col] of lobes) {
+        const g = ctx.createRadialGradient(w * cx, h * cy, 8, w * cx, h * cy, w * r);
+        g.addColorStop(0, col);
+        g.addColorStop(1, "transparent");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+      }
+
+      const padX = Math.round(54 * scale);
+      const leftColW = Math.round(w * 0.58);
+
+      // Brand Lotus + Wordmark Row
+      const brandImg = await loadImage(svgToDataUrl(STUDIO.brandMarkSvg));
+      const markS = Math.round(62 * scale);
+      let y = Math.round(46 * scale);
+      if (brandImg) ctx.drawImage(brandImg, padX, y, markS, markS);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `900 ${Math.round(27 * scale)}px "Satoshi-Variable", system-ui, sans-serif`;
+      ctx.textBaseline = "middle";
+      ctx.fillText("PSY.CARDS", padX + markS + Math.round(14 * scale), y + markS * 0.42);
+
+      ctx.fillStyle = "#99c659";
+      ctx.font = `800 ${Math.round(11.5 * scale)}px "Satoshi-Variable", system-ui, sans-serif`;
+      ctx.fillText(eyebrow, padX + markS + Math.round(14 * scale), y + markS * 0.78);
+
+      y += markS + Math.round(28 * scale);
+
+      // Satoshi Black Display Headline
+      const headPx = Math.round(48 * scale);
+      ctx.font = `900 ${headPx}px "Satoshi-Variable", system-ui, sans-serif`;
+      ctx.fillStyle = "#ffffff";
+      ctx.textBaseline = "top";
+      for (const line of wrapLines(ctx, headline, leftColW)) {
+        ctx.fillText(line, padX, y);
+        y += Math.round(headPx * 1.06);
+      }
+
+      y += Math.round(14 * scale);
+      const subPx = Math.round(18.5 * scale);
+      ctx.font = `500 ${subPx}px "Satoshi-Variable", system-ui, sans-serif`;
+      ctx.fillStyle = "rgba(245,245,245,0.78)";
+      for (const line of wrapLines(ctx, subline, leftColW)) {
+        ctx.fillText(line, padX, y);
+        y += Math.round(subPx * 1.35);
+      }
+
+      // Feature Badges along bottom-left
+      let bx = padX;
+      const by = h - Math.round(72 * scale);
+      const bh = Math.round(32 * scale);
+      ctx.font = `700 ${Math.round(13 * scale)}px "Satoshi-Variable", system-ui, sans-serif`;
+      ctx.textBaseline = "middle";
+      for (const badge of badges) {
+        const bw = ctx.measureText(badge).width + Math.round(26 * scale);
+        ctx.fillStyle = "rgba(255,255,255,0.075)";
+        roundRectPath(ctx, bx, by, bw, bh, bh / 2);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(255,255,255,0.16)";
+        ctx.lineWidth = Math.max(1, scale);
+        ctx.stroke();
+        ctx.fillStyle = "#f5f5f5";
+        ctx.fillText(badge, bx + Math.round(13 * scale), by + bh * 0.52);
+        bx += bw + Math.round(10 * scale);
+      }
+
+      // Right-hand Fanned Two-Sided Holographic Cards Preview
+      const shotFront =
+        (await loadImage(`/assets/store/raw/play-phone-${activeVisLocale}-two-sided-card.png`)) ||
+        (await loadImage(`/assets/store/raw/play-phone-en-two-sided-card.png`));
+      const shotBack =
+        (await loadImage(`/assets/store/raw/play-phone-${activeVisLocale}-risks-and-emergency.png`)) ||
+        (await loadImage(`/assets/store/raw/play-phone-en-risks-and-emergency.png`));
+
+      const cardW = Math.round(206 * scale);
+      const cardH = Math.round(366 * scale);
+      const drawFannedCard = (img: HTMLImageElement | null, cx: number, cy: number, angleDeg: number, hue: string, fallbackPreset: string) => {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate((angleDeg * Math.PI) / 180);
+        ctx.shadowColor = "rgba(0,0,0,0.72)";
+        ctx.shadowBlur = 32 * scale;
+        ctx.shadowOffsetY = 12 * scale;
+        ctx.fillStyle = hue;
+        roundRectPath(ctx, -cardW / 2 - 4 * scale, -cardH / 2 - 4 * scale, cardW + 8 * scale, cardH + 8 * scale, 24 * scale);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate((angleDeg * Math.PI) / 180);
+        roundRectPath(ctx, -cardW / 2, -cardH / 2, cardW, cardH, 20 * scale);
+        ctx.clip();
+        if (img) {
+          ctx.drawImage(img, -cardW / 2, -cardH / 2, cardW, cardH);
+        } else {
+          drawFallbackCardMockup(ctx, -cardW / 2, -cardH / 2, cardW, cardH, hue, fallbackPreset);
+        }
+        ctx.restore();
+      };
+
+      drawFannedCard(shotBack, w * 0.87, h * 0.56, 9.5, "#f47a42", "card-back");
+      drawFannedCard(shotFront, w * 0.74, h * 0.52, -5.5, "#99c659", "card-front");
+    }
+
+    async function renderAllVisuals() {
+      const grid = document.getElementById("screenshot-studio-grid");
+      const promo = document.getElementById("feature-graphic-studio");
+      if (!grid || !promo) return;
+
+      if (activeVisTarget === "feature-graphic") {
+        grid.hidden = true;
+        promo.hidden = false;
+        const fgCanvas = document.getElementById("canvas-feature-graphic") as HTMLCanvasElement | null;
+        const heroCanvas = document.getElementById("canvas-hero-banner") as HTMLCanvasElement | null;
+        if (fgCanvas) await drawPromoBanner(fgCanvas, 1024, 500);
+        if (heroCanvas) await drawPromoBanner(heroCanvas, 1920, 1080);
+        return;
+      }
+
+      grid.hidden = false;
+      promo.hidden = true;
+      const spec = PRESETS[activeVisTarget];
+      document.querySelectorAll<HTMLElement>("[data-dim-label]").forEach((el) => {
+        el.textContent = spec.label;
+      });
+
+      // Preview canvases render at half resolution for snappy interactive UI; exports render at full native store resolution!
+      const previewScale = 0.5;
+      for (const slide of STUDIO.slides || []) {
+        const canvas = document.querySelector<HTMLCanvasElement>(`[data-slide-canvas="${slide.id}"]`);
+        if (canvas) {
+          await drawSlideToCanvas(
+            canvas,
+            slide,
+            activeVisTarget,
+            activeVisLocale,
+            Math.round(spec.w * previewScale),
+            Math.round(spec.h * previewScale)
+          );
+        }
+      }
+    }
+
+    function syncVisualInputsToLocale(loc: LocaleCode) {
+      for (const slide of STUDIO.slides || []) {
+        const e = document.querySelector<HTMLInputElement>(`[data-slide-eyebrow="${slide.id}"]`);
+        const h = document.querySelector<HTMLInputElement>(`[data-slide-headline="${slide.id}"]`);
+        const c = document.querySelector<HTMLTextAreaElement>(`[data-slide-caption="${slide.id}"]`);
+        if (e) e.value = slide.eyebrow[loc];
+        if (h) h.value = slide.headline[loc];
+        if (c) c.value = slide.caption[loc];
+      }
+      const fge = document.getElementById("fg-eyebrow") as HTMLInputElement | null;
+      const fgh = document.getElementById("fg-headline") as HTMLInputElement | null;
+      const fgs = document.getElementById("fg-subline") as HTMLInputElement | null;
+      if (fge && STUDIO.featureGraphic) fge.value = STUDIO.featureGraphic.eyebrow[loc];
+      if (fgh && STUDIO.featureGraphic) fgh.value = STUDIO.featureGraphic.headline[loc];
+      if (fgs && STUDIO.featureGraphic) fgs.value = STUDIO.featureGraphic.subline[loc];
+    }
+
+    document.querySelectorAll<HTMLButtonElement>("[data-vis-target]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeVisTarget = (btn.dataset.visTarget as TargetPreset) || "iphone-69";
+        document.querySelectorAll<HTMLButtonElement>("[data-vis-target]").forEach((b) =>
+          b.classList.toggle("is-active", b === btn)
+        );
+        void renderAllVisuals();
+      });
+    });
+
+    document.querySelectorAll<HTMLButtonElement>("[data-vis-locale]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeVisLocale = (btn.dataset.visLocale as LocaleCode) || "en";
+        document.querySelectorAll<HTMLButtonElement>("[data-vis-locale]").forEach((b) =>
+          b.classList.toggle("is-active", b === btn)
+        );
+        syncVisualInputsToLocale(activeVisLocale);
+        void renderAllVisuals();
+      });
+    });
+
+    document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(".shot-input, #fg-eyebrow, #fg-headline, #fg-subline").forEach((el) => {
+      el.addEventListener("input", () => {
+        void renderAllVisuals();
+      });
+    });
+
+    async function exportSlideHighRes(slideId: string) {
+      if (activeVisTarget === "feature-graphic") return;
+      const slide = (STUDIO.slides || []).find((s: any) => s.id === slideId);
+      if (!slide) return;
+      const spec = PRESETS[activeVisTarget];
+      const offscreen = document.createElement("canvas");
+      await drawSlideToCanvas(offscreen, slide, activeVisTarget, activeVisLocale, spec.w, spec.h);
+      offscreen.toBlob((blob) => {
+        if (blob) {
+          triggerDownload(`psy-cards-${activeVisTarget}-${activeVisLocale}-0${slide.index}-${slide.id}.png`, blob);
+        }
+      }, "image/png");
+    }
+
+    document.querySelectorAll<HTMLButtonElement>("[data-export-slide]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.exportSlide;
+        if (id) void exportSlideHighRes(id);
+      });
+    });
+
+    document.getElementById("btn-export-all-slides")?.addEventListener("click", async () => {
+      if (activeVisTarget === "feature-graphic") {
+        document.getElementById("btn-export-feature-graphic")?.click();
+        return;
+      }
+      for (const slide of STUDIO.slides || []) {
+        await exportSlideHighRes(slide.id);
+        await new Promise((r) => setTimeout(r, 180));
+      }
+    });
+
+    document.getElementById("btn-export-feature-graphic")?.addEventListener("click", async () => {
+      const c = document.getElementById("canvas-feature-graphic") as HTMLCanvasElement | null;
+      if (!c) return;
+      await drawPromoBanner(c, 1024, 500);
+      c.toBlob((b) => b && triggerDownload(`psy-cards-google-play-feature-graphic-${activeVisLocale}-1024x500.png`, b), "image/png");
+    });
+
+    document.getElementById("btn-export-hero-banner")?.addEventListener("click", async () => {
+      const c = document.getElementById("canvas-hero-banner") as HTMLCanvasElement | null;
+      if (!c) return;
+      await drawPromoBanner(c, 1920, 1080);
+      c.toBlob((b) => b && triggerDownload(`psy-cards-promo-hero-${activeVisLocale}-1920x1080.png`, b), "image/png");
+    });
+
+    document.querySelectorAll<HTMLButtonElement>("[data-export-icon]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const kind = btn.dataset.exportIcon;
+        const size = kind === "ios" ? 1024 : 512;
+        const svg = kind === "ios" ? STUDIO.iosIconSvg : STUDIO.playIconSvg;
+        const img = await loadImage(svgToDataUrl(svg));
+        if (!img) return;
+        const c = document.createElement("canvas");
+        c.width = size;
+        c.height = size;
+        const ctx = c.getContext("2d", { alpha: kind !== "ios" });
+        if (!ctx) return;
+        if (kind === "ios") {
+          ctx.fillStyle = "#0d121a";
+          ctx.fillRect(0, 0, size, size);
+        }
+        ctx.drawImage(img, 0, 0, size, size);
+        c.toBlob(
+          (b) =>
+            b &&
+            triggerDownload(
+              kind === "ios" ? "psy-cards-appstore-icon-1024x1024-opaque.png" : "psy-cards-google-play-icon-512x512.png",
+              b
+            ),
+          "image/png"
+        );
+      });
+    });
+  </script>
+</Layout>
+
+<style>
+  .pub {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 28px 20px 72px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .hero {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .hero__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .eyebrow {
+    margin: 0;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-dissociative);
+  }
+
+  .quick-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .quick-links a {
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    background: var(--color-ink-2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--color-fg-mute);
+    text-decoration: none;
+  }
+
+  .quick-links a:hover {
+    color: var(--color-fg);
+    border-color: rgba(255, 255, 255, 0.22);
+  }
+
+  .hero__brand-row {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .hero__mark {
+    width: 68px;
+    height: 68px;
+    flex: none;
+  }
+
+  .hero__mark :global(svg) {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  h1 {
+    margin: 0 0 6px;
+    font-size: clamp(26px, 3.6vw, 38px);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+  }
+
+  .lede {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.5;
+    color: var(--color-fg-mute);
+    max-width: 820px;
+  }
+
+  .kpi-strip {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+  }
+
+  .kpi {
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: var(--color-ink-2);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .kpi.is-ok {
+    border-color: color-mix(in oklab, var(--color-psychedelic) 42%, transparent);
+  }
+
+  .kpi.is-warn {
+    border-color: color-mix(in oklab, var(--color-caution) 45%, transparent);
+  }
+
+  .kpi__label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-fg-mute);
+  }
+
+  .kpi__value {
+    font-size: 20px;
+    font-weight: 900;
+  }
+
+  .kpi__sub {
+    font-size: 12px;
+    color: var(--color-fg-mute);
+  }
+
+  .toolbar-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 4px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    padding-bottom: 14px;
+  }
+
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tabs button {
+    padding: 9px 15px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--color-ink-2);
+    color: var(--color-fg-mute);
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .tabs button[aria-selected="true"] {
+    background: var(--color-fg);
+    color: var(--color-ink);
+    border-color: var(--color-fg);
+  }
+
+  .export-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .btn {
+    padding: 9px 15px;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    border: 1px solid transparent;
+  }
+
+  .btn--primary {
+    background: var(--color-safe);
+    color: #0b0b0c;
+  }
+
+  .btn--ghost {
+    background: var(--color-ink-2);
+    color: var(--color-fg);
+    border-color: rgba(255, 255, 255, 0.14);
+  }
+
+  .panel {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .panel[hidden] {
+    display: none;
+  }
+
+  .controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .seg-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 14px;
+    background: var(--color-ink-2);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .seg {
+    padding: 7px 13px;
+    border-radius: 10px;
+    border: 0;
+    background: transparent;
+    color: var(--color-fg-mute);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .seg.is-active {
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--color-fg);
+  }
+
+  .seg-sub {
+    font-weight: 600;
+    font-size: 11.5px;
+    opacity: 0.72;
+    margin-left: 3px;
+  }
+
+  .copy-deck {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .copy-deck[hidden] {
+    display: none;
+  }
+
+  .notice {
+    padding: 13px 16px;
+    border-radius: 14px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    background: var(--color-ink-2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .notice--info {
+    border-color: color-mix(in oklab, var(--color-safe) 42%, transparent);
+  }
+
+  .notice--ok {
+    border-color: color-mix(in oklab, var(--color-psychedelic) 42%, transparent);
+  }
+
+  .field-grid {
+    display: grid;
+    gap: 14px;
+  }
+
+  .field-grid--2 {
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  }
+
+  .field-grid--3 {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+
+  .copy-field {
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: var(--color-ink-2);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .copy-field__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .copy-field label {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--color-fg);
+  }
+
+  .copy-field__meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .char-pill {
+    font-size: 11.5px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--color-psychedelic);
+  }
+
+  .char-pill.is-over {
+    background: color-mix(in oklab, var(--color-dangerous) 24%, transparent);
+    color: #fca5a5;
+  }
+
+  .btn-copy {
+    padding: 4px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--color-fg);
+    font: inherit;
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .btn-copy:hover {
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  .copy-field input,
+  .copy-field textarea,
+  #apple-review-notes,
+  .shot-input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--color-ink);
+    color: var(--color-fg);
+    font: inherit;
+    font-size: 13.5px;
+    line-height: 1.5;
+    resize: vertical;
+  }
+
+  .studio-banner {
+    padding: 16px 20px;
+    border-radius: 18px;
+    background: var(--color-ink-2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .studio-banner p {
+    margin: 4px 0 0;
+    font-size: 13.5px;
+    max-width: 780px;
+  }
+
+  .shot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+  }
+
+  .shot-grid[hidden],
+  .promo-studio[hidden] {
+    display: none;
+  }
+
+  .shot-card {
+    border-radius: 20px;
+    background: var(--color-ink-2);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .shot-card__canvas-wrap {
+    padding: 14px;
+    background: #08090c;
+    display: flex;
+    justify-content: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .shot-canvas {
+    width: 100%;
+    max-width: 270px;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+  }
+
+  .shot-card__controls {
+    padding: 12px 14px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .shot-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .shot-dim-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--color-fg-mute);
+  }
+
+  .shot-input--eyebrow {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+  }
+
+  .shot-input--headline {
+    font-weight: 800;
+  }
+
+  .shot-input--caption {
+    font-size: 12.5px;
+    color: var(--color-fg-mute);
+  }
+
+  .promo-studio {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .promo-card {
+    gap: 14px;
+  }
+
+  .promo-card__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .feature-canvas-wrap,
+  .hero-canvas-wrap {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: #08090c;
+  }
+
+  .feature-canvas-wrap canvas,
+  .hero-canvas-wrap canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .icon-card {
+    flex-direction: row;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .icon-preview {
+    width: 116px;
+    height: 116px;
+    flex: none;
+  }
+
+  .icon-preview--ios {
+    border-radius: 26px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .icon-preview :global(svg) {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .icon-card__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 14px;
+  }
+
+  .card {
+    padding: 20px;
+    border-radius: 18px;
+    background: var(--color-ink-2);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .card__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .card__eyebrow {
+    margin: 0 0 3px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-fg-mute);
+  }
+
+  .card h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 850;
+  }
+
+  .muted {
+    color: var(--color-fg-mute);
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .file-hint {
+    margin: auto 0 0;
+    font-size: 12px;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .pill--ok {
+    background: color-mix(in oklab, var(--color-psychedelic) 18%, transparent);
+    color: var(--color-psychedelic);
+  }
+
+  .pill--warn {
+    background: color-mix(in oklab, var(--color-caution) 20%, transparent);
+    color: var(--color-caution);
+  }
+
+  .pill--bad {
+    background: color-mix(in oklab, var(--color-dangerous) 24%, transparent);
+    color: #fca5a5;
+  }
+
+  .pill--info {
+    background: color-mix(in oklab, var(--color-safe) 18%, transparent);
+    color: var(--color-safe);
+  }
+
+  .pill--muted {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--color-fg-mute);
+  }
+
+  .kv {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .kv div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .kv dt {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--color-fg-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .kv dd {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+
+  .table-scroll {
+    overflow-x: auto;
+  }
+
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .data-table th,
+  .data-table td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    vertical-align: top;
+  }
+
+  .data-table th {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--color-fg-mute);
+  }
+
+  .cmd-block {
+    margin: 0;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--color-ink);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    overflow-x: auto;
+    font-size: 12.5px;
+    line-height: 1.6;
+  }
+
+  code {
+    font-size: 12px;
+    padding: 1px 5px;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.07);
+  }
+
+  .cmd-block code {
+    padding: 0;
+    background: none;
+  }
+</style>

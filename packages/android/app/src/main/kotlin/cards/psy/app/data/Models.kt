@@ -10,6 +10,29 @@ import kotlinx.serialization.json.JsonClassDiscriminator
  */
 
 @Serializable
+data class DataPackFileEntry(
+    val sha256: String,
+    val size: Int = 0,
+    val url: String,
+)
+
+@Serializable
+data class DataPackManifest(
+    val version: Int = 2,
+    val contentHash: String? = null,
+    val generatedAt: String = "",
+    val locales: List<String> = listOf("en", "fr", "de", "it"),
+    val substanceCount: Int = 0,
+    val coreSubstanceCount: Int = 0,
+    val extensionSubstanceCount: Int = 0,
+    val countryCount: Int = 50,
+    val effectCount: Int = 0,
+    val illustrationCount: Int = 0,
+    val timezoneCount: Int = 0,
+    val files: Map<String, DataPackFileEntry> = emptyMap(),
+)
+
+@Serializable
 data class SubstancesPack(
     val locale: String,
     val groups: List<String>,

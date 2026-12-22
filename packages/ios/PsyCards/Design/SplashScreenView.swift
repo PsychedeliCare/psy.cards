@@ -1,13 +1,17 @@
 import SwiftUI
 
-/// Animated Liquid Glass lotus splash screen: the centre Dissociative card with
-/// the bold symmetrical Ψ appears first, followed by the six side category
-/// petals blooming outward pair-by-pair and the PSY.CARDS wordmark rising below.
+/// Refined animated Liquid Glass lotus splash screen:
+/// - Seamless cold-launch handoff from `#0B0B0C` (`LaunchBackground`) with zero flash.
+/// - Multi-spectrum ambient caustic aura blooming outward in sync with the 7 category petals.
+/// - Inner bevels on every curved petal, optical Ψ glow, and a subtle diagonal specular sweep.
+/// - Bold tracked `PSY.CARDS` wordmark paired with a calm localized offline tagline capsule.
 struct SplashScreenView: View {
+    var tagline: String = "Harm reduction, on two sides of a card"
+
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var startDate = Date()
 
-    private static let totalDuration: TimeInterval = 1.45
+    private static let totalDuration: TimeInterval = 1.55
 
     var body: some View {
         TimelineView(.animation(paused: reduceMotion)) { context in
@@ -18,18 +22,21 @@ struct SplashScreenView: View {
             ZStack {
                 splashBackdrop(t: elapsed)
 
-                VStack(spacing: 22) {
+                VStack(spacing: 18) {
                     LotusBloomCanvas(elapsed: elapsed)
-                        .frame(width: 220, height: 170)
+                        .frame(width: 232, height: 178)
 
-                    wordmark(t: elapsed)
+                    VStack(spacing: 10) {
+                        wordmark(t: elapsed)
+                        taglinePill(t: elapsed)
+                    }
                 }
-                .offset(y: -8)
+                .offset(y: -6)
             }
         }
         .ignoresSafeArea()
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("psy.cards")
+        .accessibilityLabel("psy.cards. \(tagline)")
         .onAppear {
             startDate = Date()
         }
@@ -37,40 +44,93 @@ struct SplashScreenView: View {
 
     @ViewBuilder
     private func splashBackdrop(t: TimeInterval) -> some View {
-        let aura = Self.easeOutCubic(Self.progress(t, start: 0.35, duration: 0.9))
+        let slateReveal = Self.easeOutCubic(Self.progress(t, start: 0.02, duration: 0.75))
+        let centreAura = Self.easeOutCubic(Self.progress(t, start: 0.24, duration: 0.90))
+        let wingAura = Self.easeOutCubic(Self.progress(t, start: 0.52, duration: 0.85))
         ZStack {
+            PsyCardsColors.ink
+
             LinearGradient(
-                colors: [Color(hex: 0x131A26), PsyCardsColors.ink],
+                colors: [Color(hex: 0x141D2B).opacity(slateReveal), PsyCardsColors.ink],
                 startPoint: .top,
                 endPoint: .bottom
             )
+
             RadialGradient(
                 colors: [
-                    PsyCardsColors.dissociative.opacity(0.18 * aura),
-                    PsyCardsColors.opioid.opacity(0.07 * aura),
+                    PsyCardsColors.dissociative.opacity(0.20 * centreAura),
+                    PsyCardsColors.depressant.opacity(0.08 * centreAura),
                     .clear,
                 ],
-                center: .init(x: 0.5, y: 0.44),
-                startRadius: 8,
-                endRadius: 290
+                center: .init(x: 0.5, y: 0.42),
+                startRadius: 6,
+                endRadius: 300
+            )
+
+            RadialGradient(
+                colors: [
+                    PsyCardsColors.stimulant.opacity(0.11 * wingAura),
+                    PsyCardsColors.empathogen.opacity(0.05 * wingAura),
+                    .clear,
+                ],
+                center: .init(x: 0.26, y: 0.47),
+                startRadius: 10,
+                endRadius: 220
+            )
+
+            RadialGradient(
+                colors: [
+                    PsyCardsColors.cannabinoid.opacity(0.11 * wingAura),
+                    PsyCardsColors.opioid.opacity(0.05 * wingAura),
+                    .clear,
+                ],
+                center: .init(x: 0.74, y: 0.47),
+                startRadius: 10,
+                endRadius: 220
             )
         }
     }
 
     @ViewBuilder
     private func wordmark(t: TimeInterval) -> some View {
-        let p = Self.easeOutCubic(Self.progress(t, start: 0.68, duration: 0.55))
+        let p = Self.easeOutCubic(Self.progress(t, start: 0.62, duration: 0.52))
         HStack(spacing: 0) {
             Text("PSY")
             Text(".")
                 .foregroundStyle(PsyCardsColors.dissociative)
             Text("CARDS")
         }
-        .font(.system(size: 24, weight: .black, design: .default))
-        .tracking(1.6)
+        .font(.system(size: 26, weight: .black, design: .default))
+        .tracking(2.0)
         .foregroundStyle(PsyCardsColors.fg)
         .opacity(p)
         .offset(y: (1 - p) * 10)
+    }
+
+    @ViewBuilder
+    private func taglinePill(t: TimeInterval) -> some View {
+        let p = Self.easeOutCubic(Self.progress(t, start: 0.82, duration: 0.50))
+        HStack(spacing: 7) {
+            Circle()
+                .fill(PsyCardsColors.psychedelic)
+                .frame(width: 6, height: 6)
+            Text(tagline)
+                .font(.footnote.weight(.medium))
+                .foregroundStyle(PsyCardsColors.fgMute)
+                .lineLimit(1)
+        }
+        .padding(.horizontal, 13)
+        .padding(.vertical, 6)
+        .background(
+            Capsule(style: .continuous)
+                .fill(PsyCardsColors.fg.opacity(0.055))
+                .overlay(
+                    Capsule(style: .continuous)
+                        .strokeBorder(PsyCardsColors.fg.opacity(0.11), lineWidth: 1)
+                )
+        )
+        .opacity(p)
+        .offset(y: (1 - p) * 8)
     }
 
     // MARK: Timing curves
@@ -136,9 +196,13 @@ private struct LotusBloomCanvas: View {
             let heroLift = (1.0 - heroAlpha) * 12.0 * scale
             let heroScale = 0.88 + 0.12 * SplashScreenView.spring(heroP, damping: 6.4, frequency: 5.2)
 
-            let psiP = SplashScreenView.progress(elapsed, start: 0.16, duration: 0.40)
+            let psiP = SplashScreenView.progress(elapsed, start: 0.16, duration: 0.42)
             let psiAlpha = SplashScreenView.easeOutCubic(psiP)
             let psiScale = 0.78 + 0.22 * SplashScreenView.spring(psiP, damping: 6.2, frequency: 5.5)
+
+            // Specular light sweep across the open glass fan
+            let sweepP = SplashScreenView.progress(elapsed, start: 0.72, duration: 0.62)
+            let sweepX = cx + (sweepP * 2.4 - 1.2) * 115.0 * scale
 
             for index in Self.drawOrder {
                 let tier = abs(index)
@@ -158,16 +222,38 @@ private struct LotusBloomCanvas: View {
                     let cardPath = Self.curvedCardPath(pose: pose, inset: 0, cx: cx, baseY: baseY, unitScale: 62.5 * scale)
                     let bevelPath = Self.curvedCardPath(pose: pose, inset: 0.055, cx: cx, baseY: baseY, unitScale: 62.5 * scale)
 
-                    Self.drawGlassCard(in: &heroCtx, path: cardPath, shades: shades, alpha: 0.78, strokeWidth: 2.4 * scale)
-                    heroCtx.stroke(bevelPath, with: .color(.white.opacity(0.24)), style: StrokeStyle(lineWidth: 1.1 * scale, lineJoin: .round))
+                    Self.drawGlassCard(
+                        in: &heroCtx,
+                        path: cardPath,
+                        shades: shades,
+                        alpha: 0.80,
+                        strokeWidth: 2.45 * scale,
+                        sweepX: sweepP > 0 && sweepP < 1 ? sweepX : nil
+                    )
+                    heroCtx.stroke(bevelPath, with: .color(.white.opacity(0.28)), style: StrokeStyle(lineWidth: 1.15 * scale, lineJoin: .round))
 
                     if psiAlpha > 0.002 {
                         let psiCenterY = baseY - 62.5 * scale
+                        let haloRect = CGRect(
+                            x: cx - 34 * scale,
+                            y: psiCenterY - 34 * scale,
+                            width: 68 * scale,
+                            height: 68 * scale
+                        )
+                        heroCtx.fill(
+                            Path(ellipseIn: haloRect),
+                            with: .radialGradient(
+                                Gradient(colors: [.white.opacity(0.20 * psiAlpha), .clear]),
+                                center: CGPoint(x: cx, y: psiCenterY),
+                                startRadius: 0,
+                                endRadius: 34 * scale
+                            )
+                        )
                         let psi = Self.psiPath(cx: cx, cy: psiCenterY, scale: 1.03 * scale * psiScale)
                         heroCtx.fill(psi, with: .color(.white.opacity(psiAlpha)))
                     }
                 } else {
-                    let start = 0.46 + Double(tier - 1) * 0.17
+                    let start = 0.44 + Double(tier - 1) * 0.16
                     let p = SplashScreenView.progress(elapsed, start: start, duration: 0.78)
                     guard p > 0.002 else { continue }
                     let open = SplashScreenView.spring(p)
@@ -177,7 +263,16 @@ private struct LotusBloomCanvas: View {
                     petalCtx.opacity = alpha
                     let pose = Self.poseForCard(index: index, open: open)
                     let cardPath = Self.curvedCardPath(pose: pose, inset: 0, cx: cx, baseY: baseY, unitScale: 62.5 * scale)
-                    Self.drawGlassCard(in: &petalCtx, path: cardPath, shades: shades, alpha: 0.72, strokeWidth: 1.95 * scale)
+                    let bevelPath = Self.curvedCardPath(pose: pose, inset: 0.06, cx: cx, baseY: baseY, unitScale: 62.5 * scale)
+                    Self.drawGlassCard(
+                        in: &petalCtx,
+                        path: cardPath,
+                        shades: shades,
+                        alpha: 0.73,
+                        strokeWidth: 1.95 * scale,
+                        sweepX: sweepP > 0 && sweepP < 1 ? sweepX : nil
+                    )
+                    petalCtx.stroke(bevelPath, with: .color(.white.opacity(0.16)), style: StrokeStyle(lineWidth: 0.9 * scale, lineJoin: .round))
                 }
             }
         }
@@ -188,7 +283,8 @@ private struct LotusBloomCanvas: View {
         path: Path,
         shades: (hi: Color, mid: Color, lo: Color),
         alpha: Double,
-        strokeWidth: Double
+        strokeWidth: Double,
+        sweepX: Double?
     ) {
         let rect = path.boundingRect
         let grad = Gradient(stops: [
@@ -205,10 +301,10 @@ private struct LotusBloomCanvas: View {
             )
         )
         let sheen = Gradient(stops: [
-            .init(color: .white.opacity(0.30), location: 0.0),
-            .init(color: .white.opacity(0.05), location: 0.36),
+            .init(color: .white.opacity(0.32), location: 0.0),
+            .init(color: .white.opacity(0.06), location: 0.36),
             .init(color: .clear, location: 0.76),
-            .init(color: .white.opacity(0.14), location: 1.0),
+            .init(color: .white.opacity(0.15), location: 1.0),
         ])
         ctx.fill(
             path,
@@ -218,6 +314,21 @@ private struct LotusBloomCanvas: View {
                 endPoint: CGPoint(x: rect.midX, y: rect.maxY)
             )
         )
+        if let sweepX {
+            let shimmer = Gradient(stops: [
+                .init(color: .clear, location: 0.0),
+                .init(color: .white.opacity(0.18), location: 0.5),
+                .init(color: .clear, location: 1.0),
+            ])
+            ctx.fill(
+                path,
+                with: .linearGradient(
+                    shimmer,
+                    startPoint: CGPoint(x: sweepX - 28, y: rect.minY),
+                    endPoint: CGPoint(x: sweepX + 28, y: rect.maxY)
+                )
+            )
+        }
         let fresnel = Gradient(stops: [
             .init(color: .white.opacity(0.95), location: 0.0),
             .init(color: .white.opacity(0.50), location: 0.48),

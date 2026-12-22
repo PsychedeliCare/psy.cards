@@ -23,6 +23,9 @@ final class AppPreferencesStore {
     private static let comboModeKey = "psy.cards:comboMode"
     private static let comboCustomKeysKey = "psy.cards:comboCustomKeys"
     private static let showMedicationKey = "psy.cards:showMedication"
+    private static let completedTourKey = "psy.cards:hasCompletedTour"
+    private static let forceShowTourKey = "psy.cards:showTour"
+    private static let forceSkipTourKey = "psy.cards:skipTour"
 
     private let defaults: UserDefaults
 
@@ -49,6 +52,14 @@ final class AppPreferencesStore {
     /// Categories explicitly hidden in the Combos matrix (session-level filter).
     var hiddenComboGroups: Set<String> = []
 
+    /// Whether the user has completed or skipped the initial mini guided tour.
+    var hasCompletedTour: Bool {
+        didSet { defaults.set(hasCompletedTour, forKey: Self.completedTourKey) }
+    }
+
+    /// Live presentation state for the mini guided tour (initial launch or replay from Settings).
+    var isShowingTour: Bool
+
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         if defaults.object(forKey: Self.unreviewedKey) != nil {
@@ -71,6 +82,28 @@ final class AppPreferencesStore {
         }
         self.comboCustomKeys = defaults.stringArray(forKey: Self.comboCustomKeysKey) ?? []
         self.showMedication = defaults.bool(forKey: Self.showMedicationKey)
+
+        let completed = defaults.bool(forKey: Self.completedTourKey)
+        self.hasCompletedTour = completed
+        let isUITest = ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
+        let forceShow = defaults.bool(forKey: Self.forceShowTourKey)
+        let forceSkip = defaults.bool(forKey: Self.forceSkipTourKey)
+        if forceShow {
+            self.isShowingTour = true
+        } else if forceSkip || isUITest {
+            self.isShowingTour = false
+        } else {
+            self.isShowingTour = !completed
+        }
+    }
+
+    func completeTour() {
+        hasCompletedTour = true
+        isShowingTour = false
+    }
+
+    func replayTour() {
+        isShowingTour = true
     }
 
     func selectMostCommon() {

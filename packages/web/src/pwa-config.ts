@@ -47,8 +47,13 @@ export const PWA_GLOB_IGNORES = [
   "cache/**",
   // Internal admin dashboard & unlisted ecosystem comparison: online-only, never precached for visitors.
   "admin/**",
+  "_astro/publish.*",
   "compare/**",
   "_astro/compare.*",
+  // Native iOS/Android OTA data packs, store marketing exports & privacy legal page: never precached into visitor browser storage.
+  "datapack/**",
+  "assets/store/**",
+  "privacy/**",
 ];
 
 /** Allow large font assets and hero images in the precache manifest. */

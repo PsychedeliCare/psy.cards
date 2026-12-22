@@ -59,15 +59,27 @@ struct AppShell: View {
                 }
             }
 
+            if !showSplashOverlay && store.isReady && prefs.isShowingTour && pendingURL == nil {
+                GuidedTourView {
+                    withAnimation(reduceMotion ? nil : .smooth(duration: 0.30)) {
+                        prefs.completeTour()
+                    }
+                }
+                .transition(.opacity)
+                .zIndex(9)
+            }
+
             if showSplashOverlay && store.loadError == nil {
-                SplashScreenView()
-                    .transition(.opacity.combined(with: .scale(scale: 1.03)))
-                    .zIndex(10)
+                SplashScreenView(
+                    tagline: store.isReady ? store.t("tour.splashTagline") : "Harm reduction, on two sides of a card"
+                )
+                .transition(.opacity.combined(with: .scale(scale: 1.03)))
+                .zIndex(10)
             }
         }
         .task {
             guard !splashMinimumElapsed else { return }
-            let holdMs = reduceMotion ? 350 : 1380
+            let holdMs = reduceMotion ? 350 : 1480
             try? await Task.sleep(for: .milliseconds(holdMs))
             splashMinimumElapsed = true
             if store.isReady {
@@ -107,6 +119,10 @@ struct AppShell: View {
             .psyCardsSheetPresentation(detents: [.medium, .large])
         }
         .onOpenURL { url in
+            // Never block an incoming QR / card deep link with the first-launch tour.
+            if prefs.isShowingTour {
+                prefs.completeTour()
+            }
             if store.isReady {
                 open(url)
             } else {

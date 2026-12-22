@@ -1,13 +1,18 @@
 package cards.psy.app.ui.components
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -34,6 +39,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -48,21 +54,26 @@ import kotlin.math.pow
 import kotlin.math.sin
 
 /**
- * Animated Liquid Glass lotus splash screen: the centre Dissociative card with
- * the bold symmetrical Ψ appears first, followed by the six side category
- * petals blooming outward pair-by-pair and the PSY.CARDS wordmark rising below.
+ * Refined animated Liquid Glass lotus splash screen:
+ * - Seamless handoff from `#0B0B0C` (`windowSplashScreenBackground`) with zero flash.
+ * - Multi-spectrum ambient caustic aura blooming outward in sync with the 7 category petals.
+ * - Inner bevels on every curved petal, optical Ψ halo, and a diagonal specular light sweep.
+ * - Bold tracked `PSY.CARDS` wordmark paired with a calm localized offline tagline capsule.
  */
 @Composable
-fun PsySplashScreen(reduceMotion: Boolean = false) {
-    var elapsed by remember { mutableDoubleStateOf(if (reduceMotion) 1.5 else 0.0) }
+fun PsySplashScreen(
+    reduceMotion: Boolean = false,
+    tagline: String = "Harm reduction, on two sides of a card",
+) {
+    var elapsed by remember { mutableDoubleStateOf(if (reduceMotion) 1.6 else 0.0) }
 
     LaunchedEffect(reduceMotion) {
         if (reduceMotion) {
-            elapsed = 1.5
+            elapsed = 1.6
             return@LaunchedEffect
         }
         var startNanos = 0L
-        while (elapsed < 1.65) {
+        while (elapsed < 1.75) {
             withFrameNanos { now ->
                 if (startNanos == 0L) startNanos = now
                 elapsed = (now - startNanos) / 1_000_000_000.0
@@ -70,61 +81,132 @@ fun PsySplashScreen(reduceMotion: Boolean = false) {
         }
     }
 
-    val aura = easeOutCubic(progress(elapsed, 0.35, 0.90)).toFloat()
-    val wordP = easeOutCubic(progress(elapsed, 0.68, 0.55)).toFloat()
+    val slateReveal = easeOutCubic(progress(elapsed, 0.02, 0.75)).toFloat()
+    val centreAura = easeOutCubic(progress(elapsed, 0.24, 0.90)).toFloat()
+    val wingAura = easeOutCubic(progress(elapsed, 0.52, 0.85)).toFloat()
+    val wordP = easeOutCubic(progress(elapsed, 0.62, 0.52)).toFloat()
+    val pillP = easeOutCubic(progress(elapsed, 0.82, 0.50)).toFloat()
 
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(
-                Brush.verticalGradient(
-                    listOf(Color(0xFF131A26), PsyColors.ink),
-                ),
-            )
+            .background(PsyColors.ink)
             .drawBehind {
-                if (aura > 0.005f) {
+                if (slateReveal > 0.005f) {
+                    drawRect(
+                        brush = Brush.verticalGradient(
+                            listOf(Color(0xFF141D2B).copy(alpha = slateReveal), PsyColors.ink),
+                        ),
+                    )
+                }
+                val baseRadius = min(size.width, size.height) * 0.58f
+                if (centreAura > 0.005f) {
                     drawCircle(
                         brush = Brush.radialGradient(
                             colors = listOf(
-                                PsyColors.group("dissociative").copy(alpha = 0.18f * aura),
-                                PsyColors.group("opioid").copy(alpha = 0.07f * aura),
+                                PsyColors.group("dissociative").copy(alpha = 0.20f * centreAura),
+                                PsyColors.group("depressant").copy(alpha = 0.08f * centreAura),
                                 Color.Transparent,
                             ),
-                            center = Offset(size.width * 0.5f, size.height * 0.44f),
-                            radius = min(size.width, size.height) * 0.55f,
+                            center = Offset(size.width * 0.5f, size.height * 0.42f),
+                            radius = baseRadius,
                         ),
-                        radius = min(size.width, size.height) * 0.55f,
-                        center = Offset(size.width * 0.5f, size.height * 0.44f),
+                        radius = baseRadius,
+                        center = Offset(size.width * 0.5f, size.height * 0.42f),
+                    )
+                }
+                if (wingAura > 0.005f) {
+                    val wingRadius = baseRadius * 0.76f
+                    drawCircle(
+                        brush = Brush.radialGradient(
+                            colors = listOf(
+                                PsyColors.group("stimulant").copy(alpha = 0.11f * wingAura),
+                                PsyColors.group("empathogen").copy(alpha = 0.05f * wingAura),
+                                Color.Transparent,
+                            ),
+                            center = Offset(size.width * 0.26f, size.height * 0.47f),
+                            radius = wingRadius,
+                        ),
+                        radius = wingRadius,
+                        center = Offset(size.width * 0.26f, size.height * 0.47f),
+                    )
+                    drawCircle(
+                        brush = Brush.radialGradient(
+                            colors = listOf(
+                                PsyColors.group("cannabinoid").copy(alpha = 0.11f * wingAura),
+                                PsyColors.group("opioid").copy(alpha = 0.05f * wingAura),
+                                Color.Transparent,
+                            ),
+                            center = Offset(size.width * 0.74f, size.height * 0.47f),
+                            radius = wingRadius,
+                        ),
+                        radius = wingRadius,
+                        center = Offset(size.width * 0.74f, size.height * 0.47f),
                     )
                 }
             }
-            .semantics { contentDescription = "psy.cards" },
+            .semantics { contentDescription = "psy.cards. $tagline" },
         contentAlignment = Alignment.Center,
     ) {
         Column(
-            modifier = Modifier.offset(y = (-8).dp),
+            modifier = Modifier.offset(y = (-6).dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(20.dp),
+            verticalArrangement = Arrangement.spacedBy(18.dp),
         ) {
-            Canvas(Modifier.size(width = 224.dp, height = 172.dp)) {
+            Canvas(Modifier.size(width = 232.dp, height = 178.dp)) {
                 drawLiquidGlassLotus(elapsed)
             }
 
-            Text(
-                text = buildAnnotatedString {
-                    append("PSY")
-                    withStyle(SpanStyle(color = PsyColors.group("dissociative"))) { append(".") }
-                    append("CARDS")
-                },
-                color = PsyColors.fg,
-                fontSize = 24.sp,
-                fontWeight = FontWeight.Black,
-                letterSpacing = 1.6.sp,
-                modifier = Modifier.graphicsLayer {
-                    alpha = wordP
-                    translationY = (1f - wordP) * 10.dp.toPx()
-                },
-            )
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Text(
+                    text = buildAnnotatedString {
+                        append("PSY")
+                        withStyle(SpanStyle(color = PsyColors.group("dissociative"))) { append(".") }
+                        append("CARDS")
+                    },
+                    color = PsyColors.fg,
+                    fontSize = 26.sp,
+                    fontWeight = FontWeight.Black,
+                    letterSpacing = 2.0.sp,
+                    modifier = Modifier.graphicsLayer {
+                        alpha = wordP
+                        translationY = (1f - wordP) * 10.dp.toPx()
+                    },
+                )
+
+                Surface(
+                    shape = CircleShape,
+                    color = PsyColors.fg.copy(alpha = 0.055f),
+                    border = BorderStroke(1.dp, PsyColors.fg.copy(alpha = 0.11f)),
+                    modifier = Modifier.graphicsLayer {
+                        alpha = pillP
+                        translationY = (1f - pillP) * 8.dp.toPx()
+                    },
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 13.dp, vertical = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(7.dp),
+                    ) {
+                        Box(
+                            Modifier
+                                .size(6.dp)
+                                .background(PsyColors.group("psychedelic"), CircleShape),
+                        )
+                        Text(
+                            text = tagline,
+                            color = PsyColors.fgMute,
+                            fontSize = 12.5.sp,
+                            fontWeight = FontWeight.Medium,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                }
+            }
         }
     }
 }
@@ -178,9 +260,12 @@ private fun DrawScope.drawLiquidGlassLotus(elapsed: Double) {
     val heroLift = ((1.0 - heroAlpha) * 12.0 * sc).toFloat()
     val heroScale = (0.88 + 0.12 * spring(heroP, 6.4, 5.2)).toFloat()
 
-    val psiP = progress(elapsed, 0.16, 0.40)
+    val psiP = progress(elapsed, 0.16, 0.42)
     val psiAlpha = easeOutCubic(psiP).toFloat()
     val psiScale = 0.78 + 0.22 * spring(psiP, 6.2, 5.5)
+
+    val sweepP = progress(elapsed, 0.72, 0.62)
+    val sweepX = if (sweepP > 0.0 && sweepP < 1.0) (cx + (sweepP * 2.4 - 1.2) * 115.0 * sc).toFloat() else null
 
     for (index in DrawOrder) {
         val tier = abs(index)
@@ -196,26 +281,43 @@ private fun DrawScope.drawLiquidGlassLotus(elapsed: Double) {
                 val pose = poseForCard(0, 1.0)
                 val (cardPath, bounds) = buildCurvedCardPath(pose, 0.0, cx, baseY, 62.5 * sc)
                 val (bevelPath, _) = buildCurvedCardPath(pose, 0.055, cx, baseY, 62.5 * sc)
-                drawGlassPetal(cardPath, bounds, shades, 0.78f * heroAlpha, heroAlpha, (2.4 * sc).toFloat())
+                drawGlassPetal(cardPath, bounds, shades, 0.80f * heroAlpha, heroAlpha, (2.45 * sc).toFloat(), sweepX)
                 drawPath(
                     path = bevelPath,
-                    color = Color.White.copy(alpha = 0.24f * heroAlpha),
-                    style = Stroke(width = (1.1 * sc).toFloat(), join = StrokeJoin.Round),
+                    color = Color.White.copy(alpha = 0.28f * heroAlpha),
+                    style = Stroke(width = (1.15 * sc).toFloat(), join = StrokeJoin.Round),
                 )
                 if (psiAlpha > 0.002f) {
+                    val psiCenterY = (baseY - 62.5 * sc).toFloat()
+                    val haloR = (34.0 * sc).toFloat()
+                    drawCircle(
+                        brush = Brush.radialGradient(
+                            colors = listOf(Color.White.copy(alpha = 0.20f * psiAlpha * heroAlpha), Color.Transparent),
+                            center = Offset(cx.toFloat(), psiCenterY),
+                            radius = haloR,
+                        ),
+                        radius = haloR,
+                        center = Offset(cx.toFloat(), psiCenterY),
+                    )
                     val psi = buildPsiPath(cx, baseY - 62.5 * sc, 1.03 * sc * psiScale)
                     drawPath(psi, color = Color.White.copy(alpha = psiAlpha * heroAlpha))
                 }
             }
         } else {
-            val start = 0.46 + (tier - 1) * 0.17
+            val start = 0.44 + (tier - 1) * 0.16
             val p = progress(elapsed, start, 0.78)
             if (p <= 0.002) continue
             val open = spring(p)
             val vis = easeOutCubic(clamp01(p * 3.2)).toFloat()
             val pose = poseForCard(index, open)
             val (cardPath, bounds) = buildCurvedCardPath(pose, 0.0, cx, baseY, 62.5 * sc)
-            drawGlassPetal(cardPath, bounds, shades, 0.72f * vis, vis, (1.95 * sc).toFloat())
+            val (bevelPath, _) = buildCurvedCardPath(pose, 0.06, cx, baseY, 62.5 * sc)
+            drawGlassPetal(cardPath, bounds, shades, 0.73f * vis, vis, (1.95 * sc).toFloat(), sweepX)
+            drawPath(
+                path = bevelPath,
+                color = Color.White.copy(alpha = 0.16f * vis),
+                style = Stroke(width = (0.9 * sc).toFloat(), join = StrokeJoin.Round),
+            )
         }
     }
 }
@@ -227,6 +329,7 @@ private fun DrawScope.drawGlassPetal(
     bodyAlpha: Float,
     rimAlpha: Float,
     strokeWidth: Float,
+    sweepX: Float?,
 ) {
     drawPath(
         path = path,
@@ -244,15 +347,29 @@ private fun DrawScope.drawGlassPetal(
         path = path,
         brush = Brush.linearGradient(
             colorStops = arrayOf(
-                0.00f to Color.White.copy(alpha = 0.30f * rimAlpha),
-                0.36f to Color.White.copy(alpha = 0.05f * rimAlpha),
+                0.00f to Color.White.copy(alpha = 0.32f * rimAlpha),
+                0.36f to Color.White.copy(alpha = 0.06f * rimAlpha),
                 0.76f to Color.Transparent,
-                1.00f to Color.White.copy(alpha = 0.14f * rimAlpha),
+                1.00f to Color.White.copy(alpha = 0.15f * rimAlpha),
             ),
             start = Offset(bounds.center.x, bounds.top),
             end = Offset(bounds.center.x, bounds.bottom),
         ),
     )
+    if (sweepX != null) {
+        drawPath(
+            path = path,
+            brush = Brush.linearGradient(
+                colorStops = arrayOf(
+                    0.00f to Color.Transparent,
+                    0.50f to Color.White.copy(alpha = 0.18f * rimAlpha),
+                    1.00f to Color.Transparent,
+                ),
+                start = Offset(sweepX - 28f, bounds.top),
+                end = Offset(sweepX + 28f, bounds.bottom),
+            ),
+        )
+    }
     drawPath(
         path = path,
         brush = Brush.linearGradient(

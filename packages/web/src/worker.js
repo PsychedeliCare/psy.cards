@@ -14,6 +14,7 @@ const PASSTHROUGH_SEGMENTS = new Set([
 	"card",
 	"combo-data",
 	"data",
+	"datapack",
 	"extras",
 	"fontshare",
 	"favicon.png",
@@ -39,6 +40,7 @@ const RESERVED_TOP_SEGMENTS = new Set([
 	"preview",
 	"print",
 	"print-cards",
+	"privacy",
 	"questionnaires",
 	"sources",
 	"substances",
@@ -302,7 +304,7 @@ const RESET_PAGE = `<!doctype html><html lang="en"><head><meta charset="utf-8"><
 })();
 </script></body></html>`;
 
-const HASHED_ASSET_PATH = /^\/(?:_astro|data)\//;
+const HASHED_ASSET_PATH = /^\/(?:_astro|data|datapack\/files)\//;
 // At most once every ten minutes per tab, so it can never become a loop.
 const MISSING_SCRIPT = `var k = "psy-recovered-at", last = 0;
 try { last = Number(sessionStorage.getItem(k)) || 0; } catch (e) {}

@@ -19,6 +19,8 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.RadioButton
@@ -31,6 +33,8 @@ import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -46,6 +50,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.os.LocaleListCompat
 import cards.psy.app.R
+import cards.psy.app.data.DataPackUpdater
 import cards.psy.app.data.LocalInfoStore
 import cards.psy.app.data.Sex
 import cards.psy.app.data.SupportedLocales
@@ -54,6 +59,8 @@ import cards.psy.app.ui.LocalBody
 import cards.psy.app.ui.LocalCountry
 import cards.psy.app.ui.LocalPack
 import cards.psy.app.ui.LocalPrefs
+import cards.psy.app.ui.LocalUpdater
+import kotlinx.coroutines.launch
 import cards.psy.app.ui.card.WeightNumericField
 import cards.psy.app.ui.components.HatchPattern
 import cards.psy.app.ui.components.PhIcon
@@ -69,12 +76,19 @@ private val localeNames = mapOf("en" to "English", "fr" to "Français", "de" to 
 fun SettingsScreen(
     contentPadding: PaddingValues,
     onPickCountry: () -> Unit,
+    onReloadDataPack: suspend () -> Unit = {},
 ) {
     val pack = LocalPack.current
+    val updater = LocalUpdater.current
     val body = LocalBody.current
     val country = LocalCountry.current
     val prefs = LocalPrefs.current
     val uri = LocalUriHandler.current
+    val scope = rememberCoroutineScope()
+
+    LaunchedEffect(updater) {
+        updater?.refreshLocalMetadata()
+    }
 
     LazyColumn(
         Modifier.fillMaxSize().imePadding(),
@@ -133,6 +147,34 @@ fun SettingsScreen(
                         modifier = Modifier.testTag("settings-unreviewed-switch"),
                     )
                 }
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .defaultMinSize(minHeight = 56.dp)
+                        .clickable(role = Role.Button) { prefs.replayTour() }
+                        .padding(horizontal = 16.dp, vertical = 10.dp)
+                        .testTag("replay-guided-tour"),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    PhIcon("compass-fill", size = 18.dp, tint = PsyColors.group("dissociative"))
+                    Column(Modifier.weight(1f)) {
+                        Text(pack.t("tour.replay"), fontSize = 15.5.sp, fontWeight = FontWeight.SemiBold)
+                        Text(pack.t("tour.replayHint"), fontSize = 12.5.sp, lineHeight = 17.sp, color = PsyColors.fgMute)
+                    }
+                    PhIcon("caret-right-bold", size = 12.dp, tint = PsyColors.fgMute)
+                }
+            }
+        }
+
+        if (updater != null) {
+            item {
+                DataPackUpdateGroup(
+                    updater = updater,
+                    substanceCount = pack.browseSubstances(prefs.showUnreviewed).size,
+                    countryCount = maxOf(country.countries.size, updater.activeManifest?.countryCount ?: 50),
+                    onReload = { scope.launch { onReloadDataPack() } },
+                )
             }
         }
 
@@ -286,6 +328,154 @@ fun SettingsScreen(
                 color = PsyColors.fgMute,
                 modifier = Modifier.widthIn(max = 640.dp).padding(horizontal = 32.dp, vertical = 16.dp),
             )
+        }
+    }
+}
+
+@Composable
+private fun DataPackUpdateGroup(
+    updater: DataPackUpdater,
+    substanceCount: Int,
+    countryCount: Int,
+    onReload: () -> Unit,
+) {
+    val pack = LocalPack.current
+    val scope = rememberCoroutineScope()
+    val activeDate = updater.formattedActiveDate(pack.locale)
+
+    Group(
+        title = pack.t("datapack.sectionTitle"),
+        footer = pack.t("datapack.privacyFooter"),
+    ) {
+        Column(
+            Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.Top,
+            ) {
+                PhIcon("shield-check-fill", size = 20.dp, tint = PsyColors.group("psychedelic"))
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                    Text(pack.t("datapack.offlineReadyTitle"), fontSize = 15.5.sp, fontWeight = FontWeight.SemiBold)
+                    Text(
+                        pack.t(
+                            "datapack.offlineReadyBody",
+                            "substances" to "$substanceCount",
+                            "countries" to "$countryCount",
+                        ),
+                        fontSize = 13.sp,
+                        lineHeight = 18.sp,
+                        color = PsyColors.fgMute,
+                    )
+                    Text(
+                        pack.t(
+                            if (updater.isUsingDownloadedOverlay) "datapack.sourceUpdated" else "datapack.sourceBundled",
+                            "date" to activeDate,
+                        ),
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = if (updater.isUsingDownloadedOverlay) PsyColors.safe else PsyColors.fgMute,
+                    )
+                }
+            }
+
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .defaultMinSize(minHeight = 48.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Column(Modifier.weight(1f)) {
+                    Text(pack.t("datapack.autoCheckTitle"), fontSize = 15.sp, fontWeight = FontWeight.Medium)
+                    Text(pack.t("datapack.autoCheckSubtitle"), fontSize = 12.sp, lineHeight = 16.sp, color = PsyColors.fgMute)
+                }
+                Switch(
+                    checked = updater.autoCheckEnabled,
+                    onCheckedChange = { updater.setAutoCheck(it) },
+                    colors = SwitchDefaults.colors(checkedTrackColor = PsyColors.safe, checkedThumbColor = PsyColors.ink),
+                    modifier = Modifier.testTag("datapack-autocheck-switch"),
+                )
+            }
+
+            val statusInfo: Triple<String, String, androidx.compose.ui.graphics.Color>? = when (val s = updater.status) {
+                DataPackUpdater.Status.Idle -> null
+                DataPackUpdater.Status.Checking -> Triple(pack.t("datapack.checking"), "arrows-clockwise-bold", PsyColors.fgMute)
+                DataPackUpdater.Status.Downloading -> Triple(pack.t("datapack.downloading"), "cloud-arrow-down-fill", PsyColors.safe)
+                is DataPackUpdater.Status.UpToDate -> Triple(pack.t("datapack.upToDate", "date" to s.date), "check-circle-fill", PsyColors.group("psychedelic"))
+                is DataPackUpdater.Status.UpdateAvailable -> Triple(pack.t("datapack.updateAvailable", "date" to s.date), "cloud-arrow-down-fill", PsyColors.safe)
+                is DataPackUpdater.Status.Updated -> Triple(pack.t("datapack.updatedSuccess", "date" to s.date), "cloud-check-fill", PsyColors.group("psychedelic"))
+                DataPackUpdater.Status.OfflineError -> Triple(pack.t("datapack.errorOffline"), "wifi-slash-bold", PsyColors.status("caution"))
+                DataPackUpdater.Status.VerifyError -> Triple(pack.t("datapack.errorVerify"), "warning-fill", PsyColors.emergency)
+                DataPackUpdater.Status.ResetDone -> Triple(pack.t("datapack.resetDone"), "check-circle-fill", PsyColors.group("psychedelic"))
+            }
+
+            if (statusInfo != null) {
+                val (msg, icon, color) = statusInfo
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    if (updater.isBusy) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(16.dp),
+                            strokeWidth = 2.dp,
+                            color = PsyColors.safe,
+                        )
+                    } else {
+                        PhIcon(icon, size = 16.dp, tint = color)
+                    }
+                    Text(msg, fontSize = 13.sp, lineHeight = 17.sp, color = color)
+                }
+            }
+
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                if (updater.hasPendingUpdate) {
+                    FilledTonalButton(
+                        onClick = {
+                            scope.launch {
+                                updater.downloadAndInstallUpdate(pack.locale) { onReload() }
+                            }
+                        },
+                        enabled = !updater.isBusy,
+                        modifier = Modifier.defaultMinSize(minHeight = 48.dp).testTag("datapack-download-now"),
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            PhIcon("cloud-arrow-down-fill", size = 16.dp, tint = PsyColors.safe)
+                            Text(pack.t("datapack.downloadNow"), fontWeight = FontWeight.Bold)
+                        }
+                    }
+                } else {
+                    FilledTonalButton(
+                        onClick = {
+                            scope.launch { updater.checkForUpdates(pack.locale) }
+                        },
+                        enabled = !updater.isBusy,
+                        modifier = Modifier.defaultMinSize(minHeight = 48.dp).testTag("datapack-check-updates"),
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            PhIcon("arrows-clockwise-bold", size = 15.dp, tint = PsyColors.fg)
+                            Text(pack.t("datapack.checkNow"), fontWeight = FontWeight.SemiBold)
+                        }
+                    }
+                }
+
+                if (updater.isUsingDownloadedOverlay) {
+                    TextButton(
+                        onClick = {
+                            scope.launch { updater.resetToBundled { onReload() } }
+                        },
+                        enabled = !updater.isBusy,
+                        modifier = Modifier.defaultMinSize(minHeight = 48.dp).testTag("datapack-reset-bundled"),
+                    ) {
+                        Text(pack.t("datapack.resetBundled"), color = PsyColors.emergency, fontWeight = FontWeight.SemiBold)
+                    }
+                }
+            }
         }
     }
 }

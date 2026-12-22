@@ -35,6 +35,7 @@ import androidx.core.os.LocaleListCompat
 import cards.psy.app.data.BodyProfileStore
 import cards.psy.app.data.BrowseMode
 import cards.psy.app.data.DataPack
+import cards.psy.app.data.DataPackUpdater
 import cards.psy.app.data.LocalInfoStore
 import cards.psy.app.data.PreferencesStore
 import cards.psy.app.data.SupportedLocales
@@ -46,11 +47,13 @@ import cards.psy.app.ui.LocalBody
 import cards.psy.app.ui.LocalCountry
 import cards.psy.app.ui.LocalPack
 import cards.psy.app.ui.LocalPrefs
+import cards.psy.app.ui.LocalUpdater
 import cards.psy.app.ui.PsyCardsApp
 import cards.psy.app.ui.PsyNavigator
 import cards.psy.app.ui.SubjectiveEffectRoute
 import cards.psy.app.ui.SubstanceRoute
 import cards.psy.app.ui.SubstancesRoute
+import cards.psy.app.ui.components.GuidedTourOverlay
 import cards.psy.app.ui.components.PsySplashScreen
 import cards.psy.app.ui.rememberPsyNavigationState
 import cards.psy.app.ui.theme.PsyCardsTheme
@@ -85,6 +88,7 @@ class MainActivity : AppCompatActivity() {
         val prefs = getSharedPreferences("psy.cards", Context.MODE_PRIVATE)
         val body = BodyProfileStore(prefs)
         val appPrefs = PreferencesStore(prefs)
+        val updater = DataPackUpdater(assets = assets, filesDir = filesDir, prefs = prefs)
         val regions = deviceRegions()
 
         val animationsDisabled = runCatching {
@@ -99,7 +103,7 @@ class MainActivity : AppCompatActivity() {
 
             LaunchedEffect(Unit) {
                 if (!splashMinElapsed) {
-                    delay(1380L)
+                    delay(1480L)
                     splashMinElapsed = true
                 }
             }
@@ -107,13 +111,28 @@ class MainActivity : AppCompatActivity() {
             LaunchedEffect(locale) {
                 if (loadedPack == null || loadedCountries == null) {
                     val (pack, countries) = withContext(Dispatchers.IO) {
-                        val p = DataPack.load(assets, locale)
-                        val c = cachedCountries ?: LocalInfoStore.load(assets).also { cachedCountries = it }
+                        val overlay = DataPackUpdater.resolveActiveOverlayDir(assets, filesDir)
+                        val p = DataPack.load(assets, locale, overlay)
+                        val c = cachedCountries ?: LocalInfoStore.load(assets, overlay).also { cachedCountries = it }
                         p to c
                     }
                     loadedPack = pack
                     loadedCountries = countries
                 }
+                updater.maybeAutoCheckOnLaunch(locale)
+            }
+
+            suspend fun reloadActiveDataPack() {
+                val (pack, countries) = withContext(Dispatchers.IO) {
+                    DataPack.invalidateCache()
+                    val overlay = DataPackUpdater.resolveActiveOverlayDir(assets, filesDir)
+                    val p = DataPack.load(assets, locale, overlay)
+                    val c = LocalInfoStore.load(assets, overlay)
+                    cachedCountries = c
+                    p to c
+                }
+                loadedPack = pack
+                loadedCountries = countries
             }
 
             val pack = loadedPack
@@ -131,6 +150,8 @@ class MainActivity : AppCompatActivity() {
                         val incomingUri = pendingLink.value
                         LaunchedEffect(incomingUri, pack) {
                             if (incomingUri != null) {
+                                // Never block an incoming QR / card deep link with the first-launch tour.
+                                if (appPrefs.isShowingTour) appPrefs.completeTour()
                                 pendingLink.value = null
                                 openDeepLink(
                                     uri = incomingUri,
@@ -147,6 +168,7 @@ class MainActivity : AppCompatActivity() {
 
                         CompositionLocalProvider(
                             LocalPack provides pack,
+                            LocalUpdater provides updater,
                             LocalBody provides body,
                             LocalCountry provides country,
                             LocalPrefs provides appPrefs,
@@ -160,7 +182,19 @@ class MainActivity : AppCompatActivity() {
                                         selectedKey = it
                                         prefs.edit { putString(SELECTED_KEY, it) }
                                     },
+                                    onReloadDataPack = { reloadActiveDataPack() },
                                 )
+
+                                AnimatedVisibility(
+                                    visible = !showSplash && appPrefs.isShowingTour && pendingLink.value == null,
+                                    enter = EnterTransition.None,
+                                    exit = fadeOut(tween(260)),
+                                ) {
+                                    GuidedTourOverlay(
+                                        reduceMotion = animationsDisabled,
+                                        onFinish = { appPrefs.completeTour() },
+                                    )
+                                }
                             }
                         }
                     }
@@ -170,7 +204,10 @@ class MainActivity : AppCompatActivity() {
                         enter = EnterTransition.None,
                         exit = fadeOut(tween(360)) + scaleOut(tween(360), targetScale = 1.03f),
                     ) {
-                        PsySplashScreen(reduceMotion = animationsDisabled)
+                        PsySplashScreen(
+                            reduceMotion = animationsDisabled,
+                            tagline = pack?.t("tour.splashTagline") ?: "Harm reduction, on two sides of a card",
+                        )
                     }
                 }
             }

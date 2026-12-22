@@ -13,6 +13,7 @@
  * Card data mirrors packages/web/src/data/harm-reduction.ts (getCardData) and
  * reuses the web's own dose parser, so every platform shows the same numbers.
  */
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -210,6 +211,14 @@ const UI_ICONS = [
   "person-simple-bold",
   "first-aid-fill",
   "clipboard-text-fill",
+  "cloud-arrow-down-fill",
+  "cloud-check-fill",
+  "wifi-slash-bold",
+  "compass-fill",
+  "arrows-left-right-bold",
+  "arrow-counter-clockwise-bold",
+  "check-circle-fill",
+  "shield-check-fill",
 ];
 
 const LEGAL_STATUSES = ["legal", "medical", "decriminalised", "grey", "illegal", "unknown"];
@@ -407,14 +416,29 @@ function readSharedJsonIfExists(relativePath, fallback) {
 }
 
 function writeJson(filePath, data) {
+  const raw = JSON.stringify(data, null, 2) + "\n";
   fs.mkdirSync(path.dirname(filePath), { recursive: true });
-  fs.writeFileSync(filePath, JSON.stringify(data, null, 2) + "\n");
+  fs.writeFileSync(filePath, raw);
+  return raw;
 }
 
 function writeCompactMapJson(filePath, map) {
-  fs.mkdirSync(path.dirname(filePath), { recursive: true });
   const lines = Object.entries(map).map(([k, v]) => `  ${JSON.stringify(k)}: ${JSON.stringify(v)}`);
-  fs.writeFileSync(filePath, `{\n${lines.join(",\n")}\n}\n`);
+  const raw = `{\n${lines.join(",\n")}\n}\n`;
+  fs.mkdirSync(path.dirname(filePath), { recursive: true });
+  fs.writeFileSync(filePath, raw);
+  return raw;
+}
+
+function hashFileEntry(logicalPath, raw) {
+  const sha256 = crypto.createHash("sha256").update(raw, "utf8").digest("hex");
+  const size = Buffer.byteLength(raw, "utf8");
+  const slug = logicalPath.replace(/\.json$/, "").replace(/\//g, "__");
+  return {
+    sha256,
+    size,
+    url: `/datapack/files/${slug}.${sha256.slice(0, 8)}.json`,
+  };
 }
 
 function uniqueStrings(values) {
@@ -2095,16 +2119,20 @@ function main() {
   const iconSet = new Set(UI_ICONS);
 
   const outputRoots = [dataPackRoot, ...(hasAndroid ? [path.join(androidRoot, "assets/datapack")] : [])];
+  const manifestFiles = {};
   const manifest = {
     version: DATAPACK_VERSION,
+    contentHash: "",
     generatedAt: new Date().toISOString(),
     locales: LOCALES,
     substanceCount: 0,
     coreSubstanceCount: 0,
     extensionSubstanceCount: 0,
+    countryCount: 0,
     effectCount: Object.keys(subjectiveEffectsMeta).length,
     illustrationCount: 0,
     timezoneCount: 0,
+    files: manifestFiles,
   };
 
   for (const locale of LOCALES) {
@@ -2139,6 +2167,7 @@ function main() {
     const cards = buildCards({ localeBundle, enBundle, columns, specialEntries, matrix, drugs, hr, substancesData, subjectiveEffectsMeta, neuroplasticity, aftercareFile, reagentsFile, effectIcon, iconSet, extensions, knowdrugs, dosewiki });
     const effectsCatalog = buildEffectsCatalog(localeBundle, enBundle, columns, subjectiveEffectsMeta, dosewiki);
     const labelOf = Object.fromEntries([...columns, ...specialEntries].map((column) => [column.key, column.label]));
+    const flattenedUi = Object.fromEntries(flattenMessages(localeBundle.ui));
 
     const files = {
       "substances.json": {
@@ -2192,13 +2221,17 @@ function main() {
         defaultSearchKeys: DEFAULT_SEARCH_KEYS,
         effectCategoryOrder: EFFECT_CATEGORY_ORDER,
       },
+      "ui.json": flattenedUi,
     };
 
-    for (const root of outputRoots) {
-      for (const [name, data] of Object.entries(files)) writeJson(path.join(root, locale, name), data);
+    for (const [name, data] of Object.entries(files)) {
+      let raw = "";
+      for (const root of outputRoots) {
+        raw = writeJson(path.join(root, locale, name), data);
+      }
+      manifestFiles[`${locale}/${name}`] = hashFileEntry(`${locale}/${name}`, raw);
     }
     writeIosStrings(locale, localeBundle.ui);
-    writeAndroidStrings(locale, localeBundle.ui);
     manifest.substanceCount = substanceList.length;
     manifest.coreSubstanceCount = substanceList.filter((s) => s.origin === "tripsit").length;
     manifest.extensionSubstanceCount = substanceList.filter((s) => s.origin === "extension").length;
@@ -2206,18 +2239,31 @@ function main() {
   }
 
   const local = buildLocalInfo(prices, advocacyFile, knowdrugs);
-  for (const root of outputRoots) writeJson(path.join(root, "local.json"), local);
-  console.log(`Wrote local info (${Object.keys(local.countries).length} countries)`);
+  manifest.countryCount = Object.keys(local.countries).length;
+  let localRaw = "";
+  for (const root of outputRoots) localRaw = writeJson(path.join(root, "local.json"), local);
+  manifestFiles["local.json"] = hashFileEntry("local.json", localRaw);
+  console.log(`Wrote local info (${manifest.countryCount} countries)`);
 
   const effectIllustrations = buildEffectIllustrations();
   manifest.illustrationCount = Object.keys(effectIllustrations.illustrations).length;
-  for (const root of outputRoots) writeJson(path.join(root, "effect-illustrations.json"), effectIllustrations);
+  let illusRaw = "";
+  for (const root of outputRoots) illusRaw = writeJson(path.join(root, "effect-illustrations.json"), effectIllustrations);
+  manifestFiles["effect-illustrations.json"] = hashFileEntry("effect-illustrations.json", illusRaw);
   console.log(`Wrote effect illustrations (${manifest.illustrationCount} motifs)`);
 
   const timezoneCoords = readJson("packages/web/src/data/timezone-coords.json");
   manifest.timezoneCount = Object.keys(timezoneCoords).length;
-  for (const root of outputRoots) writeCompactMapJson(path.join(root, "timezone-coords.json"), timezoneCoords);
+  let tzRaw = "";
+  for (const root of outputRoots) tzRaw = writeCompactMapJson(path.join(root, "timezone-coords.json"), timezoneCoords);
+  manifestFiles["timezone-coords.json"] = hashFileEntry("timezone-coords.json", tzRaw);
   console.log(`Wrote timezone coords (${manifest.timezoneCount} zones)`);
+
+  const hashSummary = Object.keys(manifestFiles)
+    .sort()
+    .map((key) => `${key}:${manifestFiles[key].sha256}`)
+    .join("\n");
+  manifest.contentHash = crypto.createHash("sha256").update(hashSummary, "utf8").digest("hex");
 
   for (const root of outputRoots) writeJson(path.join(root, "manifest.json"), manifest);
   const iconCount = writeIcons(iconSet, substancesData);

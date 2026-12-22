@@ -11,6 +11,7 @@
     "brand:render": "node packages/shared/scripts/render-brand-assets.mjs",
     "brand:animate": "node packages/shared/scripts/render-animated-logo.mjs",
     "brand:opengraph": "node packages/web/scripts/generate-opengraph.mjs",
+    "store:assets": "node --experimental-strip-types packages/web/scripts/generate-store-assets.mjs",
     "hdr:web": "pnpm --filter @psy.cards/shared hdr:web",
     "test:holograms": "pnpm --filter @psy.cards/web test:holograms",
     "test:cards": "pnpm --filter @psy.cards/web test:cards",
