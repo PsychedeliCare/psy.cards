@@ -349,6 +349,7 @@ html[data-color-scheme="light"] .body-dock-fab {
   position: fixed;
   inset: auto 0 0;
   width: min(30rem, 100vw);
+  height: fit-content;
   max-height: min(80dvh, 40rem);
   margin: auto auto 0;
   padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px));
@@ -357,8 +358,18 @@ html[data-color-scheme="light"] .body-dock-fab {
   color: var(--color-fg);
   background: color-mix(in oklab, var(--color-ink-2) 96%, transparent);
   box-shadow: 0 -20px 60px -20px rgb(0 0 0 / 0.7);
-  overflow: auto;
+  overflow: hidden;
   overscroll-behavior: contain;
+}
+
+.country-picker:popover-open {
+  display: flex;
+  flex-direction: column;
+}
+
+html[data-color-scheme="light"] .country-picker {
+  background: color-mix(in oklab, #ffffff 97%, transparent);
+  box-shadow: 0 20px 60px -20px rgb(0 0 0 / 0.28);
 }
 
 @media (min-width: 640px) {
@@ -377,6 +388,7 @@ html[data-color-scheme="light"] .body-dock-fab {
 }
 
 .country-picker__head {
+  flex: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -409,6 +421,7 @@ html[data-color-scheme="light"] .body-dock-fab {
 
 .country-picker__hint,
 .country-picker__note {
+  flex: none;
   margin: 6px 0 12px;
   color: var(--color-fg-mute);
   font-size: 13px;
@@ -421,12 +434,17 @@ html[data-color-scheme="light"] .body-dock-fab {
 }
 
 .country-picker__list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
   gap: 4px;
   margin: 0;
-  padding: 0;
+  padding: 0 2px 0 0;
   list-style: none;
+  scrollbar-width: thin;
 }
 
 .country-picker__list button {

@@ -37,6 +37,7 @@ const iosRoot = path.join(monorepoRoot, "packages/ios/PsyCards");
 const dataPackRoot = path.join(iosRoot, "Resources/DataPack");
 const iosPhosphorRoot = path.join(iosRoot, "Resources/Assets.xcassets/Phosphor");
 const iosHologramsRoot = path.join(iosRoot, "Resources/Assets.xcassets/Holograms");
+const iosRecoveryRoot = path.join(iosRoot, "Resources/Assets.xcassets/Recovery");
 const androidRoot = path.join(monorepoRoot, "packages/android/app/src/main");
 const hasAndroid = fs.existsSync(path.join(monorepoRoot, "packages/android"));
 
@@ -206,6 +207,9 @@ const UI_ICONS = [
   "aperture-bold",
   "pill-fill",
   "drop-fill",
+  "person-simple-bold",
+  "first-aid-fill",
+  "clipboard-text-fill",
 ];
 
 const LEGAL_STATUSES = ["legal", "medical", "decriminalised", "grey", "illegal", "unknown"];
@@ -1016,8 +1020,32 @@ function buildComboSlangLookup(extended) {
   };
 }
 
+function buildSosUiStrings(locale) {
+  const enTools = readSharedJsonIfExists("i18n/tools/en.json", {});
+  const locTools = locale === "en" ? enTools : readSharedJsonIfExists(`i18n/tools/${locale}.json`, {});
+  const pickList = (locArr, enArr) => {
+    const base = Array.isArray(enArr) ? enArr : [];
+    const over = Array.isArray(locArr) && locArr.length === base.length ? locArr : base;
+    return Object.fromEntries(over.map((item, index) => [String(index + 1), String(item || base[index] || "")]));
+  };
+  return {
+    title: locTools.hub?.names?.sos ?? enTools.hub?.names?.sos ?? "Emergency",
+    recoveryTitle: locTools.sos?.recoveryTitle ?? enTools.sos?.recoveryTitle ?? "Recovery position",
+    recoveryLead: locTools.sos?.recoveryLead ?? enTools.sos?.recoveryLead ?? "",
+    recovery: pickList(locTools.sos?.recovery, enTools.sos?.recovery),
+    whileWaiting: locTools.sos?.whileWaiting ?? enTools.sos?.whileWaiting ?? "While you wait",
+    steps: pickList(locTools.sos?.steps, enTools.sos?.steps),
+    tellTitle: locTools.sos?.tellTitle ?? enTools.sos?.tellTitle ?? "What to tell paramedics",
+    tell: pickList(locTools.sos?.tell, enTools.sos?.tell),
+    tellNote: locTools.sos?.tellNote ?? enTools.sos?.tellNote ?? "",
+  };
+}
+
 function buildLocaleBundle(locale) {
-  const ui = readSharedJson(`i18n/ui/${locale}.json`);
+  const ui = {
+    ...readSharedJson(`i18n/ui/${locale}.json`),
+    sos: buildSosUiStrings(locale),
+  };
   const tripsit = readJson(`drugs/translations/${locale}.json`);
   return {
     locale,
@@ -1783,10 +1811,12 @@ function writeIcons(iconSet, substancesData) {
     });
   }
   syncIosHolograms();
+  syncIosRecovery();
 
   if (hasAndroid) {
     const hologramSlugs = syncAndroidHolograms();
-    writeAndroidAssetIndex(icons.map(({ asset }) => asset), substancesData, hologramSlugs);
+    const recoveryCount = syncAndroidRecovery();
+    writeAndroidAssetIndex(icons.map(({ asset }) => asset), substancesData, hologramSlugs, recoveryCount);
     const drawables = path.join(androidRoot, "res/drawable");
     fs.mkdirSync(drawables, { recursive: true });
     for (const file of fs.readdirSync(drawables)) {
@@ -1848,11 +1878,53 @@ function syncAndroidHolograms() {
   return slugs;
 }
 
+function syncIosRecovery() {
+  const srcDir = path.join(monorepoRoot, "packages/web/public/assets/tools");
+  fs.rmSync(iosRecoveryRoot, { recursive: true, force: true });
+  if (!fs.existsSync(srcDir)) return;
+  fs.mkdirSync(iosRecoveryRoot, { recursive: true });
+  writeJson(path.join(iosRecoveryRoot, "Contents.json"), {
+    info: { author: "xcode", version: 1 },
+    properties: { "provides-namespace": false },
+  });
+  for (const step of [1, 2, 3, 4]) {
+    const src = path.join(srcDir, `recovery-${step}.png`);
+    if (!fs.existsSync(src)) continue;
+    const assetName = `recovery_${step}`;
+    const dir = path.join(iosRecoveryRoot, `${assetName}.imageset`);
+    fs.mkdirSync(dir, { recursive: true });
+    fs.copyFileSync(src, path.join(dir, `${assetName}.png`));
+    writeJson(path.join(dir, "Contents.json"), {
+      images: [{ filename: `${assetName}.png`, idiom: "universal" }],
+      info: { author: "xcode", version: 1 },
+      properties: { "template-rendering-intent": "template" },
+    });
+  }
+}
+
+function syncAndroidRecovery() {
+  const srcDir = path.join(monorepoRoot, "packages/web/public/assets/tools");
+  const dstDir = path.join(androidRoot, "res/drawable-nodpi");
+  fs.mkdirSync(dstDir, { recursive: true });
+  for (const file of fs.readdirSync(dstDir)) {
+    if (/^recovery_\d+\.png$/.test(file)) fs.rmSync(path.join(dstDir, file));
+  }
+  if (!fs.existsSync(srcDir)) return 0;
+  let count = 0;
+  for (const step of [1, 2, 3, 4]) {
+    const src = path.join(srcDir, `recovery-${step}.png`);
+    if (!fs.existsSync(src)) continue;
+    fs.copyFileSync(src, path.join(dstDir, `recovery_${step}.png`));
+    count += 1;
+  }
+  return count;
+}
+
 /**
  * Resource ids by name, so the app never resolves drawables reflectively
  * (which would also defeat resource shrinking).
  */
-function writeAndroidAssetIndex(iconAssets, substances, hologramSlugs = []) {
+function writeAndroidAssetIndex(iconAssets, substances, hologramSlugs = [], recoveryCount = 0) {
   const resName = (asset) => asset.replace(/-/g, "_");
   const icons = iconAssets.map((asset) => `        "${asset.replace(/^(ph|status)-/, "$1:")}" to R.drawable.${resName(asset)},`);
   const molecules = Object.keys(substances).map((key) => {
@@ -1863,6 +1935,7 @@ function writeAndroidAssetIndex(iconAssets, substances, hologramSlugs = []) {
     const asset = `hologram_${slug.replace(/-/g, "_")}`;
     return `        "${slug}" to R.drawable.${asset},`;
   });
+  const recoverySteps = Array.from({ length: recoveryCount }, (_, index) => `        R.drawable.recovery_${index + 1},`);
   const source = `// Generated by packages/shared/scripts/build-datapack.mjs. Do not edit directly.
 package cards.psy.app.generated
 
@@ -1886,6 +1959,13 @@ ${molecules.join("\n")}
 object GeneratedHolograms {
     val bySlug: Map<String, Int> = mapOf(
 ${holograms.join("\n")}
+    )
+}
+
+/** ERC 4-step recovery-position monochrome engraving masks. */
+object GeneratedRecovery {
+    val steps: List<Int> = listOf(
+${recoverySteps.join("\n")}
     )
 }
 `;

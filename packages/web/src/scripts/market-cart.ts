@@ -128,20 +128,30 @@ function build(
   const close = h("button", { type: "button", class: "psy-sheet__btn psy-sheet__btn--quiet", text: ui("layout.close", undefined, "Close") });
   close.addEventListener("click", () => dialog.close());
 
+  const flagText = code ? [...code.toUpperCase()].map((c) => String.fromCodePoint(0x1f1e6 + c.charCodeAt(0) - 65)).join("") : "🌍";
+  const pickCountry = () => {
+    const picker = document.getElementById("country-picker") as (HTMLElement & { showPopover?: () => void }) | null;
+    if (!picker?.showPopover) return;
+    let reopened = false;
+    const reopen = () => {
+      if (reopened) return;
+      reopened = true;
+      document.removeEventListener("psy:country-change", reopen);
+      picker.removeEventListener("toggle", onToggle);
+      void open(trigger);
+    };
+    const onToggle = (ev: Event) => {
+      if ((ev as ToggleEvent).newState === "closed") reopen();
+    };
+    document.addEventListener("psy:country-change", reopen, { once: true });
+    picker.addEventListener("toggle", onToggle);
+    dialog.close();
+    picker.showPopover();
+  };
+
   if (!code || !info || !country) {
     const choose = h("button", { type: "button", class: "psy-sheet__btn", text: ui("cart.chooseCountry") });
-    choose.addEventListener("click", () => {
-      // Wait for the visitor to pick a country, then reopen the cart for them.
-      document.addEventListener(
-        "psy:country-change",
-        () => {
-          void open(trigger);
-        },
-        { once: true },
-      );
-      dialog.close();
-      (document.getElementById("country-picker") as (HTMLElement & { showPopover?: () => void }) | null)?.showPopover?.();
-    });
+    choose.addEventListener("click", pickCountry);
     dialog.replaceChildren(head, h("p", { text: ui("cart.noCountry") }), h("div", { class: "psy-sheet__actions" }, close, choose));
     return;
   }
@@ -212,8 +222,15 @@ function build(
     ),
   );
 
+  const countryBtn = h(
+    "button",
+    { type: "button", class: "psy-sheet__btn psy-sheet__btn--quiet", "aria-label": `${ui("country.title")}: ${country}` },
+    h("span", { "aria-hidden": "true", text: `${flagText} ` }),
+    h("span", { text: country }),
+  );
+  countryBtn.addEventListener("click", pickCountry);
   const more = h("a", { class: "psy-sheet__btn", href: marketHref, text: ui("cart.market") });
-  dialog.replaceChildren(head, rows, h("div", { class: "psy-sheet__actions" }, close, more));
+  dialog.replaceChildren(head, rows, h("div", { class: "psy-sheet__actions" }, countryBtn, close, more));
 }
 
 async function open(button: HTMLElement): Promise<void> {

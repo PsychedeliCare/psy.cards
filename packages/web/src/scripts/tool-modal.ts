@@ -69,13 +69,17 @@ const BACK_SVG =
 const CHEVRON_SVG =
   '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"></path></svg>';
 
+const CARET_DOWN_SVG =
+  '<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216.49 104.49l-80 80a12 12 0 0 1-17 0l-80-80a12 12 0 0 1 17-17L128 159l71.51-71.52a12 12 0 0 1 17 17Z"></path></svg>';
+
 const BRAND_FOOT =
-  '<footer class="tl-modal-foot"><span class="tl-modal-brand"><img src="/favicon.png" alt="" width="14" height="14" />psy.cards</span></footer>';
+  `<footer class="tl-modal-foot"><span class="tl-modal-brand"><img src="/favicon.png" alt="" width="14" height="14" />psy.cards</span><button type="button" class="psy-country-btn tl-modal-country" popovertarget="country-picker" data-country-button data-tool-modal-country hidden><span data-country-flag aria-hidden="true">🌍</span><span data-country-name>Country</span>${CARET_DOWN_SVG}</button></footer>`;
 
 function ensureDialog(): void {
   if (dialogEl) return;
   const dialog = document.createElement("ui-dialog") as HTMLElement & { open?: boolean };
   dialog.setAttribute("data-tool-modal-dialog", "");
+  dialog.setAttribute("persistent-elements", "[data-country-picker]");
   dialog.innerHTML = `
     <ui-dialog-backdrop class="tl-modal-backdrop" hidden></ui-dialog-backdrop>
     <ui-dialog-viewport class="tl-modal-viewport" hidden>
@@ -375,6 +379,9 @@ function teardownTool(): void {
     detailTriggersEl.replaceChildren();
     detailTriggersEl.hidden = true;
   }
+  dialogEl?.querySelectorAll<HTMLElement>("[data-tool-modal-country]").forEach((btn) => {
+    btn.hidden = true;
+  });
   if (bodyEl) bodyEl.replaceChildren();
 }
 
@@ -480,6 +487,9 @@ export async function openToolModal(
     detailTriggersEl.replaceChildren();
     detailTriggersEl.hidden = true;
   }
+  dialogEl.querySelectorAll<HTMLElement>("[data-tool-modal-country]").forEach((btn) => {
+    btn.hidden = true;
+  });
   bodyEl.innerHTML = `<p class="tl-modal-loading">${getUiString("dial.loading", "Loading…")}</p>`;
 
   if (options.pushUrl !== false && isExtrasPage()) {
@@ -539,8 +549,16 @@ export async function openToolModal(
     activeCleanup = cleanup;
 
     wireDetailsAndObservers();
+    const showsCountry = toolId === "sos";
+    dialogEl.querySelectorAll<HTMLElement>("[data-tool-modal-country]").forEach((btn) => {
+      btn.hidden = !showsCountry;
+    });
     const initialSide: Side =
-      toolId === "calm" && options.hash === "#sitter" && hasBackSide ? "back" : "front";
+      ((toolId === "calm" && options.hash === "#sitter") ||
+        (toolId === "sos" && options.hash === "#recovery")) &&
+      hasBackSide
+        ? "back"
+        : "front";
     setSide(initialSide);
     return true;
   } catch (error) {

@@ -33,6 +33,7 @@ import {
 import { knowdrugsSubstanceUrl } from "../../data/market";
 import { toolConstants } from "../../data/tool-constants";
 import { getUiMessages } from "../../i18n/load-locale";
+import { toolT } from "../../i18n/tools";
 import { t, tFormat } from "../../i18n/ui";
 import { isUnreviewed } from "../../../../../packages/shared/lib/extension-types";
 
@@ -65,6 +66,12 @@ const {
 } = Astro.props;
 
 const ui = getUiMessages(locale);
+const tt = toolT(locale);
+const emergencyNumber = t(locale, ui, "card.emergencyNumber");
+const emergencyTitle = tt.text("hub.names.sos");
+const recoverySteps = tt.list("sos.recovery");
+const waitingSteps = tt.list("sos.steps");
+const tellItems = tt.list("sos.tell");
 const unreviewed = isUnreviewed(data.review);
 const originLabel =
   data.review.origin === "extension"
@@ -418,7 +425,7 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
   </div>
 </div>
 
-<!-- Body configurator (sex, weight & country) -->
+<!-- Body configurator (sex & weight) -->
 <div class="psy-popover psy-popover--body" id={`${uid}-pop-body`} popover="manual" data-popover-slug="body" data-body-card>
   <header class="psy-popover__head">
     <div class="psy-popover__titles">
@@ -472,18 +479,6 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
           <Icon name="ph:plus-bold" aria-hidden="true" />
         </button>
       </div>
-    </section>
-
-    <section class="psy-popover__tile">
-      <div class="psy-body-row__head">
-        <h4 class="psy-popover__subhead">{t(locale, ui, "country.title")}</h4>
-        <button type="button" class="psy-country-btn" popovertarget="country-picker" data-country-button>
-          <span data-country-flag aria-hidden="true">🌍</span>
-          <span data-country-name>{t(locale, ui, "country.choose")}</span>
-          <Icon name="ph:caret-down-bold" aria-hidden="true" />
-        </button>
-      </div>
-      <p class="psy-popover__note">{t(locale, ui, "country.hint")}</p>
     </section>
 
     <section class="psy-popover__tile psy-body-privacy">
@@ -1052,6 +1047,9 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
   <div class="psy-popover__sheet">
   <div class="psy-popover__body">
     <ul class="psy-help" data-local-help-list></ul>
+    <section class="psy-popover__tile" data-local-help-empty hidden>
+      <p class="psy-popover__note" data-local-help-empty-text>{t(locale, ui, "country.prompt")}</p>
+    </section>
   </div>
 
   <footer class="psy-popover__foot">
@@ -1059,17 +1057,21 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
       <img src="/favicon.png" alt="" width="14" height="14" />
       {t(locale, ui, "card.brand")}
     </span>
-    <span class="psy-popover__foot-meta">{t(locale, ui, "card.help")}</span>
+    <button type="button" class="psy-country-btn" popovertarget="country-picker" data-country-button>
+      <span data-country-flag aria-hidden="true">🌍</span>
+      <span data-country-name>{t(locale, ui, "country.choose")}</span>
+      <Icon name="ph:caret-down-bold" aria-hidden="true" />
+    </button>
   </footer>
   </div>
 </div>
 
-<!-- Will police come? -->
-<div class="psy-popover" id={`${uid}-pop-calling`} popover="manual" data-popover-slug="emergency" data-local-calling-popover>
+<!-- Emergency resources & recovery position -->
+<div class="psy-popover psy-popover--emergency" id={`${uid}-pop-calling`} popover="manual" data-popover-slug="emergency" data-local-calling-popover>
   <header class="psy-popover__head">
     <div class="psy-popover__titles">
       <p class="psy-popover__kicker">{displayName}</p>
-      <h3>{t(locale, ui, "card.policeQuestion")}</h3>
+      <h3 data-local-emergency-title data-base-title={emergencyTitle}>{emergencyTitle}</h3>
     </div>
     <button type="button" class="psy-popover__close" popovertarget={`${uid}-pop-calling`} popovertargetaction="hide" aria-label={closeLabel}>
       <Icon name="ph:x-bold" aria-hidden="true" />
@@ -1078,14 +1080,77 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
 
   <div class="psy-popover__sheet">
   <div class="psy-popover__body">
-    <section class="psy-popover__tile">
-      <p class="psy-popover__lead" data-local-calling-text></p>
+    <section class="psy-popover__tile psy-emergency-pop__calls">
+      <div class="psy-emergency-pop__call-row">
+        <a
+          class="psy-call psy-emergency-pop__call"
+          href={`tel:${emergencyNumber}`}
+          aria-label={tFormat(locale, ui, "card.call", { number: emergencyNumber })}
+          data-local-call
+        >
+          <Icon name="ph:phone-call-fill" aria-hidden="true" />
+          <span data-local-call-full>{tFormat(locale, ui, "card.call", { number: emergencyNumber })}</span>
+        </a>
+        <a class="psy-emergency-pop__poison" data-local-poison hidden>
+          <Icon name="ph:first-aid-kit-fill" aria-hidden="true" />
+          <span data-local-poison-label></span>
+        </a>
+      </div>
+      <p class="psy-popover__note" data-local-poison-note hidden></p>
     </section>
+
+    <section class="psy-popover__tile psy-recovery-tile">
+      <h4 class="psy-popover__subhead psy-popover__subhead--icon">
+        <Icon name="ph:person-simple-bold" aria-hidden="true" />
+        {tt.text("sos.recoveryTitle")}
+      </h4>
+      <p class="psy-popover__note">{tt.text("sos.recoveryLead")}</p>
+      <ol class="psy-recovery">
+        {recoverySteps.map((step, index) => (
+          <li>
+            <span
+              class="psy-recovery__art"
+              style={`--recovery-mask: url(/assets/tools/recovery-${index + 1}.png)`}
+              aria-hidden="true"
+            />
+            <p><b aria-hidden="true">{index + 1}</b>{step}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
     <section class="psy-popover__tile">
+      <h4 class="psy-popover__subhead psy-popover__subhead--icon">
+        <Icon name="ph:first-aid-fill" aria-hidden="true" />
+        {tt.text("sos.whileWaiting")}
+      </h4>
+      <ol class="psy-emergency-pop__list psy-emergency-pop__list--numbered">
+        {waitingSteps.map((step) => <li data-emergency-text>{step}</li>)}
+      </ol>
+    </section>
+
+    <section class="psy-popover__tile">
+      <h4 class="psy-popover__subhead psy-popover__subhead--icon">
+        <Icon name="ph:clipboard-text-fill" aria-hidden="true" />
+        {tt.text("sos.tellTitle")}
+      </h4>
+      <ul class="psy-emergency-pop__list">
+        {tellItems.map((item) => <li>{item}</li>)}
+      </ul>
+      <p class="psy-popover__note">{tt.text("sos.tellNote")}</p>
+    </section>
+
+    <section class="psy-popover__tile" data-local-calling-section hidden>
+      <h4 class="psy-popover__subhead psy-popover__subhead--icon">
+        <Icon name="ph:scales-fill" aria-hidden="true" />
+        {t(locale, ui, "card.policeQuestion")}
+      </h4>
+      <p data-local-calling-text></p>
       <p class="psy-popover__note">{t(locale, ui, "card.legalDisclaimer")}</p>
     </section>
+
     <div class="psy-extra-row">
-      <a class="psy-extra-btn psy-extra-btn--sos" href={localePath(locale, "/tools/sos")}>
+      <a class="psy-extra-btn psy-extra-btn--sos" href={`${localePath(locale, "/tools/sos")}#recovery`}>
         <Icon name="ph:siren-fill" aria-hidden="true" />
         {t(locale, ui, "card.sosOpen")}
       </a>
@@ -1105,7 +1170,11 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
       <img src="/favicon.png" alt="" width="14" height="14" />
       {t(locale, ui, "card.brand")}
     </span>
-    <span class="psy-popover__foot-meta">{t(locale, ui, "card.emergency")}</span>
+    <button type="button" class="psy-country-btn" popovertarget="country-picker" data-country-button>
+      <span data-country-flag aria-hidden="true">🌍</span>
+      <span data-country-name>{t(locale, ui, "country.choose")}</span>
+      <Icon name="ph:caret-down-bold" aria-hidden="true" />
+    </button>
   </footer>
   </div>
 </div>
@@ -1125,12 +1194,13 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
   <div class="psy-popover__sheet">
   <div class="psy-popover__body">
     <section class="psy-popover__tile">
-      <p class="psy-legal psy-legal--popover">
+      <p class="psy-legal psy-legal--popover" data-local-legal-pop-status>
         <span class="psy-legal__status" data-local-status></span>
         <span class="psy-legal__note" data-local-note></span>
       </p>
       <p data-local-summary></p>
       <p data-local-drug-checking></p>
+      <p class="psy-popover__note" data-local-legal-pop-empty hidden>{t(locale, ui, "country.prompt")}</p>
     </section>
 
     <div class="psy-extra-row">
@@ -1152,7 +1222,7 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
       )}
     </div>
 
-    <section class="psy-popover__tile">
+    <section class="psy-popover__tile" data-local-legal-pop-sources>
       <h4 class="psy-popover__subhead">{t(locale, ui, "card.legalSources")}</h4>
       <ul class="psy-popover__sources" data-local-sources></ul>
       <p class="psy-popover__note">{t(locale, ui, "card.legalDisclaimer")} <span data-local-asof></span></p>
@@ -1164,7 +1234,11 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
       <img src="/favicon.png" alt="" width="14" height="14" />
       {t(locale, ui, "card.brand")}
     </span>
-    <span class="psy-popover__foot-meta">{t(locale, ui, "card.legal")}</span>
+    <button type="button" class="psy-country-btn" popovertarget="country-picker" data-country-button>
+      <span data-country-flag aria-hidden="true">🌍</span>
+      <span data-country-name>{t(locale, ui, "country.choose")}</span>
+      <Icon name="ph:caret-down-bold" aria-hidden="true" />
+    </button>
   </footer>
   </div>
 </div>

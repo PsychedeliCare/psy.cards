@@ -644,7 +644,7 @@ function setBackgroundInert(inert: boolean): void {
   if (inert) {
     backgroundElements = Array.from(document.body.children).filter(
       (element): element is HTMLElement => element instanceof HTMLElement &&
-        !element.matches("script, [data-modal-slot], .search-root, .search-palette, [data-body-dock], [data-body-show]") &&
+        !element.matches("script, [data-modal-slot], .search-root, .search-palette, [data-body-dock], [data-body-show], [data-country-picker]") &&
         !element.contains(document.querySelector("[data-modal-root]")) && !element.inert
     );
     for (const element of backgroundElements) element.inert = true;
@@ -901,21 +901,30 @@ function handleKeydown(event: KeyboardEvent): void {
   const root = document.querySelector<HTMLElement>("[data-modal-root]");
   if (!root || root.getAttribute("data-open") !== "true") return;
   if (event.key === "Escape") {
-    // An open popover (routes, comparison) closes first.
-    if (root.querySelector(":popover-open")) return;
+    // An open popover (routes, comparison, country picker) closes first.
+    if (root.querySelector(":popover-open") || document.querySelector("[data-country-picker]:popover-open")) return;
     event.preventDefault();
     handleClose();
   } else if (event.key === "Tab") {
+    const picker = document.querySelector<HTMLElement>("[data-country-picker]:popover-open");
     const panel = root.querySelector<HTMLElement>("[data-modal-panel]")!;
     const selector = 'a[href], button, input, select, textarea, summary, [tabindex="0"]';
-    // The body dock stays usable while a card is open.
-    const dock = document.querySelector<HTMLElement>("[data-body-dock]:not([hidden]), [data-body-show]:not([hidden])");
-    const focusable = [panel, ...(dock ? [dock] : [])]
+    // When the country picker is open, cycle focus inside it; otherwise keep focus in the modal (+ optional dock).
+    const scopes = picker
+      ? [picker]
+      : [
+          panel,
+          ...Array.from(
+            document.querySelectorAll<HTMLElement>("[data-body-dock]:not([hidden]), [data-body-show]:not([hidden])")
+          ),
+        ];
+    const focusable = scopes
       .flatMap((scope) => Array.from(scope.matches(selector) ? [scope] : scope.querySelectorAll<HTMLElement>(selector)))
       .filter((element) => !element.hasAttribute("disabled") && element.tabIndex >= 0 && element.getClientRects().length && getComputedStyle(element).visibility !== "hidden");
     const first = focusable[0];
     const last = focusable.at(-1);
-    if (event.shiftKey && (document.activeElement === first || document.activeElement === panel)) {
+    const activeRoot = picker ?? panel;
+    if (event.shiftKey && (document.activeElement === first || document.activeElement === activeRoot)) {
       event.preventDefault(); last?.focus();
     } else if (!event.shiftKey && document.activeElement === last) {
       event.preventDefault(); first?.focus();
@@ -926,6 +935,7 @@ function handleKeydown(event: KeyboardEvent): void {
 function handleCloseClick(event: MouseEvent): void {
   const target = event.target as Element | null;
   if (!target) return;
+  if (target.closest("[data-country-picker]") || document.querySelector("[data-country-picker]:popover-open")) return;
   if (target.closest("[data-modal-close]")) {
     event.preventDefault();
     handleClose();

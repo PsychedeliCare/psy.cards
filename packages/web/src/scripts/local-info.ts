@@ -228,52 +228,88 @@ function renderOrganisationName(org: Organisation): HTMLLIElement {
   return item;
 }
 
+function syncCountryButton(button: HTMLElement, code: string | undefined, label: string | undefined): void {
+  const flagEl = button.querySelector("[data-country-flag]");
+  const nameEl = button.querySelector("[data-country-name]");
+  if (flagEl) flagEl.textContent = code ? flag(code) : "🌍";
+  if (nameEl) nameEl.textContent = label ?? getUiString("country.choose", "Country");
+}
+
+function emptyCountryMessage(code: string | undefined, info: LocalInfo | null, countryLabel: string | undefined): string {
+  if (code && !info) {
+    return getUiString("country.noData", "No data for this country yet.");
+  }
+  if (code && info) {
+    return fill(
+      getUiString(
+        "country.noSubstanceData",
+        "Legal status for this substance in {country} is not yet recorded."
+      ),
+      { country: countryLabel ?? info.name ?? code }
+    );
+  }
+  return getUiString(
+    "country.prompt",
+    "Choose your country to see the law, the emergency number and local help."
+  );
+}
+
 function applyToCard(card: HTMLElement, info: LocalInfo | null, code: string | undefined, names: Map<string, string>): void {
   const key = card.dataset.substanceKey ?? "";
   const locale = getPageI18n()?.locale ?? "en";
   const name = code ? names.get(code) ?? info?.name ?? code : undefined;
 
   card.querySelectorAll<HTMLElement>("[data-country-button]").forEach((button) => {
-    const flagEl = button.querySelector("[data-country-flag]");
-    const nameEl = button.querySelector("[data-country-name]");
-    if (flagEl) flagEl.textContent = code ? flag(code) : "🌍";
-    if (nameEl) nameEl.textContent = name ?? getUiString("country.choose", "Choose country");
+    syncCountryButton(button, code, name);
   });
 
   // Emergency: the local ambulance number, the poison centre and whether
-  // calling for help usually involves the police.
+  // calling for help usually involves the police (shown inside the detail card).
   const number = info?.emergency.number ?? getUiString("card.emergencyNumber", "112");
+  const callText = fill(getUiString("card.call", "Call {number}"), { number });
   card.querySelectorAll<HTMLAnchorElement>("[data-local-call]").forEach((call) => {
     call.href = telHref(number);
     const label = call.querySelector("[data-local-call-label]");
     if (label) label.textContent = number;
-    call.setAttribute("aria-label", fill(getUiString("card.call", "Call {number}"), { number }));
+    const fullLabel = call.querySelector("[data-local-call-full]");
+    if (fullLabel) fullLabel.textContent = callText;
+    call.setAttribute("aria-label", callText);
   });
   card.querySelectorAll<HTMLElement>("[data-emergency-text]").forEach((line) => {
     line.dataset.original ??= line.textContent ?? "";
     line.textContent = line.dataset.original.replace(/\b112\b/g, number);
   });
-  // Whether calling usually involves the police is a tap away: it is long,
-  // and the card keeps room for what to do.
-  card.querySelectorAll<HTMLElement>("[data-local-emergency-extra]").forEach((extra) => {
-    const poison = extra.querySelector<HTMLAnchorElement>("[data-local-poison]");
-    const calling = extra.querySelector<HTMLElement>("[data-local-calling]");
-    const poisonInfo = info?.emergency.poison;
-    if (poison) {
-      poison.hidden = !poisonInfo;
-      if (poisonInfo) {
-        poison.href = telHref(poisonInfo.phone);
-        const label = poison.querySelector("[data-local-poison-label]");
-        if (label) {
-          label.textContent = fill(getUiString("card.poisonCentre", "Poison centre: {number}"), {
-            number: poisonInfo.phone,
-          });
-        }
-        poison.title = poisonInfo.name;
+  const poisonInfo = info?.emergency.poison;
+  card.querySelectorAll<HTMLAnchorElement>("[data-local-poison]").forEach((poison) => {
+    poison.hidden = !poisonInfo;
+    if (poisonInfo) {
+      poison.href = telHref(poisonInfo.phone);
+      const label = poison.querySelector("[data-local-poison-label]");
+      if (label) {
+        label.textContent = fill(getUiString("card.poisonCentre", "Poison centre: {number}"), {
+          number: poisonInfo.phone,
+        });
       }
+      poison.title = poisonInfo.name;
+    } else {
+      poison.removeAttribute("href");
+      poison.removeAttribute("title");
     }
-    if (calling) calling.hidden = !info?.callingForHelp;
-    extra.hidden = !poisonInfo && !info?.callingForHelp;
+  });
+  card.querySelectorAll<HTMLElement>("[data-local-emergency-extra]").forEach((extra) => {
+    extra.hidden = !poisonInfo;
+  });
+  card.querySelectorAll<HTMLElement>("[data-local-poison-note]").forEach((note) => {
+    const poisonNote = info?.emergency.poisonNote;
+    note.hidden = !poisonNote;
+    note.textContent = poisonNote ?? "";
+  });
+  card.querySelectorAll<HTMLElement>("[data-local-emergency-title]").forEach((title) => {
+    const base = title.dataset.baseTitle ?? getUiString("card.emergency", "Emergency");
+    title.textContent = `${base}${name ? ` · ${name}` : ""}`;
+  });
+  card.querySelectorAll<HTMLElement>("[data-local-calling-section]").forEach((section) => {
+    section.hidden = !info?.callingForHelp;
   });
   card.querySelectorAll<HTMLElement>("[data-local-calling-text]").forEach((text) => {
     text.textContent = info?.callingForHelp ?? "";
@@ -283,19 +319,30 @@ function applyToCard(card: HTMLElement, info: LocalInfo | null, code: string | u
   const allOrgs = info ? orderedOrganisations(info, key) : [];
   const orgs = allOrgs.slice(0, MAX_ORGS);
   card.querySelectorAll<HTMLElement>("[data-local-help]").forEach((tile) => {
-    const names = tile.querySelector("[data-local-help-names]");
-    const more = names?.querySelector(".psy-help-names__more");
-    names?.replaceChildren(...orgs.map(renderOrganisationName), ...(more ? [more] : []));
+    const namesEl = tile.querySelector("[data-local-help-names]");
+    const more = namesEl?.querySelector(".psy-help-names__more");
+    namesEl?.replaceChildren(...orgs.map(renderOrganisationName), ...(more ? [more] : []));
     tile.hidden = orgs.length === 0;
   });
   card.querySelectorAll<HTMLElement>("[data-local-help-popover]").forEach((popover) => {
-    popover.querySelector("[data-local-help-list]")?.replaceChildren(...allOrgs.map((org) => renderOrganisation(org, locale)));
+    const list = popover.querySelector<HTMLElement>("[data-local-help-list]");
+    list?.replaceChildren(...allOrgs.map((org) => renderOrganisation(org, locale)));
+    if (list) list.hidden = allOrgs.length === 0;
+    const emptyBox = popover.querySelector<HTMLElement>("[data-local-help-empty]");
+    const emptyText = popover.querySelector<HTMLElement>("[data-local-help-empty-text]");
+    if (emptyBox) emptyBox.hidden = allOrgs.length > 0;
+    if (emptyText && allOrgs.length === 0) {
+      emptyText.textContent = code
+        ? getUiString("country.noData", "No data for this country yet.")
+        : getUiString("country.prompt", "Choose your country to see the law, the emergency number and local help.");
+    }
     const title = popover.querySelector("[data-local-help-title]");
     if (title) title.textContent = `${getUiString("card.help", "Help & support")}${name ? ` · ${name}` : ""}`;
   });
 
   // Legal status, with details and sources in the popover.
   const legal = info?.substances[key];
+  const emptyLegalText = emptyCountryMessage(code, info, name);
   card.querySelectorAll<HTMLElement>("[data-local-legal]").forEach((tile) => {
     const body = tile.querySelector<HTMLElement>("[data-local-legal-body]");
     const empty = tile.querySelector<HTMLElement>("[data-local-legal-empty]");
@@ -304,22 +351,7 @@ function applyToCard(card: HTMLElement, info: LocalInfo | null, code: string | u
     if (foot) foot.hidden = !legal;
     if (empty) {
       empty.hidden = Boolean(legal);
-      if (code && !info) {
-        empty.textContent = getUiString("country.noData", "No data for this country yet.");
-      } else if (code && info && !legal) {
-        empty.textContent = fill(
-          getUiString(
-            "country.noSubstanceData",
-            "Legal status for this substance in {country} is not yet recorded."
-          ),
-          { country: name ?? info.name ?? code }
-        );
-      } else {
-        empty.textContent = getUiString(
-          "country.prompt",
-          "Choose your country to see the law, the emergency number and local help."
-        );
-      }
+      empty.textContent = emptyLegalText;
     }
     if (!legal || !info) return;
     setStatus(tile.querySelector("[data-local-status]"), legal.status);
@@ -330,24 +362,33 @@ function applyToCard(card: HTMLElement, info: LocalInfo | null, code: string | u
   const popover = card.querySelector<HTMLElement>("[data-local-legal-popover]");
   if (popover) {
     const title = popover.querySelector("[data-local-legal-title]");
+    const statusRow = popover.querySelector<HTMLElement>("[data-local-legal-pop-status]");
     const status = popover.querySelector<HTMLElement>("[data-local-status]");
     const note = popover.querySelector("[data-local-note]");
     const asOf = popover.querySelector("[data-local-asof]");
-    const summary = popover.querySelector("[data-local-summary]");
+    const summary = popover.querySelector<HTMLElement>("[data-local-summary]");
     const checking = popover.querySelector<HTMLElement>("[data-local-drug-checking]");
+    const popEmpty = popover.querySelector<HTMLElement>("[data-local-legal-pop-empty]");
+    const sourcesTile = popover.querySelector<HTMLElement>("[data-local-legal-pop-sources]");
     const sources = popover.querySelector("[data-local-sources]");
     if (legal && info) {
       if (title) title.textContent = `${getUiString("card.legal", "Legal status")} · ${name ?? info.name}`;
+      if (statusRow) statusRow.hidden = false;
       setStatus(status, legal.status);
       if (note) note.textContent = legal.note ?? "";
       if (asOf) asOf.textContent = `(${info.asOf})`;
-      if (summary) summary.textContent = info.summary ?? "";
+      if (summary) {
+        summary.hidden = !info.summary;
+        summary.textContent = info.summary ?? "";
+      }
       if (checking) {
         checking.hidden = !info.drugChecking;
         checking.textContent = info.drugChecking
           ? `${getUiString("card.services.drug-checking", "Drug checking")}: ${info.drugChecking}`
           : "";
       }
+      if (popEmpty) popEmpty.hidden = true;
+      if (sourcesTile) sourcesTile.hidden = false;
       sources?.replaceChildren(
         ...legal.sources.map((source) => {
           const item = el("li");
@@ -364,18 +405,27 @@ function applyToCard(card: HTMLElement, info: LocalInfo | null, code: string | u
         })
       );
     } else {
-      if (title) title.textContent = getUiString("card.legal", "Legal status");
+      if (title) title.textContent = `${getUiString("card.legal", "Legal status")}${name ? ` · ${name}` : ""}`;
+      if (statusRow) statusRow.hidden = true;
       if (status) {
         status.textContent = "";
         delete status.dataset.status;
       }
       if (note) note.textContent = "";
       if (asOf) asOf.textContent = "";
-      if (summary) summary.textContent = "";
+      if (summary) {
+        summary.hidden = true;
+        summary.textContent = "";
+      }
       if (checking) {
         checking.hidden = true;
         checking.textContent = "";
       }
+      if (popEmpty) {
+        popEmpty.hidden = false;
+        popEmpty.textContent = emptyLegalText;
+      }
+      if (sourcesTile) sourcesTile.hidden = true;
       sources?.replaceChildren();
     }
   }
@@ -385,14 +435,12 @@ async function applyAll(root: ParentNode = document): Promise<void> {
   const cards = [...root.querySelectorAll<HTMLElement>(CARD)];
   const names = availableCountries();
   const code = currentCode();
+  const label = code ? names.get(code) ?? code : undefined;
   document.querySelectorAll<HTMLElement>("[data-country-option]").forEach((option) => {
     option.setAttribute("aria-selected", option.dataset.countryOption === code ? "true" : "false");
   });
-  document.querySelectorAll<HTMLElement>("[data-body-card] [data-country-button]").forEach((button) => {
-    const flagEl = button.querySelector("[data-country-flag]");
-    const nameEl = button.querySelector("[data-country-name]");
-    if (flagEl) flagEl.textContent = code ? flag(code) : "🌍";
-    if (nameEl) nameEl.textContent = code ? names.get(code) ?? code : getUiString("country.choose", "Country");
+  document.querySelectorAll<HTMLElement>("[data-country-button]").forEach((button) => {
+    syncCountryButton(button, code, label);
   });
   if (!cards.length) return;
   const info = code ? await load(code) : null;
@@ -417,13 +465,19 @@ export function initLocalInfo(): void {
 
   void applyAll();
   new MutationObserver((changes) => {
+    let shouldApply = false;
     for (const change of changes) {
       for (const node of change.addedNodes) {
-        if (node instanceof HTMLElement && (node.matches(CARD) || node.querySelector(CARD))) {
-          void applyAll(node.matches(CARD) ? node.parentElement ?? document : node);
-          return;
+        if (
+          node instanceof HTMLElement &&
+          (node.matches(`${CARD}, [data-country-button]`) || node.querySelector(`${CARD}, [data-country-button]`))
+        ) {
+          shouldApply = true;
+          break;
         }
       }
+      if (shouldApply) break;
     }
+    if (shouldApply) void applyAll(document);
   }).observe(document.body, { childList: true, subtree: true });
 }

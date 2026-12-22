@@ -4,6 +4,7 @@ import StatusIcon from "../Icon.astro";
 import type { CardData } from "../../data/harm-reduction";
 import { localePath, type Locale } from "../../i18n/locales";
 import { getUiMessages } from "../../i18n/load-locale";
+import { toolT } from "../../i18n/tools";
 import { t, tFormat } from "../../i18n/ui";
 import { isUnreviewed } from "../../../../../packages/shared/lib/extension-types";
 
@@ -19,6 +20,7 @@ interface Props {
 
 const { data, locale, uid, slug, preview = false, displayName, hologramSlug } = Astro.props;
 const ui = getUiMessages(locale);
+const tt = toolT(locale);
 const c = data.content;
 const badgeShort = t(locale, ui, "review.badgeShort");
 const level = Math.min(5, Math.max(1, data.dependence.level));
@@ -68,16 +70,26 @@ const versionDate =
   <div class="psy-face__sheet">
     <div class="psy-bento psy-bento--back">
     {c.overdose && (
-      <section class="psy-tile psy-tile--emergency psy-span-12" aria-labelledby={`${uid}-emergency`} data-local-emergency>
+      <section class="psy-tile psy-tile--emergency psy-tile--tap psy-span-12" aria-labelledby={`${uid}-emergency`} data-local-emergency>
         <div class="psy-tile__head">
           <h3 id={`${uid}-emergency`}>
             <Icon name="ph:siren-fill" aria-hidden="true" />
             {t(locale, ui, "card.emergency")}
           </h3>
-          <a class="psy-call" href={`tel:${emergencyNumber}`} aria-label={tFormat(locale, ui, "card.call", { number: emergencyNumber })} data-local-call>
-            <Icon name="ph:phone-call-fill" aria-hidden="true" />
-            <span data-local-call-label>{emergencyNumber}</span>
-          </a>
+          <div class="psy-emergency__head-actions">
+            <a class="psy-call" href={`tel:${emergencyNumber}`} aria-label={tFormat(locale, ui, "card.call", { number: emergencyNumber })} data-local-call>
+              <Icon name="ph:phone-call-fill" aria-hidden="true" />
+              <span data-local-call-label>{emergencyNumber}</span>
+            </a>
+            <button
+              type="button"
+              class="psy-info-btn psy-emergency__open psy-tap"
+              popovertarget={callingPopover}
+              aria-label={`${t(locale, ui, "card.emergency")}: ${tt.text("sos.recoveryTitle")}`}
+            >
+              <Icon name="ph:caret-right-bold" aria-hidden="true" />
+            </button>
+          </div>
         </div>
         <p class="psy-tile__text psy-emergency__signs">
           <strong>{t(locale, ui, "card.signs")}:</strong> {c.overdose.signs.join(" · ")}
@@ -90,10 +102,6 @@ const versionDate =
             <Icon name="ph:first-aid-kit-fill" aria-hidden="true" />
             <span data-local-poison-label></span>
           </a>
-          <button type="button" class="psy-emergency__calling" popovertarget={callingPopover} data-local-calling hidden>
-            <Icon name="ph:info-bold" aria-hidden="true" />
-            {t(locale, ui, "card.policeQuestion")}
-          </button>
         </p>
       </section>
     )}
@@ -231,20 +239,18 @@ const versionDate =
           <Icon name="ph:gavel-fill" aria-hidden="true" />
           {t(locale, ui, "card.legal")}
         </h3>
-        <button type="button" class="psy-country-btn" popovertarget="country-picker" data-country-button>
-          <span data-country-flag aria-hidden="true">🌍</span>
-          <span data-country-name>{t(locale, ui, "country.choose")}</span>
-          <Icon name="ph:caret-down-bold" aria-hidden="true" />
+        <button type="button" class="psy-info-btn psy-tap" popovertarget={legalPopover} aria-label={t(locale, ui, "card.legalDetails")}>
+          <Icon name="ph:info-bold" aria-hidden="true" />
         </button>
       </div>
       <p class="psy-legal" data-local-legal-body hidden>
         <span class="psy-legal__status" data-local-status></span>
         <span class="psy-legal__note" data-local-note></span>
       </p>
-      <button type="button" class="psy-legal__more psy-tap" popovertarget={legalPopover} data-local-legal-foot hidden>
+      <span class="psy-legal__more" data-local-legal-foot hidden>
         {t(locale, ui, "card.legalDetails")}
         <Icon name="ph:caret-right-bold" aria-hidden="true" />
-      </button>
+      </span>
       <p class="psy-tile__text psy-tile__text--small" data-local-legal-empty>{t(locale, ui, "country.prompt")}</p>
     </section>
 
@@ -283,12 +289,19 @@ const versionDate =
     </section>
   </div>
 
-  <footer class="psy-foot">
+  <footer class="psy-foot psy-foot--back">
     {!preview && (
-      <label class="psy-flip psy-flip--back" for={`${uid}-side-front`}>
-        <Icon name="ph:arrows-counter-clockwise-bold" aria-hidden="true" />
-        {t(locale, ui, "card.faceDose")}
-      </label>
+      <div class="psy-foot__top">
+        <label class="psy-flip psy-flip--back" for={`${uid}-side-front`}>
+          <Icon name="ph:arrows-counter-clockwise-bold" aria-hidden="true" />
+          {t(locale, ui, "card.faceDose")}
+        </label>
+        <button type="button" class="psy-country-btn psy-foot__country" popovertarget="country-picker" data-country-button>
+          <span data-country-flag aria-hidden="true">🌍</span>
+          <span data-country-name>{t(locale, ui, "country.choose")}</span>
+          <Icon name="ph:caret-down-bold" aria-hidden="true" />
+        </button>
+      </div>
     )}
     <div class="psy-foot__bar">
       <span class="psy-foot__meta">

@@ -38,6 +38,7 @@ object GeneratedIcons {
         "ph:check-bold" to R.drawable.ph_check_bold,
         "ph:cigarette-fill" to R.drawable.ph_cigarette_fill,
         "ph:circle-dashed-fill" to R.drawable.ph_circle_dashed_fill,
+        "ph:clipboard-text-fill" to R.drawable.ph_clipboard_text_fill,
         "ph:clock-countdown-fill" to R.drawable.ph_clock_countdown_fill,
         "ph:clock-counter-clockwise-fill" to R.drawable.ph_clock_counter_clockwise_fill,
         "ph:clock-fill" to R.drawable.ph_clock_fill,
@@ -90,6 +91,7 @@ object GeneratedIcons {
         "ph:music-notes-fill" to R.drawable.ph_music_notes_fill,
         "ph:palette-fill" to R.drawable.ph_palette_fill,
         "ph:path-fill" to R.drawable.ph_path_fill,
+        "ph:person-simple-bold" to R.drawable.ph_person_simple_bold,
         "ph:person-simple-fill" to R.drawable.ph_person_simple_fill,
         "ph:person-simple-run-fill" to R.drawable.ph_person_simple_run_fill,
         "ph:person-simple-swim-fill" to R.drawable.ph_person_simple_swim_fill,
@@ -240,5 +242,15 @@ object GeneratedHolograms {
         "tramadol" to R.drawable.hologram_tramadol,
         "tusi" to R.drawable.hologram_tusi,
         "x-mmc" to R.drawable.hologram_x_mmc,
+    )
+}
+
+/** ERC 4-step recovery-position monochrome engraving masks. */
+object GeneratedRecovery {
+    val steps: List<Int> = listOf(
+        R.drawable.recovery_1,
+        R.drawable.recovery_2,
+        R.drawable.recovery_3,
+        R.drawable.recovery_4,
     )
 }

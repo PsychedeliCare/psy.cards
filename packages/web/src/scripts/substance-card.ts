@@ -1032,11 +1032,7 @@ function initPopoverTransitions(): void {
       if (stack.length === 0) return;
 
       // Allow interacting with modal dialogs (e.g. Cart / Intake guard) or the country picker.
-      if (document.querySelector("dialog[open]")) return;
-      const countryPicker = document.querySelector<HTMLElement>("[data-country-picker]:popover-open");
-      if (countryPicker && pointInRect(event.clientX, event.clientY, countryPicker.getBoundingClientRect())) {
-        return;
-      }
+      if (document.querySelector("dialog[open], [data-country-picker]:popover-open")) return;
 
       const top = stack.at(-1)!;
       if (pointInRect(event.clientX, event.clientY, top.getBoundingClientRect())) {

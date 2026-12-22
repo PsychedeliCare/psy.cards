@@ -84,3 +84,81 @@ test("Sos.astro and tools.css render recovery visuals as flat monochrome ink mas
     "PWA glob ignores must not exclude assets/tools/ emergency diagrams"
   );
 });
+
+test("red emergency box opens recovery resources without initial police link, and country selector sits at the bottom of country-specific cards only", () => {
+  const cardFront = readFileSync(new URL("src/components/card/CardFront.astro", webRoot), "utf8");
+  const cardBack = readFileSync(new URL("src/components/card/CardBack.astro", webRoot), "utf8");
+  const cardPopovers = readFileSync(new URL("src/components/card/CardPopovers.astro", webRoot), "utf8");
+  const comboModal = readFileSync(new URL("src/scripts/combo-modal.ts", webRoot), "utf8");
+  const toolModal = readFileSync(new URL("src/scripts/tool-modal.ts", webRoot), "utf8");
+
+  // Emergency box on card back: clickable (.psy-tile--tap + .psy-tap -> callingPopover), no initial "Will police come?".
+  assert.ok(
+    cardBack.includes('class="psy-tile psy-tile--emergency psy-tile--tap psy-span-12"'),
+    "CardBack emergency box must be a clickable .psy-tile--tap"
+  );
+  assert.ok(
+    /psy-emergency__open\s+psy-tap[\s\S]*?popovertarget=\{callingPopover\}/.test(cardBack),
+    "CardBack emergency box must trigger callingPopover via .psy-tap"
+  );
+  assert.ok(
+    !cardBack.includes("policeQuestion"),
+    'CardBack initial emergency box must not show "Will police come?"'
+  );
+
+  // Country selector on card faces: in CardBack footer, never in CardFront (dosage).
+  assert.ok(
+    !cardFront.includes("country-picker") && !cardFront.includes("data-country-button"),
+    "CardFront (dosage) must not include the country selector"
+  );
+  const backFooter = cardBack.split('<footer class="psy-foot')[1] ?? "";
+  assert.ok(
+    backFooter.includes('popovertarget="country-picker"') && backFooter.includes("data-country-button"),
+    "CardBack must include the country selector in its bottom footer"
+  );
+  const backBeforeFooter = cardBack.split('<footer class="psy-foot')[0] ?? "";
+  assert.ok(
+    !backBeforeFooter.includes("data-country-button"),
+    "CardBack must not keep a duplicate country selector inside upper tiles"
+  );
+
+  // Emergency detail popover: includes recovery-position illustrations and "Will police come?".
+  assert.ok(
+    cardPopovers.includes('class="psy-recovery__art"') && cardPopovers.includes("sos.recoveryTitle"),
+    "Emergency detail popover must render the ERC recovery-position illustrations"
+  );
+  assert.ok(
+    cardPopovers.includes("card.policeQuestion"),
+    'Emergency detail popover must keep "Will police come?" inside the expanded emergency resources'
+  );
+
+  // Country selector in detail popovers: excluded from dosage/body, included at the bottom of help, emergency, legal.
+  const bodyPopover = cardPopovers.split('data-popover-slug="body"')[1]?.split('data-popover-slug="ld50"')[0] ?? "";
+  assert.ok(
+    !bodyPopover.includes("data-country-button"),
+    "Body / dosage personaliser popover must not include the country selector"
+  );
+  const dosesPopover = cardPopovers.split('data-popover-slug="doses"')[1]?.split('data-popover-slug="body"')[0] ?? "";
+  assert.ok(
+    !dosesPopover.includes("data-country-button"),
+    "Doses popover must not include the country selector"
+  );
+  for (const slug of ["help", "emergency", "legal"]) {
+    const section = cardPopovers.split(`data-popover-slug="${slug}"`)[1]?.split("<!-- ")[0] ?? "";
+    const footer = section.split('<footer class="psy-popover__foot">')[1] ?? "";
+    assert.ok(
+      footer.includes('popovertarget="country-picker"') && footer.includes("data-country-button"),
+      `${slug} detail card must include the country selector in its bottom footer`
+    );
+  }
+
+  // Country picker must never be made inert by open card modals or tool dialogs.
+  assert.ok(
+    comboModal.includes("[data-country-picker]"),
+    "combo-modal.ts must exempt [data-country-picker] from background inertness"
+  );
+  assert.ok(
+    toolModal.includes('persistent-elements", "[data-country-picker]"'),
+    "tool-modal.ts must mark [data-country-picker] as a persistent element on ui-dialog"
+  );
+});
