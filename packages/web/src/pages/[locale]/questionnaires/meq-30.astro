@@ -1,0 +1,16 @@
+---
+import Meq30Page from "../../../views/questionnaires/Meq30Page.astro";
+import { defaultLocale, locales, type Locale } from "../../../i18n/locales";
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  return locales
+    .filter((locale) => locale !== defaultLocale)
+    .map((locale) => ({ params: { locale }, props: { locale } }));
+}
+
+const { locale } = Astro.props as { locale: Locale };
+---
+
+<Meq30Page locale={locale} />

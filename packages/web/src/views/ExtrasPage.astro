@@ -6,10 +6,13 @@
  */
 import "../styles/tools.css";
 import "../styles/guide-maps.css";
+import "../styles/questionnaires.css";
 import { Icon } from "@twodft/astro-icon/components";
 import Layout from "../components/Layout.astro";
 import Footer from "../components/Footer.astro";
 import { tools } from "../data/tools";
+import { getQuestionnairesCopy, questionnaires } from "../data/questionnaires";
+import { hubArtKey, renderQuestionnaireArt } from "../lib/questionnaire-illustrations";
 import { fill, getMapsCopy, getMapsTotals, listedGuides } from "../data/guides/maps";
 import { papers as chemsexPapers, slides as chemsexSlides } from "../data/guides/chemsex";
 import { localePath, type Locale } from "../i18n/locales";
@@ -24,6 +27,7 @@ interface Props {
 const { locale = "en" } = Astro.props;
 const ui = getUiMessages(locale);
 const tt = toolT(locale);
+const qCopy = getQuestionnairesCopy(locale);
 const copy = getMapsCopy(locale);
 const totals = getMapsTotals(locale);
 const facts = {
@@ -89,6 +93,54 @@ const facts = {
               </a>
             </li>
           ))
+        }
+      </ul>
+    </section>
+
+    <section class="ex-section" aria-labelledby="extras-questionnaires-heading">
+      <div class="ex-section__head">
+        <h2 id="extras-questionnaires-heading">{qCopy.hub.heading}</h2>
+        <p>{qCopy.hub.lead}</p>
+      </div>
+
+      <ul class="qn-hub">
+        {
+          questionnaires.map((qn) => {
+            const text = qCopy.hub[qn.id];
+            return (
+              <li class={qn.hue}>
+                <a
+                  class="qn-hub-card"
+                  href={localePath(locale, qn.path)}
+                  data-questionnaire-card={qn.id}
+                  data-label-open={qCopy.hub.open}
+                  data-label-resume={qCopy.hub.resume}
+                  data-label-results={qCopy.hub.viewResults}
+                  data-template-saved={qCopy.hub.savedBadge}
+                  data-label-completed={qCopy.hub.completedBadge}
+                >
+                  <span class="qn-hub-card__sheet">
+                    <span class="qn-hub-card__art" set:html={renderQuestionnaireArt(hubArtKey(qn.id))} />
+                    <span class="qn-hub-card__top">
+                      <span class="qn-kicker">{text.kicker}</span>
+                      <span class="qn-saved-pill" data-qn-saved-badge hidden></span>
+                    </span>
+                    <h3>{text.title}</h3>
+                    <p class="qn-hub-card__tagline">{text.tagline}</p>
+                    <ul class="qn-facts">
+                      {text.facts.map((fact) => <li>{fact}</li>)}
+                    </ul>
+                    <span class="qn-hub-card__foot">
+                      <span class="qn-hub-card__cta">
+                        <span data-qn-cta-label>{qCopy.hub.open}</span>
+                        <Icon name="ph:arrow-right-bold" aria-hidden="true" />
+                      </span>
+                    </span>
+                  </span>
+                </a>
+              </li>
+            );
+          })
         }
       </ul>
     </section>
@@ -163,7 +215,9 @@ const facts = {
 
   <script>
     import { initToolsHub } from "../scripts/tools/hub.ts";
+    import { initQuestionnairesHub } from "../scripts/questionnaires-hub.ts";
     initToolsHub();
+    initQuestionnairesHub();
   </script>
 </Layout>
 

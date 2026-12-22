@@ -271,6 +271,21 @@ const checks = [
 		assetPath: "/fr/extras/",
 	},
 	{
+		url: "https://psy.cards/questionnaires/meq-30",
+		status: 200,
+		assetPath: "/questionnaires/meq-30",
+	},
+	{
+		url: "https://psy.cards/fr/questionnaires/spsi/",
+		status: 200,
+		assetPath: "/fr/questionnaires/spsi/",
+	},
+	{
+		url: "https://bm.psy.cards/questionnaires/meq-30",
+		status: 200,
+		assetPath: "/questionnaires/meq-30/",
+	},
+	{
 		url: "https://psy.cards/fr/substances/",
 		status: 200,
 		assetPath: "/fr/substances/",

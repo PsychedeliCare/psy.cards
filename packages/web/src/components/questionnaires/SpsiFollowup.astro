@@ -1,0 +1,139 @@
+---
+/**
+ * Reusable 6-axis follow-up control block for an endorsed ("Yes") SPSI item:
+ * Severity (1..3), Subjective Impact (-2..+2), Causality (0..4),
+ * Timing (During / After — with Item 29 During=N/A), and Duration / Ongoing.
+ */
+import {
+  SPSI_CAUSALITY_VALUES,
+  SPSI_IMPACT_VALUES,
+  SPSI_SEVERITY_VALUES,
+  type QuestionnairesCopy,
+} from "../../data/questionnaires";
+
+interface Props {
+  copy: QuestionnairesCopy["spsi"]["followup"];
+  allowDuring?: boolean;
+  attrName?: string;
+}
+
+const { copy, allowDuring = true, attrName = "data-spsi-followup" } = Astro.props;
+const wrapperAttrs = { [attrName]: "" };
+---
+
+<div class="qn-followup" hidden {...wrapperAttrs}>
+  <div class="qn-followup__grid">
+    <div class="qn-subq">
+      <span class="qn-subq__label" title={copy.severityHelp}>{copy.severityLabel}</span>
+      <div class="qn-chips" role="group" aria-label={copy.severityLabel}>
+        {
+          SPSI_SEVERITY_VALUES.map((val) => {
+            const k = String(val) as keyof typeof copy.severity;
+            return (
+              <button
+                type="button"
+                class="qn-chip-choice"
+                data-spsi-severity={val}
+                aria-pressed="false"
+                title={copy.severity[k].example}
+              >
+                {copy.severity[k].short}
+              </button>
+            );
+          })
+        }
+      </div>
+    </div>
+
+    <div class="qn-subq">
+      <span class="qn-subq__label" title={copy.timingHelp}>{copy.timingLabel}</span>
+      <div class="qn-chips" role="group" aria-label={copy.timingLabel}>
+        <button
+          type="button"
+          class="qn-chip-choice"
+          data-spsi-timing="during"
+          aria-pressed="false"
+          disabled={!allowDuring}
+        >
+          {allowDuring ? copy.timingDuring : copy.timingDuringNa}
+        </button>
+        <button
+          type="button"
+          class="qn-chip-choice"
+          data-spsi-timing="after"
+          aria-pressed="false"
+        >
+          {copy.timingAfter}
+        </button>
+      </div>
+    </div>
+
+    <div class="qn-subq qn-subq--wide">
+      <span class="qn-subq__label" title={copy.impactHelp}>{copy.impactLabel}</span>
+      <div class="qn-chips" role="group" aria-label={copy.impactLabel}>
+        {
+          SPSI_IMPACT_VALUES.map((val) => {
+            const k = String(val) as keyof typeof copy.impact;
+            return (
+              <button
+                type="button"
+                class="qn-chip-choice"
+                data-spsi-impact={val}
+                data-impact={val}
+                aria-pressed="false"
+                title={copy.impact[k].label}
+              >
+                {copy.impact[k].short}
+              </button>
+            );
+          })
+        }
+      </div>
+    </div>
+
+    <div class="qn-subq qn-subq--wide">
+      <span class="qn-subq__label" title={copy.causalityHelp}>{copy.causalityLabel}</span>
+      <div class="qn-chips" role="group" aria-label={copy.causalityLabel}>
+        {
+          SPSI_CAUSALITY_VALUES.map((val) => {
+            const k = String(val) as keyof typeof copy.causality;
+            return (
+              <button
+                type="button"
+                class="qn-chip-choice"
+                data-spsi-causality={val}
+                aria-pressed="false"
+                title={copy.causality[k].desc}
+              >
+                {copy.causality[k].short}
+              </button>
+            );
+          })
+        }
+      </div>
+    </div>
+
+    <div class="qn-subq qn-subq--wide">
+      <span class="qn-subq__label">{copy.durationLabel}</span>
+      <div class="qn-duration-row">
+        <input
+          type="text"
+          class="tl-input"
+          data-spsi-duration
+          maxlength="200"
+          placeholder={copy.durationPlaceholder}
+          aria-label={copy.durationLabel}
+        />
+        <button
+          type="button"
+          class="qn-chip-choice"
+          style="flex:0 0 auto"
+          data-spsi-ongoing
+          aria-pressed="false"
+        >
+          {copy.ongoingToggle}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

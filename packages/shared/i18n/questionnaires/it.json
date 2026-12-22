@@ -1,0 +1,365 @@
+{
+  "hub": {
+    "heading": "Questionari",
+    "lead": "Scale cliniche e fenomenologiche validate di autovalutazione per riflettere sulle esperienze psichedeliche. Salvataggio automatico locale nel browser con esportazione JSON e CSV.",
+    "open": "Apri questionario",
+    "resume": "Riprendi",
+    "viewResults": "Vedi risultati",
+    "savedBadge": "{answered}/{total} salvate",
+    "completedBadge": "Completato · Salvato",
+    "meq30": {
+      "kicker": "Barrett, Johnson & Griffiths · 2015",
+      "shortTitle": "MEQ-30",
+      "title": "Questionario sull’esperienza mistica (MEQ-30)",
+      "tagline": "Scala psicometrica validata a 30 item che misura le dimensioni mistica, umore positivo, trascendenza spazio-temporale e ineffabilità.",
+      "facts": ["30 item", "4 sottoscale", "5–8 min", "JSON & CSV"]
+    },
+    "spsi": {
+      "kicker": "Calder & Hasler · 2024",
+      "shortTitle": "SPSI",
+      "title": "Swiss Psychedelic Side Effects Inventory (SPSI)",
+      "tagline": "Inventario clinico a 32 item che valuta presenza, gravità, impatto negativo o benefico, causalità, tempistica e durata degli effetti collaterali.",
+      "facts": ["32 item + liberi", "6 assi di dettaglio", "10–15 min", "JSON & CSV"]
+    }
+  },
+  "common": {
+    "backToExtras": "Extra",
+    "emergency": "Emergenza",
+    "autosaveIdle": "Salvataggio automatico locale su questo dispositivo",
+    "autosavedAt": "Salvato localmente · {time}",
+    "storageBlocked": "Memoria del browser bloccata — mantenuto solo in questa scheda",
+    "privacyNote": "Le tue risposte non lasciano mai questo browser. Scarica JSON o CSV per conservarne una copia permanente.",
+    "notDiagnostic": "Solo per riflessione personale e riferimento di ricerca — non sostituisce una diagnosi medica.",
+    "modeList": "Tutte le domande",
+    "modeCard": "Scheda per scheda",
+    "modeResults": "Risultati ed export",
+    "progressLabel": "{answered} su {total} compilate",
+    "completeBadge": "Completo",
+    "sessionMetaTitle": "Contesto della sessione (facoltativo)",
+    "sessionMetaToggle": "Dettagli sessione",
+    "fieldSubjectId": "ID partecipante / alias",
+    "fieldSubjectPlaceholder": "es. P-01 o iniziali",
+    "fieldSubstance": "Sostanza e dose",
+    "fieldSubstancePlaceholder": "es. Psilocibina 25 mg",
+    "fieldIntakeDate": "Data/e di assunzione",
+    "fieldIntakeDatePlaceholder": "es. 2026-12-20",
+    "fieldAssessmentDate": "Data di compilazione",
+    "fieldTimeframe": "Periodo considerato",
+    "fieldTimeframePlaceholder": "es. Ultime 2 settimane / dalla sessione",
+    "fieldNotes": "Note sulla sessione",
+    "fieldNotesPlaceholder": "Contesto, setting o note di integrazione facoltative…",
+    "prevItem": "Precedente",
+    "nextItem": "Successiva",
+    "seeResults": "Vedi risultati",
+    "jumpToItem": "Vai alla domanda",
+    "unansweredFilter": "Mostra solo senza risposta ({count})",
+    "showAllItems": "Mostra tutti gli item",
+    "downloadJson": "Scarica JSON",
+    "downloadCsv": "Scarica CSV",
+    "copiedToast": "File {format} scaricato",
+    "resetButton": "Azzera risposte",
+    "resetConfirm": "Cancellare tutte le risposte salvate per questo questionario su questo dispositivo? Scarica prima JSON o CSV se desideri un backup.",
+    "resetDone": "Risposte cancellate.",
+    "sourcesHeading": "Riferimenti scientifici",
+    "itemLabel": "Item {n}",
+    "keyboardHintMeq": "Suggerimento: premi i tasti 0–5 nella modalità scheda per scheda, oppure ← / → per spostarti.",
+    "keyboardHintSpsi": "Suggerimento: premi N per No o Y/S per Sì nella modalità scheda per scheda, oppure ← / → per spostarti."
+  },
+  "meq30": {
+    "kicker": "Revised Mystical Experience Questionnaire · MEQ-30",
+    "title": "Questionario sull’esperienza mistica (MEQ-30)",
+    "lead": "Ripensando all’intera sessione, valuta in che misura, in qualsiasi momento durante quell’esperienza, hai vissuto ciascuno dei seguenti fenomeni.",
+    "instructionsTitle": "Come valutare ogni affermazione",
+    "instructionsBody": "Rispondi in base alle sensazioni, ai pensieri e ai vissuti provati durante la sessione stessa. Ogni item è valutato da 0 (nessuno; per niente) a 5 (estremo — più di quanto mai provato prima nella vita).",
+    "scale": {
+      "0": { "short": "Nessuno", "label": "Nessuno; per niente" },
+      "1": { "short": "Minimo", "label": "Così lieve da non riuscire a decidere" },
+      "2": { "short": "Lieve", "label": "Lieve" },
+      "3": { "short": "Moderato", "label": "Moderato" },
+      "4": { "short": "Forte", "label": "Forte (equivalente per intensità a qualsiasi altra esperienza forte)" },
+      "5": { "short": "Estremo", "label": "Estremo (più che mai nella mia vita e più forte di 4)" }
+    },
+    "subscales": {
+      "mystical": {
+        "name": "Mistica",
+        "short": "Mistica",
+        "description": "Unità interiore ed esteriore, sacralità e intuizione noetica della realtà ultima (15 item)."
+      },
+      "positiveMood": {
+        "name": "Umore positivo",
+        "short": "Umore positivo",
+        "description": "Stupore, pace, tenerezza, estasi, meraviglia reverenziale e gioia profonda (6 item)."
+      },
+      "transcendence": {
+        "name": "Trascendenza del tempo e dello spazio",
+        "short": "Tempo e spazio",
+        "description": "Perdita degli abituali confini di tempo, spazio e collocazione ordinaria (6 item)."
+      },
+      "ineffability": {
+        "name": "Ineffabilità",
+        "short": "Ineffabilità",
+        "description": "Sensazione che l’esperienza non possa essere espressa o comunicata adeguatamente a parole (3 item)."
+      }
+    },
+    "results": {
+      "heading": "Profilo e punteggi MEQ-30",
+      "incompleteNote": "Hai risposto a {answered} item su 30. I punteggi riflettono le risposte date finora; completa tutti i 30 item per un punteggio psicometrico valido.",
+      "totalScoreLabel": "Punteggio totale MEQ-30",
+      "meanOutOf5": "{mean} / 5,00",
+      "percentOfMax": "{pct}% del max ({sum}/{max})",
+      "thresholdLegend": "Anello tratteggiato = soglia del 60% per un’esperienza mistica completa (3,00 / 5,00 su ogni sottoscala)",
+      "completeYes": "Soddisfa il criterio di esperienza mistica completa (≥ 60% su tutte le 4 sottoscale)",
+      "completeNo": "Sotto la soglia di esperienza mistica completa (richiede ≥ 60% su tutte le 4 sottoscale)",
+      "completePending": "Completa tutti i 30 item per valutare la soglia di esperienza mistica completa",
+      "subscaleTableLabel": "Dettaglio per sottoscala",
+      "thresholdMet": "≥ 60% raggiunto",
+      "thresholdBelow": "< 60%",
+      "interpretationNote": "Nella ricerca sperimentale (Barrett et al., 2015), ottenere ≥ 60% del punteggio massimo possibile in ciascuna delle quattro sottoscale definisce una «esperienza mistica completa». Il punteggio misura l’intensità fenomenologica, non di per sé un esito clinico."
+    },
+    "items": {
+      "1": "Perdita del consueto senso del tempo.",
+      "2": "Esperienza di meraviglia e stupore.",
+      "3": "Sensazione che l’esperienza non possa essere descritta adeguatamente a parole.",
+      "4": "Acquisizione di una conoscenza profonda vissuta a livello intuitivo.",
+      "5": "Sensazione di aver sperimentato l’eternità o l’infinito.",
+      "6": "Esperienza di unione o unità con gli oggetti e/o le persone percepiti nell’ambiente circostante.",
+      "7": "Perdita del consueto senso dello spazio.",
+      "8": "Sentimenti di tenerezza e dolcezza.",
+      "9": "Certezza di un incontro con la realtà ultima (nel senso di essere in grado di «sapere» e «vedere» ciò che è veramente reale in un dato momento dell’esperienza).",
+      "10": "Sensazione di non poter rendere giustizia alla propria esperienza descrivendola a parole.",
+      "11": "Perdita della consueta consapevolezza di dove ci si trovava.",
+      "12": "Sentimenti di pace e tranquillità.",
+      "13": "Sensazione di essere «fuori» dal tempo, oltre il passato e il futuro.",
+      "14": "Libertà dai limiti del proprio sé personale e sensazione di unità o legame con ciò che era percepito come più grande del proprio sé.",
+      "15": "Sensazione di trovarsi a una vetta spirituale.",
+      "16": "Esperienza di puro essere e pura consapevolezza (oltre il mondo delle impressioni sensoriali).",
+      "17": "Esperienza di estasi.",
+      "18": "Esperienza dell’intuizione profonda che «tutto è Uno».",
+      "19": "Trovarsi in una dimensione priva di confini spaziali.",
+      "20": "Esperienza di unità in relazione a un «mondo interiore» dentro di sé.",
+      "21": "Sensazione di profonda riverenza.",
+      "22": "Esperienza di assenza di tempo (atemporalità).",
+      "23": "Ripensando ora all’esperienza, sei convinto/a di avervi incontrato la realtà ultima (ossia di aver «saputo» e «visto» ciò che era veramente reale).",
+      "24": "Sensazione di aver vissuto qualcosa di profondamente sacro e santo.",
+      "25": "Consapevolezza della vita o di una presenza vivente in tutte le cose.",
+      "26": "Esperienza della fusione del proprio sé personale in un tutto più grande.",
+      "27": "Senso di stupore reverenziale o maestosità.",
+      "28": "Esperienza di unità con la realtà ultima.",
+      "29": "Sensazione che sarebbe difficile comunicare la propria esperienza ad altre persone che non hanno vissuto esperienze simili.",
+      "30": "Sentimenti di gioia."
+    },
+    "sources": [
+      {
+        "title": "Barrett, F. S., Johnson, M. W., & Griffiths, R. R. (2015). Validation of the revised Mystical Experience Questionnaire in experimental sessions with psilocybin. Journal of Psychopharmacology, 29(11), 1182–1190.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5203697/"
+      },
+      {
+        "title": "MacLean, K. A., Leoutsakos, J.-M. S., Johnson, M. W., & Griffiths, R. R. (2012). Factor Analysis of the Mystical Experience Questionnaire. Journal for the Scientific Study of Religion, 51(4), 721–737.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3539773/"
+      },
+      {
+        "title": "Fauvel, B., Kangaslampi, S., Strika-Bruneau, L., Roméo, B., & Piolino, P. (2023). Validation of a French Version of the Mystical Experience Questionnaire. Journal of Psychoactive Drugs, 55(2), 170–179.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35416758/"
+      }
+    ]
+  },
+  "spsi": {
+    "kicker": "Swiss Psychedelic Side Effects Inventory · Versione 1.0 (Calder & Hasler, 2024)",
+    "title": "Swiss Psychedelic Side Effects Inventory (SPSI)",
+    "lead": "Indica se hai sperimentato uno qualsiasi dei 32 effetti collaterali elencati di seguito durante o dopo l’assunzione di uno psichedelico, MDMA o sostanza simile. Gli effetti collaterali possono risultare spiacevoli, neutri o anche benefici.",
+    "instructionsTitle": "Istruzioni e guida alla valutazione",
+    "instructionsToggle": "Mostra istruzioni ed esempi di valutazione",
+    "instructionsIntro": "Per ogni voce seleziona «No» se non l’hai sperimentata. Se selezioni «Sì», completa le domande di approfondimento su gravità, impatto soggettivo, causalità, tempistica e durata.",
+    "markRemainingNo": "Segna le voci senza risposta ({count}) come «No»",
+    "noAnswer": "No",
+    "yesAnswer": "Sì",
+    "unanswered": "Senza risposta",
+    "supportAlert": "Se in questo momento stai vivendo pensieri autolesivi o una sofferenza acuta, non restare solo/a.",
+    "supportCta": "Apri Emergenza e linee di ascolto",
+    "domains": {
+      "somatic": {
+        "title": "Corpo e sistema autonomo",
+        "subtitle": "Item 1–9 · Testa, digestione, muscoli, sistema cardiovascolare, stanchezza, temperatura e appetito"
+      },
+      "cognitive": {
+        "title": "Cognizione e memoria",
+        "subtitle": "Item 10–13 · Memoria, orientamento, concentrazione e pensieri o ricordi intrusivi"
+      },
+      "affective": {
+        "title": "Umore, emozioni e immagine di sé",
+        "subtitle": "Item 14–20 · Ansia, irritabilità, tristezza, apatia, isolamento e pensieri rivolti a sé"
+      },
+      "reality": {
+        "title": "Realtà e confini del sé",
+        "subtitle": "Item 21–25 · Paranoia, paura di impazzire, derealizzazione, depersonalizzazione e disagio esistenziale"
+      },
+      "perceptual": {
+        "title": "Percezione, sonno e fase post-acuta",
+        "subtitle": "Item 26–32 (+ liberi) · Vista, udito, sonno, ritorno degli effetti, desiderio di riassumere, euforia e interferenza del pensiero"
+      }
+    },
+    "followup": {
+      "severityLabel": "Gravità",
+      "severityHelp": "Valuta se l’effetto collaterale è stato lieve, moderato o grave.",
+      "severity": {
+        "1": {
+          "short": "1 · Lieve",
+          "label": "Lieve",
+          "example": "Esempio: un mal di testa notato, ma che non ti ha dato molto fastidio."
+        },
+        "2": {
+          "short": "2 · Moderata",
+          "label": "Moderata",
+          "example": "Esempio: un mal di testa fastidioso durante le normali attività quotidiane."
+        },
+        "3": {
+          "short": "3 · Grave",
+          "label": "Grave",
+          "example": "Esempio: un mal di testa così intenso da impedirti di svolgere la giornata come al solito."
+        }
+      },
+      "impactLabel": "Impatto soggettivo",
+      "impactHelp": "Come valuti questo effetto collaterale e il suo impatto complessivo (negativo, neutro o benefico) su di te.",
+      "impact": {
+        "-2": { "short": "−2 · Molto negativo", "label": "Impatto molto negativo" },
+        "-1": { "short": "−1 · Abbastanza negativo", "label": "Impatto abbastanza negativo" },
+        "0": { "short": "0 · Neutro / misto", "label": "Impatto sia negativo che benefico, oppure nessuno dei due" },
+        "1": { "short": "+1 · Abbastanza benefico", "label": "Impatto abbastanza benefico" },
+        "2": { "short": "+2 · Molto benefico", "label": "Impatto molto benefico" }
+      },
+      "causalityLabel": "Probabilità di legame causale con la sostanza",
+      "causalityHelp": "Probabilità che l’effetto collaterale fosse correlato alla sostanza psichedelica.",
+      "causality": {
+        "0": {
+          "short": "0 · Ignota",
+          "label": "Ignota",
+          "desc": "Informazioni insufficienti per stabilire se vi sia una relazione."
+        },
+        "1": {
+          "short": "1 · Improbabile",
+          "label": "Improbabile",
+          "desc": "Comparsa così tardiva rispetto all’assunzione da rendere improbabile un legame, con altre spiegazioni plausibili."
+        },
+        "2": {
+          "short": "2 · Possibile",
+          "label": "Possibile",
+          "desc": "Comparso poco dopo l’assunzione, ma esistono altre spiegazioni possibili."
+        },
+        "3": {
+          "short": "3 · Probabile",
+          "label": "Probabile",
+          "desc": "Comparso poco dopo l’assunzione e altre spiegazioni sono improbabili."
+        },
+        "4": {
+          "short": "4 · Certa",
+          "label": "Certa",
+          "desc": "Comparso poco dopo l’assunzione e non spiegabile con nient’altro."
+        }
+      },
+      "timingLabel": "Tempistica",
+      "timingDuring": "Durante l’esperienza",
+      "timingDuringNa": "Durante: N/A",
+      "timingAfter": "Dopo l’esperienza",
+      "timingHelp": "Seleziona entrambi se l’effetto è iniziato durante l’esperienza ed è proseguito dopo la fine degli effetti.",
+      "durationLabel": "Durata",
+      "durationPlaceholder": "es. 3 ore, 2 giorni oppure in corso",
+      "ongoingToggle": "In corso / non risolto"
+    },
+    "custom": {
+      "heading": "Altri effetti collaterali (Item 33–35)",
+      "lead": "Hai sperimentato altri effetti collaterali non presenti nell’elenco? Puoi specificarne fino a tre.",
+      "specifyLabel": "Item {n} · Specifica effetto collaterale",
+      "specifyPlaceholder": "Descrivi un altro effetto collaterale…"
+    },
+    "tolerability": {
+      "heading": "Tollerabilità complessiva della dose",
+      "lead": "Quanto bene sei riuscito/a a gestire gli effetti collaterali legati alla dose assunta?",
+      "good": {
+        "label": "Buona",
+        "desc": "Potrei tollerare una dose più alta"
+      },
+      "moderate": {
+        "label": "Moderata",
+        "desc": "Potrei tollerare di nuovo la stessa dose, ma non di più"
+      },
+      "poor": {
+        "label": "Scarsa",
+        "desc": "Non ho potuto tollerare questa dose (la dose era troppo alta)"
+      }
+    },
+    "additionalDetails": {
+      "heading": "Ulteriori dettagli",
+      "placeholder": "Qualsiasi altra informazione importante sugli effetti collaterali vissuti — ad esempio come sono stati trattati o come hanno influito su di te…"
+    },
+    "results": {
+      "heading": "Riepilogo SPSI e punteggio di carico",
+      "filterLabel": "Filtro di calcolo",
+      "filters": {
+        "all": "Tutti gli effetti segnalati",
+        "possible": "Causalità ≥ 2 (Possibile+)",
+        "probable": "Causalità ≥ 3 (Probabile+)",
+        "unresolved": "Solo in corso / non risolti"
+      },
+      "overallBurden": "Punteggio complessivo di carico",
+      "overallFormula": "Gravità ({severity}) − Impatto ({impact})",
+      "endorsedCount": "Segnalati («Sì»)",
+      "totalSeverity": "Gravità totale",
+      "totalImpact": "Impatto totale",
+      "unresolvedCount": "Totale non risolti",
+      "timingBreakdown": "Durante: {during} · Dopo: {after}",
+      "tolerabilityStat": "Tollerabilità dose",
+      "notSelected": "Non indicata",
+      "valenceTitle": "Valenza dell’impatto e profilo di gravità",
+      "adverseCount": "Negativi ({count})",
+      "neutralCount": "Neutri / misti ({count})",
+      "beneficialCount": "Benefici ({count})",
+      "noEndorsedYet": "Nessun effetto collaterale segnato come «Sì» in questo filtro.",
+      "incompleteFollowups": "{count} voce/i segnata/e «Sì» presenta/no ancora valutazioni incomplete (gravità o impatto).",
+      "scoringNote": "Secondo Calder & Hasler (2024), il punteggio complessivo di carico è dato da Gravità totale meno Impatto totale (un impatto negativo aumenta il carico, mentre un impatto benefico positivo lo riduce). Il calcolo può essere filtrato per probabilità causale o per soli effetti non risolti."
+    },
+    "items": {
+      "1": "Mal di testa",
+      "2": "Nausea o vomito",
+      "3": "Gonfiore addominale o diarrea",
+      "4": "Tremori, rigidità o paralisi muscolare",
+      "5": "Battito cardiaco accelerato o irregolare, oppure senso di oppressione o dolore al petto",
+      "6": "Affaticamento, stanchezza",
+      "7": "Vertigini o sensazione di svenimento",
+      "8": "Sensazione insolita di caldo, freddo o sudorazione",
+      "9": "Cambiamenti dell’appetito",
+      "10": "Problemi di memoria o vuoti di memoria (blackout)",
+      "11": "Confusione o disorientamento",
+      "12": "Difficoltà a concentrarsi o a pensare lucidamente",
+      "13": "Pensieri o ricordi angoscianti che affiorano alla mente contro la propria volontà",
+      "14": "Sensazione di ansia, paura o panico",
+      "15": "Irrequietezza o irritabilità",
+      "16": "Tristezza, sconforto o umore depresso",
+      "17": "Apatia o sensazione di vuoto interiore",
+      "18": "Sensazione di solitudine, isolamento o estraneità rispetto agli altri",
+      "19": "Pensieri negativi su di sé",
+      "20": "Pensieri di voler andare a dormire e non svegliarsi più, o di togliersi la vita",
+      "21": "Paranoia, o sensazione che gli altri ti osservino o vogliano farti del male",
+      "22": "Paura di perdere la ragione o di impazzire",
+      "23": "Sensazione di distacco dall’ambiente circostante, o come se fosse irreale, piatto o parte di un sogno",
+      "24": "Sensazione di distacco dal proprio corpo, dalla voce, dai ricordi o dai pensieri, o come se non si fosse reali",
+      "25": "Disagio legato alla propria comprensione della realtà o del senso della vita",
+      "26": "Alterazioni della vista (es. vedere luci, movimenti o cose che gli altri non vedono)",
+      "27": "Alterazioni dell’udito (es. acufeni o sentire suoni che gli altri non sentono)",
+      "28": "Difficoltà del sonno (es. fatica ad addormentarsi o a restare addormentati, incubi)",
+      "29": "Sensazione che alcuni effetti della sostanza siano ritornati senza averla assunta di nuovo",
+      "30": "Desiderio di riassumere presto la sostanza",
+      "31": "Sentirsi così euforici, esaltati, eccitabili o impulsivi da destare preoccupazione negli altri",
+      "32": "Sensazione che i propri pensieri subiscano interferenze o siano controllati"
+    },
+    "sources": [
+      {
+        "title": "Calder, A. E., & Hasler, G. (2024). Validation of the Swiss Psychedelic Side Effects Inventory: Standardizing reporting of adverse effects in studies of psychedelics and MDMA. Journal of Affective Disorders, 365, 258–266.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39147247/"
+      },
+      {
+        "title": "Molecular Psychiatry Lab, Università di Friburgo — Swiss Psychedelic Side Effects Inventory (SPSI Version 1.0).",
+        "url": "https://molecularpsychiatry.ch/"
+      }
+    ]
+  }
+}

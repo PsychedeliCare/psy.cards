@@ -1,0 +1,531 @@
+---
+/**
+ * Interactive, illustrated, translated MEQ-30 (Revised Mystical Experience
+ * Questionnaire, Barrett, Johnson & Griffiths, 2015).
+ */
+import "../../styles/tools.css";
+import "../../styles/questionnaires.css";
+import { Icon } from "@twodft/astro-icon/components";
+import Layout from "../../components/Layout.astro";
+import Footer from "../../components/Footer.astro";
+import {
+  MEQ_ITEMS,
+  MEQ_SCALE_VALUES,
+  MEQ_SUBSCALES,
+  fillTemplate,
+  getQuestionnairesCopy,
+} from "../../data/questionnaires";
+import {
+  meqSubscaleArtKey,
+  renderQuestionnaireArt,
+} from "../../lib/questionnaire-illustrations";
+import { localePath, type Locale } from "../../i18n/locales";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props;
+const copy = getQuestionnairesCopy(locale);
+const { common, meq30 } = copy;
+
+const subscaleMap = new Map(MEQ_SUBSCALES.map((s) => [s.id, s]));
+
+const clientPayload = JSON.stringify({
+  locale,
+  strings: {
+    autosaveIdle: common.autosaveIdle,
+    autosavedAt: common.autosavedAt,
+    storageBlocked: common.storageBlocked,
+    progressLabel: common.progressLabel,
+    unansweredFilter: common.unansweredFilter,
+    showAllItems: common.showAllItems,
+    copiedToast: common.copiedToast,
+    resetConfirm: common.resetConfirm,
+    resetDone: common.resetDone,
+    itemLabel: common.itemLabel,
+    seeResults: common.seeResults,
+    nextItem: common.nextItem,
+    meanOutOf5: meq30.results.meanOutOf5,
+    percentOfMax: meq30.results.percentOfMax,
+    incompleteNote: meq30.results.incompleteNote,
+    completeYes: meq30.results.completeYes,
+    completeNo: meq30.results.completeNo,
+    completePending: meq30.results.completePending,
+    thresholdMet: meq30.results.thresholdMet,
+    thresholdBelow: meq30.results.thresholdBelow,
+  },
+  items: Object.fromEntries(
+    MEQ_ITEMS.map((item) => {
+      const k = String(item.number) as keyof typeof meq30.items;
+      const subText = meq30.subscales[item.subscale];
+      return [
+        String(item.number),
+        {
+          prompt: meq30.items[k],
+          subscale: item.subscale,
+          subscaleName: subText.name,
+          subscaleShort: subText.short,
+          hue: item.hue,
+        },
+      ];
+    }),
+  ),
+}).replaceAll("<", "\\u003c");
+---
+
+<Layout
+  locale={locale}
+  title={`${meq30.title} · psy.cards`}
+  description={copy.hub.meq30.tagline}
+  headerView="extras"
+>
+  <main class="qn-page group-psychedelic" data-meq30-page>
+    <nav class="tl-crumbs" aria-label={common.backToExtras}>
+      <a class="tl-pill" href={localePath(locale, "/extras")}>
+        <Icon name="ph:arrow-left-bold" aria-hidden="true" />
+        {common.backToExtras}
+      </a>
+      <a class="tl-pill tl-pill--sos" href={localePath(locale, "/tools/sos")}>
+        <Icon name="ph:siren-fill" aria-hidden="true" />
+        {common.emergency}
+      </a>
+    </nav>
+
+    <header class="qn-hero group-psychedelic">
+      <div class="qn-hero__sheet">
+        <div class="qn-hero__copy">
+          <p class="qn-kicker">{meq30.kicker}</p>
+          <h1>{meq30.title}</h1>
+          <p class="qn-hero__lead">{meq30.lead}</p>
+          <ul class="qn-facts">
+            {copy.hub.meq30.facts.map((fact) => <li>{fact}</li>)}
+          </ul>
+        </div>
+
+        <div class="qn-hero__art" set:html={renderQuestionnaireArt("meq-hero")} />
+
+        <div class="qn-hero__bar">
+          <div class="qn-autosave" data-qn-autosave aria-live="polite">
+            <span class="qn-autosave__dot" aria-hidden="true"></span>
+            <span data-qn-autosave-text>{common.autosaveIdle}</span>
+          </div>
+          <div class="qn-export-row">
+            <button type="button" class="tl-btn tl-btn--quiet" data-meq-export-json>
+              <Icon name="ph:brackets-curly-bold" aria-hidden="true" />
+              {common.downloadJson}
+            </button>
+            <button type="button" class="tl-btn tl-btn--quiet" data-meq-export-csv>
+              <Icon name="ph:file-csv-bold" aria-hidden="true" />
+              {common.downloadCsv}
+            </button>
+            <button type="button" class="tl-btn tl-btn--quiet" data-meq-reset>
+              <Icon name="ph:arrow-counter-clockwise-bold" aria-hidden="true" />
+              {common.resetButton}
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    {/* Four illustrated subscale overview tiles */}
+    <section class="qn-hub" aria-label={meq30.results.subscaleTableLabel}>
+      {
+        MEQ_SUBSCALES.map((sub) => {
+          const text = meq30.subscales[sub.id];
+          return (
+            <div class={`qn-domain__head ${sub.hue}`}>
+              <div class="qn-domain__titles">
+                <h2>
+                  <Icon name={sub.icon} aria-hidden="true" />
+                  {text.name}
+                </h2>
+                <p>{text.description}</p>
+              </div>
+              <div class="qn-domain__art" set:html={renderQuestionnaireArt(meqSubscaleArtKey(sub.id))} />
+            </div>
+          );
+        })
+      }
+    </section>
+
+    {/* Optional session metadata + rating instructions */}
+    <div class="tl-stack">
+      <details class="qn-details">
+        <summary>
+          <span class="qn-details__summary-left">
+            <Icon name="ph:sliders-horizontal-bold" aria-hidden="true" />
+            {common.sessionMetaTitle}
+          </span>
+          <Icon name="ph:caret-down-bold" class="qn-details__caret" aria-hidden="true" />
+        </summary>
+        <div class="qn-details__body">
+          <div class="qn-meta-grid">
+            <label class="tl-field">
+              <span>{common.fieldSubjectId}</span>
+              <input
+                type="text"
+                class="tl-input"
+                data-qn-meta="subjectId"
+                maxlength="160"
+                placeholder={common.fieldSubjectPlaceholder}
+              />
+            </label>
+            <label class="tl-field">
+              <span>{common.fieldSubstance}</span>
+              <input
+                type="text"
+                class="tl-input"
+                data-qn-meta="substance"
+                maxlength="240"
+                placeholder={common.fieldSubstancePlaceholder}
+              />
+            </label>
+            <label class="tl-field">
+              <span>{common.fieldIntakeDate}</span>
+              <input
+                type="text"
+                class="tl-input"
+                data-qn-meta="intakeDates"
+                maxlength="160"
+                placeholder={common.fieldIntakeDatePlaceholder}
+              />
+            </label>
+            <label class="tl-field">
+              <span>{common.fieldAssessmentDate}</span>
+              <input type="date" class="tl-input" data-qn-meta="assessmentDate" />
+            </label>
+            <label class="tl-field tl-field--full">
+              <span>{common.fieldNotes}</span>
+              <textarea
+                class="tl-input"
+                rows="2"
+                data-qn-meta="notes"
+                maxlength="4000"
+                placeholder={common.fieldNotesPlaceholder}></textarea>
+            </label>
+          </div>
+        </div>
+      </details>
+
+      <details class="qn-details" open>
+        <summary>
+          <span class="qn-details__summary-left">
+            <Icon name="ph:info-bold" aria-hidden="true" />
+            {meq30.instructionsTitle}
+          </span>
+          <Icon name="ph:caret-down-bold" class="qn-details__caret" aria-hidden="true" />
+        </summary>
+        <div class="qn-details__body">
+          <p class="tl-note" style="margin:6px 0 0">{meq30.instructionsBody}</p>
+          <ol class="qn-scale-legend">
+            {
+              MEQ_SCALE_VALUES.map((val) => {
+                const k = String(val) as keyof typeof meq30.scale;
+                return (
+                  <li>
+                    <span class="qn-scale-legend__num">{val}</span>
+                    <span>{meq30.scale[k].label}</span>
+                  </li>
+                );
+              })
+            }
+          </ol>
+        </div>
+      </details>
+    </div>
+
+    {/* Sticky mode switcher & progress bar */}
+    <div class="qn-toolbar">
+      <div class="qn-modes" role="tablist">
+        <button type="button" role="tab" data-qn-mode="list" aria-selected="true">
+          <Icon name="ph:list-checks-bold" aria-hidden="true" />
+          {common.modeList}
+        </button>
+        <button type="button" role="tab" data-qn-mode="card" aria-selected="false">
+          <Icon name="ph:cards-three-fill" aria-hidden="true" />
+          {common.modeCard}
+        </button>
+        <button type="button" role="tab" data-qn-mode="results" aria-selected="false">
+          <Icon name="ph:chart-polar-bold" aria-hidden="true" />
+          {common.modeResults}
+        </button>
+      </div>
+
+      <div class="qn-progress">
+        <div class="qn-progress__track" aria-hidden="true">
+          <i class="qn-progress__fill" data-qn-progress-fill style="--p: 0"></i>
+        </div>
+        <span class="qn-progress__text" data-qn-progress-text>
+          {fillTemplate(common.progressLabel, { answered: 0, total: 30 })}
+        </span>
+      </div>
+    </div>
+
+    {/* Panel 1: All 30 questions in official order */}
+    <section class="tl-stack" data-qn-panel="list">
+      <div class="qn-list-controls">
+        <p class="tl-note" style="margin:0">{common.privacyNote}</p>
+        <button type="button" class="tl-btn tl-btn--quiet" data-meq-filter-unanswered hidden></button>
+      </div>
+
+      <ol class="qn-items">
+        {
+          MEQ_ITEMS.map((item) => {
+            const key = String(item.number) as keyof typeof meq30.items;
+            const sub = subscaleMap.get(item.subscale)!;
+            const subCopy = meq30.subscales[item.subscale];
+            return (
+              <li class={`qn-item ${sub.hue}`} data-meq-item={item.number} data-answered="false">
+                <div class="qn-item__top">
+                  <div class="qn-item__prompt-wrap">
+                    <span class="qn-item__num">{item.number}</span>
+                    <p class="qn-item__prompt">{meq30.items[key]}</p>
+                  </div>
+                  <span class="qn-item__tag">{subCopy.short}</span>
+                </div>
+
+                <div class="qn-likert" role="group" aria-label={fillTemplate(common.itemLabel, { n: item.number })}>
+                  {
+                    MEQ_SCALE_VALUES.map((val) => {
+                      const sk = String(val) as keyof typeof meq30.scale;
+                      return (
+                        <button
+                          type="button"
+                          class="qn-likert__btn"
+                          data-meq-rate={val}
+                          aria-pressed="false"
+                          title={meq30.scale[sk].label}
+                        >
+                          <span class="qn-likert__val">{val}</span>
+                          <span class="qn-likert__lbl">{meq30.scale[sk].short}</span>
+                        </button>
+                      );
+                    })
+                  }
+                </div>
+              </li>
+            );
+          })
+        }
+      </ol>
+    </section>
+
+    {/* Panel 2: Focused Card-by-Card mode */}
+    <section class="qn-deck-stage" data-qn-panel="card" hidden>
+      <div class="qn-focus-card group-psychedelic" data-meq-focus-card>
+        <div class="qn-focus-card__sheet">
+          <div class="qn-focus-card__meta">
+            <span class="qn-kicker" data-meq-focus-num>{fillTemplate(common.itemLabel, { n: "1 / 30" })}</span>
+            <span class="qn-item__tag" data-meq-focus-subscale>{meq30.subscales.transcendence.name}</span>
+          </div>
+
+          <div
+            class="qn-focus-card__art"
+            data-meq-focus-art
+            set:html={renderQuestionnaireArt("meq-transcendence")}
+          />
+
+          <p class="qn-focus-card__prompt" data-meq-focus-prompt>{meq30.items["1"]}</p>
+
+          <div class="qn-likert">
+            {
+              MEQ_SCALE_VALUES.map((val) => {
+                const sk = String(val) as keyof typeof meq30.scale;
+                return (
+                  <button
+                    type="button"
+                    class="qn-likert__btn"
+                    data-meq-focus-rate={val}
+                    aria-pressed="false"
+                    title={meq30.scale[sk].label}
+                  >
+                    <span class="qn-likert__val">{val}</span>
+                    <span class="qn-likert__lbl">{meq30.scale[sk].short}</span>
+                  </button>
+                );
+              })
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="qn-focus-nav">
+        <button type="button" class="tl-btn" data-meq-prev>
+          <Icon name="ph:arrow-left-bold" aria-hidden="true" />
+          {common.prevItem}
+        </button>
+        <button type="button" class="tl-btn tl-btn--primary" data-meq-next>
+          <span data-meq-next-label>{common.nextItem}</span>
+          <Icon name="ph:arrow-right-bold" aria-hidden="true" />
+        </button>
+      </div>
+
+      <div class="qn-dot-map" role="navigation" aria-label={common.jumpToItem}>
+        {
+          MEQ_ITEMS.map((item, idx) => (
+            <button type="button" data-meq-dot={idx} data-done="false">
+              {item.number}
+            </button>
+          ))
+        }
+      </div>
+
+      <p class="tl-note" style="text-align:center;margin:0">{common.keyboardHintMeq}</p>
+    </section>
+
+    {/* Panel 3: Illustrated Results & JSON/CSV Export */}
+    <section class="qn-results" data-qn-panel="results" hidden>
+      <div class="qn-results-card group-psychedelic">
+        <div class="qn-results-card__sheet">
+          <div class="tl-row tl-row--between">
+            <h2 style="margin:0;font-size:clamp(21px,3.2vw,26px);font-weight:900">{meq30.results.heading}</h2>
+            <div class="qn-export-row">
+              <button type="button" class="tl-btn tl-btn--primary" data-meq-export-json>
+                <Icon name="ph:download-simple-bold" aria-hidden="true" />
+                {common.downloadJson}
+              </button>
+              <button type="button" class="tl-btn" data-meq-export-csv>
+                <Icon name="ph:file-csv-bold" aria-hidden="true" />
+                {common.downloadCsv}
+              </button>
+            </div>
+          </div>
+
+          <p class="tl-warn" data-meq-incomplete hidden></p>
+
+          <div class="qn-results-grid">
+            {/* 4-Axis Mystical Profile Diamond Radar SVG */}
+            <figure class="qn-radar-box" style="margin:0">
+              <svg class="qn-radar-svg" viewBox="0 0 260 260" role="img" aria-label={meq30.results.heading}>
+                {/* Grid polygons at 20%, 40%, 60% (threshold), 80%, 100% */}
+                <polygon
+                  points="130,40 220,130 130,220 40,130"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-opacity="0.16"
+                  stroke-width="1"
+                />
+                <polygon
+                  points="130,58 202,130 130,202 58,130"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-opacity="0.12"
+                  stroke-width="1"
+                />
+                <polygon
+                  points="130,76 184,130 130,184 76,130"
+                  fill="none"
+                  stroke="var(--color-psychedelic)"
+                  stroke-opacity="0.7"
+                  stroke-width="1.4"
+                  stroke-dasharray="4 3"
+                />
+                <polygon
+                  points="130,94 166,130 130,166 94,130"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-opacity="0.12"
+                  stroke-width="1"
+                />
+                <line x1="130" y1="40" x2="130" y2="220" stroke="currentColor" stroke-opacity="0.15" />
+                <line x1="40" y1="130" x2="220" y2="130" stroke="currentColor" stroke-opacity="0.15" />
+
+                {/* Dynamic filled user score polygon */}
+                <polygon
+                  data-meq-radar-poly
+                  points="130,130 130,130 130,130 130,130"
+                  fill="color-mix(in oklab, var(--color-psychedelic) 30%, transparent)"
+                  stroke="var(--color-psychedelic)"
+                  stroke-width="2.2"
+                  stroke-linejoin="round"
+                />
+
+                <circle data-meq-radar-dot="mystical" cx="130" cy="130" r="4.2" fill="var(--color-psychedelic)" />
+                <circle data-meq-radar-dot="positiveMood" cx="130" cy="130" r="4.2" fill="var(--color-empathogen)" />
+                <circle data-meq-radar-dot="transcendence" cx="130" cy="130" r="4.2" fill="var(--color-dissociative)" />
+                <circle data-meq-radar-dot="ineffability" cx="130" cy="130" r="4.2" fill="var(--color-opioid)" />
+
+                <text x="130" y="26" text-anchor="middle" fill="currentColor" font-size="11" font-weight="800">
+                  {meq30.subscales.mystical.short}
+                </text>
+                <text x="228" y="134" text-anchor="start" fill="currentColor" font-size="10.5" font-weight="800">
+                  {meq30.subscales.positiveMood.short}
+                </text>
+                <text x="130" y="242" text-anchor="middle" fill="currentColor" font-size="11" font-weight="800">
+                  {meq30.subscales.transcendence.short}
+                </text>
+                <text x="32" y="134" text-anchor="end" fill="currentColor" font-size="10.5" font-weight="800">
+                  {meq30.subscales.ineffability.short}
+                </text>
+              </svg>
+              <figcaption class="qn-radar-caption">{meq30.results.thresholdLegend}</figcaption>
+            </figure>
+
+            <div class="tl-stack">
+              <div class="qn-stat-tile qn-stat-tile--highlight">
+                <span class="qn-stat-tile__label">{meq30.results.totalScoreLabel}</span>
+                <span class="qn-stat-tile__val" data-meq-total-mean>0.00 / 5.00</span>
+                <span class="qn-stat-tile__sub" data-meq-total-pct>0% (0/150)</span>
+              </div>
+
+              <div class="qn-threshold-banner" data-meq-complete-banner>
+                <Icon name="ph:check-circle-fill" style="flex:none;width:20px;height:20px" aria-hidden="true" />
+                <span data-meq-complete-text>{meq30.results.completePending}</span>
+              </div>
+
+              <div class="qn-subscale-bars">
+                {
+                  MEQ_SUBSCALES.map((sub) => {
+                    const text = meq30.subscales[sub.id];
+                    return (
+                      <div class={`qn-bar-row ${sub.hue}`} data-meq-subscale-row={sub.id}>
+                        <div class="qn-bar-row__head">
+                          <span class="qn-bar-row__name">{text.name}</span>
+                          <span class="qn-bar-row__nums">
+                            <span data-sub-mean>0.00 / 5</span>
+                            <span class="psy-muted" data-sub-pct>0%</span>
+                            <span class="tl-chip" data-sub-badge>{meq30.results.thresholdBelow}</span>
+                          </span>
+                        </div>
+                        <div class="qn-bar-track">
+                          <i class="qn-bar-fill" data-sub-bar style="--pct: 0"></i>
+                        </div>
+                      </div>
+                    );
+                  })
+                }
+              </div>
+            </div>
+          </div>
+
+          <p class="tl-note">{meq30.results.interpretationNote}</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="tl-sources">
+      <h2>{common.sourcesHeading}</h2>
+      <ol>
+        {
+          meq30.sources.map((src) => (
+            <li>
+              <a href={src.url} target="_blank" rel="noreferrer noopener">
+                {src.title}
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="tl-note" style="margin:6px 0 0">{common.privacyNote} {common.notDiagnostic}</p>
+    </footer>
+  </main>
+
+  <Footer locale={locale} variant="wide" />
+
+  <script is:inline id="psy-meq30-i18n" type="application/json" set:html={clientPayload} />
+  <script>
+    import { initMeq30Page } from "../../scripts/questionnaire-meq30.ts";
+    initMeq30Page();
+  </script>
+</Layout>

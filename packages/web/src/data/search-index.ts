@@ -5,6 +5,7 @@
 import extendedCombosData from "../../../../packages/shared/data/combos-extended.json";
 import { isUnreviewed } from "../../../../packages/shared/lib/extension-types";
 import type { Locale } from "../i18n/locales";
+import { localePath } from "../i18n/locales";
 import { getUiMessages } from "../i18n/load-locale";
 import { pageTools } from "../i18n/page-tools";
 import { t } from "../i18n/ui";
@@ -13,6 +14,7 @@ import { getInteraction } from "./combos";
 import { getColumns, sortPair, type Column } from "./config";
 import { getMergedDrugsMap, getSearchAliases } from "./drugs";
 import { getSubstanceReviewMeta } from "./extensions";
+import { getQuestionnairesCopy, questionnaires } from "./questionnaires";
 import { pairSlug } from "./slug";
 
 type DrugRecord = {
@@ -368,6 +370,27 @@ export function buildSearchPack(locale: Locale): SearchPack {
       keywords: uniqueStrings([tool.id, tool.title, tool.subtitle]),
       hue: tool.hue,
       ...(tool.unreviewed ? { unreviewed: true } : {}),
+    });
+  }
+
+  const questionnaireTypeLabel = t(locale, ui, "search.questionnaire");
+  const qCopy = getQuestionnairesCopy(locale);
+  for (const qn of questionnaires) {
+    const text = qCopy.hub[qn.id];
+    const extraKeywords =
+      qn.id === "meq30"
+        ? ["MEQ-30", "MEQ30", "Barrett", "Griffiths", "MacLean", "Mystical Experience Questionnaire"]
+        : ["SPSI", "Calder", "Hasler", "Swiss Psychedelic Side Effects Inventory", "Fribourg"];
+    items.push({
+      id: `questionnaire:${qn.id}`,
+      kind: "tool",
+      title: text.title,
+      subtitle: text.tagline,
+      href: localePath(locale, qn.path),
+      typeLabel: questionnaireTypeLabel,
+      aliases: [text.shortTitle, qn.slug],
+      keywords: uniqueStrings([qn.id, qn.slug, text.shortTitle, text.title, text.tagline, ...extraKeywords]),
+      hue: qn.hue,
     });
   }
 

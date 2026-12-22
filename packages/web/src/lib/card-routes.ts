@@ -49,6 +49,7 @@ const RESERVED_SEGMENTS = new Set([
   "preview",
   "print",
   "print-cards",
+  "questionnaires",
   "sources",
   "substances",
   "tools",

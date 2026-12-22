@@ -1,0 +1,675 @@
+---
+/**
+ * Interactive, illustrated, translated Swiss Psychedelic Side Effects Inventory
+ * (SPSI Version 1.0, Calder & Hasler, 2024 — University of Fribourg).
+ */
+import "../../styles/tools.css";
+import "../../styles/questionnaires.css";
+import { Icon } from "@twodft/astro-icon/components";
+import Layout from "../../components/Layout.astro";
+import Footer from "../../components/Footer.astro";
+import SpsiFollowup from "../../components/questionnaires/SpsiFollowup.astro";
+import {
+  SPSI_CAUSALITY_VALUES,
+  SPSI_CUSTOM_ITEM_NUMBERS,
+  SPSI_DOMAINS,
+  SPSI_IMPACT_VALUES,
+  SPSI_ITEMS,
+  SPSI_SEVERITY_VALUES,
+  SPSI_TOLERABILITY_VALUES,
+  fillTemplate,
+  getQuestionnairesCopy,
+} from "../../data/questionnaires";
+import {
+  renderQuestionnaireArt,
+  spsiDomainArtKey,
+} from "../../lib/questionnaire-illustrations";
+import { localePath, type Locale } from "../../i18n/locales";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props;
+const copy = getQuestionnairesCopy(locale);
+const { common, spsi } = copy;
+
+const itemMap = new Map(SPSI_ITEMS.map((i) => [i.number, i]));
+
+const clientPayload = JSON.stringify({
+  locale,
+  strings: {
+    autosaveIdle: common.autosaveIdle,
+    autosavedAt: common.autosavedAt,
+    storageBlocked: common.storageBlocked,
+    progressLabel: common.progressLabel,
+    markRemainingNo: spsi.markRemainingNo,
+    copiedToast: common.copiedToast,
+    resetConfirm: common.resetConfirm,
+    resetDone: common.resetDone,
+    itemLabel: common.itemLabel,
+    seeResults: common.seeResults,
+    nextItem: common.nextItem,
+    overallFormula: spsi.results.overallFormula,
+    timingBreakdown: spsi.results.timingBreakdown,
+    notSelected: spsi.results.notSelected,
+    adverseCount: spsi.results.adverseCount,
+    neutralCount: spsi.results.neutralCount,
+    beneficialCount: spsi.results.beneficialCount,
+    noEndorsedYet: spsi.results.noEndorsedYet,
+    incompleteFollowups: spsi.results.incompleteFollowups,
+    timingDuring: spsi.followup.timingDuring,
+    timingDuringNa: spsi.followup.timingDuringNa,
+  },
+  tolerabilityLabels: {
+    good: spsi.tolerability.good.label,
+    moderate: spsi.tolerability.moderate.label,
+    poor: spsi.tolerability.poor.label,
+  },
+  items: Object.fromEntries(
+    SPSI_ITEMS.map((item) => {
+      const k = String(item.number) as keyof typeof spsi.items;
+      return [
+        String(item.number),
+        {
+          prompt: spsi.items[k],
+          domain: item.domain,
+          domainTitle: spsi.domains[item.domain].title,
+          hue: item.hue,
+          allowDuring: item.allowDuring,
+          sensitiveSupport: item.sensitiveSupport,
+        },
+      ];
+    }),
+  ),
+}).replaceAll("<", "\\u003c");
+---
+
+<Layout
+  locale={locale}
+  title={`${spsi.title} · psy.cards`}
+  description={copy.hub.spsi.tagline}
+  headerView="extras"
+>
+  <main class="qn-page group-dissociative" data-spsi-page>
+    <nav class="tl-crumbs" aria-label={common.backToExtras}>
+      <a class="tl-pill" href={localePath(locale, "/extras")}>
+        <Icon name="ph:arrow-left-bold" aria-hidden="true" />
+        {common.backToExtras}
+      </a>
+      <a class="tl-pill tl-pill--sos" href={localePath(locale, "/tools/sos")}>
+        <Icon name="ph:siren-fill" aria-hidden="true" />
+        {common.emergency}
+      </a>
+    </nav>
+
+    <header class="qn-hero group-dissociative">
+      <div class="qn-hero__sheet">
+        <div class="qn-hero__copy">
+          <p class="qn-kicker">{spsi.kicker}</p>
+          <h1>{spsi.title}</h1>
+          <p class="qn-hero__lead">{spsi.lead}</p>
+          <ul class="qn-facts">
+            {copy.hub.spsi.facts.map((fact) => <li>{fact}</li>)}
+          </ul>
+        </div>
+
+        <div class="qn-hero__art" set:html={renderQuestionnaireArt("spsi-hero")} />
+
+        <div class="qn-hero__bar">
+          <div class="qn-autosave" data-qn-autosave aria-live="polite">
+            <span class="qn-autosave__dot" aria-hidden="true"></span>
+            <span data-qn-autosave-text>{common.autosaveIdle}</span>
+          </div>
+          <div class="qn-export-row">
+            <button type="button" class="tl-btn tl-btn--quiet" data-spsi-export-json>
+              <Icon name="ph:brackets-curly-bold" aria-hidden="true" />
+              {common.downloadJson}
+            </button>
+            <button type="button" class="tl-btn tl-btn--quiet" data-spsi-export-csv>
+              <Icon name="ph:file-csv-bold" aria-hidden="true" />
+              {common.downloadCsv}
+            </button>
+            <button type="button" class="tl-btn tl-btn--quiet" data-spsi-reset>
+              <Icon name="ph:arrow-counter-clockwise-bold" aria-hidden="true" />
+              {common.resetButton}
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    {/* Session metadata (including official SPSI Subject ID, Intake Dates, Assessment Date, Timeframe) + Rating Guide */}
+    <div class="tl-stack">
+      <details class="qn-details">
+        <summary>
+          <span class="qn-details__summary-left">
+            <Icon name="ph:sliders-horizontal-bold" aria-hidden="true" />
+            {common.sessionMetaTitle}
+          </span>
+          <Icon name="ph:caret-down-bold" class="qn-details__caret" aria-hidden="true" />
+        </summary>
+        <div class="qn-details__body">
+          <div class="qn-meta-grid">
+            <label class="tl-field">
+              <span>{common.fieldSubjectId}</span>
+              <input
+                type="text"
+                class="tl-input"
+                data-qn-meta="subjectId"
+                maxlength="160"
+                placeholder={common.fieldSubjectPlaceholder}
+              />
+            </label>
+            <label class="tl-field">
+              <span>{common.fieldSubstance}</span>
+              <input
+                type="text"
+                class="tl-input"
+                data-qn-meta="substance"
+                maxlength="240"
+                placeholder={common.fieldSubstancePlaceholder}
+              />
+            </label>
+            <label class="tl-field">
+              <span>{common.fieldIntakeDate}</span>
+              <input
+                type="text"
+                class="tl-input"
+                data-qn-meta="intakeDates"
+                maxlength="160"
+                placeholder={common.fieldIntakeDatePlaceholder}
+              />
+            </label>
+            <label class="tl-field">
+              <span>{common.fieldAssessmentDate}</span>
+              <input type="date" class="tl-input" data-qn-meta="assessmentDate" />
+            </label>
+            <label class="tl-field tl-field--full">
+              <span>{common.fieldTimeframe}</span>
+              <input
+                type="text"
+                class="tl-input"
+                data-qn-meta="timeframe"
+                maxlength="200"
+                placeholder={common.fieldTimeframePlaceholder}
+              />
+            </label>
+          </div>
+        </div>
+      </details>
+
+      <details class="qn-details">
+        <summary>
+          <span class="qn-details__summary-left">
+            <Icon name="ph:info-bold" aria-hidden="true" />
+            {spsi.instructionsToggle}
+          </span>
+          <Icon name="ph:caret-down-bold" class="qn-details__caret" aria-hidden="true" />
+        </summary>
+        <div class="qn-details__body">
+          <p class="tl-note" style="margin:8px 0 0">{spsi.instructionsIntro}</p>
+
+          <div>
+            <strong style="font-size:13px">{spsi.followup.severityLabel}</strong>
+            <ol class="qn-scale-legend">
+              {
+                SPSI_SEVERITY_VALUES.map((v) => {
+                  const k = String(v) as keyof typeof spsi.followup.severity;
+                  return (
+                    <li>
+                      <span class="qn-scale-legend__num">{v}</span>
+                      <span>
+                        <strong>{spsi.followup.severity[k].label}</strong> — {spsi.followup.severity[k].example}
+                      </span>
+                    </li>
+                  );
+                })
+              }
+            </ol>
+          </div>
+
+          <div>
+            <strong style="font-size:13px">{spsi.followup.impactLabel}</strong>
+            <ol class="qn-scale-legend">
+              {
+                SPSI_IMPACT_VALUES.map((v) => {
+                  const k = String(v) as keyof typeof spsi.followup.impact;
+                  return (
+                    <li>
+                      <span class="qn-scale-legend__num">{v > 0 ? `+${v}` : v}</span>
+                      <span>{spsi.followup.impact[k].label}</span>
+                    </li>
+                  );
+                })
+              }
+            </ol>
+          </div>
+
+          <div>
+            <strong style="font-size:13px">{spsi.followup.causalityLabel}</strong>
+            <ol class="qn-scale-legend">
+              {
+                SPSI_CAUSALITY_VALUES.map((v) => {
+                  const k = String(v) as keyof typeof spsi.followup.causality;
+                  return (
+                    <li>
+                      <span class="qn-scale-legend__num">{v}</span>
+                      <span>
+                        <strong>{spsi.followup.causality[k].label}</strong> — {spsi.followup.causality[k].desc}
+                      </span>
+                    </li>
+                  );
+                })
+              }
+            </ol>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    {/* Sticky mode switcher & progress bar */}
+    <div class="qn-toolbar">
+      <div class="qn-modes" role="tablist">
+        <button type="button" role="tab" data-qn-mode="list" aria-selected="true">
+          <Icon name="ph:list-checks-bold" aria-hidden="true" />
+          {common.modeList}
+        </button>
+        <button type="button" role="tab" data-qn-mode="card" aria-selected="false">
+          <Icon name="ph:cards-three-fill" aria-hidden="true" />
+          {common.modeCard}
+        </button>
+        <button type="button" role="tab" data-qn-mode="results" aria-selected="false">
+          <Icon name="ph:chart-polar-bold" aria-hidden="true" />
+          {common.modeResults}
+        </button>
+      </div>
+
+      <div class="qn-progress">
+        <div class="qn-progress__track" aria-hidden="true">
+          <i class="qn-progress__fill" data-qn-progress-fill style="--p: 0"></i>
+        </div>
+        <span class="qn-progress__text" data-qn-progress-text>
+          {fillTemplate(common.progressLabel, { answered: 0, total: 32 })}
+        </span>
+      </div>
+    </div>
+
+    {/* Panel 1: Full SPSI inventory (Items 1–32 in 5 illustrated clinical chapters + Custom 33–35 + Tolerability + Notes) */}
+    <section class="tl-stack" data-qn-panel="list" style="gap:18px">
+      <div class="qn-list-controls">
+        <p class="tl-note" style="margin:0">{common.privacyNote}</p>
+        <button type="button" class="tl-btn tl-btn--quiet" data-spsi-mark-remaining-no>
+          {fillTemplate(spsi.markRemainingNo, { count: 32 })}
+        </button>
+      </div>
+
+      {
+        SPSI_DOMAINS.map((domain) => {
+          const domCopy = spsi.domains[domain.id];
+          return (
+            <section class={`qn-domain ${domain.hue}`}>
+              <header class="qn-domain__head">
+                <div class="qn-domain__titles">
+                  <h2>
+                    <Icon name={domain.icon} aria-hidden="true" />
+                    {domCopy.title}
+                  </h2>
+                  <p>{domCopy.subtitle}</p>
+                </div>
+                <div class="qn-domain__art" set:html={renderQuestionnaireArt(spsiDomainArtKey(domain.id))} />
+              </header>
+
+              <ol class="qn-items">
+                {domain.items.map((num) => {
+                  const item = itemMap.get(num)!;
+                  const k = String(num) as keyof typeof spsi.items;
+                  return (
+                    <li
+                      class={`qn-item qn-spsi-row ${item.hue}`}
+                      data-spsi-item={num}
+                      data-answered="false"
+                      data-endorsed="false"
+                    >
+                      <div class="qn-spsi-row__main">
+                        <div class="qn-item__prompt-wrap">
+                          <span class="qn-item__num">{num}</span>
+                          <p class="qn-item__prompt">{spsi.items[k]}</p>
+                        </div>
+
+                        <div class="qn-yesno" role="group" aria-label={fillTemplate(common.itemLabel, { n: num })}>
+                          <button
+                            type="button"
+                            class="qn-yesno__btn"
+                            data-choice="no"
+                            data-spsi-choice="no"
+                            aria-pressed="false"
+                          >
+                            {spsi.noAnswer}
+                          </button>
+                          <button
+                            type="button"
+                            class="qn-yesno__btn"
+                            data-choice="yes"
+                            data-spsi-choice="yes"
+                            aria-pressed="false"
+                          >
+                            {spsi.yesAnswer}
+                          </button>
+                        </div>
+                      </div>
+
+                      {item.sensitiveSupport && (
+                        <div class="qn-support-note" data-spsi-support hidden>
+                          <span>{spsi.supportAlert}</span>
+                          <a class="tl-pill tl-pill--sos" href={localePath(locale, "/tools/sos")}>
+                            <Icon name="ph:siren-fill" aria-hidden="true" />
+                            {spsi.supportCta}
+                          </a>
+                        </div>
+                      )}
+
+                      <SpsiFollowup copy={spsi.followup} allowDuring={item.allowDuring} />
+                    </li>
+                  );
+                })}
+              </ol>
+            </section>
+          );
+        })
+      }
+
+      {/* Official SPSI Items 33–35: Other side effects */}
+      <section class="tl-card group-cannabinoid">
+        <h2 style="color:var(--color-fg);font-size:17px;text-transform:none;letter-spacing:-0.01em">
+          {spsi.custom.heading}
+        </h2>
+        <p class="tl-note">{spsi.custom.lead}</p>
+
+        <ol class="qn-items">
+          {
+            SPSI_CUSTOM_ITEM_NUMBERS.map((num) => (
+              <li
+                class="qn-item qn-spsi-row group-cannabinoid"
+                data-spsi-item={num}
+                data-answered="false"
+                data-endorsed="false"
+              >
+                <div class="qn-spsi-row__main">
+                  <div class="qn-item__prompt-wrap" style="align-items:center">
+                    <span class="qn-item__num">{num}</span>
+                    <input
+                      type="text"
+                      class="tl-input"
+                      data-spsi-custom-label
+                      maxlength="240"
+                      placeholder={spsi.custom.specifyPlaceholder}
+                      aria-label={fillTemplate(spsi.custom.specifyLabel, { n: num })}
+                    />
+                  </div>
+
+                  <div class="qn-yesno" role="group" aria-label={fillTemplate(common.itemLabel, { n: num })}>
+                    <button
+                      type="button"
+                      class="qn-yesno__btn"
+                      data-choice="no"
+                      data-spsi-choice="no"
+                      aria-pressed="false"
+                    >
+                      {spsi.noAnswer}
+                    </button>
+                    <button
+                      type="button"
+                      class="qn-yesno__btn"
+                      data-choice="yes"
+                      data-spsi-choice="yes"
+                      aria-pressed="false"
+                    >
+                      {spsi.yesAnswer}
+                    </button>
+                  </div>
+                </div>
+
+                <SpsiFollowup copy={spsi.followup} allowDuring={true} />
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      {/* Official SPSI Dose Tolerability */}
+      <section class="tl-card group-dissociative">
+        <h2 style="color:var(--color-fg);font-size:17px;text-transform:none;letter-spacing:-0.01em">
+          {spsi.tolerability.heading}
+        </h2>
+        <p class="tl-note">{spsi.tolerability.lead}</p>
+        <div class="qn-tolerability" role="group" aria-label={spsi.tolerability.heading}>
+          {
+            SPSI_TOLERABILITY_VALUES.map((tol) => (
+              <button type="button" class="qn-tol-btn" data-spsi-tolerability={tol} aria-pressed="false">
+                <strong>{spsi.tolerability[tol].label}</strong>
+                <span>{spsi.tolerability[tol].desc}</span>
+              </button>
+            ))
+          }
+        </div>
+      </section>
+
+      {/* Official SPSI Page 6: Additional Details */}
+      <section class="tl-card">
+        <label class="tl-field">
+          <span style="color:var(--color-fg);font-size:15px;font-weight:820">{spsi.additionalDetails.heading}</span>
+          <textarea
+            class="tl-input"
+            rows="3"
+            maxlength="6000"
+            data-spsi-additional-details
+            placeholder={spsi.additionalDetails.placeholder}></textarea>
+        </label>
+      </section>
+    </section>
+
+    {/* Panel 2: Focused Card-by-Card mode */}
+    <section class="qn-deck-stage" data-qn-panel="card" hidden>
+      <div class="qn-focus-card group-stimulant" data-spsi-focus-card>
+        <div class="qn-focus-card__sheet">
+          <div class="qn-focus-card__meta">
+            <span class="qn-kicker" data-spsi-focus-num>{fillTemplate(common.itemLabel, { n: "1 / 32" })}</span>
+            <span class="qn-item__tag" data-spsi-focus-domain>{spsi.domains.somatic.title}</span>
+          </div>
+
+          <div
+            class="qn-focus-card__art"
+            data-spsi-focus-art
+            set:html={renderQuestionnaireArt("spsi-somatic")}
+          />
+
+          <p class="qn-focus-card__prompt" data-spsi-focus-prompt>{spsi.items["1"]}</p>
+
+          <div class="qn-yesno" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <button
+              type="button"
+              class="qn-yesno__btn"
+              style="min-height:48px;font-size:15px"
+              data-choice="no"
+              data-spsi-focus-choice="no"
+              aria-pressed="false"
+            >
+              {spsi.noAnswer}
+            </button>
+            <button
+              type="button"
+              class="qn-yesno__btn"
+              style="min-height:48px;font-size:15px"
+              data-choice="yes"
+              data-spsi-focus-choice="yes"
+              aria-pressed="false"
+            >
+              {spsi.yesAnswer}
+            </button>
+          </div>
+
+          <div class="qn-support-note" data-spsi-focus-support hidden>
+            <span>{spsi.supportAlert}</span>
+            <a class="tl-pill tl-pill--sos" href={localePath(locale, "/tools/sos")}>
+              <Icon name="ph:siren-fill" aria-hidden="true" />
+              {spsi.supportCta}
+            </a>
+          </div>
+
+          <SpsiFollowup copy={spsi.followup} allowDuring={true} attrName="data-spsi-focus-followup" />
+        </div>
+      </div>
+
+      <div class="qn-focus-nav">
+        <button type="button" class="tl-btn" data-spsi-prev>
+          <Icon name="ph:arrow-left-bold" aria-hidden="true" />
+          {common.prevItem}
+        </button>
+        <button type="button" class="tl-btn tl-btn--primary" data-spsi-next>
+          <span data-spsi-next-label>{common.nextItem}</span>
+          <Icon name="ph:arrow-right-bold" aria-hidden="true" />
+        </button>
+      </div>
+
+      <div class="qn-dot-map" role="navigation" aria-label={common.jumpToItem}>
+        {
+          SPSI_ITEMS.map((item, idx) => (
+            <button type="button" data-spsi-dot={idx} data-done="false">
+              {item.number}
+            </button>
+          ))
+        }
+      </div>
+
+      <p class="tl-note" style="text-align:center;margin:0">{common.keyboardHintSpsi}</p>
+    </section>
+
+    {/* Panel 3: SPSI Summary, Clinical Filters, Valence Spectrum & JSON/CSV Export */}
+    <section class="qn-results" data-qn-panel="results" hidden>
+      <div class="qn-results-card group-dissociative">
+        <div class="qn-results-card__sheet">
+          <div class="tl-row tl-row--between">
+            <h2 style="margin:0;font-size:clamp(21px,3.2vw,26px);font-weight:900">{spsi.results.heading}</h2>
+            <div class="qn-export-row">
+              <button type="button" class="tl-btn tl-btn--primary" data-spsi-export-json>
+                <Icon name="ph:download-simple-bold" aria-hidden="true" />
+                {common.downloadJson}
+              </button>
+              <button type="button" class="tl-btn" data-spsi-export-csv>
+                <Icon name="ph:file-csv-bold" aria-hidden="true" />
+                {common.downloadCsv}
+              </button>
+            </div>
+          </div>
+
+          <div class="tl-seg" role="tablist" aria-label={spsi.results.filterLabel}>
+            <button type="button" role="tab" data-spsi-filter="all" aria-selected="true">
+              {spsi.results.filters.all}
+            </button>
+            <button type="button" role="tab" data-spsi-filter="possible" aria-selected="false">
+              {spsi.results.filters.possible}
+            </button>
+            <button type="button" role="tab" data-spsi-filter="probable" aria-selected="false">
+              {spsi.results.filters.probable}
+            </button>
+            <button type="button" role="tab" data-spsi-filter="unresolved" aria-selected="false">
+              {spsi.results.filters.unresolved}
+            </button>
+          </div>
+
+          <p class="tl-warn" data-spsi-incomplete-followups hidden></p>
+
+          <div class="qn-stat-grid">
+            <div class="qn-stat-tile qn-stat-tile--highlight">
+              <span class="qn-stat-tile__label">{spsi.results.overallBurden}</span>
+              <span class="qn-stat-tile__val" data-spsi-stat-burden>0</span>
+              <span class="qn-stat-tile__sub" data-spsi-stat-formula>
+                {fillTemplate(spsi.results.overallFormula, { severity: 0, impact: 0 })}
+              </span>
+            </div>
+
+            <div class="qn-stat-tile">
+              <span class="qn-stat-tile__label">{spsi.results.endorsedCount}</span>
+              <span class="qn-stat-tile__val" data-spsi-stat-endorsed>0</span>
+              <span class="qn-stat-tile__sub" data-spsi-stat-timing>
+                {fillTemplate(spsi.results.timingBreakdown, { during: 0, after: 0 })}
+              </span>
+            </div>
+
+            <div class="qn-stat-tile">
+              <span class="qn-stat-tile__label">{spsi.results.totalSeverity}</span>
+              <span class="qn-stat-tile__val" data-spsi-stat-severity>0</span>
+            </div>
+
+            <div class="qn-stat-tile">
+              <span class="qn-stat-tile__label">{spsi.results.totalImpact}</span>
+              <span class="qn-stat-tile__val" data-spsi-stat-impact>0</span>
+            </div>
+
+            <div class="qn-stat-tile">
+              <span class="qn-stat-tile__label">{spsi.results.unresolvedCount}</span>
+              <span class="qn-stat-tile__val" data-spsi-stat-unresolved>0</span>
+            </div>
+
+            <div class="qn-stat-tile">
+              <span class="qn-stat-tile__label">{spsi.results.tolerabilityStat}</span>
+              <span class="qn-stat-tile__val" style="font-size:20px" data-spsi-stat-tolerability>
+                {spsi.results.notSelected}
+              </span>
+            </div>
+          </div>
+
+          <div class="tl-stack" style="gap:8px">
+            <span class="qn-stat-tile__label">{spsi.results.valenceTitle}</span>
+            <div class="qn-valence-bar" aria-hidden="true">
+              <span class="qn-valence-bar__seg--adverse" data-spsi-seg-adverse style="width:0%"></span>
+              <span class="qn-valence-bar__seg--neutral" data-spsi-seg-neutral style="width:0%"></span>
+              <span class="qn-valence-bar__seg--beneficial" data-spsi-seg-beneficial style="width:0%"></span>
+            </div>
+            <div class="qn-valence-legend">
+              <span>
+                <i class="qn-valence-dot" style="background:var(--color-dangerous)"></i>
+                <b data-spsi-leg-adverse>{fillTemplate(spsi.results.adverseCount, { count: 0 })}</b>
+              </span>
+              <span>
+                <i class="qn-valence-dot" style="background:var(--color-fg-mute)"></i>
+                <b data-spsi-leg-neutral>{fillTemplate(spsi.results.neutralCount, { count: 0 })}</b>
+              </span>
+              <span>
+                <i class="qn-valence-dot" style="background:var(--color-psychedelic)"></i>
+                <b data-spsi-leg-beneficial>{fillTemplate(spsi.results.beneficialCount, { count: 0 })}</b>
+              </span>
+            </div>
+          </div>
+
+          <p class="tl-note">{spsi.results.scoringNote}</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="tl-sources">
+      <h2>{common.sourcesHeading}</h2>
+      <ol>
+        {
+          spsi.sources.map((src) => (
+            <li>
+              <a href={src.url} target="_blank" rel="noreferrer noopener">
+                {src.title}
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="tl-note" style="margin:6px 0 0">{common.privacyNote} {common.notDiagnostic}</p>
+    </footer>
+  </main>
+
+  <Footer locale={locale} variant="wide" />
+
+  <script is:inline id="psy-spsi-i18n" type="application/json" set:html={clientPayload} />
+  <script>
+    import { initSpsiPage } from "../../scripts/questionnaire-spsi.ts";
+    initSpsiPage();
+  </script>
+</Layout>
