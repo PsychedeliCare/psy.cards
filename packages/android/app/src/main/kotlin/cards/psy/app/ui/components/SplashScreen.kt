@@ -86,8 +86,8 @@ fun PsySplashScreen(reduceMotion: Boolean = false) {
                     drawCircle(
                         brush = Brush.radialGradient(
                             colors = listOf(
-                                PsyColors.dissociative.copy(alpha = 0.18f * aura),
-                                PsyColors.opioid.copy(alpha = 0.07f * aura),
+                                PsyColors.group("dissociative").copy(alpha = 0.18f * aura),
+                                PsyColors.group("opioid").copy(alpha = 0.07f * aura),
                                 Color.Transparent,
                             ),
                             center = Offset(size.width * 0.5f, size.height * 0.44f),
@@ -113,7 +113,7 @@ fun PsySplashScreen(reduceMotion: Boolean = false) {
             Text(
                 text = buildAnnotatedString {
                     append("PSY")
-                    withStyle(SpanStyle(color = PsyColors.dissociative)) { append(".") }
+                    withStyle(SpanStyle(color = PsyColors.group("dissociative"))) { append(".") }
                     append("CARDS")
                 },
                 color = PsyColors.fg,

@@ -1,7 +1,6 @@
 package cards.psy.app.ui.list
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -10,17 +9,13 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -41,10 +36,8 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
@@ -57,11 +50,11 @@ import cards.psy.app.data.Substance
 import cards.psy.app.generated.GeneratedMolecules
 import cards.psy.app.ui.LocalPack
 import cards.psy.app.ui.LocalPrefs
+import cards.psy.app.ui.components.MoleculeArt
 import cards.psy.app.ui.components.PhIcon
 import cards.psy.app.ui.components.UnreviewedBadge
 import cards.psy.app.ui.components.dashedBorder
 import cards.psy.app.ui.theme.PsyColors
-import cards.psy.app.ui.theme.desaturate
 import cards.psy.app.ui.theme.formatSubstanceTitle
 
 private const val FILTER_UNREVIEWED = "__unreviewed__"
@@ -104,6 +97,7 @@ fun SubstanceListScreen(
             else -> visibleAll.filter { it.group == activeFilter }
         }
     }
+    val orderedKeys = remember(filtered) { filtered.map { it.key } }
     val glowColor = when (activeFilter) {
         null -> PsyColors.group("dissociative")
         FILTER_UNREVIEWED -> PsyColors.unreviewedAccent
@@ -182,13 +176,13 @@ fun SubstanceListScreen(
             }
         }
 
-        items(filtered, key = { it.key }) { substance ->
+        items(filtered, key = { it.key }, contentType = { "substance" }) { substance ->
             SubstanceRow(
                 substance = substance,
                 selected = substance.key == selectedKey,
                 modifier = Modifier.padding(horizontal = 16.dp).testTag("row-${substance.slug}"),
             ) {
-                onOpen(substance.key, filtered.map { it.key })
+                onOpen(substance.key, orderedKeys)
             }
         }
 
@@ -264,8 +258,8 @@ private fun GroupChip(title: String, group: String?, selected: Boolean, onClick:
 
 /**
  * List card (web `SubstanceListCard.astro`): narrow coloured outer frame
- * (`3.5.dp` top, `1.5.dp` sides/bottom), concentric dark inner sheet, 46×46
- * deepened-hue molecule tile with crisp white artwork, up to 3 aliases + `+N`,
+ * (`3.5.dp` top, `1.5.dp` sides/bottom), concentric dark inner sheet, 60×60
+ * deepened-hue molecule tile with crisp white artwork, the first aliases + `+N`,
  * and timing/dose metadata.
  */
 @OptIn(ExperimentalLayoutApi::class)
@@ -273,8 +267,7 @@ private fun GroupChip(title: String, group: String?, selected: Boolean, onClick:
 private fun SubstanceRow(substance: Substance, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val pack = LocalPack.current
     val unreviewed = substance.isUnreviewed
-    val rawHue = PsyColors.group(substance.group)
-    val hue = if (unreviewed) desaturate(rawHue, 0.36f) else rawHue
+    val hue = PsyColors.hue(substance.group, unreviewed)
     val outerShape = RoundedCornerShape(15.dp)
     val innerShape = RoundedCornerShape(13.dp)
     val borderMod = when {
@@ -290,7 +283,7 @@ private fun SubstanceRow(substance: Substance, selected: Boolean, modifier: Modi
         modifier
             .fillMaxWidth()
             .clip(outerShape)
-            .background(PsyColors.narrowFrameBrush(rawHue, unreviewed = unreviewed))
+            .background(PsyColors.frameBrush(substance.group, unreviewed = unreviewed))
             .then(borderMod)
             .clickable(role = Role.Button, onClick = onClick)
             .padding(top = 3.5.dp, start = 1.5.dp, end = 1.5.dp, bottom = 1.5.dp),
@@ -304,29 +297,23 @@ private fun SubstanceRow(substance: Substance, selected: Boolean, modifier: Modi
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            // 46×46 deepened-hue gradient tile with crisp white molecule artwork
-            val molRes = substance.molecule?.assetName?.let { GeneratedMolecules.byAsset[it] }
+            // Deepened-hue gradient tile with crisp white molecule artwork
+            val molecule = substance.molecule?.assetName?.takeIf { it in GeneratedMolecules.byAsset }
             Box(
                 Modifier
-                    .size(46.dp)
-                    .clip(RoundedCornerShape(10.dp))
-                    .background(PsyColors.frameBrush(substance.group, front = true, unreviewed = unreviewed)),
+                    .size(60.dp)
+                    .clip(RoundedCornerShape(11.dp))
+                    .background(PsyColors.frameBrush(substance.group, unreviewed = unreviewed)),
                 contentAlignment = Alignment.Center,
             ) {
-                if (molRes != null) {
-                    Image(
-                        painterResource(molRes),
-                        contentDescription = null,
-                        contentScale = ContentScale.Fit,
-                        colorFilter = ColorFilter.tint(androidx.compose.ui.graphics.Color.White),
-                        modifier = Modifier.size(36.dp).alpha(if (unreviewed) 0.85f else 0.96f),
-                    )
+                if (molecule != null) {
+                    MoleculeArt(molecule, size = 52.dp, alpha = if (unreviewed) 0.85f else 0.96f)
                 } else {
-                    PhIcon("pill-fill", size = 20.dp, tint = androidx.compose.ui.graphics.Color.White)
+                    PhIcon("pill-fill", size = 24.dp, tint = Color.White)
                 }
             }
 
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                     verticalArrangement = Arrangement.spacedBy(3.dp),
@@ -334,8 +321,8 @@ private fun SubstanceRow(substance: Substance, selected: Boolean, modifier: Modi
                 ) {
                     Text(
                         formatSubstanceTitle(substance.prettyName),
-                        fontSize = 16.5.sp,
-                        lineHeight = 19.sp,
+                        fontSize = 17.5.sp,
+                        lineHeight = 21.sp,
                         fontWeight = FontWeight.Black,
                         color = PsyColors.fg,
                     )
@@ -343,26 +330,26 @@ private fun SubstanceRow(substance: Substance, selected: Boolean, modifier: Modi
                 }
 
                 if (substance.listAliases.isNotEmpty()) {
-                    val shownAliases = substance.listAliases.take(3)
+                    val shownAliases = substance.listAliases
                     val extra = (substance.aliases.size - shownAliases.size).coerceAtLeast(0)
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                         shownAliases.forEach { alias ->
                             Text(
                                 alias,
-                                fontSize = 11.sp,
+                                fontSize = 12.5.sp,
                                 fontWeight = FontWeight.Medium,
                                 color = PsyColors.inkSoft,
                                 maxLines = 1,
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(5.dp))
                                     .background(PsyColors.fg.copy(alpha = 0.08f))
-                                    .padding(horizontal = 5.5.dp, vertical = 1.5.dp),
+                                    .padding(horizontal = 6.5.dp, vertical = 2.dp),
                             )
                         }
                         if (extra > 0) {
                             Text(
                                 "+$extra",
-                                fontSize = 11.sp,
+                                fontSize = 12.5.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = PsyColors.fgMute,
                                 modifier = Modifier.padding(horizontal = 2.dp, vertical = 1.5.dp),
@@ -373,7 +360,7 @@ private fun SubstanceRow(substance: Substance, selected: Boolean, modifier: Modi
 
                 val meta = substance.listMeta
                 if (!meta.isEmpty) {
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                         meta.onset?.let { Meta("timer", it, pack.t("substanceCard.onset")) }
                         meta.duration?.let { Meta("hourglass-medium", it, pack.t("substanceCard.duration")) }
                         meta.commonDose?.let { Meta("pill", it, pack.t("doseChart.common")) }
@@ -391,7 +378,7 @@ private fun Meta(icon: String, text: String, label: String) {
         horizontalArrangement = Arrangement.spacedBy(3.dp),
         modifier = Modifier.semantics(mergeDescendants = true) { contentDescription = "$label: $text" },
     ) {
-        PhIcon(icon, size = 11.5.dp, tint = PsyColors.fgMute)
-        Text(text, fontSize = 11.sp, fontWeight = FontWeight.Bold, color = PsyColors.fg)
+        PhIcon(icon, size = 13.dp, tint = PsyColors.fgMute)
+        Text(text, fontSize = 12.5.sp, fontWeight = FontWeight.Bold, color = PsyColors.fg)
     }
 }

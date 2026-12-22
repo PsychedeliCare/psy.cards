@@ -30,6 +30,7 @@ import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.unit.Density
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -153,21 +154,21 @@ fun TileHeading(
     icon: String,
     title: String,
     modifier: Modifier = Modifier,
-    iconColor: Color = PsyColors.fgMute,
-    textColor: Color = PsyColors.fgMute,
+    iconColor: Color = PsyColors.cardMute,
+    textColor: Color = PsyColors.cardMute,
 ) {
     Row(
         modifier = modifier.semantics(mergeDescendants = true) { heading() },
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(5.dp),
     ) {
-        PhIcon(icon, size = 13.dp, tint = iconColor)
+        PhIcon(icon, size = 14.dp, tint = iconColor)
         BasicText(
             title.uppercase(),
             style = TileHeadingStyle.copy(color = textColor),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            autoSize = TextAutoSize.StepBased(minFontSize = 6.5.sp, maxFontSize = TileHeadingStyle.fontSize, stepSize = 0.5.sp),
+            autoSize = TextAutoSize.StepBased(minFontSize = 8.5.sp, maxFontSize = TileHeadingStyle.fontSize, stepSize = 0.5.sp),
         )
     }
 }
@@ -184,19 +185,19 @@ fun TileChip(
 ) {
     Surface(
         onClick = onClick,
-        modifier = modifier.defaultMinSize(minHeight = 25.dp),
+        modifier = modifier.defaultMinSize(minHeight = 28.dp),
         shape = CircleShape,
         color = containerColor,
         contentColor = contentColor,
         border = BorderStroke(1.dp, borderColor),
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp),
+            modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(3.5.dp),
         ) {
             CompositionLocalProvider(
-                LocalTextStyle provides TextStyle(fontSize = 10.5.sp, fontWeight = FontWeight.Bold),
+                LocalTextStyle provides TextStyle(fontSize = 11.5.sp, fontWeight = FontWeight.Bold),
             ) { content() }
         }
     }
@@ -446,4 +447,14 @@ object LabelLayout {
         }
         return kept.mapIndexed { i, (index, _) -> Placed(index, xs[i]) }
     }
+}
+
+/** Limits how far the system font size enlarges labels in a spot that cannot grow with them, such as a tab or a grid header. */
+@Composable
+fun CappedFontScale(max: Float, content: @Composable () -> Unit) {
+    val density = LocalDensity.current
+    CompositionLocalProvider(
+        LocalDensity provides Density(density.density, density.fontScale.coerceAtMost(max)),
+        content = content,
+    )
 }

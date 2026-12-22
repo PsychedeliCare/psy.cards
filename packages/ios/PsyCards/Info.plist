@@ -36,5 +36,12 @@
 	</array>
 	<key>CFBundleVersion</key>
 	<string>1</string>
+	<key>PsyDisabledFeatures</key>
+	<string>$(PSY_DISABLED_FEATURES)</string>
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>LaunchBackground</string>
+	</dict>
 </dict>
 </plist>

@@ -22,8 +22,14 @@ enum HologramImageCache {
         "hologram_\(slug.replacingOccurrences(of: "-", with: "_"))"
     }
 
+    private static var known: [String: Bool] = [:]
+
+    /// Asked on every card body, so the asset catalogue is searched once.
     static func hasHologram(forSlug slug: String) -> Bool {
-        UIImage(named: assetName(forSlug: slug)) != nil
+        if let hit = known[slug] { return hit }
+        let exists = UIImage(named: assetName(forSlug: slug)) != nil
+        known[slug] = exists
+        return exists
     }
 
     static func image(slug: String, group: String, variant: Variant) -> UIImage? {
@@ -132,43 +138,22 @@ enum HologramImageCache {
     }
 }
 
-/// 5-column top-right hologram stamp slot on `CardFrontView` (web `.psy-holo-slot` +
-/// `.psy-holo-box` + out-of-flow `.psy-head__group` category pill).
-struct HologramStampSlot: View {
+/// The card's hologram next to its key takeaway (web `.psy-holo-slot`).
+struct HologramStamp: View {
     let slug: String
     let group: String
-    let groupLabel: String
-    let hue: Color
     let unreviewed: Bool
 
     var body: some View {
-        ZStack(alignment: .topTrailing) {
-            if let stampImage = HologramImageCache.image(slug: slug, group: group, variant: .stamp) {
-                Image(uiImage: stampImage)
-                    .resizable()
-                    .interpolation(.high)
-                    .scaledToFit()
-                    .opacity(unreviewed ? 0.76 : 0.9)
-                    .padding(.top, 11)
-                    .padding(.leading, 4)
-                    .padding(.trailing, 2)
-                    .frame(maxWidth: .infinity)
-            }
-
-            Text(groupLabel)
-                .font(.system(size: 8.5, weight: .black))
-                .tracking(0.85)
-                .textCase(.uppercase)
-                .foregroundStyle(unreviewed ? PsyCardsColors.fg : PsyCardsColors.ink)
-                .lineLimit(1)
-                .padding(.horizontal, 7)
-                .padding(.vertical, 2.5)
-                .background(hue, in: .capsule)
-                .shadow(color: .black.opacity(0.28), radius: 3, y: 1.5)
+        if let stamp = HologramImageCache.image(slug: slug, group: group, variant: .stamp) {
+            Image(uiImage: stamp)
+                .resizable()
+                .interpolation(.high)
+                .scaledToFit()
+                .opacity(unreviewed ? 0.76 : 0.9)
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
         }
-        .frame(maxWidth: .infinity, alignment: .topTrailing)
-        .allowsHitTesting(false)
-        .accessibilityHidden(true)
     }
 }
 

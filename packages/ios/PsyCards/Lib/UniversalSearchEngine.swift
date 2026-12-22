@@ -21,6 +21,74 @@ struct UniversalSearchResult: Identifiable, Hashable, Sendable {
 enum UniversalSearchEngine {
     static let maxResults = 12
 
+    /// Every searchable term, normalised once per locale instead of on each keystroke.
+    struct Index: Sendable {
+        struct Term: Sendable {
+            var text: String
+            var norm: String
+
+            init(_ text: String) {
+                self.text = text
+                norm = UniversalSearchEngine.normalize(text)
+            }
+        }
+
+        struct SubstanceEntry: Sendable {
+            var substance: Substance
+            var title: String
+            var label: String
+            var key: String
+            var aliases: [Term]
+            var terms: [Term]
+            /// Names and aliases, for "lsd + mdma" queries.
+            var names: [String]
+            var haystack: String
+        }
+
+        struct PairEntry: Sendable {
+            var pair: ComboPair
+            var a: Int
+            var b: Int
+            var slang: [Term]
+            var terms: [Term]
+        }
+
+        var substances: [SubstanceEntry] = []
+        var pairs: [PairEntry] = []
+
+        init() {}
+
+        init(substances source: [Substance], pairs sourcePairs: [ComboPair]) {
+            substances = source.map { sub in
+                let title = UniversalSearchEngine.normalize(sub.prettyName)
+                let label = UniversalSearchEngine.normalize(sub.label)
+                let key = UniversalSearchEngine.normalize(sub.key)
+                let aliases = sub.aliases.map(Term.init)
+                let terms = sub.searchTerms.map(Term.init)
+                return SubstanceEntry(
+                    substance: sub, title: title, label: label, key: key, aliases: aliases, terms: terms,
+                    names: [title, label, key] + aliases.map(\.norm),
+                    haystack: ([title, label, key] + terms.map(\.norm)).joined(separator: " ")
+                )
+            }
+            let position = Dictionary(source.enumerated().map { ($0.element.key, $0.offset) }, uniquingKeysWith: { first, _ in first })
+            pairs = sourcePairs.compactMap { pair in
+                guard let a = position[pair.a], let b = position[pair.b] else { return nil }
+                return PairEntry(
+                    pair: pair, a: a, b: b,
+                    slang: (pair.slang ?? []).map(Term.init),
+                    terms: (pair.searchTerms ?? []).map(Term.init)
+                )
+            }
+        }
+
+        /// Keys of the substances a list filter keeps for `query`.
+        func substanceKeys(matching query: String) -> Set<String> {
+            let needle = UniversalSearchEngine.normalize(query)
+            return Set(substances.lazy.filter { $0.haystack.contains(needle) }.map(\.substance.key))
+        }
+    }
+
     static func defaultResults(
         substances: [Substance],
         defaultKeys: [String]
@@ -37,46 +105,45 @@ enum UniversalSearchEngine {
         pairs: [ComboPair],
         defaultKeys: [String]
     ) -> [UniversalSearchResult] {
-        let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty else {
-            return defaultResults(substances: substances, defaultKeys: defaultKeys)
-        }
-        let needle = normalize(trimmed)
-        let tokens = needle.split(separator: " ").map(String.init)
-        let byKey = Dictionary(uniqueKeysWithValues: substances.map { ($0.key, $0) })
+        search(query: query, index: Index(substances: substances, pairs: pairs), defaultKeys: defaultKeys)
+    }
 
+    static func search(query: String, index: Index, defaultKeys: [String]) -> [UniversalSearchResult] {
+        let needle = normalize(query)
+        guard !needle.isEmpty else {
+            return defaultResults(substances: index.substances.map(\.substance), defaultKeys: defaultKeys)
+        }
+        let tokens = needle.split(separator: " ").map(String.init)
         var scored: [(score: Double, result: UniversalSearchResult)] = []
 
         // 1. Substances
-        for sub in substances {
-            if let match = scoreSubstance(sub, needle: needle, tokens: tokens) {
-                scored.append((match.score, substanceResult(sub, matchedHint: match.hint)))
+        for entry in index.substances {
+            if let match = scoreSubstance(entry, needle: needle, tokens: tokens) {
+                scored.append((match.score, substanceResult(entry.substance, matchedHint: match.hint)))
             }
         }
 
         // 2. Combos & Wikipedia slang
-        for pair in pairs {
-            guard let subA = byKey[pair.a], let subB = byKey[pair.b] else { continue }
-            if let match = scorePair(pair, subA: subA, subB: subB, needle: needle, tokens: tokens) {
-                let title = "\(subA.label) + \(subB.label)"
-                let result = UniversalSearchResult(
-                    id: "combo-\(pair.id)",
-                    title: title,
-                    subtitle: match.slangTitle ?? pair.label,
-                    matchedHint: match.hint,
-                    isUnreviewed: pair.isUnreviewed || subA.isUnreviewed || subB.isUnreviewed,
-                    isSlangMatch: match.isSlangMatch,
-                    kind: .combo(
-                        aKey: subA.key,
-                        bKey: subB.key,
-                        aGroup: subA.group,
-                        bGroup: subB.group,
-                        statusKey: pair.statusKey,
-                        icon: pair.icon
-                    )
+        for entry in index.pairs {
+            let a = index.substances[entry.a], b = index.substances[entry.b]
+            guard let match = scorePair(entry, a: a, b: b, needle: needle, tokens: tokens) else { continue }
+            let pair = entry.pair
+            scored.append((match.score, UniversalSearchResult(
+                id: "combo-\(pair.id)",
+                title: "\(a.substance.label) + \(b.substance.label)",
+                subtitle: match.slangTitle ?? pair.label,
+                matchedHint: match.hint,
+                isUnreviewed: pair.isUnreviewed || a.substance.isUnreviewed || b.substance.isUnreviewed,
+                isSlangMatch: match.isSlangMatch,
+                kind: .combo(
+                    aKey: a.substance.key,
+                    bKey: b.substance.key,
+                    aGroup: a.substance.group,
+                    bGroup: b.substance.group,
+                    statusKey: pair.statusKey,
+                    icon: pair.icon
                 )
-                scored.append((match.score, result))
-            }
+            )))
         }
 
         scored.sort { lhs, rhs in
@@ -107,126 +174,78 @@ enum UniversalSearchEngine {
     }
 
     private static func scoreSubstance(
-        _ sub: Substance,
+        _ entry: Index.SubstanceEntry,
         needle: String,
         tokens: [String]
     ) -> (score: Double, hint: String?)? {
-        let titleNorm = normalize(sub.prettyName)
-        let labelNorm = normalize(sub.label)
-        let keyNorm = normalize(sub.key)
-
-        if titleNorm == needle || labelNorm == needle || keyNorm == needle {
-            return (1000, nil)
+        let title = entry.title, label = entry.label
+        if title == needle || label == needle || entry.key == needle { return (1000, nil) }
+        if let alias = entry.aliases.first(where: { $0.norm == needle }) { return (950, alias.text) }
+        if title.hasPrefix(needle) || label.hasPrefix(needle) { return (820, nil) }
+        if let alias = entry.aliases.first(where: { $0.norm.hasPrefix(needle) }) { return (760, alias.text) }
+        if title.contains(needle) || label.contains(needle) { return (680, nil) }
+        if let alias = entry.aliases.first(where: { $0.norm.contains(needle) }) { return (640, alias.text) }
+        if let term = entry.terms.first(where: { $0.norm.contains(needle) }) {
+            return (term.norm == needle ? 620 : 520, term.text)
         }
-        for alias in sub.aliases where normalize(alias) == needle {
-            return (950, alias)
-        }
-        if titleNorm.hasPrefix(needle) || labelNorm.hasPrefix(needle) {
-            return (820, nil)
-        }
-        for alias in sub.aliases where normalize(alias).hasPrefix(needle) {
-            return (760, alias)
-        }
-        if titleNorm.contains(needle) || labelNorm.contains(needle) {
-            return (680, nil)
-        }
-        for alias in sub.aliases where normalize(alias).contains(needle) {
-            return (640, alias)
-        }
-        for term in sub.searchTerms {
-            let norm = normalize(term)
-            if norm == needle { return (620, term) }
-            if norm.contains(needle) { return (520, term) }
-        }
-        if tokens.count > 1 {
-            let haystack = ([titleNorm, labelNorm, keyNorm] + sub.searchTerms.map(normalize)).joined(separator: " ")
-            if tokens.allSatisfy({ haystack.contains($0) }) {
-                return (480, nil)
-            }
-        }
+        if tokens.count > 1, tokens.allSatisfy({ entry.haystack.contains($0) }) { return (480, nil) }
         // Lightweight fuzzy fallback on title and aliases for typos.
         if needle.count >= 3 {
-            if isSubsequenceOrClose(needle, in: titleNorm) {
-                return (360, nil)
-            }
-            for alias in sub.aliases where isSubsequenceOrClose(needle, in: normalize(alias)) {
-                return (320, alias)
+            if isSubsequenceOrClose(needle, in: title) { return (360, nil) }
+            if let alias = entry.aliases.first(where: { isSubsequenceOrClose(needle, in: $0.norm) }) {
+                return (320, alias.text)
             }
         }
         return nil
     }
 
     private static func scorePair(
-        _ pair: ComboPair,
-        subA: Substance,
-        subB: Substance,
+        _ entry: Index.PairEntry,
+        a: Index.SubstanceEntry,
+        b: Index.SubstanceEntry,
         needle: String,
         tokens: [String]
     ) -> (score: Double, hint: String?, slangTitle: String?, isSlangMatch: Bool)? {
-        let slangTerms = pair.slang ?? []
-        let primary = pair.primarySlang
+        let primary = entry.pair.primarySlang
 
         // Exact or prefix match on Wikipedia combo slang (e.g., "Candy flip", "Speedball").
-        for term in slangTerms {
-            let norm = normalize(term)
-            if norm == needle {
-                return (980, term, term, true)
-            }
-            if norm.hasPrefix(needle) {
-                return (840, term, term, true)
-            }
-            if norm.contains(needle) {
-                return (700, term, term, true)
-            }
+        for term in entry.slang {
+            if term.norm == needle { return (980, term.text, term.text, true) }
+            if term.norm.hasPrefix(needle) { return (840, term.text, term.text, true) }
+            if term.norm.contains(needle) { return (700, term.text, term.text, true) }
         }
 
         // Combined pair query like "lsd mdma" or "lsd + mdma" or "ketamine alcohol".
-        let aTerms = ([subA.prettyName, subA.label, subA.key] + subA.aliases).map(normalize)
-        let bTerms = ([subB.prettyName, subB.label, subB.key] + subB.aliases).map(normalize)
-        let cleanTokens = tokens.filter { $0 != "+" && $0 != "&" && $0 != "and" }
-        if cleanTokens.count >= 2 {
-            let aMatched = cleanTokens.contains { tok in aTerms.contains { $0.contains(tok) } }
-            let bMatched = cleanTokens.contains { tok in bTerms.contains { $0.contains(tok) } }
-            if aMatched && bMatched {
-                // Ensure both sides matched distinct tokens when possible.
-                let firstMatchesA = aTerms.contains { $0.contains(cleanTokens[0]) }
-                let secondMatchesB = bTerms.contains { $0.contains(cleanTokens[1]) }
-                let firstMatchesB = bTerms.contains { $0.contains(cleanTokens[0]) }
-                let secondMatchesA = aTerms.contains { $0.contains(cleanTokens[1]) }
-                if (firstMatchesA && secondMatchesB) || (firstMatchesB && secondMatchesA) {
-                    return (860, primary, primary, false)
-                }
+        let words = tokens.filter { $0 != "+" && $0 != "&" && $0 != "and" }
+        if words.count >= 2 {
+            func matches(_ side: Index.SubstanceEntry, _ word: String) -> Bool {
+                side.names.contains { $0.contains(word) }
+            }
+            if (matches(a, words[0]) && matches(b, words[1])) || (matches(b, words[0]) && matches(a, words[1])) {
+                return (860, primary, primary, false)
             }
         }
 
         // Extra pair searchTerms (combination keys & source terms).
-        for term in pair.searchTerms ?? [] {
-            let norm = normalize(term)
-            if norm == needle {
-                return (720, term, primary, slangTerms.contains(term))
-            }
-            if needle.count >= 4 && norm.contains(needle) {
-                return (500, term, primary, slangTerms.contains(term))
-            }
+        for term in entry.terms {
+            let isSlang = entry.slang.contains { $0.text == term.text }
+            if term.norm == needle { return (720, term.text, primary, isSlang) }
+            if needle.count >= 4 && term.norm.contains(needle) { return (500, term.text, primary, isSlang) }
         }
 
         // Fuzzy slang match for 4+ char queries (e.g., "candyflip" matching "Candy flip").
         if needle.count >= 4 {
             let compactNeedle = needle.replacingOccurrences(of: " ", with: "")
-            for term in slangTerms {
-                let compactTerm = normalize(term).replacingOccurrences(of: " ", with: "")
-                if compactTerm == compactNeedle {
-                    return (940, term, term, true)
-                }
-                if compactTerm.contains(compactNeedle) {
-                    return (660, term, term, true)
-                }
+            for term in entry.slang {
+                let compact = term.norm.replacingOccurrences(of: " ", with: "")
+                if compact == compactNeedle { return (940, term.text, term.text, true) }
+                if compact.contains(compactNeedle) { return (660, term.text, term.text, true) }
             }
         }
         return nil
     }
 
-    private static func normalize(_ text: String) -> String {
+    fileprivate static func normalize(_ text: String) -> String {
         text.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: .current)
             .replacingOccurrences(of: "-", with: " ")
             .replacingOccurrences(of: "/", with: " ")

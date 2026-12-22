@@ -10,7 +10,7 @@ import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.json.Json
 
 enum class ComboViewMode { common, all, custom }
-enum class BrowseMode { list, categories, wheel }
+enum class BrowseMode { categories, list, wheel }
 
 /**
  * Synced on-device UI preferences shared across List, Wheel, Combos, Search
@@ -48,8 +48,8 @@ class PreferencesStore(private val prefs: SharedPreferences?) {
     }
 
     private fun loadBrowseMode(): BrowseMode {
-        val raw = prefs?.getString(KEY_BROWSE_MODE, null) ?: return BrowseMode.list
-        return BrowseMode.entries.firstOrNull { it.name == raw } ?: BrowseMode.list
+        val raw = prefs?.getString(KEY_BROWSE_MODE, null) ?: return BrowseMode.categories
+        return BrowseMode.entries.firstOrNull { it.name == raw } ?: BrowseMode.categories
     }
 
     fun setShowMedication(show: Boolean) {

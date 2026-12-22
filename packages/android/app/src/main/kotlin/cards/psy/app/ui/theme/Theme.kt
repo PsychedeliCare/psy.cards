@@ -6,6 +6,7 @@ import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.text.TextStyle
@@ -14,6 +15,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.sp
 import cards.psy.app.data.EffectPhase
 import cards.psy.app.data.LegalStatus
+import java.util.concurrent.ConcurrentHashMap
 import kotlin.math.abs
 import kotlin.math.log10
 
@@ -24,6 +26,9 @@ object PsyColors {
     val ink3 = Color(0xFF1D1D20)
     val fg = Color(0xFFF5F5F5)
     val fgMute = Color(0xFFA6A6AA)
+
+    /** Secondary text on the cards (web `--card-mute`): lighter than [fgMute], which is for app chrome. */
+    val cardMute = fg.copy(alpha = 0.76f)
 
     val safe = Color(0xFF35AFFF)
     private val groups = mapOf(
@@ -49,68 +54,77 @@ object PsyColors {
     )
     val unknown = Color(0xFF6F6F6F)
 
+    /** Status colours as icons and outlines on a dark cell: the deep ones are lifted to stay legible. */
+    private val statusesOnDark = statuses.mapValues { (key, color) ->
+        when (key) {
+            "decrease" -> lerp(color, Color.White, 0.36f)
+            "dangerous", "serotoninsyndrome" -> lerp(color, Color.White, 0.24f)
+            "synergy" -> lerp(color, Color.White, 0.12f)
+            else -> color
+        }
+    }
+
     fun group(name: String) = groups[name] ?: fgMute
     fun status(key: String) = statuses[key] ?: unknown
+    fun statusOnDark(key: String) = statusesOnDark[key] ?: fgMute
 
     /** Readable text on top of a status colour (web `--hue-ink`). */
     fun inkOnStatus(key: String) =
         if (key in setOf("decrease", "dangerous", "serotoninsyndrome", "unknown")) Color.White else ink
 
-    // Card surfaces (web styles/substance-card.css)
-    fun face(group: String, unreviewed: Boolean = false): Color {
-        val hue = if (unreviewed) desaturate(group(group), 0.36f) else group(group)
-        return lerp(ink2, hue, if (unreviewed) 0.045f else 0.055f)
-    }
+    /** A group's hue as the cards use it: muted for unreviewed substances. */
+    fun hue(group: String, unreviewed: Boolean): Color = if (unreviewed) surfaces(group, true).hue else group(group)
 
-    fun backFace(group: String, unreviewed: Boolean = false): Color {
-        val hue = if (unreviewed) desaturate(group(group), 0.34f) else group(group)
-        return lerp(Color(0xFF0C0C0E), hue, 0.04f)
-    }
-
-    fun frameHue(group: String, unreviewed: Boolean = false): Color {
-        val base = group(group)
-        return if (unreviewed) lerp(Color(0xFF4D4E55), base, 0.28f)
-        else lerp(base, Color.Black, 0.26f)
-    }
-
-    fun backFrameHue(group: String, unreviewed: Boolean = false): Color {
-        val base = group(group)
-        return if (unreviewed) lerp(Color(0xFF26272C), base, 0.18f)
-        else lerp(Color(0xFF18181D), base, 0.42f)
-    }
-
-    fun frameBrush(group: String, front: Boolean = true, unreviewed: Boolean = false): androidx.compose.ui.graphics.Brush {
-        val hue = if (front) frameHue(group, unreviewed) else backFrameHue(group, unreviewed)
-        if (front && group == "mixture" && !unreviewed) {
-            return androidx.compose.ui.graphics.Brush.linearGradient(
-                0f to lerp(hue, group("dissociative"), 0.22f),
-                0.48f to hue,
-                1f to lerp(hue, group("empathogen"), 0.20f),
+    // Card surfaces (web styles/substance-card.css). The mixes run in Oklab, so
+    // they are computed once per group and kept.
+    private class Surfaces(group: String, unreviewed: Boolean) {
+        private val base = group(group)
+        val hue = if (unreviewed) desaturate(base, 0.36f) else base
+        val face = lerp(ink2, hue, if (unreviewed) 0.045f else 0.055f)
+        val backFace = lerp(Color(0xFF0C0C0E), hue, 0.04f)
+        val frame = frameOf(base, unreviewed)
+        val backFrame = if (unreviewed) lerp(Color(0xFF26272C), base, 0.18f) else lerp(Color(0xFF18181D), base, 0.42f)
+        val frontBrush = if (group == "mixture" && !unreviewed) {
+            Brush.linearGradient(
+                0f to lerp(frame, group("dissociative"), 0.22f),
+                0.48f to frame,
+                1f to lerp(frame, group("empathogen"), 0.20f),
             )
+        } else {
+            brushOf(frame, 0.05f, 0.14f)
         }
-        val topDark = if (front) 0.05f else 0.08f
-        val botDark = if (front) 0.14f else 0.18f
-        return androidx.compose.ui.graphics.Brush.linearGradient(
-            0f to lerp(hue, Color.Black, topDark),
-            0.44f to hue,
-            1f to lerp(hue, Color.Black, botDark),
-        )
+        val backBrush = brushOf(backFrame, 0.08f, 0.18f)
     }
 
-    fun narrowFrameBrush(baseHue: Color, unreviewed: Boolean = false): androidx.compose.ui.graphics.Brush {
-        val hue = if (unreviewed) lerp(Color(0xFF4D4E55), baseHue, 0.28f)
-        else lerp(baseHue, Color.Black, 0.26f)
-        return androidx.compose.ui.graphics.Brush.linearGradient(
-            0f to lerp(hue, Color.Black, 0.05f),
-            0.44f to hue,
-            1f to lerp(hue, Color.Black, 0.14f),
-        )
-    }
+    private val surfaceCache = ConcurrentHashMap<Pair<String, Boolean>, Surfaces>()
 
-    val tile = fg.copy(alpha = 0.045f)
-    val tileEdge = fg.copy(alpha = 0.08f)
+    private fun surfaces(group: String, unreviewed: Boolean) =
+        surfaceCache.getOrPut(group to unreviewed) { Surfaces(group, unreviewed) }
+
+    private fun frameOf(base: Color, unreviewed: Boolean) =
+        if (unreviewed) lerp(Color(0xFF4D4E55), base, 0.28f) else lerp(base, Color.Black, 0.28f)
+
+    private fun brushOf(hue: Color, topDark: Float, bottomDark: Float): Brush = Brush.linearGradient(
+        0f to lerp(hue, Color.Black, topDark),
+        0.44f to hue,
+        1f to lerp(hue, Color.Black, bottomDark),
+    )
+
+    fun face(group: String, unreviewed: Boolean = false): Color = surfaces(group, unreviewed).face
+    fun backFace(group: String, unreviewed: Boolean = false): Color = surfaces(group, unreviewed).backFace
+    fun frameHue(group: String, unreviewed: Boolean = false): Color = surfaces(group, unreviewed).frame
+    fun backFrameHue(group: String, unreviewed: Boolean = false): Color = surfaces(group, unreviewed).backFrame
+
+    fun frameBrush(group: String, front: Boolean = true, unreviewed: Boolean = false): Brush =
+        surfaces(group, unreviewed).let { if (front) it.frontBrush else it.backBrush }
+
+    /** The same frame for any accent colour (detail sheets). */
+    fun narrowFrameBrush(baseHue: Color, unreviewed: Boolean = false): Brush = brushOf(frameOf(baseHue, unreviewed), 0.05f, 0.14f)
+
+    val tile = fg.copy(alpha = 0.055f)
+    val tileEdge = fg.copy(alpha = 0.10f)
     val faceEdge = fg.copy(alpha = 0.13f)
-    val inkSoft = fg.copy(alpha = 0.84f)
+    val inkSoft = fg.copy(alpha = 0.92f)
 
     // Unreviewed extension tokens (web global.css --unreviewed-*)
     val unreviewedAccent = Color(0xFFD5C625)
@@ -137,10 +151,10 @@ object PsyColors {
     }
 
     fun phaseColor(phase: EffectPhase, hue: Color): Color = when (phase) {
-        EffectPhase.onset -> hue.copy(alpha = 0.62f)
+        EffectPhase.onset -> lerp(fg, hue, 0.70f).copy(alpha = 0.8f)
         EffectPhase.peak -> hue
-        EffectPhase.comedown -> hue.copy(alpha = 0.72f)
-        EffectPhase.after -> fgMute.copy(alpha = 0.45f)
+        EffectPhase.comedown -> lerp(ink3, hue, 0.55f)
+        EffectPhase.after -> fg.copy(alpha = 0.24f)
     }
 
     fun marginHue(ratio: Double) = (((log10(ratio) - 0.7) / 2.3).coerceIn(0.0, 1.0) * 130).toFloat()
@@ -183,7 +197,11 @@ fun hsl(hue: Float, saturation: Float, lightness: Float, alpha: Float = 1f): Col
 }
 
 /** `#rrggbb` strings from the data pack (dose level colours). */
-fun hexColor(value: String): Color = runCatching { Color(android.graphics.Color.parseColor(value)) }.getOrDefault(PsyColors.fgMute)
+fun hexColor(value: String): Color = hexColors.getOrPut(value) {
+    runCatching { Color(android.graphics.Color.parseColor(value)) }.getOrDefault(PsyColors.fgMute)
+}
+
+private val hexColors = ConcurrentHashMap<String, Color>()
 
 private val PsyColorScheme = darkColorScheme(
     primary = PsyColors.fg,
@@ -224,7 +242,7 @@ private val PsyTypography = Typography(
 )
 
 /** Tile headings (web `.psy-tile h3`): small, heavy, tracked uppercase. */
-val TileHeadingStyle = TextStyle(fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 0.95.sp)
+val TileHeadingStyle = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 0.7.sp)
 
 @Composable
 fun PsyCardsTheme(content: @Composable () -> Unit) {

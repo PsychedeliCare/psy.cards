@@ -5,6 +5,7 @@ struct AboutView: View {
     @Environment(BodyProfileStore.self) private var profile
     @Environment(LocalInfoStore.self) private var localInfo
     @Environment(AppPreferencesStore.self) private var prefs
+    @Environment(\.features) private var features
 
     @State private var weightText = ""
     @FocusState private var weightFocused: Bool
@@ -29,19 +30,23 @@ struct AboutView: View {
                 }
                 .pickerStyle(.navigationLink)
 
-                Toggle(isOn: Binding(get: { prefs.showUnreviewed }, set: { prefs.showUnreviewed = $0 })) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(store.t("categoryNav.unreviewed"))
-                        Text(store.t("categoryNav.unreviewedTitle"))
-                            .font(.caption)
-                            .foregroundStyle(PsyCardsColors.fgMute)
+                if features.isEnabled(.unreviewedContent) {
+                    Toggle(isOn: Binding(get: { prefs.showUnreviewed }, set: { prefs.showUnreviewed = $0 })) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(store.t("categoryNav.unreviewed"))
+                            Text(store.t("categoryNav.unreviewedTitle"))
+                                .font(.caption)
+                                .foregroundStyle(PsyCardsColors.fgMute)
+                        }
                     }
                 }
             }
 
             countrySection
 
-            bodySection
+            if features.isEnabled(.personalDose) {
+                bodySection
+            }
 
             if let legend = store.combosPack?.legend {
                 Section(store.t("legend.ariaLabel")) {
@@ -61,7 +66,9 @@ struct AboutView: View {
                         }
                         .accessibilityElement(children: .combine)
                     }
-                    UnreviewedLegendRow()
+                    if features.isEnabled(.unreviewedContent) {
+                        UnreviewedLegendRow()
+                    }
                 }
             }
 

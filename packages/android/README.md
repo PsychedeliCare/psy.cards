@@ -47,6 +47,19 @@ in-app picker via `AppCompatDelegate.setApplicationLocales`).
 - `ui/PsyCardsApp.kt` — adaptive navigation (bottom bar / rail) with one
   Navigation 3 back stack per tab
 
+## Cards
+
+- A card is laid out 420 dp wide (`CardDensity`) and scaled to the screen, so
+  the web's proportions hold. It is at least A6; long texts, small screens and
+  large system fonts make it taller, and both sides share the taller height.
+  That uses intrinsic sizes: no `BoxWithConstraints`, `SubcomposeLayout` or
+  lazy list inside a card face.
+- Order and wording follow the web's `card/CardFront.astro` and
+  `card/CardBack.astro`. Emergency steps and risks are never cut short.
+- `ui/components/ArtBitmaps.kt` decodes molecules and holograms off the main
+  thread, at the size shown, into a shared cache. Use `rememberArt` or
+  `MoleculeArt` for them, not `painterResource`.
+
 ## Deep links
 
 `psycards://<slug>` opens a card, mirroring `https://psy.cards/<slug>`
@@ -58,4 +71,6 @@ adb shell am start -a android.intent.action.VIEW -d psycards://mdma cards.psy.ap
 
 Compose test tags are exposed as resource ids, so UI Automator / Maestro
 can target `card-deck`, `side-safety`, `dock-plus`, `row-<slug>`,
-`combo-row-<slug>`, `card-country`, `legal-details`, …
+`combo-row-<slug>`, `card-country`, `legal-details`, `tile-key`, `tile-dose`,
+`tile-emergency`, … Sheets are windows of their own, so their tags (such as
+`margin-compare` in the dose sheet) are for Compose tests only.

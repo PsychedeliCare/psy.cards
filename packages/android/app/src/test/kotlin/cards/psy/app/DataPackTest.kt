@@ -179,7 +179,7 @@ class DataPackTest {
         val cols = pack.combosPack.columns
         val prefs = PreferencesStore(null)
         assertTrue(prefs.showUnreviewed)
-        assertEquals(BrowseMode.list, prefs.browseMode)
+        assertEquals(BrowseMode.categories, prefs.browseMode)
         assertEquals(10, prefs.visibleComboColumns(cols).size)
 
         prefs.setShowUnreviewed(false)

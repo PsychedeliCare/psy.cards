@@ -14,9 +14,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
@@ -25,7 +28,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -34,7 +36,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
@@ -60,10 +61,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalUriHandler
@@ -93,6 +95,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import cards.psy.app.R
 import cards.psy.app.data.ComboStatusGroup
+import cards.psy.app.data.DataPack
 import cards.psy.app.data.LegalStatus
 import cards.psy.app.data.LocalInfoStore
 import cards.psy.app.data.LocalPriceItem
@@ -100,7 +103,9 @@ import cards.psy.app.data.PersonalDose
 import cards.psy.app.data.ReagentReaction
 import cards.psy.app.data.Sex
 import cards.psy.app.data.SubstanceCard
+import cards.psy.app.data.ToxicityMargin
 import cards.psy.app.data.WeightUnit
+import cards.psy.app.generated.GeneratedRecovery
 import cards.psy.app.ui.CardDetail
 import cards.psy.app.ui.LocalBody
 import cards.psy.app.ui.LocalCountry
@@ -142,6 +147,7 @@ fun DetailSheetFrame(
     unreviewed: Boolean = false,
     leadingAction: (@Composable () -> Unit)? = null,
     footerMeta: String? = null,
+    footerTrailing: (@Composable () -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val pack = LocalPack.current
@@ -242,7 +248,7 @@ fun DetailSheetFrame(
                 content = content,
             )
 
-            if (footerMeta != null) {
+            if (footerMeta != null || footerTrailing != null) {
                 HorizontalDivider(color = PsyColors.fg.copy(alpha = 0.08f))
                 Row(
                     Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 8.dp),
@@ -252,7 +258,11 @@ fun DetailSheetFrame(
                     Spacer(Modifier.width(6.dp))
                     Text(pack.t("card.brand"), fontSize = 11.5.sp, fontWeight = FontWeight.Bold, color = PsyColors.fgMute)
                     Spacer(Modifier.weight(1f))
-                    Text(footerMeta, fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold, color = PsyColors.fgMute)
+                    if (footerTrailing != null) {
+                        footerTrailing()
+                    } else if (footerMeta != null) {
+                        Text(footerMeta, fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold, color = PsyColors.fgMute)
+                    }
                 }
             }
         }
@@ -268,11 +278,12 @@ fun CardDetailSheetDispatcher(
     onPickCountry: () -> Unit,
     onSelectCombo: (String) -> Unit,
     onOpenEffect: (String) -> Unit,
+    onOpenDetail: (CardDetail) -> Unit,
 ) {
     when (detail) {
         CardDetail.about -> AboutDetailSheet(card, onClose)
-        CardDetail.doses -> DosesDetailSheet(card, onClose)
-        CardDetail.body -> BodyDetailSheet(card, onPickCountry, onClose)
+        CardDetail.doses -> DosesDetailSheet(card, onCompareMargin = { onOpenDetail(CardDetail.ld50) }, onClose = onClose)
+        CardDetail.body -> BodyDetailSheet(card, onClose)
         CardDetail.ld50 -> Ld50DetailSheet(card, onClose)
         CardDetail.spacing -> SpacingDetailSheet(card, onClose)
         CardDetail.timeline -> TimelineDetailSheet(card, onClose)
@@ -280,8 +291,8 @@ fun CardDetailSheetDispatcher(
         CardDetail.prepare -> PrepareDetailSheet(card, onClose)
         CardDetail.combinations -> CombinationsDetailSheet(card, onSelectCombo, onClose)
         CardDetail.dependence -> DependenceDetailSheet(card, onClose)
-        CardDetail.help -> HelpDetailSheet(card, onClose)
-        CardDetail.emergency -> EmergencyDetailSheet(card, onClose)
+        CardDetail.help -> HelpDetailSheet(card, onPickCountry, onClose)
+        CardDetail.emergency -> EmergencyDetailSheet(card, onPickCountry, onClose)
         CardDetail.legal -> LegalDetailSheet(card, onPickCountry, onClose)
     }
 }
@@ -443,7 +454,7 @@ private fun AboutDetailSheet(card: SubstanceCard, onClose: () -> Unit) {
 // -------------------------------------------------- 2. Doses & all routes
 
 @Composable
-private fun DosesDetailSheet(card: SubstanceCard, onClose: () -> Unit) {
+private fun DosesDetailSheet(card: SubstanceCard, onCompareMargin: () -> Unit, onClose: () -> Unit) {
     val pack = LocalPack.current
     val body = LocalBody.current
     val hue = cardAccent(card)
@@ -557,16 +568,29 @@ private fun DosesDetailSheet(card: SubstanceCard, onClose: () -> Unit) {
             }
         }
         card.doseNote?.let { Text(it, fontSize = 13.sp, lineHeight = 18.sp, color = PsyColors.fgMute) }
+        // The card shows this only when the margin is dangerously thin, so it stays reachable from here.
+        CardTile(
+            modifier = Modifier.testTag("margin-compare"),
+            onClick = onCompareMargin,
+            onClickLabel = pack.t("card.marginCompare"),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                    Subhead(pack.t("card.margin"))
+                    Text(marginSummary(card.margin, pack), fontSize = 13.5.sp, lineHeight = 18.sp, color = PsyColors.inkSoft)
+                }
+                PhIcon("caret-right-bold", size = 14.dp, tint = PsyColors.fgMute)
+            }
+        }
     }
 }
 
-// -------------------------------------------------- 3. Body & Country Configurator
+// -------------------------------------------------- 3. Body Configurator
 
 @Composable
-private fun BodyDetailSheet(card: SubstanceCard, onPickCountry: () -> Unit, onClose: () -> Unit) {
+private fun BodyDetailSheet(card: SubstanceCard, onClose: () -> Unit) {
     val pack = LocalPack.current
     val body = LocalBody.current
-    val country = LocalCountry.current
     val hue = cardAccent(card)
     val haptics = LocalHapticFeedback.current
     val focus = LocalFocusManager.current
@@ -642,35 +666,6 @@ private fun BodyDetailSheet(card: SubstanceCard, onPickCountry: () -> Unit, onCl
                         shape = SegmentedButtonDefaults.itemShape(index, 2),
                     ) { Text(unit.name, fontWeight = FontWeight.Bold) }
                 }
-            }
-        }
-
-        // Country picker row
-        if (country.countries.isNotEmpty()) {
-            val code = country.code
-            CardTile(
-                onClick = { focus.clearFocus(); onPickCountry() },
-                onClickLabel = pack.t("country.choose"),
-                modifier = Modifier.testTag("body-country"),
-            ) {
-                Row(
-                    Modifier.fillMaxWidth().defaultMinSize(minHeight = 44.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    Text(code?.let(LocalInfoStore::flag) ?: "🌍", fontSize = 20.sp)
-                    Column(Modifier.weight(1f)) {
-                        Text(pack.t("country.title"), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = PsyColors.fgMute)
-                        Text(
-                            code?.let { country.name(it, pack.javaLocale) } ?: pack.t("country.choose"),
-                            fontSize = 15.sp,
-                            fontWeight = FontWeight.Black,
-                            color = PsyColors.fg,
-                        )
-                    }
-                    PhIcon("caret-right-bold", size = 14.dp, tint = PsyColors.fgMute)
-                }
-                Text(pack.t("country.hint"), fontSize = 12.sp, lineHeight = 16.sp, color = PsyColors.fgMute)
             }
         }
 
@@ -810,20 +805,21 @@ private fun HoldRepeatButton(icon: String, label: String, tag: String, onStep: (
 
 // -------------------------------------------------- 4. LD₅₀ / Toxicity Margin
 
+private fun marginSummary(margin: ToxicityMargin?, pack: DataPack): String = buildString {
+    append(
+        if (margin == null) pack.t("card.marginUnknown")
+        else pack.t(if (margin.atLeast) "card.marginAtLeast" else "card.marginLabel", "ratio" to pack.number(margin.ratio)),
+    )
+    margin?.compound?.let { append(" ($it)") }
+    if (margin?.extrapolated == true) append(", ${pack.t("card.marginExtrapolated")}")
+}
+
 @Composable
 private fun Ld50DetailSheet(card: SubstanceCard, onClose: () -> Unit) {
     val pack = LocalPack.current
     val hue = cardAccent(card)
     val name = formatSubstanceTitle(card.displayName)
-    val margin = card.margin
-    val marginText = buildString {
-        append(
-            if (margin == null) pack.t("card.marginUnknown")
-            else pack.t(if (margin.atLeast) "card.marginAtLeast" else "card.marginLabel", "ratio" to pack.number(margin.ratio)),
-        )
-        margin?.compound?.let { append(" ($it)") }
-        if (margin?.extrapolated == true) append(", ${pack.t("card.marginExtrapolated")}")
-    }
+    val marginText = marginSummary(card.margin, pack)
     val danger = card.marginDanger
 
     DetailSheetFrame(
@@ -914,6 +910,7 @@ private fun SpacingDetailSheet(card: SubstanceCard, onClose: () -> Unit) {
 @Composable
 private fun EffectsDetailSheet(card: SubstanceCard, onOpenEffect: (String) -> Unit, onClose: () -> Unit) {
     val pack = LocalPack.current
+    val uri = LocalUriHandler.current
     val hue = cardAccent(card)
     val name = formatSubstanceTitle(card.displayName)
     val curated = card.content.effects.orEmpty()
@@ -1157,7 +1154,7 @@ private fun DependenceDetailSheet(card: SubstanceCard, onClose: () -> Unit) {
 // -------------------------------------------------- 10. Help & Support
 
 @Composable
-private fun HelpDetailSheet(card: SubstanceCard, onClose: () -> Unit) {
+private fun HelpDetailSheet(card: SubstanceCard, onPickCountry: () -> Unit, onClose: () -> Unit) {
     val pack = LocalPack.current
     val country = LocalCountry.current
     val hue = cardAccent(card)
@@ -1171,89 +1168,210 @@ private fun HelpDetailSheet(card: SubstanceCard, onClose: () -> Unit) {
         accent = hue,
         accentGroup = card.group,
         unreviewed = card.isUnreviewed,
-        footerMeta = countryName.ifBlank { name },
+        footerTrailing = { CountryChip(onPickCountry) },
         onClose = onClose,
     ) {
-        orgs.forEach { org ->
-            CardTile { OrganisationRow(org, hue) }
+        if (orgs.isEmpty()) {
+            CardTile {
+                Text(
+                    pack.t(if (country.code == null) "country.prompt" else "country.noData"),
+                    fontSize = 14.sp,
+                    lineHeight = 20.sp,
+                    color = PsyColors.inkSoft,
+                )
+            }
+        } else {
+            orgs.forEach { org ->
+                CardTile { OrganisationRow(org, hue) }
+            }
         }
     }
 }
 
-// -------------------------------------------------- 11. Emergency / Calling for help
+// -------------------------------------------------- 11. Emergency resources & recovery position
 
 @Composable
-private fun EmergencyDetailSheet(card: SubstanceCard, onClose: () -> Unit) {
+private fun EmergencyDetailSheet(card: SubstanceCard, onPickCountry: () -> Unit, onClose: () -> Unit) {
     val pack = LocalPack.current
     val country = LocalCountry.current
     val dial = rememberDialer()
     val info = country.current
+    val number = country.emergencyNumber
+    val name = formatSubstanceTitle(card.displayName)
     val countryName = country.code?.let { country.name(it, pack.javaLocale) } ?: ""
 
     DetailSheetFrame(
-        kicker = countryName.ifBlank { formatSubstanceTitle(card.displayName) },
-        title = pack.t("card.policeQuestion"),
+        kicker = if (countryName.isNotBlank()) "$name · $countryName" else name,
+        title = pack.t("sos.title"),
         accent = PsyColors.emergency,
-        footerMeta = countryName.ifBlank { null },
+        footerTrailing = { CountryChip(onPickCountry) },
         onClose = onClose,
     ) {
-        info?.callingForHelp?.let {
-            CardTile {
-                Text(it, fontSize = 14.5.sp, lineHeight = 21.sp, color = PsyColors.fg)
-            }
-        }
-        info?.emergency?.let { em ->
-            CardTile {
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        // Emergency call + optional general / poison centre numbers
+        CardTile(
+            tint = PsyColors.emergency.copy(alpha = 0.11f),
+            edge = PsyColors.emergency.copy(alpha = 0.42f),
+        ) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Surface(
+                    onClick = { dial(number) },
+                    shape = CircleShape,
+                    color = PsyColors.emergencyStrong,
+                    contentColor = Color.White,
+                ) {
+                    Row(Modifier.defaultMinSize(minHeight = 40.dp).padding(horizontal = 14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        PhIcon("phone-call-fill", size = 15.dp)
+                        Text(pack.t("card.call", "number" to number), fontSize = 13.5.sp, fontWeight = FontWeight.Black)
+                    }
+                }
+                info?.emergency?.general?.takeIf { it != number }?.let { gen ->
                     Surface(
-                        onClick = { dial(em.number) },
+                        onClick = { dial(gen) },
                         shape = CircleShape,
-                        color = PsyColors.emergencyStrong,
-                        contentColor = Color.White,
+                        color = PsyColors.fg.copy(alpha = 0.08f),
+                        contentColor = PsyColors.fg,
+                        border = BorderStroke(1.dp, PsyColors.tileEdge),
                     ) {
-                        Row(Modifier.defaultMinSize(minHeight = 40.dp).padding(horizontal = 14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            PhIcon("phone-call-fill", size = 15.dp)
-                            Text(pack.t("card.call", "number" to em.number), fontSize = 13.5.sp, fontWeight = FontWeight.Black)
-                        }
-                    }
-                    em.general?.takeIf { it != em.number }?.let { gen ->
-                        Surface(
-                            onClick = { dial(gen) },
-                            shape = CircleShape,
-                            color = PsyColors.fg.copy(alpha = 0.08f),
-                            contentColor = PsyColors.fg,
-                            border = BorderStroke(1.dp, PsyColors.tileEdge),
-                        ) {
-                            Text(gen, fontSize = 13.sp, fontWeight = FontWeight.Bold, modifier = Modifier.defaultMinSize(minHeight = 40.dp).padding(horizontal = 12.dp, vertical = 10.dp))
-                        }
+                        Text(gen, fontSize = 13.sp, fontWeight = FontWeight.Bold, modifier = Modifier.defaultMinSize(minHeight = 40.dp).padding(horizontal = 12.dp, vertical = 10.dp))
                     }
                 }
-                val poison = em.poison
-                if (poison != null) {
-                    DashedDivider()
-                    Row(
-                        Modifier
-                            .clip(RoundedCornerShape(10.dp))
-                            .clickable(role = Role.Button) { dial(poison.phone) }
-                            .defaultMinSize(minHeight = 44.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        PhIcon("first-aid-kit-fill", size = 16.dp, tint = PsyColors.emergencyIcon)
-                        Column {
-                            Text("${poison.name} · ${poison.phone}", fontSize = 13.5.sp, fontWeight = FontWeight.Bold, color = PsyColors.fg)
-                            em.poisonNote?.takeIf { it.isNotBlank() }?.let { Text(it, fontSize = 12.sp, color = PsyColors.fgMute) }
-                        }
+            }
+            val em = info?.emergency
+            val poison = em?.poison
+            if (poison != null) {
+                DashedDivider()
+                Row(
+                    Modifier
+                        .clip(RoundedCornerShape(10.dp))
+                        .clickable(role = Role.Button) { dial(poison.phone) }
+                        .defaultMinSize(minHeight = 44.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    PhIcon("first-aid-kit-fill", size = 16.dp, tint = PsyColors.emergencyIcon)
+                    Column {
+                        Text("${poison.name} · ${poison.phone}", fontSize = 13.5.sp, fontWeight = FontWeight.Bold, color = PsyColors.fg)
+                        em.poisonNote?.takeIf { it.isNotBlank() }?.let { Text(it, fontSize = 12.sp, color = PsyColors.fgMute) }
                     }
-                } else {
-                    em.poisonNote?.takeIf { it.isNotBlank() }?.let { note ->
-                        DashedDivider()
-                        Text(note, fontSize = 12.sp, lineHeight = 16.sp, color = PsyColors.fgMute)
+                }
+            } else {
+                em?.poisonNote?.takeIf { it.isNotBlank() }?.let { note ->
+                    DashedDivider()
+                    Text(note, fontSize = 12.sp, lineHeight = 16.sp, color = PsyColors.fgMute)
+                }
+            }
+        }
+
+        // ERC 4-step illustrated recovery position
+        CardTile {
+            TileHeading(
+                "person-simple-bold",
+                pack.t("sos.recoveryTitle"),
+                iconColor = PsyColors.emergencyIcon,
+                textColor = PsyColors.emergencyInk,
+            )
+            Text(pack.t("sos.recoveryLead"), fontSize = 12.sp, lineHeight = 16.sp, color = PsyColors.fgMute)
+            val stepPairs = listOf(1 to 2, 3 to 4)
+            stepPairs.forEach { (a, b) ->
+                Row(
+                    Modifier.fillMaxWidth().height(IntrinsicSize.Min),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    listOf(a, b).forEach { step ->
+                        Column(
+                            Modifier
+                                .weight(1f)
+                                .fillMaxHeight()
+                                .background(PsyColors.fg.copy(alpha = 0.035f), RoundedCornerShape(10.dp))
+                                .border(1.dp, PsyColors.tileEdge, RoundedCornerShape(10.dp))
+                                .padding(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            GeneratedRecovery.steps.getOrNull(step - 1)?.let { resId ->
+                                Image(
+                                    painter = painterResource(resId),
+                                    contentDescription = null,
+                                    contentScale = ContentScale.Fit,
+                                    colorFilter = ColorFilter.tint(PsyColors.fg),
+                                    modifier = Modifier.fillMaxWidth().aspectRatio(16f / 10f),
+                                )
+                            }
+                            Row(
+                                verticalAlignment = Alignment.Top,
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            ) {
+                                Box(
+                                    Modifier.size(18.dp).background(PsyColors.emergencyStrong, CircleShape),
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    Text("$step", fontSize = 11.sp, fontWeight = FontWeight.Black, color = Color.White)
+                                }
+                                Text(
+                                    pack.t("sos.recovery.$step"),
+                                    fontSize = 12.sp,
+                                    lineHeight = 16.sp,
+                                    color = PsyColors.inkSoft,
+                                )
+                            }
+                        }
                     }
                 }
             }
         }
-        Text(pack.t("card.legalDisclaimer"), fontSize = 12.sp, lineHeight = 16.sp, color = PsyColors.fgMute)
+
+        // While you wait
+        CardTile {
+            TileHeading("first-aid-fill", pack.t("sos.whileWaiting"), iconColor = PsyColors.emergencyIcon)
+            Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                (1..5).forEach { step ->
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text("$step.", fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.Black, color = PsyColors.emergencyMarker)
+                        Text(
+                            LocalInfoStore.localiseEmergency(pack.t("sos.steps.$step"), number),
+                            fontSize = 13.sp,
+                            lineHeight = 18.sp,
+                            color = PsyColors.inkSoft,
+                        )
+                    }
+                }
+            }
+        }
+
+        // What to tell paramedics
+        CardTile {
+            TileHeading("clipboard-text-fill", pack.t("sos.tellTitle"), iconColor = PsyColors.emergencyIcon)
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                (1..6).forEach { index ->
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text("•", fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.Bold, color = PsyColors.emergencyMarker)
+                        Text(
+                            pack.t("sos.tell.$index"),
+                            fontSize = 13.sp,
+                            lineHeight = 18.sp,
+                            color = PsyColors.inkSoft,
+                        )
+                    }
+                }
+            }
+            Text(pack.t("sos.tellNote"), fontSize = 12.sp, lineHeight = 16.sp, color = PsyColors.fgMute)
+        }
+
+        // Will police come?
+        info?.callingForHelp?.let { calling ->
+            CardTile(
+                tint = PsyColors.emergency.copy(alpha = 0.08f),
+                edge = PsyColors.emergency.copy(alpha = 0.3f),
+            ) {
+                TileHeading(
+                    "scales-fill",
+                    pack.t("card.policeQuestion"),
+                    iconColor = PsyColors.emergencyIcon,
+                    textColor = PsyColors.emergencyInk,
+                )
+                Text(calling, fontSize = 13.5.sp, lineHeight = 19.sp, color = PsyColors.fg)
+                Text(pack.t("card.legalDisclaimer"), fontSize = 12.sp, lineHeight = 16.sp, color = PsyColors.fgMute)
+            }
+        }
     }
 }
 
@@ -1279,6 +1397,7 @@ private fun LegalDetailSheet(card: SubstanceCard, onPickCountry: () -> Unit, onC
         accentGroup = card.group,
         unreviewed = card.isUnreviewed,
         footerMeta = info?.asOf?.let { pack.t("card.legalAsOf", "date" to it) },
+        footerTrailing = { CountryChip(onPickCountry) },
         onClose = onClose,
     ) {
         if (info == null || entry == null) {
@@ -1386,6 +1505,7 @@ private fun MarketCartSheetContent(
         accent = hue,
         accentGroup = card.group,
         unreviewed = card.isUnreviewed,
+        footerTrailing = { CountryChip(onPickCountry) },
         onClose = onClose,
     ) {
         Row(

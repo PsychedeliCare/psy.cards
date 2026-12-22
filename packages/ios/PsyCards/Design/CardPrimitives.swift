@@ -4,6 +4,7 @@ import UIKit
 /// A Phosphor icon generated from the web's icon set (`ph-<name>` assets),
 /// so card iconography matches the web and print cards exactly.
 struct PhIcon: View {
+    @Environment(\.cardScale) private var cardScale
     let name: String
     var size: CGFloat = 16
 
@@ -17,13 +18,14 @@ struct PhIcon: View {
             .renderingMode(.template)
             .resizable()
             .scaledToFit()
-            .frame(width: size, height: size)
+            .frame(width: size * cardScale, height: size * cardScale)
             .accessibilityHidden(true)
     }
 }
 
 /// Phosphor duotone combo-status icon (`status-<name>` assets).
 struct StatusIcon: View {
+    @Environment(\.cardScale) private var cardScale
     let name: String
     var size: CGFloat = 16
 
@@ -32,7 +34,7 @@ struct StatusIcon: View {
             .renderingMode(.template)
             .resizable()
             .scaledToFit()
-            .frame(width: size, height: size)
+            .frame(width: size * cardScale, height: size * cardScale)
             .accessibilityHidden(true)
     }
 }
@@ -107,7 +109,7 @@ struct CardTile<Content: View>: View {
     @ViewBuilder var content: Content
 
     var body: some View {
-        VStack(alignment: .leading, spacing: compact ? 4 : 5) {
+        VStack(alignment: .leading, spacing: compact ? 5 : 6) {
             content
         }
         .padding(.horizontal, compact ? 8.5 : 10)
@@ -161,15 +163,16 @@ struct TileHeading: View {
     let title: String
     var iconColor: Color = PsyCardsColors.fgMute
     var textColor: Color = PsyCardsColors.fgMute
-    @ScaledMetric(relativeTo: .caption2) private var iconSize: CGFloat = 12.5
+    @Environment(\.cardScale) private var cardScale
+    @ScaledMetric(relativeTo: .caption2) private var textScale: CGFloat = 1
 
     var body: some View {
         HStack(spacing: 4) {
-            PhIcon(icon, size: iconSize)
+            PhIcon(icon, size: 13 * textScale)
                 .foregroundStyle(iconColor)
             Text(title)
-                .font(.system(size: 10, weight: .heavy))
-                .tracking(0.9)
+                .font(.system(size: 10.5 * textScale * cardScale, weight: .heavy))
+                .tracking(0.7)
                 .textCase(.uppercase)
                 .foregroundStyle(textColor)
                 .lineLimit(1)
@@ -268,6 +271,13 @@ struct FlowLayout: Layout {
     var spacing: CGFloat = 8
     var lineSpacing: CGFloat? = nil
 
+    /// An item wider than a whole row wraps or truncates inside it.
+    private func size(of subview: LayoutSubview, within maxWidth: CGFloat) -> CGSize {
+        let ideal = subview.sizeThatFits(.unspecified)
+        guard ideal.width > maxWidth else { return ideal }
+        return subview.sizeThatFits(ProposedViewSize(width: maxWidth, height: nil))
+    }
+
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
         let maxWidth = proposal.width ?? .infinity
         var x: CGFloat = 0
@@ -275,7 +285,7 @@ struct FlowLayout: Layout {
         var rowHeight: CGFloat = 0
         var widest: CGFloat = 0
         for subview in subviews {
-            let size = subview.sizeThatFits(.unspecified)
+            let size = size(of: subview, within: maxWidth)
             if x > 0, x + size.width > maxWidth {
                 x = 0
                 y += rowHeight + (lineSpacing ?? spacing)
@@ -293,7 +303,7 @@ struct FlowLayout: Layout {
         var y = bounds.minY
         var rowHeight: CGFloat = 0
         for subview in subviews {
-            let size = subview.sizeThatFits(.unspecified)
+            let size = size(of: subview, within: bounds.width)
             if x > bounds.minX, x + size.width > bounds.maxX {
                 x = bounds.minX
                 y += rowHeight + (lineSpacing ?? spacing)

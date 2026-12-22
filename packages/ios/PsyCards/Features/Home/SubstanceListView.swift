@@ -29,30 +29,16 @@ struct SubstanceListView: View {
     }
 
     private var filteredItems: [Substance] {
-        let searched: [Substance]
-        let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-        if trimmed.isEmpty {
-            searched = visibleBase
-        } else {
-            searched = visibleBase.filter { sub in
-                sub.searchTerms.contains { $0.lowercased().contains(trimmed) }
-                    || sub.key.lowercased().contains(trimmed)
-                    || sub.slug.lowercased().contains(trimmed)
+        let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        let matching = trimmed.isEmpty ? nil : store.index.search.substanceKeys(matching: trimmed)
+        return store.index.alphabetical.filter { substance in
+            guard prefs.showUnreviewed || !substance.isUnreviewed else { return false }
+            if let matching, !matching.contains(substance.key) { return false }
+            switch activeFilter {
+            case .all: return true
+            case .unreviewed: return substance.isUnreviewed
+            case let .group(group): return substance.group == group
             }
-        }
-
-        let byFilter: [Substance]
-        switch activeFilter {
-        case .all:
-            byFilter = searched
-        case .unreviewed:
-            byFilter = searched.filter(\.isUnreviewed)
-        case let .group(group):
-            byFilter = searched.filter { $0.group == group }
-        }
-
-        return byFilter.sorted {
-            $0.prettyName.localizedStandardCompare($1.prettyName) == .orderedAscending
         }
     }
 
@@ -207,8 +193,8 @@ struct SubstanceListView: View {
 
     private var browseModeToggle: some View {
         HStack(spacing: 2) {
-            modeButton(.list, title: store.t("landing.viewList"), icon: "list.bullet")
             modeButton(.categories, title: store.t("landing.viewCategories"), icon: "square.grid.2x2.fill")
+            modeButton(.list, title: store.t("landing.viewList"), icon: "list.bullet")
             modeButton(.wheel, title: store.t("landing.viewWheel"), icon: "circle.hexagongrid")
         }
         .padding(3)
@@ -442,6 +428,45 @@ private struct RowPressStyle: ButtonStyle {
     }
 }
 
+/// Row colours, mixed once per category rather than for every row and scroll.
+@MainActor
+private struct RowPalette {
+    let hue: Color
+    let tile: LinearGradient
+    let selected: Color
+    let frame: AnyShapeStyle
+    let edge: Color
+
+    private static var cache: [String: RowPalette] = [:]
+
+    static func of(_ group: String, unreviewed: Bool) -> RowPalette {
+        let id = "\(group)|\(unreviewed)"
+        if let cached = cache[id] { return cached }
+        let palette = RowPalette(group: group, unreviewed: unreviewed)
+        cache[id] = palette
+        return palette
+    }
+
+    private init(group: String, unreviewed: Bool) {
+        func resolved(_ color: Color) -> Color { Color(color.resolve(in: EnvironmentValues())) }
+        let raw = PsyCardsColors.group(group)
+        let hue = unreviewed ? resolved(PsyCardsColors.ink3.mix(with: raw, by: 0.36, in: .perceptual)) : raw
+        let tileHue = hue.mix(with: .black, by: 0.18, in: .perceptual)
+        self.hue = hue
+        tile = LinearGradient(
+            colors: [
+                resolved(tileHue.mix(with: .white, by: 0.08, in: .perceptual)),
+                resolved(tileHue.mix(with: .black, by: 0.14, in: .perceptual)),
+            ],
+            startPoint: .topLeading,
+            endPoint: .bottomTrailing
+        )
+        selected = resolved(hue.mix(with: PsyCardsColors.ink2, by: 0.9, in: .perceptual))
+        frame = AnyShapeStyle(PsyCardsColors.narrowFrameGradient(raw, unreviewed: unreviewed))
+        edge = resolved(PsyCardsColors.frameHue(group).mix(with: .white, by: 0.18, in: .perceptual))
+    }
+}
+
 /// List card (web `SubstanceListCard.astro` + `.list-card-shell`): narrow
 /// coloured outer frame wrapping a concentric dark rounded inner sheet, with a
 /// 60×60 deepened-hue gradient category tile and crisp white molecule artwork.
@@ -450,16 +475,13 @@ struct SubstanceRow: View {
     let substance: Substance
     var isSelected: Bool = false
 
-    private static let aliasLimit = 3
+    private static let aliasLimit = 6
     private static let outerRadius: CGFloat = 16
     private static let innerRadius: CGFloat = 14.5
 
     var body: some View {
-        let rawHue = PsyCardsColors.group(substance.group)
-        let hue = substance.isUnreviewed
-            ? PsyCardsColors.ink3.mix(with: rawHue, by: 0.36, in: .perceptual)
-            : rawHue
-        let tileHue = hue.mix(with: .black, by: 0.18, in: .perceptual)
+        let palette = RowPalette.of(substance.group, unreviewed: substance.isUnreviewed)
+        let hue = palette.hue
         let shownAliases = Array(substance.listAliases.prefix(Self.aliasLimit))
         let extraAliases = max(0, substance.aliases.count - shownAliases.count)
         let outerShape = RoundedRectangle(cornerRadius: Self.outerRadius, style: .continuous)
@@ -469,16 +491,7 @@ struct SubstanceRow: View {
             // 60×60 deepened-hue gradient tile with white molecule artwork
             ZStack {
                 RoundedRectangle(cornerRadius: 11, style: .continuous)
-                    .fill(
-                        LinearGradient(
-                            colors: [
-                                tileHue.mix(with: .white, by: 0.08, in: .perceptual),
-                                tileHue.mix(with: .black, by: 0.14, in: .perceptual),
-                            ],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        )
-                    )
+                    .fill(palette.tile)
                 if let info = substance.molecule {
                     Image(info.assetName)
                         .renderingMode(.template)
@@ -535,10 +548,7 @@ struct SubstanceRow: View {
                     }
                 }
                 if !substance.listMeta.isEmpty {
-                    ViewThatFits(in: .horizontal) {
-                        HStack(spacing: 12) { metaItems }
-                        VStack(alignment: .leading, spacing: 3) { metaItems }
-                    }
+                    FlowLayout(spacing: 12, lineSpacing: 3) { metaItems }
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -546,12 +556,12 @@ struct SubstanceRow: View {
         .padding(.horizontal, 9)
         .padding(.vertical, 8)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(isSelected ? hue.mix(with: PsyCardsColors.ink2, by: 0.9, in: .perceptual) : PsyCardsColors.ink2)
+        .background(isSelected ? palette.selected : PsyCardsColors.ink2)
         .clipShape(innerShape)
         .padding(.top, 5)
         .padding(.horizontal, 1.5)
         .padding(.bottom, 1.5)
-        .background(PsyCardsColors.narrowFrameGradient(rawHue, unreviewed: substance.isUnreviewed))
+        .background(palette.frame)
         .clipShape(outerShape)
         .overlay {
             if substance.isUnreviewed {
@@ -561,7 +571,7 @@ struct SubstanceRow: View {
                 )
             } else {
                 outerShape.strokeBorder(
-                    isSelected ? rawHue.opacity(0.7) : PsyCardsColors.frameHue(substance.group).mix(with: .white, by: 0.18, in: .perceptual),
+                    isSelected ? hue.opacity(0.7) : palette.edge,
                     lineWidth: 1
                 )
             }
@@ -761,7 +771,7 @@ private struct CategoryStackColumn: View {
 
                 if summary != summaryKey {
                     Text(summary)
-                        .font(.caption2)
+                        .font(.caption)
                         .foregroundStyle(PsyCardsColors.fgMute)
                         .lineLimit(3, reservesSpace: true)
                 }
@@ -855,12 +865,21 @@ private struct CategoryStackColumn: View {
         let activeDragRot: Double = depth == 0 ? Double(dragX) * 0.04 : 0
 
         GeometryReader { geo in
-            let refWidth: CGFloat = 390
+            let refWidth = CardScale.referenceWidth
             let refHeight: CGFloat = refWidth * 148.0 / 105.0
             let factor = geo.size.width / refWidth
 
             ZStack(alignment: .topLeading) {
-                if let card = store.card(key: substance.key) {
+                // Only the edges of the cards underneath show, until the top one is dragged away.
+                if depth == 2 || (depth == 1 && dragX == 0) {
+                    let palette = CardPalette.of(substance.group, unreviewed: substance.isUnreviewed)
+                    RoundedRectangle(cornerRadius: CardMetrics.innerRadius, style: .continuous)
+                        .fill(palette.face)
+                        .padding(CardMetrics.framePad)
+                        .background(palette.frame, in: .rect(cornerRadius: CardMetrics.cornerRadius, style: .continuous))
+                        .frame(width: refWidth, height: refHeight)
+                        .scaleEffect(factor, anchor: .topLeading)
+                } else if let card = store.card(key: substance.key) {
                     CardFrontView(
                         card: card,
                         moleculeAsset: card.details.hasStructure ? substance.molecule?.assetName : nil,
@@ -870,8 +889,11 @@ private struct CategoryStackColumn: View {
                         onFlip: {},
                         onOpenDetail: { _ in }
                     )
+                    .cardSizing(width: refWidth)
+                    // A thumbnail: text size settings apply to the opened card.
+                    .dynamicTypeSize(.large)
                     .frame(width: refWidth, height: refHeight, alignment: .top)
-                    .clipped()
+                    .clipShape(.rect(cornerRadius: CardMetrics.cornerRadius, style: .continuous))
                     .scaleEffect(factor, anchor: .topLeading)
                     .allowsHitTesting(false)
                 }

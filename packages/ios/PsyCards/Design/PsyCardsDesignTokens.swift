@@ -5,7 +5,7 @@ enum PsyCardsColors {
     static let ink2 = Color(hex: 0x141416)
     static let ink3 = Color(hex: 0x1D1D20)
     static let fg = Color(hex: 0xF5F5F5)
-    static let fgMute = Color(hex: 0xA6A6AA)
+    static let fgMute = fg.opacity(0.76)
 
     static let stimulant = Color(hex: 0xF47A42)
     static let empathogen = Color(hex: 0xF9BA3F)
@@ -129,7 +129,7 @@ enum PsyCardsColors {
         if unreviewed {
             return Color(hex: 0x4D4E55).mix(with: base, by: 0.28, in: .perceptual)
         }
-        return base.mix(with: .black, by: 0.26, in: .perceptual)
+        return base.mix(with: .black, by: 0.28, in: .perceptual)
     }
 
     /// Darkened outer frame hue for card reverse faces.
@@ -172,7 +172,7 @@ enum PsyCardsColors {
     static func narrowFrameGradient(_ baseHue: Color, unreviewed: Bool = false) -> LinearGradient {
         let hue = unreviewed
             ? Color(hex: 0x4D4E55).mix(with: baseHue, by: 0.28, in: .perceptual)
-            : baseHue.mix(with: .black, by: 0.26, in: .perceptual)
+            : baseHue.mix(with: .black, by: 0.28, in: .perceptual)
         return LinearGradient(
             stops: [
                 .init(color: hue.mix(with: .black, by: 0.05, in: .perceptual), location: 0),
@@ -184,10 +184,10 @@ enum PsyCardsColors {
         )
     }
 
-    static let tile = fg.opacity(0.045)
-    static let tileEdge = fg.opacity(0.08)
+    static let tile = fg.opacity(0.055)
+    static let tileEdge = fg.opacity(0.1)
     static let faceEdge = fg.opacity(0.13)
-    static let inkSoft = fg.opacity(0.84)
+    static let inkSoft = fg.opacity(0.92)
 
     /// Dependence meter, one colour per level (1 = very low … 5 = very high).
     static func dependence(_ level: Int) -> Color {

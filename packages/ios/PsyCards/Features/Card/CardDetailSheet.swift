@@ -7,6 +7,7 @@ struct CardDetailSheet: View {
     @Environment(DataPackStore.self) private var store
     @Environment(BodyProfileStore.self) private var profile
     @Environment(LocalInfoStore.self) private var localInfo
+    @Environment(\.features) private var features
     @Environment(\.dismiss) private var dismiss
 
     let substance: Substance
@@ -18,6 +19,7 @@ struct CardDetailSheet: View {
     @State private var effectPath: [String] = []
     @State private var didApplyInitialEffect = false
     @State private var showMarketCart = false
+    @State private var showMarginChart = false
 
     private var hue: Color { PsyCardsColors.group(card.group) }
     private var displayName: String { PsyCardsColors.formattedDisplayName(card.displayName) }
@@ -34,6 +36,17 @@ struct CardDetailSheet: View {
                         Button(role: .close) { dismiss() }
                             .accessibilityLabel(store.t("layout.close"))
                     }
+                }
+                .navigationDestination(isPresented: $showMarginChart) {
+                    ld50Detail
+                        .navigationTitle(store.t("card.marginChartTitle"))
+                        .navigationBarTitleDisplayMode(.inline)
+                        .toolbar {
+                            ToolbarItem(placement: .topBarTrailing) {
+                                Button(role: .close) { dismiss() }
+                                    .accessibilityLabel(store.t("layout.close"))
+                            }
+                        }
                 }
                 .navigationDestination(for: String.self) { effectId in
                     if let effect = store.effect(id: effectId) {
@@ -81,8 +94,8 @@ struct CardDetailSheet: View {
         case .prepare: "\(displayName) · \(store.t("card.prepare"))"
         case .combinations: "\(displayName) · \(store.t(card.isExcludedFromMatrix ? (card.resolvedCardKind == "mixture" ? "cardKinds.mixtureAvoidTitle" : "cardKinds.contraindicationsTitle") : "substanceCard.combos"))"
         case .dependence: "\(displayName) · \(store.t("card.dependence"))"
-        case .help: "\(displayName) · \(store.t("card.help"))"
-        case .emergency: "\(displayName) · \(store.t("card.emergency"))"
+        case .help: "\(displayName) · \(localInfo.code.map { localInfo.name(of: $0, locale: store.swiftLocale) } ?? store.t("card.help"))"
+        case .emergency: "\(displayName) · \(store.t("sos.title"))"
         case .legal: "\(displayName) · \(localInfo.code.map { localInfo.name(of: $0, locale: store.swiftLocale) } ?? store.t("card.legal"))"
         }
     }
@@ -383,6 +396,26 @@ struct CardDetailSheet: View {
                         .foregroundStyle(PsyCardsColors.fgMute)
                         .fixedSize(horizontal: false, vertical: true)
                 }
+                if features.isEnabled(.lethalDose) {
+                    marginSummary {
+                        Button { showMarginChart = true } label: {
+                            HStack(spacing: 4) {
+                                Text(store.t("card.marginCompare"))
+                                    .font(.footnote.weight(.bold))
+                                PhIcon("caret-right-bold", size: 11)
+                            }
+                            .foregroundStyle(PsyCardsColors.fg)
+                            .padding(.horizontal, 12)
+                            .frame(minHeight: 38)
+                        }
+                        .buttonStyle(.glass)
+                        .accessibilityIdentifier("margin-compare")
+                    }
+                    Text(store.t("card.marginCaveat"))
+                        .font(.footnote)
+                        .foregroundStyle(PsyCardsColors.fgMute)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
             }
             .padding(20)
         }
@@ -390,28 +423,34 @@ struct CardDetailSheet: View {
 
     // MARK: 4. LD50 / Toxicity margin
 
+    private func marginSummary<Action: View>(@ViewBuilder action: () -> Action) -> some View {
+        CardTile(
+            tint: card.marginDanger ? PsyCardsColors.emergency.opacity(0.14) : nil,
+            edge: card.marginDanger ? PsyCardsColors.emergency.opacity(0.45) : nil
+        ) {
+            HStack(spacing: 8) {
+                PhIcon(card.marginDanger ? "warning-fill" : "skull-fill", size: 16)
+                    .foregroundStyle(card.marginDanger ? PsyCardsColors.emergencyIcon : hue)
+                Text(marginHeadline)
+                    .font(.subheadline.weight(.bold))
+                    .foregroundStyle(card.marginDanger ? PsyCardsColors.emergencyInk : PsyCardsColors.fg)
+                    .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 4)
+                action()
+            }
+            if let note = card.content.marginNote {
+                Text(note)
+                    .font(.footnote)
+                    .foregroundStyle(PsyCardsColors.inkSoft)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+
     private var ld50Detail: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                CardTile(
-                    tint: card.marginDanger ? PsyCardsColors.emergency.opacity(0.14) : nil,
-                    edge: card.marginDanger ? PsyCardsColors.emergency.opacity(0.45) : nil
-                ) {
-                    HStack(spacing: 8) {
-                        PhIcon(card.marginDanger ? "warning-fill" : "skull-fill", size: 16)
-                            .foregroundStyle(card.marginDanger ? PsyCardsColors.emergencyIcon : hue)
-                        Text(marginHeadline)
-                            .font(.subheadline.weight(.bold))
-                            .foregroundStyle(card.marginDanger ? PsyCardsColors.emergencyInk : PsyCardsColors.fg)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                    if let note = card.content.marginNote {
-                        Text(note)
-                            .font(.footnote)
-                            .foregroundStyle(PsyCardsColors.inkSoft)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                }
+                marginSummary { EmptyView() }
 
                 GableChartView(rows: store.gable, current: card.key)
 
@@ -901,103 +940,215 @@ struct CardDetailSheet: View {
         let orgs = localInfo.allOrganisations(for: card.key)
         return ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                ForEach(orgs) { org in
+                if orgs.isEmpty {
                     CardTile {
-                        OrganisationRow(organisation: org, hue: hue)
+                        Text(store.t(localInfo.code == nil ? "country.prompt" : "country.noData"))
+                            .font(.subheadline)
+                            .foregroundStyle(PsyCardsColors.fgMute)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                } else {
+                    ForEach(orgs) { org in
+                        CardTile {
+                            OrganisationRow(organisation: org, hue: hue)
+                        }
                     }
                 }
             }
             .padding(20)
         }
+        .safeAreaInset(edge: .bottom) {
+            CountryDetailFooterBar()
+        }
     }
 
-    // MARK: 11. Emergency ("Will police come?")
+    // MARK: 11. Emergency resources & recovery position
 
     private var emergencyDetail: some View {
         let country = localInfo.current
+        let number = localInfo.emergencyNumber
+        let columns = [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)]
         return ScrollView {
             VStack(alignment: .leading, spacing: 14) {
+                CardTile(
+                    tint: PsyCardsColors.emergency.opacity(0.11),
+                    edge: PsyCardsColors.emergency.opacity(0.4)
+                ) {
+                    FlowLayout(spacing: 8, lineSpacing: 8) {
+                        if let url = LocalInfoStore.telURL(number) {
+                            Link(destination: url) {
+                                HStack(spacing: 6) {
+                                    PhIcon("phone-call-fill", size: 15)
+                                    Text(store.t("card.call", ["number": number]))
+                                        .font(.subheadline.weight(.heavy))
+                                }
+                                .foregroundStyle(.white)
+                                .padding(.horizontal, 14)
+                                .frame(minHeight: 40)
+                                .background(PsyCardsColors.emergencyStrong, in: .capsule)
+                            }
+                        }
+                        if let general = country?.emergency.general, general != number, let url = LocalInfoStore.telURL(general) {
+                            Link(destination: url) {
+                                Text(general)
+                                    .font(.subheadline.weight(.bold).monospacedDigit())
+                                    .foregroundStyle(PsyCardsColors.fg)
+                                    .padding(.horizontal, 12)
+                                    .frame(minHeight: 40)
+                                    .background(PsyCardsColors.fg.opacity(0.08), in: .capsule)
+                                    .overlay(Capsule().strokeBorder(PsyCardsColors.tileEdge))
+                            }
+                        }
+                    }
+                    if let em = country?.emergency, let poison = em.poison, let url = LocalInfoStore.telURL(poison.phone) {
+                        Divider().opacity(0.4)
+                        Link(destination: url) {
+                            HStack(alignment: .top, spacing: 8) {
+                                PhIcon("first-aid-kit-fill", size: 16)
+                                    .foregroundStyle(PsyCardsColors.emergencyIcon)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text("\(poison.name) · \(poison.phone)")
+                                        .font(.subheadline.weight(.bold))
+                                        .foregroundStyle(PsyCardsColors.fg)
+                                    if let note = em.poisonNote, !note.isEmpty {
+                                        Text(note)
+                                            .font(.caption)
+                                            .foregroundStyle(PsyCardsColors.fgMute)
+                                            .fixedSize(horizontal: false, vertical: true)
+                                    }
+                                }
+                                Spacer(minLength: 0)
+                            }
+                            .frame(minHeight: 44)
+                        }
+                    } else if let note = country?.emergency.poisonNote, !note.isEmpty {
+                        Divider().opacity(0.4)
+                        Text(note)
+                            .font(.caption)
+                            .foregroundStyle(PsyCardsColors.fgMute)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+
+                // ERC 4-step illustrated recovery position
+                CardTile {
+                    TileHeading(
+                        icon: "person-simple-bold",
+                        title: store.t("sos.recoveryTitle"),
+                        iconColor: PsyCardsColors.emergencyIcon,
+                        textColor: PsyCardsColors.emergencyInk
+                    )
+                    Text(store.t("sos.recoveryLead"))
+                        .font(.caption)
+                        .foregroundStyle(PsyCardsColors.fgMute)
+                        .fixedSize(horizontal: false, vertical: true)
+
+                    LazyVGrid(columns: columns, alignment: .leading, spacing: 10) {
+                        ForEach(1...4, id: \.self) { step in
+                            VStack(alignment: .leading, spacing: 6) {
+                                Image("recovery_\(step)")
+                                    .renderingMode(.template)
+                                    .resizable()
+                                    .scaledToFit()
+                                    .aspectRatio(16.0 / 10.0, contentMode: .fit)
+                                    .foregroundStyle(PsyCardsColors.fg)
+                                    .frame(maxWidth: .infinity)
+                                    .accessibilityHidden(true)
+
+                                HStack(alignment: .top, spacing: 6) {
+                                    Text("\(step)")
+                                        .font(.caption2.weight(.heavy).monospacedDigit())
+                                        .foregroundStyle(.white)
+                                        .frame(width: 18, height: 18)
+                                        .background(PsyCardsColors.emergencyStrong, in: .circle)
+                                    Text(store.t("sos.recovery.\(step)"))
+                                        .font(.caption)
+                                        .foregroundStyle(PsyCardsColors.inkSoft)
+                                        .fixedSize(horizontal: false, vertical: true)
+                                }
+                            }
+                            .padding(8)
+                            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                            .background(PsyCardsColors.fg.opacity(0.035), in: .rect(cornerRadius: 10, style: .continuous))
+                            .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(PsyCardsColors.tileEdge))
+                        }
+                    }
+                }
+
+                // While you wait
+                CardTile {
+                    TileHeading(
+                        icon: "first-aid-fill",
+                        title: store.t("sos.whileWaiting"),
+                        iconColor: PsyCardsColors.emergencyIcon
+                    )
+                    VStack(alignment: .leading, spacing: 6) {
+                        ForEach(1...5, id: \.self) { step in
+                            HStack(alignment: .firstTextBaseline, spacing: 7) {
+                                Text("\(step).")
+                                    .font(.footnote.weight(.heavy).monospacedDigit())
+                                    .foregroundStyle(PsyCardsColors.emergencyMarker)
+                                Text(localInfo.withLocalNumber(store.t("sos.steps.\(step)")))
+                                    .font(.footnote)
+                                    .foregroundStyle(PsyCardsColors.inkSoft)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                        }
+                    }
+                }
+
+                // What to tell paramedics
+                CardTile {
+                    TileHeading(
+                        icon: "clipboard-text-fill",
+                        title: store.t("sos.tellTitle"),
+                        iconColor: PsyCardsColors.emergencyIcon
+                    )
+                    VStack(alignment: .leading, spacing: 5) {
+                        ForEach(1...6, id: \.self) { index in
+                            HStack(alignment: .firstTextBaseline, spacing: 7) {
+                                Text("•")
+                                    .font(.footnote.weight(.bold))
+                                    .foregroundStyle(PsyCardsColors.emergencyMarker)
+                                Text(store.t("sos.tell.\(index)"))
+                                    .font(.footnote)
+                                    .foregroundStyle(PsyCardsColors.inkSoft)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                        }
+                    }
+                    Text(store.t("sos.tellNote"))
+                        .font(.caption)
+                        .foregroundStyle(PsyCardsColors.fgMute)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+
                 if let calling = country?.callingForHelp {
                     CardTile(
-                        tint: PsyCardsColors.emergency.opacity(0.1),
-                        edge: PsyCardsColors.emergency.opacity(0.35)
+                        tint: PsyCardsColors.emergency.opacity(0.08),
+                        edge: PsyCardsColors.emergency.opacity(0.3)
                     ) {
                         TileHeading(
-                            icon: "siren-fill",
+                            icon: "scales-fill",
                             title: store.t("card.policeQuestion"),
                             iconColor: PsyCardsColors.emergencyIcon,
                             textColor: PsyCardsColors.emergencyInk
                         )
                         Text(calling)
-                            .font(.body)
+                            .font(.footnote)
                             .foregroundStyle(PsyCardsColors.fg)
+                            .fixedSize(horizontal: false, vertical: true)
+                        Text(store.t("card.legalDisclaimer"))
+                            .font(.caption)
+                            .foregroundStyle(PsyCardsColors.fgMute)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
-                if let em = country?.emergency {
-                    CardTile {
-                        FlowLayout(spacing: 8, lineSpacing: 8) {
-                            if let url = LocalInfoStore.telURL(em.number) {
-                                Link(destination: url) {
-                                    HStack(spacing: 6) {
-                                        PhIcon("phone-call-fill", size: 15)
-                                        Text(store.t("card.call", ["number": em.number]))
-                                            .font(.subheadline.weight(.heavy))
-                                    }
-                                    .foregroundStyle(.white)
-                                    .padding(.horizontal, 14)
-                                    .frame(minHeight: 40)
-                                    .background(PsyCardsColors.emergencyStrong, in: .capsule)
-                                }
-                            }
-                            if let general = em.general, general != em.number, let url = LocalInfoStore.telURL(general) {
-                                Link(destination: url) {
-                                    Text(general)
-                                        .font(.subheadline.weight(.bold).monospacedDigit())
-                                        .foregroundStyle(PsyCardsColors.fg)
-                                        .padding(.horizontal, 12)
-                                        .frame(minHeight: 40)
-                                        .background(PsyCardsColors.fg.opacity(0.08), in: .capsule)
-                                        .overlay(Capsule().strokeBorder(PsyCardsColors.tileEdge))
-                                }
-                            }
-                        }
-                        if let poison = em.poison, let url = LocalInfoStore.telURL(poison.phone) {
-                            Divider().opacity(0.4)
-                            Link(destination: url) {
-                                HStack(alignment: .top, spacing: 8) {
-                                    PhIcon("first-aid-kit-fill", size: 16)
-                                        .foregroundStyle(PsyCardsColors.emergencyIcon)
-                                    VStack(alignment: .leading, spacing: 2) {
-                                        Text("\(poison.name) · \(poison.phone)")
-                                            .font(.subheadline.weight(.bold))
-                                            .foregroundStyle(PsyCardsColors.fg)
-                                        if let note = em.poisonNote, !note.isEmpty {
-                                            Text(note)
-                                                .font(.caption)
-                                                .foregroundStyle(PsyCardsColors.fgMute)
-                                                .fixedSize(horizontal: false, vertical: true)
-                                        }
-                                    }
-                                    Spacer(minLength: 0)
-                                }
-                                .frame(minHeight: 44)
-                            }
-                        } else if let note = em.poisonNote, !note.isEmpty {
-                            Divider().opacity(0.4)
-                            Text(note)
-                                .font(.caption)
-                                .foregroundStyle(PsyCardsColors.fgMute)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
-                    }
-                }
-                Text(store.t("card.legalDisclaimer"))
-                    .font(.caption)
-                    .foregroundStyle(PsyCardsColors.fgMute)
-                    .fixedSize(horizontal: false, vertical: true)
             }
             .padding(20)
+        }
+        .safeAreaInset(edge: .bottom) {
+            CountryDetailFooterBar()
         }
     }
 
@@ -1057,19 +1208,21 @@ struct CardDetailSheet: View {
                             }
                         }
                     }
-                    Button {
-                        showMarketCart = true
-                    } label: {
-                        HStack(spacing: 7) {
-                            PhIcon("shopping-cart-simple-fill", size: 15)
-                            Text(store.t("card.cart"))
-                                .font(.subheadline.weight(.bold))
+                    if features.isEnabled(.streetPrices) {
+                        Button {
+                            showMarketCart = true
+                        } label: {
+                            HStack(spacing: 7) {
+                                PhIcon("shopping-cart-simple-fill", size: 15)
+                                Text(store.t("card.cart"))
+                                    .font(.subheadline.weight(.bold))
+                            }
+                            .foregroundStyle(PsyCardsColors.fg)
+                            .frame(maxWidth: .infinity, minHeight: 44)
                         }
-                        .foregroundStyle(PsyCardsColors.fg)
-                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .buttonStyle(.glass)
+                        .accessibilityIdentifier("legal-market-cart")
                     }
-                    .buttonStyle(.glass)
-                    .accessibilityIdentifier("legal-market-cart")
 
                     Text("\(store.t("card.legalDisclaimer")) (\(country.asOf))")
                         .font(.caption)
@@ -1087,6 +1240,9 @@ struct CardDetailSheet: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(20)
+        }
+        .safeAreaInset(edge: .bottom) {
+            CountryDetailFooterBar()
         }
     }
 
@@ -1265,23 +1421,6 @@ struct BodyConfigSheetView: View {
                     }
                 }
 
-                // Country selector row
-                if !localInfo.countries.isEmpty {
-                    CardTile {
-                        HStack {
-                            Label(store.t("country.title"), systemImage: "globe.europe.africa.fill")
-                                .font(.subheadline.weight(.bold))
-                                .foregroundStyle(PsyCardsColors.fg)
-                            Spacer()
-                            CountryMenu()
-                        }
-                        Text(store.t("country.hint"))
-                            .font(.caption)
-                            .foregroundStyle(PsyCardsColors.fgMute)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                }
-
                 // Remember on this device + Clear
                 CardTile {
                     Toggle(store.t("body.saveHint"), isOn: Binding(get: { profile.remember }, set: { profile.setRemember($0) }))
@@ -1352,6 +1491,32 @@ struct BodyConfigSheetView: View {
 }
 
 // MARK: - Shared Detail Components
+
+/// Bottom country selector bar shown on every detail card with country-specific info.
+private struct CountryDetailFooterBar: View {
+    @Environment(DataPackStore.self) private var store
+
+    var body: some View {
+        VStack(spacing: 0) {
+            Divider().opacity(0.35)
+            HStack(spacing: 8) {
+                Image("Logo")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 15, height: 15)
+                    .clipShape(.rect(cornerRadius: 3.5, style: .continuous))
+                Text(store.t("card.brand"))
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(PsyCardsColors.fgMute)
+                Spacer(minLength: 8)
+                CountryMenu()
+            }
+            .padding(.horizontal, 18)
+            .padding(.vertical, 10)
+            .background(.ultraThinMaterial)
+        }
+    }
+}
 
 struct SourceRow: View {
     let source: CardSource
@@ -1607,6 +1772,9 @@ struct MarketCartSheet: View {
                     }
                 }
                 .padding(20)
+            }
+            .safeAreaInset(edge: .bottom) {
+                CountryDetailFooterBar()
             }
             .navigationTitle(store.t("card.cart"))
             .navigationBarTitleDisplayMode(.inline)

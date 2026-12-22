@@ -13,8 +13,9 @@ final class CardTourUITests: XCTestCase {
     private var isPad: Bool { UIDevice.current.userInterfaceIdiom == .pad }
 
     /// Starts from a known state: English, empty body profile, default preferences.
-    private func launch() {
+    private func launch(disabling features: String? = nil) {
         app = XCUIApplication()
+        if let features { app.launchArguments += ["-psy.cards:disabledFeatures", features] }
         app.launchArguments += [
             "-psy.cards:locale", "en",
             "-psy.cards:body", "<>",
@@ -46,10 +47,14 @@ final class CardTourUITests: XCTestCase {
 
         app.buttons["side-dose"].tap()
         sleep(1)
-        app.buttons["margin-compare"].tap()
+        app.buttons["other-routes"].tap()
+        sleep(1)
+        let compare = app.buttons["margin-compare"]
+        for _ in 0..<4 where !compare.isHittable { app.swipeUp() }
+        compare.tap()
         sleep(1)
         snapshot("05-margin-compare")
-        app.swipeDown(velocity: .fast)
+        app.navigationBars.buttons["Close"].tap()
         sleep(1)
 
         app.buttons["tile-timeline"].tap()
@@ -60,6 +65,21 @@ final class CardTourUITests: XCTestCase {
 
         app.buttons["card-close"].tap()
         XCTAssertTrue(app.textFields["search"].waitForExistence(timeout: 5))
+    }
+
+    /// The App Store build: no body profile, no cart, no unreviewed content.
+    func testAppStoreFeatureSet() throws {
+        try XCTSkipIf(isPad, "Phone flow")
+        launch(disabling: "personalDose streetPrices tripReports synthesisBooks unreviewedContent")
+        XCTAssertTrue(app.textFields["search"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["toggle-unreviewed"].exists)
+        openCard(named: "MDMA")
+        XCTAssertTrue(app.otherElements["card-deck"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["dose-body-button"].exists)
+        XCTAssertFalse(app.buttons["tile-personal"].exists)
+        app.buttons["side-safety"].tap()
+        XCTAssertTrue(app.links["emergency-call"].waitForExistence(timeout: 5) || app.buttons["emergency-call"].exists)
+        snapshot("30-app-store-back")
     }
 
     func testSubjectiveExperienceStack() throws {

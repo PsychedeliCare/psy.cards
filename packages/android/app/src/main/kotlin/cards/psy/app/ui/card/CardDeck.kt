@@ -16,17 +16,22 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -50,7 +55,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
@@ -65,9 +69,11 @@ import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
@@ -93,12 +99,20 @@ import kotlin.math.sin
 
 /** Hard A6 printed card aspect ratio (105 × 148 mm). */
 internal const val A6CardAspect = 105f / 148f
+/** The card's own width in dp; everything on it is sized against this (web `--card-em` = 1/24.5 of it). */
 private const val CanonicalCardWidthDp = 420f
+
+/** Below this the card stops shrinking its type and lets the text wrap instead. */
+private const val MinCardScale = 0.86f
+
+/** Larger system font sizes are followed up to here; the card grows to fit. */
+private const val MaxCardFontScale = 1.3f
 
 private val SpinEasing = CubicBezierEasing(0.22f, 0.85f, 0.2f, 1f)
 private val SpreadRevealEasing = CubicBezierEasing(0.22f, 1f, 0.36f, 1f)
 private val SpreadMinWidth = 760.dp
 private val MaxCardWidth = 432.dp
+private val SpreadGap = 16.dp
 private val CardCornerRadius = 22.dp
 private val CardFramePad = 3.5.dp
 private val CardInnerRadius = CardCornerRadius - CardFramePad
@@ -145,7 +159,8 @@ internal object CardFlipGeometry {
 }
 
 /**
- * Two-sided substance card (web `.psy-deck`) locked to strict A6 (`105 : 148`) geometry.
+ * Two-sided substance card (web `.psy-deck`). At least A6 (`105 : 148`); both sides grow together
+ * when the text needs more room, so nothing is cut short or shrunk to fit.
  */
 @Composable
 fun SubstanceCardDeck(
@@ -167,7 +182,7 @@ fun SubstanceCardDeck(
     val scope = rememberCoroutineScope()
     val haptics = LocalHapticFeedback.current
     val pack = LocalPack.current
-    val reduceMotion = Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
+    val reduceMotion = remember(context) { Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f }
     val effectiveKeys = if (onPageToSubstance == null) emptyList() else orderedKeys
 
     val recededScale by animateFloatAsState(
@@ -211,6 +226,7 @@ fun SubstanceCardDeck(
             var spreadDragX by remember(card.key) { mutableFloatStateOf(0f) }
             val containerWidthPx = with(density) { maxWidth.toPx() }.coerceAtLeast(1f)
             val halfShiftPx = with(density) { (minOf(MaxCardWidth, (maxWidth - 20.dp) / 2f) / 2f + 10.dp).toPx() }
+            val spreadCardWidth = minOf(MaxCardWidth + 2.dp, (maxWidth - SpreadGap) / 2f)
             val (prevKey, nextKey) = BookletPaging.neighbours(effectiveKeys, card.key, wrapPaging)
 
             Column(
@@ -225,6 +241,8 @@ fun SubstanceCardDeck(
                 Row(
                     Modifier
                         .fillMaxWidth()
+                        .heightIn(min = spreadCardWidth / A6CardAspect)
+                        .height(IntrinsicSize.Min)
                         .graphicsLayer {
                             translationX = spreadDragX
                             rotationZ = (spreadDragX / containerWidthPx) * 2.5f
@@ -279,10 +297,11 @@ fun SubstanceCardDeck(
                             }
                             if (actions.isNotEmpty()) customActions = actions
                         },
-                    horizontalArrangement = Arrangement.spacedBy(16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(SpreadGap),
                 ) {
                     val frontMod = Modifier
                         .weight(1f)
+                        .fillMaxHeight()
                         .zIndex(2f)
                         .graphicsLayer {
                             val p = reveal.value
@@ -290,6 +309,7 @@ fun SubstanceCardDeck(
                         }
                     val backMod = Modifier
                         .weight(1f)
+                        .fillMaxHeight()
                         .zIndex(1f)
                         .graphicsLayer {
                             val p = reveal.value
@@ -302,25 +322,27 @@ fun SubstanceCardDeck(
                             cameraDistance = 14f * density.density
                             alpha = p
                         }
-                    CardFront(
-                        card = card,
-                        moleculeAsset = moleculeAsset,
-                        showFlipButton = false,
-                        onFlip = {},
-                        onOpenDetail = onOpenDetail,
-                        modifier = frontMod,
-                        receded = overlayDepth > 0,
-                    )
-                    CardBack(
-                        card = card,
-                        showFlipButton = false,
-                        onFlip = {},
-                        onOpenDetail = onOpenDetail,
-                        onSelectCombo = onSelectCombo,
-                        onPickCountry = onPickCountry,
-                        modifier = backMod,
-                        receded = overlayDepth > 0,
-                    )
+                    CardDensity(spreadCardWidth) {
+                        CardFront(
+                            card = card,
+                            moleculeAsset = moleculeAsset,
+                            showFlipButton = false,
+                            onFlip = {},
+                            onOpenDetail = onOpenDetail,
+                            modifier = frontMod,
+                            receded = overlayDepth > 0,
+                        )
+                        CardBack(
+                            card = card,
+                            showFlipButton = false,
+                            onFlip = {},
+                            onOpenDetail = onOpenDetail,
+                            onSelectCombo = onSelectCombo,
+                            onPickCountry = onPickCountry,
+                            modifier = backMod,
+                            receded = overlayDepth > 0,
+                        )
+                    }
                 }
             }
         } else {
@@ -336,6 +358,7 @@ fun SubstanceCardDeck(
                 onPickCountry = onPickCountry,
                 onPageToSubstance = onPageToSubstance,
                 leadingTopBarAction = leadingTopBarAction,
+                cardWidth = minOf(maxWidth, MaxCardWidth),
                 modifier = Modifier.widthIn(max = MaxCardWidth),
             )
         }
@@ -355,6 +378,7 @@ private fun SingleCard(
     onPickCountry: () -> Unit,
     onPageToSubstance: ((String, Boolean) -> Unit)?,
     leadingTopBarAction: (@Composable () -> Unit)?,
+    cardWidth: Dp,
     modifier: Modifier,
 ) {
     val pack = LocalPack.current
@@ -376,7 +400,7 @@ private fun SingleCard(
     val totalAngleProvider: () -> Float = remember(angle) { { angle.value + dragAngle } }
     val holoAngleProvider = remember(angle) { HologramAngleProvider { angle.value + dragAngle } }
 
-    val reduceMotion = Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
+    val reduceMotion = remember(context) { Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f }
     val thicknessPx = with(density) { CardThickness.toPx() }
     val (prevKey, nextKey) = BookletPaging.neighbours(orderedKeys, card.key, wrapPaging)
 
@@ -505,11 +529,12 @@ private fun SingleCard(
             }
         }
 
-        // Strict A6 (105:148) 3D card stage: both faces share identical geometry, zero height-jump layout thrash.
+        // Both faces take the height of the taller one (A6 at least), so a flip never moves the page.
         Box(
             Modifier
                 .fillMaxWidth()
-                .aspectRatio(A6CardAspect)
+                .heightIn(min = cardWidth / A6CardAspect)
+                .height(IntrinsicSize.Min)
                 .onSizeChanged { widthPx = it.width.toFloat().coerceAtLeast(1f) }
                 .testTag("card-deck")
                 .graphicsLayer {
@@ -599,42 +624,44 @@ private fun SingleCard(
                 thicknessPx = thicknessPx,
                 reduceMotion = reduceMotion,
             )
-            Face(
-                totalAngleProvider = totalAngleProvider,
-                back = false,
-                isInteractive = !showingBack,
-                thicknessPx = thicknessPx,
-                reduceMotion = reduceMotion,
-            ) {
-                CardFront(
-                    card = card,
-                    moleculeAsset = moleculeAsset,
-                    showFlipButton = true,
-                    onFlip = { flipToSide(wantBack = true) },
-                    onOpenDetail = onOpenDetail,
-                    onSpin = ::spin,
-                    angleProvider = holoAngleProvider,
-                    receded = overlayDepth > 0,
-                )
-            }
-            Face(
-                totalAngleProvider = totalAngleProvider,
-                back = true,
-                isInteractive = showingBack,
-                thicknessPx = thicknessPx,
-                reduceMotion = reduceMotion,
-            ) {
-                CardBack(
-                    card = card,
-                    showFlipButton = true,
-                    onFlip = { flipToSide(wantBack = false) },
-                    onOpenDetail = onOpenDetail,
-                    onSelectCombo = onSelectCombo,
-                    onPickCountry = onPickCountry,
-                    onSpin = ::spin,
-                    angleProvider = holoAngleProvider,
-                    receded = overlayDepth > 0,
-                )
+            CardDensity(cardWidth) {
+                Face(
+                    totalAngleProvider = totalAngleProvider,
+                    back = false,
+                    isInteractive = !showingBack,
+                    thicknessPx = thicknessPx,
+                    reduceMotion = reduceMotion,
+                ) {
+                    CardFront(
+                        card = card,
+                        moleculeAsset = moleculeAsset,
+                        showFlipButton = true,
+                        onFlip = { flipToSide(wantBack = true) },
+                        onOpenDetail = onOpenDetail,
+                        onSpin = ::spin,
+                        angleProvider = holoAngleProvider,
+                        receded = overlayDepth > 0,
+                    )
+                }
+                Face(
+                    totalAngleProvider = totalAngleProvider,
+                    back = true,
+                    isInteractive = showingBack,
+                    thicknessPx = thicknessPx,
+                    reduceMotion = reduceMotion,
+                ) {
+                    CardBack(
+                        card = card,
+                        showFlipButton = true,
+                        onFlip = { flipToSide(wantBack = false) },
+                        onOpenDetail = onOpenDetail,
+                        onSelectCombo = onSelectCombo,
+                        onPickCountry = onPickCountry,
+                        onSpin = ::spin,
+                        angleProvider = holoAngleProvider,
+                        receded = overlayDepth > 0,
+                    )
+                }
             }
         }
     }
@@ -722,13 +749,27 @@ private fun Face(
 }
 
 /**
- * Physical framed A6 card (`105 : 148`, web `.psy-face` + `.psy-face__sheet`):
- * - Always maintains the exact `105 : 148` A6 aspect ratio.
- * - Normalizes internal card `LocalDensity` to a canonical `420dp` A6 coordinate system
- *   (like web `--card-em`) so typography, dose-scale labels, and bento rows hold their
- *   exact proportions across every phone, tablet, and stack preview without stretching.
- * - Includes a single-pass overflow safety fit on the inner sheet so extra-dense localized
- *   cards never clip their footer.
+ * Gives a card its own coordinate system, [CanonicalCardWidthDp] wide, so its
+ * type and spacing keep the web card's proportions at any size. Narrow screens
+ * and larger system fonts stay readable: the card gets taller instead.
+ */
+@Composable
+internal fun CardDensity(width: Dp, preview: Boolean = false, content: @Composable () -> Unit) {
+    val outer = LocalDensity.current
+    val density = remember(outer.density, outer.fontScale, width, preview) {
+        val scale = width.value / CanonicalCardWidthDp
+        Density(
+            density = outer.density * if (preview) scale.coerceAtLeast(0.1f) else scale.coerceAtLeast(MinCardScale),
+            fontScale = if (preview) 1f else outer.fontScale.coerceIn(1f, MaxCardFontScale),
+        )
+    }
+    // Without this, Material's body style adds its 24sp line height and letter spacing to every small label.
+    CompositionLocalProvider(LocalDensity provides density, LocalTextStyle provides TextStyle.Default, content = content)
+}
+
+/**
+ * Physical framed card (web `.psy-face` + `.psy-face__sheet`). Must be inside a [CardDensity].
+ * It fills the height it is given; a preview is a plain A6 whose overflow is cut at the bottom edge.
  */
 @Composable
 fun CardSurface(
@@ -736,124 +777,78 @@ fun CardSurface(
     front: Boolean,
     header: @Composable () -> Unit,
     modifier: Modifier = Modifier,
-    showsShadow: Boolean = true,
+    preview: Boolean = false,
     angleProvider: HologramAngleProvider = HologramAngleProvider.Rest,
     receded: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     val unreviewed = card.isUnreviewed
-    val rawHue = PsyColors.group(card.group)
-    val hue = if (unreviewed) desaturate(rawHue, 0.36f) else rawHue
+    val hue = PsyColors.hue(card.group, unreviewed)
     val frameColor = if (front) PsyColors.frameHue(card.group, unreviewed) else PsyColors.backFrameHue(card.group, unreviewed)
     val faceColor = if (front) PsyColors.face(card.group, unreviewed) else PsyColors.backFace(card.group, unreviewed)
-    val hologramRes = GeneratedHolograms.bySlug[card.slug]
+    val edgeColor = remember(frameColor, front) { lerp(frameColor, Color.White, if (front) 0.18f else 0.14f) }
+    val glow = remember(hue, front, unreviewed) {
+        listOf(
+            hue.copy(alpha = if (front) (if (unreviewed) 0.08f else 0.14f) else if (unreviewed) 0.05f else 0.09f),
+            Color.Transparent,
+        )
+    }
 
-    BoxWithConstraints(
+    Column(
         modifier
             .fillMaxWidth()
-            .aspectRatio(A6CardAspect),
-    ) {
-        val widthPx = constraints.maxWidth.toFloat().coerceAtLeast(1f)
-        val canonicalDensity = remember(widthPx) {
-            Density(
-                density = (widthPx / CanonicalCardWidthDp).coerceAtLeast(0.25f),
-                fontScale = 1f,
+            .then(if (preview) Modifier.aspectRatio(A6CardAspect) else Modifier.fillMaxHeight().shadow(16.dp, OuterShape, ambientColor = Color.Black, spotColor = Color.Black))
+            .clip(OuterShape)
+            .background(PsyColors.frameBrush(card.group, front = front, unreviewed = unreviewed))
+            .then(
+                if (unreviewed) {
+                    Modifier.dashedBorder(PsyColors.unreviewedBorder, cornerRadius = CardCornerRadius, strokeWidth = 1.5.dp, dashLength = 7.dp, gapLength = 5.dp)
+                } else {
+                    Modifier.border(1.dp, edgeColor, OuterShape)
+                },
             )
-        }
-
-        CompositionLocalProvider(LocalDensity provides canonicalDensity) {
-            val outerShape = RoundedCornerShape(CardCornerRadius)
-            val innerShape = RoundedCornerShape(CardInnerRadius)
-            val borderMod = if (unreviewed) {
-                Modifier.dashedBorder(PsyColors.unreviewedBorder, cornerRadius = CardCornerRadius, strokeWidth = 1.5.dp, dashLength = 7.dp, gapLength = 5.dp)
-            } else {
-                Modifier.border(1.dp, lerp(frameColor, Color.White, if (front) 0.18f else 0.14f), outerShape)
-            }
-
-            Column(
-                Modifier
-                    .fillMaxSize()
-                    .then(if (showsShadow) Modifier.shadow(16.dp, outerShape, ambientColor = Color.Black, spotColor = Color.Black) else Modifier)
-                    .clip(outerShape)
-                    .background(PsyColors.frameBrush(card.group, front = front, unreviewed = unreviewed))
-                    .then(borderMod)
-                    .padding(start = CardFramePad, end = CardFramePad, bottom = CardFramePad),
-            ) {
-                header()
-                Box(
-                    Modifier
-                        .fillMaxWidth()
-                        .weight(1f)
-                        .clip(innerShape)
-                        .background(faceColor)
-                        .drawBehind {
-                            if (front) {
-                                drawRect(
-                                    Brush.radialGradient(
-                                        listOf(hue.copy(alpha = if (unreviewed) 0.08f else 0.14f), Color.Transparent),
-                                        center = Offset(size.width, 0f),
-                                        radius = size.width * 1.1f,
-                                    ),
-                                )
-                            } else {
-                                drawRect(
-                                    Brush.radialGradient(
-                                        listOf(hue.copy(alpha = if (unreviewed) 0.05f else 0.09f), Color.Transparent),
-                                        center = Offset.Zero,
-                                        radius = size.width * 0.9f,
-                                    ),
-                                )
-                            }
-                        }
-                        .border(1.dp, Color.Black.copy(alpha = 0.28f), innerShape),
-                ) {
-                    if (!front) HatchPattern(PsyColors.fg.copy(alpha = 0.022f), Modifier.matchParentSize(), spacing = 11.dp)
-                    FittedA6SheetContent(content)
-                    HologramSheetOverlay(
-                        hologramRes = hologramRes,
-                        front = front,
-                        hue = hue,
-                        angleProvider = angleProvider,
-                        receded = receded,
-                        modifier = Modifier.matchParentSize(),
+            .padding(start = CardFramePad, end = CardFramePad, bottom = CardFramePad),
+    ) {
+        header()
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .weight(1f)
+                .clip(InnerShape)
+                .background(faceColor)
+                .drawBehind {
+                    drawRect(
+                        Brush.radialGradient(
+                            glow,
+                            center = if (front) Offset(size.width, 0f) else Offset.Zero,
+                            radius = size.width * if (front) 1.1f else 0.9f,
+                        ),
                     )
                 }
-            }
+                .border(1.dp, Color.Black.copy(alpha = 0.28f), InnerShape),
+        ) {
+            if (!front) HatchPattern(PsyColors.fg.copy(alpha = 0.022f), Modifier.matchParentSize(), spacing = 11.dp)
+            HologramSheetOverlay(
+                hologramRes = GeneratedHolograms.bySlug[card.slug],
+                front = front,
+                hue = hue,
+                angleProvider = angleProvider,
+                receded = receded,
+                modifier = Modifier.matchParentSize(),
+            )
+            if (preview) UnboundedHeight(content) else content()
         }
     }
 }
 
-/**
- * Measures the sheet column once at `(sheetWidth, minHeight = sheetHeight, maxHeight = Infinity)`.
- * Standard faces fill `sheetHeight` natively (`scale = 1f`); ultra-dense localized faces
- * scale uniformly inside the sheet so nothing ever clips or stretches the A6 card frame.
- */
+private val OuterShape = RoundedCornerShape(CardCornerRadius)
+private val InnerShape = RoundedCornerShape(CardInnerRadius)
+
+/** Lays its content out at full height from the top; the sheet around it clips the rest. */
 @Composable
-private fun FittedA6SheetContent(content: @Composable () -> Unit) {
-    Layout(content = content, modifier = Modifier.fillMaxSize()) { measurables, constraints ->
-        val m = measurables.firstOrNull()
-            ?: return@Layout layout(constraints.maxWidth, constraints.maxHeight) {}
-        val w = constraints.maxWidth
-        val h = constraints.maxHeight
-        val placeable = m.measure(
-            Constraints(
-                minWidth = w,
-                maxWidth = w,
-                minHeight = h,
-                maxHeight = Constraints.Infinity,
-            ),
-        )
-        layout(w, h) {
-            if (placeable.height <= h + 2 || h <= 0) {
-                placeable.placeRelative(0, 0)
-            } else {
-                val fit = h.toFloat() / placeable.height.toFloat()
-                placeable.placeRelativeWithLayer(0, 0) {
-                    scaleX = fit
-                    scaleY = fit
-                    transformOrigin = TransformOrigin(0.5f, 0f)
-                }
-            }
-        }
+private fun UnboundedHeight(content: @Composable () -> Unit) {
+    Layout(content, Modifier.fillMaxSize()) { measurables, constraints ->
+        val placeables = measurables.map { it.measure(Constraints.fixedWidth(constraints.maxWidth)) }
+        layout(constraints.maxWidth, constraints.maxHeight) { placeables.forEach { it.placeRelative(0, 0) } }
     }
 }

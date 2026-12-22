@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.asPaddingValues
-import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
@@ -34,23 +33,15 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.NavigationDrawerItemDefaults
 import androidx.compose.material3.NavigationRailItemDefaults
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteDefaults
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -78,16 +69,15 @@ import cards.psy.app.ui.card.SubjectiveEffectSheet
 import cards.psy.app.ui.card.SubstanceCardDeck
 import cards.psy.app.ui.combos.ComboPairSheetContent
 import cards.psy.app.ui.combos.CombosScreen
+import cards.psy.app.ui.components.CappedFontScale
 import cards.psy.app.ui.components.PhIcon
 import cards.psy.app.ui.components.StatusBarProtection
-import cards.psy.app.ui.components.UnreviewedBadge
 import cards.psy.app.ui.list.CategoryStacksScreen
 import cards.psy.app.ui.list.SubstanceListScreen
 import cards.psy.app.ui.search.UniversalSearchSheet
 import cards.psy.app.ui.settings.SettingsScreen
 import cards.psy.app.ui.theme.PsyColors
 import cards.psy.app.ui.theme.desaturate
-import cards.psy.app.ui.theme.formatSubstanceTitle
 import cards.psy.app.ui.wheel.WheelScreen
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -208,6 +198,7 @@ fun PsyCardsApp(
                     onClose = { navigator.pop() },
                     onPickCountry = { navigator.push(CountryPickerRoute(allowNone = false)) },
                     onSelectCombo = { partner -> navigator.push(ComboPairRoute(route.key, partner)) },
+                    onOpenDetail = { navigator.push(CardDetailRoute(route.key, it)) },
                     onOpenEffect = { effectId -> navigator.push(SubjectiveEffectRoute(route.key, effectId)) },
                 )
             }
@@ -265,7 +256,7 @@ fun PsyCardsApp(
                     selected = navigationState.topLevelRoute == route,
                     onClick = { navigator.selectTab(route) },
                     icon = { Icon(painterResource(icon), null, Modifier.size(22.dp)) },
-                    label = { Text(pack.t(label)) },
+                    label = { CappedFontScale(1.2f) { Text(pack.t(label), maxLines = 1) } },
                     colors = itemColors,
                     modifier = Modifier.testTag("tab-${label.substringAfterLast('.')}"),
                 )
@@ -309,6 +300,8 @@ private fun SubstancesHome(
     val prefs = LocalPrefs.current
     val top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     val visible = remember(pack, prefs.showUnreviewed) { pack.browseSubstances(prefs.showUnreviewed) }
+
+    val visibleKeys = remember(visible) { visible.map { it.key } }
 
     // If unreviewed was toggled off while an unreviewed card is selected on wide screen, fall back to first reviewed.
     LaunchedEffect(prefs.showUnreviewed, selectedKey) {
@@ -370,7 +363,7 @@ private fun SubstancesHome(
                                 onOpenDetail = { detail -> onOpenDetail(sub.key, detail) },
                                 onSelectCombo = { partner -> onSelectCombo(sub.key, partner) },
                                 onPickCountry = onPickCountry,
-                                orderedKeys = visible.map { it.key },
+                                orderedKeys = visibleKeys,
                                 onPageToSubstance = { nextKey, _ -> onSelectedKey(nextKey) },
                                 overlayDepth = overlayDepth,
                             )

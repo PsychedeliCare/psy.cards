@@ -80,11 +80,11 @@ fun HelpStrip(organisations: List<Organisation>, hue: Color, onShowAll: () -> Un
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             TileHeading("hand-heart-fill", pack.t("card.help"), Modifier.weight(1f), iconColor = hue)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-                Text(pack.t("card.helpAll"), fontSize = 10.5.sp, fontWeight = FontWeight.Bold, color = PsyColors.fgMute)
-                PhIcon("caret-right-bold", size = 9.dp, tint = PsyColors.fgMute)
+                Text(pack.t("card.helpAll"), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = PsyColors.cardMute)
+                PhIcon("caret-right-bold", size = 9.dp, tint = PsyColors.cardMute)
             }
         }
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
             organisations.forEach { org ->
                 val city = org.city?.takeIf { org.scope == "regional" }
                 Row(
@@ -94,9 +94,9 @@ fun HelpStrip(organisations: List<Organisation>, hue: Color, onShowAll: () -> Un
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
-                    Text(org.name, fontSize = 11.sp, fontWeight = FontWeight.Bold, color = PsyColors.fg, maxLines = 1)
+                    Text(org.name, fontSize = 12.5.sp, fontWeight = FontWeight.Bold, color = PsyColors.fg, maxLines = 1)
                     if (city != null) {
-                        Text("· $city", fontSize = 10.sp, color = PsyColors.fgMute, maxLines = 1)
+                        Text("· $city", fontSize = 11.5.sp, color = PsyColors.cardMute, maxLines = 1)
                     }
                 }
             }
@@ -195,7 +195,6 @@ fun OrganisationRow(organisation: Organisation, hue: Color) {
 fun LegalTile(
     card: SubstanceCard,
     hue: Color,
-    onPickCountry: () -> Unit,
     onShowDetails: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -206,26 +205,26 @@ fun LegalTile(
     CardTile(
         compact = true,
         modifier = modifier.testTag("tile-legal"),
-        onClick = if (info != null && entry != null) onShowDetails else onPickCountry,
-        onClickLabel = if (info != null && entry != null) pack.t("card.legalDetails") else pack.t("country.choose"),
+        onClick = onShowDetails,
+        onClickLabel = pack.t("card.legalDetails"),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
             TileHeading("gavel-fill", pack.t("card.legal"), Modifier.weight(1f), iconColor = hue)
-            CountryChip(onPickCountry)
+            PhIcon("info-bold", size = 13.dp, tint = PsyColors.cardMute)
         }
         when {
             info != null && entry != null -> {
                 LegalStatusPill(entry.status)
                 entry.note?.let {
-                    Text(it, fontSize = 11.sp, lineHeight = 14.sp, color = PsyColors.inkSoft, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(it, fontSize = 13.sp, lineHeight = 17.sp, color = PsyColors.inkSoft)
                 }
                 Row(
                     Modifier.testTag("legal-details"),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(3.dp),
                 ) {
-                    Text(pack.t("card.legalDetails"), fontSize = 10.5.sp, fontWeight = FontWeight.Bold, color = PsyColors.fgMute)
-                    PhIcon("caret-right-bold", size = 8.5.dp, tint = PsyColors.fgMute)
+                    Text(pack.t("card.legalDetails"), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = PsyColors.cardMute)
+                    PhIcon("caret-right-bold", size = 8.5.dp, tint = PsyColors.cardMute)
                 }
             }
             country.code == null -> TileText(pack.t("country.prompt"))
@@ -241,7 +240,7 @@ fun LegalTile(
 fun LegalStatusPill(status: LegalStatus) {
     Text(
         LocalPack.current.t("card.legalStatus.${status.name}"),
-        fontSize = 10.5.sp,
+        fontSize = 12.sp,
         fontWeight = FontWeight.Black,
         color = PsyColors.ink,
         maxLines = 1,
@@ -262,19 +261,19 @@ fun CountryChip(onClick: () -> Unit) {
         contentColor = PsyColors.fg,
         border = BorderStroke(1.dp, PsyColors.tileEdge),
         modifier = Modifier
-            .widthIn(max = 112.dp)
+            .widthIn(max = 124.dp)
             .testTag("card-country")
             .semantics { contentDescription = "${pack.t("country.title")}: ${code?.let { country.name(it, pack.javaLocale) } ?: pack.t("country.choose")}" },
     ) {
         Row(
-            Modifier.defaultMinSize(minHeight = 23.dp).padding(horizontal = 6.dp, vertical = 2.dp),
+            Modifier.defaultMinSize(minHeight = 28.dp).padding(horizontal = 6.dp, vertical = 2.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(3.dp),
         ) {
-            Text(code?.let(LocalInfoStore::flag) ?: "🌍", fontSize = 10.5.sp)
+            Text(code?.let(LocalInfoStore::flag) ?: "🌍", fontSize = 12.sp)
             Text(
                 code?.let { country.name(it, pack.javaLocale) } ?: pack.t("country.choose"),
-                fontSize = 9.5.sp,
+                fontSize = 11.5.sp,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

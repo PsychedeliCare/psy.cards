@@ -11,6 +11,7 @@
 		0244D544C8A3380912DEE9A9 /* EffectCurveMath.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA82893D83DC07A5F8A45901 /* EffectCurveMath.swift */; };
 		046FD12116DF3F6CEAE5A18F /* TimelineDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 801EE070E4BB9D130F5DB4C8 /* TimelineDetailView.swift */; };
 		0550BB8EAA496C75127431F5 /* AppPreferencesStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B92F4339CF8902D038C4AB7D /* AppPreferencesStore.swift */; };
+		06044E979B01684534911A5B /* SplashScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7388A8BC1E52754B05A6F311 /* SplashScreenView.swift */; };
 		0A709B88F32B1BF15D40C26B /* UniversalSearchEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9671CB2F6AC7E2D22073FEA /* UniversalSearchEngine.swift */; };
 		11F9F8099676BFA47FEB73DD /* DataPackModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7E5E4628523F4D054AF0DF2 /* DataPackModels.swift */; };
 		12523F703EA7514B0CFA9D11 /* AppShell.swift in Sources */ = {isa = PBXBuildFile; fileRef = D72F7CA81D6BB90CD7B4B880 /* AppShell.swift */; };
@@ -36,6 +37,7 @@
 		8D29A07CB35584922EB33147 /* de.lproj in Resources */ = {isa = PBXBuildFile; fileRef = BFC6FEF6B6DF6A720829CC2C /* de.lproj */; };
 		93E4A91DA35934B77AF102F8 /* PsyCardsDesignTokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4D9873B94B37D101EC2B556 /* PsyCardsDesignTokens.swift */; };
 		9A5B8AD7AB8E4FE4660826CD /* CardTourUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77817E0B83DD28E954FE47DC /* CardTourUITests.swift */; };
+		A24856E9456FC5A1F36B524C /* FeatureFlagTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E4C4C397077A5F8265C7242 /* FeatureFlagTests.swift */; };
 		A437D38D535C48CF4CB387B2 /* DaylightMath.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4599A13E0F0DDBD109CE7FA /* DaylightMath.swift */; };
 		A49CABEC4376161432699B8E /* SubjectiveExperienceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88C7523481C5DB3923AEF6EB /* SubjectiveExperienceView.swift */; };
 		B0FF3BE08BE867D94D0753D5 /* MarginViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54C268FC94CA3499BE07D592 /* MarginViews.swift */; };
@@ -43,10 +45,13 @@
 		B8C0EBB4D73FA3EE38618D24 /* DataPackDecodingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87F70DF95F46E1607B8E17D0 /* DataPackDecodingTests.swift */; };
 		BB97EB804DB1CADB77944FAB /* BodyProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 740E11A7D412781F67D1658D /* BodyProfile.swift */; };
 		C01A4238484524EDE6A1086A /* LocalInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 122A8B20B2DCB22D19ED49CA /* LocalInfo.swift */; };
+		C0ECE11F4B482D822BA34ABC /* CardScale.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA9685AB8F96F3DFA7B64033 /* CardScale.swift */; };
 		C23005EAB6489CC0FD0BD637 /* DataPackStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9A84BA0CC33DBB20B9C70BD /* DataPackStore.swift */; };
 		DBF5C801DF60B49B894308E5 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AFDC5A4901A2E353550FE8D1 /* Assets.xcassets */; };
 		E37BB7D79F7939F26CA95E92 /* PsyCardsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 281AF71EBE7DB1407431CB71 /* PsyCardsApp.swift */; };
 		EB53ECA362F9D16A6EC763B0 /* EffectsModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30A6FD86DD21FA8341A7F5BE /* EffectsModels.swift */; };
+		EC8F28C3D3E5929E7191D5C3 /* FeatureFlags.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86E808CB47D545BF0078A79D /* FeatureFlags.swift */; };
+		EE4ED8A0EF7BDA43CEACFB33 /* CardHeaderCloud.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22908F44C540F12E9A11D264 /* CardHeaderCloud.swift */; };
 		F5BEA0EACF53A0F7560F52C2 /* HologramVisuals.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25F833C7178D180B608BE516 /* HologramVisuals.swift */; };
 /* End PBXBuildFile section */
 
@@ -75,6 +80,7 @@
 		15A926A15F35D31E3F2C72E1 /* DoseScaleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoseScaleView.swift; sourceTree = "<group>"; };
 		16AFB7F1C2776662A0124924 /* CombosMatrixView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CombosMatrixView.swift; sourceTree = "<group>"; };
 		18CBE014C53CE4DB0BA567E0 /* PsyCardsUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PsyCardsUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		22908F44C540F12E9A11D264 /* CardHeaderCloud.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardHeaderCloud.swift; sourceTree = "<group>"; };
 		25F833C7178D180B608BE516 /* HologramVisuals.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HologramVisuals.swift; sourceTree = "<group>"; };
 		281AF71EBE7DB1407431CB71 /* PsyCardsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PsyCardsApp.swift; sourceTree = "<group>"; };
 		2A4DBA4815F947CC554D0205 /* en.lproj */ = {isa = PBXFileReference; path = en.lproj; sourceTree = "<group>"; };
@@ -88,12 +94,15 @@
 		54C268FC94CA3499BE07D592 /* MarginViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarginViews.swift; sourceTree = "<group>"; };
 		625D8F9D1DCE64A94C53B533 /* AppRoute.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRoute.swift; sourceTree = "<group>"; };
 		6DE48C8938B060D3BDA08945 /* SubstanceListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubstanceListView.swift; sourceTree = "<group>"; };
+		6E4C4C397077A5F8265C7242 /* FeatureFlagTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeatureFlagTests.swift; sourceTree = "<group>"; };
 		6E96626A83CBFB36D22F265C /* it.lproj */ = {isa = PBXFileReference; path = it.lproj; sourceTree = "<group>"; };
+		7388A8BC1E52754B05A6F311 /* SplashScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashScreenView.swift; sourceTree = "<group>"; };
 		740E11A7D412781F67D1658D /* BodyProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BodyProfile.swift; sourceTree = "<group>"; };
 		77817E0B83DD28E954FE47DC /* CardTourUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardTourUITests.swift; sourceTree = "<group>"; };
 		7C77EFF60A694276158DA5B8 /* PsyCards.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PsyCards.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		7EDDB55AC8532C44CA9EFDDE /* fr.lproj */ = {isa = PBXFileReference; path = fr.lproj; sourceTree = "<group>"; };
 		801EE070E4BB9D130F5DB4C8 /* TimelineDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimelineDetailView.swift; sourceTree = "<group>"; };
+		86E808CB47D545BF0078A79D /* FeatureFlags.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeatureFlags.swift; sourceTree = "<group>"; };
 		87F70DF95F46E1607B8E17D0 /* DataPackDecodingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataPackDecodingTests.swift; sourceTree = "<group>"; };
 		88C7523481C5DB3923AEF6EB /* SubjectiveExperienceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubjectiveExperienceView.swift; sourceTree = "<group>"; };
 		9B19FD51523956C2E2BC58BD /* FloatingCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloatingCardView.swift; sourceTree = "<group>"; };
@@ -102,6 +111,7 @@
 		A9A84BA0CC33DBB20B9C70BD /* DataPackStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataPackStore.swift; sourceTree = "<group>"; };
 		AFDC5A4901A2E353550FE8D1 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		B92F4339CF8902D038C4AB7D /* AppPreferencesStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppPreferencesStore.swift; sourceTree = "<group>"; };
+		BA9685AB8F96F3DFA7B64033 /* CardScale.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardScale.swift; sourceTree = "<group>"; };
 		BFC6FEF6B6DF6A720829CC2C /* de.lproj */ = {isa = PBXFileReference; path = de.lproj; sourceTree = "<group>"; };
 		C39A36FFB68F93C15DC4F024 /* CardModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardModels.swift; sourceTree = "<group>"; };
 		CBFC1CF9E076F323DE6D642A /* CardDetailSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardDetailSheet.swift; sourceTree = "<group>"; };
@@ -120,8 +130,10 @@
 			isa = PBXGroup;
 			children = (
 				DC3DF7FDD3D297A5F04FD25F /* CardPrimitives.swift */,
+				BA9685AB8F96F3DFA7B64033 /* CardScale.swift */,
 				A7CAC7287DE90D682FBD555A /* HorizontalSwipeGesture.swift */,
 				D4D9873B94B37D101EC2B556 /* PsyCardsDesignTokens.swift */,
+				7388A8BC1E52754B05A6F311 /* SplashScreenView.swift */,
 				3BC562306FD9E1CF01A84A5D /* UnreviewedViews.swift */,
 			);
 			path = Design;
@@ -139,6 +151,7 @@
 			isa = PBXGroup;
 			children = (
 				87F70DF95F46E1607B8E17D0 /* DataPackDecodingTests.swift */,
+				6E4C4C397077A5F8265C7242 /* FeatureFlagTests.swift */,
 			);
 			path = PsyCardsTests;
 			sourceTree = "<group>";
@@ -148,6 +161,7 @@
 			children = (
 				CBFC1CF9E076F323DE6D642A /* CardDetailSheet.swift */,
 				4DFC582EC374EF1EB3B962A6 /* CardFaces.swift */,
+				22908F44C540F12E9A11D264 /* CardHeaderCloud.swift */,
 				15A926A15F35D31E3F2C72E1 /* DoseScaleView.swift */,
 				0E1B069F5D3241AA2CF0CA88 /* EffectIllustrationView.swift */,
 				25F833C7178D180B608BE516 /* HologramVisuals.swift */,
@@ -242,6 +256,7 @@
 				625D8F9D1DCE64A94C53B533 /* AppRoute.swift */,
 				D4599A13E0F0DDBD109CE7FA /* DaylightMath.swift */,
 				DA82893D83DC07A5F8A45901 /* EffectCurveMath.swift */,
+				86E808CB47D545BF0078A79D /* FeatureFlags.swift */,
 				A9671CB2F6AC7E2D22073FEA /* UniversalSearchEngine.swift */,
 			);
 			path = Lib;
@@ -424,6 +439,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				B8C0EBB4D73FA3EE38618D24 /* DataPackDecodingTests.swift in Sources */,
+				A24856E9456FC5A1F36B524C /* FeatureFlagTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -438,8 +454,10 @@
 				BB97EB804DB1CADB77944FAB /* BodyProfile.swift in Sources */,
 				17FFBE8438CC7F0C5A1ECF0A /* CardDetailSheet.swift in Sources */,
 				75E5B9650A9F16BF39198541 /* CardFaces.swift in Sources */,
+				EE4ED8A0EF7BDA43CEACFB33 /* CardHeaderCloud.swift in Sources */,
 				438724645C5BADCAB76CF62D /* CardModels.swift in Sources */,
 				0057EE7F01E21ECA9256B1E4 /* CardPrimitives.swift in Sources */,
+				C0ECE11F4B482D822BA34ABC /* CardScale.swift in Sources */,
 				31670320BD0D01C8DC2EDB98 /* CombosMatrixView.swift in Sources */,
 				11F9F8099676BFA47FEB73DD /* DataPackModels.swift in Sources */,
 				C23005EAB6489CC0FD0BD637 /* DataPackStore.swift in Sources */,
@@ -448,6 +466,7 @@
 				0244D544C8A3380912DEE9A9 /* EffectCurveMath.swift in Sources */,
 				30FD4C3EEFC58AE7B5BB4629 /* EffectIllustrationView.swift in Sources */,
 				EB53ECA362F9D16A6EC763B0 /* EffectsModels.swift in Sources */,
+				EC8F28C3D3E5929E7191D5C3 /* FeatureFlags.swift in Sources */,
 				610C11E47299579461A0B333 /* FloatingCardView.swift in Sources */,
 				F5BEA0EACF53A0F7560F52C2 /* HologramVisuals.swift in Sources */,
 				42675BC7458D696655EBDECC /* HorizontalSwipeGesture.swift in Sources */,
@@ -455,6 +474,7 @@
 				B0FF3BE08BE867D94D0753D5 /* MarginViews.swift in Sources */,
 				E37BB7D79F7939F26CA95E92 /* PsyCardsApp.swift in Sources */,
 				93E4A91DA35934B77AF102F8 /* PsyCardsDesignTokens.swift in Sources */,
+				06044E979B01684534911A5B /* SplashScreenView.swift in Sources */,
 				A49CABEC4376161432699B8E /* SubjectiveExperienceView.swift in Sources */,
 				434F8E7A05B66E7C04F6EF0A /* SubstanceCardDeck.swift in Sources */,
 				12857EAA59D875A164D22FAA /* SubstanceDetailView.swift in Sources */,
@@ -483,6 +503,23 @@
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		04DD0F8387E45566B0E598AE /* AppStore */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = cards.psy.PsyCardsUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = PsyCards;
+			};
+			name = AppStore;
+		};
 		0AD6C20CABB6B9067C001B28 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -491,7 +528,6 @@
 				INFOPLIST_FILE = PsyCards/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = psy.cards;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -519,6 +555,42 @@
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PsyCards.app/PsyCards";
 			};
 			name = Debug;
+		};
+		22957DFFB0C9D28A71C73A73 /* AppStore */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = PsyCards/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = psy.cards;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = cards.psy.PsyCards;
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = AppStore;
+		};
+		2905C46412725EDB90623E20 /* AppStore */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = cards.psy.PsyCardsTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PsyCards.app/PsyCards";
+			};
+			name = AppStore;
 		};
 		531ACFA2658FB3C27EC9185B /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -580,6 +652,7 @@
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PSY_DISABLED_FEATURES = "";
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
@@ -596,7 +669,6 @@
 				INFOPLIST_FILE = PsyCards/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = psy.cards;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -624,6 +696,68 @@
 				TEST_TARGET_NAME = PsyCards;
 			};
 			name = Release;
+		};
+		A1621717CAA7B730CC40A75D /* AppStore */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PSY_DISABLED_FEATURES = "personalDose streetPrices tripReports synthesisBooks unreviewedContent";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = AppStore;
 		};
 		A17D64932BF3CD7B870C13A8 /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -678,6 +812,7 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PSY_DISABLED_FEATURES = "";
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
@@ -726,38 +861,42 @@
 		0FDFCF6743B141426B3371FB /* Build configuration list for PBXNativeTarget "PsyCards" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
+				22957DFFB0C9D28A71C73A73 /* AppStore */,
 				0AD6C20CABB6B9067C001B28 /* Debug */,
 				6A81F2DC8587130CCFEE029C /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Debug;
+			defaultConfigurationName = AppStore;
 		};
 		319AEC8450C5D88C2E815BFE /* Build configuration list for PBXProject "PsyCards" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
+				A1621717CAA7B730CC40A75D /* AppStore */,
 				531ACFA2658FB3C27EC9185B /* Debug */,
 				A17D64932BF3CD7B870C13A8 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Debug;
+			defaultConfigurationName = AppStore;
 		};
 		4AD97B0470BDF484B9F11CE1 /* Build configuration list for PBXNativeTarget "PsyCardsUITests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
+				04DD0F8387E45566B0E598AE /* AppStore */,
 				BE53F407278BE509E350CBDF /* Debug */,
 				951E53A25103FD5305FEADF0 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Debug;
+			defaultConfigurationName = AppStore;
 		};
 		D7D2A8B097335C925484BCD1 /* Build configuration list for PBXNativeTarget "PsyCardsTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
+				2905C46412725EDB90623E20 /* AppStore */,
 				1EAB7BEEEE9AC895CD7623DB /* Debug */,
 				C0465986BC5C7991BC8314C3 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Debug;
+			defaultConfigurationName = AppStore;
 		};
 /* End XCConfigurationList section */
 	};

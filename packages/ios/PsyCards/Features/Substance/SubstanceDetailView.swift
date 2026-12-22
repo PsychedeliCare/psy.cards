@@ -7,7 +7,7 @@ import SwiftUI
 struct SubstanceDetailView: View {
     @Environment(DataPackStore.self) private var store
     @Environment(BodyProfileStore.self) private var profile
-    @Environment(LocalInfoStore.self) private var localInfo
+    @Environment(\.features) private var features
 
     let substance: Substance
     var initialPresentation: CardDetailPresentation? = nil
@@ -70,12 +70,14 @@ struct SubstanceDetailView: View {
                     }
                     .accessibilityLabel(store.t("comboTable.search"))
                 }
-                Button {
-                    activeDetail = CardDetailPresentation(detail: .body)
-                } label: {
-                    Image(systemName: profile.isEmpty ? "person" : "person.fill")
+                if features.isEnabled(.personalDose) {
+                    Button {
+                        activeDetail = CardDetailPresentation(detail: .body)
+                    } label: {
+                        Image(systemName: profile.isEmpty ? "person" : "person.fill")
+                    }
+                    .accessibilityLabel(store.t("body.title"))
                 }
-                .accessibilityLabel(store.t("body.title"))
             }
         }
         .onAppear {

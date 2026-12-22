@@ -16,13 +16,13 @@ struct UniversalSearchSheet: View {
     private var results: [UniversalSearchResult] {
         UniversalSearchEngine.search(
             query: query,
-            substances: store.allSubstances,
-            pairs: store.combosPack?.pairs ?? [],
+            index: store.index.search,
             defaultKeys: store.defaultSearchKeys
         )
     }
 
     var body: some View {
+        let results = results
         NavigationStack {
             VStack(spacing: 0) {
                 searchField

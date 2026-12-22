@@ -9,9 +9,14 @@ enum AppTab: Hashable {
 struct AppShell: View {
     @Environment(DataPackStore.self) private var store
     @Environment(AppPreferencesStore.self) private var prefs
+    @Environment(\.features) private var features
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     @State private var selectedTab: AppTab = .substances
+    @State private var splashMinimumElapsed = ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
+    @State private var showSplashOverlay = ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil
     @State private var selectedSubstanceKey: String?
     @State private var splitInitialPresentation: CardDetailPresentation?
     @State private var splitInitialSide: CardSide = .front
@@ -25,32 +30,49 @@ struct AppShell: View {
     @Namespace private var cardZoom
 
     var body: some View {
-        Group {
-            if let error = store.loadError {
-                ContentUnavailableView(
-                    "Data pack missing",
-                    systemImage: "exclamationmark.triangle",
-                    description: Text(error)
-                )
-            } else if !store.isReady {
-                ProgressView()
-                    .tint(PsyCardsColors.fg)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-            } else {
-                TabView(selection: $selectedTab) {
-                    Tab(store.t("landing.navList"), systemImage: "rectangle.portrait.on.rectangle.portrait.angled.fill", value: AppTab.substances) {
-                        substancesTab
-                    }
-                    Tab(store.t("landing.navCombos"), systemImage: "square.grid.3x3.fill", value: AppTab.combos) {
-                        NavigationStack {
-                            CombosMatrixView(onOpenSearch: { showsSearch = true })
+        ZStack {
+            Group {
+                if let error = store.loadError {
+                    ContentUnavailableView(
+                        "Data pack missing",
+                        systemImage: "exclamationmark.triangle",
+                        description: Text(error)
+                    )
+                } else if !store.isReady {
+                    Color.clear
+                } else {
+                    TabView(selection: $selectedTab) {
+                        Tab(store.t("landing.navList"), systemImage: "rectangle.portrait.on.rectangle.portrait.angled.fill", value: AppTab.substances) {
+                            substancesTab
+                        }
+                        Tab(store.t("landing.navCombos"), systemImage: "square.grid.3x3.fill", value: AppTab.combos) {
+                            NavigationStack {
+                                CombosMatrixView(onOpenSearch: { showsSearch = true })
+                            }
+                        }
+                        Tab(store.t("categoryNav.settings"), systemImage: "gearshape.fill", value: AppTab.about) {
+                            NavigationStack {
+                                AboutView()
+                            }
                         }
                     }
-                    Tab(store.t("categoryNav.settings"), systemImage: "gearshape.fill", value: AppTab.about) {
-                        NavigationStack {
-                            AboutView()
-                        }
-                    }
+                }
+            }
+
+            if showSplashOverlay && store.loadError == nil {
+                SplashScreenView()
+                    .transition(.opacity.combined(with: .scale(scale: 1.03)))
+                    .zIndex(10)
+            }
+        }
+        .task {
+            guard !splashMinimumElapsed else { return }
+            let holdMs = reduceMotion ? 350 : 1380
+            try? await Task.sleep(for: .milliseconds(holdMs))
+            splashMinimumElapsed = true
+            if store.isReady {
+                withAnimation(.smooth(duration: 0.36)) {
+                    showSplashOverlay = false
                 }
             }
         }
@@ -94,6 +116,11 @@ struct AppShell: View {
         .onChange(of: store.isReady) { _, ready in
             guard ready else { return }
             selectDefaultSubstanceIfNeeded()
+            if splashMinimumElapsed && showSplashOverlay {
+                withAnimation(.smooth(duration: 0.36)) {
+                    showSplashOverlay = false
+                }
+            }
             if let url = pendingURL {
                 pendingURL = nil
                 open(url)
@@ -223,7 +250,8 @@ struct AppShell: View {
     private func openSubstance(_ substance: Substance, side: CardSide = .front, detail: CardDetailRoute?, effectId: String?) {
         selectedTab = .substances
         selectedSubstanceKey = substance.key
-        let presentation = detail.map { CardDetailPresentation(detail: $0, initialEffectId: effectId) }
+        let available = detail.flatMap { $0.isAvailable(features) ? $0 : nil }
+        let presentation = available.map { CardDetailPresentation(detail: $0, initialEffectId: effectId) }
         let keys = store.browseSubstances.filter { prefs.showUnreviewed || !$0.isUnreviewed }.map(\.key)
         if usesSplitList {
             splitInitialPresentation = presentation

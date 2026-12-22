@@ -14,8 +14,11 @@ struct DoseScaleView: View {
     /// Personal upper limit, in the chart's unit (MDMA).
     var markerValue: Double? = nil
 
-    @ScaledMetric(relativeTo: .caption2) private var fontSize: CGFloat = 10.0
-    @ScaledMetric(relativeTo: .caption2) private var trackHeight: CGFloat = 7.5
+    @Environment(\.cardScale) private var cardScale
+    @ScaledMetric(relativeTo: .caption2) private var textScale: CGFloat = 1
+
+    private var fontSize: CGFloat { 11 * textScale * cardScale }
+    private var trackHeight: CGFloat { 8.5 * textScale * cardScale }
 
     private var segments: [DoseSegment] { chart.segments ?? [] }
     private var scaleMax: Double { chart.scaleMax ?? 1 }
@@ -226,7 +229,7 @@ struct DoseListView: View {
                         .fontWeight(.bold)
                         .foregroundStyle(PsyCardsColors.fg)
                 }
-                .font(.caption)
+                .cardFont(12.5)
             }
         }
     }
@@ -242,12 +245,12 @@ struct RouteLabel: View {
             PhIcon(chart.routeIcon, size: 14)
                 .foregroundStyle(PsyCardsColors.fgMute)
             Text(chart.routeLabel)
-                .font(.caption.weight(.bold))
+                .cardFont(12.5, .bold)
                 .foregroundStyle(PsyCardsColors.fg)
                 .lineLimit(1)
             if chart.chartable, let unit = unitOverride ?? chart.unit {
                 Text(unit)
-                    .font(.caption2.weight(.semibold))
+                    .cardFont(11, .semibold)
                     .foregroundStyle(PsyCardsColors.fgMute)
                     .padding(.horizontal, 6)
                     .padding(.vertical, 2)

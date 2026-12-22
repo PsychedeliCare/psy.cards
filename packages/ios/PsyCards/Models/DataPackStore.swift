@@ -8,6 +8,54 @@ private struct DecodedLocaleBundle: Sendable {
     var cards: CardsPack
     var meta: MetaPack
     var effects: EffectsPack
+    var index: PackIndex
+}
+
+/// Lookups and lists derived from a locale's pack once, off the main thread.
+/// Views ask for these on every body, so none of them may scan the pack.
+struct PackIndex: Sendable {
+    var substanceByKey: [String: Substance] = [:]
+    var substanceBySlug: [String: Substance] = [:]
+    var pairByKeys: [String: ComboPair] = [:]
+    var search = UniversalSearchEngine.Index()
+    /// Everything but `antidepressant`, for the Drug Wheel.
+    var wheel: [Substance] = []
+    /// All 8 categories, in the pack's order.
+    var browse: [Substance] = []
+    /// The same, alphabetical, for the list.
+    var alphabetical: [Substance] = []
+    var wheelGroups: [String] = []
+    var browseGroups: [String] = []
+
+    init() {}
+
+    init(substances: [Substance], specialSubstances: [Substance] = [], pairs: [ComboPair]) {
+        let all = substances + specialSubstances
+        for substance in all {
+            substanceByKey[substance.key] = substance
+            substanceBySlug[substance.key.lowercased()] = substance
+        }
+        for substance in all {
+            substanceBySlug[substance.slug.lowercased()] = substance
+        }
+        for pair in pairs {
+            pairByKeys[Self.pairKey(pair.a, pair.b)] = pair
+        }
+        search = UniversalSearchEngine.Index(substances: all, pairs: pairs)
+        let groups = Set(substances.map(\.group))
+        wheelGroups = DataPackStore.visibleGroupOrder.filter(groups.contains)
+        browseGroups = DataPackStore.allBrowseGroupOrder.filter(groups.contains)
+        wheel = substances.filter { $0.group != "antidepressant" }
+        let allowed = Set(DataPackStore.allBrowseGroupOrder)
+        browse = substances.filter { allowed.contains($0.group) }
+        alphabetical = browse.sorted {
+            $0.prettyName.localizedStandardCompare($1.prettyName) == .orderedAscending
+        }
+    }
+
+    static func pairKey(_ a: String, _ b: String) -> String {
+        a < b ? "\(a)|\(b)" : "\(b)|\(a)"
+    }
 }
 
 private struct DecodedSharedAssets: Sendable {
@@ -26,6 +74,7 @@ final class DataPackStore {
     private(set) var effectsPack: EffectsPack?
     private(set) var illustrationsPack: EffectIllustrationsPack?
     private(set) var timezoneCoords: [String: [Double]] = [:]
+    private(set) var index = PackIndex()
     private(set) var isLoading = false
     private(set) var loadError: String?
 
@@ -33,19 +82,21 @@ final class DataPackStore {
     /// language picker rather than only the system language.
     private var strings: Bundle = .main
     private var loadGeneration = 0
+    private let features: FeatureFlags
 
     let supportedLocales = ["en", "fr", "de", "it"]
 
     /// Visible categories on the Drug Wheel (excludes `antidepressant`).
-    static let visibleGroupOrder = [
+    nonisolated static let visibleGroupOrder = [
         "stimulant", "empathogen", "psychedelic", "dissociative",
         "depressant", "opioid", "cannabinoid",
     ]
 
     /// All 8 browse categories (7 Drug Wheel + `antidepressant` medications).
-    static let allBrowseGroupOrder = visibleGroupOrder + ["antidepressant"]
+    nonisolated static let allBrowseGroupOrder = visibleGroupOrder + ["antidepressant"]
 
-    init(locale: String? = nil, preloadSynchronously: Bool = false) {
+    init(locale: String? = nil, preloadSynchronously: Bool = false, features: FeatureFlags = .current) {
+        self.features = features
         let saved = UserDefaults.standard.string(forKey: Self.localeDefaultsKey)
         let preferred = locale
             ?? saved
@@ -77,37 +128,21 @@ final class DataPackStore {
     }
 
     /// Substances shown on the Drug Wheel (excludes `antidepressant`).
-    var visibleSubstances: [Substance] {
-        substances.filter { $0.group != "antidepressant" }
-    }
+    var visibleSubstances: [Substance] { index.wheel }
 
     /// Substances shown across Categories & List browse views (all 8 categories including `antidepressant`).
-    var browseSubstances: [Substance] {
-        let allowed = Set(Self.allBrowseGroupOrder)
-        return substances.filter { allowed.contains($0.group) }
-    }
-
-    var unreviewedVisibleCount: Int {
-        visibleSubstances.count(where: \.isUnreviewed)
-    }
+    var browseSubstances: [Substance] { index.browse }
 
     var unreviewedBrowseCount: Int {
-        browseSubstances.count(where: \.isUnreviewed)
+        index.browse.count(where: \.isUnreviewed)
     }
 
     var groups: [String] {
         substancesPack?.groups ?? []
     }
 
-    var visibleGroups: [String] {
-        let available = Set(visibleSubstances.map(\.group))
-        return Self.visibleGroupOrder.filter { available.contains($0) }
-    }
-
-    var browseGroups: [String] {
-        let available = Set(browseSubstances.map(\.group))
-        return Self.allBrowseGroupOrder.filter { available.contains($0) }
-    }
+    var visibleGroups: [String] { index.wheelGroups }
+    var browseGroups: [String] { index.browseGroups }
 
     var mushroomStrains: [MushroomStrain] {
         cardsPack?.mushroomStrains ?? []
@@ -140,12 +175,11 @@ final class DataPackStore {
     }
 
     func substance(key: String) -> Substance? {
-        allSubstances.first { $0.key == key }
+        index.substanceByKey[key]
     }
 
     func substance(slug: String) -> Substance? {
-        let lower = slug.lowercased()
-        return allSubstances.first { $0.slug.lowercased() == lower || $0.key.lowercased() == lower }
+        index.substanceBySlug[slug.lowercased()]
     }
 
     func card(key: String) -> SubstanceCardData? {
@@ -177,23 +211,20 @@ final class DataPackStore {
         loadGeneration += 1
         let generation = loadGeneration
         let targetLocale = locale
+        let features = features
         let needsShared = illustrationsPack == nil || timezoneCoords.isEmpty
         isLoading = true
         strings = Self.stringsBundle(for: targetLocale)
 
         do {
             let (bundle, shared) = try await Task.detached(priority: .userInitiated) {
-                let decoded = try Self.decodeLocaleBundle(targetLocale)
+                let decoded = try Self.decodeLocaleBundle(targetLocale, features: features)
                 let sharedAssets = needsShared ? try Self.decodeSharedAssets() : nil
                 return (decoded, sharedAssets)
             }.value
 
             guard generation == loadGeneration else { return }
-            substancesPack = bundle.substances
-            combosPack = bundle.combos
-            cardsPack = bundle.cards
-            meta = bundle.meta
-            effectsPack = bundle.effects
+            install(bundle)
             if let shared {
                 illustrationsPack = shared.illustrations
                 timezoneCoords = shared.timezones
@@ -207,17 +238,22 @@ final class DataPackStore {
         }
     }
 
+    private func install(_ bundle: DecodedLocaleBundle) {
+        index = bundle.index
+        substancesPack = bundle.substances
+        combosPack = bundle.combos
+        cardsPack = bundle.cards
+        meta = bundle.meta
+        effectsPack = bundle.effects
+    }
+
     /// Synchronous helper for Swift Testing unit tests.
     func loadSynchronously() {
         strings = Self.stringsBundle(for: locale)
         do {
-            let bundle = try Self.decodeLocaleBundle(locale)
+            let bundle = try Self.decodeLocaleBundle(locale, features: features)
             let shared = try Self.decodeSharedAssets()
-            substancesPack = bundle.substances
-            combosPack = bundle.combos
-            cardsPack = bundle.cards
-            meta = bundle.meta
-            effectsPack = bundle.effects
+            install(bundle)
             illustrationsPack = shared.illustrations
             timezoneCoords = shared.timezones
             loadError = nil
@@ -250,17 +286,16 @@ final class DataPackStore {
     }
 
     func interaction(a: String, b: String) -> ComboCellSummary? {
+        guard let matrix = combosPack?.matrix else { return nil }
+        if let cell = matrix[a]?[b] ?? matrix[b]?[a] { return cell }
         let keyA = canonicalKey(a)
         let keyB = canonicalKey(b)
-        return combosPack?.matrix[keyA]?[keyB] ?? combosPack?.matrix[keyB]?[keyA]
+        return matrix[keyA]?[keyB] ?? matrix[keyB]?[keyA]
     }
 
     func pair(a: String, b: String) -> ComboPair? {
-        let keyA = canonicalKey(a)
-        let keyB = canonicalKey(b)
-        return combosPack?.pairs.first { pair in
-            (pair.a == keyA && pair.b == keyB) || (pair.a == keyB && pair.b == keyA)
-        }
+        index.pairByKeys[PackIndex.pairKey(a, b)]
+            ?? index.pairByKeys[PackIndex.pairKey(canonicalKey(a), canonicalKey(b))]
     }
 
     func pair(slugA: String, slugB: String) -> ComboPair? {
@@ -300,13 +335,28 @@ final class DataPackStore {
         Bundle.main.path(forResource: locale, ofType: "lproj").flatMap(Bundle.init(path:)) ?? .main
     }
 
-    private nonisolated static func decodeLocaleBundle(_ locale: String) throws -> DecodedLocaleBundle {
-        try DecodedLocaleBundle(
-            substances: decode("substances", locale: locale),
-            combos: decode("combos", locale: locale),
-            cards: decode("cards", locale: locale),
-            meta: decode("meta", locale: locale),
-            effects: decode("effects", locale: locale)
+    private nonisolated static func decodeLocaleBundle(_ locale: String, features: FeatureFlags) throws -> DecodedLocaleBundle {
+        var substances: SubstancesPack = try decode("substances", locale: locale)
+        var combos: CombosPack = try decode("combos", locale: locale)
+        var cards: CardsPack = try decode("cards", locale: locale)
+        var effects: EffectsPack = try decode("effects", locale: locale)
+        features.strip(&substances)
+        let matrixKeys = Set(substances.substances.map(\.key))
+        let allCardKeys = matrixKeys.union((substances.specialSubstances ?? []).map(\.key))
+        features.strip(&combos, keys: matrixKeys)
+        features.strip(&cards, keys: allCardKeys)
+        features.strip(&effects, keys: matrixKeys)
+        return DecodedLocaleBundle(
+            substances: substances,
+            combos: combos,
+            cards: cards,
+            meta: try decode("meta", locale: locale),
+            effects: effects,
+            index: PackIndex(
+                substances: substances.substances,
+                specialSubstances: substances.specialSubstances ?? [],
+                pairs: combos.pairs
+            )
         )
     }
 

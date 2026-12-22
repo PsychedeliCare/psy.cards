@@ -156,6 +156,7 @@ struct PlasticityFinding: Codable, Hashable, Sendable, Identifiable {
 }
 
 struct CardContent: Codable, Hashable, Sendable {
+    /// The one thing to remember, in a sentence ("Know this first").
     var key: String?
     var breakdown: [BreakdownRow]?
     var dose: String?

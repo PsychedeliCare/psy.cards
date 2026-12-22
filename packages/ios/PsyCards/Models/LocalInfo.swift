@@ -161,11 +161,13 @@ final class LocalInfoStore {
     private(set) var isLoaded = false
 
     private let defaults: UserDefaults
+    private let features: FeatureFlags
     private static let storageKey = "psy.cards:country"
     private static let maxOrganisations = 3
 
-    init(defaults: UserDefaults = .standard, countries: [String: CountryInfo]? = nil) {
+    init(defaults: UserDefaults = .standard, countries: [String: CountryInfo]? = nil, features: FeatureFlags = .current) {
         self.defaults = defaults
+        self.features = features
         if let countries {
             applyLoadedCountries(countries)
         }
@@ -186,6 +188,8 @@ final class LocalInfoStore {
     }
 
     private func applyLoadedCountries(_ loaded: [String: CountryInfo]) {
+        var loaded = loaded
+        features.strip(&loaded)
         countries = loaded
         isLoaded = true
         if let saved = defaults.string(forKey: Self.storageKey), countries[saved] != nil {
@@ -204,6 +208,11 @@ final class LocalInfoStore {
 
     /// Overdose number: the country's ambulance number, else 112.
     var emergencyNumber: String { current?.emergency.number ?? "112" }
+
+    /// Card texts are written with 112: shows the number that works here.
+    func withLocalNumber(_ text: String) -> String {
+        emergencyNumber == "112" ? text : text.replacingOccurrences(of: "112", with: emergencyNumber)
+    }
 
     func setCountry(_ newCode: String?) {
         code = newCode.flatMap { countries[$0] == nil ? nil : $0 }

@@ -98,7 +98,7 @@ enum BookletPaging {
     }
 }
 
-/// Two-sided substance card (web `.psy-deck`) locked to strict A6 (`105 : 148`) geometry.
+/// Two-sided substance card (web `.psy-deck`) at least A6 (`105 : 148`), growing with its text.
 /// Narrow: one card that flips in 3D or pages like a booklet across `orderedKeys`.
 /// Wide: both sides side by side with a spread reveal animation.
 struct SubstanceCardDeck: View {
@@ -209,7 +209,7 @@ struct SubstanceCardDeck: View {
     private var spread: some View {
         let halfShift = min(Self.maxCardWidth, (availableWidth - 20) / 2) / 2 + 10
         let revealed = reduceMotion || spreadRevealed
-        return HStack(alignment: .top, spacing: 20) {
+        return TileRow(weights: [1, 1], spacing: 20) {
             front
                 .zIndex(2)
                 .offset(x: revealed ? 0 : halfShift)
@@ -221,7 +221,7 @@ struct SubstanceCardDeck: View {
                 .rotation3DEffect(.degrees(revealed ? 0 : -14), axis: (x: 0, y: 1, z: 0), perspective: 0.25)
                 .opacity(revealed ? 1 : 0)
         }
-        .fixedSize(horizontal: false, vertical: true)
+        .cardSizing(width: min(Self.maxCardWidth, (availableWidth - 20) / 2))
         .offset(x: dragOffsetX)
         .rotationEffect(.degrees(Double(dragOffsetX / max(availableWidth, 1)) * 2.5))
         .gesture(spreadSwipeGesture)
@@ -244,7 +244,7 @@ struct SubstanceCardDeck: View {
         return VStack(spacing: 10) {
             sidePicker
 
-            StackedFaces {
+            CardFlipLayout(angle: angle + dragAngle) {
                 frontFace
                     .modifier(FlipFace(
                         angle: angle + dragAngle,
@@ -260,6 +260,7 @@ struct SubstanceCardDeck: View {
                         reduceMotion: reduceMotion
                     ))
             }
+            .cardSizing(width: min(Self.maxCardWidth, availableWidth > 0 ? availableWidth : CardScale.referenceWidth))
             .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { cardWidth = max($0, 1) }
             .offset(x: dragOffsetX)
             .rotationEffect(.degrees(Double(dragOffsetX / max(cardWidth, 1)) * 3.5))
@@ -341,6 +342,8 @@ struct SubstanceCardDeck: View {
             sideButton(.back, title: store.t("card.faceSafety"), icon: "shield-warning-fill")
         }
         .padding(3)
+        // Shares its row with the close button.
+        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
         .glassEffect(.regular.interactive(), in: .capsule)
         .accessibilityElement(children: .contain)
         .accessibilityLabel(store.t("card.sides"))
@@ -571,22 +574,7 @@ private struct FlipFace: ViewModifier, Animatable {
     }
 }
 
-/// Deterministic O(1) A6 (`105 : 148`) stage placing both faces in the exact same bounds.
-private struct StackedFaces: Layout {
-    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
-        let width = proposal.width ?? 380
-        return CGSize(width: width, height: width / CardMetrics.a6Aspect)
-    }
-
-    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
-        let exact = ProposedViewSize(width: bounds.width, height: bounds.height)
-        for subview in subviews {
-            subview.place(at: bounds.origin, proposal: exact)
-        }
-    }
-}
-
-/// Physical A6 framed card (`105 : 148`, web `.psy-face` + `.psy-face__sheet`)
+/// Framed card, A6 (`105 : 148`) or taller (web `.psy-face` + `.psy-face__sheet`)
 /// with concentric dark inner sheet and full-sheet holographic security-foil watermark.
 struct CardSurface<Header: View, Sheet: View>: View {
     let card: SubstanceCardData
@@ -598,57 +586,30 @@ struct CardSurface<Header: View, Sheet: View>: View {
     static var cornerRadius: CGFloat { CardMetrics.cornerRadius }
 
     var body: some View {
-        let rawHue = PsyCardsColors.group(card.group)
-        let hue = card.isUnreviewed ? PsyCardsColors.ink3.mix(with: rawHue, by: 0.38, in: .perceptual) : rawHue
-        let frameColor = side == .back
-            ? PsyCardsColors.backFrameHue(card.group, unreviewed: card.isUnreviewed)
-            : PsyCardsColors.frameHue(card.group, unreviewed: card.isUnreviewed)
+        let palette = CardPalette.of(card, side: side)
         let outerShape = RoundedRectangle(cornerRadius: CardMetrics.cornerRadius, style: .continuous)
         let innerShape = RoundedRectangle(cornerRadius: CardMetrics.innerRadius, style: .continuous)
 
-        VStack(spacing: 0) {
-            header
-                .frame(maxWidth: .infinity, alignment: .leading)
-
-            ZStack(alignment: .top) {
-                ZStack {
-                    PsyCardsColors.cardFace(card.group, side: side, unreviewed: card.isUnreviewed)
-                    if side == .front {
-                        EllipticalGradient(
-                            colors: [hue.opacity(card.isUnreviewed ? 0.08 : 0.14), .clear],
-                            center: .topTrailing,
-                            startRadiusFraction: 0,
-                            endRadiusFraction: 0.72
-                        )
-                    } else {
-                        HatchPattern(color: PsyCardsColors.fg.opacity(0.022), spacing: 11, lineWidth: 1)
-                        EllipticalGradient(
-                            colors: [hue.opacity(card.isUnreviewed ? 0.05 : 0.09), .clear],
-                            center: .topLeading,
-                            startRadiusFraction: 0,
-                            endRadiusFraction: 0.65
-                        )
-                    }
-                }
+        CardFrameLayout {
+            VStack(spacing: 0) {
+                header
+                    .frame(maxWidth: .infinity, alignment: .leading)
 
                 sheet
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-
-                HologramSheetOverlay(slug: card.slug, group: card.group, side: side)
+                    .background { sheetBackground(palette) }
+                    .overlay { HologramSheetOverlay(slug: card.slug, group: card.group, side: side) }
+                    .clipShape(innerShape)
+                    .overlay {
+                        innerShape.strokeBorder(Color.black.opacity(0.28), lineWidth: 1)
+                    }
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .clipShape(innerShape)
-            .overlay {
-                innerShape.strokeBorder(Color.black.opacity(0.28), lineWidth: 1)
-            }
+            .padding(.horizontal, CardMetrics.framePad)
+            .padding(.bottom, CardMetrics.framePad)
         }
-        .dynamicTypeSize(.medium)
-        .padding(.horizontal, CardMetrics.framePad)
-        .padding(.bottom, CardMetrics.framePad)
-        .aspectRatio(CardMetrics.a6Aspect, contentMode: .fit)
         .background {
             outerShape
-                .fill(PsyCardsColors.frameGradient(card.group, side: side, unreviewed: card.isUnreviewed))
+                .fill(palette.frame)
                 .shadow(color: showsShadow ? .black.opacity(0.45) : .clear, radius: showsShadow ? 16 : 0, y: showsShadow ? 10 : 0)
         }
         .clipShape(outerShape)
@@ -659,12 +620,24 @@ struct CardSurface<Header: View, Sheet: View>: View {
                     style: StrokeStyle(lineWidth: 1.25, dash: [6, 4])
                 )
             } else {
-                outerShape.strokeBorder(
-                    frameColor.mix(with: .white, by: side == .back ? 0.14 : 0.18, in: .perceptual),
-                    lineWidth: 1
-                )
+                outerShape.strokeBorder(palette.edge, lineWidth: 1)
             }
         }
         .accessibilityElement(children: .contain)
+    }
+
+    private func sheetBackground(_ palette: CardPalette) -> some View {
+        ZStack {
+            palette.face
+            if side == .back {
+                HatchPattern(color: PsyCardsColors.fg.opacity(0.022), spacing: 11, lineWidth: 1)
+            }
+            EllipticalGradient(
+                colors: [palette.glow, .clear],
+                center: side == .front ? .topTrailing : .topLeading,
+                startRadiusFraction: 0,
+                endRadiusFraction: side == .front ? 0.72 : 0.65
+            )
+        }
     }
 }

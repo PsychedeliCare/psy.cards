@@ -415,12 +415,12 @@ struct LocalInfoAndPreferencesTests {
         #expect(prefs.visibleComboColumns(from: cols).count == 3)
     }
 
-    @Test func browseModeDefaultsToList() {
+    @Test func browseModeDefaultsToCategories() {
         let name = "psy.cards.prefs.browse.\(UUID().uuidString)"
         let defaults = UserDefaults(suiteName: name)!
         defaults.removePersistentDomain(forName: name)
         let prefs = AppPreferencesStore(defaults: defaults)
-        #expect(prefs.browseMode == .list)
+        #expect(prefs.browseMode == .categories)
     }
 
     @Test func localPackIncludesMarketAdvocacyKnowdrugsAndPoisonNotes() throws {

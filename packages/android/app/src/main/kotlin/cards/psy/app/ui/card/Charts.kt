@@ -28,12 +28,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -41,7 +38,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.RoundRect
@@ -53,20 +49,19 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.layout.Layout
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlin.math.roundToInt
 import cards.psy.app.data.DoseChart
 import cards.psy.app.data.DoseRow
 import cards.psy.app.data.EffectCurveData
+import cards.psy.app.data.EffectPhase
 import cards.psy.app.data.GableRow
 import cards.psy.app.data.PersonalDoseMath
 import cards.psy.app.ui.LocalPack
@@ -79,8 +74,8 @@ import kotlin.math.log10
 import kotlin.math.max
 import kotlin.math.min
 
-private val ScaleLabelStyle = TextStyle(fontSize = 10.sp, fontWeight = FontWeight.ExtraBold)
-private val ScaleTickStyle = TextStyle(fontSize = 10.sp, fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum")
+private val ScaleLabelStyle = TextStyle(fontSize = 11.5.sp, fontWeight = FontWeight.ExtraBold)
+private val ScaleTickStyle = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum")
 
 /**
  * Linear dose chart (web `card/DoseScale.astro`): coloured ranges sitting on
@@ -97,75 +92,36 @@ fun DoseScale(
     markerValue: Double? = null,
 ) {
     val pack = LocalPack.current
-    val measurer = rememberTextMeasurer()
-    val density = LocalDensity.current
-    val description = chart.labels.zip(chart.segments).joinToString(", ") { (label, segment) -> "${label.text}: ${segment.amount}" }
-    val tickTexts = chart.ticks.map { tick ->
-        if (chart.perKg && weightKg != null) "${pack.number(PersonalDoseMath.perKgToMg(tick.value, weightKg))}${tick.suffix}" else tick.text
+    val description = remember(chart) {
+        chart.labels.zip(chart.segments).joinToString(", ") { (label, segment) -> "${label.text}: ${segment.amount}" }
     }
     val markerFraction by animateFloatAsState(
         targetValue = markerValue?.let { min(1.0, it / chart.scaleMax).toFloat() } ?: -1f,
         label = "marker",
     )
 
-    BoxWithConstraints(modifier.fillMaxWidth().semantics { contentDescription = description }) {
-        val widthPx = constraints.maxWidth.toFloat().coerceAtLeast(1f)
-        val labelPlacement = remember(chart, widthPx, density) {
-            fun pct(px: Float) = (px / widthPx * 100).toDouble()
-            LabelLayout.spread(
-                chart.labels.map { label ->
-                    LabelLayout.Box(label.pos, pct(measurer.measure(label.text.lowercase(), ScaleLabelStyle).size.width + with(density) { 2.dp.toPx() }), label.priority)
-                },
-                gap = pct(with(density) { 4.dp.toPx() }),
-            )
-        }
-        val tickPlacement = remember(chart, tickTexts, widthPx, density) {
-            fun pct(px: Float) = (px / widthPx * 100).toDouble()
-            LabelLayout.spread(
-                chart.ticks.mapIndexed { index, tick ->
-                    LabelLayout.Box(tick.pos, pct(measurer.measure(tickTexts[index], ScaleTickStyle).size.width + with(density) { 2.dp.toPx() }), tick.priority)
-                },
-                gap = pct(with(density) { 5.dp.toPx() }),
-            )
-        }
-
-        Column {
-            PlacedRow(labelPlacement.map { it.x }) {
-                labelPlacement.forEach { placed ->
-                    val label = chart.labels[placed.index]
-                    Text(label.text.lowercase(), style = ScaleLabelStyle, color = hexColor(label.color), maxLines = 1)
-                }
+    Column(modifier.fillMaxWidth().semantics { contentDescription = description }) {
+        SpreadRow(chart.labels.map { it.pos }, chart.labels.map { it.priority }, gap = 6.dp) {
+            chart.labels.forEach { label ->
+                Text(label.text.lowercase(), style = ScaleLabelStyle, color = hexColor(label.color), maxLines = 1, softWrap = false)
             }
-            Box(Modifier.padding(top = 3.dp, bottom = 2.dp).fillMaxWidth().height(TrackHeight + BracketGap + BracketHeight)) {
-                DoseTrack(chart, face, Modifier.fillMaxWidth().height(TrackHeight + BracketGap + BracketHeight))
-                if (markerFraction >= 0f) {
-                    val trackHeight = TrackHeight
-                    val trackHeightPx = with(density) { trackHeight.toPx() }
-                    Box(
-                        Modifier
-                            .offset {
-                                IntOffset(
-                                    x = (widthPx * markerFraction - trackHeightPx * 0.85f).roundToInt(),
-                                    y = (-trackHeightPx * 0.35f).roundToInt(),
-                                )
-                            }
-                            .requiredSize(trackHeight * 1.7f)
-                            .shadow(4.dp, CircleShape)
-                            .background(face, CircleShape)
-                            .border(3.dp, PsyColors.fg, CircleShape),
-                    )
-                }
-            }
-            PlacedRow(tickPlacement.map { it.x }) {
-                tickPlacement.forEach { placed ->
-                    Text(tickTexts[placed.index], style = ScaleTickStyle, color = PsyColors.inkSoft, maxLines = 1)
-                }
+        }
+        DoseTrack(
+            chart,
+            face,
+            markerFraction = { markerFraction },
+            Modifier.padding(top = 4.dp, bottom = 2.dp).fillMaxWidth().height(TrackHeight + BracketGap + BracketHeight),
+        )
+        SpreadRow(chart.ticks.map { it.pos }, chart.ticks.map { it.priority }, gap = 7.dp) {
+            chart.ticks.forEach { tick ->
+                val text = if (chart.perKg && weightKg != null) "${pack.number(PersonalDoseMath.perKgToMg(tick.value, weightKg))}${tick.suffix}" else tick.text
+                Text(text, style = ScaleTickStyle, color = PsyColors.inkSoft, maxLines = 1, softWrap = false)
             }
         }
     }
 }
 
-private val TrackHeight = 8.dp
+private val TrackHeight = 9.dp
 private val BracketHeight = 4.dp
 private val BracketGap = 2.dp
 
@@ -174,8 +130,7 @@ private val BracketGap = 2.dp
 fun PlacedRow(xs: List<Double>, content: @Composable () -> Unit) {
     Layout(content, Modifier.fillMaxWidth()) { measurables, constraints ->
         val placeables = measurables.map { it.measure(constraints.copy(minWidth = 0)) }
-        val height = placeables.maxOfOrNull { it.height } ?: 0
-        layout(constraints.maxWidth, height) {
+        layout(constraints.maxWidth, placeables.maxOfOrNull { it.height } ?: 0) {
             placeables.forEachIndexed { index, placeable ->
                 val center = (xs.getOrElse(index) { 0.0 } / 100 * constraints.maxWidth).toInt()
                 placeable.placeRelative(center - placeable.width / 2, 0)
@@ -184,8 +139,31 @@ fun PlacedRow(xs: List<Double>, content: @Composable () -> Unit) {
     }
 }
 
+/**
+ * Centres each child at its position (0–100) and nudges neighbours apart so
+ * they never touch, from their measured widths. When even that cannot fit, the
+ * lowest priorities are left out.
+ */
 @Composable
-private fun DoseTrack(chart: DoseChart, face: Color, modifier: Modifier) {
+private fun SpreadRow(positions: List<Double>, priorities: List<Int>, gap: Dp, content: @Composable () -> Unit) {
+    Layout(content, Modifier.fillMaxWidth()) { measurables, constraints ->
+        val placeables = measurables.map { it.measure(constraints.copy(minWidth = 0)) }
+        val width = constraints.maxWidth
+        fun pct(px: Int) = px * 100.0 / width.coerceAtLeast(1)
+        layout(width, placeables.maxOfOrNull { it.height } ?: 0) {
+            LabelLayout.spread(
+                placeables.mapIndexed { i, placeable -> LabelLayout.Box(positions[i], pct(placeable.width), priorities[i]) },
+                gap = pct(gap.roundToPx()),
+            ).forEach { placed ->
+                val placeable = placeables[placed.index]
+                placeable.placeRelative((placed.x / 100 * width).roundToInt() - placeable.width / 2, 0)
+            }
+        }
+    }
+}
+
+@Composable
+private fun DoseTrack(chart: DoseChart, face: Color, markerFraction: () -> Float, modifier: Modifier) {
     Canvas(modifier) {
         val h = TrackHeight.toPx()
         val lineH = h * 0.45f
@@ -249,6 +227,12 @@ private fun DoseTrack(chart: DoseChart, face: Color, modifier: Modifier) {
                 drawRoundRect(color, Offset(x, 0f), Size(w, h), CornerRadius(h / 2))
             }
         }
+        val marker = markerFraction()
+        if (marker >= 0f) {
+            val center = Offset(size.width * marker, h / 2)
+            drawCircle(face, h * 0.95f, center)
+            drawCircle(PsyColors.fg, h * 0.72f, center, style = Stroke(3.dp.toPx()))
+        }
     }
 }
 
@@ -280,15 +264,18 @@ fun EffectCurveSparkline(
         }
     }
 
-    Canvas(modifier.fillMaxWidth().height(28.dp)) {
+    Canvas(modifier.fillMaxWidth()) {
         val count = curve.bars.size
         if (count == 0) return@Canvas
         val gap = 1.6.dp.toPx()
-        val barW = ((size.width - gap * (count - 1)) / count).coerceAtLeast(1.5.dp.toPx())
+        // A pause before the after-effects sets the tail apart from the main effects.
+        val tailStart = curve.bars.indexOfFirst { it.phase == EffectPhase.after }
+        val tailGap = if (tailStart > 0) 7.dp.toPx() else 0f
+        val barW = ((size.width - tailGap - gap * (count - 1)) / count).coerceAtLeast(1.5.dp.toPx())
         val radius = CornerRadius(barW / 2f)
         curve.bars.forEachIndexed { i, bar ->
             val h = (size.height * bar.height).coerceAtLeast(3.dp.toPx())
-            val x = i * (barW + gap)
+            val x = i * (barW + gap) + if (tailStart in 1..i) tailGap else 0f
             drawRoundRect(
                 color = PsyColors.phaseColor(bar.phase, hue),
                 topLeft = Offset(x, size.height - h),
@@ -378,9 +365,9 @@ fun DoseList(rows: List<DoseRow>, modifier: Modifier = Modifier) {
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 pair.forEach { row ->
                     Row(Modifier.weight(1f)) {
-                        Text(row.level.lowercase(), color = PsyColors.fgMute, fontSize = 12.sp)
+                        Text(row.level.lowercase(), color = PsyColors.cardMute, fontSize = 13.sp)
                         Spacer(Modifier.weight(1f))
-                        Text(row.amount, color = PsyColors.fg, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                        Text(row.amount, color = PsyColors.fg, fontSize = 13.sp, fontWeight = FontWeight.Bold)
                     }
                 }
                 if (pair.size == 1) Spacer(Modifier.weight(1f))
@@ -393,10 +380,10 @@ fun DoseList(rows: List<DoseRow>, modifier: Modifier = Modifier) {
 @Composable
 fun RouteLabel(chart: DoseChart, unitOverride: String? = null) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.5.dp)) {
-        PhIcon(chart.routeIcon, size = 12.dp, tint = PsyColors.fgMute)
+        PhIcon(chart.routeIcon, size = 14.dp, tint = PsyColors.cardMute)
         Text(
             chart.routeLabel.replaceFirstChar { it.uppercase() },
-            fontSize = 11.sp,
+            fontSize = 13.sp,
             fontWeight = FontWeight.Bold,
             color = PsyColors.fg,
             maxLines = 1,
@@ -406,9 +393,9 @@ fun RouteLabel(chart: DoseChart, unitOverride: String? = null) {
         if (chart.chartable && unit != null) {
             Text(
                 unit,
-                fontSize = 10.sp,
+                fontSize = 11.5.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = PsyColors.fgMute,
+                color = PsyColors.cardMute,
                 maxLines = 1,
                 modifier = Modifier
                     .background(PsyColors.fg.copy(alpha = 0.08f), RoundedCornerShape(5.dp))

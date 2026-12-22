@@ -60,7 +60,8 @@ final class AppPreferencesStore {
            let mode = BrowseMode(rawValue: rawBrowse) {
             self.browseMode = mode
         } else {
-            self.browseMode = .list
+            // The card stacks, as on the web.
+            self.browseMode = .categories
         }
         if let rawCombo = defaults.string(forKey: Self.comboModeKey),
            let mode = ComboViewMode(rawValue: rawCombo) {

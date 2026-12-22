@@ -35,8 +35,8 @@ class DataPack(
     val specialSubstances get() = substancesPack.specialSubstances
     val allSubstances get() = substances + specialSubstances
     val groups get() = substancesPack.groups
-    val visibleGroups get() = substancesPack.groups.filter { it != "antidepressant" }
-    val browseGroups: List<String> get() = visibleGroups + listOfNotNull("antidepressant".takeIf { substances.any { s -> s.group == "antidepressant" } })
+    val visibleGroups = substancesPack.groups.filter { it != "antidepressant" }
+    val browseGroups: List<String> = visibleGroups + listOfNotNull("antidepressant".takeIf { substances.any { s -> s.group == "antidepressant" } })
     val gable get() = cardsPack.gable
     val mushroomStrains get() = cardsPack.mushroomStrains
     val javaLocale: Locale = Locale.forLanguageTag(locale)
@@ -72,22 +72,22 @@ class DataPack(
         return fallbackKey?.let { illustrationsPack.illustrations[it] } ?: emptyList()
     }
 
-    /** Visible substances for the Drug Wheel (excludes `antidepressant`), sorted alphabetically. */
-    fun visibleSubstances(showUnreviewed: Boolean): List<Substance> {
+    /** Every substance in the language's alphabetical order; collation is too slow to repeat per screen. */
+    private val alphabetical: List<Substance> by lazy {
         val collator = Collator.getInstance(javaLocale).apply { strength = Collator.PRIMARY }
-        return substances
-            .filter { it.group != "antidepressant" && (showUnreviewed || !it.isUnreviewed) }
-            .sortedWith { a, b -> collator.compare(a.prettyName, b.prettyName) }
+        substances.map { it to collator.getCollationKey(it.prettyName) }.sortedBy { it.second }.map { it.first }
     }
 
+    /** Visible substances for the Drug Wheel (excludes `antidepressant`), sorted alphabetically. */
+    fun visibleSubstances(showUnreviewed: Boolean): List<Substance> =
+        alphabetical.filter { it.group != "antidepressant" && (showUnreviewed || !it.isUnreviewed) }
+
     /** Substances for Categories & List browse views (all 8 categories including `antidepressant`). */
-    fun browseSubstances(showUnreviewed: Boolean): List<Substance> {
-        val collator = Collator.getInstance(javaLocale).apply { strength = Collator.PRIMARY }
-        val allowed = browseGroups.toSet()
-        return substances
-            .filter { it.group in allowed && (showUnreviewed || !it.isUnreviewed) }
-            .sortedWith { a, b -> collator.compare(a.prettyName, b.prettyName) }
-    }
+    fun browseSubstances(showUnreviewed: Boolean): List<Substance> =
+        alphabetical.filter { it.group in browseGroups && (showUnreviewed || !it.isUnreviewed) }
+
+    /** Built on the first search; every keystroke after that only compares strings. */
+    internal val searchIndex by lazy { SearchIndex(this) }
 
     val unreviewedVisibleCount: Int
         get() = substances.count { it.group != "antidepressant" && it.isUnreviewed }
@@ -210,6 +210,42 @@ sealed interface SearchHit {
     }
 }
 
+/** Text folded for matching (no accents, case or separators) next to how it is shown. */
+internal class SearchTerm(val shown: String) {
+    val norm = UniversalSearchEngine.normalize(shown)
+}
+
+/** Every searchable name, normalised once per data pack. */
+internal class SearchIndex(pack: DataPack) {
+    class SubstanceEntry(val substance: Substance) {
+        val title = UniversalSearchEngine.normalize(substance.prettyName)
+        val label = UniversalSearchEngine.normalize(substance.label)
+        val key = UniversalSearchEngine.normalize(substance.key)
+        val aliases = substance.aliases.map(::SearchTerm)
+        val terms = substance.searchTerms.map(::SearchTerm)
+        val names = listOf(title, label, key) + aliases.map { it.norm }
+    }
+
+    class ComboEntry(val pair: ComboPair, val a: SubstanceEntry, val b: SubstanceEntry) {
+        val titles = setOf("${a.title} ${b.title}", "${b.title} ${a.title}", "${a.label} ${b.label}", "${b.label} ${a.label}")
+        val slang = pair.slang.map(::SearchTerm)
+        val terms = pair.searchTerms.map(::SearchTerm)
+        val primarySlang = pair.primarySlang?.let(UniversalSearchEngine::normalize)
+    }
+
+    val substances = pack.allSubstances.map(::SubstanceEntry)
+    val combos: List<ComboEntry>
+
+    init {
+        val byKey = substances.associateBy { it.substance.key }
+        combos = pack.combosPack.pairs.mapNotNull { pair ->
+            val a = byKey[pair.a] ?: return@mapNotNull null
+            val b = byKey[pair.b] ?: return@mapNotNull null
+            ComboEntry(pair, a, b)
+        }
+    }
+}
+
 /**
  * Universal search across all 30 substances, 435 combo pairs, and Wikipedia
  * combo slang/intoxication names (web `search-palette.ts`).
@@ -218,10 +254,12 @@ object UniversalSearchEngine {
     private const val MAX_RESULTS = 12
     private val combiningMarks = Regex("\\p{InCombiningDiacriticalMarks}+")
 
-    private fun normalize(text: String): String =
+    private val separators = Regex("[\\s/+_-]+")
+
+    internal fun normalize(text: String): String =
         combiningMarks.replace(Normalizer.normalize(text, Normalizer.Form.NFD), "")
             .lowercase(Locale.ROOT)
-            .replace(Regex("[\\s/+_-]+"), " ")
+            .replace(separators, " ")
             .trim()
 
     fun defaultHits(pack: DataPack, showUnreviewed: Boolean): List<SearchHit> {
@@ -245,43 +283,42 @@ object UniversalSearchEngine {
         val candidates = mutableListOf<Scored>()
 
         // 1. Substances (including searchable non-matrix mixtures & non-psychoactive cards)
-        for (sub in pack.allSubstances) {
+        for (entry in pack.searchIndex.substances) {
+            val sub = entry.substance
             if (!showUnreviewed && sub.isUnreviewed) continue
-            val titleNorm = normalize(sub.prettyName)
-            val labelNorm = normalize(sub.label)
-            val keyNorm = normalize(sub.key)
-            val aliasesNorm = sub.aliases.map { it to normalize(it) }
-            val termsNorm = sub.searchTerms.map { it to normalize(it) }
+            val titleNorm = entry.title
+            val labelNorm = entry.label
+            val keyNorm = entry.key
 
             var best = 0
             var hint: String? = null
 
             when {
                 titleNorm == norm || labelNorm == norm || keyNorm == norm -> best = 1000
-                aliasesNorm.any { it.second == norm } -> {
+                entry.aliases.any { it.norm == norm } -> {
                     best = 950
-                    hint = aliasesNorm.first { it.second == norm }.first
+                    hint = entry.aliases.first { it.norm == norm }.shown
                 }
                 titleNorm.startsWith(norm) || labelNorm.startsWith(norm) -> best = 860
-                aliasesNorm.any { it.second.startsWith(norm) } -> {
+                entry.aliases.any { it.norm.startsWith(norm) } -> {
                     best = 800
-                    hint = aliasesNorm.first { it.second.startsWith(norm) }.first
+                    hint = entry.aliases.first { it.norm.startsWith(norm) }.shown
                 }
                 titleNorm.contains(norm) || labelNorm.contains(norm) -> best = 720
-                aliasesNorm.any { it.second.contains(norm) } -> {
+                entry.aliases.any { it.norm.contains(norm) } -> {
                     best = 660
-                    hint = aliasesNorm.first { it.second.contains(norm) }.first
+                    hint = entry.aliases.first { it.norm.contains(norm) }.shown
                 }
-                termsNorm.any { it.second == norm } -> {
+                entry.terms.any { it.norm == norm } -> {
                     best = 620
-                    hint = termsNorm.first { it.second == norm }.first
+                    hint = entry.terms.first { it.norm == norm }.shown
                 }
-                termsNorm.any { it.second.contains(norm) } -> {
+                entry.terms.any { it.norm.contains(norm) } -> {
                     best = 520
-                    hint = termsNorm.first { it.second.contains(norm) }.first
+                    hint = entry.terms.first { it.norm.contains(norm) }.shown
                 }
                 tokens.size > 1 && tokens.all { tok ->
-                    titleNorm.contains(tok) || aliasesNorm.any { it.second.contains(tok) } || termsNorm.any { it.second.contains(tok) }
+                    titleNorm.contains(tok) || entry.aliases.any { it.norm.contains(tok) } || entry.terms.any { it.norm.contains(tok) }
                 } -> best = 460
             }
             if (best > 0) {
@@ -291,58 +328,49 @@ object UniversalSearchEngine {
         }
 
         // 2. Combos & Wikipedia slang names
-        for (pair in pack.combosPack.pairs) {
-            if (!showUnreviewed && pair.isUnreviewed) continue
-            val subA = pack.substance(pair.a) ?: continue
-            val subB = pack.substance(pair.b) ?: continue
-            if (!showUnreviewed && (subA.isUnreviewed || subB.isUnreviewed)) continue
-
-            val pairTitle1 = normalize("${subA.prettyName} ${subB.prettyName}")
-            val pairTitle2 = normalize("${subB.prettyName} ${subA.prettyName}")
-            val pairLabel1 = normalize("${subA.label} ${subB.label}")
-            val pairLabel2 = normalize("${subB.label} ${subA.label}")
-            val slangList = pair.slang.map { it to normalize(it) }
-            val pairTerms = pair.searchTerms.map { it to normalize(it) }
-            val aKeys = listOf(normalize(subA.prettyName), normalize(subA.label), normalize(subA.key)) + subA.aliases.map(::normalize)
-            val bKeys = listOf(normalize(subB.prettyName), normalize(subB.label), normalize(subB.key)) + subB.aliases.map(::normalize)
+        for (entry in pack.searchIndex.combos) {
+            val pair = entry.pair
+            val subA = entry.a.substance
+            val subB = entry.b.substance
+            if (!showUnreviewed && (pair.isUnreviewed || subA.isUnreviewed || subB.isUnreviewed)) continue
 
             var best = 0
             var matchedSlang: String? = null
             var hint: String? = null
-            val primaryNorm = pair.primarySlang?.let(::normalize)
+            val primaryNorm = entry.primarySlang
 
             when {
                 primaryNorm == norm -> {
                     best = 995
                     matchedSlang = pair.primarySlang
                 }
-                slangList.any { it.second == norm } -> {
+                entry.slang.any { it.norm == norm } -> {
                     best = 970
-                    matchedSlang = slangList.first { it.second == norm }.first
+                    matchedSlang = entry.slang.first { it.norm == norm }.shown
                 }
                 primaryNorm?.startsWith(norm) == true -> {
                     best = 860
                     matchedSlang = pair.primarySlang
                 }
-                slangList.any { it.second.startsWith(norm) } -> {
+                entry.slang.any { it.norm.startsWith(norm) } -> {
                     best = 840
-                    matchedSlang = slangList.first { it.second.startsWith(norm) }.first
+                    matchedSlang = entry.slang.first { it.norm.startsWith(norm) }.shown
                 }
-                slangList.any { it.second.contains(norm) } -> {
+                entry.slang.any { it.norm.contains(norm) } -> {
                     best = 740
-                    matchedSlang = slangList.first { it.second.contains(norm) }.first
+                    matchedSlang = entry.slang.first { it.norm.contains(norm) }.shown
                 }
-                pairTitle1 == norm || pairTitle2 == norm || pairLabel1 == norm || pairLabel2 == norm -> {
+                norm in entry.titles -> {
                     best = 920
                     matchedSlang = pair.primarySlang
                 }
-                tokens.size >= 2 && matchesBothSubstances(tokens, aKeys, bKeys) -> {
+                tokens.size >= 2 && matchesBothSubstances(tokens, entry.a.names, entry.b.names) -> {
                     best = 780
                     matchedSlang = pair.primarySlang
                 }
-                pairTerms.any { it.second.contains(norm) } -> {
+                entry.terms.any { it.norm.contains(norm) } -> {
                     best = 500
-                    val term = pairTerms.first { it.second.contains(norm) }.first
+                    val term = entry.terms.first { it.norm.contains(norm) }.shown
                     matchedSlang = pair.primarySlang
                     hint = term
                 }

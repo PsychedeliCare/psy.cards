@@ -290,6 +290,7 @@ data class SubstanceCard(
 
 @Serializable
 data class CardContent(
+    /** The one sentence to remember, shown first on the front (web `content.key`). */
     val key: String? = null,
     val breakdown: List<BreakdownRow>? = null,
     val dose: String? = null,

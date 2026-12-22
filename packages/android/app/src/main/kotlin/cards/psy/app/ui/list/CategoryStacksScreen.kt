@@ -4,7 +4,6 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -17,17 +16,14 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -70,7 +66,10 @@ import androidx.compose.ui.zIndex
 import cards.psy.app.data.Substance
 import cards.psy.app.ui.LocalPack
 import cards.psy.app.ui.LocalPrefs
+import cards.psy.app.ui.card.A6CardAspect
+import cards.psy.app.ui.card.CardDensity
 import cards.psy.app.ui.card.CardFront
+import cards.psy.app.ui.card.CardSurface
 import cards.psy.app.ui.components.PhIcon
 import cards.psy.app.ui.theme.PsyColors
 import cards.psy.app.ui.theme.formatSubstanceTitle
@@ -221,7 +220,7 @@ fun CategoryStacksScreen(
                 }
             }
 
-            items(decks, key = { it.first }) { (group, items) ->
+            items(decks, key = { it.first }, contentType = { "deck" }) { (group, items) ->
                 CategoryStackColumn(
                     group = group,
                     items = items,
@@ -271,7 +270,7 @@ private fun CategoryStackColumn(
                 )
                 Text(
                     pack.groupLabel(group),
-                    fontSize = 14.sp,
+                    fontSize = 16.sp,
                     fontWeight = FontWeight.Black,
                     color = PsyColors.fg,
                     maxLines = 1,
@@ -305,11 +304,11 @@ private fun CategoryStackColumn(
             if (summary != null) {
                 Text(
                     summary,
-                    fontSize = 11.sp,
-                    lineHeight = 14.sp,
+                    fontSize = 12.5.sp,
+                    lineHeight = 16.sp,
                     color = PsyColors.fgMute,
-                    minLines = 2,
-                    maxLines = 2,
+                    minLines = 3,
+                    maxLines = 3,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
@@ -320,8 +319,8 @@ private fun CategoryStackColumn(
         Box(
             Modifier
                 .fillMaxWidth()
-                .aspectRatio(105f / 148f)
                 .padding(bottom = 12.dp)
+                .aspectRatio(A6CardAspect)
                 .draggable(
                     orientation = Orientation.Horizontal,
                     enabled = items.size > 1,
@@ -347,7 +346,7 @@ private fun CategoryStackColumn(
                 StackPreviewCard(
                     substance = substance,
                     depth = depth,
-                    dragX = if (depth == 0) dragX else 0f,
+                    dragX = if (depth == 0) ({ dragX }) else ({ 0f }),
                     onClick = if (depth == 0) ({ onOpen(substance.key) }) else null,
                     modifier = Modifier
                         .fillMaxSize()
@@ -382,7 +381,7 @@ private fun CategoryStackColumn(
 private fun StackPreviewCard(
     substance: Substance,
     depth: Int,
-    dragX: Float,
+    dragX: () -> Float,
     onClick: (() -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
@@ -408,17 +407,15 @@ private fun StackPreviewCard(
         1 -> 0.9f
         else -> 0.68f
     }
-    val refWidth = 384.dp
-    val refHeight = refWidth * (148f / 105f)
     val previewShape = RoundedCornerShape(10.dp)
 
     BoxWithConstraints(
         modifier
-            .offset { IntOffset(dragX.roundToInt(), yOffset.roundToPx()) }
+            .offset { IntOffset(dragX().roundToInt(), yOffset.roundToPx()) }
             .graphicsLayer {
                 scaleX = scale
                 scaleY = scale
-                rotationZ = baseRotation + dragX * 0.04f
+                rotationZ = baseRotation + dragX() * 0.04f
                 transformOrigin = TransformOrigin(0.5f, 1f)
             }
             .alpha(alpha)
@@ -438,15 +435,36 @@ private fun StackPreviewCard(
                 if (depth == 0) contentDescription = formatSubstanceTitle(substance.prettyName)
             },
     ) {
-        CardFront(
-            card = card,
-            moleculeAsset = if (card.details.hasStructure) substance.molecule?.assetName else null,
-            showFlipButton = false,
-            onFlip = {},
-            onOpenDetail = {},
-            modifier = Modifier.fillMaxSize(),
-            preview = true,
-        )
+        CardDensity(maxWidth, preview = true) {
+            if (depth == 0) {
+                CardFront(
+                    card = card,
+                    moleculeAsset = if (card.details.hasStructure) substance.molecule?.assetName else null,
+                    showFlipButton = false,
+                    onFlip = {},
+                    onOpenDetail = {},
+                    preview = true,
+                )
+            } else {
+                // Only a sliver of these shows, so they are plain card backs until they reach the top.
+                CardSurface(
+                    card = card,
+                    front = true,
+                    preview = true,
+                    header = {
+                        Text(
+                            formatSubstanceTitle(card.displayName),
+                            fontSize = 30.sp,
+                            fontWeight = FontWeight.Black,
+                            color = PsyColors.fg,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 24.dp),
+                        )
+                    },
+                ) {}
+            }
+        }
     }
 }
 

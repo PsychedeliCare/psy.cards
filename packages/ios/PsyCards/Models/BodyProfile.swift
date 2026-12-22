@@ -34,9 +34,10 @@ final class BodyProfileStore {
 
     private let defaults: UserDefaults
 
-    init(defaults: UserDefaults = .standard) {
+    init(defaults: UserDefaults = .standard, features: FeatureFlags = .current) {
         self.defaults = defaults
-        if let data = defaults.data(forKey: Self.storageKey),
+        if features.isEnabled(.personalDose),
+           let data = defaults.data(forKey: Self.storageKey),
            let saved = try? JSONDecoder().decode(Snapshot.self, from: data) {
             snapshot = Self.sanitize(saved, remember: true)
         } else {

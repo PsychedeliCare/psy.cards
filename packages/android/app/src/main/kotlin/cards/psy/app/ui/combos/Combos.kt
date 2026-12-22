@@ -35,6 +35,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -48,9 +49,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
@@ -70,18 +68,26 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.dropShadow
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -102,12 +108,15 @@ import cards.psy.app.data.ComboColumn
 import cards.psy.app.data.ComboPair
 import cards.psy.app.data.ComboViewMode
 import cards.psy.app.data.StatusDefinition
+import cards.psy.app.generated.GeneratedIcons
 import cards.psy.app.ui.LocalPack
 import cards.psy.app.ui.LocalPrefs
 import cards.psy.app.ui.card.DetailSheetFrame
+import cards.psy.app.ui.components.CappedFontScale
 import cards.psy.app.ui.components.CardTile
 import cards.psy.app.ui.components.ContributeFooter
 import cards.psy.app.ui.components.HatchPattern
+import cards.psy.app.ui.components.MoleculeArt
 import cards.psy.app.ui.components.MoleculeWatermark
 import cards.psy.app.ui.components.PhIcon
 import cards.psy.app.ui.components.StatusIcon
@@ -119,14 +128,9 @@ import cards.psy.app.ui.components.linkLine
 import cards.psy.app.ui.theme.PsyColors
 import cards.psy.app.ui.theme.desaturate
 import cards.psy.app.ui.theme.formatSubstanceTitle
-import cards.psy.app.generated.GeneratedMolecules
-import androidx.compose.foundation.Image
-import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
+import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import kotlin.math.roundToInt
 
 private const val BaseCellSize = 52f
 private val RowHeaderWidth = 108.dp
@@ -136,8 +140,8 @@ private val ColumnHeaderHeight = 52.dp
  * The combination matrix (web `/combos`):
  * - Opens by default in `Most common` (10 substances), persisted
  * - Compact edge-to-edge control bar (`Most common` | `All`, Search, `+` picker, Filter sheet)
- * - Overlapping stacked row & column headers with per-header `×` hide + `+` tail card
- * - Desaturated/hatched/dashed styling for unreviewed cells & headers + 7th Legend item
+ * - Overlapping stacked row & column headers with a `+` tail card (hiding is in the picker, or a TalkBack action)
+ * - Dark cells with coloured outline and icon; desaturated/dashed styling for unreviewed cells & headers + 7th Legend item
  * - Pinch-to-zoom (`0.6x..1.8x`) and synchronized 2D scrolling
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -162,11 +166,14 @@ fun CombosScreen(
         prefs.visibleComboColumns(allColumns)
     }
     val cellLookup = remember(pack, visibleColumns) {
-        buildMap<Pair<String, String>, ComboCell> {
+        buildMap<Pair<String, String>, MatrixEntry> {
             for (r in visibleColumns) {
                 for (c in visibleColumns) {
                     if (r.key != c.key) {
-                        pack.interaction(r.key, c.key)?.let { put(r.key to c.key, it) }
+                        pack.interaction(r.key, c.key)?.let {
+                            val pair = pack.pair(r.key, c.key)
+                            put(r.key to c.key, MatrixEntry(it, pair?.note != null, pair?.sources.orEmpty().isNotEmpty()))
+                        }
                     }
                 }
             }
@@ -181,7 +188,13 @@ fun CombosScreen(
     var showFilters by remember { mutableStateOf(false) }
     var activeLegendKey by remember { mutableStateOf<String?>(null) }
     val horizontal = rememberScrollState()
-    val vertical = rememberScrollState()
+    val statusPainters = buildMap {
+        pack.combosPack.legend.map { it.icon }.plus("question").distinct().forEach { icon ->
+            GeneratedIcons.byName["status:$icon"]?.let { put(icon, painterResource(it)) }
+        }
+    }
+    val noteGlyph = painterResource(GeneratedIcons.byName.getValue("ph:chat-circle-dots-fill"))
+    val sourceGlyph = painterResource(GeneratedIcons.byName.getValue("ph:book-open-text-fill"))
     val cell = (BaseCellSize * scale).roundToInt().dp
 
     LaunchedEffect(Unit) {
@@ -205,13 +218,15 @@ fun CombosScreen(
 
     Column(modifier.fillMaxSize().background(PsyColors.ink)) {
         // Compact top control bar
-        CombosControlBar(
-            shownCount = visibleColumns.size,
-            totalCount = allColumns.size,
-            onOpenSearch = onOpenSearch,
-            onOpenPicker = { showPicker = true },
-            onOpenFilters = { showFilters = true },
-        )
+        CappedFontScale(1.1f) {
+            CombosControlBar(
+                shownCount = visibleColumns.size,
+                totalCount = allColumns.size,
+                onOpenSearch = onOpenSearch,
+                onOpenPicker = { showPicker = true },
+                onOpenFilters = { showFilters = true },
+            )
+        }
 
         Row(Modifier.weight(1f).fillMaxWidth()) {
             Box(
@@ -232,57 +247,60 @@ fun CombosScreen(
                         }
                     },
             ) {
-                Column(Modifier.fillMaxSize().verticalScroll(vertical).padding(top = ColumnHeaderHeight)) {
-                    Row {
-                        // Row headers: pinned horizontally, scroll with cells
-                        Column(Modifier.width(RowHeaderWidth).background(PsyColors.ink)) {
-                            visibleColumns.forEachIndexed { index, row ->
-                                val id = "row-${row.key}"
-                                val molAsset = pack.substance(row.key)?.molecule?.assetName
-                                StackCard(
-                                    column = row,
-                                    moleculeAsset = molAsset,
-                                    axis = StackAxis.Row,
-                                    slotWidth = RowHeaderWidth,
-                                    slotHeight = cell,
-                                    extends = index < visibleColumns.lastIndex,
-                                    pulled = pulled == id,
-                                    canHide = visibleColumns.size > 2,
-                                    onHide = { prefs.hideComboSubstance(row.key, allColumns) },
-                                    onClick = { pull(row, id) },
-                                    modifier = Modifier.testTag("combo-row-${row.slug}"),
-                                ) {
-                                    val oneWord = row.label.none { it == ' ' || it == '-' || it == '/' }
-                                    BasicText(
-                                        row.label,
-                                        style = TextStyle(
-                                            fontSize = 11.sp,
-                                            fontWeight = FontWeight.Black,
-                                            color = Color.White,
-                                            lineHeight = 12.sp,
-                                        ),
-                                        maxLines = if (oneWord) 1 else 2,
-                                        autoSize = TextAutoSize.StepBased(minFontSize = if (oneWord) 7.5.sp else 8.5.sp, maxFontSize = 11.sp, stepSize = 0.5.sp),
-                                        modifier = Modifier.fillMaxWidth().padding(start = 7.dp, end = if (visibleColumns.size > 2) 22.dp else 7.dp),
-                                    )
-                                }
+                LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = ColumnHeaderHeight)) {
+                    itemsIndexed(visibleColumns, key = { _, row -> row.key }, contentType = { _, _ -> "row" }) { index, row ->
+                        val id = "row-${row.key}"
+                        Row(Modifier.zIndex(if (pulled == id) 1f else 0f)) {
+                            // Row header: stays put while its cells scroll sideways
+                            StackCard(
+                                column = row,
+                                moleculeAsset = pack.substance(row.key)?.molecule?.assetName,
+                                axis = StackAxis.Row,
+                                slotWidth = RowHeaderWidth,
+                                slotHeight = cell,
+                                extends = index < visibleColumns.lastIndex,
+                                pulled = pulled == id,
+                                canHide = visibleColumns.size > 2,
+                                onHide = { prefs.hideComboSubstance(row.key, allColumns) },
+                                onClick = { pull(row, id) },
+                                modifier = Modifier.testTag("combo-row-${row.slug}"),
+                            ) {
+                                val oneWord = row.label.none { it == ' ' || it == '-' || it == '/' }
+                                BasicText(
+                                    row.label,
+                                    style = TextStyle(
+                                        fontSize = 12.5.sp,
+                                        fontWeight = FontWeight.Black,
+                                        color = Color.White,
+                                        lineHeight = 13.sp,
+                                    ),
+                                    maxLines = if (oneWord) 1 else 2,
+                                    autoSize = TextAutoSize.StepBased(minFontSize = 8.5.sp, maxFontSize = 12.5.sp, stepSize = 0.5.sp),
+                                    modifier = Modifier.fillMaxWidth().padding(horizontal = 7.dp),
+                                )
                             }
-                            // "+" Add substances tail card on row axis
-                            AddAxisCard(
-                                width = RowHeaderWidth - 4.dp,
-                                height = cell,
-                                onClick = { showPicker = true },
-                                tag = "combo-add-row",
-                            )
-                        }
-                        Box(Modifier.horizontalScroll(horizontal)) {
-                            ComboGrid(visibleColumns, cellLookup, cell) { row, col ->
-                                onOpenCombo(row.key, col.key)
+                            Row(Modifier.horizontalScroll(horizontal)) {
+                                visibleColumns.forEach { column ->
+                                    MatrixCell(row, column, cellLookup[row.key to column.key], cell, statusPainters, noteGlyph, sourceGlyph) {
+                                        onOpenCombo(row.key, column.key)
+                                    }
+                                }
+                                // As wide as the "+" card that ends the column headers, so both scroll equally far.
+                                Spacer(Modifier.width(cell))
                             }
                         }
                     }
-
-                    CombosFooterNote(Modifier.padding(horizontal = 16.dp).padding(top = 18.dp, bottom = 32.dp))
+                    item(key = "add", contentType = "add") {
+                        AddAxisCard(
+                            width = RowHeaderWidth - 4.dp,
+                            height = cell,
+                            onClick = { showPicker = true },
+                            tag = "combo-add-row",
+                        )
+                    }
+                    item(key = "note", contentType = "note") {
+                        CombosFooterNote(Modifier.padding(horizontal = 16.dp).padding(top = 18.dp, bottom = 32.dp))
+                    }
                 }
 
                 // Column headers: pinned vertically, scroll with cells
@@ -326,14 +344,14 @@ fun CombosScreen(
                                 BasicText(
                                     column.label,
                                     style = TextStyle(
-                                        fontSize = 10.sp,
+                                        fontSize = 11.sp,
                                         fontWeight = FontWeight.Black,
                                         color = Color.White,
                                         lineHeight = 11.sp,
                                         textAlign = TextAlign.Center,
                                     ),
                                     maxLines = if (oneWord) 1 else 2,
-                                    autoSize = TextAutoSize.StepBased(minFontSize = if (oneWord) 6.sp else 8.sp, maxFontSize = 10.sp, stepSize = 0.5.sp),
+                                    autoSize = TextAutoSize.StepBased(minFontSize = if (oneWord) 7.sp else 8.sp, maxFontSize = 11.sp, stepSize = 0.5.sp),
                                     modifier = Modifier.fillMaxWidth().padding(horizontal = 3.dp),
                                 )
                             }
@@ -567,7 +585,6 @@ private fun StackCard(
     } else {
         Modifier.border(BorderStroke(0.75.dp, Color.White.copy(alpha = 0.24f)), StackShape)
     }
-    val molRes = moleculeAsset?.let { GeneratedMolecules.byAsset[it] }
 
     Box(
         modifier
@@ -614,36 +631,13 @@ private fun StackCard(
                     .weight(0.56f),
                 contentAlignment = if (isRow) Alignment.CenterStart else Alignment.Center,
             ) {
-                if (molRes != null) {
-                    Image(
-                        painterResource(molRes),
-                        contentDescription = null,
-                        contentScale = ContentScale.Fit,
-                        colorFilter = ColorFilter.tint(Color.White),
-                        modifier = Modifier
-                            .align(Alignment.CenterEnd)
-                            .padding(end = if (isRow && canHide) 18.dp else 3.dp)
-                            .size(if (isRow) 26.dp else 22.dp)
-                            .alpha(0.24f),
-                    )
-                }
-                label()
-                if (isRow && canHide) {
-                    Box(
-                        Modifier
-                            .align(Alignment.CenterEnd)
-                            .size(width = 26.dp, height = visibleHeight * 0.56f)
-                            .clip(RoundedCornerShape(topEnd = 8.dp))
-                            .clickable(
-                                role = Role.Button,
-                                onClickLabel = pack.t("comboTable.hideSubstance", "label" to column.label),
-                                onClick = onHide,
-                            ),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        PhIcon("x-bold", size = 9.5.dp, tint = Color.White.copy(alpha = 0.85f))
-                    }
-                }
+                MoleculeArt(
+                    moleculeAsset,
+                    size = if (isRow) 26.dp else 22.dp,
+                    modifier = Modifier.align(Alignment.CenterEnd).padding(end = 3.dp),
+                    alpha = 0.24f,
+                )
+                CappedFontScale(1f) { label() }
             }
 
             // Concentric dark skeleton inner sheet below
@@ -687,61 +681,80 @@ private fun StackCard(
     }
 }
 
-@Composable
-private fun ComboGrid(
-    columns: List<ComboColumn>,
-    lookup: Map<Pair<String, String>, ComboCell>,
-    cell: Dp,
-    onSelect: (ComboColumn, ComboColumn) -> Unit,
-) {
-    Column {
-        columns.forEach { row ->
-            Row {
-                columns.forEach { column ->
-                    MatrixCell(row, column, lookup[row.key to column.key], cell) { onSelect(row, column) }
-                }
-            }
-        }
-    }
-}
+private class MatrixEntry(val cell: ComboCell, val hasNote: Boolean, val hasSources: Boolean)
 
+private val CellShape = RoundedCornerShape(8.dp)
+
+/**
+ * A dark cell with its status as outline and icon (web `.combo-cell`); small
+ * glyphs mark pairs with a note or sources. Drawn in one node because the full
+ * matrix has nearly a thousand of them.
+ */
 @Composable
-private fun MatrixCell(row: ComboColumn, column: ComboColumn, cell: ComboCell?, size: Dp, onClick: () -> Unit) {
+private fun MatrixCell(
+    row: ComboColumn,
+    column: ComboColumn,
+    entry: MatrixEntry?,
+    size: Dp,
+    statusPainters: Map<String, Painter>,
+    noteGlyph: Painter,
+    sourceGlyph: Painter,
+    onClick: () -> Unit,
+) {
     val pack = LocalPack.current
-    val shape = RoundedCornerShape(6.dp)
     val modifier = Modifier.padding(2.dp).size(size - 4.dp)
     if (row.key == column.key) {
-        Box(modifier.background(PsyColors.ink3, shape))
+        Box(modifier.background(PsyColors.fg.copy(alpha = 0.03f), CellShape), contentAlignment = Alignment.Center) {
+            MoleculeArt(pack.substance(row.key)?.molecule?.assetName, size = size * 0.7f, alpha = 0.42f)
+        }
         return
     }
-    if (cell == null) {
-        Box(modifier.border(1.dp, PsyColors.ink3, shape))
+    if (entry == null) {
+        Box(modifier.border(1.dp, PsyColors.ink3, CellShape))
         return
     }
+    val cell = entry.cell
     val unreviewed = cell.isUnreviewed || row.isUnreviewed || column.isUnreviewed
-    val rawStatus = PsyColors.status(cell.statusKey)
-    val bgColor = if (unreviewed) desaturate(rawStatus, 0.36f).copy(alpha = 0.62f) else rawStatus.copy(alpha = 0.9f)
-    val iconTint = if (unreviewed) PsyColors.fg else PsyColors.inkOnStatus(cell.statusKey)
+    val status = PsyColors.statusOnDark(cell.statusKey)
+    val color = remember(status, unreviewed) { if (unreviewed) desaturate(status, 0.5f) else status }
+    val icon = statusPainters[cell.icon] ?: statusPainters.getValue("question")
 
-    Box(
+    Spacer(
         modifier
-            .clip(shape)
-            .background(bgColor)
-            .then(if (unreviewed) Modifier.dashedBorder(PsyColors.unreviewedBorder, 6.dp, 1.dp, 3.dp, 2.5.dp) else Modifier)
-            .clickable(onClick = onClick)
+            .clip(CellShape)
+            .clickable(role = Role.Button, onClick = onClick)
             .semantics {
                 contentDescription = buildString {
                     append("${row.label} + ${column.label}: ${cell.label}")
                     if (unreviewed) append(" (${pack.t("review.badgeShort")})")
                 }
+            }
+            .drawBehind {
+                drawRect(color.copy(alpha = 0.13f))
+                val stroke = 1.25.dp.toPx()
+                drawRoundRect(
+                    color.copy(alpha = if (unreviewed) 0.55f else 0.72f),
+                    topLeft = Offset(stroke / 2, stroke / 2),
+                    size = Size(this.size.width - stroke, this.size.height - stroke),
+                    cornerRadius = CornerRadius(8.dp.toPx() - stroke / 2),
+                    style = Stroke(stroke, pathEffect = if (unreviewed) PathEffect.dashPathEffect(floatArrayOf(3.dp.toPx(), 2.5.dp.toPx())) else null),
+                )
+                val side = minOf(24.dp.toPx(), this.size.minDimension * 0.5f)
+                translate((this.size.width - side) / 2, (this.size.height - side) / 2) {
+                    with(icon) { draw(Size(side, side), alpha = if (unreviewed) 0.75f else 1f, colorFilter = ColorFilter.tint(color)) }
+                }
+                val glyph = 8.5.dp.toPx()
+                var right = this.size.width - 4.dp.toPx()
+                val glyphTint = ColorFilter.tint(PsyColors.fg)
+                for ((shown, painter) in listOf(entry.hasSources to sourceGlyph, entry.hasNote to noteGlyph)) {
+                    if (!shown) continue
+                    translate(right - glyph, this.size.height - glyph - 3.5.dp.toPx()) {
+                        with(painter) { draw(Size(glyph, glyph), alpha = 0.5f, colorFilter = glyphTint) }
+                    }
+                    right -= glyph + 2.dp.toPx()
+                }
             },
-        contentAlignment = Alignment.Center,
-    ) {
-        if (unreviewed) {
-            HatchPattern(PsyColors.ink.copy(alpha = 0.25f), Modifier.matchParentSize(), spacing = 6.dp, lineWidth = 1.dp)
-        }
-        StatusIcon(cell.icon, size = minOf(18.dp, (size - 4.dp) * 0.4f), tint = iconTint)
-    }
+    )
 }
 
 // -------------------------------------------------- Picker & Filter Sheets
@@ -992,22 +1005,19 @@ private fun LegendRail(
     ) {
         legend.forEach { item ->
             val selected = activeKey == item.statusKey
-            val color = PsyColors.status(item.statusKey)
+            val color = PsyColors.statusOnDark(item.statusKey)
             Box(
                 Modifier
                     .size(32.dp)
                     .clip(RoundedCornerShape(9.dp))
-                    .background(color.copy(alpha = if (selected) 1f else 0.85f))
-                    .then(
-                        if (selected) Modifier.border(1.5.dp, Color.White, RoundedCornerShape(9.dp))
-                        else Modifier,
-                    )
+                    .background(color.copy(alpha = if (selected) 0.34f else 0.13f))
+                    .border(if (selected) 2.dp else 1.25.dp, color.copy(alpha = if (selected) 1f else 0.72f), RoundedCornerShape(9.dp))
                     .clickable(role = Role.Button) { onToggle(item.statusKey) }
                     .semantics { contentDescription = item.label }
                     .testTag("legend-item-${item.statusKey}"),
                 contentAlignment = Alignment.Center,
             ) {
-                StatusIcon(item.icon, size = 16.dp, tint = PsyColors.inkOnStatus(item.statusKey))
+                StatusIcon(item.icon, size = 18.dp, tint = color)
             }
         }
 

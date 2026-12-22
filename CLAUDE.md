@@ -61,6 +61,9 @@ combogen/          Copy of TripSit/combogen's config.json (upstream repo is gone
   When the web card data or its i18n keys change, update the generator and
   run `pnpm datapack`.
 - UI strings use named `{placeholders}` on every platform.
+- iOS modules that App Review may object to are listed in `Lib/FeatureFlags.swift`
+  and stripped from the data pack at load; when card data gains links, doses or
+  prices, strip them there too. See "App Store feature flags" in `packages/ios/README.md`.
 
 ## Notes
 
