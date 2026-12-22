@@ -32,6 +32,12 @@
     "synthetic-cannabinoids": {"cards": ["seizure", "unconscious", "cpr"], "actions": [0], "skipRisks": []},
     "kratom": {"cards": ["opioid", "seizure"], "actions": [0, 1], "skipRisks": [0]},
     "poppers": {"cards": ["unconscious", "chest"], "actions": [0, 1, 2], "skipRisks": []},
-    "salvia": {"cards": ["panic"], "actions": [0, 1, 2], "skipRisks": [1]}
+    "salvia": {"cards": ["panic"], "actions": [0, 1, 2], "skipRisks": [1]},
+    "ibogaine": {"cards": ["cpr", "chest", "opioid"], "actions": [0, 2], "skipRisks": []},
+    "kanna": {"cards": ["heat", "panic"], "actions": [0], "skipRisks": [1]},
+    "pregabalin": {"cards": ["unconscious", "opioid", "seizure"], "actions": [0, 1], "skipRisks": [0]},
+    "kava": {"cards": ["unconscious"], "actions": [0, 1, 2], "skipRisks": []},
+    "pcp": {"cards": ["seizure", "heat", "unconscious"], "actions": [0, 1], "skipRisks": [0]},
+    "methylphenidate": {"cards": ["chest", "heat", "seizure"], "actions": [0], "skipRisks": [1]}
   }
 }

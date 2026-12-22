@@ -4,11 +4,12 @@
  */
 import {
   TRIPSIT_REVIEW_META,
+  type CardGroupOrKind,
+  type CardKind,
   type ReviewMeta,
 } from "../../../../packages/shared/lib/extension-types";
 import type { ComboCardData, ComboSubstanceData } from "../data/combo-card-data";
 import type { Source } from "../data/combos";
-import type { GroupName } from "../data/config";
 import type { Definition, StatusKey } from "../data/definitions";
 import { pairSlug, parsePairSlug } from "../data/slug";
 
@@ -47,7 +48,8 @@ export type SearchPackItem = {
   aliases: string[];
   keywords: string[];
   statusKey?: string;
-  group?: GroupName;
+  group?: CardGroupOrKind;
+  cardKind?: CardKind;
   hue?: string;
   pairKeys?: [string, string];
   featured?: boolean;

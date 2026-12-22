@@ -8,14 +8,17 @@ import comboPriority from "../../../../packages/shared/data/combo-priority.json"
 import hrData from "../../../../packages/shared/data/harm-reduction.json";
 import {
   TRIPSIT_REVIEW_META,
+  isSpecialCardExtension,
   resolveExtensionSources,
+  type CardGroupOrKind,
+  type CardKind,
   type ReviewMeta,
 } from "../../../../packages/shared/lib/extension-types";
 import type { Duration } from "../../../../drugs/types/tripsit";
 import { buildDoseCharts, type DoseRouteChart } from "../lib/dose-chart";
 import type { Locale } from "../i18n/locales";
 import { localePath } from "../i18n/locales";
-import { getColumnByKey, getColumns, sortPair, type GroupName } from "./config";
+import { getCardEntryByKey, getColumns, sortPair } from "./config";
 import { getInteraction } from "./combos";
 import type { IconName, StatusKey } from "./definitions";
 import { getDrugByKey } from "./drugs";
@@ -25,6 +28,7 @@ import {
   getExtensionSubstances,
   getSubstanceReviewMeta,
 } from "./extensions";
+import { getAftercare, getAftercareSourceRegistry, type AftercareItem } from "./aftercare";
 import { getPlasticity, type Plasticity } from "./neuroplasticity";
 import { pairSlug } from "./slug";
 
@@ -38,12 +42,31 @@ const extContentModules = import.meta.glob<Record<string, SubstanceContent>>(
   { eager: true, import: "default" }
 );
 
+const specialExtContentModules = import.meta.glob<Record<string, SubstanceContent>>(
+  "../../../../packages/shared/i18n/extensions/*/special-harm-reduction.json",
+  { eager: true, import: "default" }
+);
+
 export type RiskItem = { icon: string; title: string; text: string };
 export type EffectItem = { icon: string; label: string };
+export type BreakdownRow = { label: string; value: string };
+export type ContraindicationItem = {
+  label: string;
+  statusKey?: "dangerous" | "serotoninsyndrome" | "unsafe";
+  targetSlug?: string;
+  note?: string;
+};
+export type ContraindicationsBlock = {
+  avoid: ContraindicationItem[];
+  caution?: string[];
+  note?: string;
+};
 
 export type SubstanceContent = {
   /** The one thing to know before anything else: shown first on the card. */
   key?: string;
+  /** Structured rows replacing single-substance mg charts on mixtures or non-psychoactive preparations. */
+  breakdown?: BreakdownRow[];
   dose?: string;
   prepare?: string;
   marginNote?: string;
@@ -52,6 +75,8 @@ export type SubstanceContent = {
   risks?: RiskItem[];
   effects?: EffectItem[];
   overdose?: { signs: string[]; actions: string[] };
+  /** High-risk interactions & medical contraindications for non-matrix special cards. */
+  contraindications?: ContraindicationsBlock;
 };
 
 export type SourceId = string;
@@ -107,7 +132,9 @@ export type AvoidCombo = {
 
 export type CardData = {
   key: string;
-  group: GroupName | "unknown";
+  group: CardGroupOrKind | "unknown";
+  cardKind: CardKind;
+  excludeFromMatrix: boolean;
   review: ReviewMeta;
   content: SubstanceContent;
   primary?: DoseRouteChart;
@@ -118,6 +145,8 @@ export type CardData = {
   timing: { onset?: TimingValue; duration?: TimingValue; after?: TimingValue };
   /** Only for substances studied directly. */
   plasticity?: Plasticity;
+  /** Peer-reviewed aftercare and recovery guidance shown in Test & prepare. */
+  aftercare: AftercareItem[];
   margin: Margin | null;
   marginDanger: boolean;
   dependence: SubstanceData["dependence"];
@@ -140,6 +169,16 @@ for (const [id, src] of Object.entries(getExtensionSources())) {
     publication: src.publication ?? (src.year ? String(src.year) : undefined),
     url: src.url ?? (src.doi ? `https://doi.org/${src.doi.replace(/^https?:\/\/doi\.org\//i, "")}` : undefined),
   };
+}
+for (const [id, src] of Object.entries(getAftercareSourceRegistry())) {
+  if (!allSources[id]) {
+    allSources[id] = {
+      author: src.author,
+      title: src.title,
+      publication: src.publication,
+      url: src.url,
+    };
+  }
 }
 
 const substances: Record<string, SubstanceData> = {
@@ -165,7 +204,9 @@ function contentFor(locale: Locale): Record<string, SubstanceContent> {
   const coreMatch = Object.entries(contentModules).find(([path]) => path.endsWith(coreSuffix));
   const extSuffix = `/i18n/extensions/${locale}/harm-reduction.json`;
   const extMatch = Object.entries(extContentModules).find(([path]) => path.endsWith(extSuffix));
-  return { ...(coreMatch?.[1] ?? {}), ...(extMatch?.[1] ?? {}) };
+  const specialSuffix = `/i18n/extensions/${locale}/special-harm-reduction.json`;
+  const specialMatch = Object.entries(specialExtContentModules).find(([path]) => path.endsWith(specialSuffix));
+  return { ...(coreMatch?.[1] ?? {}), ...(extMatch?.[1] ?? {}), ...(specialMatch?.[1] ?? {}) };
 }
 
 /** Locale text wins field by field; anything untranslated falls back to English. */
@@ -173,10 +214,23 @@ function mergeContent(base: SubstanceContent = {}, overlay: SubstanceContent = {
   return {
     ...base,
     ...overlay,
+    breakdown: overlay.breakdown ?? base.breakdown,
     spacing: overlay.spacing ? { ...base.spacing!, ...overlay.spacing } : base.spacing,
     overdose: overlay.overdose ? { ...base.overdose!, ...overlay.overdose } : base.overdose,
     risks: base.risks?.map((risk, index) => ({ ...risk, ...overlay.risks?.[index], icon: risk.icon })),
     effects: base.effects?.map((effect, index) => ({ ...effect, ...overlay.effects?.[index], icon: effect.icon })),
+    contraindications: overlay.contraindications
+      ? {
+          ...base.contraindications,
+          ...overlay.contraindications,
+          avoid: base.contraindications?.avoid?.map((item, idx) => ({
+            ...item,
+            ...overlay.contraindications?.avoid?.[idx],
+            statusKey: item.statusKey,
+            targetSlug: item.targetSlug,
+          })) ?? overlay.contraindications.avoid,
+        }
+      : base.contraindications,
   };
 }
 
@@ -220,33 +274,39 @@ export function getCardData(key: string, locale: Locale): CardData {
   const timingDrug = ownDrug?.formatted_duration ? ownDrug : doseDrug;
   const timingRoute = primary?.route ?? data.primaryRoute;
 
-  const column = getColumnByKey(locale, key);
+  const cardEntry = getCardEntryByKey(locale, key);
+  const excludeFromMatrix = isSpecialCardExtension(ext) || Boolean(cardEntry?.excludeFromMatrix);
+  const cardKind: CardKind = ext?.cardKind ?? cardEntry?.cardKind ?? "substance";
   const comboRoute = localePath(locale, "/combos");
-  const combos = getColumns(locale)
-    .filter((other) => other.key !== key)
-    .flatMap((other): AvoidCombo[] => {
-      const { definition, review: comboReview } = getInteraction(key, other.key, locale);
-      if (![...AVOID_STATUSES, "caution"].includes(definition.statusKey)) return [];
-      const [a, b] = sortPair(locale, key, other.key);
-      const slug = pairSlug(a, b);
-      return [{
-        key: other.key,
-        label: other.label,
-        slug,
-        href: `${comboRoute}?combo=${slug}`,
-        statusKey: definition.statusKey,
-        statusLabel: definition.label,
-        icon: definition.icon,
-        review: comboReview,
-      }];
-    })
-    .sort(
-      (a, b) =>
-        AVOID_STATUSES.indexOf(a.statusKey) - AVOID_STATUSES.indexOf(b.statusKey) ||
-        comboRank(a.key) - comboRank(b.key)
-    );
+  const combos = excludeFromMatrix
+    ? []
+    : getColumns(locale)
+        .filter((other) => other.key !== key)
+        .flatMap((other): AvoidCombo[] => {
+          const { definition, review: comboReview } = getInteraction(key, other.key, locale);
+          if (![...AVOID_STATUSES, "caution"].includes(definition.statusKey)) return [];
+          const [a, b] = sortPair(locale, key, other.key);
+          const slug = pairSlug(a, b);
+          return [{
+            key: other.key,
+            label: other.label,
+            slug,
+            href: `${comboRoute}?combo=${slug}`,
+            statusKey: definition.statusKey,
+            statusLabel: definition.label,
+            icon: definition.icon,
+            review: comboReview,
+          }];
+        })
+        .sort(
+          (a, b) =>
+            AVOID_STATUSES.indexOf(a.statusKey) - AVOID_STATUSES.indexOf(b.statusKey) ||
+            comboRank(a.key) - comboRank(b.key)
+        );
   const avoid = combos.filter((combo) => combo.statusKey !== "caution");
   const caution = combos.filter((combo) => combo.statusKey === "caution");
+
+  const aftercare = getAftercare(key, locale);
 
   const sourceIds = new Set<string>(review.origin === "tripsit" ? ["tripsit"] : []);
   if (data.margin?.source) sourceIds.add(data.margin.source);
@@ -256,14 +316,20 @@ export function getCardData(key: string, locale: Locale): CardData {
   if (key === "alcohol") sourceIds.add("ukcmo2016");
   if (key === "caffeine") sourceIds.add("efsa2015");
   for (const id of data.sourceIds ?? []) sourceIds.add(id);
+  for (const item of aftercare) {
+    for (const src of item.sources) sourceIds.add(src.id);
+  }
 
-  const resolvedSources: Array<Source & { id: string }> = [...sourceIds].flatMap((id) => {
+  const seenTitles = new Set<string>();
+  const resolvedSources: Array<Source & { id: string }> = [];
+  for (const id of sourceIds) {
     const source = getHarmReductionSource(id);
-    return source ? [{ id, ...source }] : [];
-  });
+    if (!source || seenTitles.has(source.title)) continue;
+    seenTitles.add(source.title);
+    resolvedSources.push({ id, ...source });
+  }
 
   if (ext?.sources?.length) {
-    const seenTitles = new Set(resolvedSources.map((s) => s.title));
     for (const [idx, citation] of resolveExtensionSources(
       { sources: ext.sources },
       getExtensionSources()
@@ -282,7 +348,9 @@ export function getCardData(key: string, locale: Locale): CardData {
 
   return {
     key,
-    group: column?.group ?? "unknown",
+    group: cardEntry?.group ?? ext?.group ?? "unknown",
+    cardKind,
+    excludeFromMatrix,
     review: review ?? TRIPSIT_REVIEW_META,
     content,
     primary,
@@ -295,6 +363,7 @@ export function getCardData(key: string, locale: Locale): CardData {
       after: pickTiming(timingDrug?.formatted_aftereffects, timingRoute),
     },
     plasticity: getPlasticity(key, locale),
+    aftercare,
     margin: data.margin,
     marginDanger: Boolean(data.marginDanger),
     dependence: data.dependence,

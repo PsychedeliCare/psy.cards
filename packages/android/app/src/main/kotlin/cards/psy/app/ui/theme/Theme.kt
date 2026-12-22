@@ -35,6 +35,8 @@ object PsyColors {
         "opioid" to Color(0xFFB881B9),
         "cannabinoid" to Color(0xFFDD568C),
         "antidepressant" to Color(0xFF7D8BBD),
+        "mixture" to Color(0xFFE862C4),
+        "non-psychoactive" to Color(0xFF3AC2A0),
     )
     private val statuses = mapOf(
         "safe" to safe,
@@ -79,6 +81,13 @@ object PsyColors {
 
     fun frameBrush(group: String, front: Boolean = true, unreviewed: Boolean = false): androidx.compose.ui.graphics.Brush {
         val hue = if (front) frameHue(group, unreviewed) else backFrameHue(group, unreviewed)
+        if (front && group == "mixture" && !unreviewed) {
+            return androidx.compose.ui.graphics.Brush.linearGradient(
+                0f to lerp(hue, group("dissociative"), 0.22f),
+                0.48f to hue,
+                1f to lerp(hue, group("empathogen"), 0.20f),
+            )
+        }
         val topDark = if (front) 0.05f else 0.08f
         val botDark = if (front) 0.14f else 0.18f
         return androidx.compose.ui.graphics.Brush.linearGradient(

@@ -5,7 +5,7 @@ import Testing
 struct DataPackDecodingTests {
     @Test func substancesPackDecodes() throws {
         let pack = try decodePack(SubstancesPack.self, "substances")
-        #expect(pack.substances.count == 31)
+        #expect(pack.substances.count == 37)
         let mdma = try #require(pack.substances.first { $0.key == "mdma" })
         #expect((1...6).contains(mdma.listAliases.count))
         #expect(mdma.listMeta.commonDose != nil)
@@ -18,10 +18,10 @@ struct DataPackDecodingTests {
 
     @Test func combosPackDecodesWithCommonAndSlang() throws {
         let pack = try decodePack(CombosPack.self, "combos")
-        #expect(pack.columns.count == 31)
+        #expect(pack.columns.count == 37)
         #expect(pack.columns.count(where: \.isCommon) == 10)
         #expect(!pack.legend.isEmpty)
-        #expect(pack.pairs.count == 465)
+        #expect(pack.pairs.count == 666)
 
         let candyFlip = try #require(pack.pairs.first {
             ($0.a == "mdma" && $0.b == "lsd") || ($0.a == "lsd" && $0.b == "mdma")
@@ -49,8 +49,11 @@ struct DataPackDecodingTests {
     @Test func cardsPackDecodesEveryCardWithCautionAndPlasticity() throws {
         let substances = try decodePack(SubstancesPack.self, "substances")
         let pack = try decodePack(CardsPack.self, "cards")
-        #expect(pack.cards.count == substances.substances.count)
-        #expect(pack.cards.count == 31)
+        let expectedCards = substances.substances.count + (substances.specialSubstances?.count ?? 0)
+        #expect(pack.cards.count == expectedCards)
+        #expect(substances.substances.count == 37)
+        #expect(substances.specialSubstances?.count == 2)
+        #expect(pack.cards.count == 39)
         #expect(!pack.gable.isEmpty)
 
         let mdma = try #require(pack.cards["mdma"])
@@ -65,6 +68,12 @@ struct DataPackDecodingTests {
         #expect(mdma.personal == .mgPerKg(male: 1.5, female: 1.3))
         #expect(mdma.content.overdose?.actions.isEmpty == false)
         #expect(mdma.reagents?.reactions.isEmpty == false)
+        #expect((mdma.aftercare?.count ?? 0) >= 3)
+        #expect(mdma.sources.contains { $0.id == "silins2007" })
+
+        let ketamine = try #require(pack.cards["ketamine"])
+        #expect((ketamine.aftercare?.count ?? 0) >= 2)
+        #expect(ketamine.sources.contains { $0.id == "jang2015" })
 
         let lsd = try #require(pack.cards["lsd"])
         #expect(lsd.details.pwEffects.isEmpty == false)
@@ -78,10 +87,17 @@ struct DataPackDecodingTests {
     }
 
     @Test func everyLocaleHasCardsAndEffects() throws {
-        let baseCount = try decodePack(SubstancesPack.self, "substances").substances.count
+        let enSubs = try decodePack(SubstancesPack.self, "substances")
+        let baseCount = enSubs.substances.count + (enSubs.specialSubstances?.count ?? 0)
         for locale in ["en", "fr", "de", "it"] {
             let cards = try decodePack(CardsPack.self, "cards", locale: locale)
             #expect(cards.cards.count == baseCount, "\(locale)")
+            #expect(cards.cards["tusi"]?.resolvedCardKind == "mixture", "\(locale)")
+            #expect(cards.cards["tusi"]?.isExcludedFromMatrix == true, "\(locale)")
+            #expect(cards.cards["tusi"]?.content.contraindications?.avoid.isEmpty == false, "\(locale)")
+            #expect(cards.cards["kambo"]?.resolvedCardKind == "non-psychoactive", "\(locale)")
+            #expect(cards.cards["kambo"]?.isExcludedFromMatrix == true, "\(locale)")
+            #expect(cards.cards["kambo"]?.content.contraindications?.avoid.isEmpty == false, "\(locale)")
             #expect(cards.cards.values.allSatisfy { $0.content.overdose != nil || $0.content.risks != nil }, "\(locale)")
 
             let effects = try decodePack(EffectsPack.self, "effects", locale: locale)
@@ -315,6 +331,27 @@ struct UniversalSearchAndRoutingTests {
         } else {
             Issue.record("Expected combo result for 'candy flip'")
         }
+
+        let allSearchable = subs.substances + (subs.specialSubstances ?? [])
+        let pink = UniversalSearchEngine.search(
+            query: "pink cocaine",
+            substances: allSearchable,
+            pairs: combos.pairs,
+            defaultKeys: meta.defaultSearchKeys ?? []
+        )
+        let tusiHit = try #require(pink.first)
+        #expect(tusiHit.cardKind == "mixture")
+        #expect(tusiHit.id == "sub-tusi")
+
+        let sapo = UniversalSearchEngine.search(
+            query: "sapo",
+            substances: allSearchable,
+            pairs: combos.pairs,
+            defaultKeys: meta.defaultSearchKeys ?? []
+        )
+        let kamboHit = try #require(sapo.first)
+        #expect(kamboHit.cardKind == "non-psychoactive")
+        #expect(kamboHit.id == "sub-kambo")
     }
 }
 

@@ -1,4 +1,5 @@
-import { getColumnByKey, getGroupLabels, type GroupName } from "../data/config";
+import type { CardGroupOrKind } from "../../../../packages/shared/lib/extension-types";
+import { getCardEntryByKey, getCardGroupOrKindLabel } from "../data/config";
 import { getAliases, getDisplayName, getDrugByKey } from "../data/drugs";
 import { getCardData, type CardData } from "../data/harm-reduction";
 import { getSubstanceStructure } from "../data/substances";
@@ -8,7 +9,7 @@ import { localePath } from "../i18n/locales";
 export type PrintCardData = {
   substanceKey: string;
   displayName: string;
-  group: GroupName | "unknown";
+  group: CardGroupOrKind | "unknown";
   groupLabel?: string;
   aliases: string[];
   card: CardData;
@@ -32,13 +33,13 @@ export function getPrintCardData(
   locale: Locale,
   siteOrigin = "https://psy.cards"
 ): PrintCardData {
-  const column = getColumnByKey(locale, substanceKey);
+  const entry = getCardEntryByKey(locale, substanceKey);
   const drug = getDrugByKey(substanceKey, locale);
   const displayName = (
     drug?.pretty_name ?? getDisplayName(substanceKey, locale)
   ).replace(/^N2O$/, "N₂O");
-  const groupLabel = column ? getGroupLabels(locale)[column.group] : undefined;
-  const slug = column?.slug ?? substanceKey;
+  const groupLabel = getCardGroupOrKindLabel(locale, entry);
+  const slug = entry?.slug ?? substanceKey;
   const cardUrl = new URL(localePath(locale, `/${slug}`), siteOrigin).href;
   const shortUrl = cardUrl.replace(/^https?:\/\//, "").replace(/\/$/, "");
   const aliases = distinctNames(getAliases(substanceKey, locale)).slice(0, 8);
@@ -46,7 +47,7 @@ export function getPrintCardData(
   return {
     substanceKey,
     displayName,
-    group: column?.group ?? "unknown",
+    group: entry?.group ?? "unknown",
     groupLabel,
     aliases,
     card: getCardData(substanceKey, locale),

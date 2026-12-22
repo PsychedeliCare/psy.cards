@@ -257,6 +257,12 @@ html[data-color-scheme="light"] .search-palette__backdrop {
   color: var(--color-fg-mute);
 }
 
+.search-palette__result-type--special {
+  border-color: color-mix(in oklab, var(--hue, var(--color-fg)) 48%, transparent);
+  background: color-mix(in oklab, var(--hue, var(--color-fg)) 15%, var(--color-ink-2));
+  color: color-mix(in oklab, var(--hue, var(--color-fg)) 84%, var(--color-fg));
+}
+
 .search-palette__result[data-unreviewed="true"] .search-palette__result-border {
   filter: saturate(var(--unreviewed-saturate));
   opacity: 0.72;

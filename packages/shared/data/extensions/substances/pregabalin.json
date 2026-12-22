@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "key": "pregabalin",
+  "slug": "pregabalin",
+  "mode": "add",
+  "label": "Pregabalin",
+  "group": "depressant",
+  "isClass": true,
+  "upstreamAliases": ["pregabalin", "gabapentin"],
+  "structure": {
+    "smiles": "CC(C)C[C@@H](CC(=O)O)CN",
+    "compound": "Pregabalin",
+    "representative": true
+  },
+  "classDescription": "Pregabalin covers gabapentinoids (pregabalin/Lyrica, gabapentin/Neurontin, mirogabalin)—structural GABA analogues that bind α2δ voltage-gated calcium channel subunits rather than GABA receptors, dampening excitatory neurotransmission and carrying severe respiratory-depression synergy with opioids and other depressants.",
+  "drug": {
+    "name": "pregabalin",
+    "pretty_name": "Pregabalin",
+    "aliases": [
+      "Lyrica",
+      "gabapentin",
+      "Neurontin",
+      "gabapentinoids",
+      "buds",
+      "gabbies",
+      "mirogabalin"
+    ],
+    "categories": ["depressant", "habit-forming"],
+    "formatted_dose": {
+      "Oral": {
+        "Threshold": "50-75 mg",
+        "Light": "75-150 mg",
+        "Common": "150-300 mg",
+        "Strong": "300-600 mg",
+        "Heavy": "600 mg+"
+      }
+    },
+    "dose_note": "Reference dosing shown for oral pregabalin (clinical maximum 600 mg/day). Unlike gabapentin—whose saturable gut transport reduces oral bioavailability from ~60% (at 300–900 mg) to ~33% (at 3600 mg; single oral doses: 300–600 mg light, 600–1200 mg common, 1200 mg+ strong)—pregabalin has ≥90% linear oral bioavailability regardless of dose, so large doses absorb in full. Mirogabalin is ~10–15× stronger by weight (5–30 mg). Wait a full 2 hours before judging effects: slow perceived onset drives dangerous redosing.",
+    "formatted_onset": {
+      "_unit": "minutes",
+      "Oral": "60-120"
+    },
+    "formatted_duration": {
+      "_unit": "hours",
+      "Oral": "6-12"
+    },
+    "formatted_aftereffects": {
+      "_unit": "hours",
+      "value": "6-18"
+    },
+    "formatted_effects": [
+      "Anxiety relief",
+      "Euphoria",
+      "Sedation",
+      "Disinhibition",
+      "Ataxia",
+      "Dizziness",
+      "Muscle twitching",
+      "Memory loss"
+    ],
+    "properties": {
+      "summary": "A class of α2δ-1/2 voltage-gated calcium channel ligands (pregabalin, gabapentin, mirogabalin) widely prescribed for neuropathic pain, epilepsy, and generalized anxiety. Despite being 3-substituted GABA derivatives, gabapentinoids have no direct affinity for GABA-A or GABA-B receptors; instead, binding to auxiliary α2δ subunits reduces presynaptic calcium influx and excitatory release of glutamate, noradrenaline, and substance P. Pregabalin absorbs linearly (≥90% bioavailability, excreted renally unchanged without CYP metabolism), producing alcohol/GHB-like disinhibition, sociability, ataxia, and at high doses prominent myoclonus and paradoxical seizures. Across Europe, gabapentinoids are major co-factors in fatal polydrug overdoses because they both reverse opioid respiratory tolerance and compound CNS depression with opioids, benzodiazepines, GHB/GBL, and alcohol. Tolerance builds within days, and abrupt cessation after regular use can trigger severe withdrawal, agitation, and tonic-clonic seizures.",
+      "after-effects": "6–18 hours (residual ataxia, grogginess, blurred vision, rebound anxiety or insomnia)",
+      "avoid": "Opioids, GHB/GBL, Tramadol, Benzodiazepines, Alcohol, Kratom, Amanita, DXM, MXE, PCP, Kava, NBOMes, Synthetic Cannabinoids",
+      "warning": "Major driver of European polydrug overdose deaths: even therapeutic doses can trigger fatal respiratory arrest when combined with opioids (reversing opioid tolerance) or other downers. Never stop daily or high-dose use abruptly—taper medically to prevent withdrawal seizures.",
+      "test-kits": "Pure pregabalin produces no colour change on Marquis, Mecke, Mandelin, or Liebermann reagents (unexpected colours indicate adulteration). Counterfeit loose or blister-packed '300 mg' capsules on illicit markets should be checked with fentanyl and nitazene test strips or lab drug checking."
+    },
+    "links": {
+      "experiences": "https://www.erowid.org/experiences/subs/exp_Pharms_Pregabalin.shtml"
+    },
+    "pweffects": {
+      "Amnesia": "https://psychonautwiki.org/wiki/Amnesia",
+      "Anxiety suppression": "https://psychonautwiki.org/wiki/Anxiety_suppression",
+      "Cognitive euphoria": "https://psychonautwiki.org/wiki/Cognitive_euphoria",
+      "Disinhibition": "https://psychonautwiki.org/wiki/Disinhibition",
+      "Dizziness": "https://psychonautwiki.org/wiki/Dizziness",
+      "Double vision": "https://psychonautwiki.org/wiki/Double_vision",
+      "Empathy, love, and sociability enhancement": "https://psychonautwiki.org/wiki/Empathy,_love,_and_sociability_enhancement",
+      "Information processing suppression": "https://psychonautwiki.org/wiki/Information_processing_suppression",
+      "Internal hallucinations": "https://psychonautwiki.org/wiki/Internal_hallucinations",
+      "Motor control loss": "https://psychonautwiki.org/wiki/Motor_control_loss",
+      "Muscle relaxation": "https://psychonautwiki.org/wiki/Muscle_relaxation",
+      "Muscle spasms": "https://psychonautwiki.org/wiki/Muscle_spasms",
+      "Pain relief": "https://psychonautwiki.org/wiki/Pain_relief",
+      "Physical euphoria": "https://psychonautwiki.org/wiki/Physical_euphoria",
+      "Respiratory depression": "https://psychonautwiki.org/wiki/Respiratory_depression",
+      "Sedation": "https://psychonautwiki.org/wiki/Sedation",
+      "Seizure suppression": "https://psychonautwiki.org/wiki/Seizure_suppression",
+      "Thought deceleration": "https://psychonautwiki.org/wiki/Thought_deceleration"
+    }
+  },
+  "harmReduction": {
+    "primaryRoute": "Oral",
+    "margin": null,
+    "dependence": {
+      "level": 3,
+      "editorial": true
+    },
+    "spacing": {},
+    "sourceIds": [
+      "field2006",
+      "bockbrader2010",
+      "hakkinen2014",
+      "chiappini2016",
+      "lyndon2017",
+      "bonnet2017",
+      "gomes2018",
+      "isoardi2020",
+      "evoy2021",
+      "rietjens2022",
+      "kalk2022"
+    ]
+  },
+  "sources": [
+    { "id": "field2006", "author": "Field MJ et al.", "title": "Identification of the alpha2-delta-1 subunit of voltage-dependent calcium channels as a molecular target for pain mediating the analgesic actions of pregabalin" },
+    { "id": "bockbrader2010", "author": "Bockbrader HN et al.", "title": "A comparison of the pharmacokinetics and pharmacodynamics of pregabalin and gabapentin" },
+    { "id": "hakkinen2014", "author": "Häkkinen M et al.", "title": "Profiles of pregabalin and gabapentin abuse by postmortem toxicology" },
+    { "id": "chiappini2016", "author": "Chiappini S, Schifano F", "title": "A Decade of Gabapentinoid Misuse: An Analysis of the European Medicines Agency's 'Suspected Adverse Drug Reactions' Database" },
+    { "id": "lyndon2017", "author": "Lyndon A et al.", "title": "Risk to heroin users of polydrug use of pregabalin or gabapentin" },
+    { "id": "bonnet2017", "author": "Bonnet U, Scherbaum N", "title": "How addictive are gabapentin and pregabalin? A systematic review" },
+    { "id": "gomes2018", "author": "Gomes T et al.", "title": "Pregabalin and the Risk for Opioid-Related Death: A Nested Case–Control Study" },
+    { "id": "isoardi2020", "author": "Isoardi KZ et al.", "title": "Pregabalin poisoning and rising recreational use: a retrospective observational series" },
+    { "id": "evoy2021", "author": "Evoy KE et al.", "title": "Abuse and Misuse of Pregabalin and Gabapentin: A Systematic Review Update" },
+    { "id": "rietjens2022", "author": "Rietjens SJ et al.", "title": "Pregabalin poisoning: Evaluation of dose-toxicity relationship" },
+    { "id": "kalk2022", "author": "Kalk NJ et al.", "title": "Fatalities associated with gabapentinoids in England (2004–2020)" }
+  ],
+  "review": {
+    "origin": "extension",
+    "peerReviewed": false,
+    "verificationStatus": "unreviewed",
+    "lastUpdated": "2026-12-22",
+    "authoredBy": "psy.cards research synthesis",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Awaiting clinical and harm-reduction peer review."
+  }
+}

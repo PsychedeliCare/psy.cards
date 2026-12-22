@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "key": "pcp",
+  "slug": "pcp",
+  "mode": "add",
+  "label": "PCP",
+  "group": "dissociative",
+  "isClass": true,
+  "upstreamAliases": [
+    "pcp",
+    "3-meo-pcp",
+    "3-ho-pcp",
+    "o-pce",
+    "3-meo-pce",
+    "3-ho-pce",
+    "4-meo-pcp",
+    "pce"
+  ],
+  "structure": {
+    "smiles": "C1CCC(CC1)(C2=CC=CC=C2)N3CCCCC3",
+    "compound": "Phencyclidine",
+    "representative": true
+  },
+  "classDescription": "PCP covers phencyclidine and potent PCP-type arylcyclohexylamines (3-MeO-PCP, 3-HO-PCP, O-PCE)—single-milligram NMDA antagonists with strong dopaminergic, sigma, or opioid activity and high risk of delayed mania, psychosis, and overdose.",
+  "drug": {
+    "name": "pcp",
+    "pretty_name": "PCP",
+    "aliases": [
+      "angel dust",
+      "phencyclidine",
+      "sherm",
+      "wet",
+      "3-MeO-PCP",
+      "3-HO-PCP",
+      "O-PCE",
+      "peace pill",
+      "hog",
+      "3-MeO-PCE",
+      "eticyclidone",
+      "2'-oxo-PCE",
+      "3-methoxyphencyclidine",
+      "3-hydroxyphencyclidine"
+    ],
+    "categories": ["dissociative", "habit-forming", "research-chemical"],
+    "formatted_dose": {
+      "Oral": {
+        "Threshold": "1-2 mg",
+        "Light": "2-5 mg",
+        "Common": "5-10 mg",
+        "Strong": "10-15 mg",
+        "Heavy": "15 mg+"
+      },
+      "Insufflated": {
+        "Threshold": "1-2 mg",
+        "Light": "2-4 mg",
+        "Common": "4-8 mg",
+        "Strong": "8-12 mg",
+        "Heavy": "12 mg+"
+      },
+      "Smoked": {
+        "Threshold": "1 mg",
+        "Light": "2-4 mg",
+        "Common": "4-8 mg",
+        "Strong": "8-12 mg",
+        "Heavy": "12 mg+"
+      }
+    },
+    "dose_note": "Reference dosing shown for pure phencyclidine (PCP). Single-milligram potency makes eyeballing impossible—powders require calibrated volumetric liquid dosing, especially 3-HO-PCP (common 2–6 mg, with high μ-opioid affinity), 3-MeO-PCP (common 4–8 mg), and O-PCE (common 5–12 mg). Dipped cigarettes ('sherm' / 'wet'—tobacco or cannabis soaked in liquid PCP solvent, often mislabeled as embalming fluid) deliver wildly uneven milligram loads per puff. Oral 3-MeO-PCP, 3-HO-PCP, and O-PCE take 45–90+ min to peak; redosing early frequently precipitates multi-day manic psychosis.",
+    "formatted_onset": {
+      "_unit": "minutes",
+      "Oral": "20-60",
+      "Insufflated": "5-15",
+      "Smoked": "2-5"
+    },
+    "formatted_duration": {
+      "_unit": "hours",
+      "Oral": "4-8",
+      "Insufflated": "4-6",
+      "Smoked": "4-6"
+    },
+    "formatted_aftereffects": {
+      "_unit": "hours",
+      "value": "12-48"
+    },
+    "formatted_effects": [
+      "Dissociation",
+      "Analgesia",
+      "Mental/Physical Stimulation",
+      "Euphoria",
+      "Confusion",
+      "Impaired coordination",
+      "Memory loss",
+      "Aggression"
+    ],
+    "properties": {
+      "summary": "Potent arylcyclohexylamine dissociatives acting as uncompetitive NMDA receptor antagonists alongside pronounced monoamine transporter (DAT/NET/SERT) and sigma-1/sigma-2 receptor activity—and, in the case of 3-HO-PCP, nanomolar μ-opioid receptor affinity. Unlike short-acting sedating ketamine, PCP and designer analogues (3-MeO-PCP, 3-HO-PCP, O-PCE) are active in single-milligram doses, last 4–8+ hours with a 12–48 hour elimination tail, and leave motor drive disinhibited during profound analgesia and amnesia. Strong delusions of sobriety and delayed oral peaks drive compulsive redosing, acute manic psychosis, hypertension, hyperthermia, seizures, and severe rhabdomyolysis.",
+      "after-effects": "12–48 hours (lingering dissociation, hypomania, insomnia, ataxia, cognitive fog; multi-day psychosis after binges)",
+      "avoid": "Alcohol, GHB/GBL, Opioids, Tramadol, Benzodiazepines, MAOIs, MDMA, DXM, x-MMC, Cocaine, Amphetamines, Synthetic Cannabinoids, NBOMes, 5-MeO-xxT, 2C-T-x",
+      "warning": "Never eyeball single-milligram powders (3-HO-PCP, 3-MeO-PCP, O-PCE) or smoke multiple puffs of 'wet'/'sherm' cigarettes without waiting. Profound pain numbness plus manic disinhibition causes severe injuries and rhabdomyolysis.",
+      "test-kits": "Pure PCP gives little to no colour change on Marquis, Mecke, Mandelin, or Simon's, and colorimetric kits cannot tell 3-MeO-PCP, 3-HO-PCP, and O-PCE apart or measure liquid 'wet' concentration. Use laboratory FTIR/GC-MS checking and fentanyl test strips."
+    },
+    "links": {
+      "experiences": "https://www.erowid.org/experiences/subs/exp_PCP.shtml"
+    },
+    "pweffects": {
+      "Amnesia": "https://psychonautwiki.org/wiki/Amnesia",
+      "Anxiety suppression": "https://psychonautwiki.org/wiki/Anxiety_suppression",
+      "Auditory distortion": "https://psychonautwiki.org/wiki/Auditory_distortion",
+      "Auditory hallucinations": "https://psychonautwiki.org/wiki/Auditory_hallucinations",
+      "Cognitive euphoria": "https://psychonautwiki.org/wiki/Cognitive_euphoria",
+      "Compulsive redosing": "https://psychonautwiki.org/wiki/Compulsive_redosing",
+      "Conceptual thinking": "https://psychonautwiki.org/wiki/Conceptual_thinking",
+      "Consciousness disconnection": "https://psychonautwiki.org/wiki/Consciousness_disconnection",
+      "Delusions": "https://psychonautwiki.org/wiki/Delusions",
+      "Depersonalization": "https://psychonautwiki.org/wiki/Depersonalization",
+      "Derealization": "https://psychonautwiki.org/wiki/Derealization",
+      "Disinhibition": "https://psychonautwiki.org/wiki/Disinhibition",
+      "Double vision": "https://psychonautwiki.org/wiki/Double_vision",
+      "Environmental cubism": "https://psychonautwiki.org/wiki/Environmental_cubism",
+      "External hallucinations": "https://psychonautwiki.org/wiki/External_hallucinations",
+      "Immersion enhancement": "https://psychonautwiki.org/wiki/Immersion_enhancement",
+      "Increased blood pressure": "https://psychonautwiki.org/wiki/Increased_blood_pressure",
+      "Increased heart rate": "https://psychonautwiki.org/wiki/Increased_heart_rate",
+      "Information processing suppression": "https://psychonautwiki.org/wiki/Information_processing_suppression",
+      "Internal hallucinations": "https://psychonautwiki.org/wiki/Internal_hallucinations",
+      "Mania": "https://psychonautwiki.org/wiki/Mania",
+      "Memory suppression": "https://psychonautwiki.org/wiki/Memory_suppression",
+      "Motor control loss": "https://psychonautwiki.org/wiki/Motor_control_loss",
+      "Perception of decreased weight": "https://psychonautwiki.org/wiki/Perception_of_decreased_weight",
+      "Perspective distortions": "https://psychonautwiki.org/wiki/Perspective_distortions",
+      "Physical autonomy": "https://psychonautwiki.org/wiki/Physical_autonomy",
+      "Psychosis": "https://psychonautwiki.org/wiki/Psychosis",
+      "Stimulation": "https://psychonautwiki.org/wiki/Stimulation",
+      "Tactile disconnection": "https://psychonautwiki.org/wiki/Tactile_disconnection",
+      "Tactile suppression": "https://psychonautwiki.org/wiki/Tactile_suppression",
+      "Thought acceleration": "https://psychonautwiki.org/wiki/Thought_acceleration",
+      "Time distortion": "https://psychonautwiki.org/wiki/Time_distortion",
+      "Visual disconnection": "https://psychonautwiki.org/wiki/Visual_disconnection"
+    }
+  },
+  "harmReduction": {
+    "primaryRoute": "Oral",
+    "margin": null,
+    "marginDanger": true,
+    "dependence": {
+      "level": 3,
+      "editorial": true
+    },
+    "spacing": {},
+    "sourceIds": [
+      "mccarron1981",
+      "itzhak1981",
+      "chaudieu1989",
+      "holland1998",
+      "bey2007",
+      "roth2013",
+      "morris2014",
+      "backberg2015",
+      "wallach2018",
+      "tang2018"
+    ]
+  },
+  "sources": [
+    { "id": "mccarron1981", "author": "McCarron MM et al.", "title": "Acute phencyclidine intoxication: incidence of clinical findings in 1,000 cases" },
+    { "id": "itzhak1981", "author": "Itzhak Y, Kalir A, Sarne Y", "title": "On the opioid nature of phencyclidine and its 3-hydroxy derivative" },
+    { "id": "chaudieu1989", "author": "Chaudieu I et al.", "title": "Role of the aromatic group in the inhibition of phencyclidine binding and dopamine uptake by PCP analogs" },
+    { "id": "holland1998", "author": "Holland JA et al.", "title": "Embalming fluid-soaked marijuana: new high or new guise for PCP?" },
+    { "id": "bey2007", "author": "Bey T, Patel A", "title": "Phencyclidine Intoxication and Adverse Effects: A Clinical and Pharmacological Review of an Illicit Drug" },
+    { "id": "roth2013", "author": "Roth BL et al.", "title": "The Ketamine Analogue Methoxetamine and 3- and 4-Methoxy Analogues of Phencyclidine Are High Affinity and Selective Ligands for the Glutamate NMDA Receptor" },
+    { "id": "morris2014", "author": "Morris H, Wallach J", "title": "From PCP to MXE: a comprehensive review of the non-medical use of dissociative drugs" },
+    { "id": "backberg2015", "author": "Bäckberg M, Beck O, Helander A", "title": "Phencyclidine analog use in Sweden—intoxication cases involving 3-MeO-PCP and 4-MeO-PCP from the STRIDA project" },
+    { "id": "wallach2018", "author": "Wallach J, Brandt SD", "title": "Phencyclidine-Based New Psychoactive Substances" },
+    { "id": "tang2018", "author": "Tang MHY et al.", "title": "Cluster of acute poisonings associated with an emerging ketamine analogue, 2-oxo-PCE" }
+  ],
+  "review": {
+    "origin": "extension",
+    "peerReviewed": false,
+    "verificationStatus": "unreviewed",
+    "lastUpdated": "2026-12-22",
+    "authoredBy": "psy.cards research synthesis",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Awaiting clinical and harm-reduction peer review."
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "key": "kambo",
+  "slug": "kambo",
+  "mode": "add",
+  "label": "Kambo",
+  "group": "non-psychoactive",
+  "cardKind": "non-psychoactive",
+  "excludeFromMatrix": true,
+  "isClass": false,
+  "upstreamAliases": [],
+  "searchOnlyAliases": [
+    "kambô",
+    "kambó",
+    "kampo",
+    "kampô",
+    "giant leaf frog",
+    "bicolor monkey frog",
+    "frog venom",
+    "frog poison",
+    "sapo frog",
+    "vacuna de la selva"
+  ],
+  "classDescription": "Kambo is the dried defensive skin secretion of the Amazonian giant leaf frog (Phyllomedusa bicolor). It is non-psychoactive—producing no classical psychedelic visions or hallucinations—and acts instead as an intense peripheral peptide shock (phyllocaerulein, phyllomedusin, sauvagine, dermorphins) causing rapid vasodilation, tachycardia, facial swelling, and forceful vomiting.",
+  "drug": {
+    "name": "kambo",
+    "pretty_name": "Kambo",
+    "aliases": [
+      "sapo",
+      "Phyllomedusa bicolor",
+      "giant monkey frog",
+      "frog medicine",
+      "vacina da floresta"
+    ],
+    "categories": ["non-psychoactive", "peptide secretion"],
+    "dose_note": "Kambo is not dosed orally in milligrams. Practitioners rehydrate dried frog secretion on a wooden stick and apply small dots ('points' or 'gates') onto freshly blistered superficial skin burns where the top epidermis is rubbed off, allowing rapid lymphatic absorption. Peptide concentration varies across sticks and harvests; always require 1 single test point first, keep total session water strictly at or below 1–1.5 L (never 3–6 L), and wipe dots off immediately if severe hypotension, chest pain, or confusion develops.",
+    "formatted_onset": {
+      "_unit": "minutes",
+      "Transdermal": "1-5"
+    },
+    "formatted_duration": {
+      "_unit": "minutes",
+      "Transdermal": "15-45"
+    },
+    "formatted_aftereffects": {
+      "_unit": "hours",
+      "value": "2-24"
+    },
+    "formatted_effects": [
+      "Intense flushing and heat wave",
+      "Pounding heart and blood-pressure swing",
+      "Facial and lip swelling",
+      "Forceful nausea, vomiting, and diarrhoea",
+      "Dizziness or brief fainting",
+      "Post-purge exhaustion (no hallucinations)"
+    ],
+    "properties": {
+      "summary": "The waxy cutaneous peptide secretion of the Amazonian tree frog Phyllomedusa bicolor, applied transdermally via superficial burn 'gates' in traditional indigenous hunting rituals and contemporary neo-shamanic 'detox' ceremonies. Unlike ayahuasca, iboga, or 5-MeO-DMT/Bufo toad venom, Kambo is non-psychoactive in the classical CNS sense: its bioactive peptides—phyllocaerulein (CCK/gastrin-like), phyllomedusin (tachykinin), sauvagine (CRF-like), and D-amino-acid opioid peptides (dermorphins, deltorphins)—drive an acute 15–45 minute autonomic, vasodilatory, and gastrointestinal purge. Published clinical and forensic reports document fatal and near-fatal complications including dilutional hyponatraemia with SIADH and cerebral oedema (driven by ritual consumption of 3–6 litres of water alongside peptide-stimulated ADH release), Boerhaave transmural esophageal rupture from violent retching, sudden cardiac arrest, and acute toxic hepatitis.",
+      "after-effects": "2–24 hours (fatigue, electrolyte depletion, burn-site soreness and scarring risk)",
+      "avoid": "Excess water (>1.5 L), Heart disease or arrhythmia, Aneurysms, MDMA, Ibogaine, Alcohol, GHB/GBL, Opioids, Benzodiazepines, Diuretics, Prolonged fasting, Pregnancy",
+      "warning": "Drinking several litres of water before or during Kambo causes life-threatening hyponatraemia and fatal brain swelling (SIADH). Never exceed 1–1.5 L total fluid, and never participate with any heart, blood-vessel, or esophageal condition.",
+      "test-kits": "Chemical reagent kits do not test frog peptide secretions. Harm reduction depends on strict medical screening, limiting water to ≤1.5 L with electrolytes, starting with a single test point, and keeping burn points superficial to prevent infection and keloid scarring."
+    }
+  },
+  "harmReduction": {
+    "primaryRoute": "Transdermal",
+    "margin": null,
+    "marginDanger": true,
+    "dependence": {
+      "level": 1,
+      "editorial": true
+    },
+    "spacing": {},
+    "sourceIds": [
+      "denbrave2014_kambo",
+      "nogueira2022_kambo",
+      "leban2016_siadh",
+      "tran2025_hyponatremia",
+      "robalinogonzaga2020_boerhaave",
+      "aquila2018_kambo",
+      "sacco2025_kambo",
+      "pogorzelska2017_hepatitis",
+      "alamos2020_kambo"
+    ]
+  },
+  "sources": [
+    {
+      "id": "denbrave2014_kambo",
+      "author": "den Brave PS, Bruins E, Bronkhorst MWGA",
+      "title": "Phyllomedusa bicolor skin secretion and the Kambô ritual",
+      "publication": "Journal of Venomous Animals and Toxins including Tropical Diseases 20:40, 2014",
+      "year": 2014,
+      "doi": "10.1186/1678-9199-20-40",
+      "url": "https://doi.org/10.1186/1678-9199-20-40"
+    },
+    {
+      "id": "nogueira2022_kambo",
+      "author": "Nogueira TAC, Kaefer IL, Sartim MA et al.",
+      "title": "The Amazonian kambô frog Phyllomedusa bicolor (Amphibia: Phyllomedusidae): Current knowledge on biology, phylogeography, toxinology, ethnopharmacology and medical aspects",
+      "publication": "Frontiers in Pharmacology 13:997318, 2022",
+      "year": 2022,
+      "doi": "10.3389/fphar.2022.997318",
+      "url": "https://doi.org/10.3389/fphar.2022.997318"
+    },
+    {
+      "id": "leban2016_siadh",
+      "author": "Leban V, Kozelj G, Brvar M",
+      "title": "The syndrome of inappropriate antidiuretic hormone secretion after giant leaf frog (Phyllomedusa bicolor) venom exposure",
+      "publication": "Toxicon 120:107–109, 2016",
+      "year": 2016,
+      "doi": "10.1016/j.toxicon.2016.07.007",
+      "url": "https://doi.org/10.1016/j.toxicon.2016.07.007"
+    },
+    {
+      "id": "tran2025_hyponatremia",
+      "author": "Tran CQ, Houston R, Marino MA, Schiraldi M",
+      "title": "Shamanic Kambô Frog Hyponatremic Toxicity Leading to Brain Death: A Case Report",
+      "publication": "Cureus 17(5):e83963, 2025",
+      "year": 2025,
+      "doi": "10.7759/cureus.83963",
+      "url": "https://doi.org/10.7759/cureus.83963"
+    },
+    {
+      "id": "robalinogonzaga2020_boerhaave",
+      "author": "Robalino Gonzaga E, Chamorro M, Ganti L, Schneider R",
+      "title": "Kambo Frog Poison as a Cause of Esophageal Rupture",
+      "publication": "Cureus 12(9):e10677, 2020",
+      "year": 2020,
+      "doi": "10.7759/cureus.10677",
+      "url": "https://doi.org/10.7759/cureus.10677"
+    },
+    {
+      "id": "aquila2018_kambo",
+      "author": "Aquila I, Gratteri S, Sacco MA et al.",
+      "title": "The Biological Effects of Kambo: Is There a Relationship Between its Administration and Sudden Death?",
+      "publication": "Journal of Forensic Sciences 63(3):965–968, 2018",
+      "year": 2018,
+      "doi": "10.1111/1556-4029.13641",
+      "url": "https://doi.org/10.1111/1556-4029.13641"
+    },
+    {
+      "id": "sacco2025_kambo",
+      "author": "Sacco MA, Gualtieri S, Spiliopoulou C, Sakelliadis EI, Verrina MC, Aquila I",
+      "title": "Kambo Administration and Its Association With Sudden Death: Clinical and Forensic Perspectives From a Systematic Review",
+      "publication": "Cureus 17(1):e77646, 2025",
+      "year": 2025,
+      "doi": "10.7759/cureus.77646",
+      "url": "https://doi.org/10.7759/cureus.77646"
+    },
+    {
+      "id": "pogorzelska2017_hepatitis",
+      "author": "Pogorzelska J, Łapiński TW",
+      "title": "Toxic hepatitis caused by the excretions of the Phyllomedusa bicolor frog – a case report",
+      "publication": "Clinical and Experimental Hepatology 3(1):33–34, 2017",
+      "year": 2017,
+      "doi": "10.5114/ceh.2017.65228",
+      "url": "https://doi.org/10.5114/ceh.2017.65228"
+    },
+    {
+      "id": "alamos2020_kambo",
+      "author": "Alamos MF, Walker RH, Miranda M",
+      "title": "Life-threatening risk of using Kambó in alternative medicine",
+      "publication": "Neurology: Clinical Practice 10(4):e35–e37, 2020",
+      "year": 2020,
+      "doi": "10.1212/CPJ.0000000000000749",
+      "url": "https://doi.org/10.1212/CPJ.0000000000000749"
+    }
+  ],
+  "review": {
+    "origin": "extension",
+    "peerReviewed": true,
+    "verificationStatus": "peer-reviewed",
+    "lastUpdated": "2026-12-22",
+    "authoredBy": "psy.cards literature review",
+    "reviewedBy": "psy.cards peer-reviewed literature synthesis",
+    "reviewedAt": "2026-12-22",
+    "reviewNotes": "Synthesized from peer-reviewed clinical toxicology and forensic literature (den Brave et al. 2014; Nogueira et al. 2022; Leban et al. 2016; Tran et al. 2025; Robalino Gonzaga et al. 2020; Aquila et al. 2018; Sacco et al. 2025; Pogorzelska & Łapiński 2017; Alamos et al. 2020)."
+  }
+}

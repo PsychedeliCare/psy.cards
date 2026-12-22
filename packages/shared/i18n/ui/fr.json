@@ -128,6 +128,19 @@
     "opioid": "Opioïdes",
     "cannabinoid": "Cannabinoïdes"
   },
+  "cardKinds": {
+    "mixture": "Mélange",
+    "non-psychoactive": "Non psychoactif",
+    "mixtureSubtitle": "Fiche mélange imprévisible",
+    "nonPsychoactiveSubtitle": "Fiche substance non psychoactive",
+    "mixtureDoseTitle": "Composition et dose",
+    "nonPsychoactiveDoseTitle": "Application et points",
+    "mixtureAvoidTitle": "Déjà un mélange — ne rien ajouter",
+    "contraindicationsTitle": "Contre-indications et mélanges",
+    "contraindicationsBtn": "Détails",
+    "mixtureMatrixNote": "Exclu du tableau des combinaisons à substance unique car chaque lot contient déjà un cocktail variable de plusieurs drogues. Toute substance ajoutée cumule des interactions imprévisibles.",
+    "nonPsychoactiveMatrixNote": "Exclu du tableau des substances psychoactives car il agit par choc peptidique périphérique sans effet psychédélique central classique. Ses dangers majeurs viennent de la surcharge hydrique, de la contrainte cardiaque et des contre-indications médicales ou médicamenteuses."
+  },
   "groupSummaries": {
     "stimulant": "Accélération du rythme cardiaque, transpiration, énergie, confiance, bien-être, excitation, euphorie, perte d'appétit, mâchoires serrées, pupilles dilatées, paranoïa, anxiété, sautes d'humeur, impuissance",
     "empathogen": "Sentiment d'appartenance, excitation, compréhension, transpiration, syndrome sérotoninergique, dysfonction érectile, chaleur, surchauffe, surdose, risque de déshydratation ou d'hyperhydratation",
@@ -521,6 +534,13 @@
       "cannabis": "Les réactifs colorimétriques ne s'appliquent pas à la fleur de cannabis. Si les effets semblent anormalement intenses ou courts, faites analyser pour détecter des cannabinoïdes de synthèse.",
       "synthetic-cannabinoids": "Les réactifs standard identifient rarement les cannabinoïdes de synthèse modernes (fleurs pulvérisées ou e-liquides). Privilégiez l'analyse en laboratoire."
     }
+  },
+  "aftercare": {
+    "title": "Après la prise et récupération",
+    "open": "Voir les tests, compléments et récupération",
+    "cautionBadge": "Règle de sécurité",
+    "evidenceBadge": "Niveau de preuve",
+    "disclaimer": "Repères de réduction des risques issus d'études évaluées par les pairs, pas un avis médical. Les études animales ou précliniques ne garantissent pas un effet protecteur chez l'humain."
   },
   "body": {
     "title": "Votre corps",

@@ -248,9 +248,19 @@ struct CardFrontView: View {
     }
 
     private func doseTile(narrow: Bool, compact: Bool) -> some View {
-        CardTile(compact: narrow || compact) {
+        let doseIcon: String = switch card.resolvedCardKind {
+        case "mixture": "flask-fill"
+        case "non-psychoactive": "drop-fill"
+        default: "scales-fill"
+        }
+        let doseTitleKey: String = switch card.resolvedCardKind {
+        case "mixture": "cardKinds.mixtureDoseTitle"
+        case "non-psychoactive": "cardKinds.nonPsychoactiveDoseTitle"
+        default: "card.dose"
+        }
+        return CardTile(compact: narrow || compact) {
             HStack(spacing: 4) {
-                TileHeading(icon: "scales-fill", title: store.t("card.dose"), iconColor: hue)
+                TileHeading(icon: doseIcon, title: store.t(doseTitleKey), iconColor: hue)
                 if !narrow, let reference = card.referenceName, card.primary?.chartable == true {
                     Text(reference)
                         .font(.system(size: 9.5, weight: .bold))
@@ -296,6 +306,30 @@ struct CardFrontView: View {
                     .padding(.horizontal, 1)
             } else if let primary = card.primary, let rows = primary.rows {
                 DoseListView(rows: rows)
+            } else if let breakdown = content.breakdown, !breakdown.isEmpty {
+                VStack(alignment: .leading, spacing: 3.5) {
+                    ForEach(breakdown) { row in
+                        HStack(alignment: .firstTextBaseline, spacing: 6) {
+                            Text(row.label)
+                                .font(.system(size: 10.5, weight: .heavy))
+                                .foregroundStyle(hue)
+                            Text(row.value)
+                                .font(.system(size: 10.5, weight: .semibold))
+                                .foregroundStyle(PsyCardsColors.inkSoft)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.horizontal, 6)
+                        .padding(.vertical, 3.5)
+                        .background(PsyCardsColors.fg.opacity(0.045), in: .rect(cornerRadius: 6, style: .continuous))
+                    }
+                    if let dose = content.dose {
+                        Text(dose)
+                            .font(.system(size: 11))
+                            .foregroundStyle(PsyCardsColors.fg)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
             } else if let dose = content.dose {
                 Text(dose)
                     .font(.system(size: 11.5))
@@ -1091,16 +1125,21 @@ struct CardBackView: View {
         let caution = card.cautionList
         let shownCaution = caution.count > maxCaution + 1 ? Array(caution.prefix(maxCaution)) : caution
         let hiddenCaution = caution.count - shownCaution.count
+        let contraindications = card.isExcludedFromMatrix ? content.contraindications : nil
+        let avoidTitleKey = card.isExcludedFromMatrix
+            ? (card.resolvedCardKind == "mixture" ? "cardKinds.mixtureAvoidTitle" : "cardKinds.contraindicationsTitle")
+            : "card.avoid"
+        let avoidBtnKey = card.isExcludedFromMatrix ? "cardKinds.contraindicationsBtn" : "substanceCard.combos"
 
         return CardTile(compact: true) {
             HStack(spacing: 6) {
-                TileHeading(icon: "prohibit-fill", title: store.t("card.avoid"), iconColor: hue)
+                TileHeading(icon: "prohibit-fill", title: store.t(avoidTitleKey), iconColor: hue)
                 Spacer(minLength: 4)
                 Button {
                     onOpenDetail(.combinations)
                 } label: {
                     HStack(spacing: 2.5) {
-                        Text(store.t("substanceCard.combos"))
+                        Text(store.t(avoidBtnKey))
                         PhIcon("caret-right-bold", size: 8.5)
                     }
                     .font(.system(size: 10, weight: .bold))
@@ -1114,7 +1153,40 @@ struct CardBackView: View {
                 .accessibilityIdentifier("all-combinations")
             }
 
-            if card.avoid.isEmpty {
+            if let contraindications {
+                FlowLayout(spacing: 4, lineSpacing: 4) {
+                    ForEach(contraindications.avoid) { item in
+                        let statusKey = item.resolvedStatusKey
+                        let statusIcon: String = switch statusKey {
+                        case "serotoninsyndrome": "flash"
+                        case "unsafe": "heartbeat"
+                        default: "warning-octagon"
+                        }
+                        Button {
+                            onOpenDetail(.combinations)
+                        } label: {
+                            HStack(spacing: 3.5) {
+                                StatusIcon(name: statusIcon, size: 12)
+                                Text(item.label)
+                                    .font(.system(size: 10.5, weight: .black))
+                            }
+                            .foregroundStyle(PsyCardsColors.ink(onStatus: statusKey))
+                            .padding(.leading, 6)
+                            .padding(.trailing, 8)
+                            .frame(minHeight: 23)
+                            .background(PsyCardsColors.status(statusKey), in: .capsule)
+                            .contentShape(.capsule)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+                if let extraCaution = contraindications.caution, !extraCaution.isEmpty {
+                    Text("\(Text("\(store.t("card.caution")):").fontWeight(.black).foregroundStyle(PsyCardsColors.caution)) \(extraCaution.joined(separator: ", "))")
+                        .font(.system(size: 10.5, weight: .semibold))
+                        .foregroundStyle(PsyCardsColors.inkSoft)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            } else if card.avoid.isEmpty {
                 tileText(store.t("card.avoidNone"), compact: compact)
             } else {
                 FlowLayout(spacing: 4, lineSpacing: 4) {
@@ -1168,7 +1240,7 @@ struct CardBackView: View {
                 }
             }
 
-            if !shownCaution.isEmpty {
+            if !card.isExcludedFromMatrix && !shownCaution.isEmpty {
                 FlowLayout(spacing: 3.5, lineSpacing: 2) {
                     Text("\(store.t("card.caution")):")
                         .font(.system(size: 10.5, weight: .black))

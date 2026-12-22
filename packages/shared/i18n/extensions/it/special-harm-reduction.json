@@ -1,0 +1,156 @@
+{
+  "tusi": {
+    "key": "Né 2C-B né cocaina: ogni polvere rosa è un mix ignoto di ketamina, MDMA e stimolanti.",
+    "breakdown": [
+      { "label": "Ketamina + MDMA", "value": "Base nella maggioranza dei campioni" },
+      { "label": "Caffeina / catinoni / meth", "value": "Stimolanti e tagli frequenti" },
+      { "label": "Vero 2C-B", "value": "Quasi mai presente (<5%)" }
+    ],
+    "dose": "Nessuna dose fissa sicura: i rapporti variano tra i lotti. Se assunto, provare solo 5–10 mg e attendere 45 min.",
+    "prepare": "I reagenti a goccia falliscono: colorante rosa e MDMA coprono le altre sostanze. Usa analisi di laboratorio e strisce fentanyl/nitazeni.",
+    "marginNote": "Cocktail poli-sostanza imprevedibile — i rapporti LD50 per singola sostanza non valgono",
+    "spacing": {
+      "value": "4–6 settimane",
+      "label": "tra le sessioni",
+      "text": "Quasi sempre contiene MDMA e ketamina: l'uso ravvicinato esaurisce la serotonina e danneggia la vescica."
+    },
+    "dependence": "Rapida tolleranza alla ketamina e forte impulso a ridosare dovuto agli stimolanti.",
+    "risks": [
+      {
+        "icon": "shuffle-bold",
+        "title": "Conflitto poli-sostanza",
+        "text": "Gli stimolanti mascherano la dissociazione, mentre la ketamina attenua i segnali di stress cardiaco e ipertermia."
+      },
+      {
+        "icon": "flask-fill",
+        "title": "Reagenti ciechi",
+        "text": "Colorante alimentare e reazioni multiple ingannano i kit domestici; possibili catinoni, meth o oppioidi nascosti."
+      },
+      {
+        "icon": "wind-fill",
+        "title": "Naso e vescica",
+        "text": "Sniffare polveri tinte e profumate lede le mucose; non condividere cannucce (epatite C); la ketamina lede la vescica."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Dolore al petto, tachicardia estrema, surriscaldamento o rigidità",
+        "Collasso improvviso, incapacità di muoversi o respiro lento",
+        "Panico grave, confusione, convulsioni o vomito sotto sedazione"
+      ],
+      "actions": [
+        "Chiama il 112 indicando «tusi / cocaina rosa — probabile ketamina + stimolanti»",
+        "Somministra naloxone se il respiro rallenta; metti in posizione laterale di sicurezza",
+        "Se accaldato o agitato, rinfresca in luogo tranquillo senza lasciarlo solo"
+      ]
+    },
+    "effects": [
+      {
+        "icon": "link-break-fill",
+        "label": "Dissociazione confusa"
+      },
+      {
+        "icon": "lightning-fill",
+        "label": "Stimolazione nervosa"
+      },
+      {
+        "icon": "heartbeat-fill",
+        "label": "Battito accelerato"
+      },
+      {
+        "icon": "repeat-bold",
+        "label": "Spinta a ridosare"
+      }
+    ],
+    "contraindications": {
+      "avoid": [
+        { "label": "Alcol", "statusKey": "dangerous", "targetSlug": "alcohol", "note": "Vomito grave, black-out e rischio di soffocamento con la ketamina" },
+        { "label": "GHB / GBL", "statusKey": "dangerous", "targetSlug": "ghb-gbl", "note": "Incoscienza e perdita letale delle vie aeree con la ketamina" },
+        { "label": "Oppioidi", "statusKey": "dangerous", "targetSlug": "opioids", "note": "Depressione respiratoria letale con ketamina o tagli sedativi" },
+        { "label": "IMAO", "statusKey": "serotoninsyndrome", "targetSlug": "maois", "note": "Sindrome serotoninergica e crisi ipertensiva con MDMA/catinoni" },
+        { "label": "MDMA / x-MMC", "statusKey": "dangerous", "targetSlug": "mdma", "note": "Somma MDMA/catinoni nascosti: ipertermia e aritmie" },
+        { "label": "Cocaina / speed", "statusKey": "unsafe", "targetSlug": "cocaine", "note": "Amplifica picchi pressori, vasocostrizione e sforzo cardiaco" },
+        { "label": "Benzodiazepine", "statusKey": "unsafe", "targetSlug": "benzodiazepines", "note": "Aggrava sedazione e perdita dei riflessi respiratori" }
+      ],
+      "caution": ["SSRI", "Tramadolo", "DXM", "Ketamina"],
+      "note": "Il tusi unisce già eccitanti e dissociativi nella stessa bustina. Aggiungere alcol, GHB, oppioidi o stimolanti è tra le prime cause di emergenza."
+    }
+  },
+  "kambo": {
+    "key": "Non è uno psichedelico — e bere litri d'acqua per la purga può causare edema cerebrale letale.",
+    "breakdown": [
+      { "label": "1 punto test prima", "value": "Valuta la reazione per 5–10 min" },
+      { "label": "2–5 punti ustionati", "value": "Punti cutanei superficiali (mai ingerire)" },
+      { "label": "Limite stretto d'acqua", "value": "Max 1–1,5 L totali (mai 3–6 L)" }
+    ],
+    "dose": "La potenza varia per bastoncino. Pretendi 1 punto test iniziale; rimuovi subito i punti se compaiono dolore al petto, svenimento o malessere grave.",
+    "prepare": "Dichiara farmaci e patologie. Bevi ≤1,5 L totali con elettroliti — rifiuta chi impone 3+ litri d'acqua o digiuni prolungati.",
+    "marginNote": "Decessi documentati per iponatriemia da acqua (SIADH), rottura esofagea e arresto cardiaco",
+    "spacing": {
+      "value": "Raramente",
+      "label": "niente cicli ravvicinati",
+      "text": "Sessioni ripetute in pochi giorni svuotano gli elettroliti, affaticano cuore e fegato e aumentano cicatrici e infezioni."
+    },
+    "dependence": "Nessuna: nausea intensa, vampate e vomito scoraggiano qualsiasi uso abituale.",
+    "risks": [
+      {
+        "icon": "drop-fill",
+        "title": "Intossicazione d'acqua (SIADH)",
+        "text": "I peptidi trattengono liquidi: bere molti litri fa crollare il sodio nel sangue causando convulsioni, edema cerebrale e morte."
+      },
+      {
+        "icon": "heartbeat-fill",
+        "title": "Cuore e vasi sanguigni",
+        "text": "Sbalzi pressori improvvisi e tachicardia possono innescare aritmie, sincope o arresto cardiaco."
+      },
+      {
+        "icon": "warning-fill",
+        "title": "Rottura esofagea e fegato",
+        "text": "Conati violenti hanno perforato l'esofago (sindrome di Boerhaave); segnalati casi di epatite tossica e infezioni delle ustioni."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Confusione, forte mal di testa, crampi o convulsioni (calo di sodio)",
+        "Forte dolore al petto o alla schiena dopo il vomito, o fiato corto",
+        "Collasso, polso irregolare o confusione che dura >45 minuti"
+      ],
+      "actions": [
+        "Rimuovi subito tutti i punti di kambo dalla pelle con un panno umido",
+        "FERMA immediatamente l'assunzione di acqua — non far bere altro",
+        "Chiama il 112 segnalando kambo e la quantità totale di acqua bevuta"
+      ]
+    },
+    "effects": [
+      {
+        "icon": "thermometer-hot-fill",
+        "label": "Calore e rossore intenso"
+      },
+      {
+        "icon": "heartbeat-fill",
+        "label": "Cuore martellante"
+      },
+      {
+        "icon": "smiley-sad-fill",
+        "label": "Vomito e purga intensa"
+      },
+      {
+        "icon": "cloud-fill",
+        "label": "Capogiri e gonfiore"
+      }
+    ],
+    "contraindications": {
+      "avoid": [
+        { "label": ">1,5 L d'acqua / digiuno", "statusKey": "dangerous", "note": "Causa iponatriemia da diluizione, SIADH ed edema cerebrale letale" },
+        { "label": "Cuore / pressione / aneurismi", "statusKey": "dangerous", "note": "Vasodilatazione brusca e tachicardia: rischio di arresto cardiaco o rottura vascolare" },
+        { "label": "Ibogaina", "statusKey": "dangerous", "note": "Perdita di elettroliti + prolungamento del QTc: aritmie letali" },
+        { "label": "MDMA (recente)", "statusKey": "dangerous", "targetSlug": "mdma", "note": "Aggrava SIADH / calo di sodio e stress cardiovascolare" },
+        { "label": "Alcol / GHB / oppioidi", "statusKey": "dangerous", "targetSlug": "alcohol", "note": "Vomito sotto sedazione + peptidi oppioidi dermorfine: rischio soffocamento" },
+        { "label": "Gravidanza / allattamento", "statusKey": "dangerous", "note": "Contrazioni della muscolatura liscia, ipotensione e passaggio peptidico" },
+        { "label": "Patologie esofagee / ulcere", "statusKey": "unsafe", "note": "Conati violenti rischiano perforazione esofagea di Boerhaave" }
+      ],
+      "caution": ["Diuretici e antipertensivi", "Benzodiazepine / astinenza", "Malattie epatiche o renali", "Epilessia / morbo di Addison"],
+      "note": "Il kambo non compare nella tabella psicoattiva, ma patologie mediche, sovraccarico d'acqua e sostanze recenti possono renderlo fatale."
+    }
+  }
+}

@@ -347,5 +347,355 @@
         "label": "Dysphoria or panic"
       }
     ]
+  },
+  "ibogaine": {
+    "key": "Can cause fatal heart arrhythmias even at medical doses—and resets opioid tolerance so fast that your old opioid dose can kill.",
+    "dose": "Purified Ibogaine HCl only (mg/kg; clinics give a 1–3 mg/kg test dose under ECG first). Raw root bark (~2–6% alkaloids) and TA extracts vary wildly.",
+    "prepare": "Never take without a 12-lead ECG, potassium/magnesium blood test, continuous heart monitoring and 48 hours of sober medical care.",
+    "marginNote": "Narrow cardiac margin — fatal QTc arrhythmias reported at therapeutic doses",
+    "spacing": {
+      "value": "Months+",
+      "label": "medical recovery",
+      "text": "Active metabolite noribogaine stays in the body for days (24–50 h half-life), prolonging QTc and insomnia long after visions fade."
+    },
+    "dependence": "Not habit-forming; studied medically to interrupt addiction, not taken repeatedly.",
+    "risks": [
+      {
+        "icon": "heartbeat-fill",
+        "title": "Cardiac arrest (QTc)",
+        "text": "Blocks cardiac hERG potassium channels, prolonging QTc for days and risking lethal Torsades de Pointes arrhythmia."
+      },
+      {
+        "icon": "skull-fill",
+        "title": "Opioid tolerance reset",
+        "text": "Drops opioid tolerance overnight: taking opioids during or returning to your previous dose afterwards is rapidly fatal."
+      },
+      {
+        "icon": "scales-fill",
+        "title": "Bark vs HCl potency",
+        "text": "Root bark (~2–7% ibogaine), TA extracts (~40–60%) and pure HCl differ up to 30×; CYP2D6 poor metabolizers face double exposure."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Fainting, irregular or slow pulse, palpitations, chest pain",
+        "Extreme ataxia, relentless vomiting, inability to stand",
+        "Slow or stopping breathing (especially if any opioid was taken)"
+      ],
+      "actions": [
+        "Call 112 immediately and state 'ibogaine — high risk of Long-QT / Torsades de Pointes'",
+        "Keep lying down in recovery position to prevent choking on vomit; be ready for CPR",
+        "Give naloxone too if any opioid could be involved"
+      ]
+    },
+    "effects": [
+      {
+        "icon": "eye-fill",
+        "label": "Waking dream visions"
+      },
+      {
+        "icon": "person-simple-run-fill",
+        "label": "Severe ataxia"
+      },
+      {
+        "icon": "smiley-sad-fill",
+        "label": "Nausea & vomiting"
+      },
+      {
+        "icon": "clock-countdown-fill",
+        "label": "24–36 h duration"
+      }
+    ]
+  },
+  "kanna": {
+    "key": "Sold legally as an herbal supplement, but acts strongly on serotonin: never mix with MAOIs, MDMA, x-MMC or SSRIs.",
+    "dose": "Chart shows standardized extract (~3–5% alkaloids; Zembrin is 25–50 mg oral). Raw fermented plant ('kougoed') needs ~5–10× more (250–500 mg oral); never snort raw plant.",
+    "prepare": "Check whether you have raw herb or standardized extract (e.g. MT55) and weigh on a milligram scale. Avoid multi-drug 'party capsules'.",
+    "spacing": {
+      "value": "Several days",
+      "label": "between sessions",
+      "text": "Frequent high-dose extract use builds serotonergic tolerance and can leave mild rebound fatigue, headache or flat mood."
+    },
+    "dependence": "Low dependence potential; daily extract use can cause mild tolerance and brief low mood on stopping.",
+    "risks": [
+      {
+        "icon": "lightning-fill",
+        "title": "Serotonin toxicity",
+        "text": "Potently blocks SERT and promotes monoamine release: dangerous serotonin syndrome risk with MAOIs, MDMA, x-MMC, DXM, tramadol or SSRIs."
+      },
+      {
+        "icon": "scales-fill",
+        "title": "Extract vs raw plant",
+        "text": "5% mesembrine extracts are 5–10× stronger than raw herb; dosing extract like raw powder causes intense nausea, dizziness and panic."
+      },
+      {
+        "icon": "wind-fill",
+        "title": "Snorting & party caps",
+        "text": "Snorting raw plant damages nasal tissue with fiber and oxalates, and 'legal party pills' sometimes hide undisclosed stimulants."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Tremors, heavy sweating, rigid or jerking muscles, fever (serotonin toxicity)",
+        "Severe dizziness, racing heart, flushing, intense nausea or vomiting",
+        "Agitation, confusion or panic after taking extract or mixing drugs"
+      ],
+      "actions": [
+        "Call 112 immediately for fever, muscle rigidity, tremors or confusion—name all drugs and medications taken",
+        "Move somewhere cool and quiet; cool down with damp cloths if overheated",
+        "Sit or lie in recovery position if dizzy or vomiting"
+      ]
+    },
+    "effects": [
+      {
+        "icon": "smiley-fill",
+        "label": "Warm mood lift"
+      },
+      {
+        "icon": "cloud-fill",
+        "label": "Anxiety relief"
+      },
+      {
+        "icon": "heart-fill",
+        "label": "Sociability"
+      },
+      {
+        "icon": "hand-fill",
+        "label": "Tactile warmth"
+      }
+    ]
+  },
+  "pregabalin": {
+    "key": "Never mix with opioids, benzos, GHB or alcohol—and wait a full 2 hours before taking more.",
+    "dose": "Swallowed pregabalin: 75–150 mg light, 150–300 mg common. Over 300 mg brings heavy unsteadiness and muscle jerks. Gabapentin needs larger mg doses (300–900 mg).",
+    "prepare": "Check sealed pharmacy blisters: loose '300 mg' street capsules can be fake. Don't snort capsule powder, and plan a safe ride home.",
+    "spacing": {
+      "value": "≥ 1 week",
+      "label": "between uses",
+      "text": "Tolerance builds within days. Never stop heavy daily use suddenly: taper with medical advice to avoid withdrawal seizures."
+    },
+    "dependence": "Fast tolerance; abrupt stopping after daily use can cause severe anxiety, insomnia and seizures.",
+    "risks": [
+      {
+        "icon": "wind-fill",
+        "title": "Stopped breathing",
+        "text": "Strips away opioid tolerance and stacks with benzos, GHB and alcohol—a leading factor in European overdose deaths."
+      },
+      {
+        "icon": "clock-fill",
+        "title": "Late peak & falls",
+        "text": "Takes 1–2 hours to peak. Redosing early leads to blackouts, severe loss of balance and sudden muscle jerks."
+      },
+      {
+        "icon": "lightning-fill",
+        "title": "Seizures",
+        "text": "Paradoxically triggers seizures in large overdoses—and also during sudden withdrawal after regular use."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Can't be woken; slow, shallow or snoring breathing",
+        "Violent muscle jerks, collapse or seizures",
+        "Severe confusion, double vision, unable to stand"
+      ],
+      "actions": [
+        "Call 112 for slow breathing, seizures or if they can't be woken",
+        "Give naloxone straight away if any opioid could be involved",
+        "Recovery position if drowsy or unconscious, and stay with them"
+      ]
+    },
+    "effects": [
+      {
+        "icon": "smiley-fill",
+        "label": "Anxiety relief"
+      },
+      {
+        "icon": "users-fill",
+        "label": "Disinhibition"
+      },
+      {
+        "icon": "moon-fill",
+        "label": "Sedation"
+      },
+      {
+        "icon": "cloud-fill",
+        "label": "Dizziness & ataxia"
+      }
+    ]
+  },
+  "kava": {
+    "key": "Stick to water-extracted peeled 'noble' root, and never combine it with alcohol.",
+    "dose": "Dose by kavalactones: 100–200 mg common (≤ 250 mg/day). Traditional strained noble root: 15–35 g in water over 1–3 shells, spaced 15–20 min apart.",
+    "prepare": "Buy certified noble root only (avoid 'tudei' varieties, stem peelings and solvent extracts). Best on a light stomach; skip alcohol and paracetamol.",
+    "spacing": {
+      "value": "Rest days",
+      "label": "for skin & liver",
+      "text": "Low addiction risk, but heavy daily drinking causes dry, scaly skin (kava dermopathy) that clears when you take a break."
+    },
+    "dependence": "Very low physical dependence; no classic withdrawal.",
+    "risks": [
+      {
+        "icon": "wine-fill",
+        "title": "Alcohol & downers",
+        "text": "With alcohol, kava strongly worsens impairment and raises liver-injury risk. With benzos or sleeping pills, it can cause deep sedation."
+      },
+      {
+        "icon": "leaf-fill",
+        "title": "Liver injury",
+        "text": "Rare but serious cases linked to solvent extracts, non-noble 'tudei' kava or aerial parts. Stop at once if urine darkens or eyes yellow."
+      },
+      {
+        "icon": "pill-fill",
+        "title": "Medications & skin",
+        "text": "Blocks several liver CYP enzymes, raising levels of many medicines. Heavy chronic use causes reversible scaly skin."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Unable to walk straight, double vision, heavy drowsiness",
+        "Repeated vomiting and dizziness",
+        "Later warning signs: dark urine, yellow skin/eyes, unusual fatigue"
+      ],
+      "actions": [
+        "Stop drinking; let them rest on their side (recovery position if very drowsy)",
+        "Call 112 if mixed with alcohol/pills and hard to wake, or breathing slows",
+        "See a doctor promptly for jaundice, dark urine or persistent abdominal pain"
+      ]
+    },
+    "effects": [
+      {
+        "icon": "smiley-fill",
+        "label": "Calm & clear mind"
+      },
+      {
+        "icon": "person-simple-fill",
+        "label": "Muscle relaxation"
+      },
+      {
+        "icon": "chat-circle-dots-fill",
+        "label": "Sociability"
+      },
+      {
+        "icon": "moon-fill",
+        "label": "Mild sedation"
+      }
+    ]
+  },
+  "pcp": {
+    "key": "Active in single milligrams and slow to peak when swallowed: never eyeball powder or redose early.",
+    "dose": "Use volumetric liquid dosing for powders (3-HO-PCP: 2–6 mg; 3-MeO-PCP: 4–8 mg). Dipped 'wet'/'sherm' cigarettes vary wildly: one tiny puff, wait 20 min.",
+    "prepare": "Stay indoors with a sober sitter, lock away the rest of your stash, and never mix with alcohol, opioids or stimulants.",
+    "marginNote": "Single-milligram potency — tiny weighing errors or dipped cigarettes easily overdose",
+    "spacing": {
+      "value": "Rarely",
+      "label": "weeks between sessions",
+      "text": "Long half-life (12–48 h) stacks across days: consecutive use triggers severe manic psychosis and bladder/muscle harm."
+    },
+    "dependence": "Strong delusions of sobriety and compulsive redosing easily spiral into multi-day binges.",
+    "risks": [
+      {
+        "icon": "scales-fill",
+        "title": "Milligram overdose & 'wet'",
+        "text": "Eyeballed 3-MeO/3-HO-PCP powders or dipped 'sherm' cigarettes deliver unpredictable, overwhelming doses."
+      },
+      {
+        "icon": "brain-fill",
+        "title": "Mania & psychosis",
+        "text": "Delayed onset and delusions of sobriety push redosing, causing multi-day agitation, delusions and blackouts."
+      },
+      {
+        "icon": "thermometer-hot-fill",
+        "title": "Overheating & muscle breakdown",
+        "text": "Severe agitation with total pain numbness causes rhabdomyolysis (kidney failure), seizures and hyperthermia."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Extreme agitation, paranoia or violent confusion",
+        "Very high temperature, rigid muscles, seizures",
+        "Unresponsive or slow breathing (especially 3-HO-PCP or with downers)"
+      ],
+      "actions": [
+        "Call 112 immediately for seizures, overheating, violence or unresponsiveness",
+        "Dim lights, cut noise, give space — don't forcefully pin them down",
+        "Recovery position if unconscious; cool gently with damp cloths"
+      ]
+    },
+    "effects": [
+      {
+        "icon": "link-break-fill",
+        "label": "Intense dissociation"
+      },
+      {
+        "icon": "bandaids-fill",
+        "label": "Pain numbness"
+      },
+      {
+        "icon": "lightning-fill",
+        "label": "Manic stimulation"
+      },
+      {
+        "icon": "smiley-nervous-fill",
+        "label": "Confusion"
+      }
+    ]
+  },
+  "methylphenidate": {
+    "key": "Don't crush or snort extended-release pills, and avoid alcohol: together they form ethylphenidate and strain the heart.",
+    "dose": "Immediate-release oral: 10–20 mg common. Focalin (dexmethylphenidate) is 2× stronger. Swallow Concerta/Medikinet whole (8–12 h).",
+    "prepare": "Eat beforehand, sip water, plan your sleep, and never share straws or inject crushed tablets.",
+    "spacing": {
+      "value": "Days off",
+      "label": "between non-medical uses",
+      "text": "Avoid all-night redosing binges: sleep deprivation rapidly worsens crash, anxiety, paranoia and heart strain."
+    },
+    "dependence": "Oral tablets have moderate risk; snorting gives a fast rush and crash that drives compulsive redosing.",
+    "risks": [
+      {
+        "icon": "pill-fill",
+        "title": "Crushing ER & tablet fillers",
+        "text": "Crushing Concerta/ER dumps the full 12 h dose at once. Talc and polymer binders damage nose tissue and ruin lungs if injected."
+      },
+      {
+        "icon": "wine-fill",
+        "title": "Alcohol → ethylphenidate",
+        "text": "Mixed with alcohol, the liver forms ethylphenidate and raises active drug levels ~40%, masking drunkenness and stressing the heart."
+      },
+      {
+        "icon": "heartbeat-fill",
+        "title": "Heart & MAOIs",
+        "text": "Dangerous blood-pressure crisis with MAOIs; heavy heart and vessel strain with cocaine, speed or cathinones."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Chest pain, racing or irregular heartbeat",
+        "Severe agitation, panic, hallucinations or tremor",
+        "Very high temperature, extreme blood pressure, seizures"
+      ],
+      "actions": [
+        "Call 112 for chest pain, seizures, collapse or overheating (mention ER/Concerta if taken)",
+        "Sit or lie somewhere quiet and cool; loosen tight clothing",
+        "Small sips of water; recovery position if unresponsive"
+      ]
+    },
+    "effects": [
+      {
+        "icon": "target-fill",
+        "label": "Sharp focus"
+      },
+      {
+        "icon": "lightning-fill",
+        "label": "Wakefulness"
+      },
+      {
+        "icon": "fork-knife-fill",
+        "label": "Appetite loss"
+      },
+      {
+        "icon": "heartbeat-fill",
+        "label": "Fast heart rate"
+      }
+    ]
   }
 }

@@ -16,7 +16,7 @@ struct UniversalSearchSheet: View {
     private var results: [UniversalSearchResult] {
         UniversalSearchEngine.search(
             query: query,
-            substances: store.substances,
+            substances: store.allSubstances,
             pairs: store.combosPack?.pairs ?? [],
             defaultKeys: store.defaultSearchKeys
         )
@@ -187,10 +187,21 @@ private struct SearchResultRow: View {
     @ViewBuilder
     private var trailingBadge: some View {
         switch item.kind {
-        case .substance:
-            Text(store.t("search.substance"))
-                .font(.caption2.weight(.semibold))
-                .foregroundStyle(PsyCardsColors.fgMute)
+        case let .substance(_, group):
+            if item.cardKind != "substance" {
+                let badgeHue = PsyCardsColors.group(group)
+                Text(store.t("cardKinds.\(item.cardKind)"))
+                    .font(.caption2.weight(.heavy))
+                    .foregroundStyle(PsyCardsColors.fg)
+                    .padding(.horizontal, 7.5)
+                    .padding(.vertical, 2.5)
+                    .background(badgeHue.opacity(0.16), in: .capsule)
+                    .overlay(Capsule().strokeBorder(badgeHue.opacity(0.48), lineWidth: 1))
+            } else {
+                Text(store.t("search.substance"))
+                    .font(.caption2.weight(.semibold))
+                    .foregroundStyle(PsyCardsColors.fgMute)
+            }
         case let .combo(_, _, _, _, statusKey, icon):
             HStack(spacing: 4) {
                 if item.isSlangMatch {

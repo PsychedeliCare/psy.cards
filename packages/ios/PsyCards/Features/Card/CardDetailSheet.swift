@@ -79,7 +79,7 @@ struct CardDetailSheet: View {
         case .timeline: "\(displayName) · \(store.t("card.effectsOverTime"))"
         case .effects: "\(displayName) · \(store.t("effects.subjectiveEffects"))"
         case .prepare: "\(displayName) · \(store.t("card.prepare"))"
-        case .combinations: "\(displayName) · \(store.t("substanceCard.combos"))"
+        case .combinations: "\(displayName) · \(store.t(card.isExcludedFromMatrix ? (card.resolvedCardKind == "mixture" ? "cardKinds.mixtureAvoidTitle" : "cardKinds.contraindicationsTitle") : "substanceCard.combos"))"
         case .dependence: "\(displayName) · \(store.t("card.dependence"))"
         case .help: "\(displayName) · \(store.t("card.help"))"
         case .emergency: "\(displayName) · \(store.t("card.emergency"))"
@@ -575,9 +575,12 @@ struct CardDetailSheet: View {
     private var prepareDetail: some View {
         let reactions = card.reagents?.reactions ?? []
         let strips = card.reagents?.strips ?? []
+        let aftercareItems = card.aftercare ?? []
         let caveatText: String? = card.reagents?.caveatKey.flatMap { key in
-            let resolved = store.t("reagents.substanceCaveats.\(key)")
-            return resolved == "reagents.substanceCaveats.\(key)" ? nil : resolved
+            let primary = store.t("reagents.caveats.\(key)")
+            if primary != "reagents.caveats.\(key)" { return primary }
+            let legacy = store.t("reagents.substanceCaveats.\(key)")
+            return legacy == "reagents.substanceCaveats.\(key)" ? nil : legacy
         }
 
         return ScrollView {
@@ -659,6 +662,91 @@ struct CardDetailSheet: View {
                     }
                 }
 
+                if !aftercareItems.isEmpty {
+                    CardTile {
+                        TileHeading(icon: "hand-heart-fill", title: store.t("aftercare.title"), iconColor: hue)
+                        VStack(alignment: .leading, spacing: 14) {
+                            ForEach(Array(aftercareItems.enumerated()), id: \.element.id) { index, item in
+                                if index > 0 {
+                                    Divider().opacity(0.35)
+                                }
+                                VStack(alignment: .leading, spacing: 7) {
+                                    HStack(alignment: .firstTextBaseline, spacing: 7) {
+                                        if let iconName = item.icon {
+                                            PhIcon(iconName, size: 14)
+                                                .foregroundStyle(hue)
+                                        }
+                                        Text(item.title)
+                                            .font(.subheadline.weight(.bold))
+                                            .foregroundStyle(PsyCardsColors.fg)
+                                            .fixedSize(horizontal: false, vertical: true)
+                                    }
+                                    Text(item.text)
+                                        .font(.footnote)
+                                        .foregroundStyle(PsyCardsColors.inkSoft)
+                                        .fixedSize(horizontal: false, vertical: true)
+                                    if let note = item.note, !note.isEmpty {
+                                        VStack(alignment: .leading, spacing: 4) {
+                                            HStack(spacing: 4) {
+                                                if item.isCaution {
+                                                    PhIcon("warning-fill", size: 12)
+                                                        .foregroundStyle(PsyCardsColors.unsafe)
+                                                }
+                                                Text(store.t(item.isCaution ? "aftercare.cautionBadge" : "aftercare.evidenceBadge"))
+                                                    .font(.caption2.weight(.heavy))
+                                                    .tracking(0.8)
+                                                    .textCase(.uppercase)
+                                                    .foregroundStyle(item.isCaution ? PsyCardsColors.unsafe : PsyCardsColors.fgMute)
+                                            }
+                                            Text(note)
+                                                .font(.caption)
+                                                .foregroundStyle(item.isCaution ? PsyCardsColors.fg : PsyCardsColors.fgMute)
+                                                .fixedSize(horizontal: false, vertical: true)
+                                        }
+                                        .padding(10)
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                        .background(
+                                            (item.isCaution ? PsyCardsColors.unsafe.opacity(0.12) : PsyCardsColors.fg.opacity(0.045)),
+                                            in: RoundedRectangle(cornerRadius: 10, style: .continuous)
+                                        )
+                                        .overlay(
+                                            RoundedRectangle(cornerRadius: 10, style: .continuous)
+                                                .strokeBorder(item.isCaution ? PsyCardsColors.unsafe.opacity(0.35) : PsyCardsColors.tileEdge)
+                                        )
+                                    }
+                                    if !item.sources.isEmpty {
+                                        FlowLayout(spacing: 6, lineSpacing: 6) {
+                                            ForEach(item.sources) { src in
+                                                if let url = src.link {
+                                                    Link(destination: url) {
+                                                        HStack(spacing: 5) {
+                                                            PhIcon("book-open-text-fill", size: 12)
+                                                                .foregroundStyle(hue)
+                                                            Text(src.label)
+                                                                .font(.caption.weight(.semibold))
+                                                                .foregroundStyle(PsyCardsColors.fg)
+                                                            PhIcon("arrow-up-right-bold", size: 10)
+                                                                .foregroundStyle(PsyCardsColors.fgMute)
+                                                        }
+                                                        .padding(.horizontal, 9)
+                                                        .padding(.vertical, 5)
+                                                        .background(PsyCardsColors.fg.opacity(0.06), in: .capsule)
+                                                        .overlay(Capsule().strokeBorder(PsyCardsColors.tileEdge))
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        Text(store.t("aftercare.disclaimer"))
+                            .font(.caption)
+                            .foregroundStyle(PsyCardsColors.fgMute)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+
                 let kdURL = card.details.knowdrugsUrl.flatMap(URL.init(string:))
                 let dwReagentsURL = card.details.dosewikiReagentsUrl.flatMap(URL.init(string:))
                 if kdURL != nil || dwReagentsURL != nil {
@@ -683,24 +771,89 @@ struct CardDetailSheet: View {
         }
     }
 
-    // MARK: 8. Combinations
+    // MARK: 8. Combinations (or non-matrix Contraindications)
 
+    @ViewBuilder
     private var combinationsDetail: some View {
-        let groups = store.comboGroups(for: card.key)
-        return ScrollView {
-            VStack(alignment: .leading, spacing: 0) {
-                ForEach(Array(groups.enumerated()), id: \.element.id) { index, group in
-                    ComboStatusRow(group: group) { partnerKey in
-                        dismiss()
-                        onSelectCombo(partnerKey)
+        if card.isExcludedFromMatrix {
+            let contra = card.content.contraindications
+            let matrixNote = contra?.note
+                ?? store.t(card.resolvedCardKind == "mixture" ? "cardKinds.mixtureMatrixNote" : "cardKinds.nonPsychoactiveMatrixNote")
+            ScrollView {
+                VStack(alignment: .leading, spacing: 14) {
+                    CardTile {
+                        Text(matrixNote)
+                            .font(.footnote)
+                            .foregroundStyle(PsyCardsColors.fgMute)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
-                    .padding(.vertical, 12)
-                    .overlay(alignment: .bottom) {
-                        if index < groups.count - 1 { Divider().opacity(0.5) }
+                    if let contra {
+                        ForEach(contra.avoid) { item in
+                            let statusKey = item.resolvedStatusKey
+                            let statusIcon: String = switch statusKey {
+                            case "serotoninsyndrome": "flash"
+                            case "unsafe": "heartbeat"
+                            default: "warning-octagon"
+                            }
+                            CardTile {
+                                HStack(spacing: 5) {
+                                    StatusIcon(name: statusIcon, size: 13)
+                                    Text(item.label)
+                                        .font(.caption.weight(.black))
+                                }
+                                .foregroundStyle(PsyCardsColors.ink(onStatus: statusKey))
+                                .padding(.leading, 8)
+                                .padding(.trailing, 10)
+                                .padding(.vertical, 4)
+                                .background(PsyCardsColors.status(statusKey), in: .capsule)
+
+                                if let note = item.note {
+                                    Text(note)
+                                        .font(.footnote)
+                                        .foregroundStyle(PsyCardsColors.inkSoft)
+                                        .fixedSize(horizontal: false, vertical: true)
+                                }
+                            }
+                        }
+                        if let cautionList = contra.caution, !cautionList.isEmpty {
+                            CardTile {
+                                Text(store.t("card.caution"))
+                                    .font(.caption.weight(.heavy))
+                                    .foregroundStyle(PsyCardsColors.caution)
+                                FlowLayout(spacing: 6, lineSpacing: 6) {
+                                    ForEach(cautionList, id: \.self) { item in
+                                        Text(item)
+                                            .font(.caption.weight(.bold))
+                                            .foregroundStyle(PsyCardsColors.fg)
+                                            .padding(.horizontal, 10)
+                                            .padding(.vertical, 4.5)
+                                            .background(PsyCardsColors.caution.opacity(0.14), in: .capsule)
+                                            .overlay(Capsule().strokeBorder(PsyCardsColors.caution.opacity(0.42)))
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
+                .padding(20)
             }
-            .padding(20)
+        } else {
+            let groups = store.comboGroups(for: card.key)
+            ScrollView {
+                VStack(alignment: .leading, spacing: 0) {
+                    ForEach(Array(groups.enumerated()), id: \.element.id) { index, group in
+                        ComboStatusRow(group: group) { partnerKey in
+                            dismiss()
+                            onSelectCombo(partnerKey)
+                        }
+                        .padding(.vertical, 12)
+                        .overlay(alignment: .bottom) {
+                            if index < groups.count - 1 { Divider().opacity(0.5) }
+                        }
+                    }
+                }
+                .padding(20)
+            }
         }
     }
 

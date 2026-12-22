@@ -114,6 +114,11 @@ const extDrugLabelModules = import.meta.glob<Record<string, string>>(
   { eager: true, import: "default" }
 );
 
+const extSpecialDrugLabelModules = import.meta.glob<Record<string, string>>(
+  "../../../../packages/shared/i18n/extensions/*/special-drug-labels.json",
+  { eager: true, import: "default" }
+);
+
 const extComboNoteModules = import.meta.glob<Record<string, OverlayEntry>>(
   "../../../../packages/shared/i18n/extensions/*/combo-notes.json",
   { eager: true, import: "default" }
@@ -121,6 +126,11 @@ const extComboNoteModules = import.meta.glob<Record<string, OverlayEntry>>(
 
 const extClassDescModules = import.meta.glob<Record<string, OverlayEntry>>(
   "../../../../packages/shared/i18n/extensions/*/class-descriptions.json",
+  { eager: true, import: "default" }
+);
+
+const extSpecialClassDescModules = import.meta.glob<Record<string, OverlayEntry>>(
+  "../../../../packages/shared/i18n/extensions/*/special-class-descriptions.json",
   { eager: true, import: "default" }
 );
 
@@ -194,10 +204,15 @@ function getMergedClassDescriptions(locale: Locale): Record<string, OverlayEntry
       extClassDescModules,
       `/i18n/extensions/${locale}/class-descriptions.json`
     );
-    mergedClassDescCache.set(
-      locale,
-      ext ? { ...classDescByLocale[locale], ...ext } : classDescByLocale[locale]
+    const special = findLocaleGlob(
+      extSpecialClassDescModules,
+      `/i18n/extensions/${locale}/special-class-descriptions.json`
     );
+    mergedClassDescCache.set(locale, {
+      ...classDescByLocale[locale],
+      ...(ext ?? {}),
+      ...(special ?? {}),
+    });
   }
   return mergedClassDescCache.get(locale)!;
 }
@@ -209,9 +224,14 @@ export function getLocaleBundle(locale: Locale): LocaleBundle {
       extDrugLabelModules,
       `/i18n/extensions/${locale}/drug-labels.json`
     );
+    const extSpecialDrugLabels = findLocaleGlob(
+      extSpecialDrugLabelModules,
+      `/i18n/extensions/${locale}/special-drug-labels.json`
+    );
     const drugLabels = mergeDrugLabels(tripsit.drugs, {
       ...drugLabelsAugment[locale],
       ...(extDrugLabels ?? {}),
+      ...(extSpecialDrugLabels ?? {}),
     });
 
     localeBundleCache.set(locale, {

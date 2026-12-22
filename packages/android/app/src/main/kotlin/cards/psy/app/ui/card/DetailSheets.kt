@@ -1008,24 +1008,80 @@ private fun EffectsDetailSheet(card: SubstanceCard, onOpenEffect: (String) -> Un
 
 // -------------------------------------------------- 8. Combinations (all 29 partners)
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun CombinationsDetailSheet(card: SubstanceCard, onSelectCombo: (String) -> Unit, onClose: () -> Unit) {
     val pack = LocalPack.current
     val hue = cardAccent(card)
     val name = formatSubstanceTitle(card.displayName)
     val groups = remember(pack, card.key) { pack.comboGroups(card.key) }
+    val sheetTitle = if (card.excludeFromMatrix) {
+        pack.t(if (card.cardKind == "mixture") "cardKinds.mixtureAvoidTitle" else "cardKinds.contraindicationsTitle")
+    } else {
+        pack.t("substanceCard.combos")
+    }
 
     DetailSheetFrame(
         kicker = name,
-        title = pack.t("substanceCard.combos"),
+        title = sheetTitle,
         accent = hue,
         footerMeta = name,
         onClose = onClose,
     ) {
-        Column {
-            groups.forEachIndexed { index, group ->
-                ComboStatusRow(group, onSelectCombo)
-                if (index < groups.size - 1) HorizontalDivider(color = PsyColors.fg.copy(alpha = 0.08f))
+        if (card.excludeFromMatrix) {
+            val contra = card.content.contraindications
+            val matrixNote = contra?.note
+                ?: pack.t(if (card.cardKind == "mixture") "cardKinds.mixtureMatrixNote" else "cardKinds.nonPsychoactiveMatrixNote")
+            CardTile {
+                Text(matrixNote, fontSize = 13.5.sp, lineHeight = 19.sp, color = PsyColors.fgMute)
+            }
+            contra?.avoid?.forEach { item ->
+                val chipColor = PsyColors.status(item.statusKey)
+                val textColor = PsyColors.inkOnStatus(item.statusKey)
+                val statusIcon = when (item.statusKey) {
+                    "serotoninsyndrome" -> "flash"
+                    "unsafe" -> "heartbeat"
+                    else -> "warning-octagon"
+                }
+                CardTile {
+                    Row(
+                        Modifier
+                            .background(chipColor, CircleShape)
+                            .padding(start = 8.dp, end = 10.dp, top = 4.dp, bottom = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(5.dp),
+                    ) {
+                        StatusIcon(statusIcon, size = 14.dp, tint = textColor)
+                        Text(item.label, fontSize = 12.5.sp, fontWeight = FontWeight.Black, color = textColor)
+                    }
+                    item.note?.let { Text(it, fontSize = 13.5.sp, lineHeight = 19.sp, color = PsyColors.inkSoft) }
+                }
+            }
+            if (!contra?.caution.isNullOrEmpty()) {
+                CardTile {
+                    Subhead(pack.t("card.caution"))
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        contra!!.caution.forEach { item ->
+                            Text(
+                                item,
+                                fontSize = 12.5.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = PsyColors.fg,
+                                modifier = Modifier
+                                    .background(PsyColors.status("caution").copy(alpha = 0.14f), CircleShape)
+                                    .border(1.dp, PsyColors.status("caution").copy(alpha = 0.42f), CircleShape)
+                                    .padding(horizontal = 10.dp, vertical = 4.5.dp),
+                            )
+                        }
+                    }
+                }
+            }
+        } else {
+            Column {
+                groups.forEachIndexed { index, group ->
+                    ComboStatusRow(group, onSelectCombo)
+                    if (index < groups.size - 1) HorizontalDivider(color = PsyColors.fg.copy(alpha = 0.08f))
+                }
             }
         }
     }
@@ -1689,6 +1745,112 @@ private fun PrepareDetailSheet(card: SubstanceCard, onClose: () -> Unit) {
                 if (reactions.isNotEmpty()) {
                     Text(pack.t("reagents.caveat"), fontSize = 12.sp, lineHeight = 16.sp, color = PsyColors.fgMute)
                 }
+            }
+        }
+
+        if (card.aftercare.isNotEmpty()) {
+            CardTile {
+                TileHeading("hand-heart-fill", pack.t("aftercare.title"), iconColor = hue)
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    card.aftercare.forEachIndexed { index, item ->
+                        if (index > 0) {
+                            DashedDivider()
+                        }
+                        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(7.dp),
+                            ) {
+                                item.icon?.let { iconName ->
+                                    PhIcon(iconName, size = 14.dp, tint = hue)
+                                }
+                                Text(
+                                    item.title,
+                                    fontSize = 13.5.sp,
+                                    lineHeight = 18.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = PsyColors.fg,
+                                )
+                            }
+                            Text(
+                                item.text,
+                                fontSize = 13.sp,
+                                lineHeight = 18.5.sp,
+                                color = PsyColors.inkSoft,
+                            )
+                            item.note?.takeIf { it.isNotBlank() }?.let { note ->
+                                val cautionColor = PsyColors.status("unsafe")
+                                val noteShape = RoundedCornerShape(10.dp)
+                                Column(
+                                    Modifier
+                                        .fillMaxWidth()
+                                        .background(
+                                            if (item.isCaution) cautionColor.copy(alpha = 0.12f) else PsyColors.fg.copy(alpha = 0.045f),
+                                            noteShape,
+                                        )
+                                        .border(
+                                            1.dp,
+                                            if (item.isCaution) cautionColor.copy(alpha = 0.35f) else PsyColors.tileEdge,
+                                            noteShape,
+                                        )
+                                        .padding(horizontal = 10.dp, vertical = 8.dp),
+                                    verticalArrangement = Arrangement.spacedBy(3.dp),
+                                ) {
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                                    ) {
+                                        if (item.isCaution) {
+                                            PhIcon("warning-fill", size = 12.dp, tint = cautionColor)
+                                        }
+                                        Text(
+                                            pack.t(if (item.isCaution) "aftercare.cautionBadge" else "aftercare.evidenceBadge").uppercase(),
+                                            fontSize = 10.sp,
+                                            fontWeight = FontWeight.Black,
+                                            letterSpacing = 0.8.sp,
+                                            color = if (item.isCaution) cautionColor else PsyColors.fgMute,
+                                        )
+                                    }
+                                    Text(
+                                        note,
+                                        fontSize = 12.sp,
+                                        lineHeight = 16.5.sp,
+                                        color = if (item.isCaution) PsyColors.fg else PsyColors.fgMute,
+                                    )
+                                }
+                            }
+                            if (item.sources.isNotEmpty()) {
+                                FlowRow(
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                                ) {
+                                    item.sources.forEach { src ->
+                                        Surface(
+                                            onClick = { uri.openUri(src.url) },
+                                            shape = CircleShape,
+                                            color = PsyColors.fg.copy(alpha = 0.06f),
+                                            contentColor = PsyColors.fg,
+                                            border = BorderStroke(1.dp, PsyColors.tileEdge),
+                                        ) {
+                                            Row(
+                                                Modifier
+                                                    .defaultMinSize(minHeight = 30.dp)
+                                                    .padding(horizontal = 10.dp, vertical = 4.dp),
+                                                verticalAlignment = Alignment.CenterVertically,
+                                                horizontalArrangement = Arrangement.spacedBy(5.dp),
+                                            ) {
+                                                PhIcon("book-open-text-fill", size = 12.dp, tint = hue)
+                                                Text(src.label, fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold, color = PsyColors.fg)
+                                                PhIcon("arrow-up-right-bold", size = 10.dp, tint = PsyColors.fgMute)
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                Text(pack.t("aftercare.disclaimer"), fontSize = 11.5.sp, lineHeight = 15.5.sp, color = PsyColors.fgMute)
             }
         }
 

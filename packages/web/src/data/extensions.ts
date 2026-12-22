@@ -11,6 +11,7 @@ import combosJson from "../../../../packages/shared/data/extensions/combos.json"
 import {
   TRIPSIT_REVIEW_META,
   canonicalPairKey,
+  isSpecialCardExtension,
   normalizeReviewMeta,
   resolveExtensionSources,
   type ExtensionComboEntry,
@@ -48,7 +49,7 @@ const orderedSubstances: ExtensionSubstanceFile[] = [];
   }
 
   const seen = new Set<string>();
-  for (const key of manifest.substances ?? []) {
+  for (const key of [...(manifest.substances ?? []), ...(manifest.specialCards ?? [])]) {
     const entry = discovered.get(key);
     if (!entry || seen.has(entry.key)) continue;
     seen.add(entry.key);
@@ -79,8 +80,34 @@ export function getExtensionManifest(): ExtensionManifestFile {
   return manifest;
 }
 
+const mergedSources: Record<string, ExtensionSourceRecord> = {
+  ...(sourcesFile.sources ?? {}),
+};
+for (const sub of orderedSubstances) {
+  for (const ref of sub.sources ?? []) {
+    if (ref.id && !mergedSources[ref.id] && ref.author && ref.title) {
+      mergedSources[ref.id] = {
+        author: ref.author,
+        title: ref.title,
+        publication: ref.publication,
+        year: ref.year,
+        url: ref.url,
+        doi: ref.doi,
+      };
+    }
+  }
+}
+
 export function getExtensionSubstances(): ExtensionSubstanceFile[] {
   return orderedSubstances;
+}
+
+export function getMatrixExtensionSubstances(): ExtensionSubstanceFile[] {
+  return orderedSubstances.filter((sub) => !isSpecialCardExtension(sub));
+}
+
+export function getSpecialCardExtensions(): ExtensionSubstanceFile[] {
+  return orderedSubstances.filter((sub) => isSpecialCardExtension(sub));
 }
 
 export function getExtensionSubstance(key: string): ExtensionSubstanceFile | undefined {
@@ -99,7 +126,7 @@ export function getExtensionCombo(keyA: string, keyB: string): ExtensionComboEnt
 }
 
 export function getExtensionSources(): Record<string, ExtensionSourceRecord> {
-  return sourcesFile.sources ?? {};
+  return mergedSources;
 }
 
 export function getResolvedExtensionComboSources(

@@ -173,7 +173,7 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
       </section>
     )}
 
-    {hasExternalLinks && links && (
+    {hasExternalLinks && (
       <section class="psy-popover__tile">
         <h4 class="psy-popover__subhead">{t(locale, ui, "substanceCard.more")}</h4>
         <ul class="psy-popover__links">
@@ -698,6 +698,55 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
         </section>
       )}
 
+      {data.aftercare.length > 0 && (
+        <section class="psy-popover__tile psy-aftercare" aria-labelledby={`${uid}-aftercare-head`}>
+          <h4 class="psy-popover__subhead psy-aftercare__head" id={`${uid}-aftercare-head`}>
+            <Icon name="ph:hand-heart-fill" aria-hidden="true" />
+            {t(locale, ui, "aftercare.title")}
+          </h4>
+          <ul class="psy-aftercare__list">
+            {data.aftercare.map((item) => (
+              <li class="psy-aftercare__item">
+                <p class="psy-aftercare__title">
+                  {item.icon && <Icon name={`ph:${item.icon}`} aria-hidden="true" />}
+                  <strong>{item.title}</strong>
+                </p>
+                <p class="psy-aftercare__text">{item.text}</p>
+                {item.note && (
+                  <p class:list={["psy-aftercare__note", item.noteKind === "caution" ? "is-caution" : "is-evidence"]}>
+                    <span class="psy-aftercare__badge">
+                      {item.noteKind === "caution" && <Icon name="ph:warning-fill" aria-hidden="true" />}
+                      {t(locale, ui, item.noteKind === "caution" ? "aftercare.cautionBadge" : "aftercare.evidenceBadge")}
+                    </span>
+                    <span>{item.note}</span>
+                  </p>
+                )}
+                {item.sources.length > 0 && (
+                  <ul class="psy-aftercare__citations">
+                    {item.sources.map((src) => (
+                      <li>
+                        <a
+                          href={src.url}
+                          target="_blank"
+                          rel="noreferrer noopener"
+                          class="psy-aftercare__cite"
+                          title={`${src.title}${src.publication ? ` — ${src.publication}` : ""}`}
+                        >
+                          <Icon name="ph:book-open-text-fill" aria-hidden="true" />
+                          <span>{src.label}</span>
+                          <Icon name="ph:arrow-up-right-bold" aria-hidden="true" />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ul>
+          <p class="psy-popover__note">{t(locale, ui, "aftercare.disclaimer")}</p>
+        </section>
+      )}
+
       {(powderHref || mushroomsToolHref || knowdrugsUrl || dosewikiReagentsUrl) && (
         <div class="psy-extra-row">
           {powderHref && (
@@ -853,12 +902,16 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
   </div>
 )}
 
-<!-- All combinations (24 pairs grouped by risk) -->
+<!-- All combinations (24 pairs grouped by risk) or special-card contraindications -->
 <div class="psy-popover" id={`${uid}-pop-combos`} popover="manual" data-popover-slug="combinations">
   <header class="psy-popover__head">
     <div class="psy-popover__titles">
       <p class="psy-popover__kicker">{displayName}</p>
-      <h3>{t(locale, ui, "substanceCard.combos")}</h3>
+      <h3>
+        {data.excludeFromMatrix
+          ? t(locale, ui, data.cardKind === "mixture" ? "cardKinds.mixtureAvoidTitle" : "cardKinds.contraindicationsTitle")
+          : t(locale, ui, "substanceCard.combos")}
+      </h3>
     </div>
     <button type="button" class="psy-popover__close" popovertarget={`${uid}-pop-combos`} popovertargetaction="hide" aria-label={closeLabel}>
       <Icon name="ph:x-bold" aria-hidden="true" />
@@ -866,9 +919,64 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
   </header>
 
   <div class="psy-popover__sheet">
-  <div class="psy-popover__body psy-popover__body--combos">
-    <SubstanceComboTable substanceKey={data.key} locale={locale} />
-  </div>
+  {data.excludeFromMatrix ? (
+    <div class="psy-popover__body">
+      <section class="psy-popover__tile">
+        <p class="psy-popover__note">
+          {data.content.contraindications?.note ??
+            t(locale, ui, data.cardKind === "mixture" ? "cardKinds.mixtureMatrixNote" : "cardKinds.nonPsychoactiveMatrixNote")}
+        </p>
+      </section>
+      {data.content.contraindications && (
+        <section class="psy-popover__tile">
+          <ul class="psy-contra-list">
+            {data.content.contraindications.avoid.map((item) => {
+              const statusKey = item.statusKey ?? "dangerous";
+              const targetHref = item.targetSlug ? localePath(locale, `/${item.targetSlug}`) : undefined;
+              const phIcon =
+                statusKey === "serotoninsyndrome"
+                  ? "ph:lightning-fill"
+                  : statusKey === "unsafe"
+                    ? "ph:heartbeat-fill"
+                    : "ph:warning-octagon-fill";
+              return (
+                <li class="psy-contra-item">
+                  <div class={`psy-contra-item__head status-${statusKey}`}>
+                    {targetHref ? (
+                      <a href={targetHref} data-substance={targetHref} class="psy-avoid__chip psy-contra-item__chip status-surface cell-text">
+                        <Icon name={phIcon} aria-hidden="true" />
+                        {item.label}
+                      </a>
+                    ) : (
+                      <span class="psy-avoid__chip status-surface cell-text">
+                        <Icon name={phIcon} aria-hidden="true" />
+                        {item.label}
+                      </span>
+                    )}
+                  </div>
+                  {item.note && <p class="psy-contra-item__note">{item.note}</p>}
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
+      {data.content.contraindications?.caution && data.content.contraindications.caution.length > 0 && (
+        <section class="psy-popover__tile">
+          <h4 class="psy-popover__subhead">{t(locale, ui, "card.caution")}</h4>
+          <ul class="psy-contra-caution">
+            {data.content.contraindications.caution.map((cautionItem) => (
+              <li>{cautionItem}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
+  ) : (
+    <div class="psy-popover__body psy-popover__body--combos">
+      <SubstanceComboTable substanceKey={data.key} locale={locale} />
+    </div>
+  )}
 
   <footer class="psy-popover__foot">
     <span class="psy-foot__brand">

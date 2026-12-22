@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "key": "kanna",
+  "slug": "kanna",
+  "mode": "add",
+  "label": "Kanna",
+  "group": "empathogen",
+  "isClass": false,
+  "upstreamAliases": ["kanna"],
+  "structure": {
+    "smiles": "CN1CC[C@@]2([C@H]1CC(=O)CC2)C3=CC(=C(C=C3)OC)OC",
+    "compound": "Mesembrine",
+    "representative": false
+  },
+  "classDescription": "Kanna (Sceletium tortuosum) is a South African succulent containing mesembrine-type alkaloids that potently inhibit the serotonin transporter (SERT) and PDE4 while upregulating VMAT2—producing warm, anxiolytic empathogenic effects and real serotonin-toxicity risks with MAOIs, MDMA, or SSRIs.",
+  "drug": {
+    "name": "kanna",
+    "pretty_name": "Kanna",
+    "aliases": [
+      "Sceletium tortuosum",
+      "mesembrine",
+      "kougoed",
+      "Zembrin",
+      "channa",
+      "kauwgoed",
+      "mesembrenone",
+      "MT55"
+    ],
+    "categories": ["empathogen", "stimulant", "depressant"],
+    "formatted_dose": {
+      "Oral": {
+        "Threshold": "15 mg",
+        "Light": "15-40 mg",
+        "Common": "40-80 mg",
+        "Strong": "80-130 mg",
+        "Heavy": "130 mg+"
+      },
+      "Sublingual": {
+        "Threshold": "10 mg",
+        "Light": "10-25 mg",
+        "Common": "25-50 mg",
+        "Strong": "50-75 mg",
+        "Heavy": "75 mg+"
+      },
+      "Insufflated": {
+        "Threshold": "5 mg",
+        "Light": "5-15 mg",
+        "Common": "15-30 mg",
+        "Strong": "30-50 mg",
+        "Heavy": "50 mg+"
+      }
+    },
+    "dose_note": "Standardized Sceletium tortuosum extract (~3–5% total alkaloids, e.g. MT55/ET2; clinical Zembrin trials use 25–50 mg oral). Raw fermented plant powder ('kougoed', ~0.5–1.5% alkaloids) requires roughly 5–10× higher weights (oral 250–500 mg common, 500–1000 mg strong; chewed/sublingual 150–400 mg). Avoid insufflating raw unextracted plant powder—insoluble fiber and oxalates severely irritate nasal mucosa (traditional fermentation reduces oxalic acid).",
+    "formatted_onset": {
+      "_unit": "minutes",
+      "Oral": "30-90",
+      "Sublingual": "15-30",
+      "Insufflated": "5-10"
+    },
+    "formatted_duration": {
+      "_unit": "hours",
+      "Oral": "3-6",
+      "Sublingual": "2-4",
+      "Insufflated": "1-2"
+    },
+    "formatted_aftereffects": {
+      "_unit": "hours",
+      "value": "1-6"
+    },
+    "formatted_effects": [
+      "Anxiety relief",
+      "Warm mood lift",
+      "Sociability and empathy",
+      "Tactile enhancement",
+      "Initial rush or dizziness",
+      "Calm relaxation",
+      "Nausea or headache",
+      "Appetite suppression"
+    ],
+    "properties": {
+      "summary": "South African succulent (Sceletium tortuosum, traditionally fermented as 'kougoed') whose mesembrine-type alkaloids act via dual nanomolar serotonin transporter inhibition (mesembrine SERT Ki ≈ 1.4 nM) and phosphodiesterase-4 (PDE4) inhibition, while high-mesembrine extracts also upregulate VMAT2 and promote monoamine release. Standardized low-dose oral extracts (Zembrin 25–50 mg) show anxiolytic amygdala dampening and good clinical tolerability in randomized human trials, whereas concentrated snorted or sublingual extracts produce a rapid, warm empathogenic rush. Despite legal supplement and 'natural party capsule' marketing, kanna's potent SERT blockade and monoamine release create real serotonin toxicity risk when combined with MAOIs, MDMA, x-MMC, DXM, tramadol, or SSRIs.",
+      "after-effects": "1–6 hours (gentle calm, mild drowsiness, occasional headache or GI softness)",
+      "avoid": "MAOIs (including ayahuasca/changa), MDMA, x-MMC, DXM, Tramadol, SSRIs/SNRIs, Ibogaine, 5-MeO-xxT, 2C-T-x, MXE, NBOMes, Synthetic Cannabinoids",
+      "warning": "Legal 'herbal supplement' or 'party capsule' status hides potent serotonergic pharmacology: never combine with MAOIs, MDMA, serotonergic cathinones, DXM, tramadol, or prescription SSRIs/SNRIs due to serotonin toxicity risk.",
+      "test-kits": "Standard colorimetric reagents do not reliably identify mesembrine; verify standardized alkaloid percentage from reputable lab-tested extracts and screen multi-ingredient 'party capsules' for undisclosed synthetic stimulants."
+    },
+    "links": {
+      "experiences": "https://www.erowid.org/experiences/subs/exp_Sceletium_tortuosum.shtml"
+    },
+    "pweffects": {
+      "Anxiety suppression": "https://psychonautwiki.org/wiki/Anxiety_suppression",
+      "Appetite suppression": "https://psychonautwiki.org/wiki/Appetite_suppression",
+      "Cognitive euphoria": "https://psychonautwiki.org/wiki/Cognitive_euphoria",
+      "Colour enhancement": "https://psychonautwiki.org/wiki/Colour_enhancement",
+      "Dizziness": "https://psychonautwiki.org/wiki/Dizziness",
+      "Emotion enhancement": "https://psychonautwiki.org/wiki/Emotion_enhancement",
+      "Empathy, love, and sociability enhancement": "https://psychonautwiki.org/wiki/Empathy,_love,_and_sociability_enhancement",
+      "Focus enhancement": "https://psychonautwiki.org/wiki/Focus_enhancement",
+      "Headaches": "https://psychonautwiki.org/wiki/Headaches",
+      "Increased perspiration": "https://psychonautwiki.org/wiki/Increased_perspiration",
+      "Mindfulness": "https://psychonautwiki.org/wiki/Mindfulness",
+      "Muscle relaxation": "https://psychonautwiki.org/wiki/Muscle_relaxation",
+      "Nausea": "https://psychonautwiki.org/wiki/Nausea",
+      "Physical euphoria": "https://psychonautwiki.org/wiki/Physical_euphoria",
+      "Pupil dilation": "https://psychonautwiki.org/wiki/Pupil_dilation",
+      "Sedation": "https://psychonautwiki.org/wiki/Sedation",
+      "Stimulation": "https://psychonautwiki.org/wiki/Stimulation",
+      "Tactile enhancement": "https://psychonautwiki.org/wiki/Tactile_enhancement"
+    }
+  },
+  "harmReduction": {
+    "primaryRoute": "Oral",
+    "margin": null,
+    "dependence": {
+      "level": 2,
+      "editorial": true
+    },
+    "spacing": {},
+    "sourceIds": [
+      "gericke2008",
+      "harvey2011",
+      "terburg2013",
+      "nell2013",
+      "chiu2014",
+      "coetzee2016",
+      "olatunji2022",
+      "boyer2005"
+    ]
+  },
+  "sources": [
+    { "id": "gericke2008", "author": "Gericke N, Viljoen AM", "title": "Sceletium—A review update" },
+    { "id": "harvey2011", "author": "Harvey AL, Young LC, Viljoen AM, Gericke NP", "title": "Pharmacological actions of the South African medicinal and functional food plant Sceletium tortuosum and its principal alkaloids" },
+    { "id": "terburg2013", "author": "Terburg D et al.", "title": "Acute effects of Sceletium tortuosum (Zembrin), a dual 5-HT reuptake and PDE4 inhibitor, in the human amygdala and its connection to the hypothalamus" },
+    { "id": "nell2013", "author": "Nell H, Siebert M, Chellan P, Gericke N", "title": "A randomized, double-blind, parallel-group, placebo-controlled trial of Extract Sceletium tortuosum (Zembrin) in healthy adults" },
+    { "id": "chiu2014", "author": "Chiu S et al.", "title": "Proof-of-Concept Randomized Controlled Study of Cognition Effects of the Proprietary Extract Sceletium tortuosum (Zembrin) Targeting Phosphodiesterase-4 in Cognitively Healthy Subjects: Implications for Alzheimer's Dementia" },
+    { "id": "coetzee2016", "author": "Coetzee DD, López V, Smith C", "title": "High-mesembrine Sceletium extract (Trimesemine™) is a monoamine releasing agent, rather than only a selective serotonin reuptake inhibitor" },
+    { "id": "olatunji2022", "author": "Olatunji TL et al.", "title": "Sceletium tortuosum: A review on its phytochemistry, pharmacokinetics, biological, pre-clinical and clinical activities" },
+    { "id": "boyer2005", "author": "Boyer EW, Shannon M", "title": "The serotonin syndrome" }
+  ],
+  "review": {
+    "origin": "extension",
+    "peerReviewed": false,
+    "verificationStatus": "unreviewed",
+    "lastUpdated": "2026-12-22",
+    "authoredBy": "psy.cards research synthesis",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Awaiting clinical and harm-reduction peer review."
+  }
+}

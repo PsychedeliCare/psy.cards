@@ -132,6 +132,17 @@ export type ExtensionGroupName =
   | "opioid"
   | "cannabinoid";
 
+export type CardKind = "substance" | "mixture" | "non-psychoactive";
+export type SpecialCardKind = Exclude<CardKind, "substance">;
+export type CardGroupOrKind = ExtensionGroupName | SpecialCardKind;
+
+/** True when an extension entry is a special standalone card excluded from the combination matrix. */
+export function isSpecialCardExtension(
+  ext?: Pick<ExtensionSubstanceFile, "cardKind" | "excludeFromMatrix"> | null
+): boolean {
+  return Boolean(ext && (ext.excludeFromMatrix || (ext.cardKind && ext.cardKind !== "substance")));
+}
+
 export type ExtensionSourceRef = {
   id?: string;
   author: string;
@@ -205,10 +216,16 @@ export type ExtensionSubstanceFile = {
   slug?: string;
   mode: "add" | "enrich";
   label: string;
-  group: ExtensionGroupName;
+  group: CardGroupOrKind;
+  /** Semantic card archetype; defaults to "substance" for single compounds/classes. */
+  cardKind?: CardKind;
+  /** When true, the card is searchable and has its own route, but is omitted from the combination matrix. */
+  excludeFromMatrix?: boolean;
   insertAfter?: string;
   isClass?: boolean;
   upstreamAliases?: string[];
+  /** Additional misspellings and localized search-only aliases (not shown in the card's synonym cloud). */
+  searchOnlyAliases?: string[];
   structure?: ExtensionStructure;
   drug?: Record<string, unknown>;
   harmReduction?: ExtensionHarmReduction;
@@ -239,6 +256,8 @@ export type ExtensionSourcesFile = {
 export type ExtensionManifestFile = {
   schemaVersion: 1;
   substances: string[];
+  /** Searchable non-matrix cards (mixtures like tusi, non-psychoactive preparations like kambo). */
+  specialCards?: string[];
   defaultVerificationStatus: VerificationStatus;
 };
 

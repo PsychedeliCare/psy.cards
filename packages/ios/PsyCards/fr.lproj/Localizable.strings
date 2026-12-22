@@ -108,6 +108,17 @@
 "groups.empathogen" = "Empathogènes";
 "groups.opioid" = "Opioïdes";
 "groups.cannabinoid" = "Cannabinoïdes";
+"cardKinds.mixture" = "Mélange";
+"cardKinds.non-psychoactive" = "Non psychoactif";
+"cardKinds.mixtureSubtitle" = "Fiche mélange imprévisible";
+"cardKinds.nonPsychoactiveSubtitle" = "Fiche substance non psychoactive";
+"cardKinds.mixtureDoseTitle" = "Composition et dose";
+"cardKinds.nonPsychoactiveDoseTitle" = "Application et points";
+"cardKinds.mixtureAvoidTitle" = "Déjà un mélange — ne rien ajouter";
+"cardKinds.contraindicationsTitle" = "Contre-indications et mélanges";
+"cardKinds.contraindicationsBtn" = "Détails";
+"cardKinds.mixtureMatrixNote" = "Exclu du tableau des combinaisons à substance unique car chaque lot contient déjà un cocktail variable de plusieurs drogues. Toute substance ajoutée cumule des interactions imprévisibles.";
+"cardKinds.nonPsychoactiveMatrixNote" = "Exclu du tableau des substances psychoactives car il agit par choc peptidique périphérique sans effet psychédélique central classique. Ses dangers majeurs viennent de la surcharge hydrique, de la contrainte cardiaque et des contre-indications médicales ou médicamenteuses.";
 "groupSummaries.stimulant" = "Accélération du rythme cardiaque, transpiration, énergie, confiance, bien-être, excitation, euphorie, perte d'appétit, mâchoires serrées, pupilles dilatées, paranoïa, anxiété, sautes d'humeur, impuissance";
 "groupSummaries.empathogen" = "Sentiment d'appartenance, excitation, compréhension, transpiration, syndrome sérotoninergique, dysfonction érectile, chaleur, surchauffe, surdose, risque de déshydratation ou d'hyperhydratation";
 "groupSummaries.psychedelic" = "Perturbations visuelles, connexion spirituelle, perte de contrôle, sens exacerbés, portes de la perception ouvertes, panique, sautes d'humeur, excitation, peur, vomissements, atteintes à la santé mentale";
@@ -223,6 +234,7 @@
 "search.open" = "Ouvrir";
 "search.close" = "Fermer";
 "search.tool" = "Outil";
+"search.questionnaire" = "Questionnaire";
 "modal.noteOnPair" = "Note sur cette paire";
 "modal.smilesCitation" = "Structure rendue avec SmilesDrawer";
 "status.unknown" = "Inconnu";
@@ -437,6 +449,11 @@
 "reagents.caveats.benzodiazepines" = "Les kits de réactifs n'identifient pas fiablement les benzodiazépines. Les comprimés contrefaits contiennent souvent des benzos plus puissants ou des nitazènes/fentanyl — utilisez bandelettes et labo.";
 "reagents.caveats.cannabis" = "Les réactifs colorimétriques ne s'appliquent pas à la fleur de cannabis. Si les effets semblent anormalement intenses ou courts, faites analyser pour détecter des cannabinoïdes de synthèse.";
 "reagents.caveats.synthetic-cannabinoids" = "Les réactifs standard identifient rarement les cannabinoïdes de synthèse modernes (fleurs pulvérisées ou e-liquides). Privilégiez l'analyse en laboratoire.";
+"aftercare.title" = "Après la prise et récupération";
+"aftercare.open" = "Voir les tests, compléments et récupération";
+"aftercare.cautionBadge" = "Règle de sécurité";
+"aftercare.evidenceBadge" = "Niveau de preuve";
+"aftercare.disclaimer" = "Repères de réduction des risques issus d'études évaluées par les pairs, pas un avis médical. Les études animales ou précliniques ne garantissent pas un effet protecteur chez l'humain.";
 "body.title" = "Votre corps";
 "body.hint" = "Personnaliser les doses";
 "body.sex" = "Sexe";
@@ -631,3 +648,5 @@
 "extras.appsLead" = "Chaque mini-app s'ouvre ici sous forme de carte et garde vos saisies sur cet appareil.";
 "extras.guidesHeading" = "Guides & ressources pédagogiques";
 "extras.guidesLead" = "Manuels interactifs et contenus éducatifs construits avec les cartes.";
+"extras.questionnairesHeading" = "Questionnaires";
+"extras.questionnairesLead" = "Échelles cliniques et phénoménologiques validées, enregistrées automatiquement dans votre navigateur avec export JSON et CSV.";

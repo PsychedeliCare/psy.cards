@@ -58,6 +58,14 @@ const shownCaution = card.caution.slice(
   card.caution.length > MAX_CAUTION + 1 ? MAX_CAUTION : undefined
 );
 const hiddenCaution = card.caution.length - shownCaution.length;
+const contraindications = card.excludeFromMatrix ? c.contraindications : undefined;
+const avoidTitleKey = card.excludeFromMatrix
+  ? card.cardKind === "mixture"
+    ? "cardKinds.mixtureAvoidTitle"
+    : "cardKinds.contraindicationsTitle"
+  : "card.avoid";
+const statusIconFor = (key?: "dangerous" | "serotoninsyndrome" | "unsafe") =>
+  key === "serotoninsyndrome" ? "flash" : key === "unsafe" ? "heartbeat" : "warning-octagon";
 
 ---
 
@@ -107,8 +115,28 @@ const hiddenCaution = card.caution.length - shownCaution.length;
     )}
 
     <section class="print-block print-block--avoid">
-      <h2 class="print-section-title">{t(locale, ui, "card.avoid")}</h2>
-      {card.avoid.length > 0 ? (
+      <h2 class="print-section-title">{t(locale, ui, avoidTitleKey)}</h2>
+      {contraindications ? (
+        <>
+          <ul class="print-avoid">
+            {contraindications.avoid.map((item) => {
+              const statusKey = item.statusKey ?? "dangerous";
+              return (
+                <li class={`print-avoid__chip status-${statusKey}`}>
+                  <StatusIcon name={statusIconFor(statusKey)} size="1em" />
+                  <span>{item.label}</span>
+                </li>
+              );
+            })}
+          </ul>
+          {contraindications.caution && contraindications.caution.length > 0 && (
+            <p class="print-caution">
+              <strong>{t(locale, ui, "card.caution")}:</strong>{" "}
+              {contraindications.caution.join(", ")}
+            </p>
+          )}
+        </>
+      ) : card.avoid.length > 0 ? (
         <ul class="print-avoid">
           {shownAvoid.map((combo) => (
             <li

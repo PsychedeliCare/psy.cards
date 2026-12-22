@@ -17,7 +17,9 @@
     "antidepressant": "Antidepressivi",
     "empathogen": "Empatogeni",
     "opioid": "Oppioidi",
-    "cannabinoid": "Cannabinoidi"
+    "cannabinoid": "Cannabinoidi",
+    "mixture": "Miscela",
+    "non-psychoactive": "Non psicoattivo"
   },
   "substances": [
     {
@@ -26,6 +28,8 @@
       "label": "IMAOs",
       "prettyName": "IMAOs",
       "group": "antidepressant",
+      "cardKind": "substance",
+      "excludeFromMatrix": false,
       "origin": "tripsit",
       "verificationStatus": "peer-reviewed",
       "peerReviewed": true,
@@ -97,6 +101,8 @@
       "label": "SSRIs",
       "prettyName": "SSRIs",
       "group": "antidepressant",
+      "cardKind": "substance",
+      "excludeFromMatrix": false,
       "origin": "tripsit",
       "verificationStatus": "peer-reviewed",
       "peerReviewed": true,
@@ -165,6 +171,8 @@
       "label": "Anfetamine",
       "prettyName": "Anfetamine",
       "group": "stimulant",
+      "cardKind": "substance",
+      "excludeFromMatrix": false,
       "origin": "tripsit",
       "verificationStatus": "peer-reviewed",
       "peerReviewed": true,
@@ -271,6 +279,8 @@
       "label": "Cocaina",
       "prettyName": "Cocaina",
       "group": "stimulant",
+      "cardKind": "substance",
+      "excludeFromMatrix": false,
       "origin": "tripsit",
       "verificationStatus": "peer-reviewed",
       "peerReviewed": true,
@@ -396,6 +406,8 @@
       "label": "Caffeina",
       "prettyName": "Caffeina",
       "group": "stimulant",
+      "cardKind": "substance",
+      "excludeFromMatrix": false,
       "origin": "tripsit",
       "verificationStatus": "peer-reviewed",
       "peerReviewed": true,
@@ -492,6 +504,8 @@
       "label": "x-MMC",
       "prettyName": "x-MMC",
       "group": "stimulant",
+      "cardKind": "substance",
+      "excludeFromMatrix": false,
       "origin": "extension",
       "verificationStatus": "unreviewed",
       "peerReviewed": false,
@@ -594,11 +608,116 @@
       }
     },
     {
+      "key": "methylphenidate",
+      "slug": "methylphenidate",
+      "label": "Metilfenidato",
+      "prettyName": "Metilfenidato",
+      "group": "stimulant",
+      "cardKind": "substance",
+      "excludeFromMatrix": false,
+      "origin": "extension",
+      "verificationStatus": "unreviewed",
+      "peerReviewed": false,
+      "lastUpdated": "2026-12-22",
+      "aliases": [
+        "Ritalin",
+        "Concerta",
+        "Medikinet",
+        "Focalin",
+        "MPH",
+        "dexmethylphenidate",
+        "Equasym",
+        "Rubifen",
+        "Biphentin",
+        "Daytrana"
+      ],
+      "listAliases": [
+        "Ritalin",
+        "Concerta",
+        "Medikinet",
+        "Focalin",
+        "MPH",
+        "dexmethylphenidate"
+      ],
+      "listMeta": {
+        "onset": "20-60 minutes",
+        "duration": "3-5 hours",
+        "commonDose": "10-20 mg"
+      },
+      "searchTerms": [
+        "methylphenidate",
+        "Metilfenidato",
+        "Ritalin",
+        "Concerta",
+        "Medikinet",
+        "Focalin",
+        "MPH",
+        "dexmethylphenidate",
+        "Equasym",
+        "Rubifen",
+        "Biphentin",
+        "Daytrana",
+        "stimulant",
+        "habit-forming"
+      ],
+      "summary": "Psicostimolante piperidinico ampiamente prescritto per ADHD e narcolessia che agisce come inibitore competitivo della ricaptazione di noradrenalina e dopamina (NDRI), bloccando DAT e NET senza indurre rilascio vescicolare di monoammine come le anfetamine. Il lento assorbimento orale produce concentrazione stabile per 3–5 ore (rilascio immediato) o 8–12 ore (RP/OROS intatto), mentre l'insufflazione accelera l'occupazione striatale del DAT, intensificando sia l'effetto gratificante simile alla cocaina sia il crash. L'assunzione con alcol provoca transesterificazione epatica (CES1) in etilfenidato attivo e innalza il d-metilfenidato plasmatico fino al ~40%, mascherando l'ubriachezza e affaticando il cuore.",
+      "isClass": false,
+      "classDescription": "Methylphenidate is a piperidine norepinephrine–dopamine reuptake inhibitor (NDRI) prescribed for ADHD and narcolepsy (Ritalin, Concerta, Medikinet, Focalin) that carries acute cardiovascular, intranasal binder, and alcohol-transesterification (ethylphenidate) risks when misused.",
+      "dose": {
+        "Oral": {
+          "Threshold": "5 mg",
+          "Light": "5-10 mg",
+          "Common": "10-20 mg",
+          "Strong": "20-40 mg",
+          "Heavy": "40 mg+"
+        },
+        "Insufflated": {
+          "Threshold": "2.5-5 mg",
+          "Light": "5-10 mg",
+          "Common": "10-20 mg",
+          "Strong": "20-30 mg",
+          "Heavy": "30 mg+"
+        }
+      },
+      "doseNote": null,
+      "onset": {
+        "_unit": "minutes",
+        "Oral": "20-60",
+        "Insufflated": "5-15"
+      },
+      "duration": {
+        "_unit": "hours",
+        "Oral": "3-5",
+        "Insufflated": "2-4"
+      },
+      "afterEffects": "2–12 hours (irritability, fatigue, dysphoric crash, headache, rebound restlessness, insomnia)",
+      "effects": [
+        "Increased focus",
+        "Increased alertness",
+        "Increased motivation",
+        "Euphoria",
+        "Decreased appetite",
+        "Increased heart rate",
+        "Anxiety",
+        "Insomnia"
+      ],
+      "avoid": "MAOIs, Cocaine, Amphetamines, x-MMC, MDMA, Tramadol, Alcohol, GHB/GBL, Opioids, Poppers, Synthetic Cannabinoids, NBOMes, DOx, DXM",
+      "halfLife": null,
+      "molecule": {
+        "smiles": "COC(=O)C(C1CCCCN1)C2=CC=CC=C2",
+        "compound": "Methylphenidate",
+        "representative": false,
+        "assetName": "molecule_methylphenidate"
+      }
+    },
+    {
       "key": "mdma",
       "slug": "mdma",
       "label": "MDMA",
       "prettyName": "MDMA",
       "group": "empathogen",
+      "cardKind": "substance",
+      "excludeFromMatrix": false,
       "origin": "tripsit",
       "verificationStatus": "peer-reviewed",
       "peerReviewed": true,
@@ -721,11 +840,121 @@
       }
     },
     {
+      "key": "kanna",
+      "slug": "kanna",
+      "label": "Kanna",
+      "prettyName": "Kanna",
+      "group": "empathogen",
+      "cardKind": "substance",
+      "excludeFromMatrix": false,
+      "origin": "extension",
+      "verificationStatus": "unreviewed",
+      "peerReviewed": false,
+      "lastUpdated": "2026-12-22",
+      "aliases": [
+        "Sceletium tortuosum",
+        "mesembrine",
+        "kougoed",
+        "Zembrin",
+        "channa",
+        "kauwgoed",
+        "mesembrenone",
+        "MT55"
+      ],
+      "listAliases": [
+        "Sceletium tortuosum",
+        "mesembrine",
+        "kougoed",
+        "Zembrin",
+        "channa",
+        "kauwgoed"
+      ],
+      "listMeta": {
+        "onset": "30-90 minutes",
+        "duration": "3-6 hours",
+        "commonDose": "40-80 mg"
+      },
+      "searchTerms": [
+        "kanna",
+        "Sceletium tortuosum",
+        "mesembrine",
+        "kougoed",
+        "Zembrin",
+        "channa",
+        "kauwgoed",
+        "mesembrenone",
+        "MT55",
+        "empathogen",
+        "stimulant",
+        "depressant"
+      ],
+      "summary": "Pianta succulenta sudafricana (Sceletium tortuosum, tradizionalmente fermentata come «kougoed») i cui alcaloidi di tipo mesembrinico combinano un'inibizione nanomolare del trasportatore della serotonina (mesembrina: SERT Ki ≈ 1,4 nM) e della fosfodiesterasi-4 (PDE4), mentre gli estratti ad alto tenore di mesembrina sovraregolano anche VMAT2 favorendo il rilascio di monoamine. Negli studi clinici randomizzati sull'uomo, gli estratti orali standardizzati a basso dosaggio (Zembrin 25–50 mg) mostrano riduzione ansiolitica della reattività dell'amigdala e buona tollerabilità, mentre gli estratti concentrati sublinguali o sniffati producono un rapido e caldo effetto empatogeno. Nonostante la vendita legale come integratore o «capsula naturale da festa», il potente blocco del SERT e il rilascio monoaminergico comportano un rischio concreto di tossicità serotoninergica con IMAO, MDMA, x-MMC, DXM, tramadolo o SSRI.",
+      "isClass": false,
+      "classDescription": "Kanna (Sceletium tortuosum) is a South African succulent containing mesembrine-type alkaloids that potently inhibit the serotonin transporter (SERT) and PDE4 while upregulating VMAT2—producing warm, anxiolytic empathogenic effects and real serotonin-toxicity risks with MAOIs, MDMA, or SSRIs.",
+      "dose": {
+        "Oral": {
+          "Threshold": "15 mg",
+          "Light": "15-40 mg",
+          "Common": "40-80 mg",
+          "Strong": "80-130 mg",
+          "Heavy": "130 mg+"
+        },
+        "Sublingual": {
+          "Threshold": "10 mg",
+          "Light": "10-25 mg",
+          "Common": "25-50 mg",
+          "Strong": "50-75 mg",
+          "Heavy": "75 mg+"
+        },
+        "Insufflated": {
+          "Threshold": "5 mg",
+          "Light": "5-15 mg",
+          "Common": "15-30 mg",
+          "Strong": "30-50 mg",
+          "Heavy": "50 mg+"
+        }
+      },
+      "doseNote": null,
+      "onset": {
+        "_unit": "minutes",
+        "Oral": "30-90",
+        "Sublingual": "15-30",
+        "Insufflated": "5-10"
+      },
+      "duration": {
+        "_unit": "hours",
+        "Oral": "3-6",
+        "Sublingual": "2-4",
+        "Insufflated": "1-2"
+      },
+      "afterEffects": "1–6 hours (gentle calm, mild drowsiness, occasional headache or GI softness)",
+      "effects": [
+        "Anxiety relief",
+        "Warm mood lift",
+        "Sociability and empathy",
+        "Tactile enhancement",
+        "Initial rush or dizziness",
+        "Calm relaxation",
+        "Nausea or headache",
+        "Appetite suppression"
+      ],
+      "avoid": "MAOIs (including ayahuasca/changa), MDMA, x-MMC, DXM, Tramadol, SSRIs/SNRIs, Ibogaine, 5-MeO-xxT, 2C-T-x, MXE, NBOMes, Synthetic Cannabinoids",
+      "halfLife": null,
+      "molecule": {
+        "smiles": "CN1CC[C@@]2([C@H]1CC(=O)CC2)C3=CC(=C(C=C3)OC)OC",
+        "compound": "Mesembrine",
+        "representative": false,
+        "assetName": "molecule_kanna"
+      }
+    },
+    {
       "key": "lsd",
       "slug": "lsd",
       "label": "LSD",
       "prettyName": "LSD",
       "group": "psychedelic",
+      "cardKind": "substance",
+      "excludeFromMatrix": false,
       "origin": "tripsit",
       "verificationStatus": "peer-reviewed",
       "peerReviewed": true,
@@ -837,6 +1066,8 @@
       "label": "Psilocibina",
       "prettyName": "Funghi",
       "group": "psychedelic",
+      "cardKind": "substance",
+      "excludeFromMatrix": false,
       "origin": "tripsit",
       "verificationStatus": "peer-reviewed",
       "peerReviewed": true,
@@ -939,6 +1170,8 @@
       "label": "DMT",
       "prettyName": "DMT",
       "group": "psychedelic",
+      "cardKind": "substance",
+      "excludeFromMatrix": false,
       "origin": "tripsit",
       "verificationStatus": "peer-reviewed",
       "peerReviewed": true,
@@ -1048,6 +1281,8 @@
       "label": "Mescalina",
       "prettyName": "Mescalina",
       "group": "psychedelic",
+      "cardKind": "substance",
+      "excludeFromMatrix": false,
       "origin": "tripsit",
       "verificationStatus": "peer-reviewed",
       "peerReviewed": true,
@@ -1144,6 +1379,8 @@
       "label": "DOx",
       "prettyName": "DOx",
       "group": "psychedelic",
+      "cardKind": "substance",
+      "excludeFromMatrix": false,
       "origin": "tripsit",
       "verificationStatus": "peer-reviewed",
       "peerReviewed": true,
@@ -1201,6 +1438,8 @@
       "label": "NBOMes",
       "prettyName": "NBOMes",
       "group": "psychedelic",
+      "cardKind": "substance",
+      "excludeFromMatrix": false,
       "origin": "tripsit",
       "verificationStatus": "peer-reviewed",
       "peerReviewed": true,
@@ -1264,6 +1503,8 @@
       "label": "2C-x",
       "prettyName": "2C-x",
       "group": "psychedelic",
+      "cardKind": "substance",
+      "excludeFromMatrix": false,
       "origin": "tripsit",
       "verificationStatus": "peer-reviewed",
       "peerReviewed": true,
@@ -1335,6 +1576,8 @@
       "label": "2C-T-x",
       "prettyName": "2C-T-x",
       "group": "psychedelic",
+      "cardKind": "substance",
+      "excludeFromMatrix": false,
       "origin": "tripsit",
       "verificationStatus": "peer-reviewed",
       "peerReviewed": true,
@@ -1397,6 +1640,8 @@
       "label": "5-MeO-xxT",
       "prettyName": "5-MeO-xxT",
       "group": "psychedelic",
+      "cardKind": "substance",
+      "excludeFromMatrix": false,
       "origin": "tripsit",
       "verificationStatus": "peer-reviewed",
       "peerReviewed": true,
@@ -1461,11 +1706,103 @@
       }
     },
     {
+      "key": "ibogaine",
+      "slug": "ibogaine",
+      "label": "Ibogaina",
+      "prettyName": "Ibogaina",
+      "group": "psychedelic",
+      "cardKind": "substance",
+      "excludeFromMatrix": false,
+      "origin": "extension",
+      "verificationStatus": "unreviewed",
+      "peerReviewed": false,
+      "lastUpdated": "2026-12-22",
+      "aliases": [
+        "iboga",
+        "Tabernanthe iboga",
+        "noribogaine",
+        "iboga root bark",
+        "TA extract",
+        "ibogaine HCl",
+        "eboka",
+        "bois sacré"
+      ],
+      "listAliases": [
+        "iboga",
+        "Tabernanthe iboga",
+        "noribogaine",
+        "iboga root bark",
+        "TA extract",
+        "ibogaine HCl"
+      ],
+      "listMeta": {
+        "onset": "45-180 minutes",
+        "duration": "24-36 hours",
+        "commonDose": "10-15 mg/kg"
+      },
+      "searchTerms": [
+        "ibogaine",
+        "Ibogaina",
+        "iboga",
+        "Tabernanthe iboga",
+        "noribogaine",
+        "iboga root bark",
+        "TA extract",
+        "ibogaine HCl",
+        "eboka",
+        "bois sacré",
+        "psychedelic",
+        "dissociative"
+      ],
+      "summary": "Principale alcaloide indolico della corteccia radicale dell'arbusto centrafricano Tabernanthe iboga, allucinogeno onirogeno atipico della durata di più giorni caratterizzato da una complessa polifarmacologia (antagonismo NMDA, modulazione κ- e μ-oppioide, legame σ2 e inibizione della ricaptazione della serotonina) e dalla conversione tramite CYP2D6 nel metabolita a lunga durata noribogaina (emivita ~24–50 h; agonista KOR G-protein-biased e potente inibitore SERT). Studiata per l'interruzione dell'astinenza da oppioidi e i traumi cranici, l'ibogaina comporta gravissimi rischi medici intrinseci: il blocco dei canali cardiaci del potassio hERG prolunga l'intervallo QTc con rischio di torsioni di punta letali (rendendo indispensabili ECG a 12 derivazioni, controllo di potassio/magnesio e telemetria continua), mentre l'azzeramento repentino della tolleranza agli oppioidi rende rapidamente fatale il ritorno alle dosi abituali.",
+      "isClass": false,
+      "classDescription": "Ibogaine is the principal indole alkaloid of Central African Tabernanthe iboga root bark—an atypical, multi-day oneirogenic hallucinogen with complex KOR, NMDA, σ2, and SERT pharmacology and high risk of fatal QTc cardiac arrhythmia.",
+      "dose": {
+        "Oral": {
+          "Threshold": "2 mg/kg",
+          "Light": "2-10 mg/kg",
+          "Common": "10-15 mg/kg",
+          "Strong": "15-22 mg/kg",
+          "Heavy": "22 mg/kg+"
+        }
+      },
+      "doseNote": null,
+      "onset": {
+        "_unit": "minutes",
+        "Oral": "45-180"
+      },
+      "duration": {
+        "_unit": "hours",
+        "Oral": "24-36"
+      },
+      "afterEffects": "24–72 hours (persistent cerebellar ataxia, insomnia, exhaustion, emotional sensitivity, lingering QTc elevation)",
+      "effects": [
+        "Waking dream visions",
+        "Autobiographical memory review",
+        "Severe ataxia",
+        "Nausea and vomiting",
+        "QTc prolongation",
+        "Auditory buzzing",
+        "Prolonged insomnia",
+        "Opioid withdrawal relief"
+      ],
+      "avoid": "Opioids, Tramadol, Kratom, Cocaine, Amphetamines, MDMA, x-MMC, Methylphenidate, MAOIs, SSRIs, DXM, Alcohol, GHB/GBL, 5-MeO-xxT, DOx, NBOMes, 2C-T-x, PCP, Synthetic Cannabinoids",
+      "halfLife": null,
+      "molecule": {
+        "smiles": "CC[C@H]1C[C@@H]2CC3C1N(C2)CCC4=C3NC5=C4C=C(C=C5)OC",
+        "compound": "Ibogaine",
+        "representative": false,
+        "assetName": "molecule_ibogaine"
+      }
+    },
+    {
       "key": "ketamine",
       "slug": "ketamine",
       "label": "Ketamina",
       "prettyName": "Ketamina",
       "group": "dissociative",
+      "cardKind": "substance",
+      "excludeFromMatrix": false,
       "origin": "tripsit",
       "verificationStatus": "peer-reviewed",
       "peerReviewed": true,
@@ -1571,6 +1908,8 @@
       "label": "MXE",
       "prettyName": "MXE",
       "group": "dissociative",
+      "cardKind": "substance",
+      "excludeFromMatrix": false,
       "origin": "tripsit",
       "verificationStatus": "peer-reviewed",
       "peerReviewed": true,
@@ -1666,6 +2005,8 @@
       "label": "DXM",
       "prettyName": "Dextromethorphan",
       "group": "dissociative",
+      "cardKind": "substance",
+      "excludeFromMatrix": false,
       "origin": "tripsit",
       "verificationStatus": "peer-reviewed",
       "peerReviewed": true,
@@ -1751,6 +2092,8 @@
       "label": "Nitroso",
       "prettyName": "N2O",
       "group": "dissociative",
+      "cardKind": "substance",
+      "excludeFromMatrix": false,
       "origin": "tripsit",
       "verificationStatus": "peer-reviewed",
       "peerReviewed": true,
@@ -1847,6 +2190,8 @@
       "label": "Salvia",
       "prettyName": "Salvia",
       "group": "dissociative",
+      "cardKind": "substance",
+      "excludeFromMatrix": false,
       "origin": "extension",
       "verificationStatus": "unreviewed",
       "peerReviewed": false,
@@ -1937,11 +2282,148 @@
       }
     },
     {
+      "key": "pcp",
+      "slug": "pcp",
+      "label": "PCP",
+      "prettyName": "PCP",
+      "group": "dissociative",
+      "cardKind": "substance",
+      "excludeFromMatrix": false,
+      "origin": "extension",
+      "verificationStatus": "unreviewed",
+      "peerReviewed": false,
+      "lastUpdated": "2026-12-22",
+      "aliases": [
+        "angel dust",
+        "phencyclidine",
+        "sherm",
+        "wet",
+        "3-MeO-PCP",
+        "3-HO-PCP",
+        "O-PCE",
+        "peace pill",
+        "hog",
+        "3-MeO-PCE",
+        "eticyclidone",
+        "2'-oxo-PCE",
+        "3-methoxyphencyclidine",
+        "3-hydroxyphencyclidine"
+      ],
+      "listAliases": [
+        "angel dust",
+        "phencyclidine",
+        "sherm",
+        "wet",
+        "3-MeO-PCP",
+        "3-HO-PCP"
+      ],
+      "listMeta": {
+        "onset": "20-60 minutes",
+        "duration": "4-8 hours",
+        "commonDose": "5-10 mg"
+      },
+      "searchTerms": [
+        "pcp",
+        "angel dust",
+        "phencyclidine",
+        "sherm",
+        "wet",
+        "3-MeO-PCP",
+        "3-HO-PCP",
+        "O-PCE",
+        "peace pill",
+        "hog",
+        "3-MeO-PCE",
+        "eticyclidone",
+        "2'-oxo-PCE",
+        "3-methoxyphencyclidine",
+        "3-hydroxyphencyclidine",
+        "dissociative",
+        "habit-forming",
+        "research-chemical",
+        "Void flip",
+        "Void flipping",
+        "Dime bar",
+        "angel flip",
+        "Dimension flipping",
+        "angel flipping",
+        "Jim Jones",
+        "Wet blunt",
+        "dust blunt",
+        "dusted blunt",
+        "Kendrick Lamar blunt",
+        "Illing",
+        "Alien sex fiend MK-ultra",
+        "Kitty flipping",
+        "Black acid"
+      ],
+      "summary": "Potenti dissociativi arilcicloesilamminici che agiscono come antagonisti non competitivi dei recettori NMDA insieme a una marcata attività sui trasportatori delle monoammine (DAT/NET/SERT) e sui recettori sigma-1/sigma-2 — e, nel caso del 3-HO-PCP, con affinità nanomolare per i recettori μ-oppioidi. A differenza della ketamina, breve e sedativa, il PCP e gli analoghi sintetici (3-MeO-PCP, 3-HO-PCP, O-PCE) sono attivi a pochi milligrammi, durano 4–8+ ore con una coda di eliminazione di 12–48 ore e lasciano la motricità disinibita durante profonda analgesia e amnesia. Forti illusioni di sobrietà e picchi orali ritardati favoriscono ridosaggio compulsivo, psicosi maniacale acuta, ipertensione, ipertermia, convulsioni e grave rabdomiolisi.",
+      "isClass": true,
+      "classDescription": "PCP comprende la fenciclidina e le potenti arilcicloesilammine correlate (3-MeO-PCP, 3-HO-PCP, O-PCE): antagonisti NMDA attivi a pochi milligrammi con marcata attività dopaminergica, sigma o oppioide e alto rischio di mania ritardata, psicosi e sovradosaggio.",
+      "dose": {
+        "Oral": {
+          "Threshold": "1-2 mg",
+          "Light": "2-5 mg",
+          "Common": "5-10 mg",
+          "Strong": "10-15 mg",
+          "Heavy": "15 mg+"
+        },
+        "Insufflated": {
+          "Threshold": "1-2 mg",
+          "Light": "2-4 mg",
+          "Common": "4-8 mg",
+          "Strong": "8-12 mg",
+          "Heavy": "12 mg+"
+        },
+        "Smoked": {
+          "Threshold": "1 mg",
+          "Light": "2-4 mg",
+          "Common": "4-8 mg",
+          "Strong": "8-12 mg",
+          "Heavy": "12 mg+"
+        }
+      },
+      "doseNote": null,
+      "onset": {
+        "_unit": "minutes",
+        "Oral": "20-60",
+        "Insufflated": "5-15",
+        "Smoked": "2-5"
+      },
+      "duration": {
+        "_unit": "hours",
+        "Oral": "4-8",
+        "Insufflated": "4-6",
+        "Smoked": "4-6"
+      },
+      "afterEffects": "12–48 hours (lingering dissociation, hypomania, insomnia, ataxia, cognitive fog; multi-day psychosis after binges)",
+      "effects": [
+        "Dissociation",
+        "Analgesia",
+        "Mental/Physical Stimulation",
+        "Euphoria",
+        "Confusion",
+        "Impaired coordination",
+        "Memory loss",
+        "Aggression"
+      ],
+      "avoid": "Alcohol, GHB/GBL, Opioids, Tramadol, Benzodiazepines, MAOIs, MDMA, DXM, x-MMC, Cocaine, Amphetamines, Synthetic Cannabinoids, NBOMes, 5-MeO-xxT, 2C-T-x",
+      "halfLife": null,
+      "molecule": {
+        "smiles": "C1CCC(CC1)(C2=CC=CC=C2)N3CCCCC3",
+        "compound": "Phencyclidine",
+        "representative": true,
+        "assetName": "molecule_pcp"
+      }
+    },
+    {
       "key": "alcohol",
       "slug": "alcohol",
       "label": "Alcool",
       "prettyName": "Alcol",
       "group": "depressant",
+      "cardKind": "substance",
+      "excludeFromMatrix": false,
       "origin": "tripsit",
       "verificationStatus": "peer-reviewed",
       "peerReviewed": true,
@@ -2044,6 +2526,8 @@
       "label": "GHB/GBL",
       "prettyName": "GHB",
       "group": "depressant",
+      "cardKind": "substance",
+      "excludeFromMatrix": false,
       "origin": "tripsit",
       "verificationStatus": "peer-reviewed",
       "peerReviewed": true,
@@ -2136,6 +2620,8 @@
       "label": "Benzos",
       "prettyName": "Benzos",
       "group": "depressant",
+      "cardKind": "substance",
+      "excludeFromMatrix": false,
       "origin": "tripsit",
       "verificationStatus": "peer-reviewed",
       "peerReviewed": true,
@@ -2228,6 +2714,8 @@
       "label": "Amanita",
       "prettyName": "Amanita",
       "group": "depressant",
+      "cardKind": "substance",
+      "excludeFromMatrix": false,
       "origin": "extension",
       "verificationStatus": "unreviewed",
       "peerReviewed": false,
@@ -2312,6 +2800,8 @@
       "label": "Poppers",
       "prettyName": "Poppers",
       "group": "depressant",
+      "cardKind": "substance",
+      "excludeFromMatrix": false,
       "origin": "extension",
       "verificationStatus": "unreviewed",
       "peerReviewed": false,
@@ -2389,11 +2879,185 @@
       }
     },
     {
+      "key": "pregabalin",
+      "slug": "pregabalin",
+      "label": "Pregabalin",
+      "prettyName": "Pregabalin",
+      "group": "depressant",
+      "cardKind": "substance",
+      "excludeFromMatrix": false,
+      "origin": "extension",
+      "verificationStatus": "unreviewed",
+      "peerReviewed": false,
+      "lastUpdated": "2026-12-22",
+      "aliases": [
+        "Lyrica",
+        "gabapentin",
+        "Neurontin",
+        "gabapentinoids",
+        "buds",
+        "gabbies",
+        "mirogabalin"
+      ],
+      "listAliases": [
+        "Lyrica",
+        "gabapentin",
+        "Neurontin",
+        "gabapentinoids",
+        "buds",
+        "gabbies"
+      ],
+      "listMeta": {
+        "onset": "60-120 minutes",
+        "duration": "6-12 hours",
+        "commonDose": "150-300 mg"
+      },
+      "searchTerms": [
+        "pregabalin",
+        "Lyrica",
+        "gabapentin",
+        "Neurontin",
+        "gabapentinoids",
+        "buds",
+        "gabbies",
+        "mirogabalin",
+        "depressant",
+        "habit-forming"
+      ],
+      "summary": "Classe di ligandi delle subunità α2δ-1/2 dei canali del calcio voltaggio-dipendenti (pregabalin, gabapentin, mirogabalin) ampiamente prescritti per dolore neuropatico, epilessia e ansia generalizzata. Pur essendo derivati strutturali del GABA, i gabapentinoidi non si legano direttamente ai recettori GABA-A o GABA-B: il legame alle subunità α2δ riduce l'ingresso presinaptico di calcio e il rilascio eccitatorio di glutammato, noradrenalina e sostanza P. Il pregabalin ha assorbimento lineare (biodisponibilità ≥ 90%, escreto immodificato per via renale senza metabolismo CYP) e produce disinibizione simile ad alcol/GHB, socialità, atassia e, ad alte dosi, mioclono marcato e convulsioni paradosse. In Europa i gabapentinoidi sono tra i principali cofattori nelle overdose fatali poli-sostanza perché annullano la tolleranza respiratoria agli oppioidi e potenziano la depressione del SNC con oppioidi, benzodiazepine, GHB/GBL e alcol. La tolleranza cresce in pochi giorni e la sospensione brusca può causare astinenza grave e crisi tonico-cloniche.",
+      "isClass": true,
+      "classDescription": "Pregabalin comprende i gabapentinoidi (pregabalin/Lyrica, gabapentin/Neurontin, mirogabalin): analoghi strutturali del GABA che si legano alle subunità α2δ dei canali del calcio voltaggio-dipendenti anziché ai recettori GABA, riducendo la neurotrasmissione eccitatoria e causando grave depressione respiratoria sinergica con oppioidi e altri depressori.",
+      "dose": {
+        "Oral": {
+          "Threshold": "50-75 mg",
+          "Light": "75-150 mg",
+          "Common": "150-300 mg",
+          "Strong": "300-600 mg",
+          "Heavy": "600 mg+"
+        }
+      },
+      "doseNote": null,
+      "onset": {
+        "_unit": "minutes",
+        "Oral": "60-120"
+      },
+      "duration": {
+        "_unit": "hours",
+        "Oral": "6-12"
+      },
+      "afterEffects": "6–18 hours (residual ataxia, grogginess, blurred vision, rebound anxiety or insomnia)",
+      "effects": [
+        "Ansiolitico",
+        "Sedativo",
+        "Miorilassante",
+        "Amnesia",
+        "Distassia",
+        "Ipnotico"
+      ],
+      "avoid": "Opioids, GHB/GBL, Tramadol, Benzodiazepines, Alcohol, Kratom, Amanita, DXM, MXE, PCP, Kava, NBOMes, Synthetic Cannabinoids",
+      "halfLife": null,
+      "molecule": {
+        "smiles": "CC(C)C[C@@H](CC(=O)O)CN",
+        "compound": "Pregabalin",
+        "representative": true,
+        "assetName": "molecule_pregabalin"
+      }
+    },
+    {
+      "key": "kava",
+      "slug": "kava",
+      "label": "Kava",
+      "prettyName": "Kava",
+      "group": "depressant",
+      "cardKind": "substance",
+      "excludeFromMatrix": false,
+      "origin": "extension",
+      "verificationStatus": "unreviewed",
+      "peerReviewed": false,
+      "lastUpdated": "2026-12-22",
+      "aliases": [
+        "kava-kava",
+        "Piper methysticum",
+        "kavalactones",
+        "kawain",
+        "'awa",
+        "yaqona",
+        "kavain",
+        "sakau"
+      ],
+      "listAliases": [
+        "kava-kava",
+        "Piper methysticum",
+        "kavalactones",
+        "kawain",
+        "'awa",
+        "yaqona"
+      ],
+      "listMeta": {
+        "onset": "15-30 minutes",
+        "duration": "2-5 hours",
+        "commonDose": "100-200 mg"
+      },
+      "searchTerms": [
+        "kava",
+        "kava-kava",
+        "Piper methysticum",
+        "kavalactones",
+        "kawain",
+        "'awa",
+        "yaqona",
+        "kavain",
+        "sakau",
+        "depressant"
+      ],
+      "summary": "Bevanda tradizionale del Pacifico meridionale preparata dal rizoma e dalle radici sbucciate di Piper methysticum, la cui attività psicoattiva deriva da sei principali kavalattoni lipofili (kavaina, diidrokavaina, metisticina, diidrometisticina, yangonina e desmetossiyangonina). La kavaina modula positivamente i recettori GABA-A sinaptici ed extrasinaptici su un sito non benzodiazepinico (insensibile al flumazenil) e blocca i canali Na+ e Ca2+ voltaggio-dipendenti; altri kavalattoni inibiscono reversibilmente le MAO-B, legano i recettori CB1 (yangonina) e inibiscono fortemente CYP1A2, CYP2C9, CYP2C19, CYP2D6 e CYP3A4 epatici. A dosi moderate il kava nobile mantiene la lucidità mentale con basso rischio di dipendenza, mentre dosi elevate causano atassia e sedazione. I rari casi di grave epatotossicità sono stati associati a estratti con solventi organici (acetone/etanolo), cultivar non nobili «tudei» ricche di flavokavaina B, parti aeree contenenti pipermetistina o co-assunzione di alcol. L'uso quotidiano abbondante provoca una pelle secca e squamosa reversibile («dermopatia da kava» / kanikani).",
+      "isClass": false,
+      "classDescription": "Kava (Piper methysticum) is a South Pacific root preparation containing lipophilic kavalactones (led by kavain) that produce clear-headed anxiolysis and muscle relaxation via non-benzodiazepine GABA-A positive modulation and voltage-gated Na+/Ca2+ channel blockade.",
+      "dose": {
+        "Oral": {
+          "Threshold": "40 mg",
+          "Light": "50-100 mg",
+          "Common": "100-200 mg",
+          "Strong": "200-300 mg",
+          "Heavy": "300 mg+"
+        }
+      },
+      "doseNote": null,
+      "onset": {
+        "_unit": "minutes",
+        "Oral": "15-30"
+      },
+      "duration": {
+        "_unit": "hours",
+        "Oral": "2-5"
+      },
+      "afterEffects": "2–8 hours (restful sleepiness; next-day lethargy and nausea primarily with non-noble 'tudei' cultivars or very heavy sessions)",
+      "effects": [
+        "Anxiety relief",
+        "Muscle relaxation",
+        "Mild euphoria",
+        "Oral numbness",
+        "Sociability",
+        "Sedation",
+        "Nausea"
+      ],
+      "avoid": "Alcohol, Benzodiazepines, GHB/GBL, Opioids, Tramadol, Pregabalin, Amanita, Kratom, DXM, PCP, 2C-T-x, Synthetic Cannabinoids",
+      "halfLife": null,
+      "molecule": {
+        "smiles": "COC1=CC(=O)O[C@H](C1)/C=C/C2=CC=CC=C2",
+        "compound": "Kavain",
+        "representative": false,
+        "assetName": "molecule_kava"
+      }
+    },
+    {
       "key": "opioids",
       "slug": "opioids",
       "label": "Oppioidi",
       "prettyName": "Oppioidi",
       "group": "opioid",
+      "cardKind": "substance",
+      "excludeFromMatrix": false,
       "origin": "tripsit",
       "verificationStatus": "peer-reviewed",
       "peerReviewed": true,
@@ -2508,6 +3172,8 @@
       "label": "Tramadolo",
       "prettyName": "Tramadolo",
       "group": "opioid",
+      "cardKind": "substance",
+      "excludeFromMatrix": false,
       "origin": "tripsit",
       "verificationStatus": "peer-reviewed",
       "peerReviewed": true,
@@ -2593,6 +3259,8 @@
       "label": "Kratom",
       "prettyName": "Kratom",
       "group": "opioid",
+      "cardKind": "substance",
+      "excludeFromMatrix": false,
       "origin": "extension",
       "verificationStatus": "unreviewed",
       "peerReviewed": false,
@@ -2680,6 +3348,8 @@
       "label": "Cannabis",
       "prettyName": "Cannabis",
       "group": "cannabinoid",
+      "cardKind": "substance",
+      "excludeFromMatrix": false,
       "origin": "tripsit",
       "verificationStatus": "peer-reviewed",
       "peerReviewed": true,
@@ -2829,6 +3499,8 @@
       "label": "Cannabinoidi sintetici",
       "prettyName": "Cannabinoidi sintetici",
       "group": "cannabinoid",
+      "cardKind": "substance",
+      "excludeFromMatrix": false,
       "origin": "extension",
       "verificationStatus": "unreviewed",
       "peerReviewed": false,
@@ -2914,6 +3586,163 @@
         "representative": true,
         "assetName": "molecule_synthetic_cannabinoids"
       }
+    }
+  ],
+  "specialSubstances": [
+    {
+      "key": "tusi",
+      "slug": "tusi",
+      "label": "Tusi",
+      "prettyName": "Tusi",
+      "group": "mixture",
+      "cardKind": "mixture",
+      "excludeFromMatrix": true,
+      "origin": "extension",
+      "verificationStatus": "peer-reviewed",
+      "peerReviewed": true,
+      "lastUpdated": "2026-12-22",
+      "aliases": [
+        "pink cocaine",
+        "tuci",
+        "tucibi",
+        "cocaína rosada"
+      ],
+      "listAliases": [
+        "pink cocaine",
+        "tuci",
+        "tucibi",
+        "cocaína rosada"
+      ],
+      "listMeta": {
+        "onset": "5-20 minutes",
+        "duration": "1-4 hours",
+        "commonDose": null
+      },
+      "searchTerms": [
+        "tusi",
+        "pink cocaine",
+        "tuci",
+        "tucibi",
+        "cocaína rosada",
+        "tusibi",
+        "tusibí",
+        "cocaina rosada",
+        "cocaína rosa",
+        "cocaina rosa",
+        "cocaïne rose",
+        "cocaine rose",
+        "rosa Kokain",
+        "pinkes Kokain",
+        "pink powder",
+        "2cb pink",
+        "pink 2cb",
+        "mixture",
+        "dissociative",
+        "empathogen",
+        "stimulant"
+      ],
+      "summary": "Polvere da club miscelata illecitamente e vivacemente colorata (di solito rosa, spesso aromatizzata alla fragola) il cui nome deriva foneticamente da «2C-B» ma che chimicamente non contiene quasi mai 2C-B. Le analisi forensi e di drug checking in Europa e nelle Americhe (Energy Control, Saferparty/DIZ, Échele Cabeza, EUDA) identificano regolarmente ketamina + MDMA + caffeina come miscela principale, con aggiunte variabili di catinoni sintetici, metanfetamina, cocaina, lidocaina, benzodiazepine o talvolta oppioidi. Combinare un anestetico dissociativo con stimolanti serotoninergici e simpaticomimetici genera un mascheramento reciproco pericoloso: gli stimolanti nascondono il grado di dissociazione o sedazione, mentre la ketamina attenua la percezione dello sforzo cardiovascolare e dell'ipertermia.",
+      "isClass": true,
+      "classDescription": "Il tusi («cocaina rosa» / «tuci») non è una singola molecola e non contiene quasi mai 2C-B né cocaina pura: i laboratori di drug checking europei e latinoamericani rilevano una miscela imprevedibile tinta di rosa, solitamente a base di ketamina, MDMA e caffeina, spesso tagliata con catinoni sintetici, metanfetamina, cocaina, benzodiazepine o oppioidi.",
+      "dose": null,
+      "doseNote": null,
+      "onset": {
+        "_unit": "minutes",
+        "Insufflated": "5-20"
+      },
+      "duration": {
+        "_unit": "hours",
+        "Insufflated": "1-4"
+      },
+      "afterEffects": "3–24 hours depending on stimulant/cathinone content (insomnia, tachycardia, low mood, nasal soreness)",
+      "effects": [
+        "Dissociation mixed with stimulation",
+        "Euphoria and impaired coordination",
+        "Unpredictable heart rate spikes",
+        "Numbness and confusion",
+        "Compulsive redosing urge",
+        "Nasal irritation and dyed discharge"
+      ],
+      "avoid": "Alcohol, GHB/GBL, Opioids, Benzodiazepines, MDMA, Cocaine, Amphetamines, x-MMC, Ketamine, MAOIs, SSRIs, Tramadol",
+      "halfLife": null,
+      "molecule": null
+    },
+    {
+      "key": "kambo",
+      "slug": "kambo",
+      "label": "Kambo",
+      "prettyName": "Kambo",
+      "group": "non-psychoactive",
+      "cardKind": "non-psychoactive",
+      "excludeFromMatrix": true,
+      "origin": "extension",
+      "verificationStatus": "peer-reviewed",
+      "peerReviewed": true,
+      "lastUpdated": "2026-12-22",
+      "aliases": [
+        "sapo",
+        "Phyllomedusa bicolor",
+        "giant monkey frog",
+        "frog medicine",
+        "vacina da floresta"
+      ],
+      "listAliases": [
+        "sapo",
+        "Phyllomedusa bicolor",
+        "giant monkey frog",
+        "frog medicine",
+        "vacina da floresta"
+      ],
+      "listMeta": {
+        "onset": "1-5 minutes",
+        "duration": "15-45 minutes",
+        "commonDose": null
+      },
+      "searchTerms": [
+        "kambo",
+        "sapo",
+        "Phyllomedusa bicolor",
+        "giant monkey frog",
+        "frog medicine",
+        "vacina da floresta",
+        "kambô",
+        "kambó",
+        "kampo",
+        "kampô",
+        "giant leaf frog",
+        "bicolor monkey frog",
+        "frog venom",
+        "frog poison",
+        "sapo frog",
+        "vacuna de la selva",
+        "non-psychoactive",
+        "peptide secretion"
+      ],
+      "summary": "Secrezione cutanea peptidica cerosa della raganella amazzonica Phyllomedusa bicolor, applicata per via transdermica su piccole ustioni epidermiche superficiali («punti» o «porte») nei rituali indigeni e nelle moderne cerimonie neo-sciamaniche di «purificazione». A differenza di ayahuasca, iboga o veleno di rospo Bufo (5-MeO-DMT), il kambo non è psicoattivo in senso centrale classico: i suoi peptidi bioattivi — filloceruleina, fillomedusina, sauvagina e peptidi oppioidi con D-amminoacidi (dermorfine, deltorfine) — inducono una violenta reazione autonomica, vasodilatatoria ed emetica di 15–45 minuti. La letteratura clinica e forense documenta complicanze gravi e letali: iponatriemia da diluizione con SIADH ed edema cerebrale (causata dal consumo rituale di 3–6 litri d'acqua), rottura esofagea di Boerhaave da conati violenti, arresto cardiaco improvviso ed epatite tossica acuta.",
+      "isClass": true,
+      "classDescription": "Il kambo è la secrezione cutanea difensiva essiccata della raganella gigante amazzonica (Phyllomedusa bicolor). Non è psicoattivo — non produce visioni o allucinazioni psichedeliche classiche — ma agisce come un intenso shock peptidico periferico (filloceruleina, fillomedusina, sauvagina, dermorfine) causando rapida vasodilatazione, tachicardia, gonfiore facciale e vomito violento.",
+      "dose": null,
+      "doseNote": null,
+      "onset": {
+        "_unit": "minutes",
+        "Transdermal": "1-5"
+      },
+      "duration": {
+        "_unit": "minutes",
+        "Transdermal": "15-45"
+      },
+      "afterEffects": "2–24 hours (fatigue, electrolyte depletion, burn-site soreness and scarring risk)",
+      "effects": [
+        "Intense flushing and heat wave",
+        "Pounding heart and blood-pressure swing",
+        "Facial and lip swelling",
+        "Forceful nausea, vomiting, and diarrhoea",
+        "Dizziness or brief fainting",
+        "Post-purge exhaustion (no hallucinations)"
+      ],
+      "avoid": "Excess water (>1.5 L), Heart disease or arrhythmia, Aneurysms, MDMA, Ibogaine, Alcohol, GHB/GBL, Opioids, Benzodiazepines, Diuretics, Prolonged fasting, Pregnancy",
+      "halfLife": null,
+      "molecule": null
     }
   ]
 }

@@ -1,21 +1,21 @@
 ---
 import PrintLayout from "../../../components/print/PrintLayout.astro";
 import PrintCardPair from "../../../components/print/PrintCardPair.astro";
-import { getColumnBySlug } from "../../../data/config";
+import { getCardEntryBySlug } from "../../../data/config";
 import { getUiMessages } from "../../../i18n/load-locale";
 import { t } from "../../../i18n/ui";
 
 export const prerender = true;
 
 export async function getStaticPaths() {
-  const { getColumns } = await import("../../../data/config");
-  return getColumns("fr").map((col) => ({ params: { slug: col.slug } }));
+  const { getCardEntries } = await import("../../../data/config");
+  return getCardEntries("fr").map((entry) => ({ params: { slug: entry.slug } }));
 }
 
 const { slug } = Astro.params;
 if (!slug) return new Response("Not found", { status: 404 });
 
-const col = getColumnBySlug("fr", slug);
+const col = getCardEntryBySlug("fr", slug);
 if (!col) return new Response("Not found", { status: 404 });
 
 const ui = getUiMessages("fr");

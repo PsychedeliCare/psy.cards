@@ -306,6 +306,15 @@
   transform: translateZ(calc(var(--card-depth) * 0.5));
 }
 
+.psy-card.group-mixture .psy-face--front {
+  --frame-bg: linear-gradient(
+    145deg,
+    color-mix(in oklab, var(--frame-hue), var(--color-dissociative) 22%) 0%,
+    var(--frame-hue) 48%,
+    color-mix(in oklab, var(--frame-hue), var(--color-empathogen) 20%) 100%
+  );
+}
+
 .psy-face--front .psy-face__sheet {
   background:
     radial-gradient(95% 48% at 100% 0%, color-mix(in oklab, var(--hue, #888) 12%, transparent), transparent 62%),
@@ -549,6 +558,21 @@
   white-space: nowrap;
   color: #fff;
   background: rgb(0 0 0 / 0.28);
+}
+
+.psy-head__group[data-special-kind] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36em;
+  background: rgb(0 0 0 / 0.36);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.16) inset;
+}
+
+.psy-head__group[data-special-kind] svg {
+  flex: none;
+  width: 1.05em;
+  height: 1.05em;
+  opacity: 0.94;
 }
 
 /* One line: the back needs its height for what to do. */
@@ -1122,6 +1146,36 @@ html[data-color-scheme="light"] .psy-head .molecule-figure {
   font-weight: 700;
 }
 
+.psy-breakdown {
+  display: grid;
+  gap: 0.24em;
+  margin: 0;
+}
+
+.psy-breakdown__row {
+  display: grid;
+  grid-template-columns: minmax(5.2em, auto) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.55em;
+  padding: 0.22em 0.44em;
+  border-radius: 0.46em;
+  background: color-mix(in oklab, var(--color-fg) 4.5%, transparent);
+  font-size: 0.74em;
+  line-height: 1.28;
+}
+
+.psy-breakdown__row dt {
+  color: color-mix(in oklab, var(--hue, var(--color-fg)) 76%, var(--color-fg));
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.psy-breakdown__row dd {
+  margin: 0;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
 /* ---------- Personal & timing tiles ---------- */
 
 .psy-personal {
@@ -1396,6 +1450,62 @@ html[data-color-scheme="light"] .psy-head .molecule-figure {
   border: 0;
   font-family: inherit;
   cursor: pointer;
+}
+
+.psy-contra-list {
+  display: grid;
+  gap: 0.48em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.psy-contra-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22em;
+  padding: 0.52em 0.62em;
+  border: 1px solid var(--tile-edge);
+  border-radius: 0.68em;
+  background: color-mix(in oklab, var(--color-fg) 4%, transparent);
+}
+
+.psy-contra-item__head {
+  display: flex;
+  align-items: center;
+  gap: 0.44em;
+  min-width: 0;
+}
+
+.psy-contra-item__chip {
+  text-decoration: none;
+}
+
+.psy-contra-item__note {
+  margin: 0;
+  color: var(--card-mute);
+  font-size: 0.76em;
+  line-height: 1.36;
+}
+
+.psy-contra-caution {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.34em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.psy-contra-caution li {
+  padding: 0.2em 0.52em;
+  border: 1px solid color-mix(in oklab, var(--color-caution) 42%, transparent);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--color-caution) 12%, transparent);
+  color: var(--ink-soft);
+  font-size: 0.73em;
+  font-weight: 700;
+  line-height: 1.25;
 }
 
 /* ---------- Footer / flip ---------- */
@@ -5422,6 +5532,152 @@ html[data-card-paging] {
 .psy-reagent-caveat {
   color: var(--color-fg);
   font-weight: 500;
+}
+
+/* ---------- Test & prepare: peer-reviewed aftercare & recovery ---------- */
+
+.psy-aftercare {
+  gap: 0.6em;
+}
+
+.psy-aftercare__head {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+}
+
+.psy-aftercare__head svg {
+  width: 1.35em;
+  height: 1.35em;
+  color: var(--hue, var(--color-fg-mute));
+  flex: none;
+}
+
+.psy-aftercare__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65em;
+}
+
+.psy-aftercare__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+  padding-top: 0.62em;
+  border-top: 1px dashed color-mix(in oklab, var(--color-fg) 10%, transparent);
+}
+
+.psy-aftercare__item:first-child {
+  padding-top: 0.1em;
+  border-top: 0;
+}
+
+.psy-popover .psy-aftercare__title {
+  display: flex;
+  align-items: center;
+  gap: 0.38em;
+  color: var(--color-fg);
+  font-size: 0.84em;
+  line-height: 1.3;
+}
+
+.psy-aftercare__title svg {
+  width: 1.15em;
+  height: 1.15em;
+  color: var(--hue, var(--color-fg-mute));
+  flex: none;
+}
+
+.psy-popover .psy-aftercare__text {
+  font-size: 0.8em;
+  line-height: 1.44;
+  color: var(--ink-soft);
+}
+
+.psy-popover .psy-aftercare__note {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22em;
+  padding: 0.45em 0.58em;
+  border-radius: 0.6em;
+  font-size: 0.76em;
+  line-height: 1.38;
+  background: color-mix(in oklab, var(--color-fg) 4.5%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-fg) 10%, transparent);
+  color: var(--card-mute);
+}
+
+.psy-popover .psy-aftercare__note.is-caution {
+  background: color-mix(in oklab, var(--status-unsafe, #d98427) 12%, transparent);
+  border-color: color-mix(in oklab, var(--status-unsafe, #d98427) 34%, transparent);
+  color: var(--color-fg);
+}
+
+.psy-aftercare__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  font-size: 0.84em;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--card-mute);
+}
+
+.psy-aftercare__note.is-caution .psy-aftercare__badge {
+  color: color-mix(in oklab, var(--status-unsafe, #f59e0b) 82%, var(--color-fg));
+}
+
+.psy-aftercare__badge svg {
+  width: 1.05em;
+  height: 1.05em;
+  flex: none;
+}
+
+.psy-aftercare__citations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.32em;
+  list-style: none;
+  margin: 0.08em 0 0;
+  padding: 0;
+}
+
+.psy-aftercare__cite {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28em;
+  padding: 0.22em 0.52em;
+  border-radius: 999px;
+  border: 1px solid var(--tile-edge);
+  background: color-mix(in oklab, var(--color-fg) 5.5%, transparent);
+  color: var(--color-fg);
+  font-size: 0.72em;
+  font-weight: 650;
+  line-height: 1.25;
+  text-decoration: none;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.psy-aftercare__cite:hover,
+.psy-aftercare__cite:focus-visible {
+  border-color: color-mix(in oklab, var(--hue, var(--color-fg)) 48%, transparent);
+  background: color-mix(in oklab, var(--hue, var(--color-fg)) 13%, transparent);
+}
+
+.psy-aftercare__cite svg {
+  width: 0.95em;
+  height: 0.95em;
+  opacity: 0.75;
+  flex: none;
+}
+
+.psy-aftercare__cite svg:first-child {
+  color: var(--hue, var(--color-fg-mute));
+  opacity: 0.9;
 }
 
 /* With a personal tile the row below the curve is "For you | How often";

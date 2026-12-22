@@ -34,6 +34,7 @@ struct SubstancesPack: Codable, Sendable {
     var groups: [String]
     var groupLabels: [String: String]
     var substances: [Substance]
+    var specialSubstances: [Substance]?
 }
 
 struct Substance: Codable, Identifiable, Hashable, Sendable, ReviewBearing {
@@ -42,6 +43,8 @@ struct Substance: Codable, Identifiable, Hashable, Sendable, ReviewBearing {
     var label: String
     var prettyName: String
     var group: String
+    var cardKind: String?
+    var excludeFromMatrix: Bool?
     var origin: String?
     var verificationStatus: String?
     var peerReviewed: Bool?
@@ -65,6 +68,9 @@ struct Substance: Codable, Identifiable, Hashable, Sendable, ReviewBearing {
     var molecule: MoleculeInfo?
 
     var id: String { key }
+    var resolvedCardKind: String { cardKind ?? "substance" }
+    var isSpecialCard: Bool { resolvedCardKind != "substance" }
+    var isExcludedFromMatrix: Bool { excludeFromMatrix ?? false }
 }
 
 struct ListMeta: Codable, Hashable, Sendable {

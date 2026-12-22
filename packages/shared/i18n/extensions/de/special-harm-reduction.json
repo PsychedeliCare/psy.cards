@@ -1,0 +1,156 @@
+{
+  "tusi": {
+    "key": "Weder 2C-B noch Kokain: Jedes pinke Pulver ist ein unbekannter Mix aus Ketamin, MDMA und Stimulanzien.",
+    "breakdown": [
+      { "label": "Ketamin + MDMA", "value": "Kernmix der meisten Laborproben" },
+      { "label": "Koffein / Cathinone / Meth", "value": "Häufige Stimulanzien & Streckmittel" },
+      { "label": "Echtes 2C-B", "value": "Fast nie enthalten (<5 %)" }
+    ],
+    "dose": "Keine sichere mg-Dosis: Mischverhältnisse schwanken stark. Falls überhaupt, nur 5–10 mg antesten und 45 Min. warten.",
+    "prepare": "Tropf-Reagenzien versagen: Pinker Farbstoff und dunkle MDMA-Reaktionen verdecken andere Stoffe. Labor-Check & Fentanyl-/Nitazen-Streifen nutzen.",
+    "marginNote": "Unberechenbarer Mehrfach-Cocktail — Einzelsubstanz-LD50-Werte gelten hier nicht",
+    "spacing": {
+      "value": "4–6 Wochen",
+      "label": "Pause dazwischen",
+      "text": "Meist sind MDMA und Ketamin enthalten: Häufiger Konsum belastet Serotoninhaushalt und Blase."
+    },
+    "dependence": "Rasche Ketamin-Toleranz und starkes Nachlegeverlangen durch enthaltene Stimulanzien.",
+    "risks": [
+      {
+        "icon": "shuffle-bold",
+        "title": "Verdeckter Wirkstoff-Konflikt",
+        "text": "Stimulanzien überdecken die Dissoziation, während Ketamin Warnsignale von Herzstress und Überhitzung dämpft."
+      },
+      {
+        "icon": "flask-fill",
+        "title": "Blinde Schnelltests",
+        "text": "Lebensmittelfarbe und Mischreaktionen täuschen Heimtests; Proben enthalten oft Cathinone, Meth oder Opioide."
+      },
+      {
+        "icon": "wind-fill",
+        "title": "Nase & Blase",
+        "text": "Gefärbte, parfümierte Pulver schädigen die Schleimhaut; gezogene Röhrchen nie teilen (Hepatitis C); Ketamin schädigt die Blase."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Brustschmerzen, Herzrasen, Überhitzung oder Muskelstarre",
+        "Plötzlicher Kollaps, Bewegungsunfähigkeit oder flache Atmung",
+        "Panik, schwere Verwirrtheit, Krampfanfälle oder Erbrechen im Dämmerschlaf"
+      ],
+      "actions": [
+        "112 rufen und „Tusi / Pink Cocaine — vermutlich Ketamin + Stimulanzien“ nennen",
+        "Bei langsamer Atmung Naloxon geben; stabile Seitenlage",
+        "Bei Überhitzung ruhig kühlen und niemals allein lassen"
+      ]
+    },
+    "effects": [
+      {
+        "icon": "link-break-fill",
+        "label": "Schräge Dissoziation"
+      },
+      {
+        "icon": "lightning-fill",
+        "label": "Nervöse Stimulation"
+      },
+      {
+        "icon": "heartbeat-fill",
+        "label": "Herzrasen"
+      },
+      {
+        "icon": "repeat-bold",
+        "label": "Nachlegedrang"
+      }
+    ],
+    "contraindications": {
+      "avoid": [
+        { "label": "Alkohol", "statusKey": "dangerous", "targetSlug": "alcohol", "note": "Schweres Erbrechen, Blackout und Erstickungsgefahr mit Ketamin" },
+        { "label": "GHB / GBL", "statusKey": "dangerous", "targetSlug": "ghb-gbl", "note": "Bewusstlosigkeit und lebensgefährlicher Atemwegsverlust mit Ketamin" },
+        { "label": "Opioide", "statusKey": "dangerous", "targetSlug": "opioids", "note": "Tödliche Atemlähmung mit Ketamin oder sedierenden Streckmitteln" },
+        { "label": "MAO-Hemmer", "statusKey": "serotoninsyndrome", "targetSlug": "maois", "note": "Lebensbedrohliches Serotoninsyndrom und Blutdruckkrise mit MDMA/Cathinonen" },
+        { "label": "MDMA / x-MMC", "statusKey": "dangerous", "targetSlug": "mdma", "note": "Addiert verstecktes MDMA/Cathinone: Überhitzung & Herzrhythmusstörungen" },
+        { "label": "Kokain / Speed", "statusKey": "unsafe", "targetSlug": "cocaine", "note": "Verstärkt Blutdruckspitzen, Gefäßverengung und Herzbelastung" },
+        { "label": "Benzodiazepine", "statusKey": "unsafe", "targetSlug": "benzodiazepines", "note": "Vertieft Sedierung und Verlust von Schutzreflexen mit Ketamin" }
+      ],
+      "caution": ["SSRIs", "Tramadol", "DXM", "Ketamin"],
+      "note": "Tusi vereint bereits Aufputsch- und Betäubungsmittel in einem Beutel. Zusätzlicher Alkohol, GHB, Opioide oder Stimulanzien führen besonders oft zu Notfällen."
+    }
+  },
+  "kambo": {
+    "key": "Kein Psychedelikum — und literweises Wassertrinken zur „Reinigung“ kann zu tödlicher Hirnschwellung führen.",
+    "breakdown": [
+      { "label": "1 Testpunkt zuerst", "value": "Reaktion 5–10 Min. prüfen" },
+      { "label": "2–5 Brandpunkte", "value": "Oberflächlich auf der Haut (nie schlucken)" },
+      { "label": "Striktes Wasserlimit", "value": "Max. 1–1,5 L gesamt (nie 3–6 L)" }
+    ],
+    "dose": "Stärke schwankt je Stäbchen. Auf 1 Testpunkt bestehen; Punkte bei Brustschmerz, Ohnmacht oder schwerer Not sofort abwischen.",
+    "prepare": "Vorerkrankungen & Medikamente offenlegen. Maximal 1,5 L mit Elektrolyten trinken — Anbieter meiden, die 3+ Liter Wasser oder langes Fasten verlangen.",
+    "marginNote": "Todesfälle durch Wasservergiftung/SIADH, Speiseröhrenriss und plötzlichen Herztod dokumentiert",
+    "spacing": {
+      "value": "Selten",
+      "label": "keine Mehrtages-Kuren",
+      "text": "Mehrere Sitzungen kurz nacheinander entziehen Elektrolyte, belasten Herz und Leber und erhöhen Narben- und Infektionsrisiko."
+    },
+    "dependence": "Keine: Heftige Übelkeit, Hitzegefühl und Erbrechen verhindern gewöhnlichen Wiederholungskonsum.",
+    "risks": [
+      {
+        "icon": "drop-fill",
+        "title": "Wasservergiftung (SIADH)",
+        "text": "Peptide hemmen die Wasserausscheidung: Wer literweise trinkt, riskiert rapiden Natriumabfall, Krampfanfälle und tödliches Hirnödem."
+      },
+      {
+        "icon": "heartbeat-fill",
+        "title": "Herz & Gefäße",
+        "text": "Starke Blutdruckschwankungen und Herzrasen können Rhythmusstörungen, Kollaps oder Herzstillstand auslösen."
+      },
+      {
+        "icon": "warning-fill",
+        "title": "Speiseröhrenriss & Leber",
+        "text": "Gewaltsames Würgen kann die Speiseröhre zerreißen (Boerhaave-Syndrom); zudem Fälle toxischer Hepatitis und Wundinfektionen."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Verwirrtheit, starke Kopfschmerzen, Krämpfe oder Krampfanfälle (Natriummangel)",
+        "Starker Brust- oder Rückenschmerz nach Erbrechen oder Atemnot",
+        "Kollaps, unregelmäßiger Puls oder Benommenheit über >45 Minuten"
+      ],
+      "actions": [
+        "Alle Kambo-Punkte sofort mit einem feuchten Tuch von der Haut wischen",
+        "SOFORT kein Wasser mehr geben — niemals weitertrinken lassen",
+        "112 rufen: Kambo-Froschsekret und gesamte getrunkene Wassermenge nennen"
+      ]
+    },
+    "effects": [
+      {
+        "icon": "thermometer-hot-fill",
+        "label": "Starke Hitze & Röte"
+      },
+      {
+        "icon": "heartbeat-fill",
+        "label": "Herzklopfen"
+      },
+      {
+        "icon": "smiley-sad-fill",
+        "label": "Heftiges Erbrechen"
+      },
+      {
+        "icon": "cloud-fill",
+        "label": "Schwindel & Schwellung"
+      }
+    ],
+    "contraindications": {
+      "avoid": [
+        { "label": ">1,5 L Wasser / Fasten", "statusKey": "dangerous", "note": "Löst Verdünnungshyponatriämie, SIADH und tödliches Hirnödem aus" },
+        { "label": "Herz / Blutdruck / Aneurysma", "statusKey": "dangerous", "note": "Plötzliche Gefäßweitstellung und Tachykardie: Gefahr von Herzstillstand oder Gefäßriss" },
+        { "label": "Ibogain", "statusKey": "dangerous", "note": "Elektrolytverlust durch Erbrechen + QTc-Verlängerung: tödliche Arrhythmien" },
+        { "label": "MDMA (kürzlich)", "statusKey": "dangerous", "targetSlug": "mdma", "note": "Verstärkt SIADH / Natriumabfall und Herz-Kreislauf-Belastung" },
+        { "label": "Alkohol / GHB / Opioide", "statusKey": "dangerous", "targetSlug": "alcohol", "note": "Erbrechen unter Sedierung + Dermorphin-Opioidpeptide: Erstickungsgefahr" },
+        { "label": "Schwangerschaft / Stillzeit", "statusKey": "dangerous", "note": "Kontraktion glatter Muskulatur, Blutdruckabfall und Peptidübergang" },
+        { "label": "Speiseröhren- / Magengeschwür", "statusKey": "unsafe", "note": "Heftiges Würgen riskiert Boerhaave-Speiseröhrenriss oder Blutungen" }
+      ],
+      "caution": ["Diuretika & Blutdruckmittel", "Benzodiazepine / Entzug", "Leber- oder Nierenleiden", "Epilepsie / Morbus Addison"],
+      "note": "Kambo hat keine Zeile in der psychoaktiven Kombinationstabelle — Vorerkrankungen, Wasserüberladung und kürzlicher Substanzkonsum können jedoch tödlich enden."
+    }
+  }
+}

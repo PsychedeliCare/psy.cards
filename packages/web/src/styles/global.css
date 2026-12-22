@@ -18,6 +18,8 @@
   --color-opioid: #b881b9;
   --color-cannabinoid: #dd568c;
   --color-antidepressant: #7d8bbd;
+  --color-mixture: #e862c4;
+  --color-non-psychoactive: #3ac2a0;
 
   --color-safe: #35afff;
   --color-synergy: #0a89dd;
@@ -527,6 +529,16 @@ html[data-color-scheme="light"] .toast {
 }
 .group-antidepressant {
   --hue: var(--color-antidepressant);
+  --hue-ink: #0b0b0c;
+  --hue-ink-shadow: 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+.group-mixture {
+  --hue: var(--color-mixture);
+  --hue-ink: #0b0b0c;
+  --hue-ink-shadow: 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+.group-non-psychoactive {
+  --hue: var(--color-non-psychoactive);
   --hue-ink: #0b0b0c;
   --hue-ink-shadow: 0 1px 0 rgba(255, 255, 255, 0.24);
 }

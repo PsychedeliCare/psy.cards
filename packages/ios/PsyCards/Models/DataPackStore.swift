@@ -68,6 +68,14 @@ final class DataPackStore {
         substancesPack?.substances ?? []
     }
 
+    var specialSubstances: [Substance] {
+        substancesPack?.specialSubstances ?? []
+    }
+
+    var allSubstances: [Substance] {
+        substances + specialSubstances
+    }
+
     /// Substances shown on the Drug Wheel (excludes `antidepressant`).
     var visibleSubstances: [Substance] {
         substances.filter { $0.group != "antidepressant" }
@@ -132,12 +140,12 @@ final class DataPackStore {
     }
 
     func substance(key: String) -> Substance? {
-        substances.first { $0.key == key }
+        allSubstances.first { $0.key == key }
     }
 
     func substance(slug: String) -> Substance? {
         let lower = slug.lowercased()
-        return substances.first { $0.slug.lowercased() == lower || $0.key.lowercased() == lower }
+        return allSubstances.first { $0.slug.lowercased() == lower || $0.key.lowercased() == lower }
     }
 
     func card(key: String) -> SubstanceCardData? {
@@ -281,7 +289,7 @@ final class DataPackStore {
     func search(_ query: String) -> [Substance] {
         let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         guard !trimmed.isEmpty else { return substances }
-        return substances.filter { substance in
+        return allSubstances.filter { substance in
             substance.searchTerms.contains { $0.lowercased().contains(trimmed) }
                 || substance.key.lowercased().contains(trimmed)
                 || substance.slug.lowercased().contains(trimmed)

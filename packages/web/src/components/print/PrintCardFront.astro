@@ -41,6 +41,12 @@ const spanUnit = card.spacing.unit
   ? t(locale, ui, `card.units.${card.spacing.unit}`)
   : "";
 const effects = c.effects ?? [];
+const doseHeadingKey =
+  card.cardKind === "mixture"
+    ? "cardKinds.mixtureDoseTitle"
+    : card.cardKind === "non-psychoactive"
+      ? "cardKinds.nonPsychoactiveDoseTitle"
+      : "card.dose";
 
 const phaseLabel = {
   onset: t(locale, ui, "card.phaseOnset"),
@@ -108,7 +114,7 @@ const timingSummary = timingParts
     <section class="print-block print-block--dose">
       <div class="print-block__head">
         <h2 class="print-section-title">
-          {t(locale, ui, "card.dose")}
+          {t(locale, ui, doseHeadingKey)}
           {card.referenceName && primary && (
             <span class="print-ref">{card.referenceName}</span>
           )}
@@ -131,6 +137,15 @@ const timingSummary = timingParts
             <div>
               <dt>{row.level}</dt>
               <dd>{row.amount}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : c.breakdown && c.breakdown.length > 0 ? (
+        <dl class="print-breakdown">
+          {c.breakdown.map((row) => (
+            <div>
+              <dt>{row.label}</dt>
+              <dd>{row.value}</dd>
             </div>
           ))}
         </dl>

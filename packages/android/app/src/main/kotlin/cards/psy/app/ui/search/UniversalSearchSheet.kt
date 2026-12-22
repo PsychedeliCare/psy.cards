@@ -220,12 +220,25 @@ private fun SubstanceHitRow(hit: SearchHit.SubstanceHit, onClick: () -> Unit) {
             val subText = hit.matchedHint ?: pack.groupLabel(sub.group)
             Text(subText, fontSize = 12.sp, color = PsyColors.fgMute, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
-        Text(
-            pack.t("search.substance"),
-            fontSize = 11.sp,
-            fontWeight = FontWeight.Bold,
-            color = PsyColors.fgMute,
-        )
+        if (sub.isSpecialCard) {
+            Text(
+                pack.t("cardKinds.${sub.cardKind}"),
+                fontSize = 10.5.sp,
+                fontWeight = FontWeight.ExtraBold,
+                color = PsyColors.fg,
+                modifier = Modifier
+                    .background(hue.copy(alpha = 0.16f), CircleShape)
+                    .border(1.dp, hue.copy(alpha = 0.48f), CircleShape)
+                    .padding(horizontal = 8.dp, vertical = 2.5.dp),
+            )
+        } else {
+            Text(
+                pack.t("search.substance"),
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Bold,
+                color = PsyColors.fgMute,
+            )
+        }
     }
 }
 

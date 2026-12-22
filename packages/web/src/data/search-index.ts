@@ -11,7 +11,7 @@ import { pageTools } from "../i18n/page-tools";
 import { t } from "../i18n/ui";
 import type { SearchPack, SearchPackItem } from "../lib/data-pack-types";
 import { getInteraction } from "./combos";
-import { getColumns, sortPair, type Column } from "./config";
+import { getCardKindLabel, getColumns, getSpecialCardEntries, sortPair, type Column } from "./config";
 import { getMergedDrugsMap, getSearchAliases } from "./drugs";
 import { getSubstanceReviewMeta } from "./extensions";
 import { getQuestionnairesCopy, questionnaires } from "./questionnaires";
@@ -330,6 +330,51 @@ export function buildSearchPack(locale: Locale): SearchPack {
       ...(unreviewed ? { unreviewed: true } : {}),
     };
   });
+
+  for (const special of getSpecialCardEntries(locale)) {
+    const drug = getDrugByComboKey(special.key);
+    const aliases = uniqueStrings([
+      special.key,
+      drug?.name,
+      drug?.pretty_name,
+      ...getSearchAliases(special.key),
+    ]).filter((alias) => normalize(alias) !== normalize(special.label));
+    const unreviewed = isUnreviewed(special.review ?? getSubstanceReviewMeta(special.key));
+    const specialTypeLabel =
+      getCardKindLabel(locale, special.cardKind) ?? substanceTypeLabel;
+    const specialSubtitle = t(
+      locale,
+      ui,
+      special.cardKind === "mixture"
+        ? "cardKinds.mixtureSubtitle"
+        : "cardKinds.nonPsychoactiveSubtitle"
+    );
+
+    items.push({
+      id: `substance:${special.key}`,
+      kind: "substance",
+      cardKind: special.cardKind,
+      title: special.label,
+      subtitle: specialSubtitle,
+      slug: special.slug,
+      typeLabel: specialTypeLabel,
+      aliases,
+      keywords: uniqueStrings([
+        special.key,
+        special.label,
+        specialTypeLabel,
+        specialSubtitle,
+        drug?.name,
+        drug?.pretty_name,
+        drug?.properties?.summary,
+        ...(drug?.categories ?? []),
+        ...stringArray(drug?.properties?.categories),
+        ...aliases,
+      ]),
+      group: special.group,
+      ...(unreviewed ? { unreviewed: true } : {}),
+    });
+  }
 
   for (const meta of pairMeta.values()) {
     const aliases = Array.from(comboAliases.get(meta.pairKey) ?? []);

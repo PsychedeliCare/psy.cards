@@ -123,8 +123,17 @@ const wrappedTitleStyle = isWrappedTitle
   ? `max-width:${(titleWidthEm / 1.32).toFixed(2)}em`
   : undefined;
 
+const isSpecialKind = data.cardKind !== "substance";
+const specialKindIcon = data.cardKind === "mixture" ? "ph:flask-fill" : "ph:drop-fill";
+const doseHeadingKey =
+  data.cardKind === "mixture"
+    ? "cardKinds.mixtureDoseTitle"
+    : data.cardKind === "non-psychoactive"
+      ? "cardKinds.nonPsychoactiveDoseTitle"
+      : "card.dose";
+
 /** The corner badge is out of the flow: the name reserves its width so street names stay clear. */
-const badgeEm = groupLabel ? measureSatoshiEm(groupLabel, 0.66) + 0.8 : 0;
+const badgeEm = groupLabel ? measureSatoshiEm(groupLabel, 0.66) + 0.8 + (isSpecialKind ? 1.1 : 0) : 0;
 
 type CloudWord = { text: string; x: number; y: number; sizeEm: number; weight: number; opacity: number };
 
@@ -204,7 +213,12 @@ const cloudWords = buildHeaderWordCloud();
 <section class="psy-face psy-face--front" id={`${uid}-front`} aria-labelledby={`${uid}-title`}>
   <header class:list={["psy-head psy-head--tap", { "psy-head--has-mol": hasStructure }]}>
     {hasStructure && <MoleculeFigure substanceKey={data.key} />}
-    {groupLabel && <span class="psy-head__group">{groupLabel}</span>}
+    {groupLabel && (
+      <span class="psy-head__group" data-special-kind={isSpecialKind ? data.cardKind : undefined}>
+        {isSpecialKind && <Icon name={specialKindIcon} aria-hidden="true" />}
+        {groupLabel}
+      </span>
+    )}
     <div class="psy-head__top">
       <div class="psy-head__name" style={badgeEm ? `min-width:${badgeEm.toFixed(2)}em` : undefined}>
         <h2
@@ -274,8 +288,8 @@ const cloudWords = buildHeaderWordCloud();
     <section class="psy-tile psy-tile--dose psy-span-12" aria-labelledby={`${uid}-dose`}>
       <div class="psy-tile__head">
         <h3 id={`${uid}-dose`}>
-          <Icon name="ph:scales-fill" aria-hidden="true" />
-          {t(locale, ui, "card.dose")}
+          <Icon name={isSpecialKind ? specialKindIcon : "ph:scales-fill"} aria-hidden="true" />
+          {t(locale, ui, doseHeadingKey)}
           {data.referenceName && primary && (
             <span class="psy-ref" title={tFormat(locale, ui, "card.reference", { name: data.referenceName })}>
               {data.referenceName}
@@ -343,6 +357,18 @@ const cloudWords = buildHeaderWordCloud();
             <div><dt>{row.level}</dt><dd>{row.amount}</dd></div>
           ))}
         </dl>
+      ) : c.breakdown && c.breakdown.length > 0 ? (
+        <>
+          <dl class="psy-breakdown">
+            {c.breakdown.map((row) => (
+              <div class="psy-breakdown__row">
+                <dt>{row.label}</dt>
+                <dd>{row.value}</dd>
+              </div>
+            ))}
+          </dl>
+          {c.dose && <p class="psy-tile__text">{c.dose}</p>}
+        </>
       ) : (
         <p class="psy-tile__text psy-tile__text--lead">{c.dose}</p>
       )}
@@ -475,7 +501,7 @@ const cloudWords = buildHeaderWordCloud();
             type="button"
             class="psy-info-btn psy-tap"
             popovertarget={preparePopover}
-            aria-label={`${t(locale, ui, "card.prepare")}. ${t(locale, ui, "reagents.open")}`}
+            aria-label={`${t(locale, ui, "card.prepare")}. ${t(locale, ui, data.aftercare.length > 0 ? "aftercare.open" : "reagents.open")}`}
           >
             <Icon name="ph:info-bold" aria-hidden="true" />
           </button>

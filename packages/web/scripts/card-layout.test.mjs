@@ -146,3 +146,54 @@ test("category stacks lead with common substances across all locales", () => {
     assert.equal(byGroup("antidepressant")[0], "ssris", `${locale} antidepressants`);
   }
 });
+
+test("aftercare items resolve verified peer-reviewed citations across all 4 locales and all 8 new cards", () => {
+  const aftercare = readJson("data/aftercare.json");
+  const locales = ["en", "fr", "de", "it"];
+  const localeCopy = Object.fromEntries(locales.map((l) => [l, readJson(`i18n/content/${l}/aftercare.json`)]));
+
+  // Verify every active item has valid sources and translations in all 4 locales.
+  for (const [itemId, meta] of Object.entries(aftercare.items)) {
+    assert.ok(Array.isArray(meta.sourceIds) && meta.sourceIds.length > 0, `${itemId}: missing sourceIds`);
+    for (const srcId of meta.sourceIds) {
+      const src = aftercare.sources[srcId];
+      assert.ok(src, `${itemId}: unknown source ${srcId}`);
+      assert.match(src.url, /^https:\/\/(doi\.org|pubmed\.ncbi\.nlm\.nih\.gov|www\.ncbi\.nlm\.nih\.gov)\//, `${srcId}: expected peer-reviewed DOI/PubMed URL`);
+    }
+    for (const locale of locales) {
+      const copy = localeCopy[locale][itemId];
+      assert.ok(copy?.title && copy?.text, `${locale}/${itemId}: missing title or text`);
+    }
+  }
+
+  // Verify key user-requested aftercare entries on cards and datapack source registration.
+  assert.ok(aftercare.substances.ketamine.includes("ketamine-bladder-egcg"));
+  assert.ok(aftercare.substances.ketamine.includes("intranasal-rinse"));
+  assert.ok(aftercare.substances.mdma.includes("mdma-5htp"));
+  assert.ok(aftercare.substances.mdma.includes("magnesium-bruxism"));
+  assert.ok(aftercare.substances.mdma.includes("mdma-antioxidants"));
+  assert.ok(aftercare.substances.nitrous.includes("nitrous-b12"));
+
+  for (const locale of locales) {
+    const cardsPack = readJson(`../ios/PsyCards/Resources/DataPack/${locale}/cards.json`);
+    const ket = cardsPack.cards.ketamine;
+    assert.ok(ket.aftercare?.length >= 2, `${locale} ketamine aftercare`);
+    assert.ok(ket.sources.some((s) => s.id === "jang2015"), `${locale} ketamine registers jang2015 in card.sources`);
+    const mdma = cardsPack.cards.mdma;
+    assert.ok(mdma.aftercare?.length >= 3, `${locale} mdma aftercare`);
+    assert.ok(mdma.sources.some((s) => s.id === "silins2007"), `${locale} mdma registers silins2007 in card.sources`);
+  }
+
+  // Verify all 8 newly added cards (6 matrix extensions + 2 special cards) resolve cleanly in aftercare.json + DataPack.
+  for (const newKey of ["ibogaine", "pregabalin", "kanna", "kava", "pcp", "methylphenidate", "tusi", "kambo"]) {
+    const ids = aftercare.substances[newKey];
+    assert.ok(Array.isArray(ids) && ids.length > 0, `${newKey}: active aftercare itemIds`);
+    for (const itemId of ids) {
+      assert.ok(aftercare.items[itemId], `${newKey}: item ${itemId} exists`);
+    }
+    for (const locale of locales) {
+      const cardsPack = readJson(`../ios/PsyCards/Resources/DataPack/${locale}/cards.json`);
+      assert.ok((cardsPack.cards[newKey]?.aftercare?.length ?? 0) >= 1, `${locale} ${newKey} datapack aftercare`);
+    }
+  }
+});

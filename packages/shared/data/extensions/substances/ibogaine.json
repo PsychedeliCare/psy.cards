@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "key": "ibogaine",
+  "slug": "ibogaine",
+  "mode": "add",
+  "label": "Ibogaine",
+  "group": "psychedelic",
+  "isClass": false,
+  "upstreamAliases": ["ibogaine"],
+  "structure": {
+    "smiles": "CC[C@H]1C[C@@H]2CC3C1N(C2)CCC4=C3NC5=C4C=C(C=C5)OC",
+    "compound": "Ibogaine",
+    "representative": false
+  },
+  "classDescription": "Ibogaine is the principal indole alkaloid of Central African Tabernanthe iboga root bark—an atypical, multi-day oneirogenic hallucinogen with complex KOR, NMDA, σ2, and SERT pharmacology and high risk of fatal QTc cardiac arrhythmia.",
+  "drug": {
+    "name": "ibogaine",
+    "pretty_name": "Ibogaine",
+    "aliases": [
+      "iboga",
+      "Tabernanthe iboga",
+      "noribogaine",
+      "iboga root bark",
+      "TA extract",
+      "ibogaine HCl",
+      "eboka",
+      "bois sacré"
+    ],
+    "categories": ["psychedelic", "dissociative"],
+    "formatted_dose": {
+      "Oral": {
+        "Threshold": "2 mg/kg",
+        "Light": "2-10 mg/kg",
+        "Common": "10-15 mg/kg",
+        "Strong": "15-22 mg/kg",
+        "Heavy": "22 mg/kg+"
+      }
+    },
+    "dose_note": "Purified Ibogaine HCl (oral mg/kg; clinical protocols administer a 1–3 mg/kg test dose under continuous ECG before any flood dose, and CYP2D6 poor metabolizers or inhibitor users face ~2× exposure requiring ≥50% reduction). Raw Tabernanthe iboga root bark varies widely (~1.9–7.2% ibogaine; typically ~2–6% total alkaloids), and 'total alkaloid' (TA) extracts (~40–60% alkaloids) have caused fatal overdoses when dosed without analytical assay.",
+    "formatted_onset": {
+      "_unit": "minutes",
+      "Oral": "45-180"
+    },
+    "formatted_duration": {
+      "_unit": "hours",
+      "Oral": "24-36"
+    },
+    "formatted_aftereffects": {
+      "_unit": "hours",
+      "value": "24-72"
+    },
+    "formatted_effects": [
+      "Waking dream visions",
+      "Autobiographical memory review",
+      "Severe ataxia",
+      "Nausea and vomiting",
+      "QTc prolongation",
+      "Auditory buzzing",
+      "Prolonged insomnia",
+      "Opioid withdrawal relief"
+    ],
+    "properties": {
+      "summary": "Principal indole alkaloid of Central African Tabernanthe iboga root bark, acting as an atypical multi-day oneirogenic hallucinogen via complex polypharmacology (NMDA antagonism, κ- and μ-opioid modulation, σ2 binding, and serotonin reuptake inhibition) alongside CYP2D6 conversion to long-acting noribogaine (half-life ~24–50 h; G-protein-biased KOR agonist and potent SERT inhibitor). Studied for opioid withdrawal interruption and traumatic brain injury, ibogaine carries severe intrinsic medical hazards: micromolar hERG potassium-channel blockade causes prolonged QTc intervals and potentially fatal Torsades de Pointes arrhythmias (requiring baseline 12-lead ECG, potassium/magnesium screening, and continuous cardiac telemetry), while precipitous opioid tolerance reset makes returning to prior opioid doses rapidly fatal.",
+      "after-effects": "24–72 hours (persistent cerebellar ataxia, insomnia, exhaustion, emotional sensitivity, lingering QTc elevation)",
+      "avoid": "Opioids, Tramadol, Kratom, Cocaine, Amphetamines, MDMA, x-MMC, Methylphenidate, MAOIs, SSRIs, DXM, Alcohol, GHB/GBL, 5-MeO-xxT, DOx, NBOMes, 2C-T-x, PCP, Synthetic Cannabinoids",
+      "warning": "High risk of fatal cardiac arrhythmia (QTc prolongation and Torsades de Pointes) even at therapeutic doses—never use without 12-lead ECG screening, serum K+/Mg2+ verification, and continuous medical cardiac monitoring. Resuming prior opioid doses after ibogaine causes fatal overdose.",
+      "test-kits": "Ehrlich (pink → purple) and Hofmann (yellow → green) confirm an indole alkaloid in Ibogaine HCl, but colorimetric kits cannot measure alkaloid percentage in root bark or TA extracts—laboratory HPLC/GC-MS assay is essential."
+    },
+    "links": {
+      "experiences": "https://www.erowid.org/experiences/subs/exp_Ibogaine.shtml",
+      "tihkal": "https://www.erowid.org/library/books_online/tihkal/tihkal25.shtml"
+    },
+    "pweffects": {
+      "Abnormal heartbeat": "https://psychonautwiki.org/wiki/Abnormal_heartbeat",
+      "Anxiety": "https://psychonautwiki.org/wiki/Anxiety",
+      "Auditory distortion": "https://psychonautwiki.org/wiki/Auditory_distortion",
+      "Auditory hallucinations": "https://psychonautwiki.org/wiki/Auditory_hallucinations",
+      "Brightness alteration": "https://psychonautwiki.org/wiki/Brightness_alteration",
+      "Conceptual thinking": "https://psychonautwiki.org/wiki/Conceptual_thinking",
+      "Dizziness": "https://psychonautwiki.org/wiki/Dizziness",
+      "Internal hallucinations": "https://psychonautwiki.org/wiki/Internal_hallucinations",
+      "Memory enhancement": "https://psychonautwiki.org/wiki/Memory_enhancement",
+      "Motor control loss": "https://psychonautwiki.org/wiki/Motor_control_loss",
+      "Nausea": "https://psychonautwiki.org/wiki/Nausea",
+      "Personal meaning enhancement": "https://psychonautwiki.org/wiki/Personal_meaning_enhancement",
+      "Scenarios and plots": "https://psychonautwiki.org/wiki/Scenarios_and_plots",
+      "Spirituality enhancement": "https://psychonautwiki.org/wiki/Spirituality_enhancement",
+      "Time distortion": "https://psychonautwiki.org/wiki/Time_distortion",
+      "Tracers": "https://psychonautwiki.org/wiki/Tracers",
+      "Visual disconnection": "https://psychonautwiki.org/wiki/Visual_disconnection",
+      "Wakefulness": "https://psychonautwiki.org/wiki/Wakefulness"
+    }
+  },
+  "harmReduction": {
+    "primaryRoute": "Oral",
+    "margin": null,
+    "marginDanger": true,
+    "dependence": {
+      "level": 1,
+      "editorial": true
+    },
+    "spacing": {},
+    "personal": {
+      "kind": "perKgChart"
+    },
+    "sourceIds": [
+      "koenig2014",
+      "koenig2015",
+      "alper2012",
+      "litjens2016",
+      "glue2015",
+      "maillet2015",
+      "baumann2001",
+      "brown2018",
+      "mash2018",
+      "cherian2024",
+      "mazoyer2013",
+      "badingtaika2018"
+    ]
+  },
+  "sources": [
+    { "id": "koenig2014", "author": "Koenig X et al.", "title": "Anti-addiction drug ibogaine inhibits hERG channels: a cardiac arrhythmia risk" },
+    { "id": "koenig2015", "author": "Koenig X, Hilber K", "title": "The anti-addiction drug ibogaine and the heart: a delicate relation" },
+    { "id": "alper2012", "author": "Alper KR, Stajić M, Gill JR", "title": "Fatalities temporally associated with the ingestion of ibogaine" },
+    { "id": "litjens2016", "author": "Litjens RPW, Brunt TM", "title": "How toxic is ibogaine?" },
+    { "id": "glue2015", "author": "Glue P et al.", "title": "Influence of CYP2D6 activity on the pharmacokinetics and pharmacodynamics of a single 20 mg dose of ibogaine in healthy volunteers" },
+    { "id": "maillet2015", "author": "Maillet EL et al.", "title": "Noribogaine is a G-protein biased κ-opioid receptor agonist" },
+    { "id": "baumann2001", "author": "Baumann MH et al.", "title": "In vivo neurobiological effects of ibogaine and its O-desmethyl metabolite, 12-hydroxyibogamine (noribogaine), in rats" },
+    { "id": "brown2018", "author": "Brown TK, Alper K", "title": "Treatment of opioid use disorder with ibogaine: detoxification and drug use outcomes" },
+    { "id": "mash2018", "author": "Mash DC et al.", "title": "Ibogaine Detoxification Transitions Opioid and Cocaine Abusers Between Dependence and Abstinence: Clinical Observations and Treatment Outcomes" },
+    { "id": "cherian2024", "author": "Cherian KN et al.", "title": "Magnesium–ibogaine therapy in veterans with traumatic brain injuries" },
+    { "id": "mazoyer2013", "author": "Mazoyer C et al.", "title": "Fatal case of a 27-year-old male after taking iboga in withdrawal treatment: GC-MS/MS determination of ibogaine and ibogamine in iboga roots and postmortem biological material" },
+    { "id": "badingtaika2018", "author": "Bading-Taika B et al.", "title": "Phytochemical characterization of Tabernanthe iboga root bark and its effects on dysfunctional metabolism and cognitive performance in high-fat-fed C57BL/6J mice" }
+  ],
+  "review": {
+    "origin": "extension",
+    "peerReviewed": false,
+    "verificationStatus": "unreviewed",
+    "lastUpdated": "2026-12-22",
+    "authoredBy": "psy.cards research synthesis",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Awaiting clinical and harm-reduction peer review."
+  }
+}

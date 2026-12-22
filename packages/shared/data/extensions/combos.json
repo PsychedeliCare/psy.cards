@@ -17,6 +17,59 @@
         "reviewedAt": null
       }
     },
+    "2c-t-x|ibogaine": {
+      "status": "Dangerous",
+      "note": "2C-T-x compounds exhibit MAO-inhibitory and unpredictable serotonergic/autonomic toxicity; pairing with noribogaine SERT inhibition and ibogaine hERG blockade risks serotonin syndrome and fatal arrhythmia.",
+      "sourceIds": [
+        "baumann2001",
+        "koenig2014",
+        "boyer2005"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "2c-t-x|kanna": {
+      "status": "Unsafe",
+      "note": "2C-T-x compounds carry MAO-inhibitory and unpredictable serotonergic sensitivity; pairing with kanna's nanomolar SERT inhibition and VMAT2 monoamine release risks serotonin toxicity.",
+      "sourceIds": [
+        "harvey2011",
+        "coetzee2016",
+        "boyer2005"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "2c-t-x|kava": {
+      "status": "Unsafe",
+      "note": "2C-T-x compounds are highly sensitive to metabolic and monoamine oxidase inhibition; pairing them with kava's reversible MAO-B and broad CYP450 blockade carries unpredictable toxicity risk.",
+      "sourceIds": [
+        "prinsloo2019",
+        "mathews2002"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
     "2c-t-x|kratom": {
       "status": "Unknown",
       "note": "Insufficient evidence; CYP inhibition and serotonergic/adrenergic overlap are unstudied.",
@@ -33,6 +86,41 @@
         "reviewedAt": null
       }
     },
+    "2c-t-x|methylphenidate": {
+      "status": "Unsafe",
+      "note": "2C-T-x compounds exhibit MAO-A inhibition and erratic autonomic sensitivity; adding DAT/NET reuptake blockade from methylphenidate risks hypertensive spikes, tachycardia, and hyperthermia.",
+      "sourceIds": [
+        "markowitz1999",
+        "spiller2013"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "2c-t-x|pcp": {
+      "status": "Dangerous",
+      "note": "2C-T-x compounds carry unpredictable MAO-inhibiting and sympathomimetic toxicity; combining with potent NMDA/monoamine/sigma-active PCP-type dissociatives risks hyperthermia, hypertension, severe agitation, and seizures.",
+      "sourceIds": [
+        "wallach2018",
+        "roth2013"
+      ],
+      "overrideUpstream": true,
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
     "2c-t-x|poppers": {
       "status": "Unknown",
       "note": "Insufficient clinical data; cautious avoidance warranted due to autonomic/blood-pressure volatility.",
@@ -44,6 +132,23 @@
         "peerReviewed": false,
         "verificationStatus": "unreviewed",
         "lastUpdated": "2026-12-17",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "2c-t-x|pregabalin": {
+      "status": "Caution",
+      "note": "Unstudied combination; although pregabalin lacks MAO or CYP activity, 2C-T-x physical unpredictability paired with high-dose gabapentinoid ataxia and myoclonus warrants caution.",
+      "sourceIds": [
+        "bockbrader2010",
+        "rietjens2022"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
         "authoredBy": "psy.cards research synthesis",
         "reviewedBy": null,
         "reviewedAt": null
@@ -114,6 +219,57 @@
         "reviewedAt": null
       }
     },
+    "2c-x|ibogaine": {
+      "status": "Unsafe",
+      "note": "Phenethylamine vasoconstriction, sympathetic stimulation, and emesis stack onto ibogaine's multi-day duration and hERG potassium-channel blockade, increasing cardiovascular and electrolyte risk.",
+      "sourceIds": [
+        "koenig2014",
+        "litjens2016"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "2c-x|kanna": {
+      "status": "Caution",
+      "note": "Kanna's SERT blockade can unpredictably blunt or color 5-HT2A psychedelic effects while adding come-up nausea, flushing, and somatic tension.",
+      "sourceIds": [
+        "harvey2011",
+        "coetzee2016"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "2c-x|kava": {
+      "status": "Caution",
+      "note": "GABA-A calming may ease phenethylamine body tension, but kavalactone MAO-B and CYP2D6 inhibition plus compounded stomach nausea warrant conservative dosing.",
+      "sourceIds": [
+        "prinsloo2019",
+        "mathews2002"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
     "2c-x|kratom": {
       "status": "Low Risk & Decrease",
       "note": "Mild sedation/blunting and possible compounded nausea; limited formal interaction data.",
@@ -130,6 +286,41 @@
         "reviewedAt": null
       }
     },
+    "2c-x|methylphenidate": {
+      "status": "Caution",
+      "note": "Methylphenidate adds adrenergic/dopaminergic stimulation, vasoconstriction, and heart-rate elevation that can heighten 2C-x body load, anxiety, and thought loops, especially during stimulant comedown.",
+      "sourceIds": [
+        "faraone2018",
+        "morton2000"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "2c-x|pcp": {
+      "status": "Caution",
+      "note": "PCP and 3-MeO/3-HO analogues strongly amplify 2C-x visual and cognitive intensity while adding dopaminergic/sigma stimulation, motor loss, and heightened risk of mania or psychosis.",
+      "sourceIds": [
+        "wallach2018",
+        "morris2014"
+      ],
+      "overrideUpstream": true,
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
     "2c-x|poppers": {
       "status": "Caution",
       "note": "Mild-to-moderate cardiovascular swings and dizziness/fainting risk; sit down before inhaling.",
@@ -141,6 +332,24 @@
         "peerReviewed": false,
         "verificationStatus": "unreviewed",
         "lastUpdated": "2026-12-17",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "2c-x|pregabalin": {
+      "status": "Caution",
+      "note": "Low-to-moderate pregabalin dampens physical tension without serotonergic conflict, but high recreational doses add pronounced ataxia, disinhibition, and paradoxical myoclonus/seizure risk.",
+      "sourceIds": [
+        "bockbrader2010",
+        "rietjens2022"
+      ],
+      "overrideUpstream": true,
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
         "authoredBy": "psy.cards research synthesis",
         "reviewedBy": null,
         "reviewedAt": null
@@ -211,6 +420,59 @@
         "reviewedAt": null
       }
     },
+    "5-meo-xxt|ibogaine": {
+      "status": "Dangerous",
+      "note": "5-MeO tryptamines inhibit monoamine reuptake and trigger abrupt autonomic surges; concurrent or closely sequential dosing while noribogaine SERT blockade and QTc prolongation persist risks serotonin toxicity and cardiac crisis.",
+      "sourceIds": [
+        "koenig2015",
+        "baumann2001",
+        "litjens2016"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "5-meo-xxt|kanna": {
+      "status": "Unsafe",
+      "note": "5-MeO tryptamines inhibit monoamine reuptake and drive intense serotonergic/autonomic surges; combining with kanna's potent SERT inhibition and VMAT2 activity risks serotonin toxicity and cardiovascular strain.",
+      "sourceIds": [
+        "harvey2011",
+        "coetzee2016",
+        "boyer2005"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "5-meo-xxt|kava": {
+      "status": "Caution",
+      "note": "Kavalactones inhibit CYP2D6 (involved in 5-MeO-tryptamine metabolism) and MAO-B, while heavy kava sedation paired with 5-MeO motor loss and vomiting increases aspiration risk.",
+      "sourceIds": [
+        "mathews2002",
+        "prinsloo2019"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
     "5-meo-xxt|kratom": {
       "status": "Caution",
       "note": "Mitragynine inhibits CYP2D6 (which metabolizes 5-MeO-DMT/5-MeO-MiPT) and may prolong or unpredictably alter effects alongside nausea/sedation risks.",
@@ -227,6 +489,41 @@
         "reviewedAt": null
       }
     },
+    "5-meo-xxt|methylphenidate": {
+      "status": "Unsafe",
+      "note": "5-MeO tryptamines cause sharp sympathetic surges and monoamine reuptake effects; stacking methylphenidate's norepinephrine/dopamine blockade increases severe tachycardia, hypertension, and panic risk.",
+      "sourceIds": [
+        "markowitz1999",
+        "spiller2013"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "5-meo-xxt|pcp": {
+      "status": "Dangerous",
+      "note": "5-MeO tryptamines cause intense monoamine reuptake effects, autonomic surges, and abrupt motor loss; combining with PCP-class dissociatives risks hypertensive crisis, violent agitation, vomiting while dissociated, and prolonged psychosis.",
+      "sourceIds": [
+        "wallach2018",
+        "bey2007"
+      ],
+      "overrideUpstream": true,
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
     "5-meo-xxt|poppers": {
       "status": "Unsafe",
       "note": "Sharp blood-pressure and heart-rate spikes from 5-MeO tryptamines combined with acute vasodilatory collapse risk and loss of motor control.",
@@ -238,6 +535,24 @@
         "peerReviewed": false,
         "verificationStatus": "unreviewed",
         "lastUpdated": "2026-12-17",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "5-meo-xxt|pregabalin": {
+      "status": "Caution",
+      "note": "5-MeO tryptamines can trigger abrupt motor loss, autonomic surges, and vomiting; adding high-dose gabapentinoid sedation and myoclonus increases aspiration and seizure risk.",
+      "sourceIds": [
+        "isoardi2020",
+        "rietjens2022"
+      ],
+      "overrideUpstream": true,
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
         "authoredBy": "psy.cards research synthesis",
         "reviewedBy": null,
         "reviewedAt": null
@@ -311,6 +626,60 @@
         "reviewedAt": null
       }
     },
+    "alcohol|ibogaine": {
+      "status": "Dangerous",
+      "note": "Alcohol co-ingestion features in forensic ibogaine deaths: vomiting, diuresis, and electrolyte depletion (hypokalemia/hypomagnesemia) directly precipitate Torsades de Pointes during QTc prolongation, alongside severe ataxia and aspiration risk.",
+      "sourceIds": [
+        "alper2012",
+        "litjens2016",
+        "koenig2015"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "alcohol|kanna": {
+      "status": "Caution",
+      "note": "Ethnobotanical and modern reports note additive sedation, dizziness, lowered inhibition, and worsened nausea or headache (amplified by PDE4 inhibition) when high-dose kanna is mixed with alcohol.",
+      "sourceIds": [
+        "gericke2008",
+        "harvey2011",
+        "olatunji2022"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "alcohol|kava": {
+      "status": "Unsafe",
+      "note": "Double hazard: human trials show synergistic cognitive/motor impairment and sedation, while ethanol co-ingestion markedly increases the risk of kava-associated hepatotoxicity.",
+      "sourceIds": [
+        "foo1997",
+        "li2010_kava",
+        "teschke2011"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
     "alcohol|kratom": {
       "status": "Unsafe",
       "note": "Frequent co-factor in kratom-related fatalities: synergistic CNS depression, heavy nausea/vomiting, aspiration risk, and compounded hepatic stress.",
@@ -328,6 +697,43 @@
         "reviewedAt": null
       }
     },
+    "alcohol|methylphenidate": {
+      "status": "Unsafe",
+      "note": "Hepatic carboxylesterase-1 (CES1) transesterifies methylphenidate with ethanol into active ethylphenidate while elevating plasma d-methylphenidate levels up to ~40%—masking drunkenness, driving binge drinking, and straining the heart.",
+      "sourceIds": [
+        "markowitz2000",
+        "patrick2007",
+        "williard2007"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "alcohol|pcp": {
+      "status": "Dangerous",
+      "note": "Severe synergistic ataxia, blackouts, unpredictable behavioral disinhibition, vomiting during dissociative anesthesia (fatal aspiration hazard), and—especially with μ-opioid-active 3-HO-PCP—compounded respiratory depression.",
+      "sourceIds": [
+        "mccarron1981",
+        "bey2007",
+        "itzhak1981"
+      ],
+      "overrideUpstream": true,
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
     "alcohol|poppers": {
       "status": "Unsafe",
       "note": "Both cause peripheral vasodilation and lower blood pressure; combining increases risk of sudden syncope (fainting), severe hypotension, and accidental ingestion of poppers liquid.",
@@ -340,6 +746,24 @@
         "peerReviewed": false,
         "verificationStatus": "unreviewed",
         "lastUpdated": "2026-12-17",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "alcohol|pregabalin": {
+      "status": "Unsafe",
+      "note": "Synergistic CNS depression, severe ataxia, amnesia, and respiratory depression; pregabalin's 1–2 h delayed peak frequently overwhelms drinkers after several drinks.",
+      "sourceIds": [
+        "hakkinen2014",
+        "isoardi2020",
+        "evoy2021"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
         "authoredBy": "psy.cards research synthesis",
         "reviewedBy": null,
         "reviewedAt": null
@@ -540,6 +964,57 @@
         "reviewedAt": null
       }
     },
+    "amanita|ibogaine": {
+      "status": "Unsafe",
+      "note": "Muscimol sedation and ibotenic acid glutamatergic excitation/emesis overlap dangerously with ibogaine's severe ataxia, vomiting, and cardiac vulnerability, raising aspiration and delirium risks.",
+      "sourceIds": [
+        "michelot2003",
+        "litjens2016"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "amanita|kanna": {
+      "status": "Caution",
+      "note": "Unstudied pairing; kanna's serotonergic/PDE4 nausea and initial stimulation combined with muscimol sedation and ibotenic acid confusion may worsen emesis and disorientation.",
+      "sourceIds": [
+        "harvey2011",
+        "michelot2003"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "amanita|kava": {
+      "status": "Unsafe",
+      "note": "Kavain positively modulates extrasynaptic/synaptic GABA-A receptors while muscimol is a direct orthosteric GABA-A agonist—stacking both causes profound sedation, ataxia, nausea, and aspiration risk.",
+      "sourceIds": [
+        "chua2016",
+        "johnston2014"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
     "amanita|ketamine": {
       "status": "Unsafe",
       "note": "Combining an NMDA antagonist with a potent orthosteric GABA-A agonist strongly compounds ataxia, profound sedation, vomiting/aspiration risk, and amnesia; ibotenic acid adds unpredictable delirium.",
@@ -639,6 +1114,23 @@
         "reviewedAt": null
       }
     },
+    "amanita|methylphenidate": {
+      "status": "Caution",
+      "note": "Methylphenidate masks muscimol drowsiness while compounding ibotenic-acid agitation, tachycardia, confusion, and lowered seizure threshold in poorly decarboxylated preparations.",
+      "sourceIds": [
+        "michelot2003",
+        "spiller2013"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
     "amanita|mushrooms": {
       "status": "Caution",
       "note": "Often confused with each other; combining psilocybin (5-HT2A) with muscimol/ibotenic acid (GABA-A/NMDA) compounds nausea, confusion, and unpredictable delirium.",
@@ -721,6 +1213,23 @@
         "reviewedAt": null
       }
     },
+    "amanita|pcp": {
+      "status": "Unsafe",
+      "note": "Combining muscimol/ibotenic acid sedation, myoclonus, and delirium with PCP dissociation causes severe motor loss, confusion, lowered seizure threshold, and vomit-aspiration danger.",
+      "sourceIds": [
+        "michelot2003",
+        "bey2007"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
     "amanita|poppers": {
       "status": "Unsafe",
       "note": "Additive hypotension, severe dizziness/ataxia, and high risk of fainting, vomiting, or accidental poppers ingestion while sedated/confused.",
@@ -733,6 +1242,23 @@
         "peerReviewed": false,
         "verificationStatus": "unreviewed",
         "lastUpdated": "2026-12-17",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "amanita|pregabalin": {
+      "status": "Unsafe",
+      "note": "Stacking direct GABA-A agonism (muscimol) and excitatory ibotenic acid onto α2δ calcium-channel blockade compounds heavy sedation, ataxia, myoclonic jerks, delirium, and aspiration risk.",
+      "sourceIds": [
+        "johnston2014",
+        "rietjens2022"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
         "authoredBy": "psy.cards research synthesis",
         "reviewedBy": null,
         "reviewedAt": null
@@ -825,6 +1351,58 @@
         "reviewedAt": null
       }
     },
+    "amphetamines|ibogaine": {
+      "status": "Dangerous",
+      "note": "Sympathomimetic catecholamine surges and increased myocardial oxygen demand stacked onto ibogaine-induced hERG blockade and QTc prolongation markedly elevate risk of lethal ventricular arrhythmias.",
+      "sourceIds": [
+        "koenig2014",
+        "koenig2015",
+        "litjens2016"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "amphetamines|kanna": {
+      "status": "Caution",
+      "note": "High-mesembrine extracts promote VMAT2-linked monoamine release alongside SERT and PDE4 inhibition; combining with amphetamines increases heart rate, blood pressure, jaw tension, and anxiety.",
+      "sourceIds": [
+        "harvey2011",
+        "coetzee2016"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "amphetamines|kava": {
+      "status": "Caution",
+      "note": "Kavalactones reversibly inhibit MAO-B and block CYP2D6, potentially prolonging amphetamine plasma concentrations and dopaminergic stimulation while masking kava sedation.",
+      "sourceIds": [
+        "prinsloo2019",
+        "mathews2002"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
     "amphetamines|kratom": {
       "status": "Caution",
       "note": "Low-dose kratom adds adrenergic stimulation (tachycardia, elevated blood pressure, dehydration) while masking sedation; high doses may lower seizure threshold.",
@@ -842,6 +1420,42 @@
         "reviewedAt": null
       }
     },
+    "amphetamines|methylphenidate": {
+      "status": "Unsafe",
+      "note": "Although NDRI blockade partially competes with amphetamine transporter reversal at DAT/NET, co-use stacks central and peripheral catecholamine load—causing excessive tachycardia, hypertension, vasoconstriction, anxiety, and arrhythmia risk.",
+      "sourceIds": [
+        "faraone2018",
+        "spiller2013"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "amphetamines|pcp": {
+      "status": "Unsafe",
+      "note": "Additive dopamine/norepinephrine reuptake blockade and sympathomimetic load sharply elevate blood pressure, heart rate, hyperthermia, rhabdomyolysis, and acute manic psychosis.",
+      "sourceIds": [
+        "chaudieu1989",
+        "bey2007",
+        "backberg2015"
+      ],
+      "overrideUpstream": true,
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
     "amphetamines|poppers": {
       "status": "Unsafe",
       "note": "Stimulants raise blood pressure and heart rate while poppers trigger sudden vasodilation and reflex tachycardia—creating sharp blood-pressure volatility, arrhythmia risk, and cardiac ischemia.",
@@ -854,6 +1468,24 @@
         "peerReviewed": false,
         "verificationStatus": "unreviewed",
         "lastUpdated": "2026-12-17",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "amphetamines|pregabalin": {
+      "status": "Caution",
+      "note": "Stimulant wakefulness masks pregabalin intoxication and its delayed 1–2 h onset, tempting excessive dosing of either drug and increasing seizure/myoclonus risk at high doses.",
+      "sourceIds": [
+        "evoy2021",
+        "rietjens2022"
+      ],
+      "overrideUpstream": true,
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
         "authoredBy": "psy.cards research synthesis",
         "reviewedBy": null,
         "reviewedAt": null
@@ -910,6 +1542,58 @@
         "reviewedAt": null
       }
     },
+    "benzodiazepines|ibogaine": {
+      "status": "Caution",
+      "note": "Used under hospital monitoring for acute ibogaine agitation or seizures, but unsupervised co-use compounds severe ataxia, central sedation, and aspiration hazard if vomiting occurs.",
+      "sourceIds": [
+        "litjens2016",
+        "alper2012"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "benzodiazepines|kanna": {
+      "status": "Low Risk & Decrease",
+      "note": "Benzodiazepines dampen kanna's acute serotonergic rush and stimulation while adding mild sedation, with no major direct pharmacokinetic conflict reported.",
+      "sourceIds": [
+        "harvey2011",
+        "terburg2013"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "benzodiazepines|kava": {
+      "status": "Unsafe",
+      "note": "Kavain potentiates GABA-A receptors at a non-benzodiazepine site while methysticin/dihydromethysticin inhibit CYP2C19 and CYP3A4—documented clinically to provoke deep lethargy and coma with alprazolam.",
+      "sourceIds": [
+        "almeida1996",
+        "chua2016",
+        "mathews2002"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
     "benzodiazepines|kratom": {
       "status": "Dangerous",
       "note": "Major co-factor in kratom-associated deaths: synergistic respiratory/CNS depression compounded by kratom's CYP3A4 inhibition slowing benzodiazepine clearance (e.g., alprazolam, midazolam, diazepam).",
@@ -928,6 +1612,41 @@
         "reviewedAt": null
       }
     },
+    "benzodiazepines|methylphenidate": {
+      "status": "Low Risk & Decrease",
+      "note": "Benzodiazepines blunt methylphenidate stimulation, anxiety, and tachycardia (and are used clinically in overdose), but recreational co-use masks sedation from high benzo doses until short-acting MPH wears off.",
+      "sourceIds": [
+        "spiller2013",
+        "kleinschwartz2002"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "benzodiazepines|pcp": {
+      "status": "Unsafe",
+      "note": "Although used under hospital monitoring to sedate acute PCP agitation, unsupervised co-use compounds severe ataxia, amnesia, blackouts, unconsciousness, and respiratory/aspiration risk (especially with 3-HO-PCP).",
+      "sourceIds": [
+        "bey2007",
+        "itzhak1981"
+      ],
+      "overrideUpstream": true,
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
     "benzodiazepines|poppers": {
       "status": "Caution",
       "note": "Additive hypotension/lightheadedness and impaired coordination increasing fall and accidental spill/ingestion risks.",
@@ -939,6 +1658,24 @@
         "peerReviewed": false,
         "verificationStatus": "unreviewed",
         "lastUpdated": "2026-12-17",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "benzodiazepines|pregabalin": {
+      "status": "Unsafe",
+      "note": "Although pregabalin targets α2δ calcium channels rather than GABA-A receptors, co-use with benzodiazepines strongly compounds deep sedation, coma, and respiratory depression.",
+      "sourceIds": [
+        "hakkinen2014",
+        "isoardi2020",
+        "kalk2022"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
         "authoredBy": "psy.cards research synthesis",
         "reviewedBy": null,
         "reviewedAt": null
@@ -994,6 +1731,57 @@
         "reviewedAt": null
       }
     },
+    "caffeine|ibogaine": {
+      "status": "Caution",
+      "note": "Stimulant tachycardia, palpitations, and mild diuresis add avoidable myocardial and electrolyte stress during ibogaine's prolonged QTc window and multi-day insomnia.",
+      "sourceIds": [
+        "koenig2015",
+        "litjens2016"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "caffeine|kanna": {
+      "status": "Low Risk & No Synergy",
+      "note": "Mildly alerting at low oral doses; high-mesembrine or insufflated extracts combined with heavy caffeine can increase jitteriness, sweating, and gastrointestinal discomfort.",
+      "sourceIds": [
+        "harvey2011",
+        "nell2013"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "caffeine|kava": {
+      "status": "Caution",
+      "note": "Whole kava extract inhibits CYP1A2 (the primary enzyme metabolizing caffeine), prolonging caffeine's half-life and increasing jitteriness, heart palpitations, or insomnia.",
+      "sourceIds": [
+        "mathews2002",
+        "efsa2015"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
     "caffeine|kratom": {
       "status": "Low Risk & Synergy",
       "note": "Related plant family (Rubiaceae); mild additive alertness at low kratom doses, though high doses of both can cause jitteriness, nausea, and palpitations.",
@@ -1010,6 +1798,41 @@
         "reviewedAt": null
       }
     },
+    "caffeine|methylphenidate": {
+      "status": "Caution",
+      "note": "Additive sympathetic stimulation: combining high caffeine intake with methylphenidate increases palpitations, tremor, anxiety, blood pressure, and insomnia.",
+      "sourceIds": [
+        "spiller2013",
+        "efsa2015"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "caffeine|pcp": {
+      "status": "Caution",
+      "note": "High caffeine intake adds tachycardia, jitteriness, and blood-pressure elevation onto PCP's sympathomimetic and manic profile, worsening anxiety and agitation.",
+      "sourceIds": [
+        "bey2007",
+        "efsa2015"
+      ],
+      "overrideUpstream": true,
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
     "caffeine|poppers": {
       "status": "Low Risk & No Synergy",
       "note": "Mild additive reflex tachycardia or headache; generally low acute physical risk at normal doses.",
@@ -1021,6 +1844,24 @@
         "peerReviewed": false,
         "verificationStatus": "unreviewed",
         "lastUpdated": "2026-12-17",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "caffeine|pregabalin": {
+      "status": "Low Risk & No Synergy",
+      "note": "No pharmacokinetic conflict (pregabalin clears renally unchanged); moderate caffeine offsets mild gabapentinoid drowsiness, though heavy doses of both can worsen tremor or restlessness.",
+      "sourceIds": [
+        "bockbrader2010",
+        "efsa2015"
+      ],
+      "overrideUpstream": true,
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
         "authoredBy": "psy.cards research synthesis",
         "reviewedBy": null,
         "reviewedAt": null
@@ -1076,6 +1917,57 @@
         "reviewedAt": null
       }
     },
+    "cannabis|ibogaine": {
+      "status": "Caution",
+      "note": "Cannabis can provoke acute tachycardia, orthostatic hypotension, and sudden anxiety spikes that complicate cardiac monitoring and psychological stability during ibogaine's 24–36 hour state.",
+      "sourceIds": [
+        "koenig2015",
+        "litjens2016"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "cannabis|kanna": {
+      "status": "Low Risk & Synergy",
+      "note": "Traditionally and recreationally paired; kanna noticeably potentiates cannabis euphoria, relaxation, and sensory warmth, though high doses together can trigger transient dizziness or fast heart rate.",
+      "sourceIds": [
+        "gericke2008",
+        "olatunji2022"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "cannabis|kava": {
+      "status": "Low Risk & Synergy",
+      "note": "Yangonin binds CB1 receptors while kavain potentiates GABA-A signaling, producing smooth additive relaxation and body calm; high doses increase couch-lock, dizziness, or nausea.",
+      "sourceIds": [
+        "ligresti2012",
+        "chua2016"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
     "cannabis|kratom": {
       "status": "Low Risk & Synergy",
       "note": "Commonly combined with mild-to-moderate synergistic relaxation/analgesia; can increase dizziness, dry mouth, or sedation at high doses.",
@@ -1092,6 +1984,41 @@
         "reviewedAt": null
       }
     },
+    "cannabis|methylphenidate": {
+      "status": "Caution",
+      "note": "Both elevate heart rate on their own and together can produce pronounced sinus tachycardia, blood-pressure fluctuations, restlessness, anxiety, or paranoia.",
+      "sourceIds": [
+        "morton2000",
+        "spiller2013"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "cannabis|pcp": {
+      "status": "Caution",
+      "note": "Frequently co-smoked ('wet'/'sherm'), cannabis strongly intensifies PCP dissociation, confusion, tachycardia, paranoia, and acute psychotic reactions, easily overwhelming users.",
+      "sourceIds": [
+        "holland1998",
+        "bey2007"
+      ],
+      "overrideUpstream": true,
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
     "cannabis|poppers": {
       "status": "Caution",
       "note": "Both can cause acute orthostatic hypotension ('greening out') and reflex tachycardia; high chance of fainting if standing.",
@@ -1103,6 +2030,24 @@
         "peerReviewed": false,
         "verificationStatus": "unreviewed",
         "lastUpdated": "2026-12-17",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "cannabis|pregabalin": {
+      "status": "Low Risk & Synergy",
+      "note": "Additive relaxation, euphoria, dizziness, and motor/cognitive impairment without life-threatening respiratory depression; use lower doses to avoid heavy sedation or orthostatic falls.",
+      "sourceIds": [
+        "bockbrader2010",
+        "evoy2021"
+      ],
+      "overrideUpstream": true,
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
         "authoredBy": "psy.cards research synthesis",
         "reviewedBy": null,
         "reviewedAt": null
@@ -1158,6 +2103,59 @@
         "reviewedAt": null
       }
     },
+    "cocaine|ibogaine": {
+      "status": "Dangerous",
+      "note": "Cocaine blocks cardiac Na+ and hERG K+ channels, inhibits CYP2D6, and drives intense catecholaminergic surge; combining with ibogaine's prolonged hERG blockade carries extreme risk of Torsades de Pointes and sudden cardiac arrest.",
+      "sourceIds": [
+        "koenig2014",
+        "alper2012",
+        "mash2018"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "cocaine|kanna": {
+      "status": "Caution",
+      "note": "Cocaine inhibits triple monoamine reuptake (SNDRI); stacking with kanna's potent SERT inhibition and VMAT2 upregulation compounds serotonergic and sympathetic load, tachycardia, and anxiety.",
+      "sourceIds": [
+        "harvey2011",
+        "coetzee2016"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "cocaine|kava": {
+      "status": "Caution",
+      "note": "Opposing stimulant/sedative effects mask impairment while kavalactone MAO-B inhibition, Na+-channel blockade, and hepatic metabolic load introduce unstudied cardiovascular and liver risks.",
+      "sourceIds": [
+        "prinsloo2019",
+        "schirrmacher1999",
+        "teschke2011"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
     "cocaine|kratom": {
       "status": "Unsafe",
       "note": "Sympathomimetic cardiovascular strain, lowered seizure threshold, and speedball-style masking of opioid sedation (especially with high doses or 7-OH extracts).",
@@ -1175,6 +2173,42 @@
         "reviewedAt": null
       }
     },
+    "cocaine|methylphenidate": {
+      "status": "Dangerous",
+      "note": "Dual high-affinity DAT/NET blockade plus cocaine's cardiac sodium-channel blockade sharply escalates myocardial oxygen demand, coronary vasospasm, malignant hypertension, arrhythmia, and infarction/stroke risk.",
+      "sourceIds": [
+        "volkow1995",
+        "spiller2013"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "cocaine|pcp": {
+      "status": "Unsafe",
+      "note": "Dual dopamine/norepinephrine transporter inhibition and intense adrenergic stress risk severe hypertension, cardiac arrhythmias, hyperthermia, seizures, rhabdomyolysis, and manic delirium.",
+      "sourceIds": [
+        "chaudieu1989",
+        "mccarron1981",
+        "bey2007"
+      ],
+      "overrideUpstream": true,
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
     "cocaine|poppers": {
       "status": "Unsafe",
       "note": "Severe opposing hemodynamic stress (cocaine coronary vasospasm + tachycardia vs acute nitrite hypotension + reflex tachycardia); cocaine adulterants (benzocaine/lidocaine) also compound methemoglobinemia risk.",
@@ -1187,6 +2221,24 @@
         "peerReviewed": false,
         "verificationStatus": "unreviewed",
         "lastUpdated": "2026-12-17",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "cocaine|pregabalin": {
+      "status": "Caution",
+      "note": "Cocaine masks gabapentinoid sedation and ataxia while lowering the seizure threshold; once short-acting cocaine wears off, unopposed high-dose pregabalin sedation and myoclonus emerge.",
+      "sourceIds": [
+        "evoy2021",
+        "rietjens2022"
+      ],
+      "overrideUpstream": true,
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
         "authoredBy": "psy.cards research synthesis",
         "reviewedBy": null,
         "reviewedAt": null
@@ -1243,6 +2295,57 @@
         "reviewedAt": null
       }
     },
+    "dmt|ibogaine": {
+      "status": "Caution",
+      "note": "Vaporized N,N-DMT adds brief blood-pressure and heart-rate spikes onto active ibogaine QTc prolongation, while ayahuasca or changa (containing MAOIs) are strictly dangerous with noribogaine SERT blockade.",
+      "sourceIds": [
+        "koenig2015",
+        "baumann2001"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "dmt|kanna": {
+      "status": "Caution",
+      "note": "Pure vaporized N,N-DMT may be modestly blunted or colored by SERT inhibition, whereas ayahuasca or changa (which contain MAOIs) are strictly dangerous with kanna due to serotonin syndrome risk.",
+      "sourceIds": [
+        "harvey2011",
+        "boyer2005"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "dmt|kava": {
+      "status": "Low Risk & Decrease",
+      "note": "Gentle GABA-A calming eases pre-inhalation anxiety; kavalactones preferentially inhibit MAO-B rather than gut MAO-A (unlike harmala MAOIs), though heavy kava doses warrant caution.",
+      "sourceIds": [
+        "prinsloo2019",
+        "chua2016"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
     "dmt|kratom": {
       "status": "Unknown",
       "note": "Minimal clinical evidence; mild sedative blunting likely, though CYP/adrenergic overlap is unstudied.",
@@ -1259,6 +2362,41 @@
         "reviewedAt": null
       }
     },
+    "dmt|methylphenidate": {
+      "status": "Caution",
+      "note": "Acute DMT blood-pressure and heart-rate spikes add onto methylphenidate's baseline adrenergic tone, while stimulant tension or comedown increases risk of panic during rapid onset.",
+      "sourceIds": [
+        "faraone2018",
+        "morton2000"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "dmt|pcp": {
+      "status": "Caution",
+      "note": "Extreme, disorienting synergy: PCP's dopaminergic/manic dissociation can turn a DMT breakthrough into prolonged confusion, terror, delusion, or uncoordinated movement while detached from surroundings.",
+      "sourceIds": [
+        "morris2014",
+        "wallach2018"
+      ],
+      "overrideUpstream": true,
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
     "dmt|poppers": {
       "status": "Caution",
       "note": "Acute blood-pressure swings and loss of postural control during rapid DMT onset increase fall and cardiovascular stress risk.",
@@ -1270,6 +2408,24 @@
         "peerReviewed": false,
         "verificationStatus": "unreviewed",
         "lastUpdated": "2026-12-17",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "dmt|pregabalin": {
+      "status": "Low Risk & Decrease",
+      "note": "Softens pre-flight anxiety without serotonergic receptor conflict, though gabapentinoid sedation and ataxia make sitting or lying down essential.",
+      "sourceIds": [
+        "field2006",
+        "bockbrader2010"
+      ],
+      "overrideUpstream": true,
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
         "authoredBy": "psy.cards research synthesis",
         "reviewedBy": null,
         "reviewedAt": null
@@ -1325,6 +2481,57 @@
         "reviewedAt": null
       }
     },
+    "dox|ibogaine": {
+      "status": "Dangerous",
+      "note": "Long-acting amphetamine psychedelics drive sustained vasoconstriction and sympathetic cardiac strain across 16–30 hours, overlapping dangerously with ibogaine's 24–36 hour hERG blockade and QTc prolongation.",
+      "sourceIds": [
+        "koenig2014",
+        "koenig2015"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "dox|kanna": {
+      "status": "Caution",
+      "note": "Kanna's SERT blockade may alter serotonergic psychedelic response while its VMAT2/PDE4 activity adds vasoconstrictive, anxious, or nauseating somatic load across DOx's long duration.",
+      "sourceIds": [
+        "harvey2011",
+        "coetzee2016"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "dox|kava": {
+      "status": "Caution",
+      "note": "Kavalactone CYP2D6 and reversible MAO-B inhibition may slow substituted-amphetamine clearance across DOx's long duration despite mild GABA-A muscle relaxation.",
+      "sourceIds": [
+        "mathews2002",
+        "prinsloo2019"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
     "dox|kratom": {
       "status": "Caution",
       "note": "Long-duration stimulant psychedelic plus kratom's adrenergic effects and CYP2D6 inhibition may increase cardiovascular strain and discomfort.",
@@ -1341,6 +2548,41 @@
         "reviewedAt": null
       }
     },
+    "dox|methylphenidate": {
+      "status": "Unsafe",
+      "note": "Long-acting vasoconstrictive DOx amphetamines paired with methylphenidate compound hypertension, tachycardia, peripheral vasoconstriction, hyperthermia, and anxious overstimulation.",
+      "sourceIds": [
+        "faraone2018",
+        "spiller2013"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "dox|pcp": {
+      "status": "Unsafe",
+      "note": "Long-acting vasoconstrictive DOx amphetamine psychedelics combined with long-acting stimulating PCP analogues risk 16–30+ hours of severe cardiovascular strain, hyperthermia, mania, and psychotic breakdown.",
+      "sourceIds": [
+        "wallach2018",
+        "backberg2015"
+      ],
+      "overrideUpstream": true,
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
     "dox|poppers": {
       "status": "Unsafe",
       "note": "Long-acting vasoconstrictive/stimulant psychedelics combined with sudden vasodilatory drops and reflex tachycardia increase cardiovascular stress.",
@@ -1352,6 +2594,24 @@
         "peerReviewed": false,
         "verificationStatus": "unreviewed",
         "lastUpdated": "2026-12-17",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "dox|pregabalin": {
+      "status": "Caution",
+      "note": "Long-duration psychedelic amphetamine stimulation can mask pregabalin ataxia while supratherapeutic pregabalin doses introduce paradoxical myoclonus and seizure risk.",
+      "sourceIds": [
+        "bockbrader2010",
+        "rietjens2022"
+      ],
+      "overrideUpstream": true,
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
         "authoredBy": "psy.cards research synthesis",
         "reviewedBy": null,
         "reviewedAt": null
@@ -1408,6 +2668,60 @@
         "reviewedAt": null
       }
     },
+    "dxm|ibogaine": {
+      "status": "Dangerous",
+      "note": "DXM inhibits SERT, blocks NMDA receptors, competes for CYP2D6 clearance, and prolongs QTc at high doses; stacking with ibogaine risks serotonin syndrome, metabolic accumulation, and lethal cardiac arrhythmia.",
+      "sourceIds": [
+        "koenig2014",
+        "glue2015",
+        "schwartz2008"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "dxm|kanna": {
+      "status": "Dangerous",
+      "note": "Both mesembrine and DXM potently inhibit the serotonin transporter (SERT), while high-mesembrine extracts also promote monoamine release; co-use carries high risk of serotonin syndrome.",
+      "sourceIds": [
+        "harvey2011",
+        "coetzee2016",
+        "schwartz2008",
+        "boyer2005"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "dxm|kava": {
+      "status": "Unsafe",
+      "note": "Methysticin and dihydromethysticin strongly inhibit CYP2D6 and CYP3A4—blocking DXM metabolism and prolonging toxicity—while compounding heavy ataxia, dizziness, nausea, and CNS depression.",
+      "sourceIds": [
+        "mathews2002",
+        "chua2016"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
     "dxm|kratom": {
       "status": "Unsafe",
       "note": "Mitragynine potently inhibits CYP2D6, blocking DXM-to-dextrorphan conversion and prolonging serotonergic/stimulant DXM exposure while stacking CNS depression and seizure risk.",
@@ -1425,6 +2739,42 @@
         "reviewedAt": null
       }
     },
+    "dxm|methylphenidate": {
+      "status": "Unsafe",
+      "note": "DXM inhibits NET/SERT and raises heart rate and blood pressure; combining with methylphenidate's NET/DAT blockade risks severe tachycardia, hypertension, hyperthermia, and panicky dysphoria.",
+      "sourceIds": [
+        "schwartz2008",
+        "spiller2013"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "dxm|pcp": {
+      "status": "Dangerous",
+      "note": "Stacking two long-acting dissociatives with overlapping NMDA antagonism, sigma-1 activation, and monoamine/SERT inhibition (notably 3-MeO-PCP + DXM) risks serotonin toxicity, hyperthermia, hypertension, delirium, and coma.",
+      "sourceIds": [
+        "roth2013",
+        "schwartz2008",
+        "wallach2018"
+      ],
+      "overrideUpstream": true,
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
     "dxm|poppers": {
       "status": "Caution",
       "note": "Opposing blood-pressure effects (DXM hypertension/tachycardia vs nitrite vasodilation), dizziness, and nausea.",
@@ -1436,6 +2786,24 @@
         "peerReviewed": false,
         "verificationStatus": "unreviewed",
         "lastUpdated": "2026-12-17",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "dxm|pregabalin": {
+      "status": "Unsafe",
+      "note": "Compounded CNS depression, severe ataxia, dizziness, nausea, and unpredictable loss of consciousness with vomit-aspiration risk; high doses of both carry myoclonus and seizure hazards.",
+      "sourceIds": [
+        "isoardi2020",
+        "rietjens2022"
+      ],
+      "overrideUpstream": true,
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
         "authoredBy": "psy.cards research synthesis",
         "reviewedBy": null,
         "reviewedAt": null
@@ -1492,6 +2860,57 @@
         "reviewedAt": null
       }
     },
+    "ghb/gbl|ibogaine": {
+      "status": "Dangerous",
+      "note": "Ibogaine causes profound cerebellar ataxia and frequent vomiting across 24+ hours; adding GHB/GBL's steep coma curve and loss of airway reflexes creates high risk of lethal aspiration and autonomic collapse.",
+      "sourceIds": [
+        "alper2012",
+        "litjens2016"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "ghb/gbl|kanna": {
+      "status": "Caution",
+      "note": "Kanna's initial rush can briefly mask GHB/GBL sedation before shifting into sedative synergy, dizziness, and compounded PDE4/serotonergic nausea—raising vomiting risk if over-sedated.",
+      "sourceIds": [
+        "harvey2011",
+        "olatunji2022"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "ghb/gbl|kava": {
+      "status": "Unsafe",
+      "note": "Stacking GABA-A positive modulation from kavalactones onto GHB/GBL's steep GABA-B sedation curve compounds heavy CNS depression, nausea/vomiting, aspiration risk, and respiratory depression.",
+      "sourceIds": [
+        "chua2016",
+        "sarris2011"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
     "ghb/gbl|kratom": {
       "status": "Dangerous",
       "note": "Synergistic CNS and respiratory depression between μ-opioid agonism and GABA-B agonism; high risk of coma, vomiting while unconscious, and apnea.",
@@ -1509,6 +2928,41 @@
         "reviewedAt": null
       }
     },
+    "ghb/gbl|methylphenidate": {
+      "status": "Unsafe",
+      "note": "Methylphenidate masks GHB/GBL sedation, tempting fatal GHB redosing; when short-acting (especially snorted) methylphenidate drops off, unopposed GHB/GBL can abruptly trigger coma and respiratory arrest.",
+      "sourceIds": [
+        "kleinschwartz2002",
+        "spiller2013"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "ghb/gbl|pcp": {
+      "status": "Dangerous",
+      "note": "High fatality risk: abrupt GHB/GBL unconsciousness and respiratory depression stacked onto dissociative anesthesia causes coma and fatal vomit aspiration without protective airway reflexes.",
+      "sourceIds": [
+        "mccarron1981",
+        "bey2007"
+      ],
+      "overrideUpstream": true,
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
     "ghb/gbl|poppers": {
       "status": "Unsafe",
       "note": "GHB/GBL lowers blood pressure and impairs consciousness—poppers worsen hypotension/fainting and create a well-documented hazard of accidentally drinking poppers from a bottle (fatal methemoglobinemia).",
@@ -1521,6 +2975,24 @@
         "peerReviewed": false,
         "verificationStatus": "unreviewed",
         "lastUpdated": "2026-12-17",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "ghb/gbl|pregabalin": {
+      "status": "Dangerous",
+      "note": "GHB/GBL's steep sedation curve stacks unpredictably with α2δ calcium-channel blockade and pregabalin's delayed 1–2 h peak, risking sudden coma, vomit aspiration, and respiratory arrest.",
+      "sourceIds": [
+        "isoardi2020",
+        "rietjens2022"
+      ],
+      "overrideUpstream": true,
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
         "authoredBy": "psy.cards research synthesis",
         "reviewedBy": null,
         "reviewedAt": null
@@ -1577,6 +3049,1109 @@
         "reviewedAt": null
       }
     },
+    "ibogaine|kanna": {
+      "status": "Unsafe",
+      "note": "Mesembrine potently inhibits SERT (Ki ≈ 1.4 nM) and upregulates VMAT2 monoamine release; combining with noribogaine's prolonged SERT blockade risks serotonergic overload and autonomic strain during ibogaine QTc prolongation.",
+      "sourceIds": [
+        "harvey2011",
+        "coetzee2016",
+        "baumann2001",
+        "koenig2014"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "ibogaine|kava": {
+      "status": "Unsafe",
+      "note": "Kavalactones inhibit human CYP2D6—the primary enzyme converting ibogaine to noribogaine—risking elevated, prolonged parent-ibogaine levels, worsened hERG/QTc cardiotoxicity, and compounded ataxia.",
+      "sourceIds": [
+        "mathews2002_kava",
+        "glue2015",
+        "koenig2014"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "ibogaine|ketamine": {
+      "status": "Unsafe",
+      "note": "Additive NMDA antagonism, severe motor loss, vomiting/aspiration hazard, and ketamine-induced sympathetic tachycardia and blood-pressure elevation during ibogaine QTc prolongation.",
+      "sourceIds": [
+        "koenig2015",
+        "litjens2016"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "ibogaine|kratom": {
+      "status": "Dangerous",
+      "note": "Mitragynine acts at μ-opioid receptors and potently inhibits CYP2D6—blocking ibogaine clearance, doubling active cardiac exposure, and compounding QTc arrhythmia and opioid interaction risks.",
+      "sourceIds": [
+        "glue2015",
+        "todd2020",
+        "koenig2014"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "ibogaine|lsd": {
+      "status": "Caution",
+      "note": "Combining two marathon hallucinogens (12 h + 24–36 h) compounds sympathetic stimulation, severe exhaustion, prolonged insomnia, and psychological overwhelm during ibogaine's cardiac-risk window.",
+      "sourceIds": [
+        "litjens2016",
+        "koenig2015"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "ibogaine|maois": {
+      "status": "Dangerous",
+      "note": "Noribogaine is a potent serotonin reuptake inhibitor with a 24–50 hour half-life; combining with MAOIs risks severe, prolonged serotonin syndrome alongside dangerous cardiovascular instability.",
+      "sourceIds": [
+        "baumann2001",
+        "boyer2005",
+        "litjens2016"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "ibogaine|mdma": {
+      "status": "Dangerous",
+      "note": "Noribogaine potently inhibits SERT while ibogaine blocks cardiac hERG channels; adding MDMA's massive serotonin/catecholamine release and CYP2D6 autoinhibition risks serotonin toxicity, doubled ibogaine exposure, and fatal arrhythmia.",
+      "sourceIds": [
+        "baumann2001",
+        "koenig2014",
+        "glue2015"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "ibogaine|mescaline": {
+      "status": "Unsafe",
+      "note": "Mescaline's prolonged phenethylamine stimulation (10–14 h), adrenergic load, and strong emesis compound dehydration, electrolyte depletion, and cardiac strain during ibogaine's 24–36 hour QTc prolongation.",
+      "sourceIds": [
+        "koenig2015",
+        "litjens2016"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "ibogaine|methylphenidate": {
+      "status": "Dangerous",
+      "note": "Methylphenidate raises catecholaminergic heart rate and blood pressure via DAT/NET blockade; sympathetic cardiac drive superimposed on ibogaine hERG blockade and QTc prolongation sharply elevates ventricular arrhythmia risk.",
+      "sourceIds": [
+        "koenig2014",
+        "koenig2015",
+        "litjens2016"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "ibogaine|mushrooms": {
+      "status": "Caution",
+      "note": "Intensifies visionary immersion, nausea/emesis, and autonomic fluctuations during an already exhausting 24–36 hour oneirogenic and cardiac-sensitive experience.",
+      "sourceIds": [
+        "litjens2016",
+        "koenig2015"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "ibogaine|mxe": {
+      "status": "Unsafe",
+      "note": "MXE combines NMDA antagonism with serotonin reuptake inhibition; stacking with ibogaine's NMDA/SERT activity and hERG blockade risks serotonergic toxicity, profound ataxia, and cardiovascular strain.",
+      "sourceIds": [
+        "baumann2001",
+        "koenig2014"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "ibogaine|nbomes": {
+      "status": "Dangerous",
+      "note": "NBOMes provoke severe vasoconstriction, tachycardia, seizures, and autonomic instability; combining with ibogaine's hERG potassium-channel blockade and prolonged QTc interval carries extreme risk of cardiac arrest.",
+      "sourceIds": [
+        "koenig2014",
+        "litjens2016"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "ibogaine|nitrous": {
+      "status": "Caution",
+      "note": "Brief hypoxia, autonomic swings, and sudden motor loss add fall and arrhythmia vulnerability during ibogaine's prolonged QTc interval and severe ataxia.",
+      "sourceIds": [
+        "koenig2015",
+        "litjens2016"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "ibogaine|opioids": {
+      "status": "Dangerous",
+      "note": "Leading cause of ibogaine fatalities: ibogaine acutely potentiates μ-opioid toxicity while precipitously resetting opioid tolerance, causing fatal respiratory depression and QTc-linked cardiac arrest if opioids are co-ingested or resumed at prior doses.",
+      "sourceIds": [
+        "alper2012",
+        "litjens2016",
+        "brown2018"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "ibogaine|pcp": {
+      "status": "Dangerous",
+      "note": "PCP-class arylcyclohexylamines stack potent NMDA blockade, monoamine/sigma stimulation, hypertension, tachycardia, and agitated delirium onto ibogaine's multi-day dissociation and cardiac hERG blockade.",
+      "sourceIds": [
+        "koenig2014",
+        "baumann2001",
+        "litjens2016"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "ibogaine|poppers": {
+      "status": "Unsafe",
+      "note": "Abrupt nitrite vasodilation, hypotension, and reflex tachycardia can destabilize cardiac perfusion and trigger syncope or arrhythmia during ibogaine-induced QTc prolongation and orthostatic instability.",
+      "sourceIds": [
+        "romanelli2004",
+        "koenig2015"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "ibogaine|pregabalin": {
+      "status": "Unsafe",
+      "note": "Compounds ibogaine's profound cerebellar ataxia, dizziness, and frequent vomiting with gabapentinoid central sedation and motor loss, elevating fall, respiratory depression, and aspiration hazards during multi-day incapacitation.",
+      "sourceIds": [
+        "litjens2016",
+        "alper2012"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "ibogaine|salvia": {
+      "status": "Caution",
+      "note": "Both engage κ-opioid receptors; stacking Salvia's abrupt spatial amnesia and unconscious motor movement onto ibogaine's ataxia and multi-day oneirogenic state creates high traumatic fall risk.",
+      "sourceIds": [
+        "maillet2015",
+        "roth2002",
+        "vohra2011"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "ibogaine|ssris": {
+      "status": "Dangerous",
+      "note": "SSRIs add serotonergic and QTc-prolongation load (notably citalopram/escitalopram), while CYP2D6-inhibiting SSRIs (paroxetine, fluoxetine) roughly double systemic ibogaine and noribogaine exposure in human trials.",
+      "sourceIds": [
+        "glue2015",
+        "koenig2014",
+        "boyer2005"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "ibogaine|synthetic-cannabinoids": {
+      "status": "Dangerous",
+      "note": "Full CB1 agonists trigger acute tachycardia, QTc/arrhythmia events, seizures, and severe emesis; stacking onto ibogaine's hERG blockade carries high risk of sudden cardiac emergency.",
+      "sourceIds": [
+        "koenig2014",
+        "tait2016",
+        "darke2020"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "ibogaine|tramadol": {
+      "status": "Dangerous",
+      "note": "Compounds opioid respiratory depression and tolerance-reset overdose hazard with tramadol's SNRI serotonergic load, seizure threshold lowering, and hERG/QTc prolongation.",
+      "sourceIds": [
+        "alper2012",
+        "litjens2016",
+        "sansone2009"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "ibogaine|x-mmc": {
+      "status": "Dangerous",
+      "note": "Monoamine-releasing cathinones combined with noribogaine SERT inhibition and ibogaine hERG potassium-channel blockade create compounding risks of serotonin toxicity, sympathetic storm, and fatal ventricular arrhythmia.",
+      "sourceIds": [
+        "baumann2001",
+        "koenig2014",
+        "luethi2018"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "kanna|kava": {
+      "status": "Caution",
+      "note": "Kanna alkaloids potently inhibit SERT and PDE4 while kavalactones reversibly inhibit MAO-B and hepatic CYP2D6/CYP3A4/CYP2C19; although MAO-B selectivity carries lower serotonin risk than MAO-A blockade, metabolic slowing and additive sedation/nausea warrant caution.",
+      "sourceIds": [
+        "harvey2011_kanna",
+        "prinsloo2019",
+        "mathews2002"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "kanna|ketamine": {
+      "status": "Caution",
+      "note": "Limited formal data; insufflated or high-dose kanna rush can add dizziness, nausea, and mild heart-rate or blood-pressure elevation during ketamine dissociation.",
+      "sourceIds": [
+        "harvey2011",
+        "olatunji2022"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "kanna|kratom": {
+      "status": "Caution",
+      "note": "Compounded serotonergic/PDE4 and opioid-induced nausea, dizziness, and sedation; kratom's potent CYP2D6/CYP3A4 inhibition may also slow mesembrine alkaloid clearance.",
+      "sourceIds": [
+        "harvey2011",
+        "todd2020"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "kanna|lsd": {
+      "status": "Low Risk & Decrease",
+      "note": "Acute or repeated SERT inhibition from mesembrine commonly blunts classical 5-HT2A psychedelic intensity, though high-mesembrine extracts taken mid-trip can add transient come-up nausea or flushing.",
+      "sourceIds": [
+        "harvey2011",
+        "olatunji2022"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "kanna|maois": {
+      "status": "Dangerous",
+      "note": "Mesembrine is a nanomolar SERT inhibitor (Ki ≈ 1.4 nM) and high-mesembrine extracts also promote VMAT2-mediated monoamine release; combining with MAOIs blocks serotonin breakdown and risks fatal serotonin syndrome.",
+      "sourceIds": [
+        "harvey2011",
+        "coetzee2016",
+        "boyer2005"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "kanna|mdma": {
+      "status": "Dangerous",
+      "note": "Despite 'natural party capsule' marketing, kanna combines potent SERT blockade (Ki ≈ 1.4 nM) with VMAT2-linked monoamine release; stacking before, during, or on the tail of MDMA risks severe serotonin toxicity and hyperthermia.",
+      "sourceIds": [
+        "harvey2011",
+        "coetzee2016",
+        "boyer2005"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "kanna|mescaline": {
+      "status": "Caution",
+      "note": "Both frequently provoke come-up nausea via serotonergic and PDE4 pathways, while mesembrine SERT inhibition may alter phenethylamine intensity and somatic load.",
+      "sourceIds": [
+        "harvey2011",
+        "olatunji2022"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "kanna|methylphenidate": {
+      "status": "Caution",
+      "note": "Combining Kanna's SERT/PDE4 inhibition and monoaminergic arousal with methylphenidate's DAT/NET blockade can increase heart rate, blood pressure, headache, jitteriness, and anxious overstimulation.",
+      "sourceIds": [
+        "harvey2011_sceletium",
+        "faraone2018",
+        "markowitz1999"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "kanna|mushrooms": {
+      "status": "Low Risk & Decrease",
+      "note": "Mesembrine's potent SERT inhibition typically dampens psilocin peak intensity, though mild anxiolytic warmth or transient come-up nausea can occur.",
+      "sourceIds": [
+        "harvey2011",
+        "terburg2013"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "kanna|mxe": {
+      "status": "Unsafe",
+      "note": "MXE possesses significant serotonin reuptake inhibition alongside NMDA blockade; stacking with kanna's potent SERT inhibition and VMAT2 monoamine release risks serotonergic overload and hypertension.",
+      "sourceIds": [
+        "harvey2011",
+        "coetzee2016",
+        "boyer2005"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "kanna|nbomes": {
+      "status": "Unsafe",
+      "note": "NBOMes carry narrow cardiovascular and seizure margins; adding kanna's acute monoamine release and SERT/PDE4 stimulation increases sympathetic strain and unpredictable serotonergic reactivity.",
+      "sourceIds": [
+        "harvey2011",
+        "coetzee2016"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "kanna|nitrous": {
+      "status": "Low Risk & Synergy",
+      "note": "Brief dissociative euphoria sits atop kanna's warm serotonergic mood lift without direct receptor conflict; always sit down due to transient dizziness.",
+      "sourceIds": [
+        "harvey2011",
+        "olatunji2022"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "kanna|opioids": {
+      "status": "Caution",
+      "note": "Certain synthetic opioids (fentanyl, pethidine, methadone) carry serotonergic activity that can interact with potent SERT inhibitors like mesembrine, alongside additive sedation and nausea.",
+      "sourceIds": [
+        "harvey2011",
+        "boyer2005"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "kanna|pcp": {
+      "status": "Unsafe",
+      "note": "Kanna (Sceletium tortuosum) inhibits SERT and PDE4; combining with SERT/monoamine-active PCP analogues (notably 3-MeO-PCP) risks serotonergic toxicity, hypertension, agitation, and manic confusion.",
+      "sourceIds": [
+        "harvey2011_sceletium",
+        "roth2013",
+        "wallach2018"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "kanna|poppers": {
+      "status": "Caution",
+      "note": "PDE4 inhibition from kanna alkaloids raises intracellular cAMP while alkyl nitrites elevate cGMP via nitric oxide—potentially compounding vasodilation, flushing, throbbing headache, and dizziness.",
+      "sourceIds": [
+        "harvey2011",
+        "romanelli2004"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "kanna|pregabalin": {
+      "status": "Caution",
+      "note": "No serotonin-toxicity or hepatic CYP conflict—kanna alkaloids inhibit SERT and PDE4 while pregabalin acts at α2δ calcium channels and clears renally—but additive dizziness, sedation, and limited human data warrant conservative dosing.",
+      "sourceIds": [
+        "harvey2011_kanna",
+        "bockbrader2010"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "kanna|salvia": {
+      "status": "Caution",
+      "note": "No direct receptor conflict, but kanna's acute serotonergic rush and dizziness offer no protection against Salvia's abrupt κ-opioid dysphoria, disorientation, and motor loss.",
+      "sourceIds": [
+        "harvey2011",
+        "roth2002"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "kanna|ssris": {
+      "status": "Unsafe",
+      "note": "Daily SSRIs plus kanna's nanomolar SERT inhibition (Ki ≈ 1.4 nM) and VMAT2 monoamine release create additive synaptic serotonin overload—risking serotonin toxicity (tremor, sweating, clonus, agitation) despite herbal supplement marketing.",
+      "sourceIds": [
+        "harvey2011",
+        "coetzee2016",
+        "olatunji2022",
+        "boyer2005"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "kanna|synthetic-cannabinoids": {
+      "status": "Unsafe",
+      "note": "Potent full CB1 agonists trigger erratic tachycardia, panic, and seizures; adding kanna's acute serotonergic rush and PDE4-mediated stimulation heightens autonomic and psychiatric distress.",
+      "sourceIds": [
+        "harvey2011",
+        "tait2016"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "kanna|tramadol": {
+      "status": "Dangerous",
+      "note": "Tramadol inhibits serotonin/noradrenaline reuptake and lowers the seizure threshold; adding kanna's potent SERT inhibition and VMAT2 monoamine release risks serotonin syndrome and seizures.",
+      "sourceIds": [
+        "harvey2011",
+        "coetzee2016",
+        "sansone2009",
+        "boyer2005"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "kanna|x-mmc": {
+      "status": "Dangerous",
+      "note": "Combining high-mesembrine kanna (SERT inhibition plus VMAT2 monoamine release) with serotonin-releasing cathinones (4-MMC/3-MMC) creates high risk of serotonin syndrome, hypertension, and hyperthermia.",
+      "sourceIds": [
+        "harvey2011",
+        "coetzee2016",
+        "luethi2018",
+        "boyer2005"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "kava|ketamine": {
+      "status": "Caution",
+      "note": "Additive sedation, ataxia, dizziness, and nausea, alongside kavalactone CYP3A4/CYP2C9 inhibition that may modestly slow ketamine hepatic clearance.",
+      "sourceIds": [
+        "chua2016",
+        "mathews2002"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "kava|kratom": {
+      "status": "Unsafe",
+      "note": "Frequently sold together in 'kava-kratom' shots despite serious risks: additive opioid/GABAergic sedation, severe nausea, overlapping CYP2D6/CYP3A4 blockade, and compounded liver-injury potential.",
+      "sourceIds": [
+        "mathews2002",
+        "todd2020",
+        "teschke2011"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "kava|lsd": {
+      "status": "Low Risk & Decrease",
+      "note": "Non-benzodiazepine GABA-A positive modulation eases anxious tension without blocking 5-HT2A receptors, mildly grounding psychedelic intensity while preserving relative mental clarity.",
+      "sourceIds": [
+        "chua2016",
+        "sarris2011"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "kava|maois": {
+      "status": "Caution",
+      "note": "Kavalactones act as reversible competitive MAO-B inhibitors and inhibit multiple hepatic CYPs; combining with pharmaceutical or harmala MAOIs risks excessive monoaminergic and sedative potentiation.",
+      "sourceIds": [
+        "prinsloo2019",
+        "mathews2002"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "kava|mdma": {
+      "status": "Caution",
+      "note": "Kavalactones inhibit CYP2D6 (a primary MDMA metabolic enzyme) and reversibly inhibit MAO-B, potentially prolonging MDMA exposure and adding hepatic load if taken concurrently.",
+      "sourceIds": [
+        "mathews2002",
+        "prinsloo2019",
+        "teschke2011"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "kava|mescaline": {
+      "status": "Low Risk & Decrease",
+      "note": "GABA-A modulation softens physical tension without 5-HT2A blockade, though both mescaline and bitter kava infusions commonly provoke nausea and vomiting.",
+      "sourceIds": [
+        "chua2016",
+        "sarris2011"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "kava|methylphenidate": {
+      "status": "Caution",
+      "note": "Kava's GABAergic sedation and methylphenidate's catecholamine stimulation partially mask each other's perceived intensity, encouraging overconsumption and erratic sedation/arousal swings when one wears off first.",
+      "sourceIds": [
+        "sarris2011_kava",
+        "faraone2018"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "kava|mushrooms": {
+      "status": "Low Risk & Decrease",
+      "note": "Anxiolytic GABA-A potentiation softens come-up or comedown anxiety without 5-HT2A conflict, though earthy kava infusions can compound psilocybin stomach nausea.",
+      "sourceIds": [
+        "chua2016",
+        "sarris2011"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "kava|mxe": {
+      "status": "Caution",
+      "note": "Compounded motor impairment, dizziness, and sedation alongside broad kavalactone CYP450 inhibition that may prolong MXE dissociation.",
+      "sourceIds": [
+        "chua2016",
+        "mathews2002"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "kava|nbomes": {
+      "status": "Caution",
+      "note": "Broad CYP3A4/CYP2C9/CYP2D6 and MAO-B inhibition by kavalactones introduces unstudied metabolic risks alongside NBOMes' narrow vasoconstrictive and seizure safety margin.",
+      "sourceIds": [
+        "mathews2002",
+        "prinsloo2019"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "kava|nitrous": {
+      "status": "Caution",
+      "note": "Additive relaxation, dizziness, and transient motor loss; remain seated or lying down while inhaling nitrous.",
+      "sourceIds": [
+        "chua2016",
+        "sarris2011"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "kava|opioids": {
+      "status": "Unsafe",
+      "note": "Additive CNS and respiratory depression combined with potent kavalactone inhibition of CYP2D6 and CYP3A4, which can unpredictably alter plasma levels and clearance of many opioids.",
+      "sourceIds": [
+        "chua2016",
+        "mathews2002"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "kava|pcp": {
+      "status": "Unsafe",
+      "note": "Kavalactones potentiate GABA-A signaling and inhibit hepatic CYP enzymes; combining with PCP-class dissociatives compounds severe ataxia, confusion, blackouts, and vomit-aspiration risk while dissociated.",
+      "sourceIds": [
+        "sarris2011_kava",
+        "bey2007",
+        "wallach2018"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "kava|poppers": {
+      "status": "Caution",
+      "note": "Additive muscle relaxation, dizziness, and orthostatic lightheadedness; inhale poppers seated to avoid fainting.",
+      "sourceIds": [
+        "romanelli2004",
+        "sarris2011"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "kava|pregabalin": {
+      "status": "Unsafe",
+      "note": "Stacking kavalactone GABA-A positive modulation and Na+/Ca2+ channel blockade onto pregabalin's α2δ calcium-channel inhibition strongly compounds CNS sedation, severe ataxia, dizziness, and blackout/fall hazards.",
+      "sourceIds": [
+        "chua2016",
+        "schirrmacher1999",
+        "bockbrader2010"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "kava|salvia": {
+      "status": "Caution",
+      "note": "No direct κ-opioid/GABA-A conflict, and light kava may ease pre-session nerves, but heavy kava ataxia compounds fall hazards during Salvia dissociation.",
+      "sourceIds": [
+        "roth2002",
+        "chua2016"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "kava|ssris": {
+      "status": "Caution",
+      "note": "Kavalactones have negligible direct SERT affinity (low serotonin-syndrome risk), but potent inhibition of CYP2C19, CYP2D6, and CYP3A4 can raise SSRI plasma concentrations and side effects.",
+      "sourceIds": [
+        "mathews2002",
+        "sarris2011"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "kava|synthetic-cannabinoids": {
+      "status": "Unsafe",
+      "note": "Potent full CB1 agonism stacks with yangonin's CB1 affinity, broad kavalactone CYP2C9/CYP3A4 inhibition (slowing SCRA clearance), and CNS sedation, increasing collapse and vomiting/aspiration hazards.",
+      "sourceIds": [
+        "tait2016",
+        "ligresti2012",
+        "mathews2002"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "kava|tramadol": {
+      "status": "Unsafe",
+      "note": "Additive CNS sedation alongside potent CYP2D6 and CYP3A4 blockade by kavalactones, inhibiting tramadol's conversion to active M1 while elevating parent tramadol levels and seizure risk.",
+      "sourceIds": [
+        "mathews2002",
+        "sansone2009"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "kava|x-mmc": {
+      "status": "Caution",
+      "note": "Reversible MAO-B inhibition and CYP2D6 blockade by kavalactones may slow cathinone clearance and compound dopaminergic/cardiovascular strain when combined directly.",
+      "sourceIds": [
+        "prinsloo2019",
+        "mathews2002",
+        "luethi2018"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
     "ketamine|kratom": {
       "status": "Unsafe",
       "note": "Additive sedation, severe nausea/vomiting, ataxia, and respiratory depression risk (especially with higher kratom doses or 7-OH); CYP3A4 inhibition can slow ketamine clearance.",
@@ -1594,6 +4169,41 @@
         "reviewedAt": null
       }
     },
+    "ketamine|methylphenidate": {
+      "status": "Unsafe",
+      "note": "Both substances independently raise sympathetic tone, heart rate, and blood pressure; combining increases cardiovascular strain and risk of manic, confused, or agitated movement while dissociated.",
+      "sourceIds": [
+        "morton2000",
+        "spiller2013"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "ketamine|pcp": {
+      "status": "Unsafe",
+      "note": "Stacking arylcyclohexylamines multiplies single-milligram dosing errors, severe motor incapacitation, hypertension, blackouts, and prolonged manic dissociation far beyond ketamine alone.",
+      "sourceIds": [
+        "morris2014",
+        "wallach2018"
+      ],
+      "overrideUpstream": true,
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
     "ketamine|poppers": {
       "status": "Caution",
       "note": "Popular pairing, but impaired motor coordination + acute orthostatic hypotension significantly increase fainting, head-injury, and accidental bottle-spilling/swallowing risks.",
@@ -1606,6 +4216,24 @@
         "peerReviewed": false,
         "verificationStatus": "unreviewed",
         "lastUpdated": "2026-12-17",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "ketamine|pregabalin": {
+      "status": "Caution",
+      "note": "Additive ataxia, sedation, dizziness, and amnesia; higher doses increase the risk of unexpected loss of consciousness, falls, and vomit aspiration during dissociation.",
+      "sourceIds": [
+        "bockbrader2010",
+        "isoardi2020"
+      ],
+      "overrideUpstream": true,
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
         "authoredBy": "psy.cards research synthesis",
         "reviewedBy": null,
         "reviewedAt": null
@@ -1727,6 +4355,24 @@
         "reviewedAt": null
       }
     },
+    "kratom|methylphenidate": {
+      "status": "Caution",
+      "note": "Low-dose adrenergic kratom stacks heart-rate and blood-pressure elevation with methylphenidate, while high-dose/7-OH opioid sedation can be masked until short-acting MPH wears off.",
+      "sourceIds": [
+        "kruegel2018",
+        "eastlack2020",
+        "spiller2013"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
     "kratom|mushrooms": {
       "status": "Low Risk & Decrease",
       "note": "Mild blunting of trip intensity, but combining two bulky raw plant/fungal materials frequently worsens gastrointestinal nausea.",
@@ -1809,6 +4455,24 @@
         "reviewedAt": null
       }
     },
+    "kratom|pcp": {
+      "status": "Unsafe",
+      "note": "Mitragynine/7-OH μ-opioid sedation and potent CYP2D6/CYP3A4 inhibition combine dangerously with PCP-class dissociatives (especially μ-opioid-active 3-HO-PCP), increasing respiratory depression, vomiting/aspiration, and prolonged toxicity.",
+      "sourceIds": [
+        "todd2020",
+        "itzhak1981",
+        "wallach2018"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
     "kratom|poppers": {
       "status": "Caution",
       "note": "Additive orthostatic hypotension, dizziness, and nausea; higher risk of fainting or oxygen-delivery compromise with heavy opioid-like doses or 7-OH.",
@@ -1821,6 +4485,24 @@
         "peerReviewed": false,
         "verificationStatus": "unreviewed",
         "lastUpdated": "2026-12-17",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "kratom|pregabalin": {
+      "status": "Unsafe",
+      "note": "Mitragynine and 7-hydroxymitragynine exert μ-opioid agonist effects that compound gabapentinoid sedation, ataxia, and respiratory depression—especially with concentrated 7-OH extracts.",
+      "sourceIds": [
+        "kruegel2018",
+        "lyndon2017",
+        "evoy2021"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
         "authoredBy": "psy.cards research synthesis",
         "reviewedBy": null,
         "reviewedAt": null
@@ -1913,6 +4595,41 @@
         "reviewedAt": null
       }
     },
+    "lsd|methylphenidate": {
+      "status": "Caution",
+      "note": "Methylphenidate frequently heightens physical tension, heart rate, anxious thought loops, and paranoia during LSD trips, particularly when the stimulant crashes mid-experience.",
+      "sourceIds": [
+        "morton2000",
+        "faraone2018"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "lsd|pcp": {
+      "status": "Caution",
+      "note": "Long durations stack unpredictably: PCP and 3-MeO-PCP strongly amplify thought loops, grandiosity, mania, and persistent psychotic episodes during an LSD experience.",
+      "sourceIds": [
+        "morris2014",
+        "wallach2018"
+      ],
+      "overrideUpstream": true,
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
     "lsd|poppers": {
       "status": "Caution",
       "note": "Brief intense rush/visual surge, but sudden orthostatic drop and reflex tachycardia can trigger fainting or acute panic during a trip.",
@@ -1924,6 +4641,24 @@
         "peerReviewed": false,
         "verificationStatus": "unreviewed",
         "lastUpdated": "2026-12-17",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "lsd|pregabalin": {
+      "status": "Low Risk & Decrease",
+      "note": "α2δ calcium-channel modulation dampens anxious arousal and physical tension while mildly softening psychedelic intensity and adding ataxia/dizziness at higher pregabalin doses.",
+      "sourceIds": [
+        "field2006",
+        "bockbrader2010"
+      ],
+      "overrideUpstream": true,
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
         "authoredBy": "psy.cards research synthesis",
         "reviewedBy": null,
         "reviewedAt": null
@@ -1979,6 +4714,42 @@
         "reviewedAt": null
       }
     },
+    "maois|methylphenidate": {
+      "status": "Dangerous",
+      "note": "Strictly contraindicated: blocking norepinephrine and dopamine reuptake while MAO breakdown is inhibited can precipitate a life-threatening catecholamine hypertensive crisis, hyperthermia, and intracranial hemorrhage.",
+      "sourceIds": [
+        "markowitz1999",
+        "spiller2013"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "maois|pcp": {
+      "status": "Dangerous",
+      "note": "PCP and analogues (especially 3-MeO-PCP) inhibit monoamine reuptake (DAT/NET/SERT); combining with MAOIs risks hypertensive crisis, severe hyperthermia, agitation, and serotonin toxicity.",
+      "sourceIds": [
+        "roth2013",
+        "chaudieu1989",
+        "wallach2018"
+      ],
+      "overrideUpstream": true,
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
     "maois|poppers": {
       "status": "Caution",
       "note": "MAOIs can cause orthostatic hypotension; combining with sudden nitrite vasodilation increases fainting and unpredictable blood-pressure swings.",
@@ -1990,6 +4761,23 @@
         "peerReviewed": false,
         "verificationStatus": "unreviewed",
         "lastUpdated": "2026-12-17",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "maois|pregabalin": {
+      "status": "Caution",
+      "note": "Pregabalin lacks monoaminergic or hepatic CYP activity (no serotonin-syndrome or tyramine interaction), but MAOIs can potentiate CNS sedation, dizziness, and orthostatic hypotension.",
+      "sourceIds": [
+        "bockbrader2010",
+        "field2006"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
         "authoredBy": "psy.cards research synthesis",
         "reviewedBy": null,
         "reviewedAt": null
@@ -2046,6 +4834,42 @@
         "reviewedAt": null
       }
     },
+    "mdma|methylphenidate": {
+      "status": "Unsafe",
+      "note": "Methylphenidate competes at DAT while compounding MDMA's norepinephrine/cardiovascular load—often blunting empathogenic warmth while sharply escalating tachycardia, hypertension, hyperthermia, and cardiac strain.",
+      "sourceIds": [
+        "faraone2018",
+        "spiller2013"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "mdma|pcp": {
+      "status": "Dangerous",
+      "note": "Overlapping monoamine/SERT inhibition (3-MeO-PCP), sympathomimetic hypertension, malignant hyperthermia, rhabdomyolysis, and severe manic psychosis make combining MDMA with PCP-class dissociatives acutely hazardous.",
+      "sourceIds": [
+        "roth2013",
+        "bey2007",
+        "backberg2015"
+      ],
+      "overrideUpstream": true,
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
     "mdma|poppers": {
       "status": "Caution",
       "note": "Common nightlife/chemsex pairing, but opposing blood-pressure effects, reflex tachycardia, dehydration, and fainting risk increase cardiac strain (and beware PDE5 co-use).",
@@ -2058,6 +4882,24 @@
         "peerReviewed": false,
         "verificationStatus": "unreviewed",
         "lastUpdated": "2026-12-17",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "mdma|pregabalin": {
+      "status": "Caution",
+      "note": "Pregabalin has no serotonergic activity (no serotonin-syndrome mechanism), but mutual masking of intoxication, ataxia, and lowered seizure threshold at high doses warrant conservative dosing.",
+      "sourceIds": [
+        "bockbrader2010",
+        "rietjens2022"
+      ],
+      "overrideUpstream": true,
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
         "authoredBy": "psy.cards research synthesis",
         "reviewedBy": null,
         "reviewedAt": null
@@ -2115,6 +4957,41 @@
         "reviewedAt": null
       }
     },
+    "mescaline|methylphenidate": {
+      "status": "Caution",
+      "note": "Mescaline's phenethylamine adrenergic activity combined with methylphenidate increases heart rate, blood pressure, jaw tension, and anxious overstimulation.",
+      "sourceIds": [
+        "faraone2018",
+        "spiller2013"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "mescaline|pcp": {
+      "status": "Caution",
+      "note": "Phenethylamine adrenergic load plus PCP's long-acting NMDA/dopaminergic stimulation elevates heart rate, blood pressure, and risk of manic or delusional states across 10–16+ hours.",
+      "sourceIds": [
+        "wallach2018",
+        "bey2007"
+      ],
+      "overrideUpstream": true,
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
     "mescaline|poppers": {
       "status": "Caution",
       "note": "Sudden vasodilation/reflex tachycardia plus mescaline's sympathomimetic stimulation and nausea.",
@@ -2126,6 +5003,24 @@
         "peerReviewed": false,
         "verificationStatus": "unreviewed",
         "lastUpdated": "2026-12-17",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "mescaline|pregabalin": {
+      "status": "Low Risk & Decrease",
+      "note": "Dampens anxious physical tension without hepatic metabolic conflict, though high recreational pregabalin doses add dizziness, nausea, and myoclonus risk across a long session.",
+      "sourceIds": [
+        "bockbrader2010",
+        "rietjens2022"
+      ],
+      "overrideUpstream": true,
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
         "authoredBy": "psy.cards research synthesis",
         "reviewedBy": null,
         "reviewedAt": null
@@ -2180,6 +5075,250 @@
         "reviewedAt": null
       }
     },
+    "methylphenidate|mushrooms": {
+      "status": "Caution",
+      "note": "Stimulant focus and adrenergic arousal often clash with psilocybin, increasing restlessness, racing thoughts, anxiety, and harsh emotional drop during the methylphenidate comedown.",
+      "sourceIds": [
+        "morton2000",
+        "faraone2018"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "methylphenidate|mxe": {
+      "status": "Unsafe",
+      "note": "MXE carries intrinsic monoamine reuptake inhibition and cardiovascular pressor effects; stacking methylphenidate increases hypertension, tachycardia, manic agitation, and confusion.",
+      "sourceIds": [
+        "roth2013",
+        "spiller2013"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "methylphenidate|nbomes": {
+      "status": "Dangerous",
+      "note": "NBOMes cause intense peripheral vasoconstriction, tachycardia, and seizures; adding methylphenidate's catecholamine reuptake blockade escalates cardiovascular crisis, hyperthermia, and seizure danger.",
+      "sourceIds": [
+        "spiller2013",
+        "kleinschwartz2002"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "methylphenidate|nitrous": {
+      "status": "Low Risk & No Synergy",
+      "note": "Minimal direct pharmacological interaction, though brief nitrous hypoxia can add a transient heart-rate spike onto stimulant tachycardia; always inhale seated and breathe fresh air between balloons.",
+      "sourceIds": [
+        "faraone2018"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "methylphenidate|opioids": {
+      "status": "Unsafe",
+      "note": "Stimulant-opioid masking hazard ('speedball' dynamic): methylphenidate conceals opioid drowsiness, tempting overdose—and once short-acting or snorted MPH wears off, unopposed respiratory arrest can follow.",
+      "sourceIds": [
+        "kleinschwartz2002",
+        "spiller2013"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "methylphenidate|pcp": {
+      "status": "Unsafe",
+      "note": "Dual DAT/NET reuptake inhibition and sympathomimetic stress atop PCP NMDA/sigma activity sharply elevate blood pressure, heart rate, hyperthermia, rhabdomyolysis, and acute manic psychosis.",
+      "sourceIds": [
+        "chaudieu1989",
+        "bey2007",
+        "spiller2013"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "methylphenidate|poppers": {
+      "status": "Unsafe",
+      "note": "Rapid nitrite vasodilation against methylphenidate-driven vasoconstriction and tachycardia causes abrupt blood-pressure swings, reflex tachycardia, syncope, and myocardial strain.",
+      "sourceIds": [
+        "romanelli2004",
+        "spiller2013"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "methylphenidate|pregabalin": {
+      "status": "Caution",
+      "note": "Norepinephrine-dopamine reuptake inhibition (methylphenidate) masks pregabalin sedation, ataxia, and delayed 1–2 h peak, tempting excessive dosing of either drug; high recreational doses compound seizure-threshold risk once stimulant effects fade.",
+      "sourceIds": [
+        "challman2000_mph",
+        "evoy2021",
+        "rietjens2022"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "methylphenidate|salvia": {
+      "status": "Caution",
+      "note": "No direct κ-opioid/NDRI receptor conflict, but baseline stimulant arousal and elevated heart rate intensify panic, dysphoria, and sudden flight reactions during Salvia dissociation.",
+      "sourceIds": [
+        "roth2002",
+        "vohra2011",
+        "morton2000"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "methylphenidate|ssris": {
+      "status": "Low Risk & No Synergy",
+      "note": "Commonly co-prescribed clinically (methylphenidate has negligible SERT affinity), though MPH can modestly inhibit SSRI hepatic metabolism and high doses may add jitteriness, tremor, or blood-pressure elevation.",
+      "sourceIds": [
+        "markowitz1999",
+        "faraone2018"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "methylphenidate|synthetic-cannabinoids": {
+      "status": "Dangerous",
+      "note": "Potent full CB1 agonists combined with catecholamine reuptake blockade markedly escalate risks of severe tachycardia, cardiac arrhythmia, hypertension, seizures, and acute psychosis.",
+      "sourceIds": [
+        "tait2016",
+        "darke2020",
+        "spiller2013"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "methylphenidate|tramadol": {
+      "status": "Dangerous",
+      "note": "Tramadol lowers the seizure threshold and inhibits NET/SERT; combining with high-dose methylphenidate compounds norepinephrine hypertension/tachycardia and substantially increases generalized seizure risk.",
+      "sourceIds": [
+        "sansone2009",
+        "markowitz1999",
+        "spiller2013"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "methylphenidate|x-mmc": {
+      "status": "Unsafe",
+      "note": "Stacking NDRI blockade with monoamine-releasing synthetic cathinones produces heavy additive tachycardia, hypertension, vasoconstriction, hyperthermia, and harsh compulsive-redosing crashes.",
+      "sourceIds": [
+        "luethi2018",
+        "faraone2018",
+        "spiller2013"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "mushrooms|pcp": {
+      "status": "Caution",
+      "note": "Strong psychological and sensory potentiation; PCP's manic, disinhibiting dissociation markedly raises the risk of confusion, delusions, erratic motor behavior, and panic.",
+      "sourceIds": [
+        "morris2014",
+        "wallach2018"
+      ],
+      "overrideUpstream": true,
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
     "mushrooms|poppers": {
       "status": "Caution",
       "note": "Sudden dizziness, flushing, and blood-pressure drop may trigger fainting or anxiety; sit or lie down.",
@@ -2191,6 +5330,24 @@
         "peerReviewed": false,
         "verificationStatus": "unreviewed",
         "lastUpdated": "2026-12-17",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "mushrooms|pregabalin": {
+      "status": "Low Risk & Decrease",
+      "note": "Reduces anxious tension via excitatory neurotransmitter dampening while mildly blunting psychedelic clarity and increasing unsteadiness/ataxia at recreational pregabalin doses.",
+      "sourceIds": [
+        "field2006",
+        "bockbrader2010"
+      ],
+      "overrideUpstream": true,
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
         "authoredBy": "psy.cards research synthesis",
         "reviewedBy": null,
         "reviewedAt": null
@@ -2246,6 +5403,24 @@
         "reviewedAt": null
       }
     },
+    "mxe|pcp": {
+      "status": "Unsafe",
+      "note": "Overlapping long-acting NMDA antagonism and SERT/DAT inhibition (MXE + PCP/3-MeO-PCP) causes unpredictable cumulative potency, hypertension, prolonged ataxia, and multi-day manic psychosis.",
+      "sourceIds": [
+        "roth2013",
+        "morris2014"
+      ],
+      "overrideUpstream": true,
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
     "mxe|poppers": {
       "status": "Caution",
       "note": "Disorientation and impaired balance increase fall and spill/burn/ingestion hazards alongside blood-pressure fluctuations.",
@@ -2257,6 +5432,24 @@
         "peerReviewed": false,
         "verificationStatus": "unreviewed",
         "lastUpdated": "2026-12-17",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "mxe|pregabalin": {
+      "status": "Unsafe",
+      "note": "Potent, long-acting NMDA dissociation paired with pregabalin's delayed 1–2 h sedation markedly elevates severe motor loss, prolonged blackouts, and aspiration risk if unconscious.",
+      "sourceIds": [
+        "isoardi2020",
+        "morris2014_pcp"
+      ],
+      "overrideUpstream": true,
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
         "authoredBy": "psy.cards research synthesis",
         "reviewedBy": null,
         "reviewedAt": null
@@ -2312,6 +5505,24 @@
         "reviewedAt": null
       }
     },
+    "nbomes|pcp": {
+      "status": "Dangerous",
+      "note": "NBOMes alone cause severe vasoconstriction, seizures, hyperthermia, and excited delirium; adding PCP's sympathomimetic, seizure-lowering, and manic dissociative effects carries extreme life-threatening risk.",
+      "sourceIds": [
+        "bey2007",
+        "wallach2018"
+      ],
+      "overrideUpstream": true,
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
     "nbomes|poppers": {
       "status": "Unsafe",
       "note": "Strong vasoconstriction and tachycardia from NBOMes paired with sudden nitrite hypotension/reflex tachycardia create unpredictable cardiac strain.",
@@ -2323,6 +5534,24 @@
         "peerReviewed": false,
         "verificationStatus": "unreviewed",
         "lastUpdated": "2026-12-17",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "nbomes|pregabalin": {
+      "status": "Unsafe",
+      "note": "NBOMes carry severe intrinsic seizure and autonomic toxicity hazards, while supratherapeutic pregabalin paradoxically provokes myoclonus and seizures rather than protecting against them.",
+      "sourceIds": [
+        "rietjens2022",
+        "field2006"
+      ],
+      "overrideUpstream": true,
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
         "authoredBy": "psy.cards research synthesis",
         "reviewedBy": null,
         "reviewedAt": null
@@ -2379,6 +5608,24 @@
         "reviewedAt": null
       }
     },
+    "nitrous|pcp": {
+      "status": "Caution",
+      "note": "Brief, intense dissociative surge atop PCP rapidly abolishes motor coordination and environmental awareness; never inhale standing up due to sudden collapse and head-injury hazard.",
+      "sourceIds": [
+        "morris2014",
+        "bey2007"
+      ],
+      "overrideUpstream": true,
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
     "nitrous|poppers": {
       "status": "Unsafe",
       "note": "Stacking two inhaled gases/vapors compounds acute hypoxia, severe hypotension/fainting, and oxidative stress (methemoglobinemia + oxygen displacement).",
@@ -2391,6 +5638,24 @@
         "peerReviewed": false,
         "verificationStatus": "unreviewed",
         "lastUpdated": "2026-12-17",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "nitrous|pregabalin": {
+      "status": "Caution",
+      "note": "Compounded dizziness, motor loss, and sedation during brief nitrous peaks; always inhale seated or lying down to prevent sudden falls.",
+      "sourceIds": [
+        "bockbrader2010",
+        "rietjens2022"
+      ],
+      "overrideUpstream": true,
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
         "authoredBy": "psy.cards research synthesis",
         "reviewedBy": null,
         "reviewedAt": null
@@ -2445,6 +5710,25 @@
         "reviewedAt": null
       }
     },
+    "opioids|pcp": {
+      "status": "Dangerous",
+      "note": "High overdose lethality: NMDA antagonism lowers opioid tolerance and erases airway reflexes, while 3-HO-PCP directly binds μ-opioid receptors—compounding respiratory arrest, coma, and fatal aspiration.",
+      "sourceIds": [
+        "itzhak1981",
+        "bey2007",
+        "wallach2018"
+      ],
+      "overrideUpstream": true,
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
     "opioids|poppers": {
       "status": "Unsafe",
       "note": "Opioids cause vasodilation/orthostatic hypotension and respiratory depression; adding poppers compounds hypotension and reduces blood oxygen-carrying capacity (methemoglobinemia).",
@@ -2457,6 +5741,25 @@
         "peerReviewed": false,
         "verificationStatus": "unreviewed",
         "lastUpdated": "2026-12-17",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "opioids|pregabalin": {
+      "status": "Dangerous",
+      "note": "Gabapentinoids both reverse opioid tolerance to respiratory depression and add direct CNS depression; opioids were co-detected in ~92% of English gabapentinoid-associated deaths.",
+      "sourceIds": [
+        "lyndon2017",
+        "gomes2018",
+        "kalk2022"
+      ],
+      "overrideUpstream": true,
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
         "authoredBy": "psy.cards research synthesis",
         "reviewedBy": null,
         "reviewedAt": null
@@ -2507,6 +5810,149 @@
         "peerReviewed": false,
         "verificationStatus": "unreviewed",
         "lastUpdated": "2026-12-17",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "pcp|poppers": {
+      "status": "Caution",
+      "note": "Abrupt nitrite vasodilation and blood-pressure drop against PCP-induced hypertension, tachycardia, and ataxia increases sudden syncope, fall trauma, and accidental liquid ingestion risk.",
+      "sourceIds": [
+        "romanelli2004",
+        "bey2007"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "pcp|pregabalin": {
+      "status": "Unsafe",
+      "note": "Combining potent, long-acting NMDA dissociation and manic disinhibition (PCP and 3-MeO/3-HO analogues) with pregabalin's delayed 1–2 h sedation, severe ataxia, amnesia, and high-dose myoclonus/seizures sharply elevates blackout, trauma, and aspiration risk.",
+      "sourceIds": [
+        "morris2014_pcp",
+        "isoardi2020",
+        "rietjens2022"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "pcp|salvia": {
+      "status": "Unsafe",
+      "note": "Stacking abrupt κ-opioid environmental amnesia and unconscious motor thrashing onto long-acting PCP mania and pain numbness creates extreme risk of violent falls and traumatic injury.",
+      "sourceIds": [
+        "roth2002",
+        "vohra2011",
+        "bey2007"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "pcp|ssris": {
+      "status": "Unsafe",
+      "note": "3-MeO-PCP and related analogues bind SERT and undergo CYP2D6/CYP3A4 metabolism (inhibited by fluoxetine, paroxetine, etc.), elevating risks of serotonergic toxicity, prolonged plasma levels, and mania.",
+      "sourceIds": [
+        "roth2013",
+        "wallach2018"
+      ],
+      "overrideUpstream": true,
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "pcp|synthetic-cannabinoids": {
+      "status": "Dangerous",
+      "note": "Both SCRAs and PCP independently trigger acute agitated delirium, generalized seizures, severe tachycardia, hypertension, hyperthermia, and rhabdomyolysis; co-use is life-threatening.",
+      "sourceIds": [
+        "tait2016",
+        "darke2020",
+        "bey2007"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "pcp|tramadol": {
+      "status": "Dangerous",
+      "note": "Tramadol lowers the seizure threshold and inhibits SERT/NET while acting as a μ-opioid prodrug; combining with PCP or 3-MeO/3-HO-PCP risks generalized seizures, serotonin toxicity, and respiratory depression.",
+      "sourceIds": [
+        "sansone2009",
+        "roth2013",
+        "itzhak1981"
+      ],
+      "overrideUpstream": true,
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "pcp|x-mmc": {
+      "status": "Dangerous",
+      "note": "Monoamine-releasing synthetic cathinones combined with PCP or 3-MeO-PCP (DAT/NET/SERT + NMDA blockade) risk malignant hypertension, hyperthermia, serotonin/sympathomimetic toxicity, rhabdomyolysis, and acute psychosis.",
+      "sourceIds": [
+        "luethi2018",
+        "roth2013",
+        "backberg2015"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "poppers|pregabalin": {
+      "status": "Caution",
+      "note": "Gabapentinoid dizziness and ataxia compound acute nitrite vasodilation and orthostatic blood-pressure drops, increasing syncope and fall injuries if inhaled standing.",
+      "sourceIds": [
+        "romanelli2004",
+        "bockbrader2010"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
         "authoredBy": "psy.cards research synthesis",
         "reviewedBy": null,
         "reviewedAt": null
@@ -2590,6 +6036,95 @@
         "peerReviewed": false,
         "verificationStatus": "unreviewed",
         "lastUpdated": "2026-12-17",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "pregabalin|salvia": {
+      "status": "Caution",
+      "note": "No direct κ-opioid/α2δ receptor conflict, but gabapentinoid ataxia and disinhibition heighten fall and trauma hazards during abrupt Salvia spatial disconnection.",
+      "sourceIds": [
+        "johnson2011",
+        "bockbrader2010"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "pregabalin|ssris": {
+      "status": "Low Risk & No Synergy",
+      "note": "Commonly co-prescribed clinically without serotonergic or CYP metabolic conflict (pregabalin is cleared renally unchanged), though recreational pregabalin doses still cause additive drowsiness and ataxia.",
+      "sourceIds": [
+        "bockbrader2010",
+        "evoy2021"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "pregabalin|synthetic-cannabinoids": {
+      "status": "Unsafe",
+      "note": "Potent full CB1 agonists cause sudden CNS collapse, vomiting, seizures, and arrhythmias that stack dangerously with gabapentinoid sedation, ataxia, and high-dose myoclonus.",
+      "sourceIds": [
+        "tait2016",
+        "darke2020",
+        "rietjens2022"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "pregabalin|tramadol": {
+      "status": "Dangerous",
+      "note": "Dual life-threatening hazard: synergistic μ-opioid and gabapentinoid respiratory depression combined with tramadol's seizure-threshold reduction and high-dose pregabalin myoclonus/seizures.",
+      "sourceIds": [
+        "lyndon2017",
+        "rietjens2022",
+        "sansone2009"
+      ],
+      "overrideUpstream": true,
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
+        "authoredBy": "psy.cards research synthesis",
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    },
+    "pregabalin|x-mmc": {
+      "status": "Caution",
+      "note": "Taking high-dose pregabalin during cathinone binges or comedowns masks sedation while redosing and compounds seizure/myoclonus risk when stimulant exhaustion lowers the seizure threshold.",
+      "sourceIds": [
+        "luethi2018",
+        "evoy2021",
+        "rietjens2022"
+      ],
+      "review": {
+        "origin": "extension",
+        "peerReviewed": false,
+        "verificationStatus": "unreviewed",
+        "lastUpdated": "2026-12-22",
         "authoredBy": "psy.cards research synthesis",
         "reviewedBy": null,
         "reviewedAt": null

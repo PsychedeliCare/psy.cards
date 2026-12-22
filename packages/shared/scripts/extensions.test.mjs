@@ -15,6 +15,7 @@ import {
   canonicalPairKey,
   combineReviewMeta,
   detectUpstreamConflicts,
+  isSpecialCardExtension,
   isUnreviewed,
   normalizeReviewMeta,
   resolveExtensionSources,
@@ -72,6 +73,20 @@ const allKnownSourceIds = new Set([
 const substances = manifest.substances.map((slug) =>
   readJson(path.join(extDataRoot, "substances", `${slug}.json`))
 );
+
+const specialCards = (manifest.specialCards ?? []).map((slug) =>
+  readJson(path.join(extDataRoot, "substances", `${slug}.json`))
+);
+
+const specialSourceRegistry = { ...sourcesFile.sources };
+for (const card of specialCards) {
+  for (const src of card.sources ?? []) {
+    if (src && typeof src === "object" && typeof src.id === "string") {
+      specialSourceRegistry[src.id] = src;
+      allKnownSourceIds.add(src.id);
+    }
+  }
+}
 
 test("extension manifest lists valid, unique substances", () => {
   assert.equal(manifest.schemaVersion, 1);
@@ -213,5 +228,74 @@ test("review helpers and upstream conflict detector behave deterministically", (
   const kratomOverlap = conflicts.find((c) => c.kind === "factsheet-overlap" && c.key === "kratom");
   assert.ok(kratomOverlap);
   assert.equal(kratomOverlap.matchedUpstreamKey, "kratom");
-  assert.ok(conflicts.some((c) => c.kind === "combo-overlap" && c.key === "mdma|x-mmc" && c.resolution === "upstream-wins"));
+    assert.ok(conflicts.some((c) => c.kind === "combo-overlap" && c.key === "mdma|x-mmc" && c.resolution === "upstream-wins"));
+});
+
+test("special cards (mixtures & non-psychoactive) are excluded from combo matrix, peer-reviewed, and translated across all 4 locales", () => {
+  assert.ok(specialCards.length >= 2, "at least 2 flagship special cards (tusi & kambo)");
+  const specialKeys = specialCards.map((c) => c.key);
+  assert.ok(specialKeys.includes("tusi"), "includes flagship mixture tusi");
+  assert.ok(specialKeys.includes("kambo"), "includes flagship non-psychoactive kambo");
+  assert.equal(new Set(specialKeys).size, specialKeys.length, "unique special card keys");
+
+  const matrixKeySet = new Set([...coreKeys, ...substances.map((s) => s.key)]);
+  for (const card of specialCards) {
+    assert.equal(isSpecialCardExtension(card), true, `${card.key}: recognized as special card`);
+    assert.equal(card.excludeFromMatrix, true, `${card.key}: excludeFromMatrix is true`);
+    assert.ok(["mixture", "non-psychoactive"].includes(card.cardKind), `${card.key}: valid special cardKind`);
+    assert.equal(card.group, card.cardKind, `${card.key}: group matches special cardKind`);
+    assert.equal(matrixKeySet.has(card.key), false, `${card.key}: not in matrix columns`);
+    assert.equal(card.structure ?? null, null, `${card.key}: no single-molecule SMILES assumption`);
+    assert.equal(card.review.origin, "extension");
+    assert.equal(card.review.peerReviewed, true, `${card.key}: peer-reviewed citations`);
+    assert.equal(card.review.verificationStatus, "peer-reviewed");
+    assert.ok(card.sources?.length >= 4, `${card.key}: >= 4 peer-reviewed citations`);
+    const resolved = resolveExtensionSources({ sources: card.sources }, specialSourceRegistry);
+    assert.equal(resolved.length, card.sources.length);
+    for (const citation of resolved) {
+      assert.ok(citation.author && citation.title && citation.url, `${card.key}: complete citation`);
+    }
+    for (const pairKey of Object.keys(combosFile.pairs)) {
+      assert.equal(pairKey.split("|").includes(card.key), false, `${card.key}: excluded from combos.json (${pairKey})`);
+    }
+    for (const srcId of card.harmReduction.sourceIds ?? []) {
+      assert.ok(allKnownSourceIds.has(srcId), `${card.key}: known sourceId ${srcId}`);
+    }
+  }
+
+  const enSpecialLabels = readJson(path.join(extI18nRoot, "en/special-drug-labels.json"));
+  const enSpecialClassDesc = readJson(path.join(extI18nRoot, "en/special-class-descriptions.json"));
+  const enSpecialHr = readJson(path.join(extI18nRoot, "en/special-harm-reduction.json"));
+
+  for (const locale of LOCALES) {
+    const ui = readJson(path.join(sharedRoot, "i18n/ui", `${locale}.json`));
+    assert.ok(ui.cardKinds?.mixture, `${locale}/ui cardKinds.mixture`);
+    assert.ok(ui.cardKinds?.["non-psychoactive"], `${locale}/ui cardKinds.non-psychoactive`);
+
+    const labels = readJson(path.join(extI18nRoot, locale, "special-drug-labels.json"));
+    const classDesc = readJson(path.join(extI18nRoot, locale, "special-class-descriptions.json"));
+    const hr = readJson(path.join(extI18nRoot, locale, "special-harm-reduction.json"));
+
+    for (const card of specialCards) {
+      assert.ok(labels[card.key], `${locale}/special-drug-labels missing ${card.key}`);
+      const enCd = enSpecialClassDesc[card.key];
+      assert.ok(classDesc[card.key]?.text, `${locale}/special-class-descriptions missing ${card.key}`);
+      assert.equal(classDesc[card.key]._source, enCd._source, `${locale}/special-class-descriptions _source parity on ${card.key}`);
+
+      const enEntry = enSpecialHr[card.key];
+      const localEntry = hr[card.key];
+      assert.ok(localEntry?.key, `${locale}/special-harm-reduction ${card.key}: key message`);
+      assert.ok(localEntry?.breakdown?.length >= 2, `${locale}/special-harm-reduction ${card.key}: breakdown rows`);
+      assert.equal(localEntry.breakdown.length, enEntry.breakdown.length, `${locale}/special-harm-reduction ${card.key}: breakdown row count`);
+      assert.equal(localEntry.risks.length, 3, `${locale}/special-harm-reduction ${card.key}: 3 risks`);
+      assert.equal(localEntry.overdose.actions.length, enEntry.overdose.actions.length, `${locale}/special-harm-reduction ${card.key}: actions count`);
+      assert.equal(localEntry.effects.length, enEntry.effects.length, `${locale}/special-harm-reduction ${card.key}: effects count`);
+      assert.ok(localEntry.contraindications?.avoid?.length >= 4, `${locale}/special-harm-reduction ${card.key}: contraindications.avoid`);
+      assert.equal(localEntry.contraindications.avoid.length, enEntry.contraindications.avoid.length);
+
+      const drugOverlay = readJson(path.join(extI18nRoot, locale, "drugs", `${card.slug ?? card.key}.json`));
+      assert.equal(drugOverlay.properties.summary._source, card.drug.properties.summary, `${locale}/drugs/${card.key} summary _source`);
+      assert.ok(drugOverlay.properties.summary.text, `${locale}/drugs/${card.key} summary text`);
+    }
+  }
 });

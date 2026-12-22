@@ -52,7 +52,9 @@ internal fun loadTestPack(locale: String = "en"): DataPack {
 class DataPackTest {
     @Test fun everyLocaleDecodesWithAllCardsEffectsAndMetadata() {
         val basePack = loadTestPack("en")
-        assertEquals(31, basePack.substances.size)
+        assertEquals(37, basePack.substances.size)
+        assertEquals(2, basePack.specialSubstances.size)
+        assertEquals(39, basePack.allSubstances.size)
         assertEquals(48, basePack.illustrationsPack.illustrations.size)
         assertEquals(518, basePack.timezoneCoords.size)
         assertEquals(10, basePack.meta.commonSubstanceKeys.size)
@@ -61,7 +63,7 @@ class DataPackTest {
 
         SupportedLocales.forEach { locale ->
             val pack = loadTestPack(locale)
-            assertEquals(locale, 31, pack.cardsPack.cards.size)
+            assertEquals(locale, pack.allSubstances.size, pack.cardsPack.cards.size)
             assertEquals(locale, 147, pack.effectsPack.effects.size)
             assertTrue(locale, pack.cardsPack.cards.values.all { it.content.overdose != null || it.content.risks != null })
         }
@@ -80,6 +82,12 @@ class DataPackTest {
         assertNotNull(card.reagents)
         assertEquals(5, card.reagents!!.reactions.size)
         assertEquals(listOf("fentanyl"), card.reagents!!.strips)
+        assertTrue(card.aftercare.size >= 3)
+        assertTrue(card.sources.any { it.id == "silins2007" })
+
+        val ketamine = pack.card("ketamine")!!
+        assertTrue(ketamine.aftercare.size >= 2)
+        assertTrue(ketamine.sources.any { it.id == "jang2015" })
     }
 
     @Test fun plasticityPresentOnSevenCards() {
@@ -91,7 +99,7 @@ class DataPackTest {
     @Test fun unreviewedExtensionsDecodeWithLastUpdated() {
         val pack = loadTestPack()
         val unreviewed = pack.substances.filter { it.isUnreviewed }
-        assertEquals(6, unreviewed.size)
+        assertEquals(12, unreviewed.size)
         assertTrue(unreviewed.all { !it.lastUpdated.isNullOrBlank() })
         val kratomCard = pack.card("kratom")!!
         assertTrue(kratomCard.isUnreviewed)
@@ -224,6 +232,27 @@ class DataPackTest {
     @Test fun localeAwareNumbers() {
         assertEquals("1,5", loadTestPack("fr").number(1.5, 1))
         assertEquals("1.5", loadTestPack().number(1.5, 1))
+    }
+
+    @Test fun specialCardsExcludedFromMatrixAndHaveContraindications() {
+        SupportedLocales.forEach { locale ->
+            val pack = loadTestPack(locale)
+            assertTrue(locale, pack.combosPack.columns.none { it.key == "tusi" || it.key == "kambo" })
+            assertNull(locale, pack.combosPack.matrix["tusi"])
+            assertNull(locale, pack.combosPack.matrix["kambo"])
+
+            val tusi = pack.card("tusi")!!
+            assertEquals(locale, "mixture", tusi.cardKind)
+            assertTrue(locale, tusi.excludeFromMatrix)
+            assertTrue(locale, !tusi.content.breakdown.isNullOrEmpty())
+            assertTrue(locale, tusi.content.contraindications?.avoid?.isNotEmpty() == true)
+
+            val kambo = pack.card("kambo")!!
+            assertEquals(locale, "non-psychoactive", kambo.cardKind)
+            assertTrue(locale, kambo.excludeFromMatrix)
+            assertTrue(locale, !kambo.content.breakdown.isNullOrEmpty())
+            assertTrue(locale, kambo.content.contraindications?.avoid?.isNotEmpty() == true)
+        }
     }
 }
 

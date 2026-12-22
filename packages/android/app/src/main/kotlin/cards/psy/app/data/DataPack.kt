@@ -32,6 +32,8 @@ class DataPack(
     private val strings: Map<String, String>,
 ) {
     val substances get() = substancesPack.substances
+    val specialSubstances get() = substancesPack.specialSubstances
+    val allSubstances get() = substances + specialSubstances
     val groups get() = substancesPack.groups
     val visibleGroups get() = substancesPack.groups.filter { it != "antidepressant" }
     val browseGroups: List<String> get() = visibleGroups + listOfNotNull("antidepressant".takeIf { substances.any { s -> s.group == "antidepressant" } })
@@ -45,8 +47,8 @@ class DataPack(
             }
         }
 
-    private val substanceByKey = substances.associateBy { it.key }
-    private val substanceBySlug = substances.associateBy { it.slug }
+    private val substanceByKey = allSubstances.associateBy { it.key }
+    private val substanceBySlug = allSubstances.associateBy { it.slug }
     private val pairLookup: Map<Pair<String, String>, ComboPair> = buildMap {
         for (p in combosPack.pairs) {
             put(p.a to p.b, p)
@@ -124,7 +126,7 @@ class DataPack(
     fun search(query: String): List<Substance> {
         val trimmed = query.trim().lowercase(javaLocale)
         if (trimmed.isEmpty()) return substances
-        return substances.filter { substance ->
+        return allSubstances.filter { substance ->
             substance.key.contains(trimmed) || substance.searchTerms.any { it.lowercase(javaLocale).contains(trimmed) }
         }
     }
@@ -242,8 +244,8 @@ object UniversalSearchEngine {
 
         val candidates = mutableListOf<Scored>()
 
-        // 1. Substances
-        for (sub in pack.substances) {
+        // 1. Substances (including searchable non-matrix mixtures & non-psychoactive cards)
+        for (sub in pack.allSubstances) {
             if (!showUnreviewed && sub.isUnreviewed) continue
             val titleNorm = normalize(sub.prettyName)
             val labelNorm = normalize(sub.label)

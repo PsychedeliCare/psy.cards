@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "key": "tusi",
+  "slug": "tusi",
+  "mode": "add",
+  "label": "Tusi",
+  "group": "mixture",
+  "cardKind": "mixture",
+  "excludeFromMatrix": true,
+  "isClass": false,
+  "upstreamAliases": [],
+  "searchOnlyAliases": [
+    "tusibi",
+    "tusibí",
+    "cocaina rosada",
+    "cocaína rosa",
+    "cocaina rosa",
+    "cocaïne rose",
+    "cocaine rose",
+    "rosa Kokain",
+    "pinkes Kokain",
+    "pink powder",
+    "2cb pink",
+    "pink 2cb"
+  ],
+  "classDescription": "Tusi ('pink cocaine' / 'tuci') is not a single compound and almost never contains 2C-B or pure cocaine: European and Latin American drug-checking laboratories find an unpredictable, brightly dyed multi-drug mixture typically combining ketamine, MDMA, and caffeine, frequently cut with synthetic cathinones, methamphetamine, cocaine, benzodiazepines, or opioids.",
+  "drug": {
+    "name": "tusi",
+    "pretty_name": "Tusi",
+    "aliases": [
+      "pink cocaine",
+      "tuci",
+      "tucibi",
+      "cocaína rosada"
+    ],
+    "categories": ["mixture", "dissociative", "empathogen", "stimulant"],
+    "dose_note": "No reliable milligram dose chart can exist for tusi because every batch is hand-mixed in unmeasured ratios. Two pink powders from the same venue can range from mostly ketamine + caffeine to high-dose MDMA, synthetic cathinones, methamphetamine, or opioids. A milligram scale weighs total powder including dye and cuts, not the individual drugs inside. Laboratory drug checking (GC-MS/LC-MS/FTIR) is the only way to identify components; if used anyway, test a tiny 5–10 mg allergy/potency pinch first and wait at least 45 minutes before taking more.",
+    "formatted_onset": {
+      "_unit": "minutes",
+      "Insufflated": "5-20"
+    },
+    "formatted_duration": {
+      "_unit": "hours",
+      "Insufflated": "1-4"
+    },
+    "formatted_aftereffects": {
+      "_unit": "hours",
+      "value": "3-24"
+    },
+    "formatted_effects": [
+      "Dissociation mixed with stimulation",
+      "Euphoria and impaired coordination",
+      "Unpredictable heart rate spikes",
+      "Numbness and confusion",
+      "Compulsive redosing urge",
+      "Nasal irritation and dyed discharge"
+    ],
+    "properties": {
+      "summary": "An illicitly blended, brightly dyed (usually pink, strawberry-scented) club-drug powder whose name phonetically derives from '2C-B' yet chemically almost never contains 2C-B. Multi-year forensic and drug-checking analyses across Europe and the Americas (Energy Control, Saferparty/DIZ, Échele Cabeza, EUDA) consistently identify ketamine + MDMA + caffeine as the most frequent core mixture, with variable additions of synthetic cathinones, methamphetamine, cocaine, lidocaine, benzodiazepines, or occasionally opioids. Combining a dissociative anaesthetic with serotonergic/sympathomimetic stimulants creates mutually masking CNS effects: stimulants hide how dissociated or sedated you are until ketamine wears off or accumulates, while ketamine blunts awareness of cardiovascular strain and hyperthermia.",
+      "after-effects": "3–24 hours depending on stimulant/cathinone content (insomnia, tachycardia, low mood, nasal soreness)",
+      "avoid": "Alcohol, GHB/GBL, Opioids, Benzodiazepines, MDMA, Cocaine, Amphetamines, x-MMC, Ketamine, MAOIs, SSRIs, Tramadol",
+      "warning": "Never treat tusi as 2C-B or cocaine, and never mix it with alcohol, GHB/GBL, opioids, or extra stimulants: you are already taking multiple interacting drugs at once.",
+      "test-kits": "Colorimetric drop reagents (Marquis, Mecke, Mandelin, Simon's) fail on tusi: pink food dye obscures colour changes and the darkest reaction (usually MDMA turning purple-black) masks co-mixed ketamine, cathinones, or methamphetamine. Use fentanyl/nitazene test strips and laboratory drug checking."
+    }
+  },
+  "harmReduction": {
+    "primaryRoute": "Insufflated",
+    "margin": null,
+    "marginDanger": true,
+    "dependence": {
+      "level": 3,
+      "editorial": true
+    },
+    "spacing": {
+      "pattern": "x...x...",
+      "unit": "week"
+    },
+    "sourceIds": [
+      "palamar2023_tusi",
+      "abukahok2025_tusi",
+      "fitzgerald2025_pink",
+      "christodoulou2025_tusi",
+      "fernandezpiedra2025_tusibi",
+      "euda2025_edr"
+    ]
+  },
+  "sources": [
+    {
+      "id": "palamar2023_tusi",
+      "author": "Palamar JJ",
+      "title": "Tusi: a new ketamine concoction complicating the drug landscape",
+      "publication": "The American Journal of Drug and Alcohol Abuse 49(5):546–550, 2023",
+      "year": 2023,
+      "doi": "10.1080/00952990.2023.2207716",
+      "url": "https://doi.org/10.1080/00952990.2023.2207716"
+    },
+    {
+      "id": "abukahok2025_tusi",
+      "author": "Abukahok N, Fitzgerald ND, Palamar JJ",
+      "title": "An Update on the Epidemiology of Tusi (“Pink Cocaine”)",
+      "publication": "Current Addiction Reports, 2025",
+      "year": 2025,
+      "doi": "10.1007/s40429-025-00706-y",
+      "url": "https://doi.org/10.1007/s40429-025-00706-y"
+    },
+    {
+      "id": "fitzgerald2025_pink",
+      "author": "Fitzgerald ND, Abukahok N, Palamar JJ",
+      "title": "When pink powders shift the drug landscape: tusi (“pink cocaine”) and other colored powders",
+      "publication": "International Journal of Drug Policy 146:105044, 2025",
+      "year": 2025,
+      "doi": "10.1016/j.drugpo.2025.105044",
+      "url": "https://doi.org/10.1016/j.drugpo.2025.105044"
+    },
+    {
+      "id": "christodoulou2025_tusi",
+      "author": "Christodoulou MC, Agapiou A, Stylianou M",
+      "title": "Analytical Challenges and Health Implications of “Tusi” (2C): A Critical Review",
+      "publication": "Critical Reviews in Analytical Chemistry 56(7), 2025",
+      "year": 2025,
+      "doi": "10.1080/10408347.2025.2555456",
+      "url": "https://doi.org/10.1080/10408347.2025.2555456"
+    },
+    {
+      "id": "fernandezpiedra2025_tusibi",
+      "author": "Fernández Piedra D, Vidal Giné C, de la Vega Moreno B",
+      "title": "Tusibí: Ni 2C-B ni “cocaína rosa”",
+      "publication": "Health and Addictions / Salud y Drogas 25(2):1–7, 2025",
+      "year": 2025,
+      "doi": "10.21134/1093",
+      "url": "https://doi.org/10.21134/1093"
+    },
+    {
+      "id": "euda2025_edr",
+      "author": "European Union Drugs Agency (EUDA)",
+      "title": "European Drug Report 2025: Trends and Developments",
+      "publication": "Publications Office of the European Union, 2025",
+      "year": 2025,
+      "url": "https://www.euda.europa.eu/publications/european-drug-report/2025_en"
+    }
+  ],
+  "review": {
+    "origin": "extension",
+    "peerReviewed": true,
+    "verificationStatus": "peer-reviewed",
+    "lastUpdated": "2026-12-22",
+    "authoredBy": "psy.cards literature review",
+    "reviewedBy": "psy.cards peer-reviewed literature synthesis",
+    "reviewedAt": "2026-12-22",
+    "reviewNotes": "Synthesized from peer-reviewed drug-checking and clinical epidemiology literature (Palamar 2023; Abukahok et al. 2025; Fitzgerald et al. 2025; Christodoulou et al. 2025; Fernández Piedra et al. 2025; EUDA 2025)."
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "key": "methylphenidate",
+  "slug": "methylphenidate",
+  "mode": "add",
+  "label": "Methylphenidate",
+  "group": "stimulant",
+  "isClass": false,
+  "upstreamAliases": ["methylphenidate", "focalin", "dexmethylphenidate"],
+  "structure": {
+    "smiles": "COC(=O)C(C1CCCCN1)C2=CC=CC=C2",
+    "compound": "Methylphenidate",
+    "representative": false
+  },
+  "classDescription": "Methylphenidate is a piperidine norepinephrine–dopamine reuptake inhibitor (NDRI) prescribed for ADHD and narcolepsy (Ritalin, Concerta, Medikinet, Focalin) that carries acute cardiovascular, intranasal binder, and alcohol-transesterification (ethylphenidate) risks when misused.",
+  "drug": {
+    "name": "methylphenidate",
+    "pretty_name": "Methylphenidate",
+    "aliases": [
+      "Ritalin",
+      "Concerta",
+      "Medikinet",
+      "Focalin",
+      "MPH",
+      "dexmethylphenidate",
+      "Equasym",
+      "Rubifen",
+      "Biphentin",
+      "Daytrana"
+    ],
+    "categories": ["stimulant", "habit-forming"],
+    "formatted_dose": {
+      "Oral": {
+        "Threshold": "5 mg",
+        "Light": "5-10 mg",
+        "Common": "10-20 mg",
+        "Strong": "20-40 mg",
+        "Heavy": "40 mg+"
+      },
+      "Insufflated": {
+        "Threshold": "2.5-5 mg",
+        "Light": "5-10 mg",
+        "Common": "10-20 mg",
+        "Strong": "20-30 mg",
+        "Heavy": "30 mg+"
+      }
+    },
+    "dose_note": "Doses shown are for immediate-release (IR) racemic methylphenidate (e.g. Ritalin IR). Dexmethylphenidate (Focalin) contains only the active d-threo enantiomer and is ~2× as potent per milligram (halve all doses). Extended-release / OROS tablets (Concerta 18–54 mg, Medikinet MR, Ritalin LA, Equasym) release gradually over 8–12 h when swallowed intact; crushing, chewing, or snorting ER/OROS tablets destroys the release matrix ('dose-dumping' the full load at once) and drives insoluble binders (talc, cellulose, polyethylene oxide) into nasal tissue—or causes irreversible pulmonary talc granulomatosis and panlobular emphysema if injected.",
+    "formatted_onset": {
+      "_unit": "minutes",
+      "Oral": "20-60",
+      "Insufflated": "5-15"
+    },
+    "formatted_duration": {
+      "_unit": "hours",
+      "Oral": "3-5",
+      "Insufflated": "2-4"
+    },
+    "formatted_aftereffects": {
+      "_unit": "hours",
+      "value": "2-12"
+    },
+    "formatted_effects": [
+      "Increased focus",
+      "Increased alertness",
+      "Increased motivation",
+      "Euphoria",
+      "Decreased appetite",
+      "Increased heart rate",
+      "Anxiety",
+      "Insomnia"
+    ],
+    "properties": {
+      "summary": "A piperidine psychostimulant widely prescribed for ADHD and narcolepsy that acts as a competitive norepinephrine–dopamine reuptake inhibitor (NDRI), blocking DAT and NET without triggering vesicular monoamine release like amphetamines. Slow oral brain uptake yields steady focus over 3–5 h (IR) or 8–12 h (intact ER/OROS), whereas insufflation accelerates striatal DAT occupancy, intensifying both cocaine-like reinforcing rush and crash. Co-ingestion with alcohol causes hepatic carboxylesterase-1 (CES1) transesterification into active ethylphenidate while raising plasma d-methylphenidate levels up to ~40%, masking drunkenness and straining the heart.",
+      "after-effects": "2–12 hours (irritability, fatigue, dysphoric crash, headache, rebound restlessness, insomnia)",
+      "avoid": "MAOIs, Cocaine, Amphetamines, x-MMC, MDMA, Tramadol, Alcohol, GHB/GBL, Opioids, Poppers, Synthetic Cannabinoids, NBOMes, DOx, DXM",
+      "warning": "Never combine with MAOIs (hypertensive crisis). Never crush, snort, or inject tablets—especially ER/OROS pills (Concerta, Medikinet): dose-dumping causes acute sympathetic toxicity and insoluble talc/polymer excipients permanently damage nasal mucosa and lungs.",
+      "test-kits": "Expected orange-yellow shift on Marquis/Mandelin and no change on Simon's, though pill binders and coatings often distort colours. Counterfeit loose 'Ritalin' pills can hide methamphetamine or synthetic opioids—verify sealed pharmacy blisters or use drug checking and fentanyl strips."
+    },
+    "links": {
+      "experiences": "https://www.erowid.org/experiences/subs/exp_Pharms_Methylphenidate.shtml"
+    },
+    "pweffects": {
+      "Analysis enhancement": "https://psychonautwiki.org/wiki/Analysis_enhancement",
+      "Anxiety": "https://psychonautwiki.org/wiki/Anxiety",
+      "Appetite suppression": "https://psychonautwiki.org/wiki/Appetite_suppression",
+      "Cognitive euphoria": "https://psychonautwiki.org/wiki/Cognitive_euphoria",
+      "Cognitive fatigue": "https://psychonautwiki.org/wiki/Cognitive_fatigue",
+      "Compulsive redosing": "https://psychonautwiki.org/wiki/Compulsive_redosing",
+      "Dehydration": "https://psychonautwiki.org/wiki/Dehydration",
+      "Depression": "https://psychonautwiki.org/wiki/Depression",
+      "Focus enhancement": "https://psychonautwiki.org/wiki/Focus_enhancement",
+      "Increased blood pressure": "https://psychonautwiki.org/wiki/Increased_blood_pressure",
+      "Increased heart rate": "https://psychonautwiki.org/wiki/Increased_heart_rate",
+      "Increased perspiration": "https://psychonautwiki.org/wiki/Increased_perspiration",
+      "Irritability": "https://psychonautwiki.org/wiki/Irritability",
+      "Memory enhancement": "https://psychonautwiki.org/wiki/Memory_enhancement",
+      "Motivation enhancement": "https://psychonautwiki.org/wiki/Motivation_enhancement",
+      "Paranoia": "https://psychonautwiki.org/wiki/Paranoia",
+      "Stimulation": "https://psychonautwiki.org/wiki/Stimulation",
+      "Teeth grinding": "https://psychonautwiki.org/wiki/Teeth_grinding",
+      "Thought acceleration": "https://psychonautwiki.org/wiki/Thought_acceleration",
+      "Thought organization": "https://psychonautwiki.org/wiki/Thought_organization",
+      "Vasoconstriction": "https://psychonautwiki.org/wiki/Vasoconstriction",
+      "Wakefulness": "https://psychonautwiki.org/wiki/Wakefulness"
+    }
+  },
+  "harmReduction": {
+    "primaryRoute": "Oral",
+    "margin": null,
+    "dependence": {
+      "level": 3,
+      "nutt": 1.25,
+      "nuttDrug": "Methylphenidate"
+    },
+    "spacing": {},
+    "sourceIds": [
+      "stern1994",
+      "volkow1995",
+      "markowitz1999",
+      "markowitz2000",
+      "morton2000",
+      "kleinschwartz2002",
+      "patrick2007",
+      "williard2007",
+      "spiller2013",
+      "faraone2018"
+    ]
+  },
+  "sources": [
+    { "id": "stern1994", "author": "Stern EJ et al.", "title": "Panlobular pulmonary emphysema caused by i.v. injection of methylphenidate (Ritalin): findings on chest radiographs and CT scans" },
+    { "id": "volkow1995", "author": "Volkow ND et al.", "title": "Is methylphenidate like cocaine? Studies on their pharmacokinetics and distribution in the human brain" },
+    { "id": "markowitz1999", "author": "Markowitz JS, Morrison SD, DeVane CL", "title": "Drug interactions with psychostimulants" },
+    { "id": "markowitz2000", "author": "Markowitz JS et al.", "title": "Ethylphenidate Formation in Human Subjects after the Administration of a Single Dose of Methylphenidate and Ethanol" },
+    { "id": "morton2000", "author": "Morton WA, Stockton GG", "title": "Methylphenidate Abuse and Psychiatric Side Effects" },
+    { "id": "kleinschwartz2002", "author": "Klein-Schwartz W", "title": "Abuse and toxicity of methylphenidate" },
+    { "id": "patrick2007", "author": "Patrick KS et al.", "title": "Influence of ethanol and gender on methylphenidate pharmacokinetics and pharmacodynamics" },
+    { "id": "williard2007", "author": "Williard RL et al.", "title": "Methylphenidate and its ethanol transesterification metabolite ethylphenidate: brain disposition, monoamine transporters and motor activity" },
+    { "id": "spiller2013", "author": "Spiller HA, Hays HL, Aleguas A Jr", "title": "Overdose of Drugs for Attention-Deficit Hyperactivity Disorder: Clinical Presentation, Mechanisms of Toxicity, and Management" },
+    { "id": "faraone2018", "author": "Faraone SV", "title": "The pharmacology of amphetamine and methylphenidate: Relevance to the neurobiology of attention-deficit/hyperactivity disorder and other psychiatric comorbidities" }
+  ],
+  "review": {
+    "origin": "extension",
+    "peerReviewed": false,
+    "verificationStatus": "unreviewed",
+    "lastUpdated": "2026-12-22",
+    "authoredBy": "psy.cards research synthesis",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Awaiting clinical and harm-reduction peer review."
+  }
+}

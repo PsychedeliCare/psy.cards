@@ -1,0 +1,156 @@
+{
+  "tusi": {
+    "key": "Neither 2C-B nor cocaine: every pink batch is an unknown mix of ketamine, MDMA and stimulants.",
+    "breakdown": [
+      { "label": "Ketamine + MDMA", "value": "Core mix in most lab samples" },
+      { "label": "Caffeine / cathinones / meth", "value": "Frequent stimulants & cuts" },
+      { "label": "Actual 2C-B", "value": "Almost never present (<5%)" }
+    ],
+    "dose": "No safe standard mg dose: batch ratios vary wildly. If used at all, test a tiny 5–10 mg pinch and wait 45 min.",
+    "prepare": "Drop reagents fail: pink dye and dark MDMA reactions mask other drugs. Use lab checking and fentanyl/nitazene strips.",
+    "marginNote": "Unpredictable multi-drug cocktail — single-substance LD50 ratios do not apply",
+    "spacing": {
+      "value": "4–6 weeks",
+      "label": "between sessions",
+      "text": "Most batches contain MDMA and ketamine: frequent use risks serotonin depletion and ketamine bladder injury."
+    },
+    "dependence": "Ketamine tolerance and stimulant craving drive rapid redosing within a night.",
+    "risks": [
+      {
+        "icon": "shuffle-bold",
+        "title": "Hidden poly-drug clash",
+        "text": "Stimulants mask how dissociated you are, while ketamine dulls warning signs of heart strain and overheating."
+      },
+      {
+        "icon": "flask-fill",
+        "title": "Reagent blindness",
+        "text": "Food dye and multi-drug interference fool home drop kits; batches may hide cathinones, meth or opioids."
+      },
+      {
+        "icon": "wind-fill",
+        "title": "Nasal & bladder harm",
+        "text": "Snorting dyed, scented cuts damages mucosa; sharing straws spreads hepatitis C, and frequent ketamine harms the bladder."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Chest pain, racing heart, overheating or rigid muscles",
+        "Sudden collapse, inability to move or slow breathing",
+        "Severe panic, confusion, seizures or vomiting while sedated"
+      ],
+      "actions": [
+        "Call 112 and say 'pink cocaine / tusi — likely ketamine + stimulants'",
+        "Give naloxone if breathing is slow; place in recovery position",
+        "If hot and agitated, cool gently in a quiet space; never leave alone"
+      ]
+    },
+    "effects": [
+      {
+        "icon": "link-break-fill",
+        "label": "Wonky dissociation"
+      },
+      {
+        "icon": "lightning-fill",
+        "label": "Jittery stimulation"
+      },
+      {
+        "icon": "heartbeat-fill",
+        "label": "Racing heart"
+      },
+      {
+        "icon": "repeat-bold",
+        "label": "Urge to redose"
+      }
+    ],
+    "contraindications": {
+      "avoid": [
+        { "label": "Alcohol", "statusKey": "dangerous", "targetSlug": "alcohol", "note": "Severe vomiting, blackout and respiratory aspiration with ketamine" },
+        { "label": "GHB / GBL", "statusKey": "dangerous", "targetSlug": "ghb-gbl", "note": "Unconsciousness and fatal airway loss alongside ketamine" },
+        { "label": "Opioids", "statusKey": "dangerous", "targetSlug": "opioids", "note": "Lethal respiratory depression with ketamine/sedative cuts" },
+        { "label": "MAOIs", "statusKey": "serotoninsyndrome", "targetSlug": "maois", "note": "Fatal serotonin toxicity and hypertensive crisis with MDMA/cathinones" },
+        { "label": "MDMA / x-MMC", "statusKey": "dangerous", "targetSlug": "mdma", "note": "Stacks hidden MDMA/cathinones onto your dose: hyperthermia & arrhythmias" },
+        { "label": "Cocaine / speed", "statusKey": "unsafe", "targetSlug": "cocaine", "note": "Compounds blood-pressure spikes, vasoconstriction and cardiac strain" },
+        { "label": "Benzodiazepines", "statusKey": "unsafe", "targetSlug": "benzodiazepines", "note": "Deepens sedation and loss of airway reflexes with ketamine" }
+      ],
+      "caution": ["SSRIs", "Tramadol", "DXM", "Ketamine"],
+      "note": "Tusi already combines multiple uppers and downers in one bag. Adding alcohol, GHB, opioids or extra stimulants is the leading cause of club emergencies."
+    }
+  },
+  "kambo": {
+    "key": "Not a psychedelic — and drinking litres of water for the purge can cause fatal brain swelling.",
+    "breakdown": [
+      { "label": "1 test point first", "value": "Check reaction for 5–10 min" },
+      { "label": "2–5 burn gates", "value": "Superficial skin dots (never swallowed)" },
+      { "label": "Strict water cap", "value": "Max 1–1.5 L total (never 3–6 L)" }
+    ],
+    "dose": "Potency varies per stick. Insist on 1 test dot first; wipe dots off immediately if chest pain, fainting or severe distress starts.",
+    "prepare": "Disclose all medications and health history. Sip ≤1.5 L total with electrolytes — refuse facilitators demanding 3+ litres or long water fasts.",
+    "marginNote": "Fatalities reported from water-induced hyponatraemia (SIADH), esophageal rupture and sudden cardiac arrest",
+    "spacing": {
+      "value": "Rarely",
+      "label": "no repeat marathons",
+      "text": "Multi-day or multi-round purges deplete electrolytes, strain the heart and liver, and increase scarring and infection."
+    },
+    "dependence": "None: intense nausea, flushing and purging strongly deter habitual use.",
+    "risks": [
+      {
+        "icon": "drop-fill",
+        "title": "Water poisoning (SIADH)",
+        "text": "Peptides trap water while rituals push drinking litres: blood sodium plunges, causing seizures, brain swelling and death."
+      },
+      {
+        "icon": "heartbeat-fill",
+        "title": "Heart & blood vessels",
+        "text": "Rapid blood-pressure swings and pounding heart can trigger arrhythmias, fainting or sudden cardiac arrest."
+      },
+      {
+        "icon": "warning-fill",
+        "title": "Esophageal tear & liver",
+        "text": "Violent retching has ruptured the esophagus (Boerhaave syndrome); cases of acute toxic hepatitis and burn infections occur."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Confusion, severe headache, muscle cramps or seizures (low sodium)",
+        "Severe chest or upper-back pain after vomiting, or trouble breathing",
+        "Collapse, irregular pulse or confusion lasting >45 minutes"
+      ],
+      "actions": [
+        "Wipe all Kambo dots off the skin immediately with a wet cloth",
+        "STOP all water intake at once — never give more water",
+        "Call 112 and report Kambo frog secretion + total water drunk"
+      ]
+    },
+    "effects": [
+      {
+        "icon": "thermometer-hot-fill",
+        "label": "Intense heat & flush"
+      },
+      {
+        "icon": "heartbeat-fill",
+        "label": "Pounding heart"
+      },
+      {
+        "icon": "smiley-sad-fill",
+        "label": "Violent purge / nausea"
+      },
+      {
+        "icon": "cloud-fill",
+        "label": "Dizziness & swelling"
+      }
+    ],
+    "contraindications": {
+      "avoid": [
+        { "label": ">1.5 L water / fasting", "statusKey": "dangerous", "note": "Triggers dilutional hyponatraemia, SIADH and fatal cerebral oedema" },
+        { "label": "Heart / BP / aneurysm", "statusKey": "dangerous", "note": "Sudden vasodilation and tachycardia risk cardiac arrest or vessel rupture" },
+        { "label": "Ibogaine", "statusKey": "dangerous", "note": "Electrolyte loss from purging + QTc prolongation risks fatal arrhythmias" },
+        { "label": "MDMA (recent)", "statusKey": "dangerous", "targetSlug": "mdma", "note": "Compounds SIADH / low blood sodium and cardiovascular strain" },
+        { "label": "Alcohol / GHB / opioids", "statusKey": "dangerous", "targetSlug": "alcohol", "note": "Vomiting while sedated + dermorphin opioid peptides risk aspiration" },
+        { "label": "Pregnancy / breastfeeding", "statusKey": "dangerous", "note": "Smooth-muscle contraction, hypotension and peptide transfer" },
+        { "label": "Esophageal / ulcer disease", "statusKey": "unsafe", "note": "Forceful retching risks Boerhaave esophageal perforation or bleeding" }
+      ],
+      "caution": ["Diuretics & BP meds", "Benzodiazepines / withdrawal", "Liver or kidney disease", "Addison's / epilepsy"],
+      "note": "Kambo has no row in the psychoactive combo matrix, yet medical conditions, water loading and recent drug use can make a ceremony fatal."
+    }
+  }
+}

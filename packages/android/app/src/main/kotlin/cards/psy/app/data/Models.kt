@@ -15,6 +15,7 @@ data class SubstancesPack(
     val groups: List<String>,
     val groupLabels: Map<String, String>,
     val substances: List<Substance>,
+    val specialSubstances: List<Substance> = emptyList(),
 )
 
 @Serializable
@@ -24,6 +25,8 @@ data class Substance(
     val label: String,
     val prettyName: String,
     val group: String,
+    val cardKind: String = "substance",
+    val excludeFromMatrix: Boolean = false,
     val origin: String = "tripsit",
     val verificationStatus: String = "peer-reviewed",
     val peerReviewed: Boolean = true,
@@ -36,6 +39,7 @@ data class Substance(
     val molecule: MoleculeInfo? = null,
 ) {
     val isUnreviewed get() = origin == "extension" && !peerReviewed
+    val isSpecialCard get() = cardKind != "substance"
 }
 
 @Serializable
@@ -219,10 +223,35 @@ data class ReagentReaction(
 )
 
 @Serializable
+data class AftercareItem(
+    val id: String,
+    val icon: String? = null,
+    val title: String,
+    val text: String,
+    val note: String? = null,
+    val noteKind: String = "evidence",
+    val sources: List<AftercareCitation> = emptyList(),
+) {
+    val isCaution get() = noteKind == "caution"
+}
+
+@Serializable
+data class AftercareCitation(
+    val id: String,
+    val label: String,
+    val author: String? = null,
+    val title: String? = null,
+    val publication: String? = null,
+    val url: String,
+)
+
+@Serializable
 data class SubstanceCard(
     val key: String,
     val slug: String,
     val group: String,
+    val cardKind: String = "substance",
+    val excludeFromMatrix: Boolean = false,
     val origin: String = "tripsit",
     val verificationStatus: String = "peer-reviewed",
     val peerReviewed: Boolean = true,
@@ -237,6 +266,7 @@ data class SubstanceCard(
     val doseNote: String? = null,
     val timing: CardTiming,
     val plasticity: Neuroplasticity? = null,
+    val aftercare: List<AftercareItem> = emptyList(),
     val reagents: SubstanceReagents? = null,
     val margin: ToxicityMargin? = null,
     val marginDanger: Boolean = false,
@@ -249,6 +279,7 @@ data class SubstanceCard(
     val details: CardDetails,
 ) {
     val isUnreviewed get() = origin == "extension" && !peerReviewed
+    val isSpecialCard get() = cardKind != "substance"
     val hasTiming get() = timing.onset != null || timing.duration != null || timing.after != null
     val allRoutes get() = buildList {
         primary?.let { add(it) }
@@ -259,6 +290,8 @@ data class SubstanceCard(
 
 @Serializable
 data class CardContent(
+    val key: String? = null,
+    val breakdown: List<BreakdownRow>? = null,
     val dose: String? = null,
     val prepare: String? = null,
     val marginNote: String? = null,
@@ -267,6 +300,25 @@ data class CardContent(
     val risks: List<RiskItem>? = null,
     val overdose: Overdose? = null,
     val effects: List<CardEffect>? = null,
+    val contraindications: ContraindicationsBlock? = null,
+)
+
+@Serializable
+data class BreakdownRow(val label: String, val value: String)
+
+@Serializable
+data class ContraindicationItem(
+    val label: String,
+    val statusKey: String = "dangerous",
+    val targetSlug: String? = null,
+    val note: String? = null,
+)
+
+@Serializable
+data class ContraindicationsBlock(
+    val avoid: List<ContraindicationItem> = emptyList(),
+    val caution: List<String> = emptyList(),
+    val note: String? = null,
 )
 
 /** An effect on the card front (authored with its Phosphor icon). */

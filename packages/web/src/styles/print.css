@@ -410,6 +410,35 @@ html[data-color-scheme="light"] .print-header .print-molecule {
   font-weight: 700;
 }
 
+.print-breakdown {
+  display: grid;
+  gap: 0.6mm;
+  margin: 0;
+}
+
+.print-breakdown div {
+  display: grid;
+  grid-template-columns: minmax(17mm, auto) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 1.6mm;
+  padding: 0.45mm 1.1mm;
+  border-radius: 1mm;
+  background: rgba(20, 21, 18, 0.045);
+  font-size: calc(7.2pt * var(--fs, 1));
+  line-height: 1.24;
+}
+
+.print-breakdown dt {
+  font-weight: 800;
+  color: var(--print-ink);
+}
+
+.print-breakdown dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--print-ink-soft);
+}
+
 .print-margin {
   margin: 0;
   font-size: calc(7.2pt * var(--fs, 1));

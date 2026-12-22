@@ -1,11 +1,11 @@
 ---
 import SubstancePage from "../../views/SubstancePage.astro";
-import { getColumns } from "../../data/config";
+import { getCardEntries } from "../../data/config";
 
 export const prerender = true;
 
 export async function getStaticPaths() {
-  return getColumns("it").map((col) => ({ params: { slug: col.slug } }));
+  return getCardEntries("it").map((entry) => ({ params: { slug: entry.slug } }));
 }
 
 const { slug } = Astro.params;

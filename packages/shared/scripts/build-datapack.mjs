@@ -24,6 +24,7 @@ import {
   UNREVIEWED_EXTENSION_META,
   canonicalPairKey,
   combineReviewMeta,
+  isSpecialCardExtension,
   normalizeReviewMeta,
   resolveExtensionSources,
 } from "../lib/extension-types.ts";
@@ -204,6 +205,7 @@ const UI_ICONS = [
   "squares-four-fill",
   "aperture-bold",
   "pill-fill",
+  "drop-fill",
 ];
 
 const LEGAL_STATUSES = ["legal", "medical", "decriminalised", "grey", "illegal", "unknown"];
@@ -491,7 +493,7 @@ function loadExtensions() {
   }
   const substances = [];
   const byKey = new Map();
-  for (const key of manifest.substances ?? []) {
+  for (const key of [...(manifest.substances ?? []), ...(manifest.specialCards ?? [])]) {
     const entry = discovered.get(key);
     if (!entry || byKey.has(entry.key)) continue;
     byKey.set(entry.key, entry);
@@ -502,6 +504,14 @@ function loadExtensions() {
     byKey.set(key, entry);
     substances.push(entry);
   }
+  const sources = { ...(sourcesFile.sources ?? {}) };
+  for (const entry of substances) {
+    for (const src of entry.sources ?? []) {
+      if (src && typeof src === "object" && typeof src.id === "string" && !sources[src.id]) {
+        sources[src.id] = src;
+      }
+    }
+  }
   const pairs = {};
   for (const [rawKey, entry] of Object.entries(combosFile.pairs ?? {})) {
     const parts = rawKey.split("|");
@@ -511,7 +521,7 @@ function loadExtensions() {
       review: normalizeReviewMeta(entry.review, "extension"),
     };
   }
-  return { manifest, substances, byKey, sources: sourcesFile.sources ?? {}, pairs };
+  return { manifest, substances, byKey, sources, pairs };
 }
 
 function deepMergePlain(base, patch) {
@@ -617,6 +627,7 @@ function buildColumns(localeBundle, combogen, enLabelToKey, extensions) {
   const combined = [...baseColumns];
 
   for (const ext of extensions.substances) {
+    if (isSpecialCardExtension(ext)) continue;
     const localizedLabel = localeBundle.drugLabels[ext.key] ?? ext.label;
     if (ext.mode === "enrich" && byKey.has(ext.key)) {
       byKey.get(ext.key).label = localizedLabel;
@@ -649,6 +660,20 @@ function buildColumns(localeBundle, combogen, enLabelToKey, extensions) {
   return [...combined].sort(
     (a, b) => rank(a.group) - rank(b.group) || (originalOrder.get(a.key) ?? 0) - (originalOrder.get(b.key) ?? 0)
   );
+}
+
+function buildSpecialEntries(localeBundle, extensions) {
+  return extensions.substances
+    .filter((ext) => isSpecialCardExtension(ext))
+    .map((ext) => ({
+      key: ext.key,
+      label: localeBundle.drugLabels[ext.key] ?? ext.label,
+      slug: ext.slug ?? keyToSlug(ext.key),
+      group: ext.group,
+      cardKind: ext.cardKind ?? "mixture",
+      excludeFromMatrix: true,
+      review: ext.review,
+    }));
 }
 
 function getDrug(drugs, key, overlays) {
@@ -694,6 +719,8 @@ function buildSubstance(key, column, drug, substances, classDescriptions, enClas
     label: column.label,
     prettyName,
     group: column.group,
+    cardKind: ext?.cardKind ?? "substance",
+    excludeFromMatrix: isSpecialCardExtension(ext),
     origin: column.review.origin,
     verificationStatus: column.review.verificationStatus,
     peerReviewed: column.review.peerReviewed,
@@ -706,6 +733,7 @@ function buildSubstance(key, column, drug, substances, classDescriptions, enClas
       column.label,
       drug?.pretty_name,
       ...searchAliases(curatedAliases[key], upstreamAliases(drug)),
+      ...(ext?.searchOnlyAliases ?? []),
       ...categories,
       ...(slangIndex[key] ?? []),
     ]),
@@ -1000,6 +1028,7 @@ function buildLocaleBundle(locale) {
       ...tripsit.drugs,
       ...readSharedJson(`i18n/content/${locale}/drug-labels.json`),
       ...readSharedJsonIfExists(`i18n/extensions/${locale}/drug-labels.json`, {}),
+      ...readSharedJsonIfExists(`i18n/extensions/${locale}/special-drug-labels.json`, {}),
     },
     comboNotes: {
       ...readSharedJson(`i18n/content/${locale}/combo-notes.json`),
@@ -1009,14 +1038,17 @@ function buildLocaleBundle(locale) {
     classDescriptions: {
       ...readSharedJson(`i18n/content/${locale}/class-descriptions.json`),
       ...readSharedJsonIfExists(`i18n/extensions/${locale}/class-descriptions.json`, {}),
+      ...readSharedJsonIfExists(`i18n/extensions/${locale}/special-class-descriptions.json`, {}),
     },
     drugOverlays: loadDrugOverlays(locale),
     harmReduction: {
       ...readSharedJsonIfExists(`i18n/content/${locale}/harm-reduction.json`, {}),
       ...readSharedJsonIfExists(`i18n/extensions/${locale}/harm-reduction.json`, {}),
+      ...readSharedJsonIfExists(`i18n/extensions/${locale}/special-harm-reduction.json`, {}),
     },
     subjectiveEffects: readSharedJsonIfExists(`i18n/content/${locale}/subjective-effects.json`, {}),
     neuroplasticity: readSharedJsonIfExists(`i18n/content/${locale}/neuroplasticity.json`, {}),
+    aftercare: readSharedJsonIfExists(`i18n/content/${locale}/aftercare.json`, {}),
   };
 }
 
@@ -1033,10 +1065,24 @@ function mergeContent(base = {}, overlay = {}) {
   return {
     ...base,
     ...overlay,
+    breakdown: overlay.breakdown ?? base.breakdown,
     spacing: overlay.spacing ? { ...base.spacing, ...overlay.spacing } : base.spacing,
     overdose: overlay.overdose ? { ...base.overdose, ...overlay.overdose } : base.overdose,
     risks: base.risks?.map((risk, index) => ({ ...risk, ...overlay.risks?.[index], icon: risk.icon })),
     effects: base.effects?.map((effect, index) => ({ ...effect, ...overlay.effects?.[index], icon: effect.icon })),
+    contraindications: overlay.contraindications
+      ? {
+          ...base.contraindications,
+          ...overlay.contraindications,
+          avoid:
+            base.contraindications?.avoid?.map((item, idx) => ({
+              ...item,
+              ...overlay.contraindications?.avoid?.[idx],
+              statusKey: item.statusKey,
+              targetSlug: item.targetSlug,
+            })) ?? overlay.contraindications.avoid,
+        }
+      : base.contraindications,
   };
 }
 
@@ -1162,15 +1208,78 @@ function buildPlasticity(key, data, localeBundle, enBundle) {
   };
 }
 
-function buildCards({ localeBundle, enBundle, columns, matrix, drugs, hr, substancesData, subjectiveEffectsMeta, neuroplasticity, reagentsFile, effectIcon, iconSet, extensions, knowdrugs, dosewiki }) {
+function shortAftercareLabel(source) {
+  if (source.label) return source.label;
+  const authors = source.author.split(", ");
+  const surname = (name) => name.replace(/\s+[A-Z]+$/, "");
+  const year = source.publication?.match(/(\d{4})$/)?.[1];
+  const names =
+    authors.length === 1 && !source.author.endsWith("et al.")
+      ? surname(authors[0])
+      : authors.length === 2 && !source.author.endsWith("et al.")
+        ? authors.map(surname).join(" & ")
+        : `${surname(authors[0])} et al.`;
+  return year ? `${names}, ${year}` : names;
+}
+
+/** Mirrors the web's data/aftercare.ts (getAftercare). */
+function buildAftercare(key, aftercareFile, localeBundle, enBundle, iconSet) {
+  const itemIds = aftercareFile?.substances?.[key] ?? [];
+  if (!itemIds.length) return [];
+  const itemsMeta = aftercareFile?.items ?? {};
+  const sourcesMeta = aftercareFile?.sources ?? {};
+  const localTexts = localeBundle.aftercare ?? {};
+  const enTexts = enBundle.aftercare ?? {};
+
+  return itemIds.map((itemId) => {
+    const meta = itemsMeta[itemId];
+    if (!meta) throw new Error(`Unknown aftercare item "${itemId}" for "${key}"`);
+    const localCopy = localTexts[itemId] ?? {};
+    const enCopy = enTexts[itemId] ?? {};
+    const title = localCopy.title || enCopy.title;
+    const text = localCopy.text || enCopy.text;
+    if (!title || !text) throw new Error(`Missing English aftercare text for "${itemId}"`);
+    const note = localCopy.note || enCopy.note || null;
+    if (meta.icon) iconSet.add(meta.icon);
+    const sources = (meta.sourceIds ?? []).map((srcId) => {
+      const src = sourcesMeta[srcId];
+      if (!src) throw new Error(`Unknown aftercare source "${srcId}" in "${itemId}"`);
+      return {
+        id: srcId,
+        label: shortAftercareLabel(src),
+        author: src.author,
+        title: src.title,
+        publication: src.publication ?? null,
+        url: src.url,
+      };
+    });
+    return {
+      id: itemId,
+      icon: meta.icon ?? null,
+      title,
+      text,
+      note,
+      noteKind: meta.noteKind ?? "evidence",
+      sources,
+    };
+  });
+}
+
+function buildCards({ localeBundle, enBundle, columns, specialEntries = [], matrix, drugs, hr, substancesData, subjectiveEffectsMeta, neuroplasticity, aftercareFile, reagentsFile, effectIcon, iconSet, extensions, knowdrugs, dosewiki }) {
   const { t } = localeBundle;
   const en = enBundle.harmReduction;
   const local = localeBundle.locale === "en" ? {} : localeBundle.harmReduction;
-  const labelOf = Object.fromEntries(columns.map((column) => [column.key, column.label]));
+  const allEntries = [
+    ...columns.map((c) => ({ ...c, cardKind: "substance", excludeFromMatrix: false })),
+    ...specialEntries,
+  ];
+  const labelOf = Object.fromEntries(allEntries.map((entry) => [entry.key, entry.label]));
   const cards = {};
 
-  for (const column of columns) {
+  for (const column of allEntries) {
     const { key } = column;
+    const excludeFromMatrix = Boolean(column.excludeFromMatrix);
+    const cardKind = column.cardKind ?? "substance";
     const data = hr.substances[key];
     if (!data) throw new Error(`Missing harm reduction data for "${key}"`);
     const content = mergeContent(en[key], local[key]);
@@ -1188,47 +1297,53 @@ function buildCards({ localeBundle, enBundle, columns, matrix, drugs, hr, substa
     const timingRoute = primary?.route ?? data.primaryRoute;
     const primaryApp = primary ? chartForApps(primary, t) : null;
 
-    const avoid = columns
-      .filter((other) => other.key !== key)
-      .flatMap((other) => {
-        const cell = matrix[key]?.[other.key] ?? matrix[other.key]?.[key];
-        if (!cell || !AVOID_STATUSES.includes(cell.statusKey)) return [];
-        return [{
-          key: other.key,
-          label: other.label,
-          statusKey: cell.statusKey,
-          statusLabel: cell.label,
-          icon: cell.icon,
-          origin: cell.origin,
-          verificationStatus: cell.verificationStatus,
-          peerReviewed: cell.peerReviewed,
-          lastUpdated: cell.lastUpdated ?? null,
-        }];
-      })
-      .sort(
-        (a, b) =>
-          AVOID_STATUSES.indexOf(a.statusKey) - AVOID_STATUSES.indexOf(b.statusKey) ||
-          comboRank(a.key) - comboRank(b.key)
-      );
+    const avoid = excludeFromMatrix
+      ? []
+      : columns
+          .filter((other) => other.key !== key)
+          .flatMap((other) => {
+            const cell = matrix[key]?.[other.key] ?? matrix[other.key]?.[key];
+            if (!cell || !AVOID_STATUSES.includes(cell.statusKey)) return [];
+            return [{
+              key: other.key,
+              label: other.label,
+              statusKey: cell.statusKey,
+              statusLabel: cell.label,
+              icon: cell.icon,
+              origin: cell.origin,
+              verificationStatus: cell.verificationStatus,
+              peerReviewed: cell.peerReviewed,
+              lastUpdated: cell.lastUpdated ?? null,
+            }];
+          })
+          .sort(
+            (a, b) =>
+              AVOID_STATUSES.indexOf(a.statusKey) - AVOID_STATUSES.indexOf(b.statusKey) ||
+              comboRank(a.key) - comboRank(b.key)
+          );
 
-    const caution = columns
-      .filter((other) => other.key !== key)
-      .flatMap((other) => {
-        const cell = matrix[key]?.[other.key] ?? matrix[other.key]?.[key];
-        if (!cell || cell.statusKey !== "caution") return [];
-        return [{
-          key: other.key,
-          label: other.label,
-          statusKey: cell.statusKey,
-          statusLabel: cell.label,
-          icon: cell.icon,
-          origin: cell.origin,
-          verificationStatus: cell.verificationStatus,
-          peerReviewed: cell.peerReviewed,
-          lastUpdated: cell.lastUpdated ?? null,
-        }];
-      })
-      .sort((a, b) => comboRank(a.key) - comboRank(b.key));
+    const caution = excludeFromMatrix
+      ? []
+      : columns
+          .filter((other) => other.key !== key)
+          .flatMap((other) => {
+            const cell = matrix[key]?.[other.key] ?? matrix[other.key]?.[key];
+            if (!cell || cell.statusKey !== "caution") return [];
+            return [{
+              key: other.key,
+              label: other.label,
+              statusKey: cell.statusKey,
+              statusLabel: cell.label,
+              icon: cell.icon,
+              origin: cell.origin,
+              verificationStatus: cell.verificationStatus,
+              peerReviewed: cell.peerReviewed,
+              lastUpdated: cell.lastUpdated ?? null,
+            }];
+          })
+          .sort((a, b) => comboRank(a.key) - comboRank(b.key));
+
+    const aftercare = buildAftercare(key, aftercareFile, localeBundle, enBundle, iconSet);
 
     const sourceIds = new Set(column.review.origin === "tripsit" ? ["tripsit"] : []);
     if (data.margin?.source) sourceIds.add(data.margin.source);
@@ -1238,11 +1353,20 @@ function buildCards({ localeBundle, enBundle, columns, matrix, drugs, hr, substa
     if (key === "alcohol") sourceIds.add("ukcmo2016");
     if (key === "caffeine") sourceIds.add("efsa2015");
     for (const id of data.sourceIds ?? []) sourceIds.add(id);
+    for (const item of aftercare) {
+      for (const src of item.sources) sourceIds.add(src.id);
+    }
 
-    const resolvedSources = [...sourceIds].flatMap((id) => (hr.sources[id] ? [{ id, ...hr.sources[id] }] : []));
+    const seenTitles = new Set();
+    const resolvedSources = [];
+    for (const id of sourceIds) {
+      const source = hr.sources[id];
+      if (!source || seenTitles.has(source.title)) continue;
+      seenTitles.add(source.title);
+      resolvedSources.push({ id, ...source });
+    }
     const ext = extensions.byKey.get(key);
     if (ext?.sources?.length) {
-      const seenTitles = new Set(resolvedSources.map((s) => s.title));
       for (const [idx, citation] of resolveExtensionSources({ sources: ext.sources }, extensions.sources).entries()) {
         if (seenTitles.has(citation.title)) continue;
         seenTitles.add(citation.title);
@@ -1295,12 +1419,17 @@ function buildCards({ localeBundle, enBundle, columns, matrix, drugs, hr, substa
       key,
       slug: column.slug,
       group: column.group,
+      cardKind,
+      excludeFromMatrix,
       origin: column.review.origin,
       verificationStatus: column.review.verificationStatus,
       peerReviewed: column.review.peerReviewed,
       lastUpdated: column.review.lastUpdated ?? null,
       displayName,
-      groupLabel: localeBundle.ui.groups?.[column.group] ?? column.group,
+      groupLabel:
+        cardKind !== "substance"
+          ? localeBundle.ui.cardKinds?.[cardKind] ?? cardKind
+          : localeBundle.ui.groups?.[column.group] ?? column.group,
       aliases: displayAliases(curatedAliases[key], upstreamAliases(ownDrug), displayName),
       content,
       primary: primaryApp,
@@ -1313,6 +1442,7 @@ function buildCards({ localeBundle, enBundle, columns, matrix, drugs, hr, substa
         after: pickTiming(timingDrug?.formatted_aftereffects, timingRoute),
       },
       plasticity: buildPlasticity(key, neuroplasticity, localeBundle, enBundle),
+      aftercare,
       reagents,
       margin: data.margin ?? null,
       marginDanger: Boolean(data.marginDanger),
@@ -1796,6 +1926,7 @@ function main() {
   const baseHr = readSharedJson("data/harm-reduction.json");
   const subjectiveEffectsMeta = readSharedJsonIfExists("data/subjective-effects.json", {});
   const neuroplasticity = readSharedJson("data/neuroplasticity.json");
+  const aftercareFile = readSharedJson("data/aftercare.json");
   const reagentsFile = readSharedJsonIfExists("data/reagents.json", { reagents: {}, substances: {} });
   const prices = readSharedJsonIfExists("data/prices.json", { sources: {}, countries: {} });
   const advocacyFile = readSharedJsonIfExists("data/advocacy.json", { organisations: [] });
@@ -1844,6 +1975,16 @@ function main() {
       url: src.url ?? (src.doi ? `https://doi.org/${src.doi.replace(/^https?:\/\/doi\.org\//i, "")}` : undefined),
     };
   }
+  for (const [id, src] of Object.entries(aftercareFile.sources ?? {})) {
+    if (!hr.sources[id]) {
+      hr.sources[id] = {
+        author: src.author,
+        title: src.title,
+        ...(src.publication ? { publication: src.publication } : {}),
+        ...(src.url ? { url: src.url } : {}),
+      };
+    }
+  }
   for (const ext of extensions.substances) {
     if (ext.drug) {
       drugs[ext.key] = ext.mode === "enrich" && drugs[ext.key] ? deepMergePlain(drugs[ext.key], ext.drug) : ext.drug;
@@ -1889,6 +2030,7 @@ function main() {
   for (const locale of LOCALES) {
     const localeBundle = locale === "en" ? enBundle : buildLocaleBundle(locale);
     const columns = buildColumns(localeBundle, combogen, enLabelToKey, extensions);
+    const specialEntries = buildSpecialEntries(localeBundle, extensions);
     const substanceList = columns.map((column) =>
       buildSubstance(
         column.key,
@@ -1901,17 +2043,36 @@ function main() {
         extensions.byKey.get(column.key)
       )
     );
+    const specialSubstanceList = specialEntries.map((entry) =>
+      buildSubstance(
+        entry.key,
+        entry,
+        getDrug(drugs, entry.key, localeBundle.drugOverlays),
+        substancesData,
+        localeBundle.classDescriptions,
+        enBundle.classDescriptions,
+        slangIndex,
+        extensions.byKey.get(entry.key)
+      )
+    );
     const { matrix, pairs, legend } = buildCombos(columns, combos, localeBundle, comboDefs, combogen, extensions, comboSlangLookup);
-    const cards = buildCards({ localeBundle, enBundle, columns, matrix, drugs, hr, substancesData, subjectiveEffectsMeta, neuroplasticity, reagentsFile, effectIcon, iconSet, extensions, knowdrugs, dosewiki });
+    const cards = buildCards({ localeBundle, enBundle, columns, specialEntries, matrix, drugs, hr, substancesData, subjectiveEffectsMeta, neuroplasticity, aftercareFile, reagentsFile, effectIcon, iconSet, extensions, knowdrugs, dosewiki });
     const effectsCatalog = buildEffectsCatalog(localeBundle, enBundle, columns, subjectiveEffectsMeta, dosewiki);
-    const labelOf = Object.fromEntries(columns.map((column) => [column.key, column.label]));
+    const labelOf = Object.fromEntries([...columns, ...specialEntries].map((column) => [column.key, column.label]));
 
     const files = {
       "substances.json": {
         locale,
         groups: visibleGroupOrder,
-        groupLabels: localeBundle.ui.groups ?? {},
+        groupLabels: {
+          ...(localeBundle.ui.groups ?? {}),
+          ...(localeBundle.ui.cardKinds?.mixture ? { mixture: localeBundle.ui.cardKinds.mixture } : {}),
+          ...(localeBundle.ui.cardKinds?.["non-psychoactive"]
+            ? { "non-psychoactive": localeBundle.ui.cardKinds["non-psychoactive"] }
+            : {}),
+        },
         substances: substanceList,
+        specialSubstances: specialSubstanceList,
       },
       "combos.json": {
         locale,

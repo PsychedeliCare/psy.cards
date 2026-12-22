@@ -35,4 +35,17 @@ class UniversalSearchTest {
         val withoutUnreviewed = UniversalSearchEngine.search(pack, "kratom", showUnreviewed = false)
         assertTrue(withoutUnreviewed.none { it.isUnreviewed })
     }
+
+    @Test fun findsSpecialCardsByNameAndAliases() {
+        val pack = loadTestPack()
+        val pink = UniversalSearchEngine.search(pack, "pink cocaine", showUnreviewed = false)
+        val tusiHit = pink.filterIsInstance<SearchHit.SubstanceHit>().firstOrNull { it.substance.key == "tusi" }
+        assertTrue("Expected Tusi special card hit for 'pink cocaine'", tusiHit != null)
+        assertEquals("mixture", tusiHit!!.substance.cardKind)
+
+        val sapo = UniversalSearchEngine.search(pack, "sapo", showUnreviewed = false)
+        val kamboHit = sapo.filterIsInstance<SearchHit.SubstanceHit>().firstOrNull { it.substance.key == "kambo" }
+        assertTrue("Expected Kambo special card hit for 'sapo'", kamboHit != null)
+        assertEquals("non-psychoactive", kamboHit!!.substance.cardKind)
+    }
 }

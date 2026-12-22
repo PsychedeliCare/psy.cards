@@ -1,0 +1,749 @@
+{
+  "$comment": "Peer-reviewed aftercare & recovery guidance for the expanded Test & prepare view. Language-independent item definitions, icons, note kinds, verified source citations, and per-substance item lists live here; localized titles, texts, and notes live in i18n/content/{locale}/aftercare.json.",
+  "sources": {
+    "jang2015": {
+      "author": "Jang MY, Lee YL, Long CY, et al.",
+      "title": "The protective effect of green tea catechins on ketamine-induced cystitis in a rat model",
+      "publication": "Urological Science 26(3):186–192, 2015",
+      "url": "https://doi.org/10.1016/j.urols.2015.07.010",
+      "label": "Jang et al., 2015"
+    },
+    "winstock2012": {
+      "author": "Winstock AR, Mitcheson L, Gillatt DA, Cottrell AM",
+      "title": "The prevalence and natural history of urinary symptoms among recreational ketamine users",
+      "publication": "BJU International 110(11):1762–1766, 2012",
+      "url": "https://doi.org/10.1111/j.1464-410X.2012.11028.x",
+      "label": "Winstock et al., 2012"
+    },
+    "efsa2018_egcg": {
+      "author": "EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS)",
+      "title": "Scientific opinion on the safety of green tea catechins",
+      "publication": "EFSA Journal 16(4):e05239, 2018",
+      "url": "https://doi.org/10.2903/j.efsa.2018.5239",
+      "label": "EFSA, 2018"
+    },
+    "morris2014": {
+      "author": "Morris H, Wallach J",
+      "title": "From PCP to MXE: a comprehensive review of the non-medical use of dissociative drugs",
+      "publication": "Drug Testing and Analysis 6(7–8):614–632, 2014",
+      "url": "https://doi.org/10.1002/dta.1620",
+      "label": "Morris & Wallach, 2014"
+    },
+    "chong2016": {
+      "author": "Chong LY, Head K, Hopkins C, et al.",
+      "title": "Saline irrigation for chronic rhinosinusitis",
+      "publication": "Cochrane Database of Systematic Reviews 4:CD011995, 2016",
+      "url": "https://doi.org/10.1002/14651858.CD011995.pub2",
+      "label": "Chong et al., 2016"
+    },
+    "yoder2012": {
+      "author": "Yoder JS, Straif-Bourgeois S, Roy SL, et al.",
+      "title": "Primary amebic meningoencephalitis deaths associated with sinus irrigation using contaminated tap water",
+      "publication": "Clinical Infectious Diseases 55(9):e79–e85, 2012",
+      "url": "https://doi.org/10.1093/cid/cis626",
+      "label": "Yoder et al., 2012"
+    },
+    "aaron2008": {
+      "author": "Aaron S, McMahon JM, Milano D, et al.",
+      "title": "Intranasal transmission of hepatitis C virus: virological and clinical evidence",
+      "publication": "Clinical Infectious Diseases 47(7):931–934, 2008",
+      "url": "https://doi.org/10.1086/591699",
+      "label": "Aaron et al., 2008"
+    },
+    "silins2007": {
+      "author": "Silins E, Copeland J, Dillon P",
+      "title": "Qualitative review of serotonin syndrome, ecstasy (MDMA) and the use of other serotonergic substances: hierarchy of risk",
+      "publication": "Australian & New Zealand Journal of Psychiatry 41(8):649–655, 2007",
+      "url": "https://doi.org/10.1080/00048670701449237",
+      "label": "Silins et al., 2007"
+    },
+    "boyer2005": {
+      "author": "Boyer EW, Shannon M",
+      "title": "The serotonin syndrome",
+      "publication": "New England Journal of Medicine 352(11):1112–1120, 2005",
+      "url": "https://doi.org/10.1056/NEJMra041867",
+      "label": "Boyer & Shannon, 2005"
+    },
+    "turner2006": {
+      "author": "Turner EH, Loftis JM, Blackwell AD",
+      "title": "Serotonin a la carte: supplementation with the serotonin precursor 5-hydroxytryptophan",
+      "publication": "Pharmacology & Therapeutics 109(3):325–338, 2006",
+      "url": "https://doi.org/10.1016/j.pharmthera.2005.06.004",
+      "label": "Turner et al., 2006"
+    },
+    "walker2003": {
+      "author": "Walker AF, Marakis G, Christie S, Byng M",
+      "title": "Mg citrate found more bioavailable than other Mg preparations in a randomised, double-blind study",
+      "publication": "Magnesium Research 16(3):183–191, 2003",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/14596323/",
+      "label": "Walker et al., 2003"
+    },
+    "blancquaert2019": {
+      "author": "Blancquaert L, Vervaet C, Derave W",
+      "title": "Predicting and Testing Bioavailability of Magnesium Supplements",
+      "publication": "Nutrients 11(7):1663, 2019",
+      "url": "https://doi.org/10.3390/nu11071663",
+      "label": "Blancquaert et al., 2019"
+    },
+    "aguirre1999": {
+      "author": "Aguirre N, Barrionuevo M, Ramírez MJ, Del Río J, Lasheras B",
+      "title": "Alpha-lipoic acid prevents 3,4-methylenedioxy-methamphetamine (MDMA)-induced neurotoxicity",
+      "publication": "NeuroReport 10(17):3675–3680, 1999",
+      "url": "https://doi.org/10.1097/00001756-199911260-00039",
+      "label": "Aguirre et al., 1999"
+    },
+    "alves2009": {
+      "author": "Alves E, Binienda Z, Carvalho F, et al.",
+      "title": "Acetyl-L-carnitine provides effective in vivo neuroprotection over 3,4-methylenedioximethamphetamine-induced mitochondrial neurotoxicity in the adolescent rat brain",
+      "publication": "Neuroscience 158(2):514–523, 2009",
+      "url": "https://doi.org/10.1016/j.neuroscience.2008.10.041",
+      "label": "Alves et al., 2009"
+    },
+    "soleimaniasl2013": {
+      "author": "Soleimani Asl S, Mousavizadeh K, Pourheydar B, et al.",
+      "title": "Protective effects of N-acetylcysteine on 3,4-methylenedioxymethamphetamine-induced neurotoxicity in male Sprague-Dawley rats",
+      "publication": "Metabolic Brain Disease 28(4):677–686, 2013",
+      "url": "https://doi.org/10.1007/s11011-013-9423-1",
+      "label": "Soleimani Asl et al., 2013"
+    },
+    "shankaran2001": {
+      "author": "Shankaran M, Yamamoto BK, Gudelsky GA",
+      "title": "Ascorbic acid prevents 3,4-methylenedioxymethamphetamine (MDMA)-induced hydroxyl radical formation and the behavioral and neurochemical consequences of the depletion of brain 5-HT",
+      "publication": "Synapse 40(1):55–64, 2001",
+      "url": "https://doi.org/10.1002/1098-2396(200104)40:1<55::AID-SYN1026>3.0.CO;2-O",
+      "label": "Shankaran et al., 2001"
+    },
+    "hashimoto2004": {
+      "author": "Hashimoto K, Tsukada H, Nishiyama S, et al.",
+      "title": "Protective effects of N-acetyl-L-cysteine on the reduction of dopamine transporters in the striatum of monkeys treated with methamphetamine",
+      "publication": "Neuropsychopharmacology 29(11):2018–2023, 2004",
+      "url": "https://doi.org/10.1038/sj.npp.1300512",
+      "label": "Hashimoto et al., 2004"
+    },
+    "mair2023": {
+      "author": "Mair D, Paris A, Zaloum SA, et al.",
+      "title": "Nitrous oxide-induced myeloneuropathy: a case series",
+      "publication": "Journal of Neurology, Neurosurgery, and Psychiatry 94(9):681–688, 2023",
+      "url": "https://doi.org/10.1136/jnnp-2023-331131",
+      "label": "Mair et al., 2023"
+    },
+    "sechi2007": {
+      "author": "Sechi G, Serra A",
+      "title": "Wernicke's encephalopathy: new clinical settings and recent advances in diagnosis and management",
+      "publication": "The Lancet Neurology 6(5):442–455, 2007",
+      "url": "https://doi.org/10.1016/S1474-4422(07)70104-7",
+      "label": "Sechi & Serra, 2007"
+    },
+    "zimmerman1995": {
+      "author": "Zimmerman HJ, Maddrey WC",
+      "title": "Acetaminophen (paracetamol) hepatotoxicity with regular intake of alcohol: analysis of instances of therapeutic misadventure",
+      "publication": "Hepatology 22(3):767–773, 1995",
+      "url": "https://doi.org/10.1002/hep.1840220312",
+      "label": "Zimmerman & Maddrey, 1995"
+    },
+    "kamal2017": {
+      "author": "Kamal RM, van Noorden MS, Wannet W, et al.",
+      "title": "Pharmacological Treatment in γ-Hydroxybutyrate (GHB) and γ-Butyrolactone (GBL) Dependence: Detoxification and Relapse Prevention",
+      "publication": "CNS Drugs 31(1):51–64, 2017",
+      "url": "https://doi.org/10.1007/s40263-016-0402-z",
+      "label": "Kamal et al., 2017"
+    },
+    "lader2011": {
+      "author": "Lader M",
+      "title": "Benzodiazepines revisited—will we ever learn?",
+      "publication": "Addiction 106(12):2086–2109, 2011",
+      "url": "https://doi.org/10.1111/j.1360-0443.2011.03563.x",
+      "label": "Lader, 2011"
+    },
+    "johnson2008": {
+      "author": "Johnson MW, Richards WA, Griffiths RR",
+      "title": "Human hallucinogen research: guidelines for safety",
+      "publication": "Journal of Psychopharmacology 22(6):603–620, 2008",
+      "url": "https://doi.org/10.1177/0269881108093587",
+      "label": "Johnson et al., 2008"
+    },
+    "bathje2022": {
+      "author": "Bathje GJ, Majeski E, Kudowor M",
+      "title": "Psychedelic integration: An analysis of the concept and its practice",
+      "publication": "Frontiers in Psychology 13:824077, 2022",
+      "url": "https://doi.org/10.3389/fpsyg.2022.824077",
+      "label": "Bathje et al., 2022"
+    },
+    "strang2003": {
+      "author": "Strang J, McCambridge J, Best D, et al.",
+      "title": "Loss of tolerance and overdose mortality after inpatient opiate detoxification: follow up study",
+      "publication": "BMJ 326(7396):959–960, 2003",
+      "url": "https://doi.org/10.1136/bmj.326.7396.959",
+      "label": "Strang et al., 2003"
+    },
+    "boyer2012": {
+      "author": "Boyer EW",
+      "title": "Management of Opioid Analgesic Overdose",
+      "publication": "New England Journal of Medicine 367(2):146–155, 2012",
+      "url": "https://doi.org/10.1056/NEJMra1202561",
+      "label": "Boyer, 2012"
+    },
+    "sorensen2017": {
+      "author": "Sorensen CJ, DeSanto K, Borgelt L, Phillips KT, Monte AA",
+      "title": "Cannabinoid Hyperemesis Syndrome: Diagnosis, Pathophysiology, and Treatment—A Systematic Review",
+      "publication": "Journal of Medical Toxicology 13(1):71–87, 2017",
+      "url": "https://doi.org/10.1007/s13181-016-0595-z",
+      "label": "Sorensen et al., 2017"
+    },
+    "schwartz2008": {
+      "author": "Schwartz AR, Pizon AF, Brooks DE",
+      "title": "Dextromethorphan-induced serotonin syndrome",
+      "publication": "Clinical Toxicology 46(8):771–773, 2008",
+      "url": "https://doi.org/10.1080/15563650701668625",
+      "label": "Schwartz et al., 2008"
+    },
+    "sansone2009": {
+      "author": "Sansone RA, Sansone LA",
+      "title": "Tramadol: seizures, serotonin syndrome, and coadministered antidepressants",
+      "publication": "Psychiatry (Edgmont) 6(4):17–21, 2009",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2714818/",
+      "label": "Sansone & Sansone, 2009"
+    },
+    "michelot2003": {
+      "author": "Michelot D, Melendez-Howell LM",
+      "title": "Amanita muscaria: chemistry, biology, toxicology, and ethnomycology",
+      "publication": "Mycological Research 107(Pt 2):131–146, 2003",
+      "url": "https://doi.org/10.1017/s0953756203007305",
+      "label": "Michelot & Melendez-Howell, 2003"
+    },
+    "tait2016": {
+      "author": "Tait RJ, Caldicott D, Mountain D, Hill SL, Lenton S",
+      "title": "A systematic review of adverse events arising from the use of synthetic cannabinoids and their associated treatment",
+      "publication": "Clinical Toxicology 54(1):1–13, 2016",
+      "url": "https://doi.org/10.3109/15563650.2015.1110590",
+      "label": "Tait et al., 2016"
+    },
+    "swogger2022": {
+      "author": "Swogger MT, Smith KE, Garcia-Romeu A, et al.",
+      "title": "Understanding Kratom Use: A Guide for Healthcare Providers",
+      "publication": "Frontiers in Pharmacology 13:801855, 2022",
+      "url": "https://doi.org/10.3389/fphar.2022.801855",
+      "label": "Swogger et al., 2022"
+    },
+    "hunter2011": {
+      "author": "Hunter L, Gordge L, Dargan PI, Wood DM",
+      "title": "Methaemoglobinaemia associated with the use of cocaine and volatile nitrites as recreational drugs: a review",
+      "publication": "British Journal of Clinical Pharmacology 72(1):18–26, 2011",
+      "url": "https://doi.org/10.1111/j.1365-2125.2011.03950.x",
+      "label": "Hunter et al., 2011"
+    },
+    "davies2012": {
+      "author": "Davies AJ, Borschmann R, Kelly SP, Ramsey J, Ferris J, Winstock AR",
+      "title": "'Poppers maculopathy'—an emerging ophthalmic reaction to recreational substance abuse",
+      "publication": "Eye 26(6):882–883, 2012",
+      "url": "https://doi.org/10.1038/eye.2012.37",
+      "label": "Davies et al., 2012"
+    },
+    "efsa2015": {
+      "author": "EFSA Panel on Dietetic Products, Nutrition and Allergies",
+      "title": "Scientific Opinion on the safety of caffeine",
+      "publication": "EFSA Journal 13(5):4102, 2015",
+      "url": "https://doi.org/10.2903/j.efsa.2015.4102",
+      "label": "EFSA, 2015"
+    },
+    "litjens2016": {
+      "author": "Litjens RPW, Brunt TM",
+      "title": "How toxic is ibogaine?",
+      "publication": "Clinical Toxicology 54(4):297–302, 2016",
+      "url": "https://doi.org/10.3109/15563650.2016.1138226",
+      "label": "Litjens & Brunt, 2016"
+    },
+    "evoy2021": {
+      "author": "Evoy KE, Sadrameli S, Contreras J, Covvey JR, Peckham AM, Morrison MD",
+      "title": "Abuse and Misuse of Pregabalin and Gabapentin: A Systematic Review Update",
+      "publication": "Drugs 81(1):125–156, 2021",
+      "url": "https://doi.org/10.1007/s40265-020-01432-7",
+      "label": "Evoy et al., 2021"
+    },
+    "harvey2011": {
+      "author": "Harvey AL, Young LC, Viljoen AM, Gericke NP",
+      "title": "Pharmacological actions of the South African medicinal and functional food plant Sceletium tortuosum and its principal alkaloids",
+      "publication": "Journal of Ethnopharmacology 137(3):1124–1129, 2011",
+      "url": "https://doi.org/10.1016/j.jep.2011.07.035",
+      "label": "Harvey et al., 2011"
+    },
+    "teschke2011": {
+      "author": "Teschke R, Sarris J, Lebot V",
+      "title": "Kava hepatotoxicity solution: A six-point plan for new kava standardization",
+      "publication": "Phytomedicine 18(2–3):96–103, 2011",
+      "url": "https://doi.org/10.1016/j.phymed.2010.10.002",
+      "label": "Teschke et al., 2011"
+    },
+    "bey2007": {
+      "author": "Bey T, Patel A",
+      "title": "Phencyclidine intoxication and adverse effects: a clinical and pharmacological review of an illicit drug",
+      "publication": "California Journal of Emergency Medicine 8(1):9–14, 2007",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20440387/",
+      "label": "Bey & Patel, 2007"
+    },
+    "markowitz2000": {
+      "author": "Markowitz JS, DeVane CL, Boulton DW, et al.",
+      "title": "Ethylphenidate formation in human subjects after the administration of a single dose of methylphenidate and ethanol",
+      "publication": "Drug Metabolism and Disposition 28(6):620–624, 2000",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10820132/",
+      "label": "Markowitz et al., 2000"
+    },
+    "palamar2023": {
+      "author": "Palamar JJ",
+      "title": "Tusi: a new ketamine concoction complicating the drug landscape",
+      "publication": "The American Journal of Drug and Alcohol Abuse 49(5):546–550, 2023",
+      "url": "https://doi.org/10.1080/00952990.2023.2207716",
+      "label": "Palamar, 2023"
+    },
+    "sacco2022": {
+      "author": "Sacco MA, Zibetti A, Bonetta CF, et al.",
+      "title": "Kambo: Natural drug or potential toxic agent? A literature review of acute poisoning cases",
+      "publication": "Toxicology Reports 9:905–913, 2022",
+      "url": "https://doi.org/10.1016/j.toxrep.2022.04.005",
+      "label": "Sacco et al., 2022"
+    },
+    "robalinogonzaga2020": {
+      "author": "Robalino Gonzaga ES, Chamorro M, Ganti L, Schneider R",
+      "title": "Kambo Frog Poison as a Cause of Esophageal Rupture",
+      "publication": "Cureus 12(9):e10677, 2020",
+      "url": "https://doi.org/10.7759/cureus.10677",
+      "label": "Robalino Gonzaga et al., 2020"
+    }
+  },
+  "items": {
+    "ketamine-bladder-egcg": {
+      "icon": "leaf-fill",
+      "noteKind": "evidence",
+      "sourceIds": [
+        "jang2015",
+        "winstock2012",
+        "efsa2018_egcg"
+      ]
+    },
+    "arylcyclohexylamine-bladder": {
+      "icon": "drop-fill",
+      "noteKind": "evidence",
+      "sourceIds": [
+        "morris2014",
+        "jang2015",
+        "efsa2018_egcg"
+      ]
+    },
+    "intranasal-rinse": {
+      "icon": "drop-half-bottom-fill",
+      "noteKind": "caution",
+      "sourceIds": [
+        "chong2016",
+        "yoder2012",
+        "aaron2008"
+      ]
+    },
+    "mdma-5htp": {
+      "icon": "clock-countdown-fill",
+      "noteKind": "caution",
+      "sourceIds": [
+        "silins2007",
+        "boyer2005",
+        "turner2006"
+      ]
+    },
+    "cathinone-5htp": {
+      "icon": "clock-countdown-fill",
+      "noteKind": "caution",
+      "sourceIds": [
+        "silins2007",
+        "boyer2005",
+        "turner2006"
+      ]
+    },
+    "magnesium-bruxism": {
+      "icon": "pill-fill",
+      "noteKind": "evidence",
+      "sourceIds": [
+        "walker2003",
+        "blancquaert2019"
+      ]
+    },
+    "mdma-antioxidants": {
+      "icon": "shield-check-fill",
+      "noteKind": "evidence",
+      "sourceIds": [
+        "aguirre1999",
+        "alves2009",
+        "soleimaniasl2013",
+        "shankaran2001"
+      ]
+    },
+    "amphetamine-antioxidants": {
+      "icon": "shield-check-fill",
+      "noteKind": "evidence",
+      "sourceIds": [
+        "hashimoto2004",
+        "soleimaniasl2013"
+      ]
+    },
+    "nitrous-b12": {
+      "icon": "lightning-fill",
+      "noteKind": "caution",
+      "sourceIds": [
+        "mair2023"
+      ]
+    },
+    "alcohol-thiamine-electrolytes": {
+      "icon": "first-aid-kit-fill",
+      "noteKind": "caution",
+      "sourceIds": [
+        "sechi2007",
+        "zimmerman1995"
+      ]
+    },
+    "ghb-rebound-withdrawal": {
+      "icon": "moon-stars-fill",
+      "noteKind": "caution",
+      "sourceIds": [
+        "kamal2017"
+      ]
+    },
+    "benzo-rebound-taper": {
+      "icon": "moon-stars-fill",
+      "noteKind": "caution",
+      "sourceIds": [
+        "lader2011"
+      ]
+    },
+    "amanita-gaba-recovery": {
+      "icon": "moon-stars-fill",
+      "noteKind": "caution",
+      "sourceIds": [
+        "michelot2003"
+      ]
+    },
+    "psychedelic-integration": {
+      "icon": "brain-fill",
+      "noteKind": "evidence",
+      "sourceIds": [
+        "johnson2008",
+        "bathje2022"
+      ]
+    },
+    "short-psychedelic-integration": {
+      "icon": "brain-fill",
+      "noteKind": "caution",
+      "sourceIds": [
+        "johnson2008",
+        "bathje2022",
+        "boyer2005"
+      ]
+    },
+    "nbome-vasoconstriction-recovery": {
+      "icon": "heartbeat-fill",
+      "noteKind": "caution",
+      "sourceIds": [
+        "johnson2008",
+        "bathje2022"
+      ]
+    },
+    "salvia-grounding": {
+      "icon": "brain-fill",
+      "noteKind": "evidence",
+      "sourceIds": [
+        "johnson2008",
+        "bathje2022"
+      ]
+    },
+    "dxm-serotonin-washout": {
+      "icon": "shield-warning-fill",
+      "noteKind": "caution",
+      "sourceIds": [
+        "schwartz2008",
+        "boyer2005"
+      ]
+    },
+    "opioid-tolerance-naloxone": {
+      "icon": "first-aid-kit-fill",
+      "noteKind": "caution",
+      "sourceIds": [
+        "boyer2012",
+        "strang2003"
+      ]
+    },
+    "tramadol-serotonin-seizure": {
+      "icon": "shield-warning-fill",
+      "noteKind": "caution",
+      "sourceIds": [
+        "sansone2009",
+        "boyer2005"
+      ]
+    },
+    "kratom-tolerance-hydration": {
+      "icon": "drop-fill",
+      "noteKind": "caution",
+      "sourceIds": [
+        "swogger2022"
+      ]
+    },
+    "cannabis-chs-sleep": {
+      "icon": "moon-stars-fill",
+      "noteKind": "caution",
+      "sourceIds": [
+        "sorensen2017"
+      ]
+    },
+    "synthetic-cannabinoids-recovery": {
+      "icon": "heartbeat-fill",
+      "noteKind": "caution",
+      "sourceIds": [
+        "tait2016"
+      ]
+    },
+    "poppers-methemoglobin-vision": {
+      "icon": "eye-fill",
+      "noteKind": "caution",
+      "sourceIds": [
+        "hunter2011",
+        "davies2012"
+      ]
+    },
+    "caffeine-sleep-hydration": {
+      "icon": "moon-stars-fill",
+      "noteKind": "evidence",
+      "sourceIds": [
+        "efsa2015"
+      ]
+    },
+    "maois-washout-diet": {
+      "icon": "prohibit-fill",
+      "noteKind": "caution",
+      "sourceIds": [
+        "boyer2005",
+        "silins2007"
+      ]
+    },
+    "ssris-continuation": {
+      "icon": "pill-fill",
+      "noteKind": "caution",
+      "sourceIds": [
+        "boyer2005",
+        "silins2007"
+      ]
+    },
+    "ibogaine-noribogaine-qtc": {
+      "icon": "heartbeat-fill",
+      "noteKind": "caution",
+      "sourceIds": [
+        "litjens2016"
+      ]
+    },
+    "ibogaine-opioid-reset": {
+      "icon": "shield-warning-fill",
+      "noteKind": "caution",
+      "sourceIds": [
+        "litjens2016",
+        "strang2003"
+      ]
+    },
+    "pregabalin-taper-rebound": {
+      "icon": "moon-stars-fill",
+      "noteKind": "caution",
+      "sourceIds": [
+        "evoy2021"
+      ]
+    },
+    "kanna-serotonin-washout": {
+      "icon": "clock-countdown-fill",
+      "noteKind": "caution",
+      "sourceIds": [
+        "harvey2011",
+        "silins2007"
+      ]
+    },
+    "kava-liver-dermopathy": {
+      "icon": "leaf-fill",
+      "noteKind": "caution",
+      "sourceIds": [
+        "teschke2011"
+      ]
+    },
+    "pcp-bladder-rhabdo": {
+      "icon": "drop-fill",
+      "noteKind": "caution",
+      "sourceIds": [
+        "bey2007",
+        "morris2014",
+        "jang2015"
+      ]
+    },
+    "methylphenidate-binders-alcohol": {
+      "icon": "shield-warning-fill",
+      "noteKind": "caution",
+      "sourceIds": [
+        "markowitz2000"
+      ]
+    },
+    "tusi-ketamine-mdma-care": {
+      "icon": "clock-countdown-fill",
+      "noteKind": "caution",
+      "sourceIds": [
+        "palamar2023",
+        "silins2007",
+        "jang2015"
+      ]
+    },
+    "kambo-electrolytes-hyponatremia": {
+      "icon": "drop-fill",
+      "noteKind": "caution",
+      "sourceIds": [
+        "sacco2022"
+      ]
+    },
+    "kambo-gates-esophagus": {
+      "icon": "bandaids-fill",
+      "noteKind": "caution",
+      "sourceIds": [
+        "robalinogonzaga2020",
+        "sacco2022"
+      ]
+    }
+  },
+  "substances": {
+    "lsd": [
+      "psychedelic-integration"
+    ],
+    "mushrooms": [
+      "psychedelic-integration"
+    ],
+    "dmt": [
+      "short-psychedelic-integration"
+    ],
+    "mescaline": [
+      "psychedelic-integration"
+    ],
+    "dox": [
+      "magnesium-bruxism",
+      "psychedelic-integration"
+    ],
+    "nbomes": [
+      "nbome-vasoconstriction-recovery"
+    ],
+    "2c-x": [
+      "intranasal-rinse",
+      "magnesium-bruxism",
+      "psychedelic-integration"
+    ],
+    "2c-t-x": [
+      "psychedelic-integration"
+    ],
+    "5-meo-xxt": [
+      "short-psychedelic-integration"
+    ],
+    "cannabis": [
+      "cannabis-chs-sleep"
+    ],
+    "ketamine": [
+      "ketamine-bladder-egcg",
+      "intranasal-rinse"
+    ],
+    "mxe": [
+      "arylcyclohexylamine-bladder",
+      "intranasal-rinse"
+    ],
+    "dxm": [
+      "dxm-serotonin-washout"
+    ],
+    "nitrous": [
+      "nitrous-b12"
+    ],
+    "amphetamines": [
+      "intranasal-rinse",
+      "magnesium-bruxism",
+      "amphetamine-antioxidants"
+    ],
+    "mdma": [
+      "mdma-5htp",
+      "magnesium-bruxism",
+      "mdma-antioxidants",
+      "intranasal-rinse"
+    ],
+    "cocaine": [
+      "intranasal-rinse",
+      "magnesium-bruxism"
+    ],
+    "caffeine": [
+      "caffeine-sleep-hydration"
+    ],
+    "alcohol": [
+      "alcohol-thiamine-electrolytes"
+    ],
+    "ghb/gbl": [
+      "ghb-rebound-withdrawal"
+    ],
+    "opioids": [
+      "opioid-tolerance-naloxone",
+      "intranasal-rinse"
+    ],
+    "tramadol": [
+      "tramadol-serotonin-seizure"
+    ],
+    "benzodiazepines": [
+      "benzo-rebound-taper"
+    ],
+    "maois": [
+      "maois-washout-diet"
+    ],
+    "ssris": [
+      "ssris-continuation"
+    ],
+    "x-mmc": [
+      "cathinone-5htp",
+      "intranasal-rinse",
+      "magnesium-bruxism"
+    ],
+    "amanita": [
+      "amanita-gaba-recovery"
+    ],
+    "synthetic-cannabinoids": [
+      "synthetic-cannabinoids-recovery"
+    ],
+    "kratom": [
+      "kratom-tolerance-hydration"
+    ],
+    "poppers": [
+      "poppers-methemoglobin-vision"
+    ],
+    "salvia": [
+      "salvia-grounding"
+    ],
+    "ibogaine": [
+      "ibogaine-noribogaine-qtc",
+      "ibogaine-opioid-reset"
+    ],
+    "pregabalin": [
+      "pregabalin-taper-rebound"
+    ],
+    "kanna": [
+      "kanna-serotonin-washout",
+      "intranasal-rinse"
+    ],
+    "kava": [
+      "kava-liver-dermopathy"
+    ],
+    "pcp": [
+      "pcp-bladder-rhabdo",
+      "intranasal-rinse"
+    ],
+    "methylphenidate": [
+      "methylphenidate-binders-alcohol",
+      "intranasal-rinse",
+      "magnesium-bruxism"
+    ],
+    "tusi": [
+      "tusi-ketamine-mdma-care",
+      "intranasal-rinse",
+      "magnesium-bruxism"
+    ],
+    "kambo": [
+      "kambo-electrolytes-hyponatremia",
+      "kambo-gates-esophagus"
+    ]
+  }
+}

@@ -21,7 +21,8 @@ export const SUBSTANCE_SLUGS = [
   "lsd", "mushrooms", "dmt", "mescaline", "dox", "nbomes", "2c-x", "2c-t-x", "5-meo-xxt", "cannabis",
   "ketamine", "mxe", "dxm", "nitrous", "amphetamines", "mdma", "cocaine", "caffeine",
   "alcohol", "ghb-gbl", "opioids", "tramadol", "benzodiazepines", "maois", "ssris",
-  "amanita", "kratom", "poppers", "salvia", "synthetic-cannabinoids",
+  "amanita", "ibogaine", "kanna", "kava", "kratom", "methylphenidate", "pcp", "poppers",
+  "pregabalin", "salvia", "synthetic-cannabinoids", "x-mmc",
 ];
 
 export const TOOL_SLUGS = ["sos", "logbook", "calm", "buddy", "tolerance", "powder", "market", "prompts"];

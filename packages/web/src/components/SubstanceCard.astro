@@ -12,7 +12,7 @@ import {
   getAliases,
   getDisplayName,
 } from "../data/drugs";
-import { getColumnByKey, getGroupLabels } from "../data/config";
+import { getCardEntryByKey, getCardGroupOrKindLabel } from "../data/config";
 import { getCardData } from "../data/harm-reduction";
 import { getSubstanceStructure } from "../data/substances";
 import { getSubstanceEffectPills } from "../data/subjective-effects";
@@ -31,7 +31,7 @@ const { substanceKey, locale = "en", preview = false } = Astro.props;
 const ui = getUiMessages(locale);
 const uid = `psy-${substanceKey.replace(/[^a-z0-9]+/gi, "")}-${buildUid()}`;
 
-const column = getColumnByKey(locale, substanceKey);
+const entry = getCardEntryByKey(locale, substanceKey);
 const drug = getDrugByKey(substanceKey, locale);
 // Chemical formulas read better with subscripts (N2O → N₂O).
 const displayName = (drug?.pretty_name ?? getDisplayName(substanceKey, locale)).replace(
@@ -39,7 +39,7 @@ const displayName = (drug?.pretty_name ?? getDisplayName(substanceKey, locale)).
   "N₂O"
 );
 const classNote = getClassDescriptionText(substanceKey, locale);
-const groupLabel = column ? getGroupLabels(locale)[column.group] : undefined;
+const groupLabel = getCardGroupOrKindLabel(locale, entry);
 const cardData = getCardData(substanceKey, locale);
 const unreviewed = isUnreviewed(cardData.review);
 
@@ -49,13 +49,14 @@ const showClassFallback = !drug && isDrugClass(substanceKey);
 const links = drug?.links ?? undefined;
 const pwEffects = getSubstanceEffectPills(drug?.pweffects, locale);
 const hasStructure = Boolean(getSubstanceStructure(substanceKey));
-const slug = column?.slug ?? substanceKey.replace(/\//g, "-");
+const slug = entry?.slug ?? substanceKey.replace(/\//g, "-");
 const aliases = getAliases(substanceKey, locale);
 ---
 
 <article
-  class={`substance-card${column ? ` group-${column.group}` : ""}`}
+  class={`substance-card${entry ? ` group-${entry.group}` : ""}`}
   data-card-type="substance"
+  data-card-kind={cardData.cardKind}
   data-substance-key={substanceKey}
   data-substance-slug={slug}
   data-unreviewed={unreviewed ? "true" : undefined}
@@ -85,8 +86,9 @@ const aliases = getAliases(substanceKey, locale);
       <UnreviewedBanner locale={locale} variant="card" verificationStatus={cardData.review.verificationStatus} />
     )}
     <div
-      class={`psy-card${preview ? " psy-card--preview" : ""}${column ? ` group-${column.group}` : ""}`}
+      class={`psy-card${preview ? " psy-card--preview" : ""}${entry ? ` group-${entry.group}` : ""}`}
       data-psy-card={preview ? undefined : ""}
+      data-card-kind={cardData.cardKind}
       data-unreviewed={unreviewed ? "true" : undefined}
     >
       <div class="psy-card__inner">

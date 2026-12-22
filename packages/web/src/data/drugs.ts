@@ -122,5 +122,8 @@ export function getAliases(key: string, locale: Locale = "en"): string[] {
 
 /** Displayed names plus the misspellings and vague terms only the search knows. */
 export function getSearchAliases(key: string): string[] {
-  return searchAliases(curatedAliases[key], upstreamAliases(key));
+  const ext = getExtensionSubstance(key);
+  const extra = ext?.searchOnlyAliases ?? [];
+  const base = searchAliases(curatedAliases[key], upstreamAliases(key));
+  return extra.length > 0 ? [...new Set([...base, ...extra])] : base;
 }

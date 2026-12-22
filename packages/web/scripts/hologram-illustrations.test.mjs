@@ -50,7 +50,7 @@ function collectAllSubstanceSlugs() {
     slugByKey.set(key, keyToSlug(key));
   }
 
-  for (const extId of manifest.substances ?? []) {
+  for (const extId of [...(manifest.substances ?? []), ...(manifest.specialCards ?? [])]) {
     const ext = readJson(new URL(`data/extensions/substances/${extId}.json`, sharedRoot));
     const key = ext.key ?? extId;
     slugByKey.set(key, ext.slug ?? keyToSlug(key));
@@ -61,14 +61,22 @@ function collectAllSubstanceSlugs() {
 
 test("every substance across substances.json and extensions maps to a 1024x1024 hologram PNG mask", () => {
   const slugByKey = collectAllSubstanceSlugs();
-  assert.equal(slugByKey.size, 31, "expected 31 total substances (25 core + 6 extensions)");
+  assert.equal(slugByKey.size, 39, "expected 39 total cards (25 core + 12 matrix extensions + 2 special cards)");
   assert.equal(slugByKey.get("ghb/gbl"), "ghb-gbl");
   assert.equal(slugByKey.get("5-meo-xxt"), "5-meo-xxt");
   assert.equal(slugByKey.get("amanita"), "amanita");
   assert.equal(slugByKey.get("salvia"), "salvia");
+  assert.equal(slugByKey.get("ibogaine"), "ibogaine");
+  assert.equal(slugByKey.get("kanna"), "kanna");
+  assert.equal(slugByKey.get("pregabalin"), "pregabalin");
+  assert.equal(slugByKey.get("kava"), "kava");
+  assert.equal(slugByKey.get("pcp"), "pcp");
+  assert.equal(slugByKey.get("methylphenidate"), "methylphenidate");
+  assert.equal(slugByKey.get("tusi"), "tusi");
+  assert.equal(slugByKey.get("kambo"), "kambo");
 
   const slugs = [...new Set(slugByKey.values())].sort();
-  assert.equal(slugs.length, 31, "expected 31 unique hologram slugs");
+  assert.equal(slugs.length, 39, "expected 39 unique hologram slugs");
 
   for (const [key, slug] of slugByKey.entries()) {
     const pngUrl = new URL(`public/assets/holograms/${slug}.png`, webRoot);
@@ -414,8 +422,18 @@ test("card-feel drives hologram sheen on both full decks and scaled preview stac
 
 test("every substance has alpha Gain-Map HDR AVIF molecule & illustration assets wired with dynamic-range-limit", () => {
   const slugByKey = collectAllSubstanceSlugs();
+  const baseStructures = readJson(new URL("data/substances.json", sharedRoot));
+  const manifest = readJson(new URL("data/extensions/manifest.json", sharedRoot));
+  const structureKeys = new Set(Object.keys(baseStructures));
+  for (const extId of [...(manifest.substances ?? []), ...(manifest.specialCards ?? [])]) {
+    const ext = readJson(new URL(`data/extensions/substances/${extId}.json`, sharedRoot));
+    if (ext.structure?.smiles) structureKeys.add(ext.key ?? extId);
+  }
+  assert.equal(structureKeys.size, 37, "expected 37 structure-bearing substances");
+
   for (const [key, slug] of slugByKey.entries()) {
-    for (const kind of ["molecules", "holograms"]) {
+    const kinds = structureKeys.has(key) ? ["molecules", "holograms"] : ["holograms"];
+    for (const kind of kinds) {
       const avifUrl = new URL(`public/assets/hdr/${kind}/${slug}.avif`, webRoot);
       assert.ok(
         existsSync(avifUrl),

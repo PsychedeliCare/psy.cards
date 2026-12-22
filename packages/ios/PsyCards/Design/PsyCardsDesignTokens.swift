@@ -15,6 +15,8 @@ enum PsyCardsColors {
     static let opioid = Color(hex: 0xB881B9)
     static let cannabinoid = Color(hex: 0xDD568C)
     static let antidepressant = Color(hex: 0x7D8BBD)
+    static let mixture = Color(hex: 0xE862C4)
+    static let nonPsychoactive = Color(hex: 0x3AC2A0)
 
     static let safe = Color(hex: 0x35AFFF)
     static let synergy = Color(hex: 0x0A89DD)
@@ -42,6 +44,8 @@ enum PsyCardsColors {
         case "opioid": opioid
         case "cannabinoid": cannabinoid
         case "antidepressant": antidepressant
+        case "mixture": mixture
+        case "non-psychoactive": nonPsychoactive
         default: fgMute
         }
     }
@@ -140,6 +144,17 @@ enum PsyCardsColors {
     /// 155° gradient for the coloured outer frame wrapping substance cards and popovers.
     static func frameGradient(_ group: String, side: CardSide = .front, unreviewed: Bool = false) -> LinearGradient {
         let hue = side == .back ? backFrameHue(group, unreviewed: unreviewed) : frameHue(group, unreviewed: unreviewed)
+        if side == .front && group == "mixture" && !unreviewed {
+            return LinearGradient(
+                stops: [
+                    .init(color: hue.mix(with: dissociative, by: 0.22, in: .perceptual), location: 0),
+                    .init(color: hue, location: 0.48),
+                    .init(color: hue.mix(with: empathogen, by: 0.20, in: .perceptual), location: 1),
+                ],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
+        }
         let darkenTop = side == .back ? 0.08 : 0.05
         let darkenBottom = side == .back ? 0.18 : 0.14
         return LinearGradient(
@@ -223,6 +238,8 @@ enum PsyCardsColors {
         case "opioid": "pills.fill"
         case "cannabinoid": "leaf.fill"
         case "antidepressant": "brain.head.profile"
+        case "mixture": "flask.fill"
+        case "non-psychoactive": "drop.fill"
         default: "circle.hexagongrid.fill"
         }
     }

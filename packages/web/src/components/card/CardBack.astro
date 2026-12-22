@@ -32,6 +32,15 @@ const hiddenAvoid = data.avoid.length - shownAvoid.length;
 const MAX_CAUTION = 6;
 const shownCaution = data.caution.slice(0, data.caution.length > MAX_CAUTION + 1 ? MAX_CAUTION : undefined);
 const hiddenCaution = data.caution.length - shownCaution.length;
+const contraindications = data.excludeFromMatrix ? c.contraindications : undefined;
+const avoidTitleKey = data.excludeFromMatrix
+  ? data.cardKind === "mixture"
+    ? "cardKinds.mixtureAvoidTitle"
+    : "cardKinds.contraindicationsTitle"
+  : "card.avoid";
+const avoidBtnKey = data.excludeFromMatrix ? "cardKinds.contraindicationsBtn" : "substanceCard.combos";
+const statusIconFor = (key?: "dangerous" | "serotoninsyndrome" | "unsafe") =>
+  key === "serotoninsyndrome" ? "flash" : key === "unsafe" ? "heartbeat" : "warning-octagon";
 
 const aboutPopover = `${uid}-pop-about`;
 const combosPopover = `${uid}-pop-combos`;
@@ -93,20 +102,58 @@ const versionDate =
       <div class="psy-tile__head">
         <h3 id={`${uid}-avoid`}>
           <Icon name="ph:prohibit-fill" aria-hidden="true" />
-          {t(locale, ui, "card.avoid")}
+          {t(locale, ui, avoidTitleKey)}
         </h3>
         <button
           type="button"
           class="psy-chip-btn psy-tap"
           popovertarget={combosPopover}
-          aria-label={t(locale, ui, "substanceCard.combos")}
+          aria-label={t(locale, ui, avoidBtnKey)}
         >
-          {t(locale, ui, "substanceCard.combos")}
+          {t(locale, ui, avoidBtnKey)}
           <Icon name="ph:caret-right-bold" aria-hidden="true" />
         </button>
       </div>
       <div class="psy-avoid-body">
-        {data.avoid.length > 0 ? (
+        {contraindications ? (
+          <>
+            <ul class="psy-avoid">
+              {contraindications.avoid.map((item) => {
+                const statusKey = item.statusKey ?? "dangerous";
+                const targetHref = item.targetSlug ? localePath(locale, `/${item.targetSlug}`) : undefined;
+                return (
+                  <li class={`status-${statusKey}`}>
+                    {targetHref ? (
+                      <a
+                        href={targetHref}
+                        data-substance={targetHref}
+                        class="psy-avoid__chip status-surface cell-text"
+                        title={item.note ?? item.label}
+                      >
+                        <StatusIcon name={statusIconFor(statusKey)} size="1.05em" />
+                        {item.label}
+                      </a>
+                    ) : (
+                      <span
+                        class="psy-avoid__chip status-surface cell-text"
+                        title={item.note ?? item.label}
+                      >
+                        <StatusIcon name={statusIconFor(statusKey)} size="1.05em" />
+                        {item.label}
+                      </span>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+            {contraindications.caution && contraindications.caution.length > 0 && (
+              <p class="psy-tile__text psy-tile__text--small psy-caution">
+                <strong>{t(locale, ui, "card.caution")}:</strong>{" "}
+                {contraindications.caution.join(", ")}
+              </p>
+            )}
+          </>
+        ) : data.avoid.length > 0 ? (
           <ul class="psy-avoid">
             {shownAvoid.map((combo) => {
               const comboUnreviewed = isUnreviewed(combo.review);

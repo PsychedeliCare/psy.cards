@@ -4,6 +4,7 @@ import { openToolModalFromHref } from "./tool-modal.ts";
 import { lockPageScroll, unlockPageScroll } from "./scroll-lock.ts";
 import { getPageI18n, getUiString } from "../i18n/client";
 import type { GroupName } from "../data/config";
+import type { CardGroupOrKind, CardKind } from "../../../../packages/shared/lib/extension-types";
 import { loadSearchPack, prefetchSearchPack } from "../lib/data-client";
 import type { SearchPackItem } from "../lib/data-pack-types";
 
@@ -41,7 +42,8 @@ type SearchItem = {
   aliases: string[];
   keywords: string[];
   statusKey?: string;
-  group?: GroupName;
+  group?: CardGroupOrKind;
+  cardKind?: CardKind;
   hue?: string;
   pairKeys?: [string, string];
   featured?: boolean;
@@ -287,6 +289,7 @@ function hydrateSearchItem(item: SearchPackItem): SearchItem {
     keywords: item.keywords,
     statusKey: item.statusKey,
     group: item.group,
+    cardKind: item.cardKind,
     hue: item.hue,
     pairKeys: item.pairKeys,
     featured: item.featured,
@@ -573,6 +576,11 @@ export function initSearchPalette(): void {
         typeBadge.className = "search-palette__result-type";
         typeBadge.textContent = item.typeLabel;
         titleRow.appendChild(typeBadge);
+      } else if (item.kind === "substance" && item.cardKind && item.cardKind !== "substance") {
+        const specialBadge = document.createElement("span");
+        specialBadge.className = "search-palette__result-type search-palette__result-type--special";
+        specialBadge.textContent = item.typeLabel;
+        titleRow.appendChild(specialBadge);
       }
 
       if (item.unreviewed) {

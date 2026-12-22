@@ -347,5 +347,355 @@
         "label": "Dysphorie ou panique"
       }
     ]
+  },
+  "ibogaine": {
+    "key": "Peut provoquer un arrêt cardiaque même à dose médicale — et fait chuter la tolérance aux opioïdes si vite que votre dose habituelle peut tuer.",
+    "dose": "Ibogaïne HCl purifiée uniquement (mg/kg ; les cliniques font d'abord une dose-test de 1–3 mg/kg sous ECG). Écorce brute (~2–6 % d'alcaloïdes) et extraits TA varient énormément.",
+    "prepare": "Jamais sans ECG 12 dérivations, dosage sanguin potassium/magnésium, suivi cardiaque continu et 48 h d'encadrement médical sobre.",
+    "marginNote": "Marge cardiaque étroite — arythmies QTc mortelles rapportées à dose thérapeutique",
+    "spacing": {
+      "value": "Mois+",
+      "label": "récupération médicale",
+      "text": "Son métabolite actif, la noribogaïne, reste des jours dans le corps (demi-vie 24–50 h), prolongeant l'allongement du QTc et l'insomnie bien après les visions."
+    },
+    "dependence": "Non addictive ; étudiée médicalement pour interrompre une dépendance, jamais en prises répétées.",
+    "risks": [
+      {
+        "icon": "heartbeat-fill",
+        "title": "Arrêt cardiaque (QTc)",
+        "text": "Bloque les canaux potassiques hERG du cœur, allongeant le QTc sur plusieurs jours avec risque mortel de torsades de pointes."
+      },
+      {
+        "icon": "skull-fill",
+        "title": "Tolérance opioïde remise à zéro",
+        "text": "Effondre la tolérance aux opioïdes : en prendre pendant ou reprendre sa dose habituelle après provoque une surdose rapidement mortelle."
+      },
+      {
+        "icon": "scales-fill",
+        "title": "Écorce vs HCl pur",
+        "text": "Écorce (~2–7 % d'ibogaïne), extraits TA (~40–60 %) et HCl pur diffèrent jusqu'à 30× ; exposition doublée chez les métaboliseurs lents CYP2D6."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Malaise, pouls irrégulier ou lent, palpitations, douleur thoracique",
+        "Ataxie extrême, vomissements incoercibles, incapacité à tenir debout",
+        "Respiration lente ou arrêt respiratoire (surtout si un opioïde a été pris)"
+      ],
+      "actions": [
+        "Appelez immédiatement le 112 en précisant « ibogaïne — haut risque de QT long / torsades de pointes »",
+        "Gardez allongé·e en PLS pour éviter l'inhalation de vomissements ; tenez-vous prêt·e à masser le cœur",
+        "Administrez aussi de la naloxone si un opioïde a pu être pris"
+      ]
+    },
+    "effects": [
+      {
+        "icon": "eye-fill",
+        "label": "Visions éveillées"
+      },
+      {
+        "icon": "person-simple-run-fill",
+        "label": "Ataxie sévère"
+      },
+      {
+        "icon": "smiley-sad-fill",
+        "label": "Nausées et vomissements"
+      },
+      {
+        "icon": "clock-countdown-fill",
+        "label": "Durée 24–36 h"
+      }
+    ]
+  },
+  "kanna": {
+    "key": "Vendu légalement comme complément végétal, mais agit fortement sur la sérotonine : jamais avec IMAO, MDMA, x-MMC ou ISRS.",
+    "dose": "Le graphique indique l'extrait standardisé (~3–5 % d'alcaloïdes ; Zembrin : 25–50 mg oral). La plante brute fermentée (« kougoed ») demande ~5–10× plus (250–500 mg oral) ; ne sniffez jamais la plante brute.",
+    "prepare": "Vérifiez s'il s'agit de plante brute ou d'extrait standardisé (ex. MT55) et pesez au milligramme. Évitez les « gélules festives » multi-ingrédients.",
+    "spacing": {
+      "value": "Plusieurs jours",
+      "label": "entre deux prises",
+      "text": "Les prises rapprochées d'extrait fort installent une tolérance sérotoninergique et peuvent laisser fatigue, maux de tête ou humeur plate."
+    },
+    "dependence": "Faible potentiel de dépendance ; l'usage quotidien d'extrait peut créer une légère tolérance et une baisse d'humeur passagère à l'arrêt.",
+    "risks": [
+      {
+        "icon": "lightning-fill",
+        "title": "Syndrome sérotoninergique",
+        "text": "Bloque fortement le SERT et libère des monoamines : danger réel de toxicité sérotoninergique avec IMAO, MDMA, x-MMC, DXM, tramadol ou ISRS."
+      },
+      {
+        "icon": "scales-fill",
+        "title": "Extrait vs plante brute",
+        "text": "Les extraits à 5 % de mésembrine sont 5–10× plus forts que la plante ; les doser comme de l'herbe brute cause fortes nausées, vertiges et panique."
+      },
+      {
+        "icon": "wind-fill",
+        "title": "Sniff et gélules festives",
+        "text": "Sniffer la plante brute lèse le nez (fibres et oxalates), et les « party pills » légales cachent parfois des stimulants non déclarés."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Tremblements, sueurs abondantes, muscles rigides ou secousses, fièvre (syndrome sérotoninergique)",
+        "Vertiges intenses, cœur rapide, bouffées de chaleur, fortes nausées ou vomissements",
+        "Agitation, confusion ou panique après un extrait ou un mélange"
+      ],
+      "actions": [
+        "Appelez vite le 112 si fièvre, rigidité musculaire, tremblements ou confusion — citez tous les produits et médicaments pris",
+        "Installez au frais et au calme ; rafraîchissez avec des linges humides si surchauffe",
+        "Asseyez ou mettez en PLS en cas de vertiges ou de vomissements"
+      ]
+    },
+    "effects": [
+      {
+        "icon": "smiley-fill",
+        "label": "Humeur chaleureuse"
+      },
+      {
+        "icon": "cloud-fill",
+        "label": "Apaisement anxieux"
+      },
+      {
+        "icon": "heart-fill",
+        "label": "Sociabilité"
+      },
+      {
+        "icon": "hand-fill",
+        "label": "Chaleur tactile"
+      }
+    ]
+  },
+  "pregabalin": {
+    "key": "Jamais avec opioïdes, benzos, GHB ou alcool — et attendez 2 heures complètes avant d'en reprendre.",
+    "dose": "Prégabaline avalée : 75–150 mg légère, 150–300 mg courante. Au-delà de 300 mg : fortes pertes d'équilibre et secousses. La gabapentine se dose plus haut (300–900 mg).",
+    "prepare": "Vérifiez les blisters scellés : les gélules « 300 mg » en vrac peuvent être contrefaites. Ne sniffez pas la poudre et prévoyez le retour.",
+    "spacing": {
+      "value": "≥ 1 sem.",
+      "label": "entre deux prises",
+      "text": "La tolérance monte en quelques jours. N'arrêtez jamais un usage quotidien brutalement : diminuez avec un médecin pour éviter les convulsions."
+    },
+    "dependence": "Tolérance rapide ; l'arrêt brutal après usage quotidien peut causer anxiété sévère, insomnie et convulsions.",
+    "risks": [
+      {
+        "icon": "wind-fill",
+        "title": "Arrêt respiratoire",
+        "text": "Annule la tolérance aux opioïdes et s'ajoute aux benzos, au GHB et à l'alcool : cause majeure d'overdoses mortelles en Europe."
+      },
+      {
+        "icon": "clock-fill",
+        "title": "Montée lente et chutes",
+        "text": "Le pic met 1–2 h à arriver. Redoser trop tôt mène au trou noir, à l'ataxie sévère et aux secousses musculaires."
+      },
+      {
+        "icon": "lightning-fill",
+        "title": "Convulsions",
+        "text": "Peut paradoxalement déclencher des convulsions en forte surdose — ainsi qu'en cas de sevrage brutal."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Impossible à réveiller ; souffle lent, faible ou ronflant",
+        "Violentes secousses musculaires, malaise ou convulsions",
+        "Confusion sévère, vision double, incapable de tenir debout"
+      ],
+      "actions": [
+        "Appelez le 112 si souffle lent, convulsions ou réveil impossible",
+        "Donnez la naloxone aussitôt si un opioïde a pu être pris",
+        "PLS si la personne somnole ou est inconsciente, et restez avec elle"
+      ]
+    },
+    "effects": [
+      {
+        "icon": "smiley-fill",
+        "label": "Anxiolyse"
+      },
+      {
+        "icon": "users-fill",
+        "label": "Désinhibition"
+      },
+      {
+        "icon": "moon-fill",
+        "label": "Sédation"
+      },
+      {
+        "icon": "cloud-fill",
+        "label": "Vertiges et ataxie"
+      }
+    ]
+  },
+  "kava": {
+    "key": "Uniquement de la racine « noble » pelée préparée à l'eau, et jamais avec de l'alcool.",
+    "dose": "Dosez en kavalactones : 100–200 mg courant (≤ 250 mg/jour). Racine noble filtrée à l'eau : 15–35 g en 1–3 bols espacés de 15–20 min.",
+    "prepare": "Choisissez une racine noble certifiée (évitez variétés « tudei », tiges et extraits aux solvants). Estomac léger ; sans alcool ni paracétamol.",
+    "spacing": {
+      "value": "Pauses",
+      "label": "pour la peau et le foie",
+      "text": "Peu addictif, mais en boire beaucoup chaque jour rend la peau sèche et squameuse (dermopathie réversible à l'arrêt)."
+    },
+    "dependence": "Dépendance physique très faible ; pas de sevrage classique.",
+    "risks": [
+      {
+        "icon": "wine-fill",
+        "title": "Alcool et dépresseurs",
+        "text": "Avec l'alcool, l'ivresse et le risque pour le foie augmentent fortement. Avec benzos ou somnifères : sédation profonde."
+      },
+      {
+        "icon": "leaf-fill",
+        "title": "Foie",
+        "text": "Rares atteintes graves liées aux extraits aux solvants, au kava « tudei » ou aux parties aériennes. Arrêtez si urines foncées ou yeux jaunes."
+      },
+      {
+        "icon": "pill-fill",
+        "title": "Médicaments et peau",
+        "text": "Freine plusieurs enzymes CYP du foie, augmentant le taux de nombreux traitements. À haute dose chronique : peau sèche et écailleuse."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Marche impossible, vision double, forte somnolence",
+        "Vomissements répétés et vertiges",
+        "Signes tardifs : urines foncées, peau ou yeux jaunes, fatigue anormale"
+      ],
+      "actions": [
+        "Arrêtez d'en boire ; repos sur le côté (PLS si forte somnolence)",
+        "Appelez le 112 en cas de mélange alcool/médicaments avec réveil difficile",
+        "Consultez vite si jaunisse, urines foncées ou douleurs abdominales"
+      ]
+    },
+    "effects": [
+      {
+        "icon": "smiley-fill",
+        "label": "Calme et esprit clair"
+      },
+      {
+        "icon": "person-simple-fill",
+        "label": "Détente musculaire"
+      },
+      {
+        "icon": "chat-circle-dots-fill",
+        "label": "Sociabilité"
+      },
+      {
+        "icon": "moon-fill",
+        "label": "Légère sédation"
+      }
+    ]
+  },
+  "pcp": {
+    "key": "Actif au milligramme près et lent à monter par voie orale : ne dosez jamais à l'œil et ne redosez pas tôt.",
+    "dose": "Dosage volumétrique liquide pour les poudres (3-HO-PCP : 2–6 mg ; 3-MeO-PCP : 4–8 mg). Cigarettes « wet »/« sherm » imprévisibles : une petite bouffée, attendez 20 min.",
+    "prepare": "À l'intérieur avec un·e sitter sobre, mettez le reste hors de portée, et ne mélangez jamais avec alcool, opioïdes ou stimulants.",
+    "marginNote": "Actif dès quelques milligrammes — la moindre erreur de pesée ou cigarette trempée mène au surdosage",
+    "spacing": {
+      "value": "Rarement",
+      "label": "des semaines d'intervalle",
+      "text": "La longue demi-vie (12–48 h) s'accumule sur plusieurs jours : enchaîner déclenche psychose maniaque sévère et atteinte vésicale/musculaire."
+    },
+    "dependence": "Forte illusion de sobriété et redosage compulsif entraînant vite des sessions de plusieurs jours.",
+    "risks": [
+      {
+        "icon": "scales-fill",
+        "title": "Surdosage au mg et « wet »",
+        "text": "Les poudres 3-MeO/3-HO-PCP dosées à l'œil ou les cigarettes « sherm » délivrent des doses écrasantes et imprévisibles."
+      },
+      {
+        "icon": "brain-fill",
+        "title": "Manie et psychose",
+        "text": "Montée lente et illusion de sobriété poussent à redoser, causant agitation sur plusieurs jours, délires et black-out."
+      },
+      {
+        "icon": "thermometer-hot-fill",
+        "title": "Hyperthermie et muscles",
+        "text": "Agitation extrême sans perception de la douleur : risque de rhabdomyolyse (insuffisance rénale), convulsions et surchauffe."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Agitation extrême, paranoïa ou confusion violente",
+        "Température très élevée, rigidité musculaire, convulsions",
+        "Inconscience ou respiration lente (surtout 3-HO-PCP ou avec dépresseurs)"
+      ],
+      "actions": [
+        "Appelez le 112 pour convulsions, surchauffe, agitation violente ou inconscience",
+        "Tamisez la lumière, coupez le bruit, laissez de l'espace — ne plaquez pas au sol",
+        "PLS si inconscient·e ; rafraîchissez doucement avec des linges humides"
+      ]
+    },
+    "effects": [
+      {
+        "icon": "link-break-fill",
+        "label": "Dissociation intense"
+      },
+      {
+        "icon": "bandaids-fill",
+        "label": "Analgésie profonde"
+      },
+      {
+        "icon": "lightning-fill",
+        "label": "Stimulation maniaque"
+      },
+      {
+        "icon": "smiley-nervous-fill",
+        "label": "Confusion"
+      }
+    ]
+  },
+  "methylphenidate": {
+    "key": "N'écrasez ni ne sniffez les comprimés LP, et évitez l'alcool : ensemble ils forment de l'éthylphénidate et fatiguent le cœur.",
+    "dose": "Oral libération immédiate : 10–20 mg courant. Focalin (dexméthylphénidate) est 2× plus fort. Avalez Concerta/Medikinet entier (8–12 h).",
+    "prepare": "Mangez avant, buvez par gorgées, prévoyez de dormir, ne partagez jamais de paille et n'injectez jamais de comprimés.",
+    "spacing": {
+      "value": "Jours de pause",
+      "label": "entre usages non médicaux",
+      "text": "Évitez les nuits blanches à redoser : le manque de sommeil aggrave vite descente, anxiété, paranoïa et charge cardiaque."
+    },
+    "dependence": "Risque modéré par voie orale ; en sniff, montée et descente rapides poussent au redosage compulsif.",
+    "risks": [
+      {
+        "icon": "pill-fill",
+        "title": "Écraser LP et excipients",
+        "text": "Écraser Concerta/LP libère toute la dose 12 h d'un coup. Talc et polymères abîment le nez et détruisent les poumons si injectés."
+      },
+      {
+        "icon": "wine-fill",
+        "title": "Alcool → éthylphénidate",
+        "text": "Avec l'alcool, le foie forme de l'éthylphénidate et augmente le taux actif de ~40 %, masquant l'ivresse et surchargeant le cœur."
+      },
+      {
+        "icon": "heartbeat-fill",
+        "title": "Cœur et IMAO",
+        "text": "Crise hypertensive grave avec les IMAO ; forte contrainte cardiovasculaire avec cocaïne, speed ou cathinones."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Douleur thoracique, cœur très rapide ou irrégulier",
+        "Agitation sévère, panique, hallucinations ou tremblements",
+        "Température très élevée, poussée hypertensive, convulsions"
+      ],
+      "actions": [
+        "Appelez le 112 si douleur thoracique, convulsions, malaise ou surchauffe (signalez LP/Concerta)",
+        "Au calme et au frais, assis·e ou allongé·e ; desserrez les vêtements",
+        "Petites gorgées d'eau ; PLS si inconscient·e"
+      ]
+    },
+    "effects": [
+      {
+        "icon": "target-fill",
+        "label": "Concentration vive"
+      },
+      {
+        "icon": "lightning-fill",
+        "label": "Éveil marqué"
+      },
+      {
+        "icon": "fork-knife-fill",
+        "label": "Coupe-faim"
+      },
+      {
+        "icon": "heartbeat-fill",
+        "label": "Pouls accéléré"
+      }
+    ]
   }
 }

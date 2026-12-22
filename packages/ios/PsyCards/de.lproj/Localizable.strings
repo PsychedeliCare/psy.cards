@@ -108,6 +108,17 @@
 "groups.empathogen" = "Empathogene";
 "groups.opioid" = "Opioide";
 "groups.cannabinoid" = "Cannabinoide";
+"cardKinds.mixture" = "Substanzgemisch";
+"cardKinds.non-psychoactive" = "Nicht psychoaktiv";
+"cardKinds.mixtureSubtitle" = "Karte Substanzgemisch";
+"cardKinds.nonPsychoactiveSubtitle" = "Karte nicht psychoaktive Substanz";
+"cardKinds.mixtureDoseTitle" = "Mix & Dosierung";
+"cardKinds.nonPsychoactiveDoseTitle" = "Anwendung & Punkte";
+"cardKinds.mixtureAvoidTitle" = "Bereits ein Mix — nicht mischen";
+"cardKinds.contraindicationsTitle" = "Gegenanzeigen & Mischkonsum";
+"cardKinds.contraindicationsBtn" = "Details";
+"cardKinds.mixtureMatrixNote" = "Nicht in der Einzelsubstanz-Kombinationstabelle enthalten, da jede Charge bereits einen wechselnden Mehrfach-Cocktail enthält. Jede weitere Substanz addiert unberechenbare Wechselwirkungen.";
+"cardKinds.nonPsychoactiveMatrixNote" = "Nicht in der Kombinationstabelle psychoaktiver Substanzen enthalten, da es über periphere bioaktive Peptide statt klassischer ZNS-Psychoaktivität wirkt. Lebensgefahr entsteht vor allem durch Wasserüberladung, Herz-Kreislauf-Belastung und medizinische Gegenanzeigen.";
 "groupSummaries.stimulant" = "Rasender Herzschlag, Schwitzen, Energie, Selbstvertrauen, Wohlbefinden, Erregung, Euphorie, verminderter Appetit, zusammengebissene Kiefer, erweiterte Pupillen, Paranoia, Angst, Stimmungsschwankungen, Impotenz";
 "groupSummaries.empathogen" = "Zugehörigkeitsgefühl, Erregung, Verständnis, Schwitzen, Serotoninsyndrom, erektile Dysfunktion, Wärme, Überhitzung, Überdosis, Risiko von Dehydrierung oder Überhydrierung";
 "groupSummaries.psychedelic" = "Visuelle Störungen, spirituelle Verbundenheit, Kontrollverlust, geschärfte Sinne, geöffnete Wahrnehmungstore, Panik, Stimmungsschwankungen, Erregung, Angst, Erbrechen, psychische Gesundheitsschäden";
@@ -223,6 +234,7 @@
 "search.open" = "Öffnen";
 "search.close" = "Schließen";
 "search.tool" = "Tool";
+"search.questionnaire" = "Fragebogen";
 "modal.noteOnPair" = "Hinweis zu diesem Paar";
 "modal.smilesCitation" = "Struktur dargestellt mit SmilesDrawer";
 "status.unknown" = "Unbekannt";
@@ -437,6 +449,11 @@
 "reagents.caveats.benzodiazepines" = "Reagenztests erkennen Benzodiazepine nicht zuverlässig. Gefälschte Tabletten enthalten oft stärkere Designer-Benzos oder Nitazene/Fentanyl — Teststreifen und Labor nutzen.";
 "reagents.caveats.cannabis" = "Farbreagenzien werden bei Cannabisblüten nicht verwendet. Bei ungewöhnlich starker oder kurzer Wirkung auf synthetische Cannabinoide testen lassen.";
 "reagents.caveats.synthetic-cannabinoids" = "Standardreagenzien erkennen moderne synthetische Cannabinoide selten zuverlässig. Wenn möglich Labor-Drug-Checking nutzen.";
+"aftercare.title" = "Nachsorge & Erholung";
+"aftercare.open" = "Tests, Supplements & Nachsorge anzeigen";
+"aftercare.cautionBadge" = "Sicherheitsregel";
+"aftercare.evidenceBadge" = "Studienlage";
+"aftercare.disclaimer" = "Schadensminderung auf Basis begutachteter Studien, keine medizinische Beratung. Tier- oder Laborstudien garantieren keinen Schutz beim Menschen.";
 "body.title" = "Dein Körper";
 "body.hint" = "Dosen anpassen";
 "body.sex" = "Geschlecht";
@@ -631,3 +648,5 @@
 "extras.appsLead" = "Jede Mini-App öffnet sich direkt hier als Karte; deine Eingaben bleiben auf deinem Gerät.";
 "extras.guidesHeading" = "Guides & Bildungsmaterial";
 "extras.guidesLead" = "Interaktive Handbücher und Lernmaterialien rund um die Karten.";
+"extras.questionnairesHeading" = "Fragebögen";
+"extras.questionnairesLead" = "Validierte klinische und phänomenologische Selbstbeurteilungsskalen mit automatischer lokaler Speicherung sowie JSON- und CSV-Export.";

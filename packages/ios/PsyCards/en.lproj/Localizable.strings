@@ -108,6 +108,17 @@
 "groups.empathogen" = "Empathogens";
 "groups.opioid" = "Opioids";
 "groups.cannabinoid" = "Cannabinoids";
+"cardKinds.mixture" = "Mixture";
+"cardKinds.non-psychoactive" = "Non-psychoactive";
+"cardKinds.mixtureSubtitle" = "Unpredictable mixture card";
+"cardKinds.nonPsychoactiveSubtitle" = "Non-psychoactive substance card";
+"cardKinds.mixtureDoseTitle" = "Composition & dose";
+"cardKinds.nonPsychoactiveDoseTitle" = "Application & gates";
+"cardKinds.mixtureAvoidTitle" = "Already a mix — don't add";
+"cardKinds.contraindicationsTitle" = "Contraindications & don't mix";
+"cardKinds.contraindicationsBtn" = "Details";
+"cardKinds.mixtureMatrixNote" = "Excluded from the single-substance combination chart because every batch already contains a variable multi-drug cocktail. Adding any other substance stacks unpredictable interactions on top.";
+"cardKinds.nonPsychoactiveMatrixNote" = "Excluded from the psychoactive combination chart because it acts via peripheral bioactive peptides rather than classical CNS psychoactivity. Its critical dangers stem from fluid/electrolyte overload, cardiovascular strain, and medical or drug contraindications.";
 "groupSummaries.stimulant" = "Racing heartbeat, sweating, energy, confidence, well-being, arousal, euphoria, lowered appetite, clenched jaws, dilated pupils, paranoia, anxiety, mood swings, impotence";
 "groupSummaries.empathogen" = "Belonging, arousal, understanding, sweating, serotonin syndrome, erectile dysfunction, warmth, overheat, overdose, risk of dehydration or overhydration";
 "groupSummaries.psychedelic" = "Visual disturbance, spiritual connection, loss of control, heightened senses, opened doors of perception, panic, mood swings, arousal, fear, vomiting, mental health harms";
@@ -223,6 +234,7 @@
 "search.open" = "Open";
 "search.close" = "Close";
 "search.tool" = "Tool";
+"search.questionnaire" = "Questionnaire";
 "modal.noteOnPair" = "Note on this pair";
 "modal.smilesCitation" = "Structure rendered with SmilesDrawer";
 "status.unknown" = "Unknown";
@@ -437,6 +449,11 @@
 "reagents.caveats.benzodiazepines" = "Reagent kits do not reliably identify benzodiazepines or pressed pills. Pressed pills often contain stronger designer benzos or nitazenes/fentanyl — use test strips and lab checking.";
 "reagents.caveats.cannabis" = "Standard colorimetric reagents are not used for cannabis flower. If effects feel unusually intense or short-lived, consider lab testing for synthetic cannabinoids.";
 "reagents.caveats.synthetic-cannabinoids" = "Standard reagent kits rarely identify modern synthetic cannabinoids reliably, especially sprayed onto plant matter or in vape liquids. Use lab drug checking when available.";
+"aftercare.title" = "Aftercare & recovery";
+"aftercare.open" = "View testing, supplements & aftercare";
+"aftercare.cautionBadge" = "Safety rule";
+"aftercare.evidenceBadge" = "Evidence";
+"aftercare.disclaimer" = "Peer-reviewed harm-reduction context, not medical advice. Animal or preclinical studies do not guarantee protection in humans.";
 "body.title" = "Your body";
 "body.hint" = "Personalise doses";
 "body.sex" = "Sex";
@@ -631,3 +648,5 @@
 "extras.appsLead" = "Every mini-app opens right here as a card and keeps what you enter on your device.";
 "extras.guidesHeading" = "Guides & educational material";
 "extras.guidesLead" = "Interactive handbooks and reading material built alongside the cards.";
+"extras.questionnairesHeading" = "Questionnaires";
+"extras.questionnairesLead" = "Validated clinical and phenomenological self-report scales, autosaved locally in your browser with JSON and CSV export.";

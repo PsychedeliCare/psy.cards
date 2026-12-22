@@ -51,6 +51,8 @@ struct SubstanceCardData: Codable, Hashable, Sendable, Identifiable, ReviewBeari
     var key: String
     var slug: String
     var group: String
+    var cardKind: String?
+    var excludeFromMatrix: Bool?
     var origin: String?
     var verificationStatus: String?
     var peerReviewed: Bool?
@@ -73,10 +75,14 @@ struct SubstanceCardData: Codable, Hashable, Sendable, Identifiable, ReviewBeari
     var avoid: [AvoidCombo]
     var caution: [AvoidCombo]?
     var reagents: SubstanceReagents?
+    var aftercare: [AftercareItem]?
     var sources: [CardSource]
     var details: CardDetails
 
     var id: String { key }
+    var resolvedCardKind: String { cardKind ?? "substance" }
+    var isSpecialCard: Bool { resolvedCardKind != "substance" }
+    var isExcludedFromMatrix: Bool { excludeFromMatrix ?? false }
     var hasTiming: Bool { timing.onset != nil || timing.duration != nil || timing.after != nil }
     var cautionList: [AvoidCombo] { caution ?? [] }
     var allDoseCharts: [DoseChart] {
@@ -104,6 +110,29 @@ struct ReagentReaction: Codable, Hashable, Sendable, Identifiable {
     var id: String { reagent }
 }
 
+struct AftercareItem: Codable, Hashable, Sendable, Identifiable {
+    var id: String
+    var icon: String?
+    var title: String
+    var text: String
+    var note: String?
+    var noteKind: String?
+    var sources: [AftercareCitation]
+
+    var isCaution: Bool { noteKind == "caution" }
+}
+
+struct AftercareCitation: Codable, Hashable, Sendable, Identifiable {
+    var id: String
+    var label: String
+    var author: String?
+    var title: String?
+    var publication: String?
+    var url: String
+
+    var link: URL? { URL(string: url) }
+}
+
 struct Neuroplasticity: Codable, Hashable, Sendable {
     var window: PlasticityWindow?
     var findings: [PlasticityFinding]
@@ -127,6 +156,8 @@ struct PlasticityFinding: Codable, Hashable, Sendable, Identifiable {
 }
 
 struct CardContent: Codable, Hashable, Sendable {
+    var key: String?
+    var breakdown: [BreakdownRow]?
     var dose: String?
     var prepare: String?
     var marginNote: String?
@@ -135,6 +166,30 @@ struct CardContent: Codable, Hashable, Sendable {
     var risks: [RiskItem]?
     var overdose: Overdose?
     var effects: [CardEffect]?
+    var contraindications: ContraindicationsBlock?
+}
+
+struct BreakdownRow: Codable, Hashable, Sendable, Identifiable {
+    var label: String
+    var value: String
+
+    var id: String { label }
+}
+
+struct ContraindicationItem: Codable, Hashable, Sendable, Identifiable {
+    var label: String
+    var statusKey: String?
+    var targetSlug: String?
+    var note: String?
+
+    var id: String { label }
+    var resolvedStatusKey: String { statusKey ?? "dangerous" }
+}
+
+struct ContraindicationsBlock: Codable, Hashable, Sendable {
+    var avoid: [ContraindicationItem]
+    var caution: [String]?
+    var note: String?
 }
 
 /// An effect on the card front (authored with its Phosphor icon).

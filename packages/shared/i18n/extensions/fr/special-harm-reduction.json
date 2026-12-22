@@ -1,0 +1,156 @@
+{
+  "tusi": {
+    "key": "Ni 2C-B ni cocaïne : chaque lot rose est un cocktail inconnu de kétamine, MDMA et stimulants.",
+    "breakdown": [
+      { "label": "Kétamine + MDMA", "value": "Base de la majorité des analyses" },
+      { "label": "Caféine / cathinones / meth", "value": "Stimulants et coupes fréquents" },
+      { "label": "Vrai 2C-B", "value": "Presque jamais présent (<5 %)" }
+    ],
+    "dose": "Aucune dose standard fiable : les ratios changent d'un sachet à l'autre. En cas d'usage, tester 5–10 mg et attendre 45 min.",
+    "prepare": "Les réactifs en gouttes échouent : le colorant rose et la MDMA masquent le reste. Privilégier l'analyse en labo et les bandelettes fentanyl/nitazènes.",
+    "marginNote": "Cocktail multi-drogues imprévisible — les ratios LD50 par substance ne s'appliquent pas",
+    "spacing": {
+      "value": "4–6 semaines",
+      "label": "entre les prises",
+      "text": "La plupart des lots contiennent MDMA et kétamine : rapprocher les prises épuise la sérotonine et expose la vessie."
+    },
+    "dependence": "Tolérance rapide à la kétamine et fort craving lié aux stimulants au cours de la soirée.",
+    "risks": [
+      {
+        "icon": "shuffle-bold",
+        "title": "Conflit d'effets masqués",
+        "text": "Les stimulants cachent la dissociation, tandis que la kétamine masque la surchauffe et l'emballement cardiaque."
+      },
+      {
+        "icon": "flask-fill",
+        "title": "Tests réactifs aveugles",
+        "text": "Le colorant et le mélange faussent les tests colorimétriques ; présence possible de cathinones, meth ou opioïdes."
+      },
+      {
+        "icon": "wind-fill",
+        "title": "Nez et vessie",
+        "text": "Les poudres teintées et parfumées irritent les muqueuses ; ne jamais partager sa paille (VHC) ; risque vésical lié à la kétamine."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Douleur thoracique, cœur qui s'emballe, surchauffe ou rigidité",
+        "Effondrement soudain, incapacité à bouger ou respiration lente",
+        "Panique extrême, confusion, convulsions ou vomissements sous sédation"
+      ],
+      "actions": [
+        "Appeler le 112 en précisant « tusi / cocaïne rose — mélange kétamine + stimulants »",
+        "Administrer de la naloxone si la respiration ralentit ; position latérale de sécurité",
+        "En cas de surchauffe ou d'agitation, rafraîchir au calme sans laisser seul"
+      ]
+    },
+    "effects": [
+      {
+        "icon": "link-break-fill",
+        "label": "Dissociation confuse"
+      },
+      {
+        "icon": "lightning-fill",
+        "label": "Stimulation nerveuse"
+      },
+      {
+        "icon": "heartbeat-fill",
+        "label": "Pouls accéléré"
+      },
+      {
+        "icon": "repeat-bold",
+        "label": "Envie de redoser"
+      }
+    ],
+    "contraindications": {
+      "avoid": [
+        { "label": "Alcool", "statusKey": "dangerous", "targetSlug": "alcohol", "note": "Vomissements sévères, trou noir et risque d'inhalation avec la kétamine" },
+        { "label": "GHB / GBL", "statusKey": "dangerous", "targetSlug": "ghb-gbl", "note": "Perte de connaissance et détresse respiratoire avec la kétamine" },
+        { "label": "Opioïdes", "statusKey": "dangerous", "targetSlug": "opioids", "note": "Dépression respiratoire mortelle avec la kétamine ou des coupes sédatives" },
+        { "label": "IMAO", "statusKey": "serotoninsyndrome", "targetSlug": "maois", "note": "Syndrome sérotoninergique et crise hypertensive avec MDMA/cathinones" },
+        { "label": "MDMA / x-MMC", "statusKey": "dangerous", "targetSlug": "mdma", "note": "Cumul caché de MDMA/cathinones : hyperthermie et arythmies" },
+        { "label": "Cocaïne / speed", "statusKey": "unsafe", "targetSlug": "cocaine", "note": "Pics de tension, vasoconstriction et surcharge cardiaque" },
+        { "label": "Benzodiazépines", "statusKey": "unsafe", "targetSlug": "benzodiazepines", "note": "Sédation accrue et perte des réflexes des voies respiratoires" }
+      ],
+      "caution": ["ISRS", "Tramadol", "DXM", "Kétamine"],
+      "note": "Le tusi associe déjà stimulants et dissociatifs dans un même sachet. Ajouter alcool, GHB, opioïdes ou stimulants est une cause majeure d'urgences."
+    }
+  },
+  "kambo": {
+    "key": "Non psychédélique — et boire des litres d'eau pour la purge peut provoquer un œdème cérébral mortel.",
+    "breakdown": [
+      { "label": "1 point test d'abord", "value": "Observer la réaction 5–10 min" },
+      { "label": "2–5 points brûlés", "value": "Points cutanés superficiels (jamais avalé)" },
+      { "label": "Plafond strict d'eau", "value": "Max 1–1,5 L au total (jamais 3–6 L)" }
+    ],
+    "dose": "Concentration variable selon le bâtonnet. Exiger 1 point test ; essuyer immédiatement les points en cas de douleur thoracique ou malaise.",
+    "prepare": "Signaler tout traitement ou antécédent. Boire ≤1,5 L au total avec électrolytes — refuser toute consigne de boire 3+ litres ou de jeûner longtemps.",
+    "marginNote": "Décès documentés par hyponatrémie aiguë (SIADH), rupture de l'œsophage et arrêt cardiaque",
+    "spacing": {
+      "value": "Rarement",
+      "label": "pas de cures répétées",
+      "text": "Enchaîner les purges sur plusieurs jours épuise les électrolytes, fatigue le cœur et le foie, et favorise infections et cicatrices."
+    },
+    "dependence": "Aucune : nausées violentes, bouffées de chaleur et purge dissuadent tout usage répété.",
+    "risks": [
+      {
+        "icon": "drop-fill",
+        "title": "Intoxication à l'eau (SIADH)",
+        "text": "Les peptides retiennent l'eau : boire plusieurs litres fait chuter le sodium sanguin (convulsions, œdème cérébral, décès)."
+      },
+      {
+        "icon": "heartbeat-fill",
+        "title": "Cœur et vaisseaux",
+        "text": "Chutes et pics brutaux de tension avec tachycardie : risque d'arythmie, syncope ou arrêt cardiaque."
+      },
+      {
+        "icon": "warning-fill",
+        "title": "Œsophage et foie",
+        "text": "Des haut-le-cœur violents ont déchiré l'œsophage (syndrome de Boerhaave) ; cas d'hépatite toxique et d'infections des brûlures."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Confusion, maux de tête intenses, crampes ou convulsions (manque de sodium)",
+        "Douleur vive à la poitrine ou au dos après vomissements, gêne respiratoire",
+        "Perte de connaissance, pouls irrégulier ou confusion durant >45 minutes"
+      ],
+      "actions": [
+        "Essuyer immédiatement tous les points de kambo avec un linge humide",
+        "ARRÊTER toute prise d'eau immédiatement — ne jamais refaire boire",
+        "Appeler le 112 en signalant le kambo et le volume total d'eau bu"
+      ]
+    },
+    "effects": [
+      {
+        "icon": "thermometer-hot-fill",
+        "label": "Chaleur et flush intense"
+      },
+      {
+        "icon": "heartbeat-fill",
+        "label": "Cœur battant fort"
+      },
+      {
+        "icon": "smiley-sad-fill",
+        "label": "Purge et vomissements"
+      },
+      {
+        "icon": "cloud-fill",
+        "label": "Vertiges et gonflement"
+      }
+    ],
+    "contraindications": {
+      "avoid": [
+        { "label": ">1,5 L d'eau / jeûne", "statusKey": "dangerous", "note": "Provoque hyponatrémie de dilution, SIADH et œdème cérébral mortel" },
+        { "label": "Cœur / tension / anévrisme", "statusKey": "dangerous", "note": "Vasodilatation brutale et tachycardie : risque d'arrêt cardiaque ou rupture vasculaire" },
+        { "label": "Ibogaïne", "statusKey": "dangerous", "note": "Perte d'électrolytes par la purge + allongement du QTc : arythmies mortelles" },
+        { "label": "MDMA (récente)", "statusKey": "dangerous", "targetSlug": "mdma", "note": "Aggrave le risque de SIADH / chute du sodium et la contrainte cardiaque" },
+        { "label": "Alcool / GHB / opioïdes", "statusKey": "dangerous", "targetSlug": "alcohol", "note": "Vomissements sous sédation + peptides opioïdes dermorphines : risque d'étouffement" },
+        { "label": "Grossesse / allaitement", "statusKey": "dangerous", "note": "Contractions des muscles lisses, hypotension et passage de peptides" },
+        { "label": "Œsophage / ulcères", "statusKey": "unsafe", "note": "Vomissements violents : risque de déchirure œsophagienne de Boerhaave" }
+      ],
+      "caution": ["Diurétiques & antihypertenseurs", "Benzodiazépines / sevrage", "Maladie hépatique ou rénale", "Épilepsie / insuffisance surrénale"],
+      "note": "Absent du tableau des combinaisons psychoactives, le kambo comporte des contre-indications médicales et hydriques potentiellement mortelles."
+    }
+  }
+}

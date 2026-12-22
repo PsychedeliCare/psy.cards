@@ -4,9 +4,12 @@ import combogenConfig from "../../../../combogen/config.json";
 import enTranslations from "../../../../drugs/translations/en.json";
 import {
   TRIPSIT_REVIEW_META,
+  isSpecialCardExtension,
+  type CardGroupOrKind,
+  type CardKind,
   type ReviewMeta,
 } from "../../../../packages/shared/lib/extension-types";
-import { getExtensionSubstances } from "./extensions";
+import { getExtensionSubstances, getSpecialCardExtensions } from "./extensions";
 import { keyToSlug } from "./slug";
 
 export type GroupName =
@@ -24,6 +27,16 @@ export type Column = {
   label: string;
   slug: string;
   group: GroupName;
+  review: ReviewMeta;
+};
+
+export type CardEntry = {
+  key: string;
+  label: string;
+  slug: string;
+  group: CardGroupOrKind;
+  cardKind: CardKind;
+  excludeFromMatrix: boolean;
   review: ReviewMeta;
 };
 
@@ -74,6 +87,7 @@ function buildColumns(locale: Locale): Column[] {
   const combined: Column[] = [...baseColumns];
 
   for (const ext of getExtensionSubstances()) {
+    if (isSpecialCardExtension(ext)) continue;
     const localizedLabel = bundle.drugLabels[ext.key] ?? ext.label;
     if (ext.mode === "enrich" && byKey.has(ext.key)) {
       const existing = byKey.get(ext.key)!;
@@ -88,7 +102,7 @@ function buildColumns(locale: Locale): Column[] {
       key: ext.key,
       label: localizedLabel,
       slug: ext.slug ?? keyToSlug(ext.key),
-      group: ext.group,
+      group: ext.group as GroupName,
       review: ext.review,
     };
     byKey.set(ext.key, newCol);
@@ -177,5 +191,67 @@ export const commonSubstanceKeys = [
 export const commonSubstanceKeySet = new Set<string>(commonSubstanceKeys);
 
 export function getDisplayLabel(locale: Locale, key: string): string {
-  return getDrugLabel(locale, key) ?? getColumnByKey(locale, key)?.label ?? key;
+  return getDrugLabel(locale, key) ?? getCardEntryByKey(locale, key)?.label ?? key;
+}
+
+const specialEntriesCache = new Map<Locale, CardEntry[]>();
+const allCardEntriesCache = new Map<Locale, CardEntry[]>();
+
+export function getSpecialCardEntries(locale: Locale = "en"): CardEntry[] {
+  if (!specialEntriesCache.has(locale)) {
+    const bundle = getLocaleBundle(locale);
+    const entries: CardEntry[] = getSpecialCardExtensions().map((ext) => {
+      const cardKind: CardKind = ext.cardKind ?? "mixture";
+      return {
+        key: ext.key,
+        label: bundle.drugLabels[ext.key] ?? ext.label,
+        slug: ext.slug ?? keyToSlug(ext.key),
+        group: ext.group,
+        cardKind,
+        excludeFromMatrix: true,
+        review: ext.review,
+      };
+    });
+    specialEntriesCache.set(locale, entries);
+  }
+  return specialEntriesCache.get(locale)!;
+}
+
+export function getCardEntries(locale: Locale = "en"): CardEntry[] {
+  if (!allCardEntriesCache.has(locale)) {
+    const matrixEntries: CardEntry[] = getColumns(locale).map((col) => ({
+      ...col,
+      cardKind: "substance",
+      excludeFromMatrix: false,
+    }));
+    allCardEntriesCache.set(locale, [...matrixEntries, ...getSpecialCardEntries(locale)]);
+  }
+  return allCardEntriesCache.get(locale)!;
+}
+
+export function getCardEntryBySlug(locale: Locale, slug: string): CardEntry | undefined {
+  return getCardEntries(locale).find((entry) => entry.slug === slug);
+}
+
+export function getCardEntryByKey(locale: Locale, key: string): CardEntry | undefined {
+  return getCardEntries(locale).find((entry) => entry.key === key);
+}
+
+export function getCardKindLabel(locale: Locale, cardKind: CardKind): string | undefined {
+  if (cardKind === "substance") return undefined;
+  const ui = getLocaleBundle(locale).ui as {
+    cardKinds?: Record<string, string>;
+  };
+  return ui.cardKinds?.[cardKind];
+}
+
+export function getCardGroupOrKindLabel(
+  locale: Locale,
+  entry?: Pick<CardEntry, "group" | "cardKind">
+): string | undefined {
+  if (!entry) return undefined;
+  if (entry.cardKind !== "substance") {
+    return getCardKindLabel(locale, entry.cardKind) ?? entry.cardKind;
+  }
+  return getGroupLabels(locale)[entry.group as GroupName];
 }

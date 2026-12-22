@@ -14,6 +14,7 @@ struct UniversalSearchResult: Identifiable, Hashable, Sendable {
     var matchedHint: String?
     var isUnreviewed: Bool
     var isSlangMatch: Bool
+    var cardKind: String = "substance"
     var kind: UniversalSearchResultKind
 }
 
@@ -100,6 +101,7 @@ enum UniversalSearchEngine {
             matchedHint: matchedHint,
             isUnreviewed: sub.isUnreviewed,
             isSlangMatch: false,
+            cardKind: sub.resolvedCardKind,
             kind: .substance(key: sub.key, group: sub.group)
         )
     }

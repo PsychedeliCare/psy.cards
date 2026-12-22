@@ -128,6 +128,19 @@
     "opioid": "Opioide",
     "cannabinoid": "Cannabinoide"
   },
+  "cardKinds": {
+    "mixture": "Substanzgemisch",
+    "non-psychoactive": "Nicht psychoaktiv",
+    "mixtureSubtitle": "Karte Substanzgemisch",
+    "nonPsychoactiveSubtitle": "Karte nicht psychoaktive Substanz",
+    "mixtureDoseTitle": "Mix & Dosierung",
+    "nonPsychoactiveDoseTitle": "Anwendung & Punkte",
+    "mixtureAvoidTitle": "Bereits ein Mix — nicht mischen",
+    "contraindicationsTitle": "Gegenanzeigen & Mischkonsum",
+    "contraindicationsBtn": "Details",
+    "mixtureMatrixNote": "Nicht in der Einzelsubstanz-Kombinationstabelle enthalten, da jede Charge bereits einen wechselnden Mehrfach-Cocktail enthält. Jede weitere Substanz addiert unberechenbare Wechselwirkungen.",
+    "nonPsychoactiveMatrixNote": "Nicht in der Kombinationstabelle psychoaktiver Substanzen enthalten, da es über periphere bioaktive Peptide statt klassischer ZNS-Psychoaktivität wirkt. Lebensgefahr entsteht vor allem durch Wasserüberladung, Herz-Kreislauf-Belastung und medizinische Gegenanzeigen."
+  },
   "groupSummaries": {
     "stimulant": "Rasender Herzschlag, Schwitzen, Energie, Selbstvertrauen, Wohlbefinden, Erregung, Euphorie, verminderter Appetit, zusammengebissene Kiefer, erweiterte Pupillen, Paranoia, Angst, Stimmungsschwankungen, Impotenz",
     "empathogen": "Zugehörigkeitsgefühl, Erregung, Verständnis, Schwitzen, Serotoninsyndrom, erektile Dysfunktion, Wärme, Überhitzung, Überdosis, Risiko von Dehydrierung oder Überhydrierung",
@@ -521,6 +534,13 @@
       "cannabis": "Farbreagenzien werden bei Cannabisblüten nicht verwendet. Bei ungewöhnlich starker oder kurzer Wirkung auf synthetische Cannabinoide testen lassen.",
       "synthetic-cannabinoids": "Standardreagenzien erkennen moderne synthetische Cannabinoide selten zuverlässig. Wenn möglich Labor-Drug-Checking nutzen."
     }
+  },
+  "aftercare": {
+    "title": "Nachsorge & Erholung",
+    "open": "Tests, Supplements & Nachsorge anzeigen",
+    "cautionBadge": "Sicherheitsregel",
+    "evidenceBadge": "Studienlage",
+    "disclaimer": "Schadensminderung auf Basis begutachteter Studien, keine medizinische Beratung. Tier- oder Laborstudien garantieren keinen Schutz beim Menschen."
   },
   "body": {
     "title": "Dein Körper",

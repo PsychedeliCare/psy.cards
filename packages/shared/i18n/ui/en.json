@@ -128,6 +128,19 @@
     "opioid": "Opioids",
     "cannabinoid": "Cannabinoids"
   },
+  "cardKinds": {
+    "mixture": "Mixture",
+    "non-psychoactive": "Non-psychoactive",
+    "mixtureSubtitle": "Unpredictable mixture card",
+    "nonPsychoactiveSubtitle": "Non-psychoactive substance card",
+    "mixtureDoseTitle": "Composition & dose",
+    "nonPsychoactiveDoseTitle": "Application & gates",
+    "mixtureAvoidTitle": "Already a mix — don't add",
+    "contraindicationsTitle": "Contraindications & don't mix",
+    "contraindicationsBtn": "Details",
+    "mixtureMatrixNote": "Excluded from the single-substance combination chart because every batch already contains a variable multi-drug cocktail. Adding any other substance stacks unpredictable interactions on top.",
+    "nonPsychoactiveMatrixNote": "Excluded from the psychoactive combination chart because it acts via peripheral bioactive peptides rather than classical CNS psychoactivity. Its critical dangers stem from fluid/electrolyte overload, cardiovascular strain, and medical or drug contraindications."
+  },
   "groupSummaries": {
     "stimulant": "Racing heartbeat, sweating, energy, confidence, well-being, arousal, euphoria, lowered appetite, clenched jaws, dilated pupils, paranoia, anxiety, mood swings, impotence",
     "empathogen": "Belonging, arousal, understanding, sweating, serotonin syndrome, erectile dysfunction, warmth, overheat, overdose, risk of dehydration or overhydration",
@@ -521,6 +534,13 @@
       "cannabis": "Standard colorimetric reagents are not used for cannabis flower. If effects feel unusually intense or short-lived, consider lab testing for synthetic cannabinoids.",
       "synthetic-cannabinoids": "Standard reagent kits rarely identify modern synthetic cannabinoids reliably, especially sprayed onto plant matter or in vape liquids. Use lab drug checking when available."
     }
+  },
+  "aftercare": {
+    "title": "Aftercare & recovery",
+    "open": "View testing, supplements & aftercare",
+    "cautionBadge": "Safety rule",
+    "evidenceBadge": "Evidence",
+    "disclaimer": "Peer-reviewed harm-reduction context, not medical advice. Animal or preclinical studies do not guarantee protection in humans."
   },
   "body": {
     "title": "Your body",

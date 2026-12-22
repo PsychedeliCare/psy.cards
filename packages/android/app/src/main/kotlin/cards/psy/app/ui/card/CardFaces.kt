@@ -484,13 +484,23 @@ private fun DoseTile(
 ) {
     val pack = LocalPack.current
     val content = card.content
+    val doseIcon = when (card.cardKind) {
+        "mixture" -> "flask-fill"
+        "non-psychoactive" -> "drop-fill"
+        else -> "scales-fill"
+    }
+    val doseTitle = when (card.cardKind) {
+        "mixture" -> pack.t("cardKinds.mixtureDoseTitle")
+        "non-psychoactive" -> pack.t("cardKinds.nonPsychoactiveDoseTitle")
+        else -> pack.t("card.dose")
+    }
     CardTile(modifier = modifier, compact = narrow) {
         Row(
             Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            TileHeading("scales-fill", pack.t("card.dose"), Modifier.weight(1f), iconColor = hue)
+            TileHeading(doseIcon, doseTitle, Modifier.weight(1f), iconColor = hue)
             if (!narrow) {
                 val reference = card.referenceName
                 if (reference != null && card.primary?.chartable == true) {
@@ -599,9 +609,27 @@ private fun DoseTile(
             }
         }
         val primary = card.primary
+        val breakdown = content.breakdown.orEmpty()
         when {
             primary != null && primary.chartable -> DoseScale(primary, Modifier.padding(horizontal = 1.dp), face, perKgWeight, markerValue)
             primary != null -> DoseList(primary.rows)
+            breakdown.isNotEmpty() -> {
+                Column(verticalArrangement = Arrangement.spacedBy(3.5.dp)) {
+                    breakdown.forEach { row ->
+                        Row(
+                            Modifier
+                                .fillMaxWidth()
+                                .background(PsyColors.fg.copy(alpha = 0.045f), RoundedCornerShape(6.dp))
+                                .padding(horizontal = 6.dp, vertical = 3.5.dp),
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            Text(row.label, fontSize = 10.5.sp, lineHeight = 13.5.sp, fontWeight = FontWeight.ExtraBold, color = hue)
+                            Text(row.value, fontSize = 10.5.sp, lineHeight = 13.5.sp, fontWeight = FontWeight.SemiBold, color = PsyColors.inkSoft)
+                        }
+                    }
+                    content.dose?.let { Text(it, fontSize = 11.sp, lineHeight = 14.5.sp, color = PsyColors.fg) }
+                }
+            }
             content.dose != null -> Text(content.dose, fontSize = 12.sp, lineHeight = 15.5.sp, color = PsyColors.fg)
         }
     }
@@ -1153,19 +1181,66 @@ fun CardBack(
                 }
             }
 
-            // 2. Don't mix with + inline Caution
+            // 2. Don't mix with + inline Caution (or non-matrix Contraindications)
+            val contraindications = if (card.excludeFromMatrix) content.contraindications else null
+            val avoidTitle = if (card.excludeFromMatrix) {
+                pack.t(if (card.cardKind == "mixture") "cardKinds.mixtureAvoidTitle" else "cardKinds.contraindicationsTitle")
+            } else {
+                pack.t("card.avoid")
+            }
+            val avoidBtnLabel = pack.t(if (card.excludeFromMatrix) "cardKinds.contraindicationsBtn" else "substanceCard.combos")
             CardTile(compact = true) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    TileHeading("prohibit-fill", pack.t("card.avoid"), Modifier.weight(1f), iconColor = hue)
+                    TileHeading("prohibit-fill", avoidTitle, Modifier.weight(1f), iconColor = hue)
                     TileChip(
                         onClick = { onOpenDetail(CardDetail.combinations) },
                         modifier = Modifier.testTag("card-all-combos"),
                     ) {
-                        Text(pack.t("substanceCard.combos"), fontSize = 10.sp)
+                        Text(avoidBtnLabel, fontSize = 10.sp)
                         PhIcon("caret-right-bold", size = 9.dp)
                     }
                 }
-                if (card.avoid.isEmpty()) {
+                if (contraindications != null) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        contraindications.avoid.forEach { item ->
+                            val chipColor = PsyColors.status(item.statusKey)
+                            val textColor = PsyColors.inkOnStatus(item.statusKey)
+                            val statusIcon = when (item.statusKey) {
+                                "serotoninsyndrome" -> "flash"
+                                "unsafe" -> "heartbeat"
+                                else -> "warning-octagon"
+                            }
+                            Surface(
+                                onClick = { onOpenDetail(CardDetail.combinations) },
+                                shape = CircleShape,
+                                color = chipColor,
+                                contentColor = textColor,
+                            ) {
+                                Row(
+                                    Modifier.defaultMinSize(minHeight = 24.dp).padding(start = 6.dp, end = 8.dp, top = 2.5.dp, bottom = 2.5.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(3.5.dp),
+                                ) {
+                                    StatusIcon(statusIcon, size = 12.5.dp, tint = textColor)
+                                    Text(item.label, fontSize = 11.sp, fontWeight = FontWeight.Black, maxLines = 1)
+                                }
+                            }
+                        }
+                    }
+                    if (contraindications.caution.isNotEmpty()) {
+                        Text(
+                            buildAnnotatedString {
+                                withStyle(SpanStyle(fontWeight = FontWeight.Black, color = PsyColors.status("caution"))) {
+                                    append("${pack.t("card.caution")}: ")
+                                }
+                                append(contraindications.caution.joinToString(", "))
+                            },
+                            fontSize = 11.sp,
+                            lineHeight = 14.sp,
+                            color = PsyColors.inkSoft,
+                        )
+                    }
+                } else if (card.avoid.isEmpty()) {
                     TileText(pack.t("card.avoidNone"))
                 } else {
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -1204,7 +1279,7 @@ fun CardBack(
                         }
                     }
                 }
-                if (card.caution.isNotEmpty()) {
+                if (!card.excludeFromMatrix && card.caution.isNotEmpty()) {
                     FlowRow(
                         horizontalArrangement = Arrangement.spacedBy(4.dp),
                         verticalArrangement = Arrangement.spacedBy(2.dp),
