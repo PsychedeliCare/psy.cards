@@ -1,0 +1,1073 @@
+---
+/**
+ * Hidden ecosystem comparison & dose.wiki resource audit (/compare).
+ *
+ * Compares psy.cards against global platforms (dose.wiki, KnowDrugs,
+ * PsychonautWiki, TripSit, Erowid) and the leading national resources in
+ * Switzerland (de.know-drugs.ch, Saferparty.ch), France (Psychoactif,
+ * Drogues Info Service, Techno+, Analyse ton prod'), and Germany (drugcom.de,
+ * mindzone.info, Drug Scouts, Eve & Rave).
+ *
+ * English only, static prerendered, not indexed (noindex), excluded from
+ * public navigation, search, and offline PWA precaching.
+ */
+import Layout from "../components/Layout.astro";
+import Footer from "../components/Footer.astro";
+import {
+  buildCompareSnapshot,
+  type CellTone,
+  type PlatformScope,
+} from "../data/compare";
+
+export const prerender = true;
+
+const snap = buildCompareSnapshot();
+const { platforms, dosewikiCollections, psyCardsStats, dosewikiCrosslinks } = snap;
+const baseline = platforms[0]!;
+
+const scopeLabels: Record<PlatformScope, string> = {
+  baseline: "psy.cards",
+  international: "International",
+  switzerland: "Switzerland",
+  france: "France",
+  germany: "Germany",
+};
+
+const scopeGroups: Array<{ id: Exclude<PlatformScope, "baseline">; title: string; intro: string }> = [
+  {
+    id: "international",
+    title: "International platforms & open datasets",
+    intro:
+      "Global encyclopedias, interaction datasets, and mobile apps. psy.cards draws its baseline matrix from TripSit and cross-links out to dose.wiki, KnowDrugs, PsychonautWiki, and Erowid for long-form pharmacology, live lab warnings, replications, and trip reports.",
+  },
+  {
+    id: "france",
+    title: "France — most popular platforms",
+    intro:
+      "French harm reduction splits between Santé publique France's official portal (Drogues Info Service, which omits practical dosing), Psychoactif's massive peer forum and PsychoWiki, Techno+'s festival pocket flyers and sideloaded Android APK, and Fédération Addiction's national drug-checking network (Analyse ton prod').",
+  },
+  {
+    id: "germany",
+    title: "Germany — most popular platforms",
+    intro:
+      "Germany combines a high-traffic federal lexicon (drugcom.de / BIÖG) with strong regional nightlife and peer projects read nationwide: Bavaria's Mindzone (with a 22-language mobile app), Leipzig's Drug Scouts (hosting moderated Erfahrungsberichte), and the historic Eve & Rave forum and Substanzhandbuch.",
+  },
+  {
+    id: "switzerland",
+    title: "Switzerland — national & DACH reference portals",
+    intro:
+      "Switzerland anchors European drug checking. Note that de.know-drugs.ch ('Drugs – Just Say Know', a trilingual coalition of 11 Swiss services covering 30 substances) is an entirely separate project from the Berlin-based KnowDrugs mobile app (knowdrugs.app).",
+  },
+];
+
+const counts = {
+  all: platforms.length,
+  international: platforms.filter((p) => p.scope === "international").length,
+  france: platforms.filter((p) => p.scope === "france").length,
+  germany: platforms.filter((p) => p.scope === "germany").length,
+  switzerland: platforms.filter((p) => p.scope === "switzerland").length,
+};
+
+const toneClass = (tone: CellTone) => `tone-${tone}`;
+---
+
+<Layout
+  locale="en"
+  title="Ecosystem comparison — psy.cards"
+  description="Internal benchmark comparing psy.cards with international, Swiss, French, and German harm-reduction platforms, plus the dose.wiki cross-linking audit."
+  showLanguageSwitcher={false}
+  noindex
+>
+  <main class="compare">
+    <header class="hero">
+      <div class="hero__top">
+        <p class="eyebrow">Internal · unlisted benchmark · not indexed</p>
+        <p class="stamp">Verified <time datetime={snap.asOf}>{snap.asOf}</time></p>
+      </div>
+      <h1>How psy.cards compares.</h1>
+      <p class="lede">
+        psy.cards is deliberately built as a <strong>two-sided A6 pocket card system</strong> and
+        <strong>{psyCardsStats.totalSubstances}×{psyCardsStats.totalSubstances} combination chart</strong>
+        rather than a 300-compound encyclopedia, live drug-checking alert feed, trip-report archive,
+        or visual replication gallery. Where readers want deep pharmacology, real-time pill/sample
+        warnings, first-person reports, or replications, the cards hand off directly to specialized
+        projects.
+      </p>
+
+      <ul class="kpi-grid" aria-label="psy.cards baseline across core criteria">
+        <li class="kpi">
+          <span class="kpi__label">Substances</span>
+          <strong class="kpi__val">{psyCardsStats.totalSubstances} cards</strong>
+          <span class="kpi__sub">{psyCardsStats.coreSubstances} TripSit + {psyCardsStats.extSubstances} extensions · {psyCardsStats.totalPairs} pairs</span>
+        </li>
+        <li class="kpi is-planned">
+          <span class="kpi__label">Mobile app</span>
+          <strong class="kpi__val">In development</strong>
+          <span class="kpi__sub">SwiftUI iOS + Compose Android in repo · PWA live</span>
+        </li>
+        <li class="kpi is-neutral">
+          <span class="kpi__label">Drug-checking alerts</span>
+          <strong class="kpi__val">Not planned</strong>
+          <span class="kpi__sub">Reagent swatches · links to KnowDrugs &amp; labs</span>
+        </li>
+        <li class="kpi is-neutral">
+          <span class="kpi__label">Trip reports</span>
+          <strong class="kpi__val">Not planned</strong>
+          <span class="kpi__sub">Cross-linked to Erowid &amp; dose.wiki</span>
+        </li>
+        <li class="kpi is-neutral">
+          <span class="kpi__label">Replications</span>
+          <strong class="kpi__val">Not planned</strong>
+          <span class="kpi__sub">48 vector motifs · links to dose.wiki</span>
+        </li>
+        <li class="kpi is-ok">
+          <span class="kpi__label">Languages</span>
+          <strong class="kpi__val">4 → 24 EU</strong>
+          <span class="kpi__sub">EN, FR, DE, IT today · 24 planned</span>
+        </li>
+        <li class="kpi is-ok">
+          <span class="kpi__label">Open source</span>
+          <strong class="kpi__val">Yes</strong>
+          <span class="kpi__sub">GitHub monorepo + SHA-256 provenance</span>
+        </li>
+      </ul>
+
+      <nav class="toc" aria-label="On this page">
+        <a href="#matrix">Comparison matrix ({platforms.length})</a>
+        <a href="#france">France ({counts.france})</a>
+        <a href="#germany">Germany ({counts.germany})</a>
+        <a href="#switzerland">Switzerland ({counts.switzerland})</a>
+        <a href="#international">International ({counts.international})</a>
+        <a href="#dosewiki-audit">dose.wiki resource audit</a>
+      </nav>
+    </header>
+
+    <!-- =================== SECTION 1: COMPARISON MATRIX =================== -->
+    <section class="section" id="matrix" aria-labelledby="matrix-heading">
+      <div class="section__head">
+        <div>
+          <p class="eyebrow">Side-by-side criteria</p>
+          <h2 id="matrix-heading">Platform comparison matrix</h2>
+        </div>
+        <p class="section__sub">
+          Filter by country/scope or capability. <strong>psy.cards</strong> stays pinned at the top
+          for reference while filtering.
+        </p>
+      </div>
+
+      <div class="toolbar">
+        <div class="pills" role="group" aria-label="Filter by region" data-scope-filters>
+          <button type="button" aria-pressed="true" data-scope="all">All ({counts.all})</button>
+          <button type="button" aria-pressed="false" data-scope="international">🌐 International ({counts.international})</button>
+          <button type="button" aria-pressed="false" data-scope="france">🇫🇷 France ({counts.france})</button>
+          <button type="button" aria-pressed="false" data-scope="germany">🇩🇪 Germany ({counts.germany})</button>
+          <button type="button" aria-pressed="false" data-scope="switzerland">🇨🇭 Switzerland ({counts.switzerland})</button>
+        </div>
+
+        <div class="pills pills--toggles" role="group" aria-label="Filter by capability" data-flag-filters>
+          <button type="button" aria-pressed="false" data-flag="openSourceOrContent">Open source / content</button>
+          <button type="button" aria-pressed="false" data-flag="hasMobileApp">Mobile app</button>
+          <button type="button" aria-pressed="false" data-flag="hasDrugCheckingAlerts">Drug-checking alerts</button>
+          <button type="button" aria-pressed="false" data-flag="hasTripReports">Trip reports</button>
+          <button type="button" aria-pressed="false" data-flag="multilingual">3+ languages</button>
+        </div>
+
+        <label class="search">
+          <span class="sr-only">Filter platforms</span>
+          <input type="search" placeholder="Filter platforms…" data-compare-search />
+        </label>
+      </div>
+
+      <div class="table-wrap">
+        <table class="matrix">
+          <thead>
+            <tr>
+              <th scope="col" class="col-platform">Platform</th>
+              <th scope="col">Substances</th>
+              <th scope="col">Mobile app</th>
+              <th scope="col">Drug-checking alerts</th>
+              <th scope="col">Trip reports</th>
+              <th scope="col">Replications</th>
+              <th scope="col">Languages</th>
+              <th scope="col">Open source</th>
+            </tr>
+          </thead>
+          <tbody>
+            {platforms.map((p) => (
+              <tr
+                class:list={[{ "is-baseline": p.scope === "baseline" }]}
+                data-platform-row
+                data-is-baseline={p.scope === "baseline" ? "true" : undefined}
+                data-scope={p.scope}
+                data-open={String(p.flags.openSourceOrContent)}
+                data-app={String(p.flags.hasMobileApp)}
+                data-alerts={String(p.flags.hasDrugCheckingAlerts)}
+                data-reports={String(p.flags.hasTripReports)}
+                data-multi={String(p.flags.multilingual)}
+                data-search={`${p.name} ${p.displayUrl} ${p.countryLabel} ${p.operator} ${p.tagline}`.toLowerCase()}
+              >
+                <th scope="row" class="col-platform">
+                  <div class="plat-head">
+                    <span class="plat-flag" title={p.countryLabel} aria-hidden="true">{p.flag}</span>
+                    <div>
+                      <a class="plat-name" href={`#card-${p.id}`}>{p.name}</a>
+                      <a class="plat-url" href={p.url} target="_blank" rel="noreferrer noopener">
+                        {p.displayUrl} <span aria-hidden="true">↗</span>
+                      </a>
+                    </div>
+                  </div>
+                  <span class="scope-tag">{scopeLabels[p.scope]}</span>
+                </th>
+                <td>
+                  <span class={`badge ${toneClass(p.criteria.substances.tone)}`}>{p.criteria.substances.badge}</span>
+                  <p class="cell-note">{p.criteria.substances.detail}</p>
+                </td>
+                <td>
+                  <span class={`badge ${toneClass(p.criteria.mobileApp.tone)}`}>{p.criteria.mobileApp.badge}</span>
+                  <p class="cell-note">{p.criteria.mobileApp.detail}</p>
+                </td>
+                <td>
+                  <span class={`badge ${toneClass(p.criteria.drugCheckingAlerts.tone)}`}>{p.criteria.drugCheckingAlerts.badge}</span>
+                  <p class="cell-note">{p.criteria.drugCheckingAlerts.detail}</p>
+                </td>
+                <td>
+                  <span class={`badge ${toneClass(p.criteria.tripReports.tone)}`}>{p.criteria.tripReports.badge}</span>
+                  <p class="cell-note">{p.criteria.tripReports.detail}</p>
+                </td>
+                <td>
+                  <span class={`badge ${toneClass(p.criteria.replications.tone)}`}>{p.criteria.replications.badge}</span>
+                  <p class="cell-note">{p.criteria.replications.detail}</p>
+                </td>
+                <td>
+                  <span class={`badge ${toneClass(p.criteria.languages.tone)}`}>{p.criteria.languages.badge}</span>
+                  <p class="cell-note">{p.criteria.languages.detail}</p>
+                </td>
+                <td>
+                  <span class={`badge ${toneClass(p.criteria.openSource.tone)}`}>{p.criteria.openSource.badge}</span>
+                  <p class="cell-note">{p.criteria.openSource.detail}</p>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="empty-msg" data-compare-empty hidden>No platforms match the active filters.</p>
+    </section>
+
+    <!-- =================== SECTION 2: REGIONAL PROFILES =================== -->
+    <section class="section" id={`card-${baseline.id}`} aria-labelledby="baseline-heading">
+      <div class="section__head">
+        <div>
+          <p class="eyebrow">Reference baseline</p>
+          <h2 id="baseline-heading">{baseline.flag} {baseline.name}</h2>
+        </div>
+        <p class="section__sub">{baseline.tagline}</p>
+      </div>
+      <article class="plat-card plat-card--baseline">
+        <div class="plat-card__cols">
+          <div>
+            <h3>Extended harm-reduction capabilities</h3>
+            <dl class="kv">
+              <div><dt>Combinations</dt><dd>{baseline.extras.combinations}</dd></div>
+              <div><dt>Drug checking</dt><dd>{baseline.extras.drugChecking}</dd></div>
+              <div><dt>Print / physical</dt><dd>{baseline.extras.printMaterials}</dd></div>
+              <div><dt>Local law &amp; help</dt><dd>{baseline.extras.localContext}</dd></div>
+            </dl>
+          </div>
+          <div>
+            <h3>Design choices &amp; trade-offs</h3>
+            <ul class="bullets">
+              {baseline.strengths.map((s) => <li>{s}</li>)}
+            </ul>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    {scopeGroups.map((group) => {
+      const items = platforms.filter((p) => p.scope === group.id);
+      return (
+        <section class="section" id={group.id} aria-labelledby={`${group.id}-heading`}>
+          <div class="section__head">
+            <div>
+              <p class="eyebrow">{scopeLabels[group.id]} · {items.length} platforms</p>
+              <h2 id={`${group.id}-heading`}>{group.title}</h2>
+            </div>
+            <p class="section__sub">{group.intro}</p>
+          </div>
+
+          <div class="cards-grid">
+            {items.map((p) => (
+              <article class="plat-card" id={`card-${p.id}`}>
+                <header class="plat-card__head">
+                  <div>
+                    <p class="plat-card__meta">
+                      <span>{p.flag} {p.countryLabel}</span>
+                      {p.founded && <><span>·</span><span>Est. {p.founded}</span></>}
+                    </p>
+                    <h3>
+                      <a href={p.url} target="_blank" rel="noreferrer noopener">
+                        {p.name} <span aria-hidden="true">↗</span>
+                      </a>
+                    </h3>
+                    <p class="plat-card__op">{p.operator}</p>
+                  </div>
+                </header>
+
+                <p class="plat-card__tagline">{p.tagline}</p>
+
+                <div class="mini-badges">
+                  <span class={`badge ${toneClass(p.criteria.substances.tone)}`}>Substances: {p.criteria.substances.badge}</span>
+                  <span class={`badge ${toneClass(p.criteria.mobileApp.tone)}`}>App: {p.criteria.mobileApp.badge}</span>
+                  <span class={`badge ${toneClass(p.criteria.drugCheckingAlerts.tone)}`}>Alerts: {p.criteria.drugCheckingAlerts.badge}</span>
+                  <span class={`badge ${toneClass(p.criteria.tripReports.tone)}`}>Reports: {p.criteria.tripReports.badge}</span>
+                  <span class={`badge ${toneClass(p.criteria.replications.tone)}`}>Replications: {p.criteria.replications.badge}</span>
+                  <span class={`badge ${toneClass(p.criteria.languages.tone)}`}>Langs: {p.criteria.languages.badge}</span>
+                  <span class={`badge ${toneClass(p.criteria.openSource.tone)}`}>OSS: {p.criteria.openSource.badge}</span>
+                </div>
+
+                <dl class="kv">
+                  <div><dt>Combinations</dt><dd>{p.extras.combinations}</dd></div>
+                  <div><dt>Drug checking</dt><dd>{p.extras.drugChecking}</dd></div>
+                  <div><dt>Print / physical</dt><dd>{p.extras.printMaterials}</dd></div>
+                  <div><dt>Local context</dt><dd>{p.extras.localContext}</dd></div>
+                </dl>
+
+                <ul class="bullets">
+                  {p.strengths.map((s) => <li>{s}</li>)}
+                </ul>
+
+                {p.psyCardsIntegration && (
+                  <p class="integration-note">
+                    <strong>In psy.cards:</strong> {p.psyCardsIntegration}
+                  </p>
+                )}
+              </article>
+            ))}
+          </div>
+        </section>
+      );
+    })}
+
+    <!-- =================== SECTION 3: DOSE.WIKI AUDIT =================== -->
+    <section class="section" id="dosewiki-audit" aria-labelledby="dosewiki-heading">
+      <div class="section__head">
+        <div>
+          <p class="eyebrow">Full resource analysis &amp; cross-linking</p>
+          <h2 id="dosewiki-heading">dose.wiki inventory &amp; psy.cards links</h2>
+        </div>
+        <p class="section__sub">
+          Audited against <code>dose.wiki/sitemap.xml</code> (9,775 indexed URLs),
+          <code>/api/v1/openapi.json</code> (v1.5.0), and <code>/docs/license</code>. All mapped
+          deep links live in <code>packages/shared/data/dosewiki.json</code> and are verified across
+          web, iOS, and Android DataPacks.
+        </p>
+      </div>
+
+      <ul class="kpi-grid kpi-grid--4" aria-label="dose.wiki cross-link coverage">
+        <li class="kpi is-ok">
+          <span class="kpi__label">Substance cards linked</span>
+          <strong class="kpi__val">{dosewikiCrosslinks.totalCardsLinked} / {psyCardsStats.totalSubstances}</strong>
+          <span class="kpi__sub">{dosewikiCrosslinks.monographs} monographs + {dosewikiCrosslinks.categories} class directories</span>
+        </li>
+        <li class="kpi is-ok">
+          <span class="kpi__label">Subjective effects linked</span>
+          <strong class="kpi__val">{dosewikiCrosslinks.matchedEffects} / {dosewikiCrosslinks.totalEffects}</strong>
+          <span class="kpi__sub">Level-2 experience cards + replications</span>
+        </li>
+        <li class="kpi is-ok">
+          <span class="kpi__label">Intensity-scale guides</span>
+          <strong class="kpi__val">{dosewikiCrosslinks.articles}</strong>
+          <span class="kpi__sub">DMT &amp; DXM stage/plateau articles</span>
+        </li>
+        <li class="kpi is-neutral">
+          <span class="kpi__label">Unmapped cards</span>
+          <strong class="kpi__val">{psyCardsStats.totalSubstances - dosewikiCrosslinks.totalCardsLinked}</strong>
+          <span class="kpi__sub">MAOIs, SSRIs, Amanita, Poppers (no monograph)</span>
+        </li>
+      </ul>
+
+      <div class="table-wrap">
+        <table class="matrix matrix--audit">
+          <thead>
+            <tr>
+              <th scope="col" class="col-platform">dose.wiki collection</th>
+              <th scope="col">Scale &amp; paths</th>
+              <th scope="col">License &amp; reuse</th>
+              <th scope="col">What it provides</th>
+              <th scope="col">How psy.cards cross-links</th>
+            </tr>
+          </thead>
+          <tbody>
+            {dosewikiCollections.map((col) => (
+              <tr>
+                <th scope="row" class="col-platform">
+                  <a class="plat-name" href={col.url} target="_blank" rel="noreferrer noopener">
+                    {col.title} <span aria-hidden="true">↗</span>
+                  </a>
+                  <span class:list={["badge", col.linked ? "tone-yes" : "tone-neutral-pill"]}>
+                    {col.linked ? "Cross-linked" : "Audited · not linked"}
+                  </span>
+                </th>
+                <td>
+                  <strong>{col.sitemapCount}</strong>
+                  <p class="cell-note"><code>{col.path}</code></p>
+                </td>
+                <td><p class="cell-note">{col.license}</p></td>
+                <td><p class="cell-note">{col.whatItContains}</p></td>
+                <td><p class="cell-note">{col.psyCardsLinkage}</p></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <Footer locale="en" variant="wide" />
+  </main>
+
+  <script>
+    const scopeGroup = document.querySelector<HTMLElement>("[data-scope-filters]");
+    const flagGroup = document.querySelector<HTMLElement>("[data-flag-filters]");
+    const searchInput = document.querySelector<HTMLInputElement>("[data-compare-search]");
+    const rows = Array.from(document.querySelectorAll<HTMLTableRowElement>("[data-platform-row]"));
+    const emptyMsg = document.querySelector<HTMLElement>("[data-compare-empty]");
+
+    let activeScope = "all";
+    const activeFlags = new Set<string>();
+
+    function applyFilters() {
+      const q = (searchInput?.value ?? "").trim().toLowerCase();
+      let visiblePeers = 0;
+
+      for (const row of rows) {
+        if (row.dataset.isBaseline === "true") {
+          row.hidden = false;
+          continue;
+        }
+        const scopeOk = activeScope === "all" || row.dataset.scope === activeScope;
+        const flagsOk =
+          (!activeFlags.has("openSourceOrContent") || row.dataset.open === "true") &&
+          (!activeFlags.has("hasMobileApp") || row.dataset.app === "true") &&
+          (!activeFlags.has("hasDrugCheckingAlerts") || row.dataset.alerts === "true") &&
+          (!activeFlags.has("hasTripReports") || row.dataset.reports === "true") &&
+          (!activeFlags.has("multilingual") || row.dataset.multi === "true");
+        const searchOk = !q || (row.dataset.search ?? "").includes(q);
+        const show = scopeOk && flagsOk && searchOk;
+        row.hidden = !show;
+        if (show) visiblePeers += 1;
+      }
+
+      if (emptyMsg) emptyMsg.hidden = visiblePeers > 0;
+    }
+
+    scopeGroup?.addEventListener("click", (event) => {
+      const btn = (event.target as Element).closest<HTMLButtonElement>("[data-scope]");
+      if (!btn) return;
+      activeScope = btn.dataset.scope ?? "all";
+      scopeGroup.querySelectorAll<HTMLButtonElement>("[data-scope]").forEach((other) => {
+        other.setAttribute("aria-pressed", other === btn ? "true" : "false");
+      });
+      applyFilters();
+    });
+
+    flagGroup?.addEventListener("click", (event) => {
+      const btn = (event.target as Element).closest<HTMLButtonElement>("[data-flag]");
+      if (!btn) return;
+      const flag = btn.dataset.flag!;
+      const next = btn.getAttribute("aria-pressed") !== "true";
+      btn.setAttribute("aria-pressed", next ? "true" : "false");
+      if (next) activeFlags.add(flag);
+      else activeFlags.delete(flag);
+      applyFilters();
+    });
+
+    searchInput?.addEventListener("input", applyFilters);
+  </script>
+</Layout>
+
+<style>
+  .compare {
+    --ok: #4ade80;
+    --planned: #60a5fa;
+    --partial: #facc15;
+    --no: #a1a1aa;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 32px 18px 24px;
+    color: var(--color-fg);
+  }
+
+  .hero {
+    display: grid;
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+
+  .hero__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+  }
+
+  .eyebrow {
+    margin: 0;
+    color: var(--color-fg-mute);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+  }
+
+  .stamp {
+    margin: 0;
+    color: var(--color-fg-mute);
+    font-size: 12.5px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(34px, 6vw, 58px);
+    font-weight: 850;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+  }
+
+  .lede {
+    max-width: 72ch;
+    margin: 0;
+    color: var(--color-fg-mute);
+    font-size: 17px;
+    line-height: 1.58;
+  }
+
+  .lede strong {
+    color: var(--color-fg);
+    font-weight: 700;
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 10px;
+    margin: 6px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .kpi-grid--4 {
+    margin-bottom: 18px;
+  }
+
+  .kpi {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 13px 15px;
+    border: 1px solid color-mix(in oklab, var(--color-fg) 11%, transparent);
+    border-radius: 14px;
+    background: color-mix(in oklab, var(--color-fg) 3.5%, var(--color-ink));
+  }
+
+  .kpi.is-ok {
+    border-color: color-mix(in oklab, var(--ok) 34%, transparent);
+  }
+
+  .kpi.is-planned {
+    border-color: color-mix(in oklab, var(--planned) 38%, transparent);
+  }
+
+  .kpi__label {
+    color: var(--color-fg-mute);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .kpi__val {
+    font-size: 20px;
+    font-weight: 850;
+    letter-spacing: -0.02em;
+  }
+
+  .kpi.is-ok .kpi__val {
+    color: var(--ok);
+  }
+
+  .kpi.is-planned .kpi__val {
+    color: var(--planned);
+  }
+
+  .kpi__sub {
+    color: var(--color-fg-mute);
+    font-size: 12px;
+    line-height: 1.38;
+  }
+
+  .toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    padding-top: 4px;
+  }
+
+  .toc a {
+    color: var(--color-fg-mute);
+    font-size: 13.5px;
+    font-weight: 650;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+  }
+
+  .toc a:hover {
+    color: var(--color-fg);
+  }
+
+  .section {
+    margin-bottom: 56px;
+    scroll-margin-top: 84px;
+  }
+
+  .section__head {
+    display: grid;
+    gap: 8px;
+    max-width: 76ch;
+    margin-bottom: 18px;
+  }
+
+  .section__head h2 {
+    margin: 4px 0 0;
+    font-size: clamp(23px, 3.5vw, 30px);
+    font-weight: 850;
+    letter-spacing: -0.025em;
+  }
+
+  .section__sub {
+    margin: 0;
+    color: var(--color-fg-mute);
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .pills button {
+    min-height: 34px;
+    padding: 0 12px;
+    border: 1px solid color-mix(in oklab, var(--color-fg) 14%, transparent);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--color-fg-mute);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+  }
+
+  .pills button:hover {
+    color: var(--color-fg);
+    border-color: color-mix(in oklab, var(--color-fg) 28%, transparent);
+  }
+
+  .pills button[aria-pressed="true"] {
+    background: var(--color-fg);
+    color: var(--color-ink);
+    border-color: var(--color-fg);
+  }
+
+  .pills--toggles button[aria-pressed="true"] {
+    background: color-mix(in oklab, var(--planned) 22%, var(--color-ink));
+    color: var(--color-fg);
+    border-color: color-mix(in oklab, var(--planned) 55%, transparent);
+  }
+
+  .search {
+    margin-left: auto;
+  }
+
+  .search input {
+    min-height: 34px;
+    min-width: 210px;
+    padding: 0 12px;
+    border: 1px solid color-mix(in oklab, var(--color-fg) 15%, transparent);
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--color-fg) 4%, var(--color-ink));
+    color: var(--color-fg);
+    font: inherit;
+    font-size: 13px;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid color-mix(in oklab, var(--color-fg) 12%, transparent);
+    border-radius: 16px;
+    background: color-mix(in oklab, var(--color-fg) 2.5%, var(--color-ink));
+  }
+
+  .matrix {
+    width: 100%;
+    min-width: 1120px;
+    border-collapse: collapse;
+    font-size: 13px;
+    text-align: left;
+  }
+
+  .matrix th,
+  .matrix td {
+    vertical-align: top;
+    padding: 13px 14px;
+    border-bottom: 1px solid color-mix(in oklab, var(--color-fg) 8%, transparent);
+  }
+
+  .matrix thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: color-mix(in oklab, var(--color-fg) 6%, var(--color-ink));
+    color: var(--color-fg-mute);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .matrix tbody tr:last-child th,
+  .matrix tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .matrix tbody tr[hidden] {
+    display: none;
+  }
+
+  .matrix tbody tr.is-baseline th,
+  .matrix tbody tr.is-baseline td {
+    background: color-mix(in oklab, var(--planned) 8%, var(--color-ink));
+    border-bottom: 2px solid color-mix(in oklab, var(--planned) 36%, transparent);
+  }
+
+  .col-platform {
+    width: 220px;
+    min-width: 205px;
+  }
+
+  @media (min-width: 900px) {
+    .matrix .col-platform {
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      background: color-mix(in oklab, var(--color-fg) 3.5%, var(--color-ink));
+      box-shadow: 1px 0 0 color-mix(in oklab, var(--color-fg) 10%, transparent);
+    }
+
+    .matrix thead .col-platform {
+      z-index: 3;
+      background: color-mix(in oklab, var(--color-fg) 7%, var(--color-ink));
+    }
+
+    .matrix tbody tr.is-baseline .col-platform {
+      background: color-mix(in oklab, var(--planned) 11%, var(--color-ink));
+    }
+  }
+
+  .plat-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .plat-flag {
+    font-size: 16px;
+    line-height: 1.25;
+  }
+
+  .plat-name {
+    display: block;
+    color: var(--color-fg);
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.25;
+    text-decoration: none;
+  }
+
+  .plat-name:hover {
+    text-decoration: underline;
+  }
+
+  .plat-url {
+    display: inline-block;
+    margin-top: 2px;
+    color: var(--color-fg-mute);
+    font-size: 11.5px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .plat-url:hover {
+    color: var(--color-fg);
+    text-decoration: underline;
+  }
+
+  .scope-tag {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--color-fg) 8%, transparent);
+    color: var(--color-fg-mute);
+    font-size: 10.5px;
+    font-weight: 750;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 800;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  .tone-yes {
+    background: color-mix(in oklab, var(--ok) 20%, transparent);
+    color: color-mix(in oklab, var(--ok) 82%, var(--color-fg));
+    border: 1px solid color-mix(in oklab, var(--ok) 40%, transparent);
+  }
+
+  .tone-planned {
+    background: color-mix(in oklab, var(--planned) 20%, transparent);
+    color: color-mix(in oklab, var(--planned) 84%, var(--color-fg));
+    border: 1px solid color-mix(in oklab, var(--planned) 44%, transparent);
+  }
+
+  .tone-partial {
+    background: color-mix(in oklab, var(--partial) 18%, transparent);
+    color: color-mix(in oklab, var(--partial) 82%, var(--color-fg));
+    border: 1px solid color-mix(in oklab, var(--partial) 40%, transparent);
+  }
+
+  .tone-intentional-no {
+    background: transparent;
+    color: var(--color-fg-mute);
+    border: 1px dashed color-mix(in oklab, var(--color-fg) 28%, transparent);
+  }
+
+  .tone-no,
+  .tone-neutral-pill {
+    background: color-mix(in oklab, var(--color-fg) 7%, transparent);
+    color: var(--color-fg-mute);
+    border: 1px solid color-mix(in oklab, var(--color-fg) 10%, transparent);
+  }
+
+  .cell-note {
+    margin: 6px 0 0;
+    color: var(--color-fg-mute);
+    font-size: 12px;
+    line-height: 1.42;
+  }
+
+  .matrix--audit .cell-note {
+    margin-top: 0;
+  }
+
+  .matrix--audit td strong + .cell-note {
+    margin-top: 4px;
+  }
+
+  .matrix--audit .col-platform .badge {
+    margin-top: 6px;
+  }
+
+  .empty-msg {
+    margin: 12px 0 0;
+    padding: 16px;
+    border: 1px dashed color-mix(in oklab, var(--color-fg) 18%, transparent);
+    border-radius: 12px;
+    color: var(--color-fg-mute);
+    text-align: center;
+    font-size: 14px;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
+    gap: 14px;
+  }
+
+  .plat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px 20px;
+    border: 1px solid color-mix(in oklab, var(--color-fg) 11%, transparent);
+    border-radius: 16px;
+    background: color-mix(in oklab, var(--color-fg) 3%, var(--color-ink));
+    scroll-margin-top: 84px;
+  }
+
+  .plat-card--baseline {
+    border-color: color-mix(in oklab, var(--planned) 38%, transparent);
+    background: color-mix(in oklab, var(--planned) 6%, var(--color-ink));
+  }
+
+  .plat-card__cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 20px;
+  }
+
+  .plat-card__cols h3 {
+    margin: 0 0 10px;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-fg-mute);
+  }
+
+  .plat-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 4px;
+    color: var(--color-fg-mute);
+    font-size: 11.5px;
+    font-weight: 750;
+  }
+
+  .plat-card h3 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 850;
+    letter-spacing: -0.015em;
+  }
+
+  .plat-card h3 a {
+    color: var(--color-fg);
+    text-decoration: none;
+  }
+
+  .plat-card h3 a:hover {
+    text-decoration: underline;
+  }
+
+  .plat-card__op {
+    margin: 2px 0 0;
+    color: var(--color-fg-mute);
+    font-size: 12.5px;
+  }
+
+  .plat-card__tagline {
+    margin: 0;
+    color: var(--color-fg);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .mini-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .kv {
+    display: grid;
+    gap: 7px;
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: color-mix(in oklab, var(--color-fg) 3.5%, transparent);
+    font-size: 12.5px;
+  }
+
+  .kv > div {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .kv dt {
+    color: var(--color-fg-mute);
+    font-weight: 750;
+  }
+
+  .kv dd {
+    margin: 0;
+    color: var(--color-fg);
+    line-height: 1.42;
+  }
+
+  .bullets {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--color-fg-mute);
+    font-size: 13px;
+    line-height: 1.48;
+  }
+
+  .bullets li + li {
+    margin-top: 5px;
+  }
+
+  .integration-note {
+    margin: auto 0 0;
+    padding-top: 10px;
+    border-top: 1px solid color-mix(in oklab, var(--color-fg) 9%, transparent);
+    color: var(--color-fg-mute);
+    font-size: 12px;
+    line-height: 1.42;
+  }
+
+  .integration-note strong {
+    color: var(--color-fg);
+  }
+
+  code {
+    font-size: 0.9em;
+  }
+
+  @media (max-width: 640px) {
+    .search {
+      margin-left: 0;
+      width: 100%;
+    }
+
+    .search input {
+      width: 100%;
+    }
+
+    .kv > div {
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+  }
+</style>

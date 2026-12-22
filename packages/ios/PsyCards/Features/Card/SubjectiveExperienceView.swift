@@ -72,18 +72,35 @@ struct SubjectiveExperienceView: View {
                     .padding(.top, 4)
                 }
 
-                if let url = effect.link {
-                    Link(destination: url) {
-                        HStack(spacing: 6) {
-                            Text(store.t("effects.readOnPw"))
-                                .font(.subheadline.weight(.semibold))
-                            PhIcon("arrow-up-right-bold", size: 13)
+                if effect.link != nil || effect.dosewikiLink != nil {
+                    FlowLayout(spacing: 8, lineSpacing: 8) {
+                        if let url = effect.link {
+                            Link(destination: url) {
+                                HStack(spacing: 6) {
+                                    Text(store.t("effects.readOnPw"))
+                                        .font(.subheadline.weight(.semibold))
+                                    PhIcon("arrow-up-right-bold", size: 13)
+                                }
+                                .foregroundStyle(PsyCardsColors.fg)
+                                .padding(.horizontal, 14)
+                                .frame(minHeight: 44)
+                            }
+                            .buttonStyle(.glass)
                         }
-                        .foregroundStyle(PsyCardsColors.fg)
-                        .padding(.horizontal, 14)
-                        .frame(minHeight: 44)
+                        if let dwURL = effect.dosewikiLink {
+                            Link(destination: dwURL) {
+                                HStack(spacing: 6) {
+                                    Text(store.t("effects.readOnDosewiki"))
+                                        .font(.subheadline.weight(.semibold))
+                                    PhIcon("arrow-up-right-bold", size: 13)
+                                }
+                                .foregroundStyle(PsyCardsColors.fg)
+                                .padding(.horizontal, 14)
+                                .frame(minHeight: 44)
+                            }
+                            .buttonStyle(.glass)
+                        }
                     }
-                    .buttonStyle(.glass)
                     .padding(.top, 4)
                 }
             }

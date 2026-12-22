@@ -430,14 +430,21 @@ struct LocalInfoAndPreferencesTests {
         #expect(localStore.allOrganisations(for: "mdma").count == 4)
     }
 
-    @Test func cardsPackIncludesKnowdrugsAndMushroomStrains() throws {
-        let root = URL(fileURLWithPath: #filePath)
+    @Test func cardsPackIncludesKnowdrugsDosewikiAndMushroomStrains() throws {
+        let base = URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent()
             .deletingLastPathComponent()
-            .appendingPathComponent("PsyCards/Resources/DataPack/en/cards.json")
-        let pack = try JSONDecoder().decode(CardsPack.self, from: Data(contentsOf: root))
+            .appendingPathComponent("PsyCards/Resources/DataPack/en")
+        let pack = try JSONDecoder().decode(CardsPack.self, from: Data(contentsOf: base.appendingPathComponent("cards.json")))
         #expect(pack.cards["mdma"]?.details.knowdrugsUrl != nil)
+        #expect(pack.cards["mdma"]?.details.dosewikiUrl == "https://dose.wiki/mdma")
+        #expect(pack.cards["dmt"]?.details.dosewikiArticleUrl == "https://dose.wiki/articles/dmt")
+        #expect(pack.cards["opioids"]?.details.dosewikiUrl == "https://dose.wiki/category/opioid")
         #expect((pack.mushroomStrains?.isEmpty ?? true) == false)
+
+        let effects = try JSONDecoder().decode(EffectsPack.self, from: Data(contentsOf: base.appendingPathComponent("effects.json")))
+        #expect(effects.effects["geometry"]?.dosewikiUrl == "https://dose.wiki/effects/geometry")
+        #expect(effects.effects["acuity-enhancement"]?.dosewikiUrl == "https://dose.wiki/effects/visual-acuity-enhancement")
     }
 
     @Test func browseGroupsContainAllEightCategories() {

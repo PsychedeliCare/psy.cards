@@ -354,6 +354,10 @@ data class CardDetails(
     val doseNote: String? = null,
     val hasStructure: Boolean = false,
     val knowdrugsUrl: String? = null,
+    val dosewikiUrl: String? = null,
+    val dosewikiArticleUrl: String? = null,
+    val dosewikiReagentsUrl: String? = null,
+    val dosewikiEffectsUrl: String? = null,
 )
 
 @Serializable
@@ -395,6 +399,7 @@ data class SubjectiveEffect(
     val description: String? = null,
     val category: String = "cognitive",
     val url: String = "",
+    val dosewikiUrl: String? = null,
     val illustrationKey: String = "",
     val substances: List<EffectSubstanceRef> = emptyList(),
 )

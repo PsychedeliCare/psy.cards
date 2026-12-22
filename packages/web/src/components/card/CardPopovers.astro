@@ -25,6 +25,11 @@ import {
   type SubstanceEffectPill,
 } from "../../data/subjective-effects";
 import { localePath, type Locale } from "../../i18n/locales";
+import {
+  dosewikiArticleUrl,
+  dosewikiSectionUrl,
+  dosewikiSubstanceUrl,
+} from "../../data/dosewiki";
 import { knowdrugsSubstanceUrl } from "../../data/market";
 import { toolConstants } from "../../data/tool-constants";
 import { getUiMessages } from "../../i18n/load-locale";
@@ -81,6 +86,12 @@ const pattern = data.spacing.pattern ? [...data.spacing.pattern] : [];
 const spanUnit = data.spacing.unit ? t(locale, ui, `card.units.${data.spacing.unit}`) : "";
 const closeLabel = t(locale, ui, "layout.close");
 const knowdrugsUrl = knowdrugsSubstanceUrl(data.key, locale);
+const dosewikiUrl = dosewikiSubstanceUrl(data.key);
+const dosewikiArtUrl = dosewikiArticleUrl(data.key);
+const dosewikiReagentsUrl = dosewikiSectionUrl(data.key, "reagents");
+const dosewikiEffectsUrl = dosewikiSectionUrl(data.key, "effects");
+const dosewikiLegalityUrl = dosewikiSectionUrl(data.key, "legality");
+const dosewikiHreflang = locale === "en" ? undefined : "en";
 // The tolerance estimate covers the two substances its curve was made for.
 const toleranceHref =
   data.key === "lsd" || data.key === "mushrooms" ? `${localePath(locale, "/tools/tolerance")}#${data.key}` : undefined;
@@ -111,7 +122,9 @@ const allRoutes = [
   ...(data.primary ? [data.primary] : []),
   ...data.otherRoutes,
 ];
-const hasExternalLinks = Boolean(links?.experiences || links?.pihkal || links?.tihkal);
+const hasExternalLinks = Boolean(
+  links?.experiences || links?.pihkal || links?.tihkal || dosewikiArtUrl
+);
 const curatedEffects = data.content.effects ?? [];
 const reagents = getSubstanceReagents(data.key);
 const reagentCaveat = reagents?.caveatKey ? t(locale, ui, `reagents.caveats.${reagents.caveatKey}`) : undefined;
@@ -164,7 +177,7 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
       <section class="psy-popover__tile">
         <h4 class="psy-popover__subhead">{t(locale, ui, "substanceCard.more")}</h4>
         <ul class="psy-popover__links">
-          {links.experiences && (
+          {links?.experiences && (
             <li>
               <a href={links.experiences} target="_blank" rel="noreferrer noopener">
                 {t(locale, ui, "substanceCard.tripReports")}
@@ -172,7 +185,15 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
               </a>
             </li>
           )}
-          {links.pihkal && (
+          {dosewikiArtUrl && (
+            <li>
+              <a href={dosewikiArtUrl} target="_blank" rel="noreferrer noopener" hreflang={dosewikiHreflang}>
+                {t(locale, ui, "card.dosewikiArticle")}
+                <Icon name="ph:arrow-up-right-bold" aria-hidden="true" />
+              </a>
+            </li>
+          )}
+          {links?.pihkal && (
             <li>
               <a href={links.pihkal} target="_blank" rel="noreferrer noopener">
                 PiHKAL
@@ -180,7 +201,7 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
               </a>
             </li>
           )}
-          {links.tihkal && (
+          {links?.tihkal && (
             <li>
               <a href={links.tihkal} target="_blank" rel="noreferrer noopener">
                 TiHKAL
@@ -237,6 +258,22 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
           {`${displayName}${locale === "fr" ? "\u00a0: " : ": "}${t(locale, ui, "card.knowdrugs")}`}
         </a>
         <p class="psy-popover__note">{t(locale, ui, "card.knowdrugsNote")}</p>
+      </section>
+    )}
+
+    {dosewikiUrl && (
+      <section class="psy-popover__tile">
+        <a
+          class="psy-extra-link psy-extra-link--out"
+          href={dosewikiUrl}
+          target="_blank"
+          rel="noreferrer noopener"
+          hreflang={dosewikiHreflang}
+        >
+          <Icon name="ph:arrow-square-out-bold" aria-hidden="true" />
+          {`${displayName}${locale === "fr" ? "\u00a0: " : ": "}${t(locale, ui, "card.dosewiki")}`}
+        </a>
+        <p class="psy-popover__note">{t(locale, ui, "card.dosewikiNote")}</p>
       </section>
     )}
 
@@ -661,7 +698,7 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
         </section>
       )}
 
-      {(powderHref || mushroomsToolHref || knowdrugsUrl) && (
+      {(powderHref || mushroomsToolHref || knowdrugsUrl || dosewikiReagentsUrl) && (
         <div class="psy-extra-row">
           {powderHref && (
             <a class="psy-extra-btn" href={powderHref}>
@@ -685,6 +722,18 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
             >
               <Icon name="ph:arrow-square-out-bold" aria-hidden="true" />
               {t(locale, ui, "card.knowdrugs")}
+            </a>
+          )}
+          {dosewikiReagentsUrl && (
+            <a
+              class="psy-extra-btn"
+              href={dosewikiReagentsUrl}
+              target="_blank"
+              rel="noreferrer noopener"
+              hreflang={dosewikiHreflang}
+            >
+              <Icon name="ph:arrow-square-out-bold" aria-hidden="true" />
+              {t(locale, ui, "card.dosewiki")}
             </a>
           )}
         </div>
@@ -776,6 +825,21 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
           ))}
         </div>
       </section>
+
+      {dosewikiEffectsUrl && (
+        <div class="psy-extra-row">
+          <a
+            class="psy-extra-btn"
+            href={dosewikiEffectsUrl}
+            target="_blank"
+            rel="noreferrer noopener"
+            hreflang={dosewikiHreflang}
+          >
+            <Icon name="ph:arrow-square-out-bold" aria-hidden="true" />
+            {t(locale, ui, "effects.replicationsOnDosewiki")}
+          </a>
+        </div>
+      )}
     </div>
 
     <footer class="psy-popover__foot">
@@ -966,6 +1030,18 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
         <Icon name="ph:shopping-cart-simple-fill" aria-hidden="true" />
         {t(locale, ui, "card.cart")}
       </button>
+      {dosewikiLegalityUrl && (
+        <a
+          class="psy-extra-btn"
+          href={dosewikiLegalityUrl}
+          target="_blank"
+          rel="noreferrer noopener"
+          hreflang={dosewikiHreflang}
+        >
+          <Icon name="ph:arrow-square-out-bold" aria-hidden="true" />
+          {t(locale, ui, "card.dosewiki")}
+        </a>
+      )}
     </div>
 
     <section class="psy-popover__tile">

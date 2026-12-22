@@ -20,6 +20,7 @@
     "aliases:test": "node --experimental-strip-types --test packages/shared/scripts/aliases.test.mjs",
     "legality:test": "node --test packages/shared/scripts/legality.test.mjs",
     "prices:test": "node --test packages/shared/scripts/prices.test.mjs",
+    "dosewiki:test": "node --test packages/shared/scripts/dosewiki.test.mjs",
     "preview": "pnpm --filter @psy.cards/web preview",
     "preview:cloudflare": "pnpm --filter @psy.cards/web preview:cloudflare",
     "import:wikipedia-combos": "pnpm --filter @psy.cards/web import:wikipedia-combos",

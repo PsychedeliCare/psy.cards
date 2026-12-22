@@ -29,6 +29,7 @@ const RESERVED_TOP_SEGMENTS = new Set([
 	"burning-mountain",
 	"cache",
 	"combos",
+	"compare",
 	"extras",
 	"guides",
 	"improvements",

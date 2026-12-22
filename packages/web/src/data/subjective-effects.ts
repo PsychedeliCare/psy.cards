@@ -2,6 +2,7 @@ import metaRaw from "../../../shared/data/subjective-effects.json";
 import enEffects from "../../../shared/i18n/content/en/subjective-effects.json";
 import type { Locale } from "../i18n/locales";
 import { getColumnByKey } from "./config";
+import { dosewikiEffectUrl } from "./dosewiki";
 
 export type EffectCategory =
   | "visual"
@@ -39,6 +40,7 @@ export type SubjectiveEffectItem = {
   description: string;
   category: EffectCategory;
   url: string;
+  dosewikiUrl?: string;
   substances: SubjectiveEffectSubstanceRef[];
 };
 
@@ -140,6 +142,7 @@ export function getSubjectiveEffectsCatalog(
       });
     }
 
+    const dwUrl = dosewikiEffectUrl(id);
     catalog[id] = {
       id,
       pwKey: meta.pwKey,
@@ -147,6 +150,7 @@ export function getSubjectiveEffectsCatalog(
       description: localCopy?.description || fallbackCopy?.description || "",
       category: meta.category,
       url: meta.url,
+      ...(dwUrl ? { dosewikiUrl: dwUrl } : {}),
       substances,
     };
   }

@@ -341,11 +341,12 @@ private fun AboutDetailSheet(card: SubstanceCard, onClose: () -> Unit) {
             }
         }
 
-        if (!details.links.isEmpty) {
+        if (!details.links.isEmpty || details.dosewikiArticleUrl != null) {
             CardTile {
                 Subhead(pack.t("substanceCard.more"))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     details.links.experiences?.let { ExternalLinkChip(pack.t("substanceCard.tripReports")) { uri.openUri(it) } }
+                    details.dosewikiArticleUrl?.let { ExternalLinkChip(pack.t("card.dosewikiArticle")) { uri.openUri(it) } }
                     details.links.pihkal?.let { ExternalLinkChip("PiHKAL") { uri.openUri(it) } }
                     details.links.tihkal?.let { ExternalLinkChip("TiHKAL") { uri.openUri(it) } }
                 }
@@ -401,6 +402,30 @@ private fun AboutDetailSheet(card: SubstanceCard, onClose: () -> Unit) {
                     PhIcon("arrow-up-right-bold", size = 12.dp, tint = PsyColors.fgMute)
                 }
                 Text(pack.t("card.knowdrugsNote"), fontSize = 12.sp, lineHeight = 16.sp, color = PsyColors.fgMute)
+            }
+        }
+
+        details.dosewikiUrl?.let { dwUrl ->
+            CardTile(
+                onClick = { uri.openUri(dwUrl) },
+                onClickLabel = pack.t("card.dosewiki"),
+            ) {
+                Row(
+                    Modifier.fillMaxWidth().defaultMinSize(minHeight = 36.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    PhIcon("arrow-square-out-bold", size = 15.dp, tint = hue)
+                    Text(
+                        "$name: ${pack.t("card.dosewiki")}",
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = PsyColors.fg,
+                        modifier = Modifier.weight(1f),
+                    )
+                    PhIcon("arrow-up-right-bold", size = 12.dp, tint = PsyColors.fgMute)
+                }
+                Text(pack.t("card.dosewikiNote"), fontSize = 12.sp, lineHeight = 16.sp, color = PsyColors.fgMute)
             }
         }
 
@@ -973,6 +998,10 @@ private fun EffectsDetailSheet(card: SubstanceCard, onOpenEffect: (String) -> Un
                     }
                 }
             }
+        }
+
+        card.details.dosewikiEffectsUrl?.let { dwEffectsUrl ->
+            ExternalLinkChip(pack.t("effects.replicationsOnDosewiki")) { uri.openUri(dwEffectsUrl) }
         }
     }
 }
@@ -1663,8 +1692,15 @@ private fun PrepareDetailSheet(card: SubstanceCard, onClose: () -> Unit) {
             }
         }
 
-        card.details.knowdrugsUrl?.let { kdUrl ->
-            ExternalLinkChip(pack.t("card.knowdrugs")) { uri.openUri(kdUrl) }
+        if (card.details.knowdrugsUrl != null || card.details.dosewikiReagentsUrl != null) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                card.details.knowdrugsUrl?.let { kdUrl ->
+                    ExternalLinkChip(pack.t("card.knowdrugs")) { uri.openUri(kdUrl) }
+                }
+                card.details.dosewikiReagentsUrl?.let { dwUrl ->
+                    ExternalLinkChip(pack.t("card.dosewiki")) { uri.openUri(dwUrl) }
+                }
+            }
         }
     }
 }

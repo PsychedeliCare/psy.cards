@@ -20,6 +20,7 @@ export type SubjectiveEffectEntry = {
   description: string;
   category: string;
   url: string;
+  dosewikiUrl?: string;
   substances: Array<{
     key: string;
     slug: string;

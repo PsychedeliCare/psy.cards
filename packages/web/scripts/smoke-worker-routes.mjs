@@ -256,6 +256,11 @@ const checks = [
 		assetPath: "/vision/",
 	},
 	{
+		url: "https://psy.cards/compare/",
+		status: 200,
+		assetPath: "/compare/",
+	},
+	{
 		url: "https://psy.cards/extras/",
 		status: 200,
 		assetPath: "/extras/",

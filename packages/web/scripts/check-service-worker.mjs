@@ -23,7 +23,7 @@ import path from "node:path";
 
 const dist = path.resolve(process.argv[2] ?? new URL("../dist", import.meta.url).pathname);
 const swPath = path.join(dist, "sw.js");
-const ONLINE_ONLY = [/^vision\//, /^logo\//, /^cache\//, /^admin\//, /^(?:[a-z]{2}\/)?guides\/chemsex\//, /^assets\/guides\//, /^preview\//];
+const ONLINE_ONLY = [/^vision\//, /^logo\//, /^cache\//, /^admin\//, /^compare\//, /^(?:[a-z]{2}\/)?guides\/chemsex\//, /^assets\/guides\//, /^preview\//];
 const errors = [];
 /** Problems with the worker itself, listed before the per-URL ones. */
 const structural = [];

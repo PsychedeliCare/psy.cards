@@ -182,9 +182,14 @@ class DataPackTest {
         assertTrue(prefs.visibleComboColumns(cols).any { it.key == "kratom" })
     }
 
-    @Test fun cardsPackIncludesKnowdrugsMushroomStrainsAndEightBrowseGroups() {
+    @Test fun cardsPackIncludesKnowdrugsDosewikiMushroomStrainsAndEightBrowseGroups() {
         val pack = loadTestPack()
         assertNotNull(pack.card("mdma")?.details?.knowdrugsUrl)
+        assertEquals("https://dose.wiki/mdma", pack.card("mdma")?.details?.dosewikiUrl)
+        assertEquals("https://dose.wiki/articles/dmt", pack.card("dmt")?.details?.dosewikiArticleUrl)
+        assertEquals("https://dose.wiki/category/opioid", pack.card("opioids")?.details?.dosewikiUrl)
+        assertEquals("https://dose.wiki/effects/geometry", pack.effect("geometry")?.dosewikiUrl)
+        assertEquals("https://dose.wiki/effects/visual-acuity-enhancement", pack.effect("acuity-enhancement")?.dosewikiUrl)
         assertTrue(pack.mushroomStrains.isNotEmpty())
         assertEquals(8, pack.browseGroups.size)
         assertTrue("antidepressant" in pack.browseGroups)

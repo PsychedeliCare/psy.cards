@@ -445,6 +445,7 @@ function buildEffectCardElement(params: {
         <p class="psy-fx-desc__loading">${escapeHtml(loadingLabel)}</p>
       </section>
       <section class="psy-popover__tile psy-fx-substances" data-fx-substances hidden></section>
+      <div class="psy-extra-row" data-fx-extra hidden></div>
     </div>
     <footer class="psy-popover__foot">
       <span class="psy-foot__brand">
@@ -470,6 +471,7 @@ function hydrateEffectCard(
   if (!popover.isConnected) return;
   const descBox = popover.querySelector<HTMLElement>("[data-fx-desc]");
   const substancesBox = popover.querySelector<HTMLElement>("[data-fx-substances]");
+  const extraBox = popover.querySelector<HTMLElement>("[data-fx-extra]");
   const titleEl = popover.querySelector<HTMLElement>(".psy-popover__head h3");
   const sourceLink = popover.querySelector<HTMLAnchorElement>("[data-fx-source]");
 
@@ -518,6 +520,19 @@ function hydrateEffectCard(
       <ul class="psy-fx-substances__list">${items}</ul>
     `;
     substancesBox.hidden = false;
+  }
+
+  if (extraBox && entry.dosewikiUrl) {
+    const pageLocale = getPageI18n()?.locale ?? "en";
+    const readOnDw = getUiString("effects.readOnDosewiki", "Read on dose.wiki");
+    const hreflangAttr = pageLocale === "en" ? "" : ' hreflang="en"';
+    extraBox.innerHTML = `
+      <a class="psy-extra-btn" href="${escapeHtml(entry.dosewikiUrl)}" target="_blank" rel="noreferrer noopener"${hreflangAttr}>
+        <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224 104a12 12 0 0 1-24 0V69l-59.51 59.51a12 12 0 0 1-17-17L183 52h-35a12 12 0 0 1 0-24h64a12 12 0 0 1 12 12Zm-44 28a12 12 0 0 0-12 12v56H56V88h56a12 12 0 0 0 0-24H48a16 16 0 0 0-16 16v128a16 16 0 0 0 16 16h128a16 16 0 0 0 16-16v-64a12 12 0 0 0-12-12Z"/></svg>
+        <span>${escapeHtml(readOnDw)}</span>
+      </a>
+    `;
+    extraBox.hidden = false;
   }
 }
 

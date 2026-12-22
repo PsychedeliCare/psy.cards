@@ -838,7 +838,11 @@
         "doseCharts": [],
         "doseNote": null,
         "hasStructure": true,
-        "knowdrugsUrl": null
+        "knowdrugsUrl": null,
+        "dosewikiUrl": null,
+        "dosewikiArticleUrl": null,
+        "dosewikiReagentsUrl": null,
+        "dosewikiEffectsUrl": null
       }
     },
     "ssris": {
@@ -1064,7 +1068,11 @@
         "doseCharts": [],
         "doseNote": null,
         "hasStructure": true,
-        "knowdrugsUrl": null
+        "knowdrugsUrl": null,
+        "dosewikiUrl": null,
+        "dosewikiArticleUrl": null,
+        "dosewikiReagentsUrl": null,
+        "dosewikiEffectsUrl": null
       }
     },
     "amphetamines": {
@@ -1810,7 +1818,11 @@
         "doseCharts": [],
         "doseNote": null,
         "hasStructure": true,
-        "knowdrugsUrl": "https://knowdrugs.app/fr/substances/amphetamine"
+        "knowdrugsUrl": "https://knowdrugs.app/fr/substances/amphetamine",
+        "dosewikiUrl": "https://dose.wiki/amphetamine",
+        "dosewikiArticleUrl": null,
+        "dosewikiReagentsUrl": "https://dose.wiki/amphetamine#reagent-testing",
+        "dosewikiEffectsUrl": "https://dose.wiki/amphetamine#subjective-effects"
       }
     },
     "cocaine": {
@@ -2782,7 +2794,11 @@
         ],
         "doseNote": "Début rapide. Selon la pureté, le dosage variera",
         "hasStructure": true,
-        "knowdrugsUrl": "https://knowdrugs.app/fr/substances/cocaine"
+        "knowdrugsUrl": "https://knowdrugs.app/fr/substances/cocaine",
+        "dosewikiUrl": "https://dose.wiki/cocaine",
+        "dosewikiArticleUrl": null,
+        "dosewikiReagentsUrl": "https://dose.wiki/cocaine#reagent-testing",
+        "dosewikiEffectsUrl": "https://dose.wiki/cocaine#subjective-effects"
       }
     },
     "caffeine": {
@@ -3481,7 +3497,11 @@
         ],
         "doseNote": " REMARQUE : La dose létale de caféine commence à environ 3 g. Une tasse de café moyenne contient environ 75 à 150 mg de caféine.",
         "hasStructure": true,
-        "knowdrugsUrl": "https://knowdrugs.app/fr/substances/cafeine"
+        "knowdrugsUrl": "https://knowdrugs.app/fr/substances/cafeine",
+        "dosewikiUrl": "https://dose.wiki/caffeine",
+        "dosewikiArticleUrl": null,
+        "dosewikiReagentsUrl": "https://dose.wiki/caffeine#reagent-testing",
+        "dosewikiEffectsUrl": "https://dose.wiki/caffeine#subjective-effects"
       }
     },
     "x-mmc": {
@@ -4580,7 +4600,11 @@
         ],
         "doseNote": "Dosages indicatifs pour la 3-MMC. La puissance et la charge sérotoninergique varient fortement selon l'isomère (4-MMC > 3-MMC > 2-MMC), et les échantillons vendus comme 3-MMC sont souvent substitués par 2-MMC, 3-CMC ou 4-CMC. Commencez à 50–100 mg par voie orale ou 20–30 mg en sniff.",
         "hasStructure": true,
-        "knowdrugsUrl": "https://knowdrugs.app/fr/substances/3-mmc"
+        "knowdrugsUrl": "https://knowdrugs.app/fr/substances/3-mmc",
+        "dosewikiUrl": "https://dose.wiki/3-mmc",
+        "dosewikiArticleUrl": null,
+        "dosewikiReagentsUrl": "https://dose.wiki/3-mmc#reagent-testing",
+        "dosewikiEffectsUrl": "https://dose.wiki/3-mmc#subjective-effects"
       }
     },
     "mdma": {
@@ -5733,7 +5757,11 @@
         ],
         "doseNote": " REMARQUE : Les dosages plus élevés peuvent augmenter les effets neurotoxiques",
         "hasStructure": true,
-        "knowdrugsUrl": "https://knowdrugs.app/fr/substances/mdma"
+        "knowdrugsUrl": "https://knowdrugs.app/fr/substances/mdma",
+        "dosewikiUrl": "https://dose.wiki/mdma",
+        "dosewikiArticleUrl": null,
+        "dosewikiReagentsUrl": "https://dose.wiki/mdma#reagent-testing",
+        "dosewikiEffectsUrl": "https://dose.wiki/mdma#subjective-effects"
       }
     },
     "lsd": {
@@ -6764,7 +6792,11 @@
         ],
         "doseNote": " Remarque : Ces doses concernent le LSD pur ; notez que les buvards sont souvent bien plus faibles qu'annoncé.",
         "hasStructure": true,
-        "knowdrugsUrl": "https://knowdrugs.app/fr/substances/lsd"
+        "knowdrugsUrl": "https://knowdrugs.app/fr/substances/lsd",
+        "dosewikiUrl": "https://dose.wiki/lsd",
+        "dosewikiArticleUrl": null,
+        "dosewikiReagentsUrl": "https://dose.wiki/lsd#reagent-testing",
+        "dosewikiEffectsUrl": "https://dose.wiki/lsd#subjective-effects"
       }
     },
     "mushrooms": {
@@ -7702,7 +7734,11 @@
         ],
         "doseNote": " REMARQUE : Les plages de dosage varient selon les souches de champignons. Les doses données concernent des champignons Psilocybe cubensis *séchés*. Les champignons sont nettement plus puissants par poids lorsqu'ils sont secs.",
         "hasStructure": true,
-        "knowdrugsUrl": "https://knowdrugs.app/fr/substances/psilocybine"
+        "knowdrugsUrl": "https://knowdrugs.app/fr/substances/psilocybine",
+        "dosewikiUrl": "https://dose.wiki/psilocybin-mushrooms",
+        "dosewikiArticleUrl": null,
+        "dosewikiReagentsUrl": "https://dose.wiki/psilocybin-mushrooms#reagent-testing",
+        "dosewikiEffectsUrl": "https://dose.wiki/psilocybin-mushrooms#subjective-effects"
       }
     },
     "dmt": {
@@ -9028,7 +9064,11 @@
         ],
         "doseNote": " REMARQUE : Ces chiffres concernent des méthodes de vaporisation efficaces à 100 %. Les méthodes de vaporisation habituelles ne sont pas efficaces à 100 %. La probabilité d'avoir une expérience de \"breakthrough\" augmente avec les dosages. La prudence est recommandée.",
         "hasStructure": true,
-        "knowdrugsUrl": "https://knowdrugs.app/fr/substances/dmt"
+        "knowdrugsUrl": "https://knowdrugs.app/fr/substances/dmt",
+        "dosewikiUrl": "https://dose.wiki/dmt",
+        "dosewikiArticleUrl": "https://dose.wiki/articles/dmt",
+        "dosewikiReagentsUrl": "https://dose.wiki/dmt#reagent-testing",
+        "dosewikiEffectsUrl": "https://dose.wiki/dmt#subjective-effects"
       }
     },
     "mescaline": {
@@ -10100,7 +10140,11 @@
         ],
         "doseNote": " REMARQUE : Les doses concernent la mescaline HCl",
         "hasStructure": true,
-        "knowdrugsUrl": "https://knowdrugs.app/fr/substances/mescaline"
+        "knowdrugsUrl": "https://knowdrugs.app/fr/substances/mescaline",
+        "dosewikiUrl": "https://dose.wiki/mescaline",
+        "dosewikiArticleUrl": null,
+        "dosewikiReagentsUrl": "https://dose.wiki/mescaline#reagent-testing",
+        "dosewikiEffectsUrl": "https://dose.wiki/mescaline#subjective-effects"
       }
     },
     "dox": {
@@ -10644,7 +10688,11 @@
         "doseCharts": [],
         "doseNote": null,
         "hasStructure": true,
-        "knowdrugsUrl": "https://knowdrugs.app/fr/substances/doc"
+        "knowdrugsUrl": "https://knowdrugs.app/fr/substances/doc",
+        "dosewikiUrl": "https://dose.wiki/dom",
+        "dosewikiArticleUrl": null,
+        "dosewikiReagentsUrl": "https://dose.wiki/dom#reagent-testing",
+        "dosewikiEffectsUrl": "https://dose.wiki/dom#subjective-effects"
       }
     },
     "nbomes": {
@@ -11177,7 +11225,11 @@
         "doseCharts": [],
         "doseNote": null,
         "hasStructure": true,
-        "knowdrugsUrl": "https://knowdrugs.app/fr/substances/25i-nbome"
+        "knowdrugsUrl": "https://knowdrugs.app/fr/substances/25i-nbome",
+        "dosewikiUrl": "https://dose.wiki/25i-nbome",
+        "dosewikiArticleUrl": null,
+        "dosewikiReagentsUrl": "https://dose.wiki/25i-nbome#reagent-testing",
+        "dosewikiEffectsUrl": "https://dose.wiki/25i-nbome#subjective-effects"
       }
     },
     "2c-x": {
@@ -11862,7 +11914,11 @@
         "doseCharts": [],
         "doseNote": null,
         "hasStructure": true,
-        "knowdrugsUrl": "https://knowdrugs.app/fr/substances/2c-b"
+        "knowdrugsUrl": "https://knowdrugs.app/fr/substances/2c-b",
+        "dosewikiUrl": "https://dose.wiki/2c-b",
+        "dosewikiArticleUrl": null,
+        "dosewikiReagentsUrl": "https://dose.wiki/2c-b#reagent-testing",
+        "dosewikiEffectsUrl": "https://dose.wiki/2c-b#subjective-effects"
       }
     },
     "2c-t-x": {
@@ -12315,7 +12371,11 @@
         "doseCharts": [],
         "doseNote": null,
         "hasStructure": true,
-        "knowdrugsUrl": "https://knowdrugs.app/fr/substances/2c-t-7"
+        "knowdrugsUrl": "https://knowdrugs.app/fr/substances/2c-t-7",
+        "dosewikiUrl": "https://dose.wiki/2c-t-2",
+        "dosewikiArticleUrl": null,
+        "dosewikiReagentsUrl": "https://dose.wiki/2c-t-2#reagent-testing",
+        "dosewikiEffectsUrl": "https://dose.wiki/2c-t-2#subjective-effects"
       }
     },
     "5-meo-xxt": {
@@ -12907,7 +12967,11 @@
         "doseCharts": [],
         "doseNote": null,
         "hasStructure": true,
-        "knowdrugsUrl": "https://knowdrugs.app/fr/substances/5-meo-dmt"
+        "knowdrugsUrl": "https://knowdrugs.app/fr/substances/5-meo-dmt",
+        "dosewikiUrl": "https://dose.wiki/5-meo-dmt",
+        "dosewikiArticleUrl": null,
+        "dosewikiReagentsUrl": "https://dose.wiki/5-meo-dmt#reagent-testing",
+        "dosewikiEffectsUrl": "https://dose.wiki/5-meo-dmt#subjective-effects"
       }
     },
     "ketamine": {
@@ -14038,7 +14102,11 @@
         ],
         "doseNote": " REMARQUE : La kétamine est dosée en fonction du poids. Ces chiffres sont pour un homme moyen de 150 livres. Il n'existe pas de dose concrète pour le \"K-Hole\", car chaque utilisateur est différent.",
         "hasStructure": true,
-        "knowdrugsUrl": "https://knowdrugs.app/fr/substances/ketamine"
+        "knowdrugsUrl": "https://knowdrugs.app/fr/substances/ketamine",
+        "dosewikiUrl": "https://dose.wiki/ketamine",
+        "dosewikiArticleUrl": null,
+        "dosewikiReagentsUrl": "https://dose.wiki/ketamine#reagent-testing",
+        "dosewikiEffectsUrl": "https://dose.wiki/ketamine#subjective-effects"
       }
     },
     "mxe": {
@@ -15602,7 +15670,11 @@
         ],
         "doseNote": " REMARQUE : Le poids corporel joue un léger rôle dans le dosage du MXE ; ces valeurs concernent un homme de 175 lb (80 kg)",
         "hasStructure": true,
-        "knowdrugsUrl": "https://knowdrugs.app/fr/substances/methoxetamine"
+        "knowdrugsUrl": "https://knowdrugs.app/fr/substances/methoxetamine",
+        "dosewikiUrl": "https://dose.wiki/methoxetamine",
+        "dosewikiArticleUrl": null,
+        "dosewikiReagentsUrl": "https://dose.wiki/methoxetamine#reagent-testing",
+        "dosewikiEffectsUrl": "https://dose.wiki/methoxetamine#subjective-effects"
       }
     },
     "dxm": {
@@ -16612,7 +16684,11 @@
         ],
         "doseNote": " NOTE: See http://dxm.tripsit.me for mg/weight doses, among other things. Deaths have been reported at 25mg/kg",
         "hasStructure": true,
-        "knowdrugsUrl": "https://knowdrugs.app/fr/substances/dextromethorphane-dxm"
+        "knowdrugsUrl": "https://knowdrugs.app/fr/substances/dextromethorphane-dxm",
+        "dosewikiUrl": "https://dose.wiki/dextromethorphan",
+        "dosewikiArticleUrl": "https://dose.wiki/articles/dxm",
+        "dosewikiReagentsUrl": "https://dose.wiki/dextromethorphan#reagent-testing",
+        "dosewikiEffectsUrl": "https://dose.wiki/dextromethorphan#subjective-effects"
       }
     },
     "nitrous": {
@@ -17156,7 +17232,11 @@
         "doseCharts": [],
         "doseNote": null,
         "hasStructure": true,
-        "knowdrugsUrl": "https://knowdrugs.app/fr/substances/protoxyde-dazote"
+        "knowdrugsUrl": "https://knowdrugs.app/fr/substances/protoxyde-dazote",
+        "dosewikiUrl": "https://dose.wiki/nitrous",
+        "dosewikiArticleUrl": null,
+        "dosewikiReagentsUrl": "https://dose.wiki/nitrous#reagent-testing",
+        "dosewikiEffectsUrl": "https://dose.wiki/nitrous#subjective-effects"
       }
     },
     "salvia": {
@@ -18407,7 +18487,11 @@
         ],
         "doseNote": "Feuilles séchées brutes de Salvia divinorum (~2,5 mg/g de salvinorine A). Les extraits enrichis (5×–80×) divisent le poids fumé proportionnellement (ex. extrait 10× : 25–50 mg dose courante), et l'étiquetage commercial « × » reflète souvent mal la teneur réelle. La salvinorine A pure vaporisée agit dès 200–500 µg (1000 µg+ immersion totale). Avalée, elle est inactivée dans le tube digestif ; en chique sublinguale, gardez les feuilles contre la muqueuse buccale 15–30 min.",
         "hasStructure": true,
-        "knowdrugsUrl": null
+        "knowdrugsUrl": null,
+        "dosewikiUrl": "https://dose.wiki/salvia",
+        "dosewikiArticleUrl": null,
+        "dosewikiReagentsUrl": "https://dose.wiki/salvia#reagent-testing",
+        "dosewikiEffectsUrl": "https://dose.wiki/salvia#subjective-effects"
       }
     },
     "alcohol": {
@@ -19314,7 +19398,11 @@
         ],
         "doseNote": " REMARQUE : La consommation d'alcool devrait être répartie sur quelques heures et, idéalement, séparée par des pauses avec de l'eau. Vérifiez l'étiquette de la boisson alcoolisée pour connaître sa teneur en unités",
         "hasStructure": true,
-        "knowdrugsUrl": "https://knowdrugs.app/fr/substances/alcool"
+        "knowdrugsUrl": "https://knowdrugs.app/fr/substances/alcool",
+        "dosewikiUrl": "https://dose.wiki/alcohol",
+        "dosewikiArticleUrl": null,
+        "dosewikiReagentsUrl": "https://dose.wiki/alcohol#reagent-testing",
+        "dosewikiEffectsUrl": "https://dose.wiki/alcohol#subjective-effects"
       }
     },
     "ghb/gbl": {
@@ -19976,7 +20064,11 @@
         ],
         "doseNote": " NOTE: Tends to induce heavy sedation roughly at 3g and higher.",
         "hasStructure": true,
-        "knowdrugsUrl": "https://knowdrugs.app/fr/substances/ghb"
+        "knowdrugsUrl": "https://knowdrugs.app/fr/substances/ghb",
+        "dosewikiUrl": "https://dose.wiki/ghb",
+        "dosewikiArticleUrl": null,
+        "dosewikiReagentsUrl": "https://dose.wiki/ghb#reagent-testing",
+        "dosewikiEffectsUrl": "https://dose.wiki/ghb#subjective-effects"
       }
     },
     "benzodiazepines": {
@@ -20358,7 +20450,11 @@
         "doseCharts": [],
         "doseNote": null,
         "hasStructure": true,
-        "knowdrugsUrl": null
+        "knowdrugsUrl": null,
+        "dosewikiUrl": "https://dose.wiki/category/gabaergic",
+        "dosewikiArticleUrl": null,
+        "dosewikiReagentsUrl": null,
+        "dosewikiEffectsUrl": null
       }
     },
     "amanita": {
@@ -21072,7 +21168,11 @@
         ],
         "doseNote": "Chapeaux séchés d'Amanita muscaria (voie orale). La puissance varie jusqu'à 10× d'un chapeau à l'autre ; Amanita pantherina est 3–5× plus puissante avec un risque accru de délire et de convulsions. Muscimol isolé : 5–15 mg. Les « gummies Amanita » commerciaux sont souvent mal étiquetés ou adultérés.",
         "hasStructure": true,
-        "knowdrugsUrl": null
+        "knowdrugsUrl": null,
+        "dosewikiUrl": null,
+        "dosewikiArticleUrl": null,
+        "dosewikiReagentsUrl": null,
+        "dosewikiEffectsUrl": null
       }
     },
     "poppers": {
@@ -21567,7 +21667,11 @@
         "doseCharts": [],
         "doseNote": "Vapeur inhalée uniquement : 1–2 brèves inspirations assis ou allongé, en respirant de l'air frais entre les prises. Ne jamais avaler le liquide — une seule gorgée peut provoquer une méthémoglobinémie mortelle.",
         "hasStructure": true,
-        "knowdrugsUrl": null
+        "knowdrugsUrl": null,
+        "dosewikiUrl": null,
+        "dosewikiArticleUrl": null,
+        "dosewikiReagentsUrl": null,
+        "dosewikiEffectsUrl": null
       }
     },
     "opioids": {
@@ -21948,7 +22052,11 @@
         "doseCharts": [],
         "doseNote": null,
         "hasStructure": true,
-        "knowdrugsUrl": null
+        "knowdrugsUrl": null,
+        "dosewikiUrl": "https://dose.wiki/category/opioid",
+        "dosewikiArticleUrl": null,
+        "dosewikiReagentsUrl": null,
+        "dosewikiEffectsUrl": null
       }
     },
     "tramadol": {
@@ -22775,7 +22883,11 @@
         ],
         "doseNote": " REMARQUE : Le tramadol a une dose plafond au-delà de laquelle les effets récréatifs n'augmentent pas. Il existe un risque de convulsions à des doses supérieures à 300 mg, ou moins chez les personnes prédisposées. Le tramadol abaisse le seuil convulsif. Une grande prudence est recommandée. Le dosage insufflé est inefficace.",
         "hasStructure": true,
-        "knowdrugsUrl": "https://knowdrugs.app/fr/substances/tramadol"
+        "knowdrugsUrl": "https://knowdrugs.app/fr/substances/tramadol",
+        "dosewikiUrl": "https://dose.wiki/tramadol",
+        "dosewikiArticleUrl": null,
+        "dosewikiReagentsUrl": "https://dose.wiki/tramadol#reagent-testing",
+        "dosewikiEffectsUrl": "https://dose.wiki/tramadol#subjective-effects"
       }
     },
     "kratom": {
@@ -23493,7 +23605,11 @@
         ],
         "doseNote": "Poudre de feuilles séchées brutes uniquement (~1–2 % de mitragynine) : 2–3 g stimulent, 3–5 g équilibrent, 5 g+ sédatent. Les extraits liquides, résines et comprimés/shots de 7-hydroxymitragynine (7-OH) isolée sont beaucoup plus puissants (7-OH actif à 5–20 mg) avec un risque élevé d'addiction et de surdose.",
         "hasStructure": true,
-        "knowdrugsUrl": "https://knowdrugs.app/fr/substances/kratom"
+        "knowdrugsUrl": "https://knowdrugs.app/fr/substances/kratom",
+        "dosewikiUrl": "https://dose.wiki/kratom",
+        "dosewikiArticleUrl": null,
+        "dosewikiReagentsUrl": "https://dose.wiki/kratom#reagent-testing",
+        "dosewikiEffectsUrl": "https://dose.wiki/kratom#subjective-effects"
       }
     },
     "cannabis": {
@@ -24390,7 +24506,11 @@
         ],
         "doseNote": null,
         "hasStructure": true,
-        "knowdrugsUrl": "https://knowdrugs.app/fr/substances/cannabis"
+        "knowdrugsUrl": "https://knowdrugs.app/fr/substances/cannabis",
+        "dosewikiUrl": "https://dose.wiki/cannabis",
+        "dosewikiArticleUrl": null,
+        "dosewikiReagentsUrl": "https://dose.wiki/cannabis#reagent-testing",
+        "dosewikiEffectsUrl": "https://dose.wiki/cannabis#subjective-effects"
       }
     },
     "synthetic-cannabinoids": {
@@ -24926,7 +25046,11 @@
         "doseCharts": [],
         "doseNote": "Aucune dose universelle sûre n'existe pour les SCRAs de rue. Les doses actives s'étendent sur plusieurs ordres de grandeur (analogues modernes comme MDMB-4en-PINACA actifs à 50–300 µg vaporisés ; ancien JWH-018 à 1–5 mg) et les matières végétales pulvérisées comportent des « points chauds » extrêmes.",
         "hasStructure": true,
-        "knowdrugsUrl": "https://knowdrugs.app/fr/substances/cannabinoide-de-synthese"
+        "knowdrugsUrl": "https://knowdrugs.app/fr/substances/cannabinoide-de-synthese",
+        "dosewikiUrl": "https://dose.wiki/category/cannabinoid",
+        "dosewikiArticleUrl": null,
+        "dosewikiReagentsUrl": null,
+        "dosewikiEffectsUrl": null
       }
     }
   }

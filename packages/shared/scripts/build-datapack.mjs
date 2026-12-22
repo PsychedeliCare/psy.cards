@@ -247,6 +247,40 @@ function knowdrugsServiceUrls(knowdrugs, organisationId, locales) {
   );
 }
 
+/** Direct substance monograph URL on dose.wiki, if mapped. */
+function dosewikiMonographUrl(dosewiki, key) {
+  const slug = dosewiki.substances?.[key];
+  return slug ? `${dosewiki.base}/${slug}` : null;
+}
+
+/** Primary dose.wiki URL for a substance card (monograph first, category directory fallback). */
+function dosewikiSubstanceUrl(dosewiki, key) {
+  const monograph = dosewikiMonographUrl(dosewiki, key);
+  if (monograph) return monograph;
+  const category = dosewiki.categories?.[key];
+  return category ? `${dosewiki.base}/category/${category}` : null;
+}
+
+/** Deep link to a section anchor on a dose.wiki substance monograph. */
+function dosewikiSectionUrl(dosewiki, key, section) {
+  const monograph = dosewikiMonographUrl(dosewiki, key);
+  const anchor = dosewiki.sections?.[section];
+  return monograph && anchor ? `${monograph}#${anchor}` : null;
+}
+
+/** Dedicated Effect Index feature/intensity-scale article on dose.wiki (e.g. DMT, DXM). */
+function dosewikiArticleUrl(dosewiki, key) {
+  const slug = dosewiki.articles?.[key];
+  return slug ? `${dosewiki.base}/articles/${slug}` : null;
+}
+
+/** Subjective-effect article URL on dose.wiki unless listed in unmatchedEffects. */
+function dosewikiEffectUrl(dosewiki, effectId, unmatchedSet) {
+  if (!effectId || unmatchedSet.has(effectId)) return null;
+  const slug = dosewiki.effectSlugs?.[effectId] ?? effectId;
+  return `${dosewiki.base}/effects/${slug}`;
+}
+
 /** Official price and purity snapshots for a country (web data/local-info.ts). */
 function buildLocalMarket(prices, code) {
   const market = prices?.countries?.[code.toUpperCase()];
@@ -1128,7 +1162,7 @@ function buildPlasticity(key, data, localeBundle, enBundle) {
   };
 }
 
-function buildCards({ localeBundle, enBundle, columns, matrix, drugs, hr, substancesData, subjectiveEffectsMeta, neuroplasticity, reagentsFile, effectIcon, iconSet, extensions, knowdrugs }) {
+function buildCards({ localeBundle, enBundle, columns, matrix, drugs, hr, substancesData, subjectiveEffectsMeta, neuroplasticity, reagentsFile, effectIcon, iconSet, extensions, knowdrugs, dosewiki }) {
   const { t } = localeBundle;
   const en = enBundle.harmReduction;
   const local = localeBundle.locale === "en" ? {} : localeBundle.harmReduction;
@@ -1323,6 +1357,10 @@ function buildCards({ localeBundle, enBundle, columns, matrix, drugs, hr, substa
         doseNote: ownDrug?.dose_note ?? null,
         hasStructure: Boolean(substancesData[key]),
         knowdrugsUrl: knowdrugsSubstanceUrl(knowdrugs, key, localeBundle.locale),
+        dosewikiUrl: dosewikiSubstanceUrl(dosewiki, key),
+        dosewikiArticleUrl: dosewikiArticleUrl(dosewiki, key),
+        dosewikiReagentsUrl: dosewikiSectionUrl(dosewiki, key, "reagents"),
+        dosewikiEffectsUrl: dosewikiSectionUrl(dosewiki, key, "effects"),
       },
     };
   }
@@ -1333,8 +1371,9 @@ function buildCards({ localeBundle, enBundle, columns, matrix, drugs, hr, substa
  * Mirrors packages/web/src/data/subjective-effects.ts (getSubjectiveEffectsCatalog),
  * exported per locale as `{locale}/effects.json` for Subjective Experience cards.
  */
-function buildEffectsCatalog(localeBundle, enBundle, columns, subjectiveEffectsMeta) {
+function buildEffectsCatalog(localeBundle, enBundle, columns, subjectiveEffectsMeta, dosewiki) {
   const colByKey = new Map(columns.map((c) => [c.key, c]));
+  const unmatchedSet = new Set(dosewiki.unmatchedEffects ?? []);
   const effects = {};
 
   for (const [id, meta] of Object.entries(subjectiveEffectsMeta)) {
@@ -1358,6 +1397,7 @@ function buildEffectsCatalog(localeBundle, enBundle, columns, subjectiveEffectsM
       description: localCopy?.description || fallbackCopy?.description || "",
       category: meta.category,
       url: meta.url,
+      dosewikiUrl: dosewikiEffectUrl(dosewiki, id, unmatchedSet),
       illustrationKey: getEffectIllustrationKey(id, meta.category),
       substances,
     };
@@ -1768,6 +1808,16 @@ function main() {
     substanceSlugs: {},
     services: {},
   });
+  const dosewiki = readSharedJsonIfExists("data/dosewiki.json", {
+    base: "https://dose.wiki",
+    sections: {},
+    hubs: {},
+    substances: {},
+    categories: {},
+    articles: {},
+    effectSlugs: {},
+    unmatchedEffects: [],
+  });
   const toolsFile = readSharedJsonIfExists("data/tools.json", {});
   const mushroomStrains = (toolsFile?.mushrooms?.strains ?? []).map(({ id, species, kind, multiplier }) => ({
     id,
@@ -1852,8 +1902,8 @@ function main() {
       )
     );
     const { matrix, pairs, legend } = buildCombos(columns, combos, localeBundle, comboDefs, combogen, extensions, comboSlangLookup);
-    const cards = buildCards({ localeBundle, enBundle, columns, matrix, drugs, hr, substancesData, subjectiveEffectsMeta, neuroplasticity, reagentsFile, effectIcon, iconSet, extensions, knowdrugs });
-    const effectsCatalog = buildEffectsCatalog(localeBundle, enBundle, columns, subjectiveEffectsMeta);
+    const cards = buildCards({ localeBundle, enBundle, columns, matrix, drugs, hr, substancesData, subjectiveEffectsMeta, neuroplasticity, reagentsFile, effectIcon, iconSet, extensions, knowdrugs, dosewiki });
+    const effectsCatalog = buildEffectsCatalog(localeBundle, enBundle, columns, subjectiveEffectsMeta, dosewiki);
     const labelOf = Object.fromEntries(columns.map((column) => [column.key, column.label]));
 
     const files = {

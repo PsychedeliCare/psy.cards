@@ -40,6 +40,7 @@ const RESERVED_SEGMENTS = new Set([
   "card",
   "combo-data",
   "combos",
+  "compare",
   "data",
   "extras",
   "fontshare",

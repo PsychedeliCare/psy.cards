@@ -203,21 +203,43 @@ fun SubjectiveEffectSheet(
                 }
             }
 
-            if (effect.url.isNotBlank()) {
-                Surface(
-                    onClick = { uri.openUri(effect.url) },
-                    shape = CircleShape,
-                    color = PsyColors.fg.copy(alpha = 0.08f),
-                    contentColor = PsyColors.safe,
-                    border = BorderStroke(1.dp, PsyColors.tileEdge),
-                ) {
-                    Row(
-                        Modifier.defaultMinSize(minHeight = 48.dp).padding(horizontal = 16.dp, vertical = 10.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    ) {
-                        Text(pack.t("effects.readOnPw"), fontSize = 13.5.sp, fontWeight = FontWeight.Bold)
-                        PhIcon("arrow-up-right-bold", size = 14.dp, tint = PsyColors.safe)
+            if (effect.url.isNotBlank() || !effect.dosewikiUrl.isNullOrBlank()) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (effect.url.isNotBlank()) {
+                        Surface(
+                            onClick = { uri.openUri(effect.url) },
+                            shape = CircleShape,
+                            color = PsyColors.fg.copy(alpha = 0.08f),
+                            contentColor = PsyColors.safe,
+                            border = BorderStroke(1.dp, PsyColors.tileEdge),
+                        ) {
+                            Row(
+                                Modifier.defaultMinSize(minHeight = 48.dp).padding(horizontal = 16.dp, vertical = 10.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            ) {
+                                Text(pack.t("effects.readOnPw"), fontSize = 13.5.sp, fontWeight = FontWeight.Bold)
+                                PhIcon("arrow-up-right-bold", size = 14.dp, tint = PsyColors.safe)
+                            }
+                        }
+                    }
+                    effect.dosewikiUrl?.takeIf { it.isNotBlank() }?.let { dwUrl ->
+                        Surface(
+                            onClick = { uri.openUri(dwUrl) },
+                            shape = CircleShape,
+                            color = PsyColors.fg.copy(alpha = 0.08f),
+                            contentColor = PsyColors.safe,
+                            border = BorderStroke(1.dp, PsyColors.tileEdge),
+                        ) {
+                            Row(
+                                Modifier.defaultMinSize(minHeight = 48.dp).padding(horizontal = 16.dp, vertical = 10.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            ) {
+                                Text(pack.t("effects.readOnDosewiki"), fontSize = 13.5.sp, fontWeight = FontWeight.Bold)
+                                PhIcon("arrow-up-right-bold", size = 14.dp, tint = PsyColors.safe)
+                            }
+                        }
                     }
                 }
             }

@@ -149,11 +149,15 @@ struct CardDetailSheet: View {
                     }
                 }
 
-                if !card.details.links.isEmpty {
+                let artURL = card.details.dosewikiArticleUrl.flatMap(URL.init(string:))
+                if !card.details.links.isEmpty || artURL != nil {
                     detailSection(store.t("substanceCard.more")) {
                         FlowLayout(spacing: 10, lineSpacing: 8) {
                             if let url = card.details.links.experiences.flatMap(URL.init(string:)) {
                                 externalPillLink(store.t("substanceCard.tripReports"), url: url)
+                            }
+                            if let artURL {
+                                externalPillLink(store.t("card.dosewikiArticle"), url: artURL)
                             }
                             if let url = card.details.links.pihkal.flatMap(URL.init(string:)) {
                                 externalPillLink("PiHKAL", url: url)
@@ -208,6 +212,28 @@ struct CardDetailSheet: View {
                             .frame(minHeight: 36)
                         }
                         Text(store.t("card.knowdrugsNote"))
+                            .font(.caption)
+                            .foregroundStyle(PsyCardsColors.fgMute)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+
+                if let dwRaw = card.details.dosewikiUrl, let dwURL = URL(string: dwRaw) {
+                    CardTile {
+                        Link(destination: dwURL) {
+                            HStack(spacing: 8) {
+                                PhIcon("arrow-square-out-bold", size: 15)
+                                    .foregroundStyle(hue)
+                                Text("\(displayName): \(store.t("card.dosewiki"))")
+                                    .font(.subheadline.weight(.bold))
+                                    .foregroundStyle(PsyCardsColors.fg)
+                                Spacer(minLength: 4)
+                                PhIcon("arrow-up-right-bold", size: 12)
+                                    .foregroundStyle(PsyCardsColors.fgMute)
+                            }
+                            .frame(minHeight: 36)
+                        }
+                        Text(store.t("card.dosewikiNote"))
                             .font(.caption)
                             .foregroundStyle(PsyCardsColors.fgMute)
                             .fixedSize(horizontal: false, vertical: true)
@@ -520,6 +546,10 @@ struct CardDetailSheet: View {
                         }
                     }
                 }
+
+                if let dwEffectsRaw = card.details.dosewikiEffectsUrl, let dwEffectsURL = URL(string: dwEffectsRaw) {
+                    externalPillLink(store.t("effects.replicationsOnDosewiki"), url: dwEffectsURL)
+                }
             }
             .padding(20)
         }
@@ -629,8 +659,17 @@ struct CardDetailSheet: View {
                     }
                 }
 
-                if let kdRaw = card.details.knowdrugsUrl, let kdURL = URL(string: kdRaw) {
-                    externalPillLink(store.t("card.knowdrugs"), url: kdURL)
+                let kdURL = card.details.knowdrugsUrl.flatMap(URL.init(string:))
+                let dwReagentsURL = card.details.dosewikiReagentsUrl.flatMap(URL.init(string:))
+                if kdURL != nil || dwReagentsURL != nil {
+                    FlowLayout(spacing: 8, lineSpacing: 8) {
+                        if let kdURL {
+                            externalPillLink(store.t("card.knowdrugs"), url: kdURL)
+                        }
+                        if let dwReagentsURL {
+                            externalPillLink(store.t("card.dosewiki"), url: dwReagentsURL)
+                        }
+                    }
                 }
             }
             .padding(20)

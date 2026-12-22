@@ -15,10 +15,12 @@ struct SubjectiveEffect: Codable, Hashable, Sendable, Identifiable {
     var description: String
     var category: String
     var url: String
+    var dosewikiUrl: String?
     var illustrationKey: String
     var substances: [EffectSubstanceRef]
 
     var link: URL? { URL(string: url) }
+    var dosewikiLink: URL? { dosewikiUrl.flatMap(URL.init(string:)) }
 
     /// Multi-paragraph description split on blank lines.
     var paragraphs: [String] {

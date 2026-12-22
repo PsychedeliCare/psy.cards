@@ -242,6 +242,10 @@ struct CardDetails: Codable, Hashable, Sendable {
     var doseNote: String?
     var hasStructure: Bool
     var knowdrugsUrl: String?
+    var dosewikiUrl: String?
+    var dosewikiArticleUrl: String?
+    var dosewikiReagentsUrl: String?
+    var dosewikiEffectsUrl: String?
 }
 
 struct EffectItem: Codable, Hashable, Sendable, Identifiable {
