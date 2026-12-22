@@ -8,6 +8,9 @@
   },
   "scripts": {
     "molecules:web": "pnpm --filter @psy.cards/shared molecules:web",
+    "brand:render": "node packages/shared/scripts/render-brand-assets.mjs",
+    "brand:animate": "node packages/shared/scripts/render-animated-logo.mjs",
+    "brand:opengraph": "node packages/web/scripts/generate-opengraph.mjs",
     "hdr:web": "pnpm --filter @psy.cards/shared hdr:web",
     "test:holograms": "pnpm --filter @psy.cards/web test:holograms",
     "test:cards": "pnpm --filter @psy.cards/web test:cards",

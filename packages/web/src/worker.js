@@ -17,6 +17,8 @@ const PASSTHROUGH_SEGMENTS = new Set([
 	"extras",
 	"fontshare",
 	"favicon.png",
+	"logo.svg",
+	"logo-animated.svg",
 	"questionnaires",
 	"robots.txt",
 	"sitemap-index.xml",
@@ -71,6 +73,8 @@ function isRootPassthroughAsset(pathname) {
 		name === "registerSW.js" ||
 		name === "favicon.png" ||
 		name === "appicon.png" ||
+		name === "logo.svg" ||
+		name === "logo-animated.svg" ||
 		(name.startsWith("workbox-") && name.endsWith(".js"))
 	);
 }

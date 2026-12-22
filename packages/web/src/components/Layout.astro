@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import AppSplash from "./AppSplash.astro";
 import PreviewBanner from "./PreviewBanner.astro";
 import PwaShell from "./PwaShell.astro";
 import BodyDock from "./BodyDock.astro";
@@ -128,6 +129,7 @@ const i18nPayload = JSON.stringify({
     <script id="psy-i18n" type="application/json" set:html={i18nPayload}></script>
   </head>
   <body>
+    <AppSplash />
     <SiteHeader
       locale={locale}
       currentPath={currentPath}

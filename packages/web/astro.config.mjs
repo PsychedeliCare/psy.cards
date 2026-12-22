@@ -32,7 +32,7 @@ export default defineConfig({
       filename: "sw.ts",
       injectRegister: false,
       minify: false,
-      includeAssets: ["favicon.png", "appicon.png"],
+      includeAssets: ["favicon.png", "appicon.png", "logo.svg", "logo-animated.svg"],
       manifest: {
         name: "psy.cards",
         short_name: "psy.cards",

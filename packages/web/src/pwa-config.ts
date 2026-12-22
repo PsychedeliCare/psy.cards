@@ -21,6 +21,7 @@ export const PWA_GLOB_IGNORES = [
   "**/*.{ttf,woff,eot}",
   "**/node_modules/**",
   "logo/**",
+  "assets/logo-animated.*",
   "_astro/logo.astro_*.js",
   "_astro/scene.*.js",
   "vision/**",

@@ -6,16 +6,20 @@ import android.content.res.Resources
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import android.telephony.TelephonyManager
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
-import androidx.compose.foundation.background
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -47,10 +51,11 @@ import cards.psy.app.ui.PsyNavigator
 import cards.psy.app.ui.SubjectiveEffectRoute
 import cards.psy.app.ui.SubstanceRoute
 import cards.psy.app.ui.SubstancesRoute
+import cards.psy.app.ui.components.PsySplashScreen
 import cards.psy.app.ui.rememberPsyNavigationState
-import cards.psy.app.ui.theme.PsyColors
 import cards.psy.app.ui.theme.PsyCardsTheme
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
 /**
@@ -82,9 +87,22 @@ class MainActivity : AppCompatActivity() {
         val appPrefs = PreferencesStore(prefs)
         val regions = deviceRegions()
 
+        val animationsDisabled = runCatching {
+            Settings.Global.getFloat(contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
+        }.getOrDefault(false)
+        val shouldPlaySplash = savedInstanceState == null && !animationsDisabled
+
         setContent {
             var loadedPack by remember(locale) { mutableStateOf(DataPack.getCached(locale)) }
             var loadedCountries by remember { mutableStateOf(cachedCountries) }
+            var splashMinElapsed by remember { mutableStateOf(!shouldPlaySplash) }
+
+            LaunchedEffect(Unit) {
+                if (!splashMinElapsed) {
+                    delay(1380L)
+                    splashMinElapsed = true
+                }
+            }
 
             LaunchedEffect(locale) {
                 if (loadedPack == null || loadedCountries == null) {
@@ -100,52 +118,59 @@ class MainActivity : AppCompatActivity() {
 
             val pack = loadedPack
             val countries = loadedCountries
+            val showSplash = pack == null || countries == null || !splashMinElapsed
 
             PsyCardsTheme {
-                if (pack == null || countries == null) {
-                    Box(Modifier.fillMaxSize().background(PsyColors.ink), contentAlignment = Alignment.Center) {
-                        CircularProgressIndicator(color = PsyColors.fg)
-                    }
-                } else {
-                    val country = remember(countries) { LocalInfoStore(countries, prefs, regions) }
-                    val navigationState = rememberPsyNavigationState(SubstancesRoute)
-                    val navigator = remember(navigationState) { PsyNavigator(navigationState) }
-                    var selectedKey by remember { mutableStateOf(prefs.getString(SELECTED_KEY, null)) }
+                Box(Modifier.fillMaxSize()) {
+                    if (pack != null && countries != null) {
+                        val country = remember(countries) { LocalInfoStore(countries, prefs, regions) }
+                        val navigationState = rememberPsyNavigationState(SubstancesRoute)
+                        val navigator = remember(navigationState) { PsyNavigator(navigationState) }
+                        var selectedKey by remember { mutableStateOf(prefs.getString(SELECTED_KEY, null)) }
 
-                    val incomingUri = pendingLink.value
-                    LaunchedEffect(incomingUri, pack) {
-                        if (incomingUri != null) {
-                            pendingLink.value = null
-                            openDeepLink(
-                                uri = incomingUri,
-                                pack = pack,
-                                navigator = navigator,
-                                onBrowseMode = { appPrefs.updateBrowseMode(it) },
-                                onSelect = {
-                                    selectedKey = it
-                                    prefs.edit { putString(SELECTED_KEY, it) }
-                                },
-                            )
+                        val incomingUri = pendingLink.value
+                        LaunchedEffect(incomingUri, pack) {
+                            if (incomingUri != null) {
+                                pendingLink.value = null
+                                openDeepLink(
+                                    uri = incomingUri,
+                                    pack = pack,
+                                    navigator = navigator,
+                                    onBrowseMode = { appPrefs.updateBrowseMode(it) },
+                                    onSelect = {
+                                        selectedKey = it
+                                        prefs.edit { putString(SELECTED_KEY, it) }
+                                    },
+                                )
+                            }
+                        }
+
+                        CompositionLocalProvider(
+                            LocalPack provides pack,
+                            LocalBody provides body,
+                            LocalCountry provides country,
+                            LocalPrefs provides appPrefs,
+                        ) {
+                            Box(Modifier.semantics { testTagsAsResourceId = true }) {
+                                PsyCardsApp(
+                                    navigationState = navigationState,
+                                    navigator = navigator,
+                                    selectedKey = selectedKey,
+                                    onSelectedKey = {
+                                        selectedKey = it
+                                        prefs.edit { putString(SELECTED_KEY, it) }
+                                    },
+                                )
+                            }
                         }
                     }
 
-                    CompositionLocalProvider(
-                        LocalPack provides pack,
-                        LocalBody provides body,
-                        LocalCountry provides country,
-                        LocalPrefs provides appPrefs,
+                    AnimatedVisibility(
+                        visible = showSplash,
+                        enter = EnterTransition.None,
+                        exit = fadeOut(tween(360)) + scaleOut(tween(360), targetScale = 1.03f),
                     ) {
-                        Box(Modifier.semantics { testTagsAsResourceId = true }) {
-                            PsyCardsApp(
-                                navigationState = navigationState,
-                                navigator = navigator,
-                                selectedKey = selectedKey,
-                                onSelectedKey = {
-                                    selectedKey = it
-                                    prefs.edit { putString(SELECTED_KEY, it) }
-                                },
-                            )
-                        }
+                        PsySplashScreen(reduceMotion = animationsDisabled)
                     }
                 }
             }

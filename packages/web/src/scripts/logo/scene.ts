@@ -30,8 +30,7 @@ import {
   SphereGeometry,
   SrcAlphaFactor,
   SRGBColorSpace,
-  Texture,
-  TextureLoader,
+  type Texture,
   Vector2,
   Vector3,
   Vector4,
@@ -43,16 +42,16 @@ import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { CARD_H, CARD_W, CardGeometry, deformPoint } from "./card-geometry";
-import { paintBack, paintFace, parseHex, type Rgb } from "./card-face";
+import { paintBack, paintFace, paintPsiMask, parseHex, type Rgb } from "./card-face";
 import {
   FAN,
   STACK_LAYERS,
   T,
   cardPose,
+  cardVisibility,
   easeInOutCubic,
   easeInOutSine,
   easeOutCubic,
-  easeOutQuart,
   lerp,
   progress,
   stackLayer,
@@ -61,7 +60,7 @@ import {
 export type LogoCard = {
   group: string;
   color: string;
-  mask: string;
+  mask?: string;
 };
 
 export type LogoSceneOptions = {
@@ -78,13 +77,8 @@ export type LogoSceneOptions = {
   settledFps?: number;
 };
 
-/** Molecule placement in card space: centre and square size (card widths). */
-const MOLECULE_SPOT = [
-  { x: 0, y: 0.98, size: 1.08 },
-  { x: -0.1, y: 1.06, size: 1.0 },
-  { x: -0.12, y: 1.1, size: 0.98 },
-  { x: -0.14, y: 1.12, size: 0.96 },
-];
+/** Ψ emblem placement on the centre card in card space (centre and square size in card widths). */
+const PSI_SPOT = { x: 0, y: CARD_H * 0.515, size: 0.78 };
 
 const WORDMARK_GAP = 0.2;
 const WORDMARK_HEIGHT = 0.55;
@@ -206,7 +200,10 @@ const dustFragment = /* glsl */ `
 type CardRig = {
   index: number;
   geometry: CardGeometry;
-  molecule: ShaderMaterial;
+  front: MeshPhysicalMaterial;
+  back: MeshPhysicalMaterial;
+  rim: MeshPhysicalMaterial;
+  emblem?: ShaderMaterial;
 };
 
 /**
@@ -231,10 +228,6 @@ function studio(): Scene {
   panel(1.2, 8, 0xd8dcff, 1.3, 8, 1.5, 3);
   panel(6, 1, 0xffffff, 0.8, 0, -3, 6);
   return room;
-}
-
-function loadTexture(loader: TextureLoader, url: string): Promise<Texture> {
-  return new Promise((resolve, reject) => loader.load(url, resolve, undefined, reject));
 }
 
 export async function createLogoScene(options: LogoSceneOptions) {
@@ -299,19 +292,19 @@ export async function createLogoScene(options: LogoSceneOptions) {
   rimCool.position.set(2.6, 2.6, -1.6);
   scene.add(rimWarm, rimCool);
 
-  // The fan pivots around its visual centre for the swing-in.
+  // The fan pivots around its visual centre.
   const swing = new Group();
   const fan = new Group();
   swing.add(fan);
   scene.add(swing);
 
-  const loader = new TextureLoader();
-  const masks = await Promise.all(cards.map((card) => loadTexture(loader, card.mask)));
+  const psiTexture = new CanvasTexture(paintPsiMask());
+  psiTexture.anisotropy = maxAnisotropy;
 
   const selfLit: MeshPhysicalMaterial[] = [];
   const rigs: CardRig[] = cards.map((card, i) => {
     const index = i - Math.floor(cards.length / 2);
-    const tier = Math.abs(index);
+    const isHero = index === 0;
     const colour: Rgb = parseHex(card.color);
     const geometry = new CardGeometry();
 
@@ -323,19 +316,22 @@ export async function createLogoScene(options: LogoSceneOptions) {
     backFace.colorSpace = SRGBColorSpace;
     backFace.anisotropy = maxAnisotropy;
 
-    // Part self-lit so the category colours read true; the lit part and the
-    // clearcoat carry the bending and the studio reflections.
+    // Translucent Liquid Glass: underlying cards refract through overlapping petals
+    // in strict back-to-front painter's order, while clearcoat carries studio glints.
     const front = new MeshPhysicalMaterial({
       map: face,
       emissive: 0xffffff,
       emissiveMap: face,
       emissiveIntensity: 0,
-      roughness: 0.5,
+      transparent: true,
+      opacity: isHero ? 0.80 : 0.74,
+      depthWrite: false,
+      roughness: 0.28,
       metalness: 0,
       clearcoat: 1,
-      clearcoatRoughness: 0.12,
-      iridescence: 0.18,
-      iridescenceIOR: 1.35,
+      clearcoatRoughness: 0.08,
+      iridescence: 0.24,
+      iridescenceIOR: 1.38,
       iridescenceThicknessRange: [180, 520],
     });
     const back = new MeshPhysicalMaterial({
@@ -343,58 +339,62 @@ export async function createLogoScene(options: LogoSceneOptions) {
       emissive: 0xffffff,
       emissiveMap: backFace,
       emissiveIntensity: 0,
-      roughness: 0.5,
-      clearcoat: 0.8,
-      clearcoatRoughness: 0.2,
+      transparent: true,
+      opacity: 0.36,
+      depthWrite: false,
+      roughness: 0.4,
+      clearcoat: 0.85,
+      clearcoatRoughness: 0.16,
     });
     selfLit.push(front, back);
-    const rimTint = new Color(card.color).lerp(new Color(0xffffff), 0.72);
+    const rimTint = new Color(card.color).lerp(new Color(0xffffff), 0.78);
     const rim = new MeshPhysicalMaterial({
       color: rimTint,
-      roughness: 0.3,
+      transparent: true,
+      opacity: 0.9,
+      depthWrite: false,
+      roughness: 0.22,
       clearcoat: 1,
-      clearcoatRoughness: 0.1,
+      clearcoatRoughness: 0.08,
       side: DoubleSide,
     });
 
-    const mask = masks[i]!;
-    mask.anisotropy = maxAnisotropy;
-    const spot = MOLECULE_SPOT[tier]!;
-    const spotX = index > 0 ? -spot.x : spot.x;
-    const molecule = new ShaderMaterial({
-      vertexShader: moleculeVertex,
-      fragmentShader: moleculeFragment,
-      // Blended but kept in the opaque pass so it follows the card's draw order.
-      blending: CustomBlending,
-      blendSrc: SrcAlphaFactor,
-      blendDst: OneMinusSrcAlphaFactor,
-      blendSrcAlpha: ZeroFactor,
-      blendDstAlpha: OneFactor,
-      depthWrite: false,
-      polygonOffset: true,
-      polygonOffsetFactor: -2,
-      polygonOffsetUnits: -4,
-      uniforms: {
-        uMask: { value: mask },
-        uRect: {
-          value: new Vector4(spotX / CARD_W + 0.5, spot.y / CARD_H, spot.size / CARD_W, spot.size / CARD_H),
+    let emblem: ShaderMaterial | undefined;
+    if (isHero) {
+      emblem = new ShaderMaterial({
+        vertexShader: moleculeVertex,
+        fragmentShader: moleculeFragment,
+        blending: CustomBlending,
+        blendSrc: SrcAlphaFactor,
+        blendDst: OneMinusSrcAlphaFactor,
+        blendSrcAlpha: ZeroFactor,
+        blendDstAlpha: OneFactor,
+        depthWrite: false,
+        polygonOffset: true,
+        polygonOffsetFactor: -2,
+        polygonOffsetUnits: -4,
+        uniforms: {
+          uMask: { value: psiTexture },
+          uRect: {
+            value: new Vector4(PSI_SPOT.x / CARD_W + 0.5, PSI_SPOT.y / CARD_H, PSI_SPOT.size / CARD_W, PSI_SPOT.size / CARD_H),
+          },
+          uReveal: { value: 0 },
+          uTint: { value: new Color(card.color) },
+          uThicken: { value: 0.0005 },
         },
-        uReveal: { value: 0 },
-        uTint: { value: new Color(card.color) },
-        uThicken: { value: 0.0026 },
-      },
-    });
+      });
+    }
 
     // Painter's order, back to front, with the depth buffer cleared before
-    // each card: the deck's layering always wins, so bending cards can never
-    // visibly cut through one another while they open.
+    // each card: the deck's layering always wins, so translucent Liquid Glass
+    // petals layer cleanly without depth-fighting.
     const order = (STACK_LAYERS - stackLayer(index)) * 10;
     const parts = [
       new Mesh(geometry.back, back),
       new Mesh(geometry.rim, rim),
       new Mesh(geometry.front, front),
-      new Mesh(geometry.front, molecule),
     ];
+    if (emblem) parts.push(new Mesh(geometry.front, emblem));
     parts[0]!.onBeforeRender = (r) => r.clearDepth();
     parts.forEach((mesh, k) => {
       mesh.renderOrder = order + k;
@@ -402,7 +402,7 @@ export async function createLogoScene(options: LogoSceneOptions) {
     });
     fan.add(...parts);
 
-    return { index, geometry, molecule };
+    return { index, geometry, front, back, rim, emblem };
   });
 
   // Dust motes drifting through the light.
@@ -548,18 +548,17 @@ export async function createLogoScene(options: LogoSceneOptions) {
       scene.environmentRotation.y = lerp(-0.5, 0.18, easeInOutSine(sweepP));
       bloom.strength = 0.1 + Math.sin(Math.PI * sweepP) * 0.06;
 
-      // Deck swing-in; the fan then holds still.
-      const deck = progress(t, T.deck[0], T.deck[1]);
-      const deckEase = easeOutQuart(deck);
-      swing.rotation.set(lerp(0.32, 0, deckEase), lerp(-1.32, 0, easeInOutCubic(deck)), lerp(0.1, 0, deckEase));
-      swing.position.set(0, fanCentre.y + lerp(-0.45, 0, deckEase), lerp(-1.6, 0, deckEase));
+      // Gentle camera & stage breathing without side-on deck swing, so the
+      // centre card appears cleanly upright first before side petals bloom out.
+      swing.rotation.set(0, 0, 0);
+      swing.position.set(0, fanCentre.y, 0);
 
-      // Camera: slow push-in to the final framing.
+      // Camera: subtle push-in to the final framing.
       const push = easeInOutCubic(progress(t, 0, T.wordmark + 0.4));
       camera.position.set(
-        lerp(finalCamera.x + 0.35, finalCamera.x, push),
-        lerp(finalCamera.y - 0.2, finalCamera.y, push),
-        finalCamera.z * lerp(1.22, 1, push),
+        finalCamera.x,
+        lerp(finalCamera.y - 0.12, finalCamera.y, push),
+        finalCamera.z * lerp(1.12, 1, push),
       );
       camera.lookAt(lookAt);
       camera.updateMatrixWorld();
@@ -577,12 +576,17 @@ export async function createLogoScene(options: LogoSceneOptions) {
       }
 
       rigs.forEach((rig, i) => {
+        const vis = cardVisibility(rig.index, t);
+        const isHero = rig.index === 0;
+        rig.front.opacity = (isHero ? 0.80 : 0.74) * vis;
+        rig.back.opacity = 0.34 * vis;
+        rig.rim.opacity = 0.92 * vis;
+
         const pose = cardPose(rig.index, t);
         rig.geometry.update(pose);
-        const tier = Math.abs(rig.index);
-        rig.molecule.uniforms.uReveal!.value = easeOutCubic(
-          progress(t, T.molecules + tier * T.moleculeStagger, T.moleculeDuration),
-        );
+        if (rig.emblem) {
+          rig.emblem.uniforms.uReveal!.value = easeOutCubic(progress(t, T.psi[0], T.psi[1])) * vis;
+        }
         if (!transparent) {
           const [x, y, z] = deformPoint(0, CARD_H * 0.78, pose);
           tip.set(x, y, z).applyMatrix4(fan.matrixWorld);

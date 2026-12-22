@@ -28,8 +28,8 @@ const cards = visibleGroupOrder.map((group) => {
   const key = moleculeByGroup[group]!;
   return { group, slug: keyToSlug(key), compound: substances[key].compound };
 });
-const description = `The psy.cards logo: seven cards fanned out like a flower, one per category — ${cards
-  .map((card) => `${groupLabels[card.group].toLowerCase()} (${card.compound})`)
+const description = `The psy.cards Liquid Glass logo: the centre Dissociative card bearing the symmetrical Greek letter Ψ appears first, followed by six translucent category petals blooming outward into a lotus — ${cards
+  .map((card) => groupLabels[card.group].toLowerCase())
   .join(", ")}.`;
 const letters = [..."PSY.CARDS"];
 ---

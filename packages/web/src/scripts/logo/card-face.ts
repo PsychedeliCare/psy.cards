@@ -77,7 +77,7 @@ function addGrain(ctx: CanvasRenderingContext2D, width: number, height: number, 
   ctx.putImageData(image, 0, 0);
 }
 
-/** Front: diagonal category gradient (light top-right → deep bottom-left), sheen, white rim. */
+/** Front: luminous Liquid Glass category gradient, top specular sheen, Fresnel rim & inner bevel. */
 export function paintFace(color: Rgb): HTMLCanvasElement {
   const width = FACE_WIDTH;
   const height = Math.round(FACE_WIDTH * (CARD_H / CARD_W));
@@ -87,49 +87,87 @@ export function paintFace(color: Rgb): HTMLCanvasElement {
   canvas.height = height;
   const ctx = canvas.getContext("2d", { willReadFrequently: true })!;
 
-  const light = shade(color, 0.07, 0.005, 9);
-  const deep = shade(color, -0.07, 0.012, -7);
-  const base = ctx.createLinearGradient(width, 0, 0, height);
+  const light = shade(color, 0.12, 0.014, 10);
+  const mid = shade(color, 0.03, 0.01, 3);
+  const deep = shade(color, -0.06, 0.016, -7);
+  const base = ctx.createLinearGradient(width * 0.85, 0, width * 0.15, height);
   base.addColorStop(0, css(light));
-  base.addColorStop(0.5, css(color));
+  base.addColorStop(0.48, css(mid));
   base.addColorStop(1, css(deep));
   ctx.fillStyle = base;
   ctx.fillRect(0, 0, width, height);
 
-  // Soft top glow, as if lit from above the fan.
-  const glow = ctx.createRadialGradient(width * 0.7, height * 0.08, 0, width * 0.7, height * 0.08, height * 0.75);
-  glow.addColorStop(0, "rgba(255,255,255,0.16)");
-  glow.addColorStop(1, "rgba(255,255,255,0)");
-  ctx.fillStyle = glow;
+  // Top-down Liquid Glass lens specular reflection + subtle lower caustic lift.
+  const sheen = ctx.createLinearGradient(0, 0, 0, height);
+  sheen.addColorStop(0, "rgba(255,255,255,0.30)");
+  sheen.addColorStop(0.36, "rgba(255,255,255,0.05)");
+  sheen.addColorStop(0.75, "rgba(255,255,255,0)");
+  sheen.addColorStop(1, "rgba(255,255,255,0.14)");
+  ctx.fillStyle = sheen;
   ctx.fillRect(0, 0, width, height);
 
-  // Inner edge falloff gives the face some depth under the rim.
-  ctx.save();
-  roundedRect(ctx, 0, width, height, radius);
-  ctx.clip();
-  ctx.shadowColor = css(shade(color, -0.22, 0.02, -10), 0.35);
-  ctx.shadowBlur = width * 0.07;
-  ctx.lineWidth = width * 0.06;
-  ctx.strokeStyle = "rgba(0,0,0,1)";
-  roundedRect(ctx, -width * 0.03, width, height, radius);
-  ctx.stroke();
-  ctx.restore();
+  addGrain(ctx, width, height, 4);
 
-  addGrain(ctx, width, height, 7);
-
-  // Die-cut white rim with a faint inner bevel line.
-  const rimWidth = width * 0.016;
-  const rim = ctx.createLinearGradient(0, 0, width * 0.3, height);
-  rim.addColorStop(0, "rgba(255,255,255,0.98)");
-  rim.addColorStop(1, "rgba(255,255,255,0.82)");
+  // Directional Fresnel glass rim + parallel inner glass bevel contour.
+  const rimWidth = width * 0.022;
+  const rim = ctx.createLinearGradient(width * 0.25, 0, width * 0.75, height);
+  rim.addColorStop(0, "rgba(255,255,255,0.97)");
+  rim.addColorStop(0.5, "rgba(255,255,255,0.56)");
+  rim.addColorStop(1, "rgba(255,255,255,0.90)");
   ctx.lineWidth = rimWidth;
   ctx.strokeStyle = rim;
   roundedRect(ctx, rimWidth / 2, width, height, radius);
   ctx.stroke();
-  ctx.lineWidth = width * 0.004;
-  ctx.strokeStyle = "rgba(255,255,255,0.22)";
-  roundedRect(ctx, rimWidth * 1.6, width, height, radius);
+
+  ctx.lineWidth = width * 0.008;
+  ctx.strokeStyle = "rgba(255,255,255,0.26)";
+  roundedRect(ctx, width * 0.052, width, height, radius);
   ctx.stroke();
+
+  return canvas;
+}
+
+/**
+ * Alpha mask for the bold, sculpted, strictly symmetrical Greek Ψ (Psi) emblem
+ * on the centre Dissociative Liquid Glass card (no dot underneath).
+ */
+export function paintPsiMask(): HTMLCanvasElement {
+  const size = 512;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d")!;
+
+  const cx = size / 2;
+  const cy = size / 2;
+  const s = 6.9; // scales 52-unit tall Ψ cleanly inside 512×512 mask square
+  const tx = (dx: number) => cx + dx * s;
+  const ty = (dy: number) => cy + dy * s;
+
+  ctx.fillStyle = "#ffffff";
+  ctx.beginPath();
+  ctx.moveTo(tx(-3.3), ty(-22.5));
+  ctx.bezierCurveTo(tx(-3.3), ty(-24.6), tx(-1.85), ty(-26.0), tx(0), ty(-26.0));
+  ctx.bezierCurveTo(tx(1.85), ty(-26.0), tx(3.3), ty(-24.6), tx(3.3), ty(-22.5));
+  ctx.lineTo(tx(3.3), ty(5.4));
+  ctx.bezierCurveTo(tx(9.2), ty(4.5), tx(13.0), ty(-0.1), tx(13.3), ty(-8.0));
+  ctx.bezierCurveTo(tx(13.5), ty(-12.6), tx(15.0), ty(-16.5), tx(18.0), ty(-19.2));
+  ctx.bezierCurveTo(tx(19.4), ty(-20.5), tx(21.6), ty(-20.1), tx(22.4), ty(-18.5));
+  ctx.bezierCurveTo(tx(23.1), ty(-17.1), tx(22.7), ty(-15.4), tx(21.5), ty(-13.9));
+  ctx.bezierCurveTo(tx(20.0), ty(-12.0), tx(19.4), ty(-9.4), tx(19.2), ty(-6.0));
+  ctx.bezierCurveTo(tx(18.7), ty(5.5), tx(11.8), ty(11.8), tx(3.3), ty(12.6));
+  ctx.lineTo(tx(3.3), ty(22.5));
+  ctx.bezierCurveTo(tx(3.3), ty(24.6), tx(1.85), ty(26.0), tx(0), ty(26.0));
+  ctx.bezierCurveTo(tx(-1.85), ty(26.0), tx(-3.3), ty(24.6), tx(-3.3), ty(22.5));
+  ctx.lineTo(tx(-3.3), ty(12.6));
+  ctx.bezierCurveTo(tx(-11.8), ty(11.8), tx(-18.7), ty(5.5), tx(-19.2), ty(-6.0));
+  ctx.bezierCurveTo(tx(-19.4), ty(-9.4), tx(-20.0), ty(-12.0), tx(-21.5), ty(-13.9));
+  ctx.bezierCurveTo(tx(-22.7), ty(-15.4), tx(-23.1), ty(-17.1), tx(-22.4), ty(-18.5));
+  ctx.bezierCurveTo(tx(-21.6), ty(-20.1), tx(-19.4), ty(-20.5), tx(-18.0), ty(-19.2));
+  ctx.bezierCurveTo(tx(-15.0), ty(-16.5), tx(-13.5), ty(-12.6), tx(-13.3), ty(-8.0));
+  ctx.bezierCurveTo(tx(-13.0), ty(-0.1), tx(-9.2), ty(4.5), tx(-3.3), ty(5.4));
+  ctx.closePath();
+  ctx.fill();
 
   return canvas;
 }
