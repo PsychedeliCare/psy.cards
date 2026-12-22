@@ -11,7 +11,6 @@ const registryPath = "packages/shared/data/sources.json";
 const localRepositoryUrl = "https://github.com/psychedelicare/psy.cards";
 const upstreamUrls = {
   drugs: "https://github.com/TripSit/drugs",
-  combogen: "https://github.com/TripSit/combogen",
 };
 
 function git(cwd, ...args) {
@@ -72,6 +71,19 @@ function fileMetadata(root, relativePath, repository) {
   };
 }
 
+/** A copy of a file whose upstream repository is gone: its recorded revision stands in for Git history. */
+function snapshotMetadata(root, relativePath, snapshot) {
+  const recorded = snapshot.files[relativePath];
+  if (!recorded) throw new Error(`Missing snapshot record for source input: ${relativePath}`);
+  const sha256 = createHash("sha256").update(fs.readFileSync(path.join(root, relativePath))).digest("hex");
+  if (sha256 !== recorded.sha256) throw new Error(`Snapshot differs from its recorded upstream version: ${relativePath}`);
+  return {
+    path: relativePath, sha256, lastChangedRevision: recorded.revision,
+    lastChangedAt: dateOrNull(recorded.date, `${relativePath} last change`),
+    url: `${localRepositoryUrl}/blob/main/${relativePath}`,
+  };
+}
+
 export function buildRegistry({ root: inputRoot = root, definitions = providers } = {}) {
   const ids = new Set();
   const checkedRepositories = new Set();
@@ -84,13 +96,15 @@ export function buildRegistry({ root: inputRoot = root, definitions = providers 
     new URL(provider.url);
     const paths = [...new Set(provider.inputs.flatMap((input) => inputFiles(inputRoot, input)))].sort();
     const cwd = provider.repository ? path.join(inputRoot, provider.repository) : inputRoot;
-    if (paths.length && !checkedRepositories.has(cwd)) {
+    if (paths.length && !provider.snapshot && !checkedRepositories.has(cwd)) {
       if (git(cwd, "rev-parse", "--is-shallow-repository") === "true") {
         throw new Error(`Shallow Git history cannot establish source dates: ${provider.repository ?? "psy.cards"}. Fetch full history first.`);
       }
       checkedRepositories.add(cwd);
     }
-    const imports = paths.map((p) => fileMetadata(inputRoot, p, provider.repository));
+    const imports = paths.map((p) => provider.snapshot
+      ? snapshotMetadata(inputRoot, p, provider.snapshot)
+      : fileMetadata(inputRoot, p, provider.repository));
     let repositoryRevision = null;
     let sourceRevision = null;
     let retrievedAt = null;
@@ -104,6 +118,10 @@ export function buildRegistry({ root: inputRoot = root, definitions = providers 
         url: `${upstreamUrls[provider.repository]}/commit/${id}`,
       };
     }
+    if (provider.snapshot) {
+      const { id, date } = provider.snapshot.revision;
+      repositoryRevision = { id, date: dateOrNull(date, "snapshot revision date"), url: imports[0].url };
+    }
     if (provider.metadata === "wikipedia") {
       const { source = {} } = JSON.parse(fs.readFileSync(path.join(inputRoot, paths[0]), "utf8"));
       const id = source.revisionId ?? null;
@@ -116,7 +134,7 @@ export function buildRegistry({ root: inputRoot = root, definitions = providers 
       dataRevisionAt = date;
       retrievedAt = dateOrNull(source.retrievedAt, "Wikipedia retrieval timestamp");
     }
-    const { inputs, repository, metadata, ...description } = provider;
+    const { inputs, repository, metadata, snapshot, ...description } = provider;
     return {
       ...description,
       licenseStatement: provider.licenseStatement ?? "No separate license statement recorded here.",

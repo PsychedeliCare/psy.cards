@@ -175,14 +175,14 @@ const totalDefectCount = targetLocales.reduce(
       <div class="section-block">
         <div class="section-head">
           <h2>Upstream TripSit submodules</h2>
-          <p>Read-only git submodules compared against <code>packages/shared/data/sources.json</code>.</p>
+          <p>TripSit sources compared against <code>packages/shared/data/sources.json</code>.</p>
         </div>
         <div class="card-grid card-grid--2">
           {sync.submodules.map((sub) => (
             <article class="card">
               <div class="card__head">
                 <div>
-                  <p class="card__eyebrow">Submodule · {sub.id}/</p>
+                  <p class="card__eyebrow">{sub.vendored ? "Copy" : "Submodule"} · {sub.id}/</p>
                   <h3><a href={sub.repoUrl} target="_blank" rel="noreferrer noopener">{sub.name}</a></h3>
                 </div>
                 <span class:list={[
@@ -204,7 +204,9 @@ const totalDefectCount = targetLocales.reduce(
                 <div>
                   <dt>Checked-out commit</dt>
                   <dd>
-                    {sub.gitCommit ? (
+                    {sub.gitCommit && sub.vendored ? (
+                      <code>{sub.gitCommit.slice(0, 12)}</code>
+                    ) : sub.gitCommit ? (
                       <a href={`${sub.repoUrl}/commit/${sub.gitCommit}`} target="_blank" rel="noreferrer noopener">
                         <code>{sub.gitCommit.slice(0, 12)}</code>
                       </a>

@@ -244,7 +244,7 @@
       "name": "TripSit · combogen",
       "kind": "direct",
       "role": "Chart selection and presentation mappings",
-      "url": "https://github.com/TripSit/combogen",
+      "url": "https://combo.tripsit.me/",
       "description": "The chart configuration selects the visible substances and maps interaction categories to presentation tokens.",
       "licenseStatement": "No license declaration was found in the imported repository's package metadata.",
       "fields": [
@@ -262,13 +262,14 @@
         }
       ],
       "limitations": [
-        "Configuration ordering is editorial presentation, not a prevalence or evidence ranking."
+        "Configuration ordering is editorial presentation, not a prevalence or evidence ranking.",
+        "TripSit removed the original repository from GitHub in December 2026; psy.cards keeps an unmodified copy of its last version."
       ],
       "inheritedFrom": null,
       "repositoryRevision": {
         "id": "2b3b72c8d179bd85a81650537ce680edf71baa08",
         "date": "2025-05-08T13:40:00.000Z",
-        "url": "https://github.com/TripSit/combogen/commit/2b3b72c8d179bd85a81650537ce680edf71baa08"
+        "url": "https://github.com/psychedelicare/psy.cards/blob/main/combogen/config.json"
       },
       "sourceRevision": null,
       "dataRevisionAt": "2025-05-08T13:39:38.000Z",
@@ -281,7 +282,7 @@
           "sha256": "f93b01553a843438e235cfbf4409f8a69d9c970c5f45db14a79e6817e343a427",
           "lastChangedRevision": "6e4f10788faf844d9955a6ca5e2aaa9364e5f525",
           "lastChangedAt": "2025-05-08T13:39:38.000Z",
-          "url": "https://github.com/TripSit/combogen/blob/6e4f10788faf844d9955a6ca5e2aaa9364e5f525/config.json"
+          "url": "https://github.com/psychedelicare/psy.cards/blob/main/combogen/config.json"
         }
       ]
     },

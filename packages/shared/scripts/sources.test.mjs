@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -132,4 +133,20 @@ test("references do not invent data imports or dates, and invalid inheritance fa
   assert.equal(result.providers[0].dataRevisionAt, null);
   assert.equal(result.providers[0].repositoryRevision, null);
   assert.throws(() => buildRegistry({ root, definitions: [definition({ inputs: [], inheritedFrom: "missing" })] }), /Unknown inherited provider/);
+});
+
+test("a snapshot keeps its upstream revision and rejects edits", (t) => {
+  const root = fixture(t);
+  fs.writeFileSync(path.join(root, "copy.json"), "{}");
+  const snapshot = {
+    revision: { id: "abc", date: "2025-05-08T13:40:00.000Z" },
+    files: { "copy.json": { sha256: createHash("sha256").update("{}").digest("hex"), revision: "def", date: "2025-05-08T13:39:38.000Z" } },
+  };
+  const definitions = [definition({ inputs: [{ path: "copy.json" }], snapshot })];
+  const [provider] = buildRegistry({ root, definitions }).providers;
+  assert.equal(provider.repositoryRevision.id, "abc");
+  assert.equal(provider.imports[0].lastChangedRevision, "def");
+  assert.equal("snapshot" in provider, false);
+  fs.writeFileSync(path.join(root, "copy.json"), "{ }");
+  assert.throws(() => buildRegistry({ root, definitions }), /Snapshot differs/);
 });

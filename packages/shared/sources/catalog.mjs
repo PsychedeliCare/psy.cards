@@ -51,15 +51,25 @@ export const providers = [
   },
   {
     id: "combogen", name: "TripSit · combogen", kind: "direct",
-    role: "Chart selection and presentation mappings", url: "https://github.com/TripSit/combogen",
-    repository: "combogen", inputs: [file("combogen/config.json")],
+    role: "Chart selection and presentation mappings", url: "https://combo.tripsit.me/",
+    inputs: [file("combogen/config.json")],
+    // Upstream was removed from GitHub in December 2026; this is an unmodified copy.
+    snapshot: {
+      revision: { id: "2b3b72c8d179bd85a81650537ce680edf71baa08", date: "2025-05-08T13:40:00.000Z" },
+      files: {
+        "combogen/config.json": {
+          sha256: "f93b01553a843438e235cfbf4409f8a69d9c970c5f45db14a79e6817e343a427",
+          revision: "6e4f10788faf844d9955a6ca5e2aaa9364e5f525", date: "2025-05-08T13:39:38.000Z",
+        },
+      },
+    },
     description: "The chart configuration selects the visible substances and maps interaction categories to presentation tokens.",
     licenseStatement: "No license declaration was found in the imported repository's package metadata.",
     fields: [
       field("tableOrder, groupNames", "Column selection and original within-group order.", "Same column selection.", "Local category overrides and group ordering are applied."),
       field("rewriteInteraction, interactionClass", "Status normalization, semantic status keys and icons.", "Status normalization, keys and icons.", "Font Awesome identifiers are mapped to the app's icon identifiers; the chart generator itself is not run."),
     ],
-    limitations: ["Configuration ordering is editorial presentation, not a prevalence or evidence ranking."],
+    limitations: ["Configuration ordering is editorial presentation, not a prevalence or evidence ranking.", "TripSit removed the original repository from GitHub in December 2026; psy.cards keeps an unmodified copy of its last version."],
   },
   {
     id: "wikipedia", name: "Wikipedia · combination names", kind: "enrichment",

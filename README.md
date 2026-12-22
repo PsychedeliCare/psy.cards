@@ -13,7 +13,8 @@
 | `packages/android` | Native Jetpack Compose Android app |
 | `packages/shared` | Shared JSON datasets (`data/`, `i18n/`) + datapack generator |
 | `packages/social` | Instagram carousel videos made from the guides ([README](packages/social/README.md)) |
-| `drugs/`, `combogen/` | TripSit git submodules (shared by web + iOS) | 
+| `drugs/` | TripSit git submodule (shared by web + apps) |
+| `combogen/` | Our copy of TripSit's chart configuration; the original repository is gone | 
 
 The goal is to make high-quality substance information easier to access, easier to translate, and easier to distribute responsibly across Europe.
 
@@ -44,7 +45,7 @@ The project is designed around strong space constraints: each format must surfac
 
 ## Data Sources
 
-Some of the core data used by `psy.cards` lives in Git submodules, currently including `TripSit/combogen` and `TripSit/drugs`. These repositories contain valuable harm reduction knowledge that this project builds on in order to make the information easier to publish, translate, and distribute in compact card-based formats.
+Some of the core data used by `psy.cards` comes from TripSit: the `TripSit/drugs` Git submodule, and a copy of the chart configuration from `TripSit/combogen`, which is no longer on GitHub. They contain valuable harm reduction knowledge that this project builds on in order to make the information easier to publish, translate, and distribute in compact card-based formats.
 
 The aim is not only to reuse these amazing data sources from the `TripSit` project, but also to contribute improvements back upstream whenever possible so the broader harm reduction community can benefit from better data, clearer structures, and shared maintenance.
 

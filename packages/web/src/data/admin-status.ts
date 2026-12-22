@@ -69,6 +69,8 @@ export type SubmoduleSyncStatus = {
   id: "drugs" | "combogen";
   name: string;
   repoUrl: string;
+  /** Our own copy of a repository that no longer exists upstream. */
+  vendored?: boolean;
   gitCommit: string | null;
   gitDate: string | null;
   gitDirty: boolean;
@@ -261,7 +263,8 @@ function readGitInfo(dir: string): {
   dirty: boolean;
 } {
   try {
-    if (!fs.existsSync(dir)) return { commit: null, date: null, dirty: false };
+    // Without its own .git, Git would answer for the parent repository.
+    if (!fs.existsSync(path.join(dir, ".git"))) return { commit: null, date: null, dirty: false };
     const logOut = execFileSync("git", ["-C", dir, "log", "-1", "--format=%H%n%cI"], {
       encoding: "utf8",
       stdio: ["ignore", "pipe", "ignore"],
@@ -588,7 +591,8 @@ export function buildAdminSnapshot(): AdminSnapshot {
     {
       id: "combogen",
       name: "TripSit / combogen",
-      repoUrl: "https://github.com/TripSit/combogen",
+      repoUrl: "https://github.com/psychedelicare/psy.cards/tree/main/combogen",
+      vendored: true,
       gitCommit: combogenGit.commit ?? combogenRecordedCommit,
       gitDate: combogenGit.date ?? combogenProvider?.repositoryRevision?.date ?? null,
       gitDirty: combogenGit.dirty,

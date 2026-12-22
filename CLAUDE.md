@@ -15,7 +15,7 @@ packages/android/  Native Jetpack Compose Android app
 packages/shared/   Shared JSON datasets (data/, i18n/) + datapack generator
 packages/social/   Instagram carousel videos from the guides (own lockfile, not in the workspace)
 drugs/             TripSit/drugs git submodule
-combogen/          TripSit/combogen git submodule
+combogen/          Copy of TripSit/combogen's config.json (upstream repo is gone); don't edit
 ```
 
 ## Tech Stack
