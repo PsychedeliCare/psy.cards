@@ -1,0 +1,167 @@
+---
+/**
+ * Shared Privacy Policy & App Support content rendered on both
+ * `/legal/privacy` and `/privacy` (preserving `#support` and all anchors
+ * referenced by App Store Connect and Google Play Console).
+ */
+const effectiveDate = "23 December 2026";
+---
+
+<header class="hero">
+  <p class="eyebrow">Legal · Privacy Policy</p>
+  <h1>Privacy Policy &amp; Services</h1>
+  <p class="lede">
+    <strong>Short version:</strong> psy.cards collects <strong>zero personal data</strong>.
+    There are no user accounts, no analytics, no crash trackers, no tracking cookies, and no
+    advertising SDKs. Everything you configure stays strictly on your own device.
+  </p>
+  <div class="meta-strip">
+    <span class="badge badge--ok">0 bytes of user data collected</span>
+    <span class="badge">Web, iOS/iPadOS &amp; Android</span>
+    <span class="badge">Effective {effectiveDate}</span>
+  </div>
+</header>
+
+<section class="card" id="data-collection">
+  <h2>1. Data Collection &amp; Tracking</h2>
+  <p>
+    Neither the <strong>psy.cards</strong> website nor the native <strong>psy.cards</strong> iOS,
+    iPadOS, and Android applications collect, transmit, store on external servers, or sell any
+    personal information, usage telemetry, health data, device identifiers, or location data.
+  </p>
+  <ul>
+    <li><strong>No user accounts:</strong> You never sign up, log in, or provide an email address or phone number.</li>
+    <li><strong>No analytics or telemetry:</strong> We do not embed Google Analytics, Firebase, Sentry, Meta Pixel, Meta SDKs, or any behavioural tracking scripts.</li>
+    <li><strong>No advertising IDs:</strong> The apps do not access Apple&rsquo;s IDFA or Google&rsquo;s Advertising ID (<code>AD_ID</code>).</li>
+    <li><strong>No server-side profiling:</strong> Static assets and data packs are served over HTTPS without session cookies or tracking headers.</li>
+  </ul>
+</section>
+
+<section class="card" id="on-device-storage">
+  <h2>2. On-Device Storage Only</h2>
+  <p>
+    To tailor the cards to your preferences while keeping you completely anonymous, the app
+    stores optional settings locally on your device (<code>UserDefaults</code> on iOS/iPadOS,
+    <code>SharedPreferences</code> on Android, and <code>localStorage</code> / <code>IndexedDB</code> in web browsers):
+  </p>
+  <ul>
+    <li><strong>Language &amp; browse layout:</strong> Your chosen UI language (across all supported locales), browse view (Categories, List, Drug Wheel), and combination matrix filters.</li>
+    <li><strong>Selected country:</strong> Used strictly on your device to display the local emergency ambulance number (such as <code>112</code>, <code>144</code>, or <code>999</code>), legal status summary, and local drug-checking or counselling organisations.</li>
+    <li><strong>Optional body profile (where enabled):</strong> On platforms and builds that include body-weight dose scaling, any weight or sex value is computed strictly in memory on your device, persisted locally only if you enable <em>&ldquo;Remember on this device&rdquo;</em>, and can be cleared with one tap in Settings.</li>
+    <li><strong>Private web logbook (web tools only):</strong> Stored exclusively inside your browser&rsquo;s local <code>IndexedDB</code> (<code>psy-cards-private</code>) and erasable anytime from <code>/cache</code> or the logbook tool.</li>
+  </ul>
+  <p>
+    Uninstalling the native app or clearing site storage permanently deletes all local preferences from your device.
+  </p>
+</section>
+
+<section class="card" id="services">
+  <h2>3. Services &amp; Infrastructure We Use</h2>
+  <p>
+    To host psy.cards reliably, deliver static files worldwide, and respond to voluntary email
+    inquiries, we rely on the following minimal set of infrastructure and distribution services:
+  </p>
+  <div class="table-wrap">
+    <table class="legal-table">
+      <thead>
+        <tr>
+          <th>Service</th>
+          <th>Purpose</th>
+          <th>Data processed</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Cloudflare</strong><br /><small>DNS, Workers, Static Assets, R2, Email Routing</small></td>
+          <td>Hosts and delivers <code>psy.cards</code> and its subdomains over HTTPS, handles edge routing and redirects, stores private preview media in R2, and routes inbound emails sent to <code>&lt;lang&gt;@psy.cards</code>.</td>
+          <td>Transient network metadata (e.g. IP address, TLS/request headers) processed at the edge solely for routing, DDoS mitigation, and security. Cloudflare Web Analytics and tracking cookies are disabled.</td>
+        </tr>
+        <tr>
+          <td><strong>Google Workspace</strong><br /><small><code>psychedelicare.eu</code> mail</small></td>
+          <td>Receives emails forwarded from <code>&lt;lang&gt;@psy.cards</code> via Cloudflare Email Routing only when you voluntarily write to us.</td>
+          <td>Your email address, message headers, and message content, used solely to respond to your inquiry. Never sold or used for marketing.</td>
+        </tr>
+        <tr>
+          <td><strong>GitHub</strong><br /><small><code>github.com/psychedelicare/psy.cards</code></small></td>
+          <td>Hosts our public source code, open datasets, issue tracker, and pull requests.</td>
+          <td>None during normal app/site use. Visiting GitHub or submitting an issue is governed by GitHub&rsquo;s privacy policy.</td>
+        </tr>
+        <tr>
+          <td><strong>Apple App Store &amp; Google Play</strong></td>
+          <td>Distribute the native iOS/iPadOS and Android apps.</td>
+          <td>Any store download or opt-in OS crash telemetry is handled solely by Apple or Google according to your device settings. Our app binaries contain zero third-party SDKs.</td>
+        </tr>
+        <tr>
+          <td><strong>Meta / Instagram</strong><br /><small>Official localized accounts</small></td>
+          <td>Publishes educational harm-reduction carousels at <code>@&lt;lang&gt;.psy.cards</code> (see our <a href="/legal/meta">Meta compliance statement</a>).</td>
+          <td>Interactions on Instagram are governed by Meta&rsquo;s privacy policy. <code>psy.cards</code> embeds <strong>zero</strong> Meta Pixel, Meta SDK, or social tracking widgets on its website or apps.</td>
+        </tr>
+        <tr>
+          <td><strong>Self-Hosted Fonts &amp; Assets</strong></td>
+          <td>Delivers typography (<em>Satoshi</em> by Indian Type Foundry) and scripts directly from <code>psy.cards</code>.</td>
+          <td>No requests to Google Fonts, external font CDNs, or third-party ad networks.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card" id="offline-and-updates">
+  <h2>4. Offline Mode &amp; Data Pack Updates</h2>
+  <p>
+    The iOS and Android apps bundle the complete multilingual dataset inside the app binary so
+    every substance card, interaction matrix cell, and country emergency guide works <strong>100% offline</strong>{" "}
+    from the moment the app is installed.
+  </p>
+  <p>
+    When online, the app can check <code>https://psy.cards/datapack/manifest.json</code> for
+    newly published harm-reduction data packs (or you can trigger a manual check in <em>Settings &rarr; Offline &amp; data updates</em>,
+    or disable automatic checks altogether). Update requests use ephemeral, cookie-free HTTPS connections,
+    send zero user or device identifiers, and verify SHA-256 cryptographic checksums before replacing local JSON files.
+  </p>
+</section>
+
+<section class="card" id="external-links">
+  <h2>5. External Links &amp; Emergency Calls</h2>
+  <p>
+    Cards cite scientific literature (DOI links), upstream community encyclopaedias (such as
+    <a href="https://tripsit.me" target="_blank" rel="noreferrer noopener">TripSit</a> and
+    <a href="https://psychonautwiki.org" target="_blank" rel="noreferrer noopener">PsychonautWiki</a>),
+    and national harm-reduction or drug-checking services. Following an external web link opens your
+    system browser, where the destination website&rsquo;s own privacy policy applies.
+  </p>
+  <p>
+    Tapping an emergency telephone button (<code>tel:112</code> or your country&rsquo;s ambulance/poison-control number)
+    hands the number to your device&rsquo;s native phone dialer; psy.cards never places calls automatically or logs call activity.
+  </p>
+</section>
+
+<section class="card card--warn" id="disclaimer">
+  <h2>6. Harm-Reduction, Medical &amp; Legal Notice</h2>
+  <p>
+    <strong>psy.cards is an educational public-health and harm-reduction reference only.</strong>{" "}
+    It is not medical advice, clinical diagnosis, treatment, or legal counsel, and does not
+    promote or facilitate the use of controlled substances. Read the full <a href="/legal/disclaimer">Disclaimer</a>.
+  </p>
+  <ul>
+    <li>The safest way to avoid drug-related harm is not to use psychoactive substances.</li>
+    <li><strong>In any suspected overdose or medical emergency, call emergency medical services (<code>112</code> in Europe, <code>911</code> in North America, or your local ambulance number) immediately.</strong></li>
+  </ul>
+</section>
+
+<section class="card" id="support">
+  <h2 id="rights">7. Your Rights (EU GDPR) &amp; App Support</h2>
+  <p>
+    Because psy.cards collects no browsing or app usage data, we hold no user profiles to export,
+    restrict, or erase. If you have voluntarily emailed us (for example at
+    <a href="mailto:en@psy.cards">en@psy.cards</a> or via a localized <code>&lt;lang&gt;@psy.cards</code> address),
+    you have the right under the EU General Data Protection Regulation (GDPR) to request access to,
+    correction of, or deletion of your correspondence at any time.
+  </p>
+  <ul>
+    <li><strong>Email contact &amp; privacy requests:</strong> <a href="mailto:en@psy.cards">en@psy.cards</a> (or <code>&lt;lang&gt;@psy.cards</code> in your language)</li>
+    <li><strong>Source code &amp; technical audit:</strong> <a href="https://github.com/psychedelicare/psy.cards" target="_blank" rel="noreferrer noopener">github.com/psychedelicare/psy.cards</a></li>
+    <li><strong>Bug reports, data corrections &amp; app support:</strong> <a href="https://github.com/psychedelicare/psy.cards/issues" target="_blank" rel="noreferrer noopener">Open a support issue on GitHub</a></li>
+    <li><strong>Data sources &amp; peer-review methodology:</strong> <a href="/sources">psy.cards/sources</a></li>
+  </ul>
+</section>

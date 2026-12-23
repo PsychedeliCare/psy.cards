@@ -1,0 +1,404 @@
+---
+/**
+ * Shared chrome and styling for `/legal` and its subpages (plus `/privacy`,
+ * which renders the same Privacy Policy body for App Store Connect & Google
+ * Play Console compatibility).
+ */
+import Layout from "./Layout.astro";
+import Footer from "./Footer.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  active: "overview" | "disclaimer" | "privacy" | "terms" | "meta";
+  /** Set by /privacy, which repeats /legal/privacy. */
+  canonicalPath?: string;
+}
+
+const { title, description, active, canonicalPath } = Astro.props;
+
+const navItems = [
+  { id: "overview", label: "Overview", href: "/legal" },
+  { id: "disclaimer", label: "Disclaimer", href: "/legal/disclaimer" },
+  { id: "privacy", label: "Privacy Policy", href: "/legal/privacy" },
+  { id: "terms", label: "Terms of Use", href: "/legal/terms" },
+  { id: "meta", label: "Meta & Instagram", href: "/legal/meta" },
+] as const;
+---
+
+<Layout
+  locale="en"
+  title={title}
+  description={description}
+  showLanguageSwitcher={false}
+  canonicalPath={canonicalPath}
+>
+  <main class="legal-page">
+    <nav class="legal-nav" aria-label="Legal sections">
+      {navItems.map((item) => (
+        <a
+          class:list={["legal-nav__link", active === item.id && "is-active"]}
+          href={item.href}
+          aria-current={active === item.id ? "page" : undefined}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <slot />
+
+    <Footer locale="en" variant="wide" />
+  </main>
+</Layout>
+
+<style>
+  .legal-page {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 28px 20px 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .legal-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .legal-nav__link {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--color-fg-mute);
+    background: var(--color-ink-2);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    transition:
+      background-color 0.15s ease,
+      border-color 0.15s ease,
+      color 0.15s ease;
+  }
+
+  .legal-nav__link:hover,
+  .legal-nav__link:focus-visible {
+    color: var(--color-fg);
+    border-color: rgba(255, 255, 255, 0.26);
+    background: var(--color-ink-3);
+  }
+
+  .legal-nav__link.is-active {
+    color: var(--color-ink);
+    background: var(--color-fg);
+    border-color: var(--color-fg);
+  }
+
+  .legal-page :global(.hero) {
+    padding: 6px 0 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .legal-page :global(.eyebrow) {
+    margin: 0;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-dissociative);
+  }
+
+  .legal-page :global(h1) {
+    margin: 0;
+    font-size: clamp(28px, 4.8vw, 42px);
+    font-weight: 900;
+    line-height: 1.07;
+    letter-spacing: -0.025em;
+  }
+
+  .legal-page :global(.lede) {
+    margin: 0;
+    font-size: 16.5px;
+    line-height: 1.56;
+    color: var(--color-fg-mute);
+    max-width: 72ch;
+  }
+
+  .legal-page :global(.lede strong) {
+    color: var(--color-fg);
+  }
+
+  .legal-page :global(.meta-strip) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .legal-page :global(.badge) {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--color-ink-2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--color-fg-mute);
+  }
+
+  .legal-page :global(.badge--ok) {
+    background: color-mix(in oklab, var(--color-psychedelic) 16%, var(--color-ink-2));
+    border-color: color-mix(in oklab, var(--color-psychedelic) 45%, transparent);
+    color: var(--color-psychedelic);
+  }
+
+  .legal-page :global(.badge--accent) {
+    background: color-mix(in oklab, var(--color-dissociative) 15%, var(--color-ink-2));
+    border-color: color-mix(in oklab, var(--color-dissociative) 42%, transparent);
+    color: var(--color-dissociative);
+  }
+
+  .legal-page :global(.card) {
+    padding: 22px 24px;
+    border-radius: 20px;
+    background: var(--color-ink-2);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    scroll-margin-top: 84px;
+  }
+
+  .legal-page :global(.card--warn) {
+    border-color: color-mix(in oklab, var(--color-caution) 42%, transparent);
+    background: color-mix(in oklab, var(--color-caution) 7%, var(--color-ink-2));
+  }
+
+  .legal-page :global(.card--danger) {
+    border-color: color-mix(in oklab, var(--color-dangerous) 48%, transparent);
+    background: color-mix(in oklab, var(--color-dangerous) 8%, var(--color-ink-2));
+  }
+
+  .legal-page :global(.card--info) {
+    border-color: color-mix(in oklab, var(--color-dissociative) 40%, transparent);
+    background: color-mix(in oklab, var(--color-dissociative) 6%, var(--color-ink-2));
+  }
+
+  .legal-page :global(.card h2) {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 850;
+    letter-spacing: -0.01em;
+    color: var(--color-fg);
+  }
+
+  .legal-page :global(.card h3) {
+    margin: 6px 0 0;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--color-fg);
+  }
+
+  .legal-page :global(.card p),
+  .legal-page :global(.card li),
+  .legal-page :global(.card td) {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--color-fg-mute);
+  }
+
+  .legal-page :global(.card strong) {
+    color: var(--color-fg);
+  }
+
+  .legal-page :global(.card ul),
+  .legal-page :global(.card ol) {
+    margin: 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .legal-page :global(.card a) {
+    color: var(--color-safe);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .legal-page :global(.card code) {
+    font-size: 12.5px;
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--color-fg);
+    overflow-wrap: anywhere;
+  }
+
+  .legal-page :global(.legal-grid) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .legal-page :global(.legal-tile) {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 22px;
+    border-radius: 20px;
+    background: var(--color-ink-2);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    text-decoration: none;
+    transition:
+      border-color 0.15s ease,
+      background-color 0.15s ease,
+      transform 0.14s ease;
+  }
+
+  .legal-page :global(.legal-tile:hover),
+  .legal-page :global(.legal-tile:focus-visible) {
+    border-color: rgba(255, 255, 255, 0.28);
+    background: var(--color-ink-3);
+    transform: translateY(-1px);
+  }
+
+  .legal-page :global(.legal-tile__head) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .legal-page :global(.legal-tile__icon) {
+    display: inline-grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--color-dissociative);
+  }
+
+  .legal-page :global(.legal-tile__icon svg) {
+    width: 19px;
+    height: 19px;
+  }
+
+  .legal-page :global(.legal-tile__arrow) {
+    width: 16px;
+    height: 16px;
+    color: var(--color-fg-mute);
+  }
+
+  .legal-page :global(.legal-tile h2) {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 850;
+    color: var(--color-fg);
+    letter-spacing: -0.01em;
+  }
+
+  .legal-page :global(.legal-tile p) {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--color-fg-mute);
+  }
+
+  .legal-page :global(.table-wrap) {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(0, 0, 0, 0.18);
+  }
+
+  .legal-page :global(.legal-table) {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  .legal-page :global(.legal-table th),
+  .legal-page :global(.legal-table td) {
+    padding: 11px 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    vertical-align: top;
+  }
+
+  .legal-page :global(.legal-table tr:last-child td) {
+    border-bottom: 0;
+  }
+
+  .legal-page :global(.legal-table th) {
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-fg-mute);
+    background: rgba(255, 255, 255, 0.03);
+    white-space: nowrap;
+  }
+
+  .legal-page :global(.legal-table td) {
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+
+  .legal-page :global(.kv-list) {
+    margin: 0;
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: 10px 18px;
+  }
+
+  .legal-page :global(.kv-list dt) {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-fg-mute);
+  }
+
+  .legal-page :global(.kv-list dd) {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--color-fg);
+  }
+
+  .legal-page :global(.kv-list a) {
+    color: var(--color-safe);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  @media (max-width: 680px) {
+    .legal-page {
+      padding: 20px 16px 48px;
+    }
+    .legal-page :global(.card) {
+      padding: 18px 18px;
+    }
+    .legal-page :global(.legal-grid) {
+      grid-template-columns: 1fr;
+    }
+    .legal-page :global(.kv-list) {
+      grid-template-columns: 1fr;
+      gap: 4px 0;
+    }
+    .legal-page :global(.kv-list dd) {
+      margin-bottom: 10px;
+    }
+  }
+</style>

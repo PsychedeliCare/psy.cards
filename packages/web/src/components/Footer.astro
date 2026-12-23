@@ -24,6 +24,28 @@ const sourcesLabel = {
   pl: "Źródła (po angielsku)",
   ga: "Foinsí (i mBéarla)",
 }[locale];
+const downloadsLabel =
+  {
+    en: "Downloads",
+    fr: "Téléchargements",
+    de: "Downloads",
+    it: "Download",
+    es: "Descargas",
+    pt: "Transferências",
+    pl: "Do pobrania",
+    ga: "Íoslódálacha",
+  }[locale] ?? "Downloads";
+const legalLabel =
+  {
+    en: "Legal",
+    fr: "Mentions légales",
+    de: "Rechtliches",
+    it: "Note legali",
+    es: "Aviso legal",
+    pt: "Legal",
+    pl: "Informacje prawne",
+    ga: "Dlí",
+  }[locale] ?? "Legal";
 ---
 
 <footer class:list={["site-footer", `site-footer--${variant}`]}>
@@ -76,6 +98,10 @@ const sourcesLabel = {
         <a href={localePath(locale, "/extras")}>{t(locale, ui, "landing.navExtras")}</a>
         <span aria-hidden="true">/</span>
         <a href="/vision" hreflang="en">{t(locale, ui, "landing.navVision")}</a>
+        <span aria-hidden="true">/</span>
+        <a href="/downloads" hreflang="en">{downloadsLabel}</a>
+        <span aria-hidden="true">/</span>
+        <a href="/legal" hreflang="en">{legalLabel}</a>
         <span aria-hidden="true">/</span>
         <a href="https://psy.cards/sources" hreflang="en">{sourcesLabel}</a>
       </p>

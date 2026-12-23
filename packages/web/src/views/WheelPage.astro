@@ -16,6 +16,7 @@ import type { Locale } from "../i18n/locales";
 import { getColumns, getGroupLabels, visibleGroupOrder } from "../data/config";
 import { getUiMessages } from "../i18n/load-locale";
 import { t } from "../i18n/ui";
+import { fillCopy, getWebCopy } from "../i18n/web";
 import type { DialCategoryInput } from "../lib/dial-geometry";
 import { isUnreviewed } from "../../../../packages/shared/lib/extension-types";
 
@@ -52,7 +53,13 @@ const categories: DialCategoryInput[] = visibleGroupOrder.map((group) => ({
 const initial = categories[0]!.substances[0]!;
 ---
 
-<Layout locale={locale} title={title} headerView="substances">
+<Layout
+  locale={locale}
+  title={title}
+  description={fillCopy(getWebCopy(locale).seo.wheelDescription, { count: columns.length })}
+  heading={getWebCopy(locale).notFound.pages.wheel}
+  headerView="substances"
+>
   <main class="wheel-page">
     <div class="wheel-layout">
       <aside class="wheel-explorer" aria-label={t(locale, ui, "dial.heading")}>

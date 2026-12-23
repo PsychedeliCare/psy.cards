@@ -20,6 +20,7 @@ import { statusIcons } from "../data/status-icons";
 import { locales, localePath, type Locale } from "../i18n/locales";
 import { getUiMessages } from "../i18n/load-locale";
 import { t } from "../i18n/ui";
+import { siteStructuredData } from "../lib/seo";
 
 interface Props {
   locale?: Locale;
@@ -82,8 +83,9 @@ const backCallouts = [
 
 <Layout
   locale={locale}
-  title={t(locale, ui, "meta.siteTitle")}
+  title={`${t(locale, ui, "meta.siteTitle")} — ${t(locale, ui, "home.heroTitle").replace(/\.$/, "")}`}
   description={t(locale, ui, "meta.landingDescription")}
+  structuredData={siteStructuredData(locale, t(locale, ui, "meta.landingDescription"))}
   headerView="home"
 >
   <main class="hm">

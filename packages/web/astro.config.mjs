@@ -91,6 +91,21 @@ export default defineConfig({
               return;
             }
             const [pathname, search = ""] = req.url.split("?");
+            if (/^\/(?:press|media)\/?$/.test(pathname ?? "")) {
+              _res.writeHead(308, { Location: `/downloads/${search ? `?${search}` : ""}` });
+              _res.end();
+              return;
+            }
+            if (/^\/disclaimer\/?$/.test(pathname ?? "")) {
+              _res.writeHead(308, { Location: `/legal/disclaimer/${search ? `?${search}` : ""}` });
+              _res.end();
+              return;
+            }
+            if (/^\/terms\/?$/.test(pathname ?? "")) {
+              _res.writeHead(308, { Location: `/legal/terms/${search ? `?${search}` : ""}` });
+              _res.end();
+              return;
+            }
             const parsed = parseCardRoute(pathname ?? "");
             if (parsed?.detailSlug) {
               req.url = `${parsed.substancePath}/${search ? `?${search}` : ""}`;

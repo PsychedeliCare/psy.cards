@@ -1,0 +1,87 @@
+---
+import { Icon } from "@twodft/astro-icon/components";
+import LegalLayout from "../../components/LegalLayout.astro";
+
+export const prerender = true;
+
+const sections = [
+  {
+    href: "/legal/disclaimer",
+    icon: "ph:warning-octagon-bold",
+    title: "Disclaimer",
+    text: "Medical, harm-reduction, emergency, translation-status, and country-legality notices for all cards and tools.",
+  },
+  {
+    href: "/legal/privacy",
+    icon: "ph:shield-check-bold",
+    title: "Privacy Policy",
+    text: "Zero-tracking architecture, local-only storage, and every infrastructure and distribution service we use.",
+  },
+  {
+    href: "/legal/terms",
+    icon: "ph:scroll-bold",
+    title: "Terms of Use",
+    text: "Permitted educational use, prohibited uses, open-source and upstream dataset licences, and liability limits.",
+  },
+  {
+    href: "/legal/meta",
+    icon: "ph:instagram-logo-bold",
+    title: "Meta & Instagram Compliance",
+    text: "Public overview of our 24-language Instagram account setup, policy safeguards, and official account registry.",
+  },
+] as const;
+---
+
+<LegalLayout
+  active="overview"
+  title="Legal Information — psy.cards"
+  description="Legal hub for psy.cards: harm-reduction disclaimer, zero-tracking privacy policy and services, terms of use, and Meta/Instagram compliance statement."
+>
+  <header class="hero">
+    <p class="eyebrow">Legal · Governance · Transparency</p>
+    <h1>Legal Information</h1>
+    <p class="lede">
+      <strong>psy.cards</strong> is a free, non-commercial, open-source public-health and
+      harm-reduction project operated by <strong>PsychedeliCare.eu</strong>. All policies,
+      disclaimers, service disclosures, and platform-compliance records live here.
+    </p>
+    <div class="meta-strip">
+      <span class="badge badge--ok">Non-commercial &amp; Open Source</span>
+      <span class="badge badge--accent">Zero tracking · Zero ads</span>
+      <span class="badge">Updated 23 December 2026</span>
+    </div>
+  </header>
+
+  <section class="legal-grid" aria-label="Legal documents">
+    {sections.map((section) => (
+      <a class="legal-tile" href={section.href}>
+        <div class="legal-tile__head">
+          <span class="legal-tile__icon" aria-hidden="true">
+            <Icon name={section.icon} />
+          </span>
+          <Icon class="legal-tile__arrow" name="ph:arrow-right-bold" aria-hidden="true" />
+        </div>
+        <h2>{section.title}</h2>
+        <p>{section.text}</p>
+      </a>
+    ))}
+  </section>
+
+  <section class="card" id="publisher">
+    <h2>Publisher &amp; Contact</h2>
+    <dl class="kv-list">
+      <dt>Project</dt>
+      <dd>psy.cards (<a href="https://psy.cards">https://psy.cards</a>)</dd>
+      <dt>Organisation</dt>
+      <dd><a href="https://psychedelicare.eu" target="_blank" rel="noreferrer noopener">PsychedeliCare.eu</a></dd>
+      <dt>General &amp; legal email</dt>
+      <dd><a href="mailto:en@psy.cards">en@psy.cards</a> (and <code>&lt;lang&gt;@psy.cards</code> for EU languages)</dd>
+      <dt>Source code</dt>
+      <dd><a href="https://github.com/psychedelicare/psy.cards" target="_blank" rel="noreferrer noopener">github.com/psychedelicare/psy.cards</a></dd>
+      <dt>Data provenance</dt>
+      <dd><a href="/sources">psy.cards/sources</a></dd>
+      <dt>Brand assets</dt>
+      <dd><a href="/downloads">psy.cards/downloads</a></dd>
+    </dl>
+  </section>
+</LegalLayout>

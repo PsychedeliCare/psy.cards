@@ -64,6 +64,21 @@ Neither action touches the logbook of the Tools section (IndexedDB `psy-cards-pr
 
 A redirect on Cloudflare can't do this: a service worker answers for the page before the request leaves the device. `/sw.js` is the one file browsers always ask the server for.
 
+## Search engines and unknown addresses
+
+`Layout.astro` writes each page's canonical address, translations (`hreflang`), sharing tags and structured data (`packages/web/src/lib/seo.ts`); titles and descriptions are in `packages/shared/i18n/web/`. Pages say about themselves:
+
+| Prop | Use |
+| :-- | :-- |
+| `noindex` | Internal pages |
+| `canonicalPath` | A page that repeats another one, such as `/privacy` for `/legal/privacy` |
+| `showLanguageSwitcher={false}` | English-only pages, which get no `hreflang` |
+| `heading` | The `<h1>`, when the design shows none |
+
+`scripts/build-sitemap.mjs` then derives `/sitemap.xml` and one sitemap per language from the built pages, and fails the build on missing or repeated titles and descriptions, or on addresses that don't exist.
+
+The worker answers unknown addresses with a 404 page in the language of the address. It suggests up to three pages (`src/lib/suggest-routes.ts`, tested by `pnpm --filter @psy.cards/web test:not-found`) from the list in `src/data/destinations.ts`: add new public pages there. It never redirects, because names a letter apart can be very different substances.
+
 ## Local Development
 
 All commands run from the project root:

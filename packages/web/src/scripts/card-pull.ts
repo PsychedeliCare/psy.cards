@@ -58,6 +58,10 @@ type Deck = {
   nextTop: number;
   /** Nothing of the deck shows below this line. */
   edge: number;
+  /** Nor right of this one: row cards and the last column run on behind the table. */
+  side: number;
+  /** Width of the card that is not behind the table. */
+  shownWidth: number;
   /** Set when the card is partly scrolled under the pinned headers. */
   startLeft: number;
   startTop: number;
@@ -143,6 +147,7 @@ function measureDeck(origin: HTMLElement): Deck | null {
   let sibling = (isRow ? header.parentElement : header)?.nextElementSibling;
   while (sibling && !sibling.getClientRects().length) sibling = sibling.nextElementSibling;
   const next = sibling?.querySelector(".stack-card")?.getBoundingClientRect();
+  const side = isRow || !next ? cell.right : FAR;
 
   let nextLeft = next?.left ?? FAR;
   let nextTop = next?.top ?? FAR;
@@ -191,6 +196,8 @@ function measureDeck(origin: HTMLElement): Deck | null {
     nextLeft,
     nextTop,
     edge,
+    side,
+    shownWidth: Math.min(rect.width, side - rect.left),
     startLeft,
     startTop,
   };
@@ -212,7 +219,7 @@ function copyLabel(origin: HTMLElement, deck: Deck): HTMLElement {
   const label = document.createElement("div");
   label.className = "card-pull__label";
   copyStyles(head, label);
-  label.style.width = `${deck.rect.width}px`;
+  label.style.width = `${deck.shownWidth}px`;
   label.style.height = `${deck.headH}px`;
   if (deck.moleculeSlug) {
     const sourceMol = origin.querySelector<HTMLElement>(".stack-card__molecule");
@@ -299,6 +306,9 @@ function layerClip(deck: Deck, box: Box, { pull, morph }: Pose): string {
   const bottom = mix(deck.edge, Math.max(deck.edge, box.top + box.height), free) + margin;
   const nextLeft = deck.nextLeft === FAR ? FAR : right;
   const nextTop = Math.min(deck.nextTop, bottom);
+  const side = deck.side === FAR
+    ? FAR
+    : mix(deck.side, Math.max(deck.side, box.left + box.width), free) + margin;
   const left = deck.startLeft === -FAR ? -FAR : mix(deck.startLeft, Math.min(deck.startLeft, box.left), free) - margin;
   const top = deck.startTop === -FAR
     ? -FAR
@@ -309,15 +319,19 @@ function layerClip(deck: Deck, box: Box, { pull, morph }: Pose): string {
     radius * (1 - Math.sin((step * Math.PI) / 2)),
     radius * (1 - Math.cos((step * Math.PI) / 2)),
   ]);
-  // Without a next card, its own rounded corners show.
-  const curve = deck.isLast ? -1 : 1;
   const points = deck.isRow
     ? [
-        [left, top], [FAR, top], [FAR, bottom + radius * curve],
-        ...arc.map(([x, y]) => [rect.left + rect.width - y!, bottom + x! * curve]),
-        ...arc.map(([x, y]) => [rect.left + x!, bottom + y! * curve]),
-        [left, bottom + radius * curve],
+        [left, top], [side, top], [side, bottom],
+        // The last row is cut off straight by the table's bottom edge.
+        ...(deck.isLast
+          ? [[left, bottom]]
+          : [
+              ...arc.map(([x, y]) => [rect.left + x!, bottom + y!]),
+              [left, bottom + radius],
+            ]),
       ]
+    : deck.isLast
+    ? [[left, top], [side, top], [side, bottom], [left, bottom]]
     : [
         [left, top], [FAR, top], [FAR, nextTop],
         ...arc.map(([x, y]) => [nextLeft + x!, nextTop + y!]),
@@ -379,7 +393,7 @@ function createPull(deck: Deck, withSkeleton: boolean): CardPull {
   shade.className = "card-pull__shade";
   Object.assign(shade.style, {
     left: `${rect.left - deck.pullX}px`,
-    width: `${rect.width + deck.pullX}px`,
+    width: `${deck.shownWidth + deck.pullX}px`,
     top: `${deck.edge - 8}px`,
   });
   shade.hidden = deck.isRow;

@@ -7,6 +7,11 @@ import SubstanceCard from "../components/SubstanceCard.astro";
 import type { Locale } from "../i18n/locales";
 import { getCardEntryBySlug } from "../data/config";
 import { localePath } from "../i18n/locales";
+import { getCardData } from "../data/harm-reduction";
+import { getUiMessages } from "../i18n/load-locale";
+import { t } from "../i18n/ui";
+import { fillCopy, getWebCopy } from "../i18n/web";
+import { breadcrumbStructuredData, canonicalUrl, pageStructuredData } from "../lib/seo";
 
 interface Props {
   locale?: Locale;
@@ -22,10 +27,29 @@ if (!col) {
 }
 
 const substanceKey = col.key;
-const title = `${col.label} — psy.cards`;
+const { seo } = getWebCopy(locale);
+const title = fillCopy(seo.substanceTitle, { label: col.label });
+const description = fillCopy(seo.substanceDescription, {
+  label: col.label,
+  key: getCardData(substanceKey, locale).content.key ?? "",
+});
+const url = canonicalUrl(locale, `/${slug}`);
+const structuredData = [
+  pageStructuredData({ locale, url, name: title, description }),
+  breadcrumbStructuredData([
+    { name: t(locale, getUiMessages(locale), "landing.navList"), url: canonicalUrl(locale, "/substances") },
+    { name: col.label, url },
+  ]),
+];
 ---
 
-<Layout locale={locale} title={title}>
+<Layout
+  locale={locale}
+  title={title}
+  description={description}
+  heading={col.label}
+  structuredData={structuredData}
+>
   <main class="page">
     <Disclaimer locale={locale} />
 

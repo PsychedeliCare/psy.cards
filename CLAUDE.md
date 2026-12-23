@@ -51,6 +51,8 @@ combogen/          Copy of TripSit/combogen's config.json (upstream repo is gone
 - Output mode is **static** (not SSR); Cloudflare Worker remaps event domains and serves `/cache/reset` and the recovery for outdated pages
 - `packages/web/src/instagram-preview.js` + `pages/preview/instagram/` — unlisted Instagram-style
   look at the carousels; videos come from the private R2 bucket `psy-cards-social`, never from git
+- `packages/web/src/lib/seo.ts`, `scripts/build-sitemap.mjs` + `data/destinations.ts` — search engine tags,
+  sitemaps and the 404 page's suggestions; see "Search engines and unknown addresses" in README.md
 - `packages/web/src/sw.ts` — service worker: network first when online, installs without downloading anything. Keep both properties; see "Deploys and offline copies" in README.md
 
 ## Native apps

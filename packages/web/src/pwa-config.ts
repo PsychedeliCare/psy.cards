@@ -43,6 +43,9 @@ export const PWA_GLOB_IGNORES = [
   "*/print/**",
   "print-cards/**",
   "*/print-cards/**",
+  // Shown for addresses that don't exist, which only the server knows.
+  "404.html",
+  "*/404/**",
   // The way out for a client in trouble, so never answered from a cache.
   "cache/**",
   // Internal admin dashboard & unlisted ecosystem comparison: online-only, never precached for visitors.
@@ -50,9 +53,12 @@ export const PWA_GLOB_IGNORES = [
   "_astro/publish.*",
   "compare/**",
   "_astro/compare.*",
-  // Native iOS/Android OTA data packs, store marketing exports & privacy legal page: never precached into visitor browser storage.
+  // Native iOS/Android OTA data packs, store marketing exports, brand kit & privacy legal page: never precached into visitor browser storage.
   "datapack/**",
   "assets/store/**",
+  "assets/brand/**",
+  "downloads/**",
+  "legal/**",
   "privacy/**",
 ];
 

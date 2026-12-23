@@ -24,15 +24,20 @@ struct CombosMatrixView: View {
     @State private var pinchBase: CGFloat?
     @State private var viewportWidth: CGFloat = 0
 
-    private let baseCellSize: CGFloat = 50
-    private let rowHeaderWidth: CGFloat = 114
+    // Wider than tall, so longer substance names fit the column headers.
+    private let baseCellSize = CGSize(width: 64, height: 50)
+    private let rowHeaderWidth: CGFloat = 96
     private let columnHeaderHeight: CGFloat = 52
     private let legendGap: CGFloat = 20
 
-    private var cellSize: CGFloat { (baseCellSize * scale).rounded() }
+    private var cellSize: CGSize {
+        CGSize(width: (baseCellSize.width * scale).rounded(), height: (baseCellSize.height * scale).rounded())
+    }
     private var allColumns: [ComboColumn] { store.combosPack?.columns ?? [] }
     private var columns: [ComboColumn] { prefs.visibleComboColumns(from: allColumns) }
-    private var gridSide: CGFloat { CGFloat(columns.count) * cellSize }
+    private var gridSize: CGSize {
+        CGSize(width: CGFloat(columns.count) * cellSize.width, height: CGFloat(columns.count) * cellSize.height)
+    }
     private var addTailSize: CGFloat { 46 }
     private var legendWidth: CGFloat { max(viewportWidth - 2 * PsyCardsSpacing.m, 0) }
 
@@ -51,7 +56,7 @@ struct CombosMatrixView: View {
                                 selectedPair = store.pair(a: row.key, b: col.key)
                             }
                             .equatable()
-                            .frame(width: gridSide, height: gridSide, alignment: .topLeading)
+                            .frame(width: gridSize.width, height: gridSize.height, alignment: .topLeading)
                             .offset(x: rowHeaderWidth, y: columnHeaderHeight)
 
                             rowHeaders
@@ -68,8 +73,8 @@ struct CombosMatrixView: View {
                                 .zIndex(3)
                         }
                         .frame(
-                            width: rowHeaderWidth + gridSide + addTailSize + 12,
-                            height: columnHeaderHeight + gridSide + addTailSize + 12,
+                            width: rowHeaderWidth + gridSize.width + addTailSize + 12,
+                            height: columnHeaderHeight + gridSize.height + addTailSize + 12,
                             alignment: .topLeading
                         )
                     }
@@ -268,12 +273,13 @@ struct CombosMatrixView: View {
             headerBackground
             if let onOpenSearch {
                 Button(action: onOpenSearch) {
-                    HStack(spacing: 5) {
+                    VStack(spacing: 2) {
                         Image(systemName: "magnifyingglass")
                             .font(.caption.weight(.bold))
                         Text(store.t("comboTable.search"))
-                            .font(.caption2.weight(.bold))
+                            .font(.system(size: 10, weight: .bold))
                             .lineLimit(1)
+                            .minimumScaleFactor(0.8)
                     }
                     .foregroundStyle(PsyCardsColors.fgMute)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -291,7 +297,7 @@ struct CombosMatrixView: View {
     private var columnHeaders: some View {
         HStack(spacing: 0) {
             ForEach(columns) { column in
-                headerButton(column, axis: .column, slot: CGSize(width: cellSize, height: columnHeaderHeight)) {
+                headerButton(column, axis: .column, slot: CGSize(width: cellSize.width, height: columnHeaderHeight)) {
                     let isOneWord = !column.label.contains(where: { $0 == " " || $0 == "-" || $0 == "/" })
                     Text(column.label)
                         .font(.system(size: 10, weight: .heavy))
@@ -310,7 +316,7 @@ struct CombosMatrixView: View {
     private var rowHeaders: some View {
         VStack(spacing: 0) {
             ForEach(columns) { row in
-                headerButton(row, axis: .row, slot: CGSize(width: rowHeaderWidth, height: cellSize)) {
+                headerButton(row, axis: .row, slot: CGSize(width: rowHeaderWidth, height: cellSize.height)) {
                     // Hiding a substance is in the header's context menu.
                     Text(row.label)
                         .font(.caption.weight(.heavy))
@@ -319,8 +325,8 @@ struct CombosMatrixView: View {
                         .minimumScaleFactor(0.7)
                         .multilineTextAlignment(.leading)
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(.leading, 8)
-                        .padding(.trailing, 26)
+                        .padding(.leading, 7)
+                        .padding(.trailing, 5)
                 }
             }
             addTailButton(width: rowHeaderWidth, height: addTailSize)
@@ -547,6 +553,11 @@ private struct StackCard<Label: View>: View {
     private let radius: CGFloat = 9
     private let framePad: CGFloat = 2
     private let columnHeadroom: CGFloat = 5
+    /// Between a header card and the first cells.
+    private let tableGap: CGFloat = 2
+    /// How far cards run on behind the table: more than they ever lift, so
+    /// their far corners never show.
+    private let tuck: CGFloat = 14
 
     private var overlap: CGFloat {
         guard extends else { return 0 }
@@ -555,10 +566,24 @@ private struct StackCard<Label: View>: View {
 
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
-        let innerShape = RoundedRectangle(cornerRadius: radius - framePad, style: .continuous)
-        let visible = axis == .row
-            ? CGSize(width: slot.width - 4, height: slot.height)
-            : CGSize(width: slot.width, height: slot.height - columnHeadroom)
+        // Rows run behind the table's left edge, columns behind its top edge. The
+        // last card of each also runs behind the edge at the far end of the table.
+        let behindRight = axis == .row || !extends
+        let behindBottom = axis == .column || !extends
+        let innerRadius = radius - framePad
+        let innerShape = UnevenRoundedRectangle(
+            topLeadingRadius: innerRadius,
+            bottomLeadingRadius: behindBottom ? 0 : innerRadius,
+            bottomTrailingRadius: behindRight || behindBottom ? 0 : innerRadius,
+            topTrailingRadius: behindRight ? 0 : innerRadius,
+            style: .continuous
+        )
+        let visible = CGSize(
+            width: slot.width - (behindRight ? tableGap : 0),
+            height: slot.height - (axis == .column ? columnHeadroom : 0) - (behindBottom ? tableGap : 0)
+        )
+        let hiddenRight = behindRight ? tuck : 0
+        let hiddenBottom = behindBottom ? tuck : 0
         let bandHeight = max(24, (visible.height * 0.56).rounded())
 
         VStack(spacing: 0) {
@@ -568,7 +593,7 @@ private struct StackCard<Label: View>: View {
                         .renderingMode(.template)
                         .resizable()
                         .scaledToFit()
-                        .foregroundStyle(.white.opacity(axis == .column ? 0.24 : 0.62))
+                        .foregroundStyle(.white.opacity(0.24))
                         .frame(width: 22, height: 22)
                         .shadow(color: .white.opacity(0.5), radius: 2)
                         .padding(.trailing, axis == .column ? 4 : 6)
@@ -580,6 +605,7 @@ private struct StackCard<Label: View>: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
             .frame(height: bandHeight)
+            .padding(.trailing, hiddenRight)
 
             // Monochrome collapsed card skeleton sheet
             VStack(alignment: .leading, spacing: 3) {
@@ -601,16 +627,19 @@ private struct StackCard<Label: View>: View {
                 }
                 .frame(maxHeight: .infinity)
             }
-            .padding(.horizontal, 5)
-            .padding(.vertical, 4)
+            .padding(.leading, 5)
+            .padding(.trailing, 5 + hiddenRight)
+            .padding(.top, 4)
+            .padding(.bottom, 4 + hiddenBottom)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(PsyCardsColors.ink2)
             .clipShape(innerShape)
-            .padding(.horizontal, framePad)
-            .padding(.bottom, framePad)
+            .padding(.leading, framePad)
+            .padding(.trailing, behindRight ? 0 : framePad)
+            .padding(.bottom, behindBottom ? 0 : framePad)
         }
-        .frame(width: visible.width, height: visible.height)
-        .padding(.bottom, axis == .row ? overlap : 0)
+        .frame(width: visible.width + hiddenRight, height: visible.height + hiddenBottom)
+        .padding(.bottom, behindBottom ? 0 : overlap)
         .padding(.trailing, axis == .column ? overlap : 0)
         .background(PsyCardsColors.frameGradient(group, side: .front, unreviewed: isUnreviewed))
         .overlay {
@@ -641,7 +670,44 @@ private struct StackCard<Label: View>: View {
             y: (axis == .column ? columnHeadroom : 0) + (pulled ? -7 : 0)
         )
         .frame(width: slot.width, height: slot.height, alignment: .topLeading)
+        // The table's edge shades the card that runs behind it.
+        .overlay(alignment: .trailing) {
+            if behindRight {
+                edgeShade(from: .leading, to: .trailing)
+                    .frame(width: 8)
+                    .padding(.trailing, tableGap)
+            }
+        }
+        .overlay(alignment: .bottom) {
+            if behindBottom {
+                edgeShade(from: .top, to: .bottom)
+                    .frame(height: 8)
+                    .padding(.bottom, tableGap)
+            }
+        }
+        .clipShape(TableEdge(right: behindRight ? tableGap : nil, bottom: behindBottom ? tableGap : nil))
         .contentShape(.rect)
+    }
+
+    private func edgeShade(from start: UnitPoint, to end: UnitPoint) -> some View {
+        LinearGradient(colors: [.clear, .black.opacity(0.38)], startPoint: start, endPoint: end)
+            .allowsHitTesting(false)
+    }
+}
+
+/// Cuts a header card off where the table starts, `right` or `bottom` points
+/// inside its slot, leaving its other sides free to lift and overlap.
+private struct TableEdge: Shape {
+    let right: CGFloat?
+    let bottom: CGFloat?
+
+    func path(in rect: CGRect) -> Path {
+        let free: CGFloat = 200
+        let minX = rect.minX - free
+        let minY = rect.minY - free
+        let maxX = right.map { rect.maxX - $0 } ?? rect.maxX + free
+        let maxY = bottom.map { rect.maxY - $0 } ?? rect.maxY + free
+        return Path(CGRect(x: minX, y: minY, width: maxX - minX, height: maxY - minY))
     }
 }
 
@@ -658,7 +724,7 @@ private struct StackPressStyle: ButtonStyle {
 private struct ComboGrid: View, Equatable {
     @Environment(DataPackStore.self) private var store
     let columns: [ComboColumn]
-    let cellSize: CGFloat
+    let cellSize: CGSize
     let onSelect: (ComboColumn, ComboColumn) -> Void
 
     nonisolated static func == (lhs: ComboGrid, rhs: ComboGrid) -> Bool {
@@ -680,7 +746,7 @@ private struct ComboGrid: View, Equatable {
 
     @ViewBuilder
     private func cellView(row: ComboColumn, col: ComboColumn) -> some View {
-        let inner = cellSize - 4
+        let inner = CGSize(width: cellSize.width - 4, height: cellSize.height - 4)
         let shape = RoundedRectangle(cornerRadius: 7, style: .continuous)
         if row.key == col.key {
             ZStack {
@@ -691,10 +757,10 @@ private struct ComboGrid: View, Equatable {
                         .resizable()
                         .scaledToFit()
                         .foregroundStyle(PsyCardsColors.fg.opacity(0.28))
-                        .padding(inner * 0.16)
+                        .padding(inner.height * 0.12)
                 }
             }
-            .frame(width: inner, height: inner)
+            .frame(width: inner.width, height: inner.height)
             .padding(2)
             .accessibilityHidden(true)
         } else if let cell = store.interaction(a: row.key, b: col.key) {
@@ -712,10 +778,10 @@ private struct ComboGrid: View, Equatable {
                         HatchPattern(color: color.opacity(0.14), spacing: 6, lineWidth: 1, reverse: true)
                             .clipShape(shape)
                     }
-                    StatusIcon(name: cell.icon, size: min(26, inner * 0.52))
+                    StatusIcon(name: cell.icon, size: min(26, inner.height * 0.52))
                         .foregroundStyle(color)
                 }
-                .frame(width: inner, height: inner)
+                .frame(width: inner.width, height: inner.height)
                 .overlay {
                     shape.strokeBorder(
                         color.opacity(unreviewed ? 0.7 : 0.6),
@@ -731,7 +797,7 @@ private struct ComboGrid: View, Equatable {
         } else {
             shape
                 .stroke(PsyCardsColors.ink3, lineWidth: 1)
-                .frame(width: inner, height: inner)
+                .frame(width: inner.width, height: inner.height)
                 .padding(2)
         }
     }

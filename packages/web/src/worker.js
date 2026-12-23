@@ -22,7 +22,6 @@ const PASSTHROUGH_SEGMENTS = new Set([
 	"logo-animated.svg",
 	"questionnaires",
 	"robots.txt",
-	"sitemap-index.xml",
 	"sitemap.xml",
 	"tools",
 ]);
@@ -33,10 +32,15 @@ const RESERVED_TOP_SEGMENTS = new Set([
 	"cache",
 	"combos",
 	"compare",
+	"disclaimer",
+	"downloads",
 	"extras",
 	"guides",
 	"improvements",
+	"legal",
 	"logo",
+	"media",
+	"press",
 	"preview",
 	"print",
 	"print-cards",
@@ -44,6 +48,7 @@ const RESERVED_TOP_SEGMENTS = new Set([
 	"questionnaires",
 	"sources",
 	"substances",
+	"terms",
 	"tools",
 	"vision",
 	"wheel",
@@ -56,6 +61,7 @@ const DETAIL_SEGMENTS = new Set([
 	"spacing",
 	"timeline",
 	"effects",
+	"prepare",
 	"combinations",
 	"dependence",
 	"help",
@@ -75,6 +81,7 @@ function isRootPassthroughAsset(pathname) {
 		name === "registerSW.js" ||
 		name === "favicon.png" ||
 		name === "appicon.png" ||
+		/^sitemap-[a-z]{2}\.xml$/.test(name) ||
 		name === "logo.svg" ||
 		name === "logo-animated.svg" ||
 		(name.startsWith("workbox-") && name.endsWith(".js"))
@@ -339,6 +346,32 @@ async function hashedAsset(request, env, pathname) {
 	return new Response(null, { status: 404, headers: { "cache-control": "no-store" } });
 }
 
+/**
+ * A page, or the 404 page in the language of the address when there is none.
+ * Only for someone opening an address: scripts, images and card requests keep
+ * the plain 404.
+ */
+async function pageOrNotFound(request, env, assetRequest = request) {
+	const response = await env.ASSETS.fetch(assetRequest);
+	const opensPage = request.method === "GET" || request.method === "HEAD";
+	if (response.status !== 404 || !opensPage || !request.headers.get("accept")?.includes("text/html")) return response;
+
+	const url = new URL(request.url);
+	const [first] = url.pathname.split("/").filter(Boolean);
+	// Astro writes 404.html for English and <locale>/404/index.html for the others.
+	const page = await env.ASSETS.fetch(new Request(new URL(LOCALES.has(first) ? `/${first}/404/` : "/404", url)));
+	if (page.status !== 200) return response;
+	return new Response(request.method === "HEAD" ? null : page.body, {
+		status: 404,
+		headers: {
+			"content-type": "text/html; charset=utf-8",
+			// The page may exist after the next deploy.
+			"cache-control": "no-store",
+			"x-robots-tag": "noindex",
+		},
+	});
+}
+
 export default {
 	fetch(request, env) {
 		const url = new URL(request.url);
@@ -347,6 +380,18 @@ export default {
 		if (HASHED_ASSET_PATH.test(url.pathname)) return hashedAsset(request, env, url.pathname);
 		if (/^\/about\/?$/.test(url.pathname)) {
 			url.pathname = "/vision/";
+			return redirectTo(url, 308);
+		}
+		if (/^\/(?:press|media)\/?$/.test(url.pathname)) {
+			url.pathname = "/downloads/";
+			return redirectTo(url, 308);
+		}
+		if (/^\/disclaimer\/?$/.test(url.pathname)) {
+			url.pathname = "/legal/disclaimer/";
+			return redirectTo(url, 308);
+		}
+		if (/^\/terms\/?$/.test(url.pathname)) {
+			url.pathname = "/legal/terms/";
 			return redirectTo(url, 308);
 		}
 
@@ -362,7 +407,9 @@ export default {
 				return redirectTo(url);
 			}
 
-			return env.ASSETS.fetch(
+			return pageOrNotFound(
+				request,
+				env,
 				withPath(request, burningMountainAssetPath(canonicalPath))
 			);
 		}
@@ -380,9 +427,9 @@ export default {
 
 		const nestedSubstance = nestedSubstanceAssetPath(url.pathname);
 		if (nestedSubstance) {
-			return env.ASSETS.fetch(withPath(request, nestedSubstance));
+			return pageOrNotFound(request, env, withPath(request, nestedSubstance));
 		}
 
-		return env.ASSETS.fetch(request);
+		return pageOrNotFound(request, env);
 	},
 };

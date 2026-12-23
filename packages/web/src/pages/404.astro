@@ -1,0 +1,11 @@
+---
+import NotFoundPage from "../views/NotFoundPage.astro";
+import { getPageLocaleFromUrl } from "../i18n/paths";
+
+export const prerender = true;
+
+// The dev server uses this page for every language; a build has one each.
+const locale = getPageLocaleFromUrl(Astro.url);
+---
+
+<NotFoundPage locale={locale} />

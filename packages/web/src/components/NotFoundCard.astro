@@ -1,0 +1,34 @@
+---
+/** One suggestion on the 404 page: a playing card in the colour of its category. */
+import { Icon } from "@twodft/astro-icon/components";
+
+interface Props {
+  id: string;
+  title: string;
+  kind: string;
+  detail?: string;
+  href: string;
+  hue?: string;
+  icon?: string;
+  molecule?: string;
+  /** Category of a substance; combo cards take their colours from it. */
+  group?: string;
+}
+
+const { id, title, kind, detail, href, hue, icon, molecule, group } = Astro.props;
+---
+
+<li class:list={["nf-card", hue]} data-nf-id={id} data-nf-group={group}>
+  <a href={href}>
+    <span class="nf-card__kind">{kind}</span>
+    <strong class="nf-card__title" data-nf-title>{title}</strong>
+    <span class="nf-card__sheet">
+      <span class="nf-card__art" data-nf-art aria-hidden="true">
+        {molecule && <span class="nf-card__molecule" style={`--mask: url(${molecule})`} />}
+        {!molecule && icon && <Icon name={icon} />}
+      </span>
+      {detail && <span class="nf-card__detail">{detail}</span>}
+      <span class="nf-card__address" aria-hidden="true" data-nf-address>psy.cards{href}</span>
+    </span>
+  </a>
+</li>

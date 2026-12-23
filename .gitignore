@@ -39,6 +39,10 @@ packages/ios/build/
 packages/ios/.build/
 screenshots/
 packages/web/public/assets/store/
+.asc/
+*.jks
+*.keystore
+packages/android/keystore.properties
 
 # Xcode user state & local build products (xcuserdata can nest inside
 # *.xcodeproj/project.xcworkspace/, so match it at any depth)

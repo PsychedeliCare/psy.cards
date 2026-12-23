@@ -76,7 +76,7 @@ const payload = JSON.stringify({
 }).replaceAll("<", "\\u003c");
 ---
 
-<Layout locale={locale} title={copy.meta.title} description={copy.meta.description} headerView="extras" comboRoute={root}>
+<Layout locale={locale} title={copy.meta.title} description={copy.meta.description} headerView="extras" comboRoute={root} noindex>
   <script is:inline>
     document.documentElement.classList.add("mg-js");
   </script>

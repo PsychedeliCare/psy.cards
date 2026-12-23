@@ -1,0 +1,95 @@
+---
+/**
+ * The 404 page, one per language. src/worker.js answers unknown addresses
+ * with it; scripts/not-found.ts reads the address and suggests pages.
+ */
+import "../styles/not-found.css";
+import { Icon } from "@twodft/astro-icon/components";
+import Footer from "../components/Footer.astro";
+import Layout from "../components/Layout.astro";
+import NotFoundCard from "../components/NotFoundCard.astro";
+import { FALLBACK_IDS, getDestinations } from "../data/destinations";
+import { localePath, type Locale } from "../i18n/locales";
+import { getUiMessages } from "../i18n/load-locale";
+import { t } from "../i18n/ui";
+import { getWebCopy } from "../i18n/web";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props;
+const ui = getUiMessages(locale);
+const copy = getWebCopy(locale).notFound;
+const destinations = getDestinations(locale);
+const fallback = FALLBACK_IDS.map((id) => destinations.find((destination) => destination.id === id)!);
+const comboRoute = localePath(locale, "/combos");
+const [bodyBefore, bodyAfter] = copy.body.split("{path}");
+const groupOf = (card?: boolean, hue = "") => (card ? hue.replace("group-", "") : undefined);
+
+const data = JSON.stringify({
+  destinations: destinations.map(({ id, path, href, names, aliases, card, pairSlug }) => ({ id, path, href, names, aliases, card, pairSlug })),
+  fallback: FALLBACK_IDS,
+  comboRoute,
+}).replaceAll("<", "\\u003c");
+---
+
+<Layout locale={locale} title={`${copy.title} — psy.cards`} headerView="home" noindex>
+  <main class="nf" data-not-found>
+    <section class="nf-intro">
+      {/* "404" as a structural formula: the zero is a benzene ring. */}
+      <svg class="nf-formula" viewBox="0 0 356 148" role="img" aria-label="404">
+        <g>
+          <path class="nf-bond" pathLength="1" d="M84 136V12L20 76H124" />
+          <path class="nf-bond" pathLength="1" d="M124 76L152 27.5H208L236 76L208 124.5H152Z" />
+          <path class="nf-bond nf-bond--inner" pathLength="1" d="M158.500 38.500H201.500M224 78L202 116M158 116L136 78" />
+          <path class="nf-bond" pathLength="1" d="M236 76H340M320 136V12L256 76" />
+        </g>
+      </svg>
+      <h1>{copy.heading}</h1>
+      <p class="nf-body" data-nf-body>{bodyBefore}<code data-nf-path></code>{bodyAfter}</p>
+      <div class="nf-actions">
+        <button type="button" class="nf-button nf-button--primary" data-search-trigger>
+          <Icon name="ph:magnifying-glass-bold" aria-hidden="true" />
+          {t(locale, ui, "comboTable.search")}
+        </button>
+        <a class="nf-button" href={localePath(locale, "/")}>
+          <Icon name="ph:house-bold" aria-hidden="true" />
+          {copy.home}
+        </a>
+      </div>
+    </section>
+
+    <section class="nf-deck" aria-labelledby="nf-deck-title">
+      <h2 id="nf-deck-title">
+        <span class="nf-if-matched">{copy.matches}</span>
+        <span class="nf-if-unmatched">{copy.fallback}</span>
+      </h2>
+      <ol data-nf-list>
+        {fallback.map(({ id, title, kind, detail, href, hue, icon }) => (
+          <NotFoundCard {...{ id, title, kind, detail, href, hue, icon }} />
+        ))}
+      </ol>
+      <p class="nf-check" data-nf-check hidden>
+        <Icon name="ph:warning-fill" aria-hidden="true" />
+        {copy.check}
+      </p>
+    </section>
+
+    <template data-nf-cards>
+      {destinations.map(({ id, title, kind, detail, href, hue, icon, molecule, card }) => (
+        <NotFoundCard {...{ id, title, kind, detail, href, hue, icon, molecule }} group={groupOf(card, hue)} />
+      ))}
+      <NotFoundCard id="combo" title="" kind={t(locale, ui, "search.combo")} href={comboRoute} hue="nf-card--combo" />
+    </template>
+    <script is:inline type="application/json" id="nf-data" set:html={data} />
+    <noscript><style>.nf-deck { visibility: visible !important; } .nf-body { display: none; }</style></noscript>
+  </main>
+
+  <Footer locale={locale} variant="wide" />
+
+  <script>
+    import { initNotFoundPage } from "../scripts/not-found.ts";
+    initNotFoundPage();
+  </script>
+</Layout>

@@ -1,0 +1,108 @@
+---
+import LegalLayout from "../../components/LegalLayout.astro";
+
+export const prerender = true;
+const effectiveDate = "23 December 2026";
+---
+
+<LegalLayout
+  active="disclaimer"
+  title="Disclaimer — psy.cards"
+  description="Medical, harm-reduction, emergency, translation, and legal-summary disclaimer for psy.cards across Web, iOS, Android, print, and social channels."
+>
+  <header class="hero">
+    <p class="eyebrow">Legal · Disclaimer</p>
+    <h1>Harm-Reduction &amp; Medical Disclaimer</h1>
+    <p class="lede">
+      Please read this notice before using <strong>psy.cards</strong>. Every card, interaction
+      chart, calculator, guide, print edition, and social post is published strictly for
+      <strong>educational and harm-reduction purposes</strong>.
+    </p>
+    <div class="meta-strip">
+      <span class="badge">Not medical or legal advice</span>
+      <span class="badge">Effective {effectiveDate}</span>
+    </div>
+  </header>
+
+  <section class="card card--danger" id="emergency">
+    <h2>Medical Emergency Notice</h2>
+    <p>
+      <strong>In any suspected overdose, adverse reaction, or medical emergency, call emergency medical services immediately:</strong>
+    </p>
+    <ul>
+      <li><strong>Europe:</strong> <code>112</code> (pan-European emergency number)</li>
+      <li><strong>North America:</strong> <code>911</code></li>
+      <li><strong>Other regions:</strong> Your local ambulance, emergency department, or poison control service (country numbers appear on each card back).</li>
+    </ul>
+    <p>
+      Do not wait for symptoms to worsen and never rely on a website, app, or social post instead of
+      professional emergency care.
+    </p>
+  </section>
+
+  <section class="card" id="purpose">
+    <h2>1. Educational &amp; Harm-Reduction Purpose Only</h2>
+    <p>
+      Nothing published on <strong>psy.cards</strong> (web, offline PWA, iOS/iPadOS app, Android
+      app, printed cards, PDFs, or social media channels) constitutes medical advice, clinical
+      diagnosis, treatment, prescribing guidance, or professional healthcare consultation.
+    </p>
+    <p>
+      Always consult a qualified physician, pharmacist, or emergency medical professional regarding
+      any health condition, medication, or drug interaction.
+    </p>
+  </section>
+
+  <section class="card" id="no-promotion">
+    <h2>2. No Encouragement, Promotion, or Facilitation</h2>
+    <ul>
+      <li><strong>The safest way to avoid drug-related harm is not to use psychoactive substances.</strong></li>
+      <li>psy.cards does <strong>not</strong> encourage, promote, glorify, or endorse the consumption of controlled or illicit substances.</li>
+      <li>psy.cards does <strong>not</strong> sell, buy, trade, gift, manufacture, source, or facilitate the acquisition of any substance, nor provide vendor links or contact details for acquiring drugs.</li>
+    </ul>
+  </section>
+
+  <section class="card card--warn" id="accuracy">
+    <h2>3. Accuracy, Individual Variability &amp; Data Sources</h2>
+    <p>
+      Dose ranges, durations, safety ratios, and interaction ratings synthesize published scientific
+      literature and community harm-reduction databases — including TripSit, PsychonautWiki, Gable
+      (<em>Addiction</em>, 2004), and Nutt et al. (<em>The Lancet</em>, 2007). Full revisions,
+      checksums, and limitations are documented transparently at <a href="/sources">psy.cards/sources</a>.
+    </p>
+    <ul>
+      <li><strong>No dose or combination is guaranteed safe.</strong></li>
+      <li>Individual physiology, body weight, tolerance, genetics, mental health, concurrent medications, and environment can dramatically alter risk.</li>
+      <li>Unregulated substances vary unpredictably in potency and purity and may contain dangerous adulterants (such as nitazenes, fentanyl analogues, or synthetic cathinones).</li>
+      <li>Scientific knowledge evolves continuously; upstream datasets may contain omissions, outdated figures, or errors.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="translations">
+    <h2>4. Translations &amp; Review Status</h2>
+    <p>
+      psy.cards aims to provide clear harm-reduction information in all 24 official EU languages.
+      Some languages are currently machine- or AI-assisted drafts that have not yet completed review
+      by native-speaking harm-reduction specialists. Those locales are explicitly labelled
+      <strong>&ldquo;Unreviewed translations&rdquo;</strong> in the language switcher and documented
+      at <a href="/sources#localization">psy.cards/sources#localization</a>.
+    </p>
+    <p>
+      Where any wording appears ambiguous or inconsistent, consult the English source card and
+      referenced primary literature.
+    </p>
+  </section>
+
+  <section class="card" id="legality">
+    <h2>5. Country Legal Summaries Are Not Legal Advice</h2>
+    <p>
+      Legal-status notes displayed on card backs summarize general national frameworks for basic
+      public-health awareness only. Laws, scheduling thresholds, and enforcement practices change
+      frequently and vary by jurisdiction.
+    </p>
+    <p>
+      These summaries do <strong>not</strong> constitute legal advice and must not be relied upon to
+      determine the legality of possessing, transporting, supplying, or testing any substance.
+    </p>
+  </section>
+</LegalLayout>

@@ -36,12 +36,13 @@ const visionHref = "/vision";
     activeView && "site-header--with-view",
   ]}
 >
-  <h1 class="site-header__title">
+  {/* Not a heading: the <h1> is the page's own (see `heading` in Layout.astro). */}
+  <p class="site-header__title">
     <a class="site-header__brand" href={homeHref}>
       <img src="/favicon.png" alt="" width="28" height="28" aria-hidden="true" />
       <span>PSY.CARDS</span>
     </a>
-  </h1>
+  </p>
 
   {
     activeView && (

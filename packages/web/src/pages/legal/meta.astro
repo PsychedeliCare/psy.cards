@@ -1,0 +1,177 @@
+---
+import LegalLayout from "../../components/LegalLayout.astro";
+
+export const prerender = true;
+
+const euAccounts = [
+  { code: "bg", name: "Bulgarian (Български)" },
+  { code: "cs", name: "Czech (Čeština)" },
+  { code: "da", name: "Danish (Dansk)" },
+  { code: "de", name: "German (Deutsch)" },
+  { code: "el", name: "Greek (Ελληνικά)" },
+  { code: "en", name: "English" },
+  { code: "es", name: "Spanish (Español)" },
+  { code: "et", name: "Estonian (Eesti)" },
+  { code: "fi", name: "Finnish (Suomi)" },
+  { code: "fr", name: "French (Français)" },
+  { code: "ga", name: "Irish (Gaeilge)" },
+  { code: "hr", name: "Croatian (Hrvatski)" },
+  { code: "hu", name: "Hungarian (Magyar)" },
+  { code: "it", name: "Italian (Italiano)" },
+  { code: "lt", name: "Lithuanian (Lietuvių)" },
+  { code: "lv", name: "Latvian (Latviešu)" },
+  { code: "mt", name: "Maltese (Malti)" },
+  { code: "nl", name: "Dutch (Nederlands)" },
+  { code: "pl", name: "Polish (Polski)" },
+  { code: "pt", name: "Portuguese (Português)" },
+  { code: "ro", name: "Romanian (Română)" },
+  { code: "sk", name: "Slovak (Slovenčina)" },
+  { code: "sl", name: "Slovenian (Slovenščina)" },
+  { code: "sv", name: "Swedish (Svenska)" },
+] as const;
+---
+
+<LegalLayout
+  active="meta"
+  title="Meta & Instagram Compliance — psy.cards"
+  description="Public compliance statement for Meta Trust & Safety explaining psy.cards' 24-language official Instagram setup and strict harm-reduction policy safeguards."
+>
+  <header class="hero">
+    <p class="eyebrow">Platform Compliance · Meta &amp; Instagram</p>
+    <h1>Meta &amp; Instagram Compliance Statement</h1>
+    <p class="lede">
+      This page documents the identity, structure, and policy safeguards of <strong>psy.cards</strong>&rsquo;
+      official localized Instagram accounts for <strong>Meta Trust &amp; Safety</strong> reviewers,
+      Business Verification, appeals, and public transparency under the EU Digital Services Act.
+    </p>
+    <div class="meta-strip">
+      <span class="badge badge--ok">Non-commercial EU Harm Reduction</span>
+      <span class="badge badge--accent">24 Official EU Languages</span>
+      <span class="badge">Zero Sales · Zero Ads · Zero Promotion</span>
+    </div>
+  </header>
+
+  <section class="card card--info" id="identity">
+    <h2>1. Project Identity &amp; Ownership</h2>
+    <p>
+      <strong>psy.cards</strong> is a free, non-commercial, open-source public-health education and
+      harm-reduction project operated under <a href="https://psychedelicare.eu" target="_blank" rel="noreferrer noopener">PsychedeliCare.eu</a>.
+      It converts verified scientific and community toxicology data into clear, accessible
+      reference cards, emergency guides, and multilingual educational carousels across Europe.
+    </p>
+    <dl class="kv-list">
+      <dt>Official website</dt>
+      <dd><a href="https://psy.cards">https://psy.cards</a></dd>
+      <dt>Operating project</dt>
+      <dd><a href="https://psychedelicare.eu" target="_blank" rel="noreferrer noopener">PsychedeliCare.eu</a></dd>
+      <dt>Primary contact</dt>
+      <dd><a href="mailto:en@psy.cards">en@psy.cards</a> (verified custom domain)</dd>
+      <dt>Account type</dt>
+      <dd>Instagram Business (Education / Nonprofit / Community Organisation)</dd>
+      <dt>Source &amp; citations</dt>
+      <dd><a href="/sources">psy.cards/sources</a> (SHA-256 checked source registry)</dd>
+      <dt>Open-source repo</dt>
+      <dd><a href="https://github.com/psychedelicare/psy.cards" target="_blank" rel="noreferrer noopener">github.com/psychedelicare/psy.cards</a></dd>
+      <dt>Brand kit</dt>
+      <dd><a href="/downloads">psy.cards/downloads</a></dd>
+    </dl>
+  </section>
+
+  <section class="card" id="multi-account-rationale">
+    <h2>2. Why We Operate Separate Accounts per Language</h2>
+    <p>
+      psy.cards maintains <strong>one dedicated official Instagram account per official European Union language</strong>{" "}
+      (24 languages total, following the pattern <code>@&lt;lang&gt;.psy.cards</code>). This
+      architecture exists strictly for <strong>public-health accessibility and language clarity</strong> —
+      never for spam, mass automation, artificial amplification, or ban evasion.
+    </p>
+    <ul>
+      <li><strong>Visual text is not auto-translated:</strong> Our posts are text-dense educational carousels and safety cards (interaction warnings, overdose signs, and emergency numbers such as <code>112</code>). Platform auto-translation covers captions and spoken audio in a subset of languages, not embedded card graphics across all 24 EU languages.</li>
+      <li><strong>No language-segmented feed under one handle:</strong> Publishing 24 translations on a single account would bury urgent safety guidance under 23 unreadable posts for every follower and undermine clarity in critical moments.</li>
+      <li><strong>Transparent 1-to-1 identity mapping:</strong> Every Instagram handle corresponds directly to an official EU language code, a live HTTPS subdomain on our verified domain (<code>https://&lt;lang&gt;.psy.cards</code>), and a dedicated domain email address (<code>&lt;lang&gt;@psy.cards</code>).</li>
+      <li><strong>Staged, authentic rollout:</strong> Accounts are introduced gradually as verified translations and localized resources become ready, under consistent branding and explicit cross-links back to <code>psy.cards</code>.</li>
+      <li><strong>Future local stewardship:</strong> Dedicated language handles allow reviewed local harm-reduction educators and volunteer translators in each language community to manage their own channel without sharing passwords across unrelated accounts.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="policy-compliance">
+    <h2>3. How Our Content Complies with Meta Policies</h2>
+    <p>
+      We deliberately design our Instagram presence to respect Meta&rsquo;s <strong>Community Standards</strong>{" "}
+      (including <em>Restricted Goods and Services &mdash; Non-Medical Drugs</em>), <strong>Advertising Standards</strong>,
+      and <strong>Coordinated Inauthentic Behavior</strong> policies:
+    </p>
+    <ul>
+      <li><strong>Zero buying, selling, trading, or sourcing:</strong> No listings, prices, vendor mentions, Telegram/WhatsApp links, affiliate codes, or &ldquo;DM us&rdquo; calls to action.</li>
+      <li><strong>No promotion or glorification:</strong> Every channel carries objective, clinical, public-health framing and states clearly that not using psychoactive substances is the safest option.</li>
+      <li><strong>Safety-first Instagram posts:</strong> Carousels focus on dangerous drug interactions, overdose recognition, emergency response (calling <code>112</code>, recovery position), and harm-reduction literacy &mdash; never manufacturing steps or consumption tutorials. Full cited reference sheets stay on <code>psy.cards</code>.</li>
+      <li><strong>No photorealistic drug imagery:</strong> Posts use clean typographic layouts, colour-coded risk indicators, and abstract/vector graphics rather than photographs of pills, powders, blotters, or paraphernalia.</li>
+      <li><strong>No paid drug-related ads:</strong> psy.cards does <strong>not</strong> run paid advertisements or boosted posts referencing controlled substances.</li>
+      <li><strong>No off-platform tracking:</strong> Neither <code>psy.cards</code> nor our native mobile apps embed Meta Pixel, Meta SDKs, or user-tracking scripts.</li>
+      <li><strong>Transparent ownership:</strong> All accounts openly identify themselves as localized editions of <code>psy.cards</code> / PsychedeliCare.eu, never posing as unrelated entities or independent accounts.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="registry">
+    <h2>4. Official 24-Language Account Registry</h2>
+    <p>
+      The table below lists all official EU language identities reserved for psy.cards. Any other
+      account claiming to represent psy.cards in these languages is unauthorized.
+    </p>
+    <div class="table-wrap">
+      <table class="legal-table">
+        <thead>
+          <tr>
+            <th>Language</th>
+            <th>Instagram Handle</th>
+            <th>Official Domain URL</th>
+            <th>Official Email</th>
+          </tr>
+        </thead>
+        <tbody>
+          {euAccounts.map((acc) => {
+            const url = `https://${acc.code}.psy.cards`;
+            const email = `${acc.code}@psy.cards`;
+            return (
+              <tr>
+                <td><strong>{acc.name}</strong></td>
+                <td><code>@{acc.code}.psy.cards</code></td>
+                <td><a href={url}>{acc.code}.psy.cards</a></td>
+                <td><a href={`mailto:${email}`}>{email}</a></td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" id="dsa">
+    <h2>5. Public-Health Context &amp; EU Digital Services Act (DSA)</h2>
+    <p>
+      psy.cards aligns with evidence-based European public-health harm-reduction practice, citing
+      data from sources including the European Union Drugs Agency (EUDA), TripSit, PsychonautWiki,
+      and peer-reviewed toxicology literature (<a href="/sources">view full provenance</a>).
+    </p>
+    <p>
+      We welcome human contextual review if automated moderation systems flag educational content
+      or wrongly restrict a localized account, in line with Meta&rsquo;s appeal procedures and the
+      transparency and redress framework of the <strong>EU Digital Services Act (Regulation (EU) 2022/2065)</strong>.
+    </p>
+  </section>
+
+  <section class="card" id="reviewer-contact">
+    <h2>6. Verification &amp; Trust &amp; Safety Contact</h2>
+    <p>
+      Meta reviewers and verification teams can confirm ownership and reach the maintainers directly:
+    </p>
+    <ul>
+      <li><strong>Verification email:</strong> <a href="mailto:en@psy.cards">en@psy.cards</a> (or the matching <code>&lt;lang&gt;@psy.cards</code> address listed above)</li>
+      <li><strong>Website &amp; legal hub:</strong> <a href="/legal">psy.cards/legal</a></li>
+      <li><strong>Harm-reduction disclaimer:</strong> <a href="/legal/disclaimer">psy.cards/legal/disclaimer</a></li>
+      <li><strong>Privacy policy &amp; services:</strong> <a href="/legal/privacy">psy.cards/legal/privacy</a></li>
+      <li><strong>Official logos &amp; identity:</strong> <a href="/downloads">psy.cards/downloads</a></li>
+      <li><strong>Public source code:</strong> <a href="https://github.com/psychedelicare/psy.cards" target="_blank" rel="noreferrer noopener">github.com/psychedelicare/psy.cards</a></li>
+    </ul>
+  </section>
+</LegalLayout>

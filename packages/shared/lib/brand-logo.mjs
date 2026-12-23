@@ -265,6 +265,57 @@ export function renderBrandMarkSvg(options = {}) {
 }
 
 /**
+ * Generates a monochrome (single-colour) brand mark SVG without filters,
+ * suited for vector editors, print, and single-ink overlays.
+ *
+ * @param {object} [options]
+ * @param {string} [options.uid="psymono"]
+ * @param {string} [options.color="#ffffff"]
+ * @param {number} [options.petalOpacity]
+ * @param {number} [options.heroOpacity]
+ * @param {number} [options.markScale=1.06]
+ * @param {number} [options.translateY=2]
+ */
+export function renderMonochromeMarkSvg(options = {}) {
+  const color = options.color ?? "#ffffff";
+  const hex = color.replace("#", "");
+  const isLight =
+    hex.length === 6
+      ? (Number.parseInt(hex.slice(0, 2), 16) * 299 +
+          Number.parseInt(hex.slice(2, 4), 16) * 587 +
+          Number.parseInt(hex.slice(4, 6), 16) * 114) /
+          1000 >=
+        128
+      : true;
+  const petalOpacity = options.petalOpacity ?? (isLight ? 0.16 : 0.10);
+  const heroOpacity = options.heroOpacity ?? (isLight ? 0.28 : 0.18);
+  const markScale = options.markScale ?? 1.06;
+  const translateY = options.translateY ?? 2;
+  const order = [-3, 3, -2, 2, -1, 1, 0];
+
+  const cardsSvg = order
+    .map((index) => {
+      const isHero = index === 0;
+      const pose = poseForCard(index, 1);
+      const d = pointsToPath(buildCurvedCardPoints(pose, 0));
+      const fillOp = isHero ? heroOpacity : petalOpacity;
+      const rimSw = isHero ? 2.55 : 2.05;
+      return `<path d="${d}" fill="${color}" fill-opacity="${fillOp}" stroke="${color}" stroke-width="${rimSw}" stroke-linejoin="round"/>`;
+    })
+    .join("");
+
+  const psiPath = buildPsiPath(128, 124.5, 1.03);
+  const psi = `<path d="${psiPath}" fill="${color}"/>`;
+
+  const xf =
+    markScale !== 1 || translateY !== 0
+      ? ` transform="translate(128 ${f2(125 + translateY)}) scale(${f2(markScale)}) translate(-128 -125)"`
+      : "";
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><g${xf}>${cardsSvg}${psi}</g></svg>`;
+}
+
+/**
  * Generates an App Icon SVG:
  * - `fullBleed: true`  -> Full 256×256 opaque slate-glass square (for iOS AppIcon.xcassets)
  * - `fullBleed: false` -> Rounded squircle (for Web `/appicon.png` & social previews)

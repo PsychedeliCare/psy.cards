@@ -317,13 +317,13 @@ async function main() {
       width: size,
       height: size * totalFrames,
       channels,
+      pageHeight: size,
     },
     limitInputPixels: false,
   })
     .webp({
       quality: 92,
       effort: 4,
-      pageHeight: size,
       loop: 0,
       delay: delays,
     })

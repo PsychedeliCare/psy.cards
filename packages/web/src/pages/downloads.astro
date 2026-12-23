@@ -1,0 +1,1122 @@
+---
+/**
+ * Public Brand Kit & Downloads page (`https://psy.cards/downloads`, with 308
+ * redirects from `/press` and `/media`). Serves every canonical variant of the
+ * psy.cards logo — full-colour Liquid Glass marks, monochrome marks, outlined
+ * horizontal & stacked lockups, app/social icons, motion assets, brand colours,
+ * and the complete `.zip` bundle.
+ */
+import fs from "node:fs";
+import path from "node:path";
+import { Icon } from "@twodft/astro-icon/components";
+import Layout from "../components/Layout.astro";
+import Footer from "../components/Footer.astro";
+import { BRAND_GROUPS } from "../../../shared/lib/brand-logo.mjs";
+
+export const prerender = true;
+
+const publicDir = path.resolve(process.cwd(), "public");
+const fallbackPublicDir = path.resolve(process.cwd(), "packages/web/public");
+
+function resolvePublicFile(relUrl: string): string {
+  const clean = relUrl.replace(/^\//, "");
+  const primary = path.join(publicDir, clean);
+  if (fs.existsSync(primary)) return primary;
+  return path.join(fallbackPublicDir, clean);
+}
+
+function formatBytes(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  const kb = bytes / 1024;
+  if (kb < 1024) return `${Math.round(kb)} KB`;
+  return `${(kb / 1024).toFixed(1)} MB`;
+}
+
+function fileSizeLabel(relUrl: string): string {
+  try {
+    return formatBytes(fs.statSync(resolvePublicFile(relUrl)).size);
+  } catch {
+    return "";
+  }
+}
+
+interface DownloadLink {
+  label: string;
+  href: string;
+  filename: string;
+  size: string;
+}
+
+function dl(label: string, href: string, filename?: string): DownloadLink {
+  return {
+    label,
+    href,
+    filename: filename ?? path.basename(href),
+    size: fileSizeLabel(href),
+  };
+}
+
+interface AssetCard {
+  title: string;
+  note: string;
+  previewSrc: string;
+  previewAlt: string;
+  surface: "checker" | "dark" | "light";
+  kind: "mark" | "lockup" | "stacked" | "icon" | "motion";
+  squarePreview?: boolean;
+  animatedId?: string;
+  downloads: DownloadLink[];
+}
+
+const zipHref = "/assets/brand/psy-cards-brand-kit.zip";
+const zipSize = fileSizeLabel(zipHref);
+const hasAnimatedMp4 = fs.existsSync(resolvePublicFile("/assets/logo-animated.mp4"));
+
+const marks: AssetCard[] = [
+  {
+    title: "Full Colour (Liquid Glass)",
+    note: "Primary seven-category lotus mark with subtle drop shadow, plus a flat vector version for print and vector editors.",
+    previewSrc: "/assets/brand/psy-cards-mark.svg",
+    previewAlt: "psy.cards full colour Liquid Glass lotus mark",
+    surface: "checker",
+    kind: "mark",
+    downloads: [
+      dl("SVG", "/assets/brand/psy-cards-mark.svg"),
+      dl("Flat SVG (print)", "/assets/brand/psy-cards-mark-flat.svg"),
+      dl("PNG 1024px", "/assets/brand/psy-cards-mark-1024.png"),
+      dl("PNG 2048px", "/assets/brand/psy-cards-mark-2048.png"),
+    ],
+  },
+  {
+    title: "Monochrome White",
+    note: "Single-ink white mark with translucent petals for dark photography, posters, or video overlays.",
+    previewSrc: "/assets/brand/psy-cards-mark-white.svg",
+    previewAlt: "psy.cards monochrome white lotus mark",
+    surface: "dark",
+    kind: "mark",
+    downloads: [
+      dl("SVG", "/assets/brand/psy-cards-mark-white.svg"),
+      dl("PNG 1024px", "/assets/brand/psy-cards-mark-white-1024.png"),
+    ],
+  },
+  {
+    title: "Monochrome Black",
+    note: "Single-ink dark mark for light print layouts, documents, and monochrome stamps.",
+    previewSrc: "/assets/brand/psy-cards-mark-black.svg",
+    previewAlt: "psy.cards monochrome black lotus mark",
+    surface: "light",
+    kind: "mark",
+    downloads: [
+      dl("SVG", "/assets/brand/psy-cards-mark-black.svg"),
+      dl("PNG 1024px", "/assets/brand/psy-cards-mark-black-1024.png"),
+    ],
+  },
+];
+
+const horizontalLockups: AssetCard[] = [
+  {
+    title: "Full Colour on Dark",
+    note: "Outlined Satoshi Black wordmark in light ink paired with the seven-petal colour mark.",
+    previewSrc: "/assets/brand/psy-cards-lockup-dark.svg",
+    previewAlt: "psy.cards horizontal lockup for dark backgrounds",
+    surface: "dark",
+    kind: "lockup",
+    downloads: [
+      dl("SVG", "/assets/brand/psy-cards-lockup-dark.svg"),
+      dl("PNG 2400px", "/assets/brand/psy-cards-lockup-dark-2400.png"),
+    ],
+  },
+  {
+    title: "Full Colour on Light",
+    note: "Outlined Satoshi Black wordmark in dark ink paired with the seven-petal colour mark.",
+    previewSrc: "/assets/brand/psy-cards-lockup-light.svg",
+    previewAlt: "psy.cards horizontal lockup for light backgrounds",
+    surface: "light",
+    kind: "lockup",
+    downloads: [
+      dl("SVG", "/assets/brand/psy-cards-lockup-light.svg"),
+      dl("PNG 2400px", "/assets/brand/psy-cards-lockup-light-2400.png"),
+    ],
+  },
+  {
+    title: "Monochrome White",
+    note: "All-white horizontal lockup for dark banners, slides, and festival stage backdrops.",
+    previewSrc: "/assets/brand/psy-cards-lockup-white.svg",
+    previewAlt: "psy.cards monochrome white horizontal lockup",
+    surface: "dark",
+    kind: "lockup",
+    downloads: [
+      dl("SVG", "/assets/brand/psy-cards-lockup-white.svg"),
+      dl("PNG 2400px", "/assets/brand/psy-cards-lockup-white-2400.png"),
+    ],
+  },
+  {
+    title: "Monochrome Black",
+    note: "All-black horizontal lockup for press releases, flyers, and single-colour print.",
+    previewSrc: "/assets/brand/psy-cards-lockup-black.svg",
+    previewAlt: "psy.cards monochrome black horizontal lockup",
+    surface: "light",
+    kind: "lockup",
+    downloads: [
+      dl("SVG", "/assets/brand/psy-cards-lockup-black.svg"),
+      dl("PNG 2400px", "/assets/brand/psy-cards-lockup-black-2400.png"),
+    ],
+  },
+];
+
+const stackedLockups: AssetCard[] = [
+  {
+    title: "Stacked on Dark",
+    note: "Centered vertical composition for dark covers, title cards, and square social graphics.",
+    previewSrc: "/assets/brand/psy-cards-stacked-dark.svg",
+    previewAlt: "psy.cards stacked lockup for dark backgrounds",
+    surface: "dark",
+    kind: "stacked",
+    downloads: [
+      dl("SVG", "/assets/brand/psy-cards-stacked-dark.svg"),
+      dl("PNG 1600px", "/assets/brand/psy-cards-stacked-dark-1600.png"),
+    ],
+  },
+  {
+    title: "Stacked on Light",
+    note: "Centered vertical composition for light posters, PDFs, and editorial layouts.",
+    previewSrc: "/assets/brand/psy-cards-stacked-light.svg",
+    previewAlt: "psy.cards stacked lockup for light backgrounds",
+    surface: "light",
+    kind: "stacked",
+    downloads: [
+      dl("SVG", "/assets/brand/psy-cards-stacked-light.svg"),
+      dl("PNG 1600px", "/assets/brand/psy-cards-stacked-light-1600.png"),
+    ],
+  },
+];
+
+const icons: AssetCard[] = [
+  {
+    title: "Rounded App Icon (Squircle)",
+    note: "Web app and press icon with transparent corners around the slate-glass squircle.",
+    previewSrc: "/assets/brand/psy-cards-appicon.svg",
+    previewAlt: "psy.cards rounded app icon",
+    surface: "checker",
+    kind: "icon",
+    downloads: [
+      dl("SVG", "/assets/brand/psy-cards-appicon.svg"),
+      dl("PNG 1024px", "/assets/brand/psy-cards-appicon-1024.png"),
+      dl("PNG 512px", "/appicon.png", "psy-cards-appicon-512.png"),
+    ],
+  },
+  {
+    title: "Square Social Avatar (Full-Bleed)",
+    note: "Opaque #0B0E14 square framing — recommended for circular profile crops on Instagram, X, GitHub, and app stores.",
+    previewSrc: "/assets/brand/psy-cards-icon-square-1024.png",
+    previewAlt: "psy.cards square social avatar icon",
+    surface: "dark",
+    kind: "icon",
+    squarePreview: true,
+    downloads: [
+      dl("SVG", "/assets/brand/psy-cards-icon-square.svg"),
+      dl("PNG 1024px", "/assets/brand/psy-cards-icon-square-1024.png"),
+    ],
+  },
+];
+
+const palette = [
+  ...BRAND_GROUPS.map((g) => ({ name: g.name, hex: g.hex, darkText: ["empathogen", "psychedelic", "dissociative"].includes(g.id) })),
+  { name: "Ink", hex: "#0b0b0c", darkText: false },
+  { name: "Foreground", hex: "#f5f5f5", darkText: true },
+];
+---
+
+<Layout
+  locale="en"
+  title="Downloads & Brand Assets — psy.cards"
+  description="Download official psy.cards logos, wordmark lockups, monochrome variants, app and social icons, animated assets, and brand colours."
+  showLanguageSwitcher={false}
+>
+  <main class="dl-page">
+    <header class="dl-hero">
+      <p class="dl-eyebrow">Brand Kit · Press · Media</p>
+      <h1>Logos &amp; Brand Assets</h1>
+      <p class="dl-lede">
+        The <strong>psy.cards</strong> mark depicts seven curved Liquid Glass cards fanned into a
+        lotus — one for each category of The Drugs Wheel — crowned by the Greek letter{" "}
+        <strong>Ψ</strong>. All assets below use outlined vector typography and are free for press,
+        festivals, harm-reduction partners, and community projects.
+      </p>
+      <div class="dl-hero-actions">
+        <a class="dl-btn dl-btn--primary" href={zipHref} download="psy-cards-brand-kit.zip">
+          <Icon name="ph:archive-bold" aria-hidden="true" />
+          <span>Download complete brand kit (.zip)</span>
+          {zipSize && <span class="dl-btn__meta">{zipSize}</span>}
+        </a>
+        <a class="dl-btn dl-btn--secondary" href="/logo">
+          <span>Open 3D logo stage</span>
+          <Icon name="ph:arrow-up-right-bold" aria-hidden="true" />
+        </a>
+      </div>
+    </header>
+
+    <!-- 1. Brand Mark -->
+    <section class="dl-section" id="mark">
+      <div class="dl-section__head">
+        <h2>Brand Mark (Symbol)</h2>
+        <p>Standalone lotus symbol on transparent backgrounds. Use the flat SVG for print and vector editing.</p>
+      </div>
+      <div class="dl-grid dl-grid--3">
+        {marks.map((item) => (
+          <article class="dl-card">
+            <div class={`dl-preview dl-preview--${item.surface} dl-preview--${item.kind}`}>
+              <img src={item.previewSrc} alt={item.previewAlt} loading="eager" />
+            </div>
+            <div class="dl-card__body">
+              <h3>{item.title}</h3>
+              <p>{item.note}</p>
+              <div class="dl-actions">
+                {item.downloads.map((d) => (
+                  <a class="dl-chip" href={d.href} download={d.filename}>
+                    <Icon name="ph:download-simple-bold" aria-hidden="true" />
+                    <span>{d.label}</span>
+                    {d.size && <span class="dl-chip__size">{d.size}</span>}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- 2. Horizontal Lockups -->
+    <section class="dl-section" id="lockups">
+      <div class="dl-section__head">
+        <h2>Horizontal Lockups</h2>
+        <p>Mark paired with the <code>PSY.CARDS</code> wordmark converted to vector outlines (no font install required).</p>
+      </div>
+      <div class="dl-grid dl-grid--2">
+        {horizontalLockups.map((item) => (
+          <article class="dl-card">
+            <div class={`dl-preview dl-preview--${item.surface} dl-preview--${item.kind}`}>
+              <img src={item.previewSrc} alt={item.previewAlt} loading="lazy" />
+            </div>
+            <div class="dl-card__body">
+              <h3>{item.title}</h3>
+              <p>{item.note}</p>
+              <div class="dl-actions">
+                {item.downloads.map((d) => (
+                  <a class="dl-chip" href={d.href} download={d.filename}>
+                    <Icon name="ph:download-simple-bold" aria-hidden="true" />
+                    <span>{d.label}</span>
+                    {d.size && <span class="dl-chip__size">{d.size}</span>}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- 3. Stacked Lockups -->
+    <section class="dl-section" id="stacked">
+      <div class="dl-section__head">
+        <h2>Stacked Lockups</h2>
+        <p>Vertical composition for square frames, posters, covers, and slide openers.</p>
+      </div>
+      <div class="dl-grid dl-grid--2">
+        {stackedLockups.map((item) => (
+          <article class="dl-card">
+            <div class={`dl-preview dl-preview--${item.surface} dl-preview--${item.kind}`}>
+              <img src={item.previewSrc} alt={item.previewAlt} loading="lazy" />
+            </div>
+            <div class="dl-card__body">
+              <h3>{item.title}</h3>
+              <p>{item.note}</p>
+              <div class="dl-actions">
+                {item.downloads.map((d) => (
+                  <a class="dl-chip" href={d.href} download={d.filename}>
+                    <Icon name="ph:download-simple-bold" aria-hidden="true" />
+                    <span>{d.label}</span>
+                    {d.size && <span class="dl-chip__size">{d.size}</span>}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- 4. App & Social Icons -->
+    <section class="dl-section" id="icons">
+      <div class="dl-section__head">
+        <h2>App &amp; Social Icons</h2>
+        <p>Ready for app stores, favicons, GitHub organisations, and circular social profile avatars.</p>
+      </div>
+      <div class="dl-grid dl-grid--2">
+        {icons.map((item) => (
+          <article class="dl-card">
+            <div class={`dl-preview dl-preview--${item.surface} dl-preview--icon`}>
+              <img
+                class={item.squarePreview ? "is-square-avatar" : ""}
+                src={item.previewSrc}
+                alt={item.previewAlt}
+                loading="lazy"
+              />
+            </div>
+            <div class="dl-card__body">
+              <h3>{item.title}</h3>
+              <p>{item.note}</p>
+              <div class="dl-actions">
+                {item.downloads.map((d) => (
+                  <a class="dl-chip" href={d.href} download={d.filename}>
+                    <Icon name="ph:download-simple-bold" aria-hidden="true" />
+                    <span>{d.label}</span>
+                    {d.size && <span class="dl-chip__size">{d.size}</span>}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- 5. Motion & Interactive -->
+    <section class="dl-section" id="motion">
+      <div class="dl-section__head">
+        <h2>Motion &amp; Interactive</h2>
+        <p>Bloom animation of the centre card opening outward pair by pair.</p>
+      </div>
+      <div class="dl-grid dl-grid--3">
+        <article class="dl-card">
+          <div class="dl-preview dl-preview--dark dl-preview--motion">
+            <img
+              id="anim-svg-preview"
+              src="/logo-animated.svg"
+              alt="psy.cards animated vector logo"
+              loading="lazy"
+            />
+            <button
+              type="button"
+              class="dl-replay-btn"
+              data-replay-svg="anim-svg-preview"
+              aria-label="Replay SVG animation"
+              title="Replay animation"
+            >
+              <Icon name="ph:arrow-counter-clockwise-bold" aria-hidden="true" />
+            </button>
+          </div>
+          <div class="dl-card__body">
+            <h3>Animated Vector Logo</h3>
+            <p>Pure CSS-animated SVG that settles pixel-identical to the static mark.</p>
+            <div class="dl-actions">
+              <a
+                class="dl-chip"
+                href="/logo-animated.svg"
+                download="psy-cards-logo-animated.svg"
+              >
+                <Icon name="ph:download-simple-bold" aria-hidden="true" />
+                <span>SVG</span>
+                <span class="dl-chip__size">{fileSizeLabel("/logo-animated.svg")}</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="dl-card">
+          <div class="dl-preview dl-preview--dark dl-preview--motion">
+            <img
+              src="/assets/logo-animated.webp"
+              alt="psy.cards animated WebP logo loop"
+              loading="lazy"
+            />
+          </div>
+          <div class="dl-card__body">
+            <h3>Animated Loop</h3>
+            <p>512 × 512 looping WebP{hasAnimatedMp4 ? " and MP4" : ""} exports for docs, chats, and video editing embeds.</p>
+            <div class="dl-actions">
+              <a
+                class="dl-chip"
+                href="/assets/logo-animated.webp"
+                download="psy-cards-logo-animated.webp"
+              >
+                <Icon name="ph:download-simple-bold" aria-hidden="true" />
+                <span>WebP 512px</span>
+                <span class="dl-chip__size">{fileSizeLabel("/assets/logo-animated.webp")}</span>
+              </a>
+              {hasAnimatedMp4 && (
+                <a
+                  class="dl-chip"
+                  href="/assets/logo-animated.mp4"
+                  download="psy-cards-logo-animated.mp4"
+                >
+                  <Icon name="ph:download-simple-bold" aria-hidden="true" />
+                  <span>MP4 512px</span>
+                  <span class="dl-chip__size">{fileSizeLabel("/assets/logo-animated.mp4")}</span>
+                </a>
+              )}
+            </div>
+          </div>
+        </article>
+
+        <article class="dl-card">
+          <div class="dl-preview dl-preview--stage dl-preview--motion">
+            <div class="dl-stage-mock">
+              <img src="/assets/brand/psy-cards-mark.svg" alt="" aria-hidden="true" />
+              <span>PSY.CARDS</span>
+            </div>
+          </div>
+          <div class="dl-card__body">
+            <h3>Interactive 3D Logo Stage</h3>
+            <p>Full-screen Three.js rendition of the seven category cards bearing emblematic molecules.</p>
+            <div class="dl-actions">
+              <a class="dl-chip dl-chip--link" href="/logo">
+                <span>Open /logo</span>
+                <Icon name="ph:arrow-up-right-bold" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. Brand Palette & Typography -->
+    <section class="dl-section" id="palette">
+      <div class="dl-section__head">
+        <h2>Brand Palette</h2>
+        <p>Click any swatch to copy its hex value. Petals follow the seven-category order of The Drugs Wheel.</p>
+      </div>
+      <div class="dl-swatches">
+        {palette.map((c) => (
+          <button
+            type="button"
+            class={`dl-swatch ${c.darkText ? "dl-swatch--dark-text" : ""}`}
+            style={`--sw: ${c.hex}`}
+            data-copy-hex={c.hex}
+            aria-label={`Copy ${c.name} colour ${c.hex}`}
+          >
+            <span class="dl-swatch__top">
+              <span class="dl-swatch__name">{c.name}</span>
+              <span class="dl-swatch__icon" aria-hidden="true">
+                <Icon class="icon-copy" name="ph:copy-bold" />
+                <Icon class="icon-check" name="ph:check-bold" />
+              </span>
+            </span>
+            <span class="dl-swatch__hex">{c.hex}</span>
+            <span class="dl-swatch__copied" aria-live="polite">Copied</span>
+          </button>
+        ))}
+      </div>
+    </section>
+
+    <section class="dl-section" id="guidelines">
+      <div class="dl-guidelines">
+        <div class="dl-info-card">
+          <h2>Typography</h2>
+          <p>
+            The wordmark and interface are set in <strong>Satoshi</strong> by Indian Type Foundry,
+            distributed via{" "}
+            <a href="https://www.fontshare.com/fonts/satoshi" target="_blank" rel="noreferrer noopener">
+              Fontshare
+            </a>.
+          </p>
+          <ul>
+            <li><strong>Wordmark:</strong> <code>PSY.CARDS</code> in Satoshi Black (900), uppercase, slight optical pull on the dot.</li>
+            <li><strong>UI &amp; body copy:</strong> Satoshi Variable (400–800).</li>
+            <li><strong>Lockup SVGs:</strong> All downloadable wordmark SVGs already outline glyphs to paths.</li>
+          </ul>
+        </div>
+
+        <div class="dl-info-card">
+          <h2>Usage Guidelines</h2>
+          <ul>
+            <li><strong>Keep the order:</strong> Preserve the seven category petals in their original colour sequence.</li>
+            <li><strong>Clear space:</strong> Keep generous padding around the mark and maintain original aspect ratio.</li>
+            <li><strong>Contrast:</strong> Choose white/dark lockups on matching contrast backgrounds.</li>
+            <li><strong>Attribution:</strong> Link back to <code>https://psy.cards</code> when referencing the project; do not imply endorsement without permission.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <Footer locale="en" variant="wide" />
+  </main>
+</Layout>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>("[data-copy-hex]").forEach((btn) => {
+    let timer: number | undefined;
+    btn.addEventListener("click", async () => {
+      const hex = btn.dataset.copyHex;
+      if (!hex) return;
+      try {
+        await navigator.clipboard.writeText(hex);
+      } catch {
+        const input = document.createElement("input");
+        input.value = hex;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand("copy");
+        input.remove();
+      }
+      btn.classList.add("is-copied");
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => btn.classList.remove("is-copied"), 1400);
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>("[data-replay-svg]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const targetId = btn.dataset.replaySvg;
+      const img = targetId ? document.getElementById(targetId) : null;
+      if (!(img instanceof HTMLImageElement)) return;
+      img.src = `/logo-animated.svg?r=${Date.now()}`;
+    });
+  });
+</script>
+
+<style>
+  .dl-page {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 40px 20px 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  .dl-hero {
+    max-width: 760px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .dl-eyebrow {
+    margin: 0;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-dissociative);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+  }
+
+  .dl-lede {
+    margin: 0;
+    font-size: 16.5px;
+    line-height: 1.58;
+    color: var(--color-fg-mute);
+  }
+
+  .dl-lede strong {
+    color: var(--color-fg);
+  }
+
+  .dl-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 6px;
+  }
+
+  .dl-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+      transform 0.14s ease,
+      border-color 0.15s ease,
+      background-color 0.15s ease;
+  }
+
+  .dl-btn :global(svg) {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+  }
+
+  .dl-btn--primary {
+    background: var(--color-fg);
+    color: var(--color-ink);
+    border: 1px solid var(--color-fg);
+  }
+
+  .dl-btn--primary:hover,
+  .dl-btn--primary:focus-visible {
+    background: #ffffff;
+    transform: translateY(-1px);
+  }
+
+  .dl-btn__meta {
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    background: rgba(11, 11, 12, 0.12);
+    color: rgba(11, 11, 12, 0.78);
+  }
+
+  .dl-btn--secondary {
+    background: var(--color-ink-2);
+    color: var(--color-fg);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .dl-btn--secondary:hover,
+  .dl-btn--secondary:focus-visible {
+    border-color: rgba(255, 255, 255, 0.32);
+    background: var(--color-ink-3);
+  }
+
+  .dl-section {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .dl-section__head {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .dl-section__head h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 850;
+    letter-spacing: -0.015em;
+  }
+
+  .dl-section__head p {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: var(--color-fg-mute);
+  }
+
+  .dl-section code,
+  .dl-info-card code {
+    font-size: 12.5px;
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--color-fg);
+  }
+
+  .dl-grid {
+    display: grid;
+    gap: 16px;
+  }
+
+  .dl-grid--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dl-grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .dl-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 20px;
+    background: var(--color-ink-2);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+  }
+
+  .dl-preview {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .dl-preview--mark,
+  .dl-preview--icon,
+  .dl-preview--motion {
+    aspect-ratio: 16 / 10;
+  }
+
+  .dl-preview--lockup {
+    aspect-ratio: 3 / 1;
+    padding: 22px 26px;
+  }
+
+  .dl-preview--stacked {
+    aspect-ratio: 4 / 3;
+    padding: 18px;
+  }
+
+  .dl-preview--dark {
+    background: #0d1016;
+  }
+
+  .dl-preview--light {
+    background: #f5f6f2;
+    border-bottom-color: rgba(11, 11, 12, 0.08);
+  }
+
+  .dl-preview--checker {
+    background-color: #151820;
+    background-image:
+      linear-gradient(45deg, rgba(255, 255, 255, 0.045) 25%, transparent 25%),
+      linear-gradient(-45deg, rgba(255, 255, 255, 0.045) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.045) 75%),
+      linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.045) 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+  }
+
+  .dl-preview--stage {
+    background:
+      radial-gradient(circle at 50% 42%, rgba(99, 173, 221, 0.2), transparent 62%),
+      #050506;
+  }
+
+  .dl-preview img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .dl-preview--mark img {
+    max-height: 150px;
+  }
+
+  .dl-preview--icon img {
+    max-height: 148px;
+  }
+
+  .dl-preview--icon img.is-square-avatar {
+    border-radius: 14px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  }
+
+  .dl-preview--motion img {
+    max-height: 152px;
+    border-radius: 14px;
+  }
+
+  .dl-preview--lockup img {
+    width: 100%;
+    max-height: 112px;
+  }
+
+  .dl-preview--stacked img {
+    max-height: 220px;
+  }
+
+  .dl-stage-mock {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dl-stage-mock img {
+    width: 112px;
+    height: 112px;
+  }
+
+  .dl-stage-mock span {
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    color: #f5f5f5;
+  }
+
+  .dl-replay-btn {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    background: rgba(11, 11, 12, 0.72);
+    color: rgba(255, 255, 255, 0.84);
+    backdrop-filter: blur(8px);
+    cursor: pointer;
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease,
+      border-color 0.15s ease;
+  }
+
+  .dl-replay-btn:hover,
+  .dl-replay-btn:focus-visible {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.34);
+    color: #fff;
+  }
+
+  .dl-replay-btn :global(svg) {
+    width: 16px;
+    height: 16px;
+  }
+
+  .dl-card__body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px 20px 20px;
+  }
+
+  .dl-card__body h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--color-fg);
+  }
+
+  .dl-card__body p {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--color-fg-mute);
+  }
+
+  .dl-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 10px;
+  }
+
+  .dl-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 11px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--color-fg);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    transition:
+      background-color 0.15s ease,
+      border-color 0.15s ease;
+  }
+
+  .dl-chip:hover,
+  .dl-chip:focus-visible {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.28);
+  }
+
+  .dl-chip :global(svg) {
+    width: 14px;
+    height: 14px;
+    opacity: 0.86;
+    flex-shrink: 0;
+  }
+
+  .dl-chip__size {
+    font-weight: 600;
+    font-size: 11px;
+    color: var(--color-fg-mute);
+  }
+
+  .dl-swatches {
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .dl-swatch {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 104px;
+    padding: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    background: var(--sw);
+    color: #f5f5f5;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    transition:
+      transform 0.14s ease,
+      box-shadow 0.15s ease;
+  }
+
+  .dl-swatch--dark-text {
+    color: #0b0b0c;
+    border-color: rgba(11, 11, 12, 0.12);
+  }
+
+  .dl-swatch:hover,
+  .dl-swatch:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  .dl-swatch__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .dl-swatch__name {
+    font-size: 11.5px;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .dl-swatch__icon {
+    display: inline-flex;
+    opacity: 0.72;
+  }
+
+  .dl-swatch__icon :global(svg) {
+    width: 13px;
+    height: 13px;
+  }
+
+  .dl-swatch .icon-check,
+  .dl-swatch.is-copied .icon-copy {
+    display: none;
+  }
+
+  .dl-swatch.is-copied .icon-check {
+    display: block;
+  }
+
+  .dl-swatch__hex {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    opacity: 0.9;
+  }
+
+  .dl-swatch__copied {
+    position: absolute;
+    inset-inline: 10px;
+    bottom: 10px;
+    font-size: 11px;
+    font-weight: 800;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.12s ease;
+  }
+
+  .dl-swatch.is-copied .dl-swatch__hex {
+    opacity: 0;
+  }
+
+  .dl-swatch.is-copied .dl-swatch__copied {
+    opacity: 1;
+  }
+
+  .dl-guidelines {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .dl-info-card {
+    padding: 22px 24px;
+    border-radius: 20px;
+    background: var(--color-ink-2);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .dl-info-card h2 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 850;
+    letter-spacing: -0.01em;
+  }
+
+  .dl-info-card p,
+  .dl-info-card li {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--color-fg-mute);
+  }
+
+  .dl-info-card strong {
+    color: var(--color-fg);
+  }
+
+  .dl-info-card ul {
+    margin: 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .dl-info-card a {
+    color: var(--color-safe);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  @media (max-width: 980px) {
+    .dl-swatches {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 820px) {
+    .dl-grid--3 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .dl-guidelines {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .dl-page {
+      padding: 28px 16px 48px;
+      gap: 36px;
+    }
+    .dl-grid--2,
+    .dl-grid--3 {
+      grid-template-columns: 1fr;
+    }
+    .dl-swatches {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .dl-btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>

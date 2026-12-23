@@ -1,6 +1,7 @@
 ---
 import "../../styles/tools.css";
 import { Icon } from "@twodft/astro-icon/components";
+import { fillCopy, getWebCopy } from "../../i18n/web";
 import Layout from "../../components/Layout.astro";
 import Footer from "../../components/Footer.astro";
 import UnreviewedBanner from "../../components/UnreviewedBanner.astro";
@@ -57,7 +58,7 @@ const backLabel = sideLabels[tool.id].back;
 
 <Layout
   locale={locale}
-  title={`${name} · psy.cards`}
+  title={fillCopy(getWebCopy(locale).seo.toolTitle, { name })}
   description={tt.text(`hub.taglines.${tool.id}`)}
   headerView="extras"
 >

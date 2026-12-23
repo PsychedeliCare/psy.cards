@@ -33,3 +33,9 @@
 # The same goes for the preview of our Instagram posts.
 /preview/*
   X-Robots-Tag: noindex, nofollow
+# Card markup that other pages fetch and show; the card's own page is the one
+# to find.
+/card/*
+  X-Robots-Tag: noindex
+/:locale/card/*
+  X-Robots-Tag: noindex

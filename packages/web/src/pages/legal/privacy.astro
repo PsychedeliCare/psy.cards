@@ -1,0 +1,14 @@
+---
+import LegalLayout from "../../components/LegalLayout.astro";
+import LegalPrivacyBody from "../../components/LegalPrivacyBody.astro";
+
+export const prerender = true;
+---
+
+<LegalLayout
+  active="privacy"
+  title="Privacy Policy — psy.cards"
+  description="Zero-tracking privacy policy, on-device storage, and infrastructure services used by psy.cards across Web, iOS, and Android."
+>
+  <LegalPrivacyBody />
+</LegalLayout>

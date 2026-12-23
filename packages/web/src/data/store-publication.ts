@@ -408,7 +408,7 @@ psy.cards is an educational public-health reference only and does not provide me
       name: "psy.cards — Réduction Risques",
       subtitle: "Sécurité & Interactions",
       promotionalText: `Cartes recto verso de réduction des risques, matrice de ${corePairs}+ interactions et numéros d'urgence pour ${countries} pays — 100 % hors ligne et sans pistage.`,
-      keywords: "tripsit,interactions,urgence,secours,toxicologie,substances,prévention,psycare,hors-ligne,santé",
+      keywords: "tripsit,surdosage,réactifs,urgence,secours,toxicologie,substances,prévention,psycare,hors-ligne",
       description: `psy.cards condense les bases de connaissances reconnues en réduction des risques dans des cartes recto verso claires et lisibles en quelques secondes — même sans réseau.
 
 DEUX FACES SUR CHAQUE CARTE

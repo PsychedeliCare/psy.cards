@@ -305,6 +305,15 @@ const checks = [
 		status: 200,
 		assetPath: "/lsd/unknown-section",
 	},
+	// Unknown addresses get the 404 page in their language, with a 404 status;
+	// anything but a visitor opening a page gets the plain 404.
+	{ url: "https://psy.cards/missing", headers: { accept: "text/html" }, status: 404, cacheControl: "no-store", bodyIncludes: ["asset:/404"] },
+	{ url: "https://psy.cards/fr/missing", headers: { accept: "text/html" }, status: 404, cacheControl: "no-store", bodyIncludes: ["asset:/fr/404/"] },
+	{ url: "https://psy.cards/missing/effects", headers: { accept: "text/html" }, status: 404, bodyIncludes: ["asset:/404"] },
+	{ url: "https://bm.psy.cards/de/missing/page", headers: { accept: "text/html" }, status: 404, bodyIncludes: ["asset:/de/404/"] },
+	{ url: "https://psy.cards/missing.png", headers: { accept: "image/avif,image/webp,*/*" }, status: 404, bodyIncludes: ["not found"] },
+	{ url: "https://psy.cards/lsd/prepare", status: 200, assetPath: "/lsd/" },
+	{ url: "https://bm.psy.cards/sitemap-fr.xml", status: 200, assetPath: "/sitemap-fr.xml" },
 	// The Instagram preview: posts open on their profile's page, videos come
 	// from the bucket in the ranges Safari asks for.
 	{ url: "https://psy.cards/preview/instagram", status: 200, assetPath: "/preview/instagram/" },
@@ -323,6 +332,21 @@ const checks = [
 	{ url: "https://psy.cards/datapack/files/gone.abc12345.json", status: 404, cacheControl: "no-store" },
 	{ url: "https://psy.cards/privacy/", status: 200, assetPath: "/privacy/" },
 	{ url: "https://psy.cards/admin/publish/", status: 200, assetPath: "/admin/publish/" },
+	// Brand kit & logo downloads page, plus /press and /media redirects.
+	{ url: "https://psy.cards/press", status: 308, location: "https://psy.cards/downloads/" },
+	{ url: "https://psy.cards/press/", status: 308, location: "https://psy.cards/downloads/" },
+	{ url: "https://psy.cards/media", status: 308, location: "https://psy.cards/downloads/" },
+	{ url: "https://psy.cards/media/", status: 308, location: "https://psy.cards/downloads/" },
+	{ url: "https://psy.cards/press?utm=ig", status: 308, location: "https://psy.cards/downloads/?utm=ig" },
+	{ url: "https://psy.cards/downloads/", status: 200, assetPath: "/downloads/" },
+	// Legal hub, subpages, and convenience redirects.
+	{ url: "https://psy.cards/legal/", status: 200, assetPath: "/legal/" },
+	{ url: "https://psy.cards/legal/disclaimer/", status: 200, assetPath: "/legal/disclaimer/" },
+	{ url: "https://psy.cards/legal/privacy/", status: 200, assetPath: "/legal/privacy/" },
+	{ url: "https://psy.cards/legal/terms/", status: 200, assetPath: "/legal/terms/" },
+	{ url: "https://psy.cards/legal/meta/", status: 200, assetPath: "/legal/meta/" },
+	{ url: "https://psy.cards/disclaimer", status: 308, location: "https://psy.cards/legal/disclaimer/" },
+	{ url: "https://psy.cards/terms", status: 308, location: "https://psy.cards/legal/terms/" },
 ];
 
 const bucket = new Map([
@@ -353,7 +377,7 @@ const env = {
 		fetch(request) {
 			const url = new URL(request.url);
 			assetPaths.push(url.pathname);
-			if (url.pathname.includes("/card/about") || url.pathname.includes("/gone.")) return new Response("not found", { status: 404, headers: { "cache-control": "public, max-age=31536000, immutable" } });
+			if (url.pathname.includes("/card/about") || url.pathname.includes("/gone.") || url.pathname.includes("/missing")) return new Response("not found", { status: 404, headers: { "cache-control": "public, max-age=31536000, immutable" } });
 			return new Response(`asset:${url.pathname}`);
 		},
 	},

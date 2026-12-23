@@ -1,0 +1,94 @@
+---
+import LegalLayout from "../../components/LegalLayout.astro";
+
+export const prerender = true;
+const effectiveDate = "23 December 2026";
+---
+
+<LegalLayout
+  active="terms"
+  title="Terms of Use — psy.cards"
+  description="Terms of use, permitted educational use, open-source and dataset licensing, and liability limits for psy.cards."
+>
+  <header class="hero">
+    <p class="eyebrow">Legal · Terms of Use</p>
+    <h1>Terms of Use</h1>
+    <p class="lede">
+      By accessing <strong>psy.cards</strong>, its subdomains, offline web app, native mobile
+      applications, printed cards, or official social channels, you agree to these terms alongside
+      our <a href="/legal/disclaimer">Disclaimer</a> and <a href="/legal/privacy">Privacy Policy</a>.
+    </p>
+    <div class="meta-strip">
+      <span class="badge">Free &amp; non-commercial</span>
+      <span class="badge">Effective {effectiveDate}</span>
+    </div>
+  </header>
+
+  <section class="card" id="scope">
+    <h2>1. Scope &amp; Acceptance</h2>
+    <p>
+      These Terms govern your use of the <strong>psy.cards</strong> website (including localized
+      language redirects and event subdomains), downloadable brand assets, printed card editions,
+      and native iOS/iPadOS and Android applications.
+    </p>
+  </section>
+
+  <section class="card" id="permitted-use">
+    <h2>2. Permitted Educational Use</h2>
+    <p>
+      You are welcome to use, share, print, and link to psy.cards free of charge for:
+    </p>
+    <ul>
+      <li>Personal harm-reduction and public-health education.</li>
+      <li>Peer-support, festival-welfare, drug-checking, and outreach teams.</li>
+      <li>Journalism, academic teaching, and community safety resources with attribution to <code>https://psy.cards</code>.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="prohibited-use">
+    <h2>3. Prohibited Uses</h2>
+    <p>You must <strong>not</strong> use psy.cards, its content, or its branding to:</p>
+    <ul>
+      <li>Sell, buy, trade, advertise, source, or facilitate the distribution of controlled or illegal substances.</li>
+      <li>Modify card values, safety ratings, or disclaimers and distribute them as official or reviewed psy.cards editions.</li>
+      <li>Impersonate psy.cards, PsychedeliCare.eu, or partner harm-reduction organisations.</li>
+      <li>Disrupt, scrape excessively, probe, or attempt unauthorized access to our hosting infrastructure or Cloudflare Workers.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="licences">
+    <h2>4. Open-Source Code, Data Licences &amp; Brand Assets</h2>
+    <ul>
+      <li><strong>Software &amp; original content:</strong> Published openly at <a href="https://github.com/psychedelicare/psy.cards" target="_blank" rel="noreferrer noopener">github.com/psychedelicare/psy.cards</a> under the terms stated in the repository.</li>
+      <li><strong>Upstream datasets:</strong> Data from TripSit, PsychonautWiki, Wikipedia, The Drugs Wheel, and cited scientific papers remain subject to their respective original licences, attributions, and revision records documented at <a href="/sources">psy.cards/sources</a>.</li>
+      <li><strong>Logos &amp; brand kit:</strong> Official marks, lockups, and usage rules are provided on <a href="/downloads">psy.cards/downloads</a>. Do not alter the seven-category petal order or imply official endorsement without written permission.</li>
+      <li><strong>Typography:</strong> <em>Satoshi</em> by Indian Type Foundry is distributed via <a href="https://www.fontshare.com/fonts/satoshi" target="_blank" rel="noreferrer noopener">Fontshare</a> under the ITF Free Font License.</li>
+    </ul>
+  </section>
+
+  <section class="card card--warn" id="liability">
+    <h2>5. No Warranty &amp; Limitation of Liability</h2>
+    <p>
+      psy.cards is provided <strong>&ldquo;as is&rdquo;</strong> and <strong>&ldquo;as available&rdquo;</strong>,
+      without warranties of any kind, express or implied, including accuracy, completeness,
+      medical suitability, fitness for a particular purpose, or uninterrupted availability.
+    </p>
+    <p>
+      To the maximum extent permitted by applicable law — and without excluding or limiting any
+      liability that cannot be excluded under mandatory European Union or national consumer law —
+      <strong>PsychedeliCare.eu</strong>, project maintainers, and contributors shall not be liable
+      for any direct, indirect, incidental, consequential, or special damages, injury, or loss
+      arising from reliance on information published by psy.cards.
+    </p>
+  </section>
+
+  <section class="card" id="changes">
+    <h2>6. Changes &amp; Contact</h2>
+    <p>
+      We may update these Terms as features, translations, or legal requirements evolve. Revisions
+      take effect when posted on this page with an updated effective date. For questions,
+      corrections, or takedown requests, contact <a href="mailto:en@psy.cards">en@psy.cards</a> or
+      open an issue on <a href="https://github.com/psychedelicare/psy.cards/issues" target="_blank" rel="noreferrer noopener">GitHub</a>.
+    </p>
+  </section>
+</LegalLayout>

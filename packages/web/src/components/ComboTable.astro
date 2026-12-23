@@ -390,8 +390,8 @@ function getDisplayLabel(label: string) {
     /* How far each header card runs under the next one. */
     --stack-overlap-y: calc(var(--table-cell-height) * 0.5);
     --stack-overlap-x: calc(var(--stack-radius) + 4px);
-    /* How far column cards run down behind the table: more than they ever
-       slide out, so their bottom corners never show. */
+    /* How far cards run on behind the table (columns downwards, rows to the
+       right): more than they ever slide out, so their far corners never show. */
     --stack-tuck: calc(var(--stack-radius) + 8px);
     --ink: var(--color-ink);
     flex: 0 1 auto;
@@ -907,9 +907,14 @@ function getDisplayLabel(label: string) {
     height: 11px;
   }
 
-  /* Rows: keep the rounded right border; cards run down under the next row's card. */
+  /* Rows: cards run down under the next row's card and right, behind the
+     table, which cuts them off. */
+  .combos-table th.row-head.stack {
+    clip-path: inset(-20px 0 calc(-1 * var(--stack-overlap-y) - 20px) -4px);
+  }
+
   .row-head.stack .stack-card {
-    inset: 0 0 calc(-1 * var(--stack-overlap-y)) 0;
+    inset: 0 calc(-1 * var(--stack-tuck)) calc(-1 * var(--stack-overlap-y)) 0;
     box-shadow:
       inset 0 0 0 1px color-mix(in oklab, var(--stack-frame-hue), white 18%),
       inset 0 1px 0 rgb(255 255 255 / 0.14),
@@ -926,6 +931,24 @@ function getDisplayLabel(label: string) {
     border-bottom-left-radius: 0;
     border-bottom-right-radius: 0;
     border-bottom: 0;
+  }
+
+  /* The band stops at the table's edge, so the title and molecule stay clear. */
+  .row-head.stack .stack-card__head {
+    margin-right: calc(var(--stack-tuck) - var(--stack-frame));
+  }
+
+  /* The table's left edge shades the row cards that run behind it. */
+  .row-head.stack::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    width: 8px;
+    pointer-events: none;
+    background: linear-gradient(270deg, rgb(0 0 0 / 0.38), transparent);
   }
 
   /* Columns: keep the rounded top-right border so it shows on hover and pull-out;
@@ -961,26 +984,66 @@ function getDisplayLabel(label: string) {
       -2px 0 6px -1px rgb(0 0 0 / 0.18);
   }
 
-  /* Nothing follows the last card of a deck, so it is not tucked under. */
-  .row-head.stack.is-last .stack-card {
-    bottom: 0;
+  /* No card follows the last row: the table's bottom edge cuts it off. */
+  .combos-table th.row-head.stack.is-last {
+    clip-path: inset(-20px 0 0 -4px);
   }
 
-  /* Keeps cells sliding underneath from showing around its bottom corners. */
-  .row-head.stack.is-last {
-    background: var(--ink);
-    box-shadow: 0 1px 0 var(--ink);
+  .row-head.stack.is-last::after {
+    left: 0;
+    width: auto;
+    background:
+      linear-gradient(0deg, rgb(0 0 0 / 0.38), transparent) bottom / 100% 8px no-repeat,
+      linear-gradient(270deg, rgb(0 0 0 / 0.38), transparent) right / 8px 100% no-repeat;
+  }
+
+  .row-head.stack.is-last .stack-card {
+    bottom: calc(-1 * var(--stack-tuck));
+    padding-bottom: 0;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  /* No card follows the last column either: the table's right edge cuts it off. */
+  .combos-table th.col-head.stack.is-last {
+    clip-path: inset(-20px 0 -20px -12px);
+  }
+
+  .col-head.stack.is-last::after {
+    content: "";
+    position: absolute;
+    top: 5px;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    width: 8px;
+    pointer-events: none;
+    background: linear-gradient(270deg, rgb(0 0 0 / 0.38), transparent);
   }
 
   .col-head.stack.is-last .stack-card {
-    right: 0;
+    right: calc(-1 * var(--stack-tuck));
+    padding-right: 0;
+    border-top-right-radius: 0;
+  }
+
+  .col-head.stack.is-last .stack-card__head {
+    margin-right: calc(var(--stack-tuck) - var(--stack-frame));
   }
 
   .col-head.stack.is-last[data-unreviewed="true"] .stack-card::after {
-    right: 5px;
+    right: calc(var(--stack-tuck) + 5px);
   }
 
   @media (hover: hover) {
+    .row-head.stack:hover::after {
+      top: -5px;
+    }
+
+    .col-head.stack.is-last:hover::after {
+      top: 0;
+    }
+
     .row-head.stack:hover .stack-card {
       transform: translateY(-5px);
       box-shadow:
@@ -1212,6 +1275,18 @@ function getDisplayLabel(label: string) {
     outline-offset: 1px;
   }
 
+  /* Drawn inside the card, where the table's edge leaves it visible. */
+  .row-head .stack-card:focus-visible .stack-card__head,
+  .col-head.is-last .stack-card:focus-visible .stack-card__head {
+    outline: 2px solid var(--color-fg);
+    outline-offset: -2px;
+  }
+
+  .row-head.stack .stack-card:focus-visible,
+  .col-head.stack.is-last .stack-card:focus-visible {
+    outline-color: transparent;
+  }
+
   /* Highlighting dims header cards without making them see-through (the
      cards overlap, so opacity would show the ones underneath). */
   .table-wrap[data-hovering="true"] .stack[data-hover-cell] {
@@ -1254,6 +1329,10 @@ function getDisplayLabel(label: string) {
     right: calc(var(--stack-overlap-x) + 5px);
   }
 
+  .row-head.stack[data-unreviewed="true"] .stack-card::after {
+    right: calc(var(--stack-tuck) + 5px);
+  }
+
   .row-head.stack[data-unreviewed="true"] .stack-card:hover,
   .col-head.stack[data-unreviewed="true"] .stack-card:hover {
     filter: saturate(0.48) brightness(0.96);
@@ -1262,6 +1341,11 @@ function getDisplayLabel(label: string) {
   .stack[data-unreviewed="true"] .stack-card:focus-visible {
     outline: 2px solid var(--color-fg);
     outline-offset: 1px;
+  }
+
+  .row-head.stack[data-unreviewed="true"] .stack-card:focus-visible,
+  .col-head.stack.is-last[data-unreviewed="true"] .stack-card:focus-visible {
+    outline-color: transparent;
   }
 
   .table-wrap[data-hovering="true"] .stack[data-unreviewed="true"]:not(.is-highlight) .stack-card {

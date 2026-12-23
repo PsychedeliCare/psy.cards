@@ -69,17 +69,22 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.PointerEventPass
@@ -98,8 +103,10 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
@@ -132,8 +139,10 @@ import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-private const val BaseCellSize = 52f
-private val RowHeaderWidth = 108.dp
+// Wider than tall, so longer substance names fit the column headers.
+private const val BaseCellWidth = 64f
+private const val BaseCellHeight = 50f
+private val RowHeaderWidth = 92.dp
 private val ColumnHeaderHeight = 52.dp
 
 /**
@@ -195,7 +204,8 @@ fun CombosScreen(
     }
     val noteGlyph = painterResource(GeneratedIcons.byName.getValue("ph:chat-circle-dots-fill"))
     val sourceGlyph = painterResource(GeneratedIcons.byName.getValue("ph:book-open-text-fill"))
-    val cell = (BaseCellSize * scale).roundToInt().dp
+    val cellWidth = (BaseCellWidth * scale).roundToInt().dp
+    val cellHeight = (BaseCellHeight * scale).roundToInt().dp
 
     LaunchedEffect(Unit) {
         if (pulled != null) {
@@ -257,7 +267,7 @@ fun CombosScreen(
                                 moleculeAsset = pack.substance(row.key)?.molecule?.assetName,
                                 axis = StackAxis.Row,
                                 slotWidth = RowHeaderWidth,
-                                slotHeight = cell,
+                                slotHeight = cellHeight,
                                 extends = index < visibleColumns.lastIndex,
                                 pulled = pulled == id,
                                 canHide = visibleColumns.size > 2,
@@ -281,19 +291,19 @@ fun CombosScreen(
                             }
                             Row(Modifier.horizontalScroll(horizontal)) {
                                 visibleColumns.forEach { column ->
-                                    MatrixCell(row, column, cellLookup[row.key to column.key], cell, statusPainters, noteGlyph, sourceGlyph) {
+                                    MatrixCell(row, column, cellLookup[row.key to column.key], cellWidth, cellHeight, statusPainters, noteGlyph, sourceGlyph) {
                                         onOpenCombo(row.key, column.key)
                                     }
                                 }
                                 // As wide as the "+" card that ends the column headers, so both scroll equally far.
-                                Spacer(Modifier.width(cell))
+                                Spacer(Modifier.width(cellWidth))
                             }
                         }
                     }
                     item(key = "add", contentType = "add") {
                         AddAxisCard(
                             width = RowHeaderWidth - 4.dp,
-                            height = cell,
+                            height = cellHeight,
                             onClick = { showPicker = true },
                             tag = "combo-add-row",
                         )
@@ -318,9 +328,11 @@ fun CombosScreen(
                             .testTag("combos-corner-search"),
                         contentAlignment = Alignment.Center,
                     ) {
-                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             PhIcon("magnifying-glass-bold", size = 14.dp, tint = PsyColors.fgMute)
-                            Text(pack.t("comboTable.search"), fontSize = 11.5.sp, fontWeight = FontWeight.Bold, color = PsyColors.fgMute, maxLines = 1)
+                            CappedFontScale(1f) {
+                                Text(pack.t("comboTable.search"), fontSize = 10.sp, lineHeight = 12.sp, fontWeight = FontWeight.Bold, color = PsyColors.fgMute, maxLines = 1)
+                            }
                         }
                     }
                     Row(Modifier.horizontalScroll(horizontal)) {
@@ -332,7 +344,7 @@ fun CombosScreen(
                                 column = column,
                                 moleculeAsset = molAsset,
                                 axis = StackAxis.Column,
-                                slotWidth = cell,
+                                slotWidth = cellWidth,
                                 slotHeight = ColumnHeaderHeight,
                                 extends = index < visibleColumns.lastIndex,
                                 pulled = pulled == id,
@@ -351,13 +363,14 @@ fun CombosScreen(
                                         textAlign = TextAlign.Center,
                                     ),
                                     maxLines = if (oneWord) 1 else 2,
-                                    autoSize = TextAutoSize.StepBased(minFontSize = if (oneWord) 7.sp else 8.sp, maxFontSize = 11.sp, stepSize = 0.5.sp),
-                                    modifier = Modifier.fillMaxWidth().padding(horizontal = 3.dp),
+                                    overflow = TextOverflow.Ellipsis,
+                                    autoSize = TextAutoSize.StepBased(minFontSize = if (oneWord) 6.5.sp else 8.sp, maxFontSize = 11.sp, stepSize = 0.5.sp),
+                                    modifier = Modifier.fillMaxWidth().padding(horizontal = 2.dp),
                                 )
                             }
                         }
                         AddAxisCard(
-                            width = cell,
+                            width = cellWidth,
                             height = ColumnHeaderHeight - ColumnHeadroom,
                             onClick = { showPicker = true },
                             tag = "combo-add-col",
@@ -535,6 +548,26 @@ private enum class StackAxis { Row, Column }
 
 private val ColumnHeadroom = 5.dp
 private val StackShape = RoundedCornerShape(8.dp)
+/** Between a header card and the first cells. */
+private val TableGap = 2.dp
+/** How far cards run on behind the table: more than they ever lift, so their far corners never show. */
+private val StackTuck = 14.dp
+
+/** Cuts a header card off where the table starts, leaving its other sides free to lift and overlap. */
+private class TableEdge(private val right: Boolean, private val bottom: Boolean) : Shape {
+    override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline {
+        val gap = with(density) { TableGap.toPx() }
+        val free = with(density) { 200.dp.toPx() }
+        return Outline.Rectangle(
+            Rect(
+                left = -free,
+                top = -free,
+                right = if (right) size.width - gap else size.width + free,
+                bottom = if (bottom) size.height - gap else size.height + free,
+            ),
+        )
+    }
+}
 
 @Composable
 private fun StackCard(
@@ -576,8 +609,16 @@ private fun StackCard(
         isRow -> slotHeight * 0.45f
         else -> slotWidth * 0.35f
     }
-    val visibleWidth = if (isRow) slotWidth - 4.dp else slotWidth
-    val visibleHeight = if (isRow) slotHeight else slotHeight - ColumnHeadroom
+    // Rows run behind the table's left edge, columns behind its top edge. The last card of
+    // each also runs behind the edge at the far end of the table.
+    val behindRight = isRow || !extends
+    val behindBottom = !isRow || !extends
+    val visibleWidth = if (behindRight) slotWidth - TableGap else slotWidth
+    val visibleHeight = slotHeight -
+        (if (isRow) 0.dp else ColumnHeadroom) -
+        (if (behindBottom) TableGap else 0.dp)
+    val hiddenRight = if (behindRight) StackTuck else 0.dp
+    val hiddenBottom = if (behindBottom) StackTuck else 0.dp
     val outerBrush = PsyColors.frameBrush(column.group, front = true, unreviewed = unreviewed)
     val innerFace = PsyColors.face(column.group, unreviewed = unreviewed)
     val borderMod = if (unreviewed) {
@@ -590,6 +631,32 @@ private fun StackCard(
         modifier
             .size(slotWidth, slotHeight)
             .zIndex(if (pulled) 1f else 0f)
+            // The table's edge shades the card that runs behind it.
+            .drawWithContent {
+                drawContent()
+                val fade = 8.dp.toPx()
+                val shade = listOf(Color.Transparent, Color.Black.copy(alpha = 0.38f))
+                if (behindRight) {
+                    val edge = size.width - TableGap.toPx()
+                    drawRect(
+                        Brush.horizontalGradient(shade, startX = edge - fade, endX = edge),
+                        topLeft = Offset(edge - fade, 0f),
+                        size = Size(fade, size.height),
+                    )
+                }
+                if (behindBottom) {
+                    val edge = size.height - TableGap.toPx()
+                    drawRect(
+                        Brush.verticalGradient(shade, startY = edge - fade, endY = edge),
+                        topLeft = Offset(0f, edge - fade),
+                        size = Size(size.width, fade),
+                    )
+                }
+            }
+            .graphicsLayer {
+                clip = true
+                shape = TableEdge(right = behindRight, bottom = behindBottom)
+            }
             .semantics(mergeDescendants = true) {
                 contentDescription = if (unreviewed) "${column.label} (${pack.t("review.badgeShort")})" else column.label
                 if (canHide) {
@@ -611,7 +678,10 @@ private fun StackCard(
                     )
                 }
                 .wrapContentSize(Alignment.TopStart, unbounded = true)
-                .requiredSize(visibleWidth + if (isRow) 0.dp else overlap, visibleHeight + if (isRow) overlap else 0.dp)
+                .requiredSize(
+                    width = visibleWidth + if (behindRight) hiddenRight else overlap,
+                    height = visibleHeight + if (behindBottom) hiddenBottom else overlap,
+                )
                 .dropShadow(StackShape) {
                     radius = (3 + 5 * lifted).dp.toPx()
                     color = Color.Black
@@ -622,13 +692,14 @@ private fun StackCard(
                 .background(outerBrush)
                 .then(borderMod)
                 .clickable(interactionSource = interaction, indication = null, role = Role.Button, onClickLabel = pack.t("search.substanceCard"), onClick = onClick)
-                .padding(bottom = if (isRow) overlap else 0.dp, end = if (isRow) 0.dp else overlap),
+                .padding(bottom = if (behindBottom) 0.dp else overlap, end = if (behindRight) 0.dp else overlap),
         ) {
             // Taller coloured header band (~56%) with white label + subtle white molecule silhouette
             Box(
                 Modifier
                     .fillMaxWidth()
-                    .weight(0.56f),
+                    .height(visibleHeight * 0.56f)
+                    .padding(end = hiddenRight),
                 contentAlignment = if (isRow) Alignment.CenterStart else Alignment.Center,
             ) {
                 MoleculeArt(
@@ -644,12 +715,18 @@ private fun StackCard(
             Box(
                 Modifier
                     .fillMaxWidth()
-                    .weight(0.44f)
-                    .padding(horizontal = 2.dp)
-                    .padding(bottom = 2.dp)
-                    .clip(RoundedCornerShape(bottomStart = 6.dp, bottomEnd = 6.dp, topStart = 4.dp, topEnd = 4.dp))
+                    .weight(1f)
+                    .padding(start = 2.dp, end = if (behindRight) 0.dp else 2.dp, bottom = if (behindBottom) 0.dp else 2.dp)
+                    .clip(
+                        RoundedCornerShape(
+                            topStart = 4.dp,
+                            topEnd = if (behindRight) 0.dp else 4.dp,
+                            bottomEnd = if (behindRight || behindBottom) 0.dp else 6.dp,
+                            bottomStart = if (behindBottom) 0.dp else 6.dp,
+                        ),
+                    )
                     .background(innerFace)
-                    .padding(horizontal = 5.dp, vertical = 3.dp),
+                    .padding(start = 5.dp, end = 5.dp + hiddenRight, top = 3.dp, bottom = 3.dp + hiddenBottom),
             ) {
                 Column(
                     Modifier.fillMaxSize(),
@@ -695,17 +772,18 @@ private fun MatrixCell(
     row: ComboColumn,
     column: ComboColumn,
     entry: MatrixEntry?,
-    size: Dp,
+    width: Dp,
+    height: Dp,
     statusPainters: Map<String, Painter>,
     noteGlyph: Painter,
     sourceGlyph: Painter,
     onClick: () -> Unit,
 ) {
     val pack = LocalPack.current
-    val modifier = Modifier.padding(2.dp).size(size - 4.dp)
+    val modifier = Modifier.padding(2.dp).size(width - 4.dp, height - 4.dp)
     if (row.key == column.key) {
         Box(modifier.background(PsyColors.fg.copy(alpha = 0.03f), CellShape), contentAlignment = Alignment.Center) {
-            MoleculeArt(pack.substance(row.key)?.molecule?.assetName, size = size * 0.7f, alpha = 0.42f)
+            MoleculeArt(pack.substance(row.key)?.molecule?.assetName, size = height * 0.75f, alpha = 0.42f)
         }
         return
     }

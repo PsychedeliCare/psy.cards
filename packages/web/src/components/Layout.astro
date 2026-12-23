@@ -14,6 +14,8 @@ import { localePath } from "../i18n/locales";
 import { getColumns } from "../data/config";
 import { getLocaleDataUrls, getLocalHashes } from "../data/packs";
 import { stripLocalePrefix } from "../i18n/paths";
+import { locales } from "../i18n/locales";
+import { alternateUrls, canonicalUrl, ogLocales } from "../lib/seo";
 
 interface Props {
   locale?: Locale;
@@ -28,6 +30,12 @@ interface Props {
   substanceBase?: string;
   /** Keep internal review pages out of search engines. */
   noindex?: boolean;
+  /** Path without language prefix, for a page that repeats another one: search engines list only that one. */
+  canonicalPath?: string;
+  /** The page's `<h1>` for screen readers and search engines, where the design shows none. */
+  heading?: string;
+  /** schema.org objects describing the page (lib/seo.ts). */
+  structuredData?: object[];
 }
 
 const {
@@ -41,6 +49,9 @@ const {
   comboRoute = localePath(locale, "/combos"),
   substanceBase = localePath(locale, "/"),
   noindex = false,
+  canonicalPath,
+  heading,
+  structuredData,
 } = Astro.props;
 
 const ui = getUiMessages(locale);
@@ -49,6 +60,13 @@ const resolvedTitle = title ?? meta.siteTitle;
 const resolvedDescription = description ?? meta.siteDescription;
 const ogImage = new URL("/assets/opengraph.jpg", Astro.site ?? Astro.url.origin).href;
 const currentPath = stripLocalePrefix(Astro.url.pathname);
+const canonical = canonicalUrl(locale, canonicalPath ?? currentPath);
+// Pages without the language menu only exist in English.
+const alternates = showLanguageSwitcher ? alternateUrls(canonicalPath ?? currentPath) : [];
+const jsonLd =
+  structuredData && !noindex
+    ? JSON.stringify({ "@context": "https://schema.org", "@graph": structuredData }).replaceAll("<", "\\u003c")
+    : null;
 const CLIENT_UI_KEYS = [
   "body",
   "card",
@@ -113,19 +131,36 @@ const i18nPayload = JSON.stringify({
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="application-name" content="psy.cards" />
     <meta name="description" content={resolvedDescription} />
-    {noindex && <meta name="robots" content="noindex" />}
+    {/* scripts/build-sitemap.mjs lists the pages whose canonical address is their own. */}
+    {noindex ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <>
+        <meta name="robots" content="max-image-preview:large" />
+        <link rel="canonical" href={canonical} />
+        {alternates.map(({ hreflang, href }) => <link rel="alternate" hreflang={hreflang} href={href} />)}
+      </>
+    )}
     <title>{resolvedTitle}</title>
     <meta property="og:title" content={resolvedTitle} />
     <meta property="og:description" content={resolvedDescription} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={meta.siteTitle} />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="psy.cards" />
+    {!noindex && <meta property="og:url" content={canonical} />}
+    <meta property="og:locale" content={ogLocales[locale]} />
+    {alternates.length > 0 && locales
+      .filter((code) => code !== locale)
+      .map((code) => <meta property="og:locale:alternate" content={ogLocales[code]} />)}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={resolvedTitle} />
     <meta name="twitter:description" content={resolvedDescription} />
     <meta name="twitter:image" content={ogImage} />
     {pwaInfo ? <Fragment set:html={pwaInfo.webManifest.linkTag} /> : null}
+    {jsonLd && <script is:inline type="application/ld+json" set:html={jsonLd} />}
     <script id="psy-i18n" type="application/json" set:html={i18nPayload}></script>
   </head>
   <body>
@@ -137,6 +172,7 @@ const i18nPayload = JSON.stringify({
       activeView={headerView}
       showLanguageSwitcher={showLanguageSwitcher}
     />
+    {heading && <h1 class="sr-only">{heading}</h1>}
     <slot />
     <PreviewBanner locale={locale} />
     <PwaShell locale={locale} />
