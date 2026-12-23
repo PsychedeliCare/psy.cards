@@ -144,7 +144,7 @@
       "kind": "direct",
       "role": "Upstream labels and disclaimer",
       "url": "https://github.com/TripSit/drugs/tree/main/translations",
-      "description": "English, French, German and Italian labels are combined with local overlays.",
+      "description": "English, French, German and Italian labels are combined with local overlays. Spanish, Portuguese, Polish and Irish use our own copies in packages/shared/i18n/tripsit: TripSit has no Portuguese or Irish, and its Spanish and Polish labels needed corrections.",
       "licenseStatement": "The repository package declares ISC.",
       "fields": [
         {
@@ -383,18 +383,18 @@
           "path": "glossary/*.md; translatable-fields.md",
           "web": "Contributor/translation guidance, not loaded by the site.",
           "ios": "Not loaded by the app.",
-          "transformation": "The separate OpenAI provider reads this guidance; the currently wired fill command uses MyMemory directly."
+          "transformation": "Guidance for people and language models; no command applies it automatically."
         }
       ],
       "limitations": [
-        "No structured per-string generation/provider/reviewer history exists. The current fill script cannot establish who produced existing translations.",
-        "Translation coverage is not scientific or language validation. The current i18n:check command reads the wrong directory and can falsely pass.",
+        "No structured per-string generation/provider/reviewer history exists. It cannot be established who or what produced most existing translations.",
+        "Translation coverage is not scientific or language validation. i18n:check finds missing, outdated and untranslated strings, not wrong ones.",
         "Class descriptions and local summaries need their own evidence and scientific review; they are not automatically upstream-validated."
       ],
       "inheritedFrom": null,
       "repositoryRevision": null,
       "sourceRevision": null,
-      "dataRevisionAt": "2026-12-22T09:40:04.000Z",
+      "dataRevisionAt": "2026-12-23T16:50:24.000Z",
       "retrievedAt": null,
       "scientificReviewedAt": null,
       "reviewStatus": "not-recorded",
@@ -408,24 +408,24 @@
         },
         {
           "path": "packages/shared/i18n/content/de/aftercare.json",
-          "sha256": "2814a827e8861e44f3db129603c14baac873fccbfcaac9292f283c2396405e72",
-          "lastChangedRevision": "aec7b170dd18231d64b6318d2201583df989ea1a",
-          "lastChangedAt": "2026-12-22T09:40:04.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/aec7b170dd18231d64b6318d2201583df989ea1a/packages/shared/i18n/content/de/aftercare.json"
+          "sha256": "0a1678f05010af50dc4ec304ab246f63dbc2b37485a5618d8b83bb9d57d0f306",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/de/aftercare.json"
         },
         {
           "path": "packages/shared/i18n/content/de/class-descriptions.json",
-          "sha256": "14e2ae615bdcc75579d539d464dcd76f1e0c8fa9c7506d0fde78248789737b22",
-          "lastChangedRevision": "39f0742bdedbb38a73fee670158eebffe2bd2ae1",
-          "lastChangedAt": "2026-08-16T21:05:52.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/39f0742bdedbb38a73fee670158eebffe2bd2ae1/packages/shared/i18n/content/de/class-descriptions.json"
+          "sha256": "475f95d26a750802fded289d14bfa910e0fac69bfca509eeb91818bb679c8829",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/de/class-descriptions.json"
         },
         {
           "path": "packages/shared/i18n/content/de/combo-notes.json",
-          "sha256": "7fd4a2d77718b6a799c16a588d04354f6f9973cf55c08cd2347d42d133dda9a7",
-          "lastChangedRevision": "39f0742bdedbb38a73fee670158eebffe2bd2ae1",
-          "lastChangedAt": "2026-08-16T21:05:52.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/39f0742bdedbb38a73fee670158eebffe2bd2ae1/packages/shared/i18n/content/de/combo-notes.json"
+          "sha256": "2ad079f0d60c640b20121c016a45ea42821584a197236fd7883e3ed7f3b2efc8",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/de/combo-notes.json"
         },
         {
           "path": "packages/shared/i18n/content/de/drug-labels.json",
@@ -485,10 +485,10 @@
         },
         {
           "path": "packages/shared/i18n/content/de/drugs/caffeine.json",
-          "sha256": "35efe1dfa5d1ba1df1edc1e9eb32bd721af808d93d081583e0912663aebaa6a7",
-          "lastChangedRevision": "39f0742bdedbb38a73fee670158eebffe2bd2ae1",
-          "lastChangedAt": "2026-08-16T21:05:52.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/39f0742bdedbb38a73fee670158eebffe2bd2ae1/packages/shared/i18n/content/de/drugs/caffeine.json"
+          "sha256": "3410319016f565d5139673454fbfc1655f7d1f50227fca782fef9036e8420144",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/de/drugs/caffeine.json"
         },
         {
           "path": "packages/shared/i18n/content/de/drugs/cannabis.json",
@@ -534,17 +534,17 @@
         },
         {
           "path": "packages/shared/i18n/content/de/drugs/ghb__gbl.json",
-          "sha256": "f54911a0909c74565453ea0a845dc71f7fbcd96468cf503897d624eed0eb7c71",
-          "lastChangedRevision": "39f0742bdedbb38a73fee670158eebffe2bd2ae1",
-          "lastChangedAt": "2026-08-16T21:05:52.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/39f0742bdedbb38a73fee670158eebffe2bd2ae1/packages/shared/i18n/content/de/drugs/ghb__gbl.json"
+          "sha256": "85e69a094094f220ae2fa2818ae781037f5e577f6433dab1682830a2e0c52ee8",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/de/drugs/ghb__gbl.json"
         },
         {
           "path": "packages/shared/i18n/content/de/drugs/ketamine.json",
-          "sha256": "1b7aca16f1a6d61bfd1c2e7e1eebf9b8c653cb30b49080803573a00d6e7675a4",
-          "lastChangedRevision": "39f0742bdedbb38a73fee670158eebffe2bd2ae1",
-          "lastChangedAt": "2026-08-16T21:05:52.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/39f0742bdedbb38a73fee670158eebffe2bd2ae1/packages/shared/i18n/content/de/drugs/ketamine.json"
+          "sha256": "33f051fb3645dd366a557bceff5dab0d364d6dfb77e24e3bc4a629b1a70405ba",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/de/drugs/ketamine.json"
         },
         {
           "path": "packages/shared/i18n/content/de/drugs/lithium.json",
@@ -632,10 +632,10 @@
         },
         {
           "path": "packages/shared/i18n/content/de/drugs/pregabalin.json",
-          "sha256": "b1fa48fee4a26786eda8ec05d4ac39e44c4508576ff2f269e04e443ae010df40",
-          "lastChangedRevision": "39f0742bdedbb38a73fee670158eebffe2bd2ae1",
-          "lastChangedAt": "2026-08-16T21:05:52.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/39f0742bdedbb38a73fee670158eebffe2bd2ae1/packages/shared/i18n/content/de/drugs/pregabalin.json"
+          "sha256": "0fd965ac0942ee9e4c51ed053c9a04e900765a4dd022861abf8c8e37b838f6a1",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/de/drugs/pregabalin.json"
         },
         {
           "path": "packages/shared/i18n/content/de/drugs/ssris.json",
@@ -646,10 +646,10 @@
         },
         {
           "path": "packages/shared/i18n/content/de/drugs/tramadol.json",
-          "sha256": "4f604445e7c5ecdb660dab0e3cf7354ce6a287c9dce0aa6066c183727f65a895",
-          "lastChangedRevision": "39f0742bdedbb38a73fee670158eebffe2bd2ae1",
-          "lastChangedAt": "2026-08-16T21:05:52.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/39f0742bdedbb38a73fee670158eebffe2bd2ae1/packages/shared/i18n/content/de/drugs/tramadol.json"
+          "sha256": "61ee922a9e0fdbbc030df13cf66cf0096ac0e61e40a767cdafa5d80306eba3dc",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/de/drugs/tramadol.json"
         },
         {
           "path": "packages/shared/i18n/content/de/harm-reduction.json",
@@ -674,31 +674,31 @@
         },
         {
           "path": "packages/shared/i18n/content/de/subjective-effects.json",
-          "sha256": "05db50f4814a7aed236ec80c4c17e153051a9a0b18b54dd3163a90802c25bbfc",
-          "lastChangedRevision": "6057db4798d7e0ec22859d10c214f24b07b58e0d",
-          "lastChangedAt": "2026-12-17T14:43:04.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/6057db4798d7e0ec22859d10c214f24b07b58e0d/packages/shared/i18n/content/de/subjective-effects.json"
+          "sha256": "60b790488efa77244962251490b348cfb28dba54421c201adbad14a5fef0debb",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/de/subjective-effects.json"
         },
         {
           "path": "packages/shared/i18n/content/en/aftercare.json",
-          "sha256": "8c742c17e46fb8add205f0ee6b6a4f03a08891e1c034ed2ce7e893e1d2e6d888",
-          "lastChangedRevision": "aec7b170dd18231d64b6318d2201583df989ea1a",
-          "lastChangedAt": "2026-12-22T09:40:04.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/aec7b170dd18231d64b6318d2201583df989ea1a/packages/shared/i18n/content/en/aftercare.json"
+          "sha256": "621de958e071314b1d3f958eab6cf9225a1f70fd7644a13028b754c627b45263",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/en/aftercare.json"
         },
         {
           "path": "packages/shared/i18n/content/en/class-descriptions.json",
-          "sha256": "17017e782159bcc3bf4dbd29d55c7729c6f0115b6bae564c6aa801fceaf4fabf",
-          "lastChangedRevision": "39f0742bdedbb38a73fee670158eebffe2bd2ae1",
-          "lastChangedAt": "2026-08-16T21:05:52.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/39f0742bdedbb38a73fee670158eebffe2bd2ae1/packages/shared/i18n/content/en/class-descriptions.json"
+          "sha256": "2ed33a7f94f36ddaef273ebb93697f77d2bb041e1271a01d3f025d8527a78da1",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/en/class-descriptions.json"
         },
         {
           "path": "packages/shared/i18n/content/en/combo-notes.json",
-          "sha256": "cb411c84b35006068f3410fb318003c535322e8c6d74ef71813bd16c7b2bc657",
-          "lastChangedRevision": "39f0742bdedbb38a73fee670158eebffe2bd2ae1",
-          "lastChangedAt": "2026-08-16T21:05:52.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/39f0742bdedbb38a73fee670158eebffe2bd2ae1/packages/shared/i18n/content/en/combo-notes.json"
+          "sha256": "b999c1220ef5b13fbd0ce00e5593a2fc8cfc4a9af2d2406b05fa68793ae2a966",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/en/combo-notes.json"
         },
         {
           "path": "packages/shared/i18n/content/en/drug-labels.json",
@@ -758,10 +758,10 @@
         },
         {
           "path": "packages/shared/i18n/content/en/drugs/caffeine.json",
-          "sha256": "fe91d9e1bd1673feaf28465eb603ca2dd1f3347b09ba79eb3775dcf938323051",
-          "lastChangedRevision": "39f0742bdedbb38a73fee670158eebffe2bd2ae1",
-          "lastChangedAt": "2026-08-16T21:05:52.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/39f0742bdedbb38a73fee670158eebffe2bd2ae1/packages/shared/i18n/content/en/drugs/caffeine.json"
+          "sha256": "22471113604611800355bd2ee413a0a958ab5b1ce6395cb532be7af48652f503",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/en/drugs/caffeine.json"
         },
         {
           "path": "packages/shared/i18n/content/en/drugs/cannabis.json",
@@ -807,17 +807,17 @@
         },
         {
           "path": "packages/shared/i18n/content/en/drugs/ghb__gbl.json",
-          "sha256": "a137da9edf8edaf383a1054776314c3fe8c06d3cc8958cf1f0c867ee57f7de9b",
-          "lastChangedRevision": "39f0742bdedbb38a73fee670158eebffe2bd2ae1",
-          "lastChangedAt": "2026-08-16T21:05:52.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/39f0742bdedbb38a73fee670158eebffe2bd2ae1/packages/shared/i18n/content/en/drugs/ghb__gbl.json"
+          "sha256": "842585ef1ac5c0107074dfd1425310d50a0cc9ff9ee45641583d1ef18995104f",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/en/drugs/ghb__gbl.json"
         },
         {
           "path": "packages/shared/i18n/content/en/drugs/ketamine.json",
-          "sha256": "7ec80d543ba22c24c32e6490781fa23bf2e44aae07e4e76184047cf4061e6260",
-          "lastChangedRevision": "39f0742bdedbb38a73fee670158eebffe2bd2ae1",
-          "lastChangedAt": "2026-08-16T21:05:52.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/39f0742bdedbb38a73fee670158eebffe2bd2ae1/packages/shared/i18n/content/en/drugs/ketamine.json"
+          "sha256": "f19cf3ff9f25ef5aba5a73a8795d88767649eb17d63b21b11f289b91e1fd36a5",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/en/drugs/ketamine.json"
         },
         {
           "path": "packages/shared/i18n/content/en/drugs/lithium.json",
@@ -905,10 +905,10 @@
         },
         {
           "path": "packages/shared/i18n/content/en/drugs/pregabalin.json",
-          "sha256": "f8cb59a1f299676dd4d93ff99c60e5aecd640d07cf7d7626b69ce8d4d7c05b58",
-          "lastChangedRevision": "39f0742bdedbb38a73fee670158eebffe2bd2ae1",
-          "lastChangedAt": "2026-08-16T21:05:52.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/39f0742bdedbb38a73fee670158eebffe2bd2ae1/packages/shared/i18n/content/en/drugs/pregabalin.json"
+          "sha256": "5124925db244dbec55a6023a43a37e1c27a941145d4c2485e90e2086cc679248",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/en/drugs/pregabalin.json"
         },
         {
           "path": "packages/shared/i18n/content/en/drugs/ssris.json",
@@ -919,10 +919,10 @@
         },
         {
           "path": "packages/shared/i18n/content/en/drugs/tramadol.json",
-          "sha256": "52af78893e3f6c5ec18c33d58fa2010d878ec94d349d2b0912fd42c855bc6d9b",
-          "lastChangedRevision": "39f0742bdedbb38a73fee670158eebffe2bd2ae1",
-          "lastChangedAt": "2026-08-16T21:05:52.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/39f0742bdedbb38a73fee670158eebffe2bd2ae1/packages/shared/i18n/content/en/drugs/tramadol.json"
+          "sha256": "2dd1cf504f1c2bed415d6a66bbac1dd4ccd93aafe89e90d274a5520065cbdcfb",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/en/drugs/tramadol.json"
         },
         {
           "path": "packages/shared/i18n/content/en/harm-reduction.json",
@@ -947,10 +947,283 @@
         },
         {
           "path": "packages/shared/i18n/content/en/subjective-effects.json",
-          "sha256": "c215a214a1dd7810567e0cf5415effc4a0c707287ff16450e1341ce5f3c09b8e",
-          "lastChangedRevision": "6057db4798d7e0ec22859d10c214f24b07b58e0d",
-          "lastChangedAt": "2026-12-17T14:43:04.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/6057db4798d7e0ec22859d10c214f24b07b58e0d/packages/shared/i18n/content/en/subjective-effects.json"
+          "sha256": "fc57333c5595563b70e200bade805a9e92ab74a86ffe090245c06b8204cf9573",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/en/subjective-effects.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/es/aftercare.json",
+          "sha256": "ed85aa5768d9d1c92c5d5963d836e10ed32359943bba4939bfe2a0c16b8f1786",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/es/aftercare.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/es/class-descriptions.json",
+          "sha256": "979c033bd0ed14142e70a59d891bd2209e6b0f441c391f97aab708c06116d6b7",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/es/class-descriptions.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/es/combo-notes.json",
+          "sha256": "ffabf71e0aac26763b5d9074d4bda031e357ea3feee2168362a9f86eebadeb2b",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/es/combo-notes.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/es/drug-labels.json",
+          "sha256": "4f3697bbf2dd37ccf2fa0447b4ef29c3e7873ba1475be8763e54c46890026ba8",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/es/drug-labels.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/es/drugs/2c-t-x.json",
+          "sha256": "9cd05da1d1ce91caccb8a17fb3ce7c2894dd9048b054829039c2304701987b56",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/es/drugs/2c-t-x.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/es/drugs/2c-x.json",
+          "sha256": "98475eb1017dcbace1b42818aff424c8602bdb3b742e69ea14a9f2a08fefd35d",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/es/drugs/2c-x.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/es/drugs/5-meo-xxt.json",
+          "sha256": "1e44bf53c3c4d4be3ffdb366f9823149797bb7fc9d26d69cdfc6928f94bcab9e",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/es/drugs/5-meo-xxt.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/es/drugs/alcohol.json",
+          "sha256": "650d89f692984975c53fb8de07ec86aeb15f487e5c63e970546f1ff1cac2ae29",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/es/drugs/alcohol.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/es/drugs/amphetamines.json",
+          "sha256": "8a7258c95b3c35a2fe1492b5d649e16810ed3661167dd3f758c2242ae6e093cf",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/es/drugs/amphetamines.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/es/drugs/amt.json",
+          "sha256": "13fc4223e8edc084f32ea0a8923d74a9a8ecb39b1a976776697b3f301dec9852",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/es/drugs/amt.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/es/drugs/benzodiazepines.json",
+          "sha256": "a137a66e67954b695c04cab599dabe93150b4aa615b99116af9d8cea62725065",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/es/drugs/benzodiazepines.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/es/drugs/caffeine.json",
+          "sha256": "6a1c8965108338473a49d1a10f46ff4239418a5a8bfbcd50ccd13f2837c4b7a7",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/es/drugs/caffeine.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/es/drugs/cannabis.json",
+          "sha256": "b93fb78e63e57935ec7043bb0bd32dd9d926903f74882e6ade5cc9c76741ae5d",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/es/drugs/cannabis.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/es/drugs/cocaine.json",
+          "sha256": "74bd75cc504b92e133be5fcfc022a427a5398267d5553f7c9880f565d2335de5",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/es/drugs/cocaine.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/es/drugs/dextromethorphan.json",
+          "sha256": "d29f525c4601ce97904b3a6c8f863b98c96fadfb31369955899333e8970702cd",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/es/drugs/dextromethorphan.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/es/drugs/diphenhydramine.json",
+          "sha256": "7225c98f3e13648446a3c402413b4de85ad35906d9fd4bd615a84a8799a6c5c8",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/es/drugs/diphenhydramine.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/es/drugs/dmt.json",
+          "sha256": "692fb805615734f6d4e8bf6a3085f88827d61f126adc5481e5f87eaadb70d9fb",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/es/drugs/dmt.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/es/drugs/dox.json",
+          "sha256": "319a5dbb425dedb6268dedee6febcbfcd34bde1e0463535e954e269a90e340c8",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/es/drugs/dox.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/es/drugs/ghb__gbl.json",
+          "sha256": "77760de860824c896409b5134c01722bc7b36fc68dafa36222565f6d4f079b8a",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/es/drugs/ghb__gbl.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/es/drugs/ketamine.json",
+          "sha256": "10e8f4179f28e4d6893d46775027793335c5a496a0c67f14f5225de137743162",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/es/drugs/ketamine.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/es/drugs/lithium.json",
+          "sha256": "190e278e5741fcdc9b888b3b99739a83e460c0def09a83f75d64d5cd66be7ee3",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/es/drugs/lithium.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/es/drugs/lsd.json",
+          "sha256": "66597f0df715c45539eaf09254eb4a0cc75b04f4408c3a3b8ecc7f6c7a837bb7",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/es/drugs/lsd.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/es/drugs/maois.json",
+          "sha256": "1c3a0e67dc84f95851ff09b3a2305226378dc1be39dfb448ea954bf4e41aeb79",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/es/drugs/maois.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/es/drugs/mdma.json",
+          "sha256": "bf9988b5b5347de7d881fe14b230221e98e99dcb40067b815ff7e1e261949295",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/es/drugs/mdma.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/es/drugs/mephedrone.json",
+          "sha256": "4309189e600e70a2edc997a11fea1f649ed45fce2e8b9ded72a7b23bf70a97b3",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/es/drugs/mephedrone.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/es/drugs/mescaline.json",
+          "sha256": "af6e1a70f344007b3246829ca0f3bfc2bd0655863b66d123571b7076af007e83",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/es/drugs/mescaline.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/es/drugs/mushrooms.json",
+          "sha256": "2644d3af796dd12265fb5df4d763739d8831671a9b33587e4380b79767bd3e51",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/es/drugs/mushrooms.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/es/drugs/mxe.json",
+          "sha256": "9ba349bd02eef47736fc9a314e72e65aae43f332577e1ad0f75683516e747d92",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/es/drugs/mxe.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/es/drugs/nbomes.json",
+          "sha256": "fe418cfe687f9887174d92adcdc9abcb7a5b68e7a4c02286d49474b3e41c44b0",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/es/drugs/nbomes.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/es/drugs/nitrous.json",
+          "sha256": "32be03e4ad3e9d3496450252f18e66fac9545b01e073c0470cf9f1ef3357338d",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/es/drugs/nitrous.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/es/drugs/opioids.json",
+          "sha256": "d859927cc88c338d2946c7a8c4b8ef4d8006c41fa737c7e8c89e741ece39df23",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/es/drugs/opioids.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/es/drugs/pcp.json",
+          "sha256": "281b27b398843cfd6b473a03ee17ef7522904bec29aaba009ef05206fc0f5c48",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/es/drugs/pcp.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/es/drugs/pregabalin.json",
+          "sha256": "cbb439e9d9953ea662795211ce58070ef3a2180eb1d3d89ded21c817b8048fd5",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/es/drugs/pregabalin.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/es/drugs/ssris.json",
+          "sha256": "59a43b7febf63196a044e9f5d7c21df9c78e6765d0387e42ea459113f21cd9e7",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/es/drugs/ssris.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/es/drugs/tramadol.json",
+          "sha256": "889533c6a7a20496d85be9296dd5f678553e32a19ab121194bb228e98da63831",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/es/drugs/tramadol.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/es/harm-reduction.json",
+          "sha256": "bc59291199fcdd2cbad652769dcc0f2f4af952df0ba25d729ec68afce9f215cc",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/es/harm-reduction.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/es/neuroplasticity.json",
+          "sha256": "fee0f6b0d1b874627d10207746bace8a12ced7633a078f3884afd8f5815be6fc",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/es/neuroplasticity.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/es/status-definitions.json",
+          "sha256": "6fd83d4dd2a89ed391ea4782df0eebbbe5fc052030ca544816a5bef4f12bfafe",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/es/status-definitions.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/es/subjective-effects.json",
+          "sha256": "66129b31a1935233162cf5e225efb03c481d59f6ab9e67a784707c5f981a62a5",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/es/subjective-effects.json"
         },
         {
           "path": "packages/shared/i18n/content/fr/aftercare.json",
@@ -961,17 +1234,17 @@
         },
         {
           "path": "packages/shared/i18n/content/fr/class-descriptions.json",
-          "sha256": "5bd69145b78528d839f551bb0e710acb868a57afd540e6b9af7537494b2992c7",
-          "lastChangedRevision": "39f0742bdedbb38a73fee670158eebffe2bd2ae1",
-          "lastChangedAt": "2026-08-16T21:05:52.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/39f0742bdedbb38a73fee670158eebffe2bd2ae1/packages/shared/i18n/content/fr/class-descriptions.json"
+          "sha256": "d82fcf2dd252f896ab4d5eaf059f53b9237d034ef8580a2717444b51674f55c3",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/fr/class-descriptions.json"
         },
         {
           "path": "packages/shared/i18n/content/fr/combo-notes.json",
-          "sha256": "e31ee228b540fbc68fa4d9070f087bd1fd833c2eadb35b912ab257da6898afe5",
-          "lastChangedRevision": "39f0742bdedbb38a73fee670158eebffe2bd2ae1",
-          "lastChangedAt": "2026-08-16T21:05:52.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/39f0742bdedbb38a73fee670158eebffe2bd2ae1/packages/shared/i18n/content/fr/combo-notes.json"
+          "sha256": "9f04ca13880d2b960acc1cf42d4547e658e69b6d57762ad097722d2c4e4957d0",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/fr/combo-notes.json"
         },
         {
           "path": "packages/shared/i18n/content/fr/drug-labels.json",
@@ -1031,10 +1304,10 @@
         },
         {
           "path": "packages/shared/i18n/content/fr/drugs/caffeine.json",
-          "sha256": "46aa1fd3c676a6c490f787314c753f249e74eb534dcc12e3576a41ea3b2075fe",
-          "lastChangedRevision": "39f0742bdedbb38a73fee670158eebffe2bd2ae1",
-          "lastChangedAt": "2026-08-16T21:05:52.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/39f0742bdedbb38a73fee670158eebffe2bd2ae1/packages/shared/i18n/content/fr/drugs/caffeine.json"
+          "sha256": "698b33d4e76586ed10f05123eebfeda4885b738747f3a0dcadb90f78d484ccbc",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/fr/drugs/caffeine.json"
         },
         {
           "path": "packages/shared/i18n/content/fr/drugs/cannabis.json",
@@ -1080,17 +1353,17 @@
         },
         {
           "path": "packages/shared/i18n/content/fr/drugs/ghb__gbl.json",
-          "sha256": "e7178ab233c7d0b70bca08e56f4c7b0bf9bae29b558c3e1fdc1a3035087bbe91",
-          "lastChangedRevision": "39f0742bdedbb38a73fee670158eebffe2bd2ae1",
-          "lastChangedAt": "2026-08-16T21:05:52.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/39f0742bdedbb38a73fee670158eebffe2bd2ae1/packages/shared/i18n/content/fr/drugs/ghb__gbl.json"
+          "sha256": "baf250654d5cf22f5a19c288c5ad2233be30b66bd677071b70bb52c953aacc62",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/fr/drugs/ghb__gbl.json"
         },
         {
           "path": "packages/shared/i18n/content/fr/drugs/ketamine.json",
-          "sha256": "8958d1f3a63c97281ea89851c849bb54a8ec627e5a0a79b8c3abeb18d396b95b",
-          "lastChangedRevision": "39f0742bdedbb38a73fee670158eebffe2bd2ae1",
-          "lastChangedAt": "2026-08-16T21:05:52.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/39f0742bdedbb38a73fee670158eebffe2bd2ae1/packages/shared/i18n/content/fr/drugs/ketamine.json"
+          "sha256": "f4a53da1ee2d4c62f2edc0ca98bd83316f448977deb39fd68d932ecd6eb6904d",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/fr/drugs/ketamine.json"
         },
         {
           "path": "packages/shared/i18n/content/fr/drugs/lithium.json",
@@ -1178,10 +1451,10 @@
         },
         {
           "path": "packages/shared/i18n/content/fr/drugs/pregabalin.json",
-          "sha256": "4fc62535c13a8fbcd86981e073bc6c7f8275465174c306fb8046d1a0008f784a",
-          "lastChangedRevision": "39f0742bdedbb38a73fee670158eebffe2bd2ae1",
-          "lastChangedAt": "2026-08-16T21:05:52.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/39f0742bdedbb38a73fee670158eebffe2bd2ae1/packages/shared/i18n/content/fr/drugs/pregabalin.json"
+          "sha256": "67cf697d4b921692f990c4f8f83bb34b513cf18e3a94171f0662f1df9e4d1363",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/fr/drugs/pregabalin.json"
         },
         {
           "path": "packages/shared/i18n/content/fr/drugs/ssris.json",
@@ -1192,10 +1465,10 @@
         },
         {
           "path": "packages/shared/i18n/content/fr/drugs/tramadol.json",
-          "sha256": "5d1a7d19f9d6481f6216d6cf4c66ecf5b00b2c79097c965a6f824e4be478b83e",
-          "lastChangedRevision": "39f0742bdedbb38a73fee670158eebffe2bd2ae1",
-          "lastChangedAt": "2026-08-16T21:05:52.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/39f0742bdedbb38a73fee670158eebffe2bd2ae1/packages/shared/i18n/content/fr/drugs/tramadol.json"
+          "sha256": "8bcab52e5de865aa932b26d6705961b0cd06abc49d0391afe4c23008da9330fa",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/fr/drugs/tramadol.json"
         },
         {
           "path": "packages/shared/i18n/content/fr/harm-reduction.json",
@@ -1220,31 +1493,304 @@
         },
         {
           "path": "packages/shared/i18n/content/fr/subjective-effects.json",
-          "sha256": "fd7de79433332e8b2978c4251c2bd855c8be8bf7a7120887d2ec00d1fc0bf61f",
-          "lastChangedRevision": "6057db4798d7e0ec22859d10c214f24b07b58e0d",
-          "lastChangedAt": "2026-12-17T14:43:04.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/6057db4798d7e0ec22859d10c214f24b07b58e0d/packages/shared/i18n/content/fr/subjective-effects.json"
+          "sha256": "4b1de39b9665ba4aa67b8df44031e76962af031bc6a2f0a6dcd6f9ca4731fc2c",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/fr/subjective-effects.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/ga/aftercare.json",
+          "sha256": "08403e28db212f1e859e66963e6d4593d44d4947365741e46a641a9f6fac7e7e",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/ga/aftercare.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/ga/class-descriptions.json",
+          "sha256": "98ec9857a8e5f615fd60284ffe562a98f2a53ead00d299967d302be8caa3094b",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/ga/class-descriptions.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/ga/combo-notes.json",
+          "sha256": "52e07b9b402b9eed21449998f0e5fdac8f9564baf0ed021c30659e255c835844",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/ga/combo-notes.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/ga/drug-labels.json",
+          "sha256": "16fa467b67d0a44a72148d1f55dd29bfdbe09594527ed36c439de276d53533f5",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/ga/drug-labels.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/ga/drugs/2c-t-x.json",
+          "sha256": "947cad2dd563256559267494430ab6389bf88121685446d18e4f8318f9323349",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/ga/drugs/2c-t-x.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/ga/drugs/2c-x.json",
+          "sha256": "52c671c14afc517093ca510359baa1e31df468f967ef9e0cdba016bfc649276a",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/ga/drugs/2c-x.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/ga/drugs/5-meo-xxt.json",
+          "sha256": "8aec367a661ae1fdf51039f966769d28f053559784616a4d85c3c9e52ee3f462",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/ga/drugs/5-meo-xxt.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/ga/drugs/alcohol.json",
+          "sha256": "6a553b57d7ab43154f75a7a43e75d492e51c33d35488ddcb0bf7910d8b170401",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/ga/drugs/alcohol.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/ga/drugs/amphetamines.json",
+          "sha256": "ab57b51826ec3235ace68fe7f13ad7317f53ff7aacd20afabcc43a000adc98c5",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/ga/drugs/amphetamines.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/ga/drugs/amt.json",
+          "sha256": "28cb0ff19c1536f40fcd6f4860c182c5daf7eb7134490ce78406a607f3ca8e48",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/ga/drugs/amt.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/ga/drugs/benzodiazepines.json",
+          "sha256": "4d313ebb503aeaf9decc7608888b69bbad4f1b1382fefdb55bfb66a5bd3e8125",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/ga/drugs/benzodiazepines.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/ga/drugs/caffeine.json",
+          "sha256": "7ffd33e20991c21a544d62cd7c487ca101c0fbdb32e68dc786da5efc8e593ada",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/ga/drugs/caffeine.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/ga/drugs/cannabis.json",
+          "sha256": "391b0e9568f448538cdfb57379c436e71f32c557038e70d81aff0bd8b8efa780",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/ga/drugs/cannabis.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/ga/drugs/cocaine.json",
+          "sha256": "fe7b392b505d8fabd8942d3fd0abdfe27e0d35f1b399eb663f3170281cc114e9",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/ga/drugs/cocaine.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/ga/drugs/dextromethorphan.json",
+          "sha256": "6d87521fe646e1fea850cea42dea9522f6582cb8f64163c5c3588ffd5b4d91b8",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/ga/drugs/dextromethorphan.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/ga/drugs/diphenhydramine.json",
+          "sha256": "21e6bc61f2c685bfea18e45aabdaf48520a949c44c196367c28f71ae33e63ab4",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/ga/drugs/diphenhydramine.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/ga/drugs/dmt.json",
+          "sha256": "ad1ef7c80faebd47782c7e59664e7bfe9a8b178c1d54b3d7705e46caee3aaada",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/ga/drugs/dmt.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/ga/drugs/dox.json",
+          "sha256": "610f40dea2eba9b65c09812ce918a9e98737040ed938080d9a91ee95ccd89dde",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/ga/drugs/dox.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/ga/drugs/ghb__gbl.json",
+          "sha256": "e25a82af2230bf6ef432e29f50f59cbaf3426c2a923375b9c6e94d70e7d6fafb",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/ga/drugs/ghb__gbl.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/ga/drugs/ketamine.json",
+          "sha256": "84983ebdece3c469b1afe8be83bed9808e42f2581410f95c51d4885f9866a1c6",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/ga/drugs/ketamine.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/ga/drugs/lithium.json",
+          "sha256": "f3f4546a6ea01e8c74b2af7c4be2492aeb226d1aff2aa2b7f3ffbaf32e7dee9a",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/ga/drugs/lithium.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/ga/drugs/lsd.json",
+          "sha256": "e668b23327965cee22bde0fa79a9a60e88797cf3888daf870b22e68fbf90a5e2",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/ga/drugs/lsd.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/ga/drugs/maois.json",
+          "sha256": "73f4ae06d7d4f5ae5bded8d364f617e1a1a01ae3ba5446a1ae36287d92a70b76",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/ga/drugs/maois.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/ga/drugs/mdma.json",
+          "sha256": "c64deef891658ee6e7eb1963fc0b074134dd0f1b27b32f0969b9d42236ad0c96",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/ga/drugs/mdma.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/ga/drugs/mephedrone.json",
+          "sha256": "65deb0ac89700776f286d141bcd80a6956854d39f647e18ee9a17467b99bf387",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/ga/drugs/mephedrone.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/ga/drugs/mescaline.json",
+          "sha256": "cb1b33d17839cf03e4f8c8445ad017637b10a2cd792166d6b102efa0b5991006",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/ga/drugs/mescaline.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/ga/drugs/mushrooms.json",
+          "sha256": "afc7a5ae6e2eee17d801c5ca924d665fad32a42c04a30f615075bf48be19ff89",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/ga/drugs/mushrooms.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/ga/drugs/mxe.json",
+          "sha256": "e14a448a3928cd6217106ed4594dd5ca25ee22ab1292522c22d331ddc0c4c9b3",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/ga/drugs/mxe.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/ga/drugs/nbomes.json",
+          "sha256": "7a2ab248b5d258db05544a4ccfb9a28ab1e6d1d2ce4946a681c8d3d0944896c0",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/ga/drugs/nbomes.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/ga/drugs/nitrous.json",
+          "sha256": "a82f40b94e08b6349206c5f636083f2fae815b32d26fd7a9724524516db675dc",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/ga/drugs/nitrous.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/ga/drugs/opioids.json",
+          "sha256": "9c9a96357786a02237a7a0f2dfc23a63a4aad905262edf48814ad4768a3242b7",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/ga/drugs/opioids.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/ga/drugs/pcp.json",
+          "sha256": "591d03bf66bbe7a44ee4dc91d950f7b6d7e431a8586d42c26e607956fe831807",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/ga/drugs/pcp.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/ga/drugs/pregabalin.json",
+          "sha256": "8e75fcd6b01f24550379b6fec8c2250f2cd710da833a0c7a3a01c110b79df942",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/ga/drugs/pregabalin.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/ga/drugs/ssris.json",
+          "sha256": "7c55aa0357e447a05ea5f05ad711f67a07ea059518139db17dbdbe9333a1e6d5",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/ga/drugs/ssris.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/ga/drugs/tramadol.json",
+          "sha256": "50d20a5637341d0bcbcf43497a80080428a2b620c4053ad5975424981590a18c",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/ga/drugs/tramadol.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/ga/harm-reduction.json",
+          "sha256": "cf80923b4ca5daf4cf5a9389f6ef7e2539fd0c5d205729879b7a8c3ee949af78",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/ga/harm-reduction.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/ga/neuroplasticity.json",
+          "sha256": "97c6f5fcb006d1230121d753f92b939520b9aff53a5369d0d3ca7785facf9135",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/ga/neuroplasticity.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/ga/status-definitions.json",
+          "sha256": "ed83eb9139e65287c0a3f67e3c47996d93e27bcddbbc863b9124d4275ccd61de",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/ga/status-definitions.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/ga/subjective-effects.json",
+          "sha256": "dfbcab272368162ff58e4ef18ddb68e5358d656aeec7211ca1fe08cab07af05c",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/ga/subjective-effects.json"
         },
         {
           "path": "packages/shared/i18n/content/it/aftercare.json",
-          "sha256": "66c265542a51d30795dc4b31b0d238dd56a8675a5bdb95bf37facd624047f58c",
-          "lastChangedRevision": "aec7b170dd18231d64b6318d2201583df989ea1a",
-          "lastChangedAt": "2026-12-22T09:40:04.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/aec7b170dd18231d64b6318d2201583df989ea1a/packages/shared/i18n/content/it/aftercare.json"
+          "sha256": "fdcb00fcd86cdf4427f7c6ebae6529dcfd326a71324c3c47e6750bfbe0539b8c",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/it/aftercare.json"
         },
         {
           "path": "packages/shared/i18n/content/it/class-descriptions.json",
-          "sha256": "5e866a2354cf91d0c1e15cf8cc9397853da9619a6dfc72e8222875bcaa287601",
-          "lastChangedRevision": "39f0742bdedbb38a73fee670158eebffe2bd2ae1",
-          "lastChangedAt": "2026-08-16T21:05:52.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/39f0742bdedbb38a73fee670158eebffe2bd2ae1/packages/shared/i18n/content/it/class-descriptions.json"
+          "sha256": "c522317431319128ec67fc7a16729915864dd79beab14f252927ef1480eef87c",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/it/class-descriptions.json"
         },
         {
           "path": "packages/shared/i18n/content/it/combo-notes.json",
-          "sha256": "66adcb65f4c143f0e21a818b116dd6b9953dffb7488f488315a85fe5ae7c5161",
-          "lastChangedRevision": "39f0742bdedbb38a73fee670158eebffe2bd2ae1",
-          "lastChangedAt": "2026-08-16T21:05:52.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/39f0742bdedbb38a73fee670158eebffe2bd2ae1/packages/shared/i18n/content/it/combo-notes.json"
+          "sha256": "320c5c6cdf0b4eb981a69377f68ce1379cff691b27bef244366d6a10c7dc2020",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/it/combo-notes.json"
         },
         {
           "path": "packages/shared/i18n/content/it/drug-labels.json",
@@ -1304,10 +1850,10 @@
         },
         {
           "path": "packages/shared/i18n/content/it/drugs/caffeine.json",
-          "sha256": "aab34505e86bebaa433cbe586d64ef5db458f3d4e6454755dc9afe1fed56be4d",
-          "lastChangedRevision": "39f0742bdedbb38a73fee670158eebffe2bd2ae1",
-          "lastChangedAt": "2026-08-16T21:05:52.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/39f0742bdedbb38a73fee670158eebffe2bd2ae1/packages/shared/i18n/content/it/drugs/caffeine.json"
+          "sha256": "6329939e3927d8d146f6751542dbc3d277e58782503ef01fdb45eaa479829b9e",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/it/drugs/caffeine.json"
         },
         {
           "path": "packages/shared/i18n/content/it/drugs/cannabis.json",
@@ -1353,17 +1899,17 @@
         },
         {
           "path": "packages/shared/i18n/content/it/drugs/ghb__gbl.json",
-          "sha256": "736e84cfcfb572f9e0824aeedf6d0f80cc3c188cbab5bcce4c9c0f767900f9db",
-          "lastChangedRevision": "39f0742bdedbb38a73fee670158eebffe2bd2ae1",
-          "lastChangedAt": "2026-08-16T21:05:52.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/39f0742bdedbb38a73fee670158eebffe2bd2ae1/packages/shared/i18n/content/it/drugs/ghb__gbl.json"
+          "sha256": "299a2228d9e0f8f695b63611b0e10f58b2655b7b45922ba50e7a38ea4f032951",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/it/drugs/ghb__gbl.json"
         },
         {
           "path": "packages/shared/i18n/content/it/drugs/ketamine.json",
-          "sha256": "77a48986df0a96d724a2315654bff7938d12c90559eff59d7dd3bc2ceb775346",
-          "lastChangedRevision": "39f0742bdedbb38a73fee670158eebffe2bd2ae1",
-          "lastChangedAt": "2026-08-16T21:05:52.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/39f0742bdedbb38a73fee670158eebffe2bd2ae1/packages/shared/i18n/content/it/drugs/ketamine.json"
+          "sha256": "9e6cec1562ea964e29786d079e0e37988c1d627c93db3f3611b8ae08b36f2090",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/it/drugs/ketamine.json"
         },
         {
           "path": "packages/shared/i18n/content/it/drugs/lithium.json",
@@ -1451,10 +1997,10 @@
         },
         {
           "path": "packages/shared/i18n/content/it/drugs/pregabalin.json",
-          "sha256": "bbf7775016c5cd18ce1f619a16f30b4985a4a000d34e4d19f0964ff4bb1d6838",
-          "lastChangedRevision": "39f0742bdedbb38a73fee670158eebffe2bd2ae1",
-          "lastChangedAt": "2026-08-16T21:05:52.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/39f0742bdedbb38a73fee670158eebffe2bd2ae1/packages/shared/i18n/content/it/drugs/pregabalin.json"
+          "sha256": "de310a8cc3dd7500fb2b4fb9e5721dfbfe5b07a0da263dd9bb8ce6c1bdaba690",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/it/drugs/pregabalin.json"
         },
         {
           "path": "packages/shared/i18n/content/it/drugs/ssris.json",
@@ -1465,10 +2011,10 @@
         },
         {
           "path": "packages/shared/i18n/content/it/drugs/tramadol.json",
-          "sha256": "b231da471c291386a7b00c29ed4128170ee31901531ca9084ea26ed385fc3aa6",
-          "lastChangedRevision": "39f0742bdedbb38a73fee670158eebffe2bd2ae1",
-          "lastChangedAt": "2026-08-16T21:05:52.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/39f0742bdedbb38a73fee670158eebffe2bd2ae1/packages/shared/i18n/content/it/drugs/tramadol.json"
+          "sha256": "6dccf6e4d16ce97d418c44dfc36b289989034164cd735d5ecc5490c3145e2281",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/it/drugs/tramadol.json"
         },
         {
           "path": "packages/shared/i18n/content/it/harm-reduction.json",
@@ -1493,17 +2039,563 @@
         },
         {
           "path": "packages/shared/i18n/content/it/subjective-effects.json",
-          "sha256": "34e91f2510ca4193c3bd95247e3346d94e5de46fde4d53ca99abfa5d0e1fa527",
-          "lastChangedRevision": "6057db4798d7e0ec22859d10c214f24b07b58e0d",
-          "lastChangedAt": "2026-12-17T14:43:04.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/6057db4798d7e0ec22859d10c214f24b07b58e0d/packages/shared/i18n/content/it/subjective-effects.json"
+          "sha256": "db8b7fc29da2fe728de0e03df6d37fa9da69899f353ad73928b1747b0756e523",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/it/subjective-effects.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pl/aftercare.json",
+          "sha256": "960e06126d5ab08303976605a271ef69e580e18a959c4f8afaabd598c02879b6",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pl/aftercare.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pl/class-descriptions.json",
+          "sha256": "b3671dc769046c14f24186913a29c6c1d052061627322f608d4ddd6f7f9fb2e7",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pl/class-descriptions.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pl/combo-notes.json",
+          "sha256": "fd3a5cab4ccad872949f16783a152d0967893ff4e33a96adab534718658b2dcb",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pl/combo-notes.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pl/drug-labels.json",
+          "sha256": "cc8da4a6abfd0294a485283528ee51e2fa2247ff8e9aa8b56898bdb751e66743",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pl/drug-labels.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pl/drugs/2c-t-x.json",
+          "sha256": "4fe7d87e7bd0d1929824b34b8c458dcc0d534c99065bdb86db1f62edb759ebd9",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pl/drugs/2c-t-x.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pl/drugs/2c-x.json",
+          "sha256": "ecab770631965cc0b4e39deb7faa9ffc45941849551761022ca7acd5291fea2e",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pl/drugs/2c-x.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pl/drugs/5-meo-xxt.json",
+          "sha256": "74c3ebddc05325fada53837584237c2f92adab67978ce5565c933dc16ed95975",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pl/drugs/5-meo-xxt.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pl/drugs/alcohol.json",
+          "sha256": "96cc403d7ac7f5c929ea229b7ae2aafd2868302ea1b5812dc7b76e08f24bd96f",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pl/drugs/alcohol.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pl/drugs/amphetamines.json",
+          "sha256": "bd16d2ac1384c0f4a6e5dd7014a04016e7d1cd5112425ba8be679945967657ef",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pl/drugs/amphetamines.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pl/drugs/amt.json",
+          "sha256": "2a1e7f31adf5c6d0e84db379cedc5fca88adb081b5a08c04a12b16fcf3d0b86b",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pl/drugs/amt.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pl/drugs/benzodiazepines.json",
+          "sha256": "04b84a84f5378784da07c3a69f49f892c4dd45e2616074187884c6c9dc24ae6a",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pl/drugs/benzodiazepines.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pl/drugs/caffeine.json",
+          "sha256": "39314c50dc9762a73e14cc4bce5b26d05285329aa71006cce6e95a994a7f92ac",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pl/drugs/caffeine.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pl/drugs/cannabis.json",
+          "sha256": "6b9b84cbb9cb91ceae9a479285c99e236734d1bdf571d22470e4b6a4ec217963",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pl/drugs/cannabis.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pl/drugs/cocaine.json",
+          "sha256": "85821413b63d9923b7961cebbe9efd7f5f8303d910e06097e72a5175f44f1d6f",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pl/drugs/cocaine.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pl/drugs/dextromethorphan.json",
+          "sha256": "7ec393601266fa1a24c4ee3fd7ffc3a2ded7ee4ac7cfba0f0798901bfaef7683",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pl/drugs/dextromethorphan.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pl/drugs/diphenhydramine.json",
+          "sha256": "0126ff3088bffe8a541126a16fe0d4b88cf54c7476189ae9c7243001783c29e4",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pl/drugs/diphenhydramine.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pl/drugs/dmt.json",
+          "sha256": "155f96d989eb6ad614af4b5016869211c049ca9aa94d4f7f831401888bd9c8b6",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pl/drugs/dmt.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pl/drugs/dox.json",
+          "sha256": "cc92d25584b585731a317fb2734ba9202c00e34d6184c1b407f44d8d9f7e80eb",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pl/drugs/dox.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pl/drugs/ghb__gbl.json",
+          "sha256": "8f770bc852ae834aa428bbbca09b4a2628d4cc19181fbb1c68f721e411d85756",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pl/drugs/ghb__gbl.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pl/drugs/ketamine.json",
+          "sha256": "e7bf63ef686d5ebebc137ecef18f0913effb3b1409a41443b418113421e60659",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pl/drugs/ketamine.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pl/drugs/lithium.json",
+          "sha256": "025da75902277b59a1be00e1856dfa0ed08bae8256137fb0b7697504f09057f2",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pl/drugs/lithium.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pl/drugs/lsd.json",
+          "sha256": "b327f14ea366fc1f79dca8c379b4929b2813c44fd4f83116f3575243e47a287a",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pl/drugs/lsd.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pl/drugs/maois.json",
+          "sha256": "d799e6dbde0534e1881077932443a20683fe2618d85449b7b21c361085cd384f",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pl/drugs/maois.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pl/drugs/mdma.json",
+          "sha256": "41f96fc95bed54eb39897e99c28e7945fd891b8de0dbf26cdb45aca6875ddc30",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pl/drugs/mdma.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pl/drugs/mephedrone.json",
+          "sha256": "23d3d3a5e074bc1eb0bf5f485205f92585081266e3ffdd9436f34ff624011395",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pl/drugs/mephedrone.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pl/drugs/mescaline.json",
+          "sha256": "5d86373af2fe0192ed2b541079cbcae1be012b0b61ddfaf74ea4c163dbb604f1",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pl/drugs/mescaline.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pl/drugs/mushrooms.json",
+          "sha256": "37f4259078c0524cf1f6f14b8726a6103e702a78c678cd06ba6b97d01ad60649",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pl/drugs/mushrooms.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pl/drugs/mxe.json",
+          "sha256": "d698fb0d6529f30f7955ab3271b2bbe5f7106a1f83bb52df876528f4b34b6a8b",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pl/drugs/mxe.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pl/drugs/nbomes.json",
+          "sha256": "74cd4662d17430fc7c56f0fabfa6838ae8b962bc97471373b81c4503e0f4cb42",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pl/drugs/nbomes.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pl/drugs/nitrous.json",
+          "sha256": "3ae1a0b3c72a6dafe74b075f9ff5ed86cd22b25586f0c8bccd55ebe2cdd11f30",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pl/drugs/nitrous.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pl/drugs/opioids.json",
+          "sha256": "fcf0499afd83c5c2a0eb5dae9855173f044a6a311f9d0d912b0322dcf2a8cf37",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pl/drugs/opioids.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pl/drugs/pcp.json",
+          "sha256": "9dfe8c38210e33d4f1491041839a029e83974d5f2d778e4df50c0b3d0f3b1541",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pl/drugs/pcp.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pl/drugs/pregabalin.json",
+          "sha256": "57705c8d42da60d7c0487db6900b881f4613af7455c75ecf58f1ef96047836f4",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pl/drugs/pregabalin.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pl/drugs/ssris.json",
+          "sha256": "4d6c8591847819f071b6e910cffe5bfed60e7376acb1ae4fdd5975eafd50de15",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pl/drugs/ssris.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pl/drugs/tramadol.json",
+          "sha256": "7efa8209477f40a197362c787207a4a3a803c169725a778d5517d58dae76291b",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pl/drugs/tramadol.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pl/harm-reduction.json",
+          "sha256": "8746dc7533cbd2e2c96478e1fcd78f711b812efab7cee197eff13e121fba2c3c",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pl/harm-reduction.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pl/neuroplasticity.json",
+          "sha256": "4be13f4523c1aa7bb924093629ef8b537611177ca8c8a33e43f84d49ee67f1a4",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pl/neuroplasticity.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pl/status-definitions.json",
+          "sha256": "674a7724ff31c2ae1b13912d99d54b3cdf922e7f5b19ae1c058d5f5a66896604",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pl/status-definitions.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pl/subjective-effects.json",
+          "sha256": "ba36924dda86388245a5c7866fb6e53e4b278ffeb42f142c227a2bbe0b8f589a",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pl/subjective-effects.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pt/aftercare.json",
+          "sha256": "0eff32d17eb87c2ac285fc52f640c65c4fdf68812f697a17204a9aa1b1b05b2f",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pt/aftercare.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pt/class-descriptions.json",
+          "sha256": "a09e6e83cf40802d59ab1dfa2e985979c2575c1dd81022487389284ccfc62b1d",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pt/class-descriptions.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pt/combo-notes.json",
+          "sha256": "667fb18e6a6ada5d7945ac1d3676deed93937a2172309628abcf100e7b3164a9",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pt/combo-notes.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pt/drug-labels.json",
+          "sha256": "ad1cedfc2a98e445498f7f5f2f76bf04fdbb14443285d5e84a46712db4eb84a2",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pt/drug-labels.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pt/drugs/2c-t-x.json",
+          "sha256": "6b28b5f84fd465b24964892ab0c52a0b6e57bb99f85afb7a407fc6171d136338",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pt/drugs/2c-t-x.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pt/drugs/2c-x.json",
+          "sha256": "e4723890aadd83c14a9ee6ab1cb65e4147a9a7591c23a94512c2c73fc25bcfbf",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pt/drugs/2c-x.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pt/drugs/5-meo-xxt.json",
+          "sha256": "9db43a3718c6cb84294fa19a74b3de69f3257fb675f78a48b8bbd8a172b47f99",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pt/drugs/5-meo-xxt.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pt/drugs/alcohol.json",
+          "sha256": "c6e2019d372ce804386361b9388d055d052f1a6e849790f79f7842935b5412bb",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pt/drugs/alcohol.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pt/drugs/amphetamines.json",
+          "sha256": "64d4f6dc33ecb8194e45adb48a9826821b294bd6814a847d77caef4f288ce707",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pt/drugs/amphetamines.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pt/drugs/amt.json",
+          "sha256": "b6fe293a1f6d990e7510f31c4d1a9bbdf9cb49de385b478c0ecc06f2da9c45ee",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pt/drugs/amt.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pt/drugs/benzodiazepines.json",
+          "sha256": "b187b4424f4f352ccc750d9bedf2bb739ba18648ab15c1a0544ff20e0db57088",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pt/drugs/benzodiazepines.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pt/drugs/caffeine.json",
+          "sha256": "0d0c6f6df974f4870e8677d54451391f99dd5f604cf121e282a4c2ba12879ee3",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pt/drugs/caffeine.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pt/drugs/cannabis.json",
+          "sha256": "0a5b62a8db55806034048d53a8bce7f264e12418d36fe3f6a105c6e42da2d0ca",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pt/drugs/cannabis.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pt/drugs/cocaine.json",
+          "sha256": "ac11f9c02fef2fa7dbf77b5d0a141c5615820f2887ffae53bd31aac79f550e19",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pt/drugs/cocaine.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pt/drugs/dextromethorphan.json",
+          "sha256": "123b8312be736c337f3a1a217a9b3a34fdfd1bf2956ef9923bbe79e584e88b32",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pt/drugs/dextromethorphan.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pt/drugs/diphenhydramine.json",
+          "sha256": "4beab300b335b098652ddc45dbd81b4be4a9ce973c5c4b63b5d09608c54ac68a",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pt/drugs/diphenhydramine.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pt/drugs/dmt.json",
+          "sha256": "309e6b4b8fa0d6a003d85eca0615d3718f9a37533181cedfe97b0c4090d6a684",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pt/drugs/dmt.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pt/drugs/dox.json",
+          "sha256": "5ea7aedf50613d604d1c388fe1764539f2f83a1bfdc0ae6a96ea29ec3265756c",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pt/drugs/dox.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pt/drugs/ghb__gbl.json",
+          "sha256": "57e93a81bf645b9cfe0c2b82907c76a9e11eb294d84e0b8937a037eaf2f33d52",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pt/drugs/ghb__gbl.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pt/drugs/ketamine.json",
+          "sha256": "25dc60932f7c87df93c40f5378c9137fa339a16325f8274dba397e58ed702839",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pt/drugs/ketamine.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pt/drugs/lithium.json",
+          "sha256": "c8dc8d34e503873df040a5a0846bfe5df605a11e171dbe1e2ac2496f986a6c8a",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pt/drugs/lithium.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pt/drugs/lsd.json",
+          "sha256": "05d4e65077baadbd226487df84838e37fc49348d58be8e07f4e9b3801a3ce387",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pt/drugs/lsd.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pt/drugs/maois.json",
+          "sha256": "abc95ffb92588311eb25785eaff24a510ca21713ee6ead30fedd99b60e41fed4",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pt/drugs/maois.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pt/drugs/mdma.json",
+          "sha256": "d45459285226ef154c5de701d1cce8106b944320bba6c2797324cc894c6563d7",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pt/drugs/mdma.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pt/drugs/mephedrone.json",
+          "sha256": "d8351b08cf941d77e28ca73ef99c846b308edda7dd09c3a998f82cc9042a01a4",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pt/drugs/mephedrone.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pt/drugs/mescaline.json",
+          "sha256": "68de51b9c93db8a0eeb6f941ba18d464cfe6b711b1ac196a00c63e7e23f3b082",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pt/drugs/mescaline.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pt/drugs/mushrooms.json",
+          "sha256": "31da9befb0244c40d5a0800f8caafd19b7506793e083222cd02d0a6ede3d34ed",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pt/drugs/mushrooms.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pt/drugs/mxe.json",
+          "sha256": "d85e8dd9096dc752038d330f619caf7e202b35781c9162803ec08d57b118ab39",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pt/drugs/mxe.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pt/drugs/nbomes.json",
+          "sha256": "c2b3f883bcaa755bee7dfbcd564027934684013ec90705f68715764515bf153b",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pt/drugs/nbomes.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pt/drugs/nitrous.json",
+          "sha256": "6ec2c4fc38dc8a3bd9c5c1eae69896d8a93f3a7e8d0bb6d887431d6abcc2abcf",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pt/drugs/nitrous.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pt/drugs/opioids.json",
+          "sha256": "b12f4f9c2737890cf9425b203ce2d26df7a23ffcf5e50f22ad4aa82ff3ba2cf3",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pt/drugs/opioids.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pt/drugs/pcp.json",
+          "sha256": "d285feafa2be8cd4e2c14bf13611367693f60f27ae2ee724146e334b03ae65f7",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pt/drugs/pcp.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pt/drugs/pregabalin.json",
+          "sha256": "60e9bb47f04ba3a00afd832344fff846f573cfa0c00d7340773d851c4fd0f4de",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pt/drugs/pregabalin.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pt/drugs/ssris.json",
+          "sha256": "45f6e15f87ff910efe874805ec6893f71252977f626a4530dd2b74f00201833b",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pt/drugs/ssris.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pt/drugs/tramadol.json",
+          "sha256": "d2b48b740e36518f85c689917a35d054ced50b0435d111b61194774dc92dc529",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pt/drugs/tramadol.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pt/harm-reduction.json",
+          "sha256": "2da071dac18c4e0dbb3371918bb1fd3d363abf4fe1f3c54fe2baaae40f9564e2",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pt/harm-reduction.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pt/neuroplasticity.json",
+          "sha256": "c9e0a29857f928688e0fbe65596e9b3d778b97a9380c9936493b2443862b7daa",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pt/neuroplasticity.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pt/status-definitions.json",
+          "sha256": "699de72762a163c879e68440ace1683dc04222a4ae81038f1b04054df9207a56",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pt/status-definitions.json"
+        },
+        {
+          "path": "packages/shared/i18n/content/pt/subjective-effects.json",
+          "sha256": "2e7840189d755caffb03de388cb16f3916dc1212d0a7bad53fa52b678b9cb9cd",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/pt/subjective-effects.json"
         },
         {
           "path": "packages/shared/i18n/glossary/README.md",
-          "sha256": "280f32a7220717117f06fdd35012ddd3a076189498433ccee4701f3208895740",
-          "lastChangedRevision": "39f0742bdedbb38a73fee670158eebffe2bd2ae1",
-          "lastChangedAt": "2026-08-16T21:05:52.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/39f0742bdedbb38a73fee670158eebffe2bd2ae1/packages/shared/i18n/glossary/README.md"
+          "sha256": "e1b64988bc6676c6191285787507f23f2795858b4fbd0dbf32c592f0f94eea40",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/glossary/README.md"
         },
         {
           "path": "packages/shared/i18n/glossary/de.md",
@@ -1513,11 +2605,25 @@
           "url": "https://github.com/psychedelicare/psy.cards/blob/39f0742bdedbb38a73fee670158eebffe2bd2ae1/packages/shared/i18n/glossary/de.md"
         },
         {
+          "path": "packages/shared/i18n/glossary/es.md",
+          "sha256": "ee7165846e7439b4cffab753be3e44cbdfe027d4957a9674de2673ecfae2b370",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/glossary/es.md"
+        },
+        {
           "path": "packages/shared/i18n/glossary/fr.md",
           "sha256": "aa0db75973c865ff7b7acea6414f7249caa25be29d19d9ca663cc092bea5add6",
           "lastChangedRevision": "39f0742bdedbb38a73fee670158eebffe2bd2ae1",
           "lastChangedAt": "2026-08-16T21:05:52.000Z",
           "url": "https://github.com/psychedelicare/psy.cards/blob/39f0742bdedbb38a73fee670158eebffe2bd2ae1/packages/shared/i18n/glossary/fr.md"
+        },
+        {
+          "path": "packages/shared/i18n/glossary/ga.md",
+          "sha256": "0638433d68d03c7b13f6aeb96bb7487c6d2ce1e733c17b3d048fa9f55040b64d",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/glossary/ga.md"
         },
         {
           "path": "packages/shared/i18n/glossary/it.md",
@@ -1527,39 +2633,81 @@
           "url": "https://github.com/psychedelicare/psy.cards/blob/39f0742bdedbb38a73fee670158eebffe2bd2ae1/packages/shared/i18n/glossary/it.md"
         },
         {
+          "path": "packages/shared/i18n/glossary/pl.md",
+          "sha256": "fec0b497199a7eb7aa70a6bcc8ffc2779222517c8c9dafa5df9915796fad3c93",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/glossary/pl.md"
+        },
+        {
+          "path": "packages/shared/i18n/glossary/pt.md",
+          "sha256": "989b1af8492158496872b37e314b069b6eb2db490decb021c86ea5fc2c2cd3eb",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/glossary/pt.md"
+        },
+        {
           "path": "packages/shared/i18n/translatable-fields.md",
-          "sha256": "944a907726e63f15aa4bb66d7c16fc99d43f0f77d7e0a5be5632686a1bb08c1d",
-          "lastChangedRevision": "39f0742bdedbb38a73fee670158eebffe2bd2ae1",
-          "lastChangedAt": "2026-08-16T21:05:52.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/39f0742bdedbb38a73fee670158eebffe2bd2ae1/packages/shared/i18n/translatable-fields.md"
+          "sha256": "9770b76fb9a51645bb69a8b5acd318f367563e602029447e160127f5eaad953b",
+          "lastChangedRevision": "1a95db59a75517dda623e0e15ccb88b1628ca121",
+          "lastChangedAt": "2026-12-22T09:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/1a95db59a75517dda623e0e15ccb88b1628ca121/packages/shared/i18n/translatable-fields.md"
         },
         {
           "path": "packages/shared/i18n/ui/de.json",
-          "sha256": "0e80b85108e3946feffa4e774bd833f3ce83b1f55757be80310d6ee7a4276e28",
-          "lastChangedRevision": "aec7b170dd18231d64b6318d2201583df989ea1a",
-          "lastChangedAt": "2026-12-22T09:40:04.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/aec7b170dd18231d64b6318d2201583df989ea1a/packages/shared/i18n/ui/de.json"
+          "sha256": "30f2ac126c7f467c8f89be317c7f10129770a67fe9a6c78c267844deaa7ba943",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/ui/de.json"
         },
         {
           "path": "packages/shared/i18n/ui/en.json",
-          "sha256": "458c3cf5f8bfd5fca1534cf27db81504f4d6674dcbc107946cd5f17f4236d231",
-          "lastChangedRevision": "aec7b170dd18231d64b6318d2201583df989ea1a",
-          "lastChangedAt": "2026-12-22T09:40:04.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/aec7b170dd18231d64b6318d2201583df989ea1a/packages/shared/i18n/ui/en.json"
+          "sha256": "2d12f74c28f7609f10ebf387dadb7d53795280cb8b235fce3069813492ba64eb",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/ui/en.json"
+        },
+        {
+          "path": "packages/shared/i18n/ui/es.json",
+          "sha256": "e19f9b5aee80411d648ee81f868f1403f605934b5fcdbd1302dbe5ff0f3ece5e",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/ui/es.json"
         },
         {
           "path": "packages/shared/i18n/ui/fr.json",
-          "sha256": "422170d89715f021dc36d66244a7468ed75d8fa2fdd37e064389dec4359c4b4e",
-          "lastChangedRevision": "aec7b170dd18231d64b6318d2201583df989ea1a",
-          "lastChangedAt": "2026-12-22T09:40:04.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/aec7b170dd18231d64b6318d2201583df989ea1a/packages/shared/i18n/ui/fr.json"
+          "sha256": "d11c1ca5985c97bea77e44d719691861c33e66869ba94244424dd003298bf7b8",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/ui/fr.json"
+        },
+        {
+          "path": "packages/shared/i18n/ui/ga.json",
+          "sha256": "03e9df5ea8f26d519761ecd0185779b25da7c81e6521bb73b953dad85e3df355",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/ui/ga.json"
         },
         {
           "path": "packages/shared/i18n/ui/it.json",
-          "sha256": "55717eeb95a3b485a2923dc1453aa31288f4855312e162388982dc7cec1d33be",
-          "lastChangedRevision": "aec7b170dd18231d64b6318d2201583df989ea1a",
-          "lastChangedAt": "2026-12-22T09:40:04.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/aec7b170dd18231d64b6318d2201583df989ea1a/packages/shared/i18n/ui/it.json"
+          "sha256": "102b668eccd1734092d82eeb1d4eb1eaa7218fdb66bffc002cd09b050d04e250",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/ui/it.json"
+        },
+        {
+          "path": "packages/shared/i18n/ui/pl.json",
+          "sha256": "a8bbfa67691d75297ee8f995956a24b2345493ae1cafb285ad3a75018aa3c8ac",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/ui/pl.json"
+        },
+        {
+          "path": "packages/shared/i18n/ui/pt.json",
+          "sha256": "b33cbbf95a2230fbc2277549a5ac4ccd075a9bab6f043054fe7487296130b7fa",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/ui/pt.json"
         }
       ]
     },
@@ -1612,12 +2760,12 @@
       "limitations": [
         "Safety ratios describe acute lethality of a single substance in a healthy adult without tolerance; they ignore mixing, accidents, mental health and addiction.",
         "Dependence ratings for substances not scored by Nutt et al. are editorial estimates pending review.",
-        "Harm reduction texts and their FR/DE/IT translations are local editorial content and need scientific and language review before print."
+        "Harm reduction texts and their translations are local editorial content and need scientific and language review before print."
       ],
       "inheritedFrom": null,
       "repositoryRevision": null,
       "sourceRevision": null,
-      "dataRevisionAt": "2026-12-22T09:40:04.000Z",
+      "dataRevisionAt": "2026-12-23T16:50:24.000Z",
       "retrievedAt": null,
       "scientificReviewedAt": null,
       "reviewStatus": "not-recorded",
@@ -1631,10 +2779,10 @@
         },
         {
           "path": "packages/shared/data/harm-reduction.json",
-          "sha256": "a7c96ab4a4005ec386cc1a209d77e3b4ad612590779e36491e0086e541f54283",
-          "lastChangedRevision": "d14729a8ff8fd44bc26b2e181076b91d251962af",
-          "lastChangedAt": "2026-10-19T18:12:18.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/d14729a8ff8fd44bc26b2e181076b91d251962af/packages/shared/data/harm-reduction.json"
+          "sha256": "e4c249a7c29244f2fa056a3e705cc44a6a4ca7d3a7ce4bc95fdce5bb81197c81",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/data/harm-reduction.json"
         },
         {
           "path": "packages/shared/data/neuroplasticity.json",
@@ -1717,7 +2865,7 @@
       "inheritedFrom": null,
       "repositoryRevision": null,
       "sourceRevision": null,
-      "dataRevisionAt": "2026-12-22T09:40:04.000Z",
+      "dataRevisionAt": "2026-12-23T16:50:24.000Z",
       "retrievedAt": null,
       "scientificReviewedAt": null,
       "reviewStatus": "not-recorded",
@@ -1738,10 +2886,10 @@
         },
         {
           "path": "packages/shared/data/extensions/sources.json",
-          "sha256": "512351f44d954a3b605fee7c066394f2eeca0371c54b415d23f025a93a81f0cd",
-          "lastChangedRevision": "aec7b170dd18231d64b6318d2201583df989ea1a",
-          "lastChangedAt": "2026-12-22T09:40:04.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/aec7b170dd18231d64b6318d2201583df989ea1a/packages/shared/data/extensions/sources.json"
+          "sha256": "93f66fa7ea271cb1a2152bafe751a5db249ee122f86d8ed3d88e3d2866e9da18",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/data/extensions/sources.json"
         },
         {
           "path": "packages/shared/data/extensions/substances/amanita.json",
@@ -1752,10 +2900,10 @@
         },
         {
           "path": "packages/shared/data/extensions/substances/ibogaine.json",
-          "sha256": "99998da55649e96369adf2e9d052076fa21268dbc842edff7840925316445bd7",
-          "lastChangedRevision": "aec7b170dd18231d64b6318d2201583df989ea1a",
-          "lastChangedAt": "2026-12-22T09:40:04.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/aec7b170dd18231d64b6318d2201583df989ea1a/packages/shared/data/extensions/substances/ibogaine.json"
+          "sha256": "e37a07b3ff0d9bbdd744c16a217c09b867a8ac169ea05b5441b3eb35fc1e9ef8",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/data/extensions/substances/ibogaine.json"
         },
         {
           "path": "packages/shared/data/extensions/substances/kambo.json",
@@ -1815,10 +2963,10 @@
         },
         {
           "path": "packages/shared/data/extensions/substances/salvia.json",
-          "sha256": "0a759d8760570e43b4557cf33085e359b04902f40e00b18bbb2195b5cebf6e45",
-          "lastChangedRevision": "7dc9a03d61203a29cc98411cc4f65f3b2d516f70",
-          "lastChangedAt": "2026-12-21T12:39:32.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/7dc9a03d61203a29cc98411cc4f65f3b2d516f70/packages/shared/data/extensions/substances/salvia.json"
+          "sha256": "1a4f7017a11a54ec3f4d53b114eb621d824e33e4f169a53728eb51815408b53a",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/data/extensions/substances/salvia.json"
         },
         {
           "path": "packages/shared/data/extensions/substances/synthetic-cannabinoids.json",
@@ -1871,10 +3019,10 @@
         },
         {
           "path": "packages/shared/i18n/extensions/de/drugs/ibogaine.json",
-          "sha256": "d430f2a89751eb55339a640f34b05b914ffa9df41fabd925e7c43833498694b8",
-          "lastChangedRevision": "aec7b170dd18231d64b6318d2201583df989ea1a",
-          "lastChangedAt": "2026-12-22T09:40:04.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/aec7b170dd18231d64b6318d2201583df989ea1a/packages/shared/i18n/extensions/de/drugs/ibogaine.json"
+          "sha256": "b28d87d3a220c414efc812a8b612360910f3c55e649157493c1a47cd71881bc6",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/de/drugs/ibogaine.json"
         },
         {
           "path": "packages/shared/i18n/extensions/de/drugs/kambo.json",
@@ -1934,10 +3082,10 @@
         },
         {
           "path": "packages/shared/i18n/extensions/de/drugs/salvia.json",
-          "sha256": "84ca68d3c945bf60ac2198ea45dabd84cf23547f67d2458a0b7bf4b16e5834cf",
-          "lastChangedRevision": "7dc9a03d61203a29cc98411cc4f65f3b2d516f70",
-          "lastChangedAt": "2026-12-21T12:39:32.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/7dc9a03d61203a29cc98411cc4f65f3b2d516f70/packages/shared/i18n/extensions/de/drugs/salvia.json"
+          "sha256": "b2562212de2c8ebdd52c28a0d3c055a97a81249b4bc6f7189822df5155b90a77",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/de/drugs/salvia.json"
         },
         {
           "path": "packages/shared/i18n/extensions/de/drugs/synthetic-cannabinoids.json",
@@ -1962,10 +3110,10 @@
         },
         {
           "path": "packages/shared/i18n/extensions/de/harm-reduction.json",
-          "sha256": "5ca8d4ba1a3860ec09af2f0999174eb56ea723454750b3a65de2832465cdfffc",
-          "lastChangedRevision": "aec7b170dd18231d64b6318d2201583df989ea1a",
-          "lastChangedAt": "2026-12-22T09:40:04.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/aec7b170dd18231d64b6318d2201583df989ea1a/packages/shared/i18n/extensions/de/harm-reduction.json"
+          "sha256": "24097614de6492ff8565f4e5950481288fbb49bd51e3101df260a9c4b1281b32",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/de/harm-reduction.json"
         },
         {
           "path": "packages/shared/i18n/extensions/de/special-class-descriptions.json",
@@ -2018,10 +3166,10 @@
         },
         {
           "path": "packages/shared/i18n/extensions/en/drugs/ibogaine.json",
-          "sha256": "3c36b513ae613fa1d4b9bb0a6ad16a61abd0f12ce0001a844d62c8e94f954393",
-          "lastChangedRevision": "aec7b170dd18231d64b6318d2201583df989ea1a",
-          "lastChangedAt": "2026-12-22T09:40:04.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/aec7b170dd18231d64b6318d2201583df989ea1a/packages/shared/i18n/extensions/en/drugs/ibogaine.json"
+          "sha256": "4353ab056890f7df6b72a149f6fb811ddd57cc77f90280230810e267fa6f5a5e",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/en/drugs/ibogaine.json"
         },
         {
           "path": "packages/shared/i18n/extensions/en/drugs/kambo.json",
@@ -2081,10 +3229,10 @@
         },
         {
           "path": "packages/shared/i18n/extensions/en/drugs/salvia.json",
-          "sha256": "b1b7ae8f64ff1f7612e2568f11014f68b760e4360e0e2f7e56a044f4ff4bcefd",
-          "lastChangedRevision": "7dc9a03d61203a29cc98411cc4f65f3b2d516f70",
-          "lastChangedAt": "2026-12-21T12:39:32.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/7dc9a03d61203a29cc98411cc4f65f3b2d516f70/packages/shared/i18n/extensions/en/drugs/salvia.json"
+          "sha256": "f69bbc911af7c6fbd36b43ba0ec3cf11a4e640a52253d721bdb913bc1dd07ef0",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/en/drugs/salvia.json"
         },
         {
           "path": "packages/shared/i18n/extensions/en/drugs/synthetic-cannabinoids.json",
@@ -2109,10 +3257,10 @@
         },
         {
           "path": "packages/shared/i18n/extensions/en/harm-reduction.json",
-          "sha256": "a1d7acc469623135a2dd5c58c1ec66b5eddc0f575baed3c8fa07fbdf2cd53cdc",
-          "lastChangedRevision": "aec7b170dd18231d64b6318d2201583df989ea1a",
-          "lastChangedAt": "2026-12-22T09:40:04.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/aec7b170dd18231d64b6318d2201583df989ea1a/packages/shared/i18n/extensions/en/harm-reduction.json"
+          "sha256": "9159f07d3a2a506f9ae390f10d6b5409c9e9e57b9190790db8ee1bed19faf363",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/en/harm-reduction.json"
         },
         {
           "path": "packages/shared/i18n/extensions/en/special-class-descriptions.json",
@@ -2134,6 +3282,153 @@
           "lastChangedRevision": "aec7b170dd18231d64b6318d2201583df989ea1a",
           "lastChangedAt": "2026-12-22T09:40:04.000Z",
           "url": "https://github.com/psychedelicare/psy.cards/blob/aec7b170dd18231d64b6318d2201583df989ea1a/packages/shared/i18n/extensions/en/special-harm-reduction.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/es/class-descriptions.json",
+          "sha256": "e9335061403195b58d38652a213d317c71dd51cb7a27e295f36f4c41bcd9b125",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/es/class-descriptions.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/es/combo-notes.json",
+          "sha256": "9b6826cfe93ac17d59815e1ac5cd1474d7e19c254bef70da7119c5585e7702cb",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/es/combo-notes.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/es/drug-labels.json",
+          "sha256": "d545759ea02ca2936073e5121e01b7b6c6826dc5d052089a53f5b5cab9fea54d",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/es/drug-labels.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/es/drugs/amanita.json",
+          "sha256": "44b489e0790d313c6cc03fdc20939f3da0069332ef00631d8790b7682b22d10f",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/es/drugs/amanita.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/es/drugs/ibogaine.json",
+          "sha256": "5fd02711034d48287da2bf93ae0e9e6cf1f42727072fa83a91dbc1e385f9e81f",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/es/drugs/ibogaine.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/es/drugs/kambo.json",
+          "sha256": "52546f0aedfdd6b066b9cae20521923ce33327f58eb509e03032d5a26b35941a",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/es/drugs/kambo.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/es/drugs/kanna.json",
+          "sha256": "2ef092f2c0c49f3db27cc78c6dc26cf78343abd1fc83c1d1f0b99f3cfa77c5cc",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/es/drugs/kanna.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/es/drugs/kava.json",
+          "sha256": "9010eae196614bfb88c26b93cde50fc8786729d60cc87697fa8faad79cb84f75",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/es/drugs/kava.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/es/drugs/kratom.json",
+          "sha256": "8402067c9349d1068d405b7afeae9ba8e052e2a70a826ad1cc9216e78161af38",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/es/drugs/kratom.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/es/drugs/methylphenidate.json",
+          "sha256": "d5c7b700877b07f72f453a53f3d67dc4b35727b8cd1e07a7543706a771182b66",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/es/drugs/methylphenidate.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/es/drugs/pcp.json",
+          "sha256": "a86320ad3b86c7a576092cbd0c279ff51b54888308170e179397608eb79814dd",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/es/drugs/pcp.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/es/drugs/poppers.json",
+          "sha256": "c627892aaf03679ab13187e3e6afc01a105fd9a8965950a82494e974f406d92c",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/es/drugs/poppers.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/es/drugs/pregabalin.json",
+          "sha256": "212211cf9c2cb9124bb9a20b0828b811ab3cf178c42baa6b3993abd1ebed07dc",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/es/drugs/pregabalin.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/es/drugs/salvia.json",
+          "sha256": "00b0c9170b3c0522fcdc9cdd17dc53b52154435d5933663c2bd2958616c91b3e",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/es/drugs/salvia.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/es/drugs/synthetic-cannabinoids.json",
+          "sha256": "d53615fd7a82e38fa19fad460660e1264545bde826a6e1e9ac97ae6fdd126614",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/es/drugs/synthetic-cannabinoids.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/es/drugs/tusi.json",
+          "sha256": "5c4d733a758498bad26627caf1425faedd927530158e02c52fdb510b4effb981",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/es/drugs/tusi.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/es/drugs/x-mmc.json",
+          "sha256": "29fcab124ea03154047f1419b8b6ead38798c84b61366519fb1862b78aaa2517",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/es/drugs/x-mmc.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/es/harm-reduction.json",
+          "sha256": "875765128de831de49dedab2d83dc1e0358c278288d05b2087fde02a36dae167",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/es/harm-reduction.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/es/special-class-descriptions.json",
+          "sha256": "d8263fc97b3a7723e9a925b1289470388ac31783c8d92f3ecbda0a69ad6d474e",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/es/special-class-descriptions.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/es/special-drug-labels.json",
+          "sha256": "47bdc25bdc97342fe4817c3ab479a3fd5bb909befbbac641deadb8a33dedd519",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/es/special-drug-labels.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/es/special-harm-reduction.json",
+          "sha256": "f9e49d209b0ddd72ab4f40b972830cf86ae6081890a335aec66a3eee2c6c1cb5",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/es/special-harm-reduction.json"
         },
         {
           "path": "packages/shared/i18n/extensions/fr/class-descriptions.json",
@@ -2165,10 +3460,10 @@
         },
         {
           "path": "packages/shared/i18n/extensions/fr/drugs/ibogaine.json",
-          "sha256": "8b17e848f2e237bef3a7e30439105fb436a0a3f0299fd3ab2f4f622b02961891",
-          "lastChangedRevision": "aec7b170dd18231d64b6318d2201583df989ea1a",
-          "lastChangedAt": "2026-12-22T09:40:04.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/aec7b170dd18231d64b6318d2201583df989ea1a/packages/shared/i18n/extensions/fr/drugs/ibogaine.json"
+          "sha256": "326e8a3eeca4665536e02c66797c872cd1f9d5430c0ebe57d085ed2718e1d1c3",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/fr/drugs/ibogaine.json"
         },
         {
           "path": "packages/shared/i18n/extensions/fr/drugs/kambo.json",
@@ -2228,10 +3523,10 @@
         },
         {
           "path": "packages/shared/i18n/extensions/fr/drugs/salvia.json",
-          "sha256": "b799766e3ab20be7bb015329978423181be7c36d5aa44409ecea7cad7f557ece",
-          "lastChangedRevision": "7dc9a03d61203a29cc98411cc4f65f3b2d516f70",
-          "lastChangedAt": "2026-12-21T12:39:32.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/7dc9a03d61203a29cc98411cc4f65f3b2d516f70/packages/shared/i18n/extensions/fr/drugs/salvia.json"
+          "sha256": "0bc30f298ea8166d3c0d43b9dc16a0c03421030d2bb980f43066b91cf59c3b8c",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/fr/drugs/salvia.json"
         },
         {
           "path": "packages/shared/i18n/extensions/fr/drugs/synthetic-cannabinoids.json",
@@ -2256,10 +3551,10 @@
         },
         {
           "path": "packages/shared/i18n/extensions/fr/harm-reduction.json",
-          "sha256": "620b5762b065b15b39529143c0bd9f3e25816418f5f3f71dca8094f006da1c72",
-          "lastChangedRevision": "aec7b170dd18231d64b6318d2201583df989ea1a",
-          "lastChangedAt": "2026-12-22T09:40:04.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/aec7b170dd18231d64b6318d2201583df989ea1a/packages/shared/i18n/extensions/fr/harm-reduction.json"
+          "sha256": "b8459ecba2ac529d0a652e062d692bef22366f7fbbc5cc681955f2bcaf53d624",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/fr/harm-reduction.json"
         },
         {
           "path": "packages/shared/i18n/extensions/fr/special-class-descriptions.json",
@@ -2281,6 +3576,153 @@
           "lastChangedRevision": "aec7b170dd18231d64b6318d2201583df989ea1a",
           "lastChangedAt": "2026-12-22T09:40:04.000Z",
           "url": "https://github.com/psychedelicare/psy.cards/blob/aec7b170dd18231d64b6318d2201583df989ea1a/packages/shared/i18n/extensions/fr/special-harm-reduction.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/ga/class-descriptions.json",
+          "sha256": "bf98c8f45b2de0c3df7a9b6090532c44e56001c59820690e64b23059300cbc4b",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/ga/class-descriptions.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/ga/combo-notes.json",
+          "sha256": "9d9877916e80ac7a11eead96d4b5796fe15fdce6a237b9b257cc6bb2f233cb93",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/ga/combo-notes.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/ga/drug-labels.json",
+          "sha256": "f4b8682885217c31f7bb78eb4c6cdb0e6f19528097d0269d8fc029232a90b36c",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/ga/drug-labels.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/ga/drugs/amanita.json",
+          "sha256": "31a3a57c87a815e1b5fd7ffd9996a347237d7fafec19322ee018129d8eb129ab",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/ga/drugs/amanita.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/ga/drugs/ibogaine.json",
+          "sha256": "9d78e0ed74cb8ee2e4e0b3337018e311a31556ee67e37166aed639cf5fde5ac2",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/ga/drugs/ibogaine.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/ga/drugs/kambo.json",
+          "sha256": "51c913a45184bae15e2e48f8597bc62f1786140f55087ae1902913a58b622488",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/ga/drugs/kambo.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/ga/drugs/kanna.json",
+          "sha256": "73397b8e0287e6d737e66316d4c08bddcf943740b8cbea951e36c75a834b9c0a",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/ga/drugs/kanna.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/ga/drugs/kava.json",
+          "sha256": "1185495466f3cdaddc92db206150445d70db3ab09f1b81b1792b2878df323c03",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/ga/drugs/kava.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/ga/drugs/kratom.json",
+          "sha256": "24e28c816545bf7bb2f4ab72b5031c618e33710c7c91b8b504c86eceaf07d65f",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/ga/drugs/kratom.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/ga/drugs/methylphenidate.json",
+          "sha256": "900a6641f615d0a2bc1690b5c0715c32ddb88d1d83c87adef9a7ea50e1d38c9f",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/ga/drugs/methylphenidate.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/ga/drugs/pcp.json",
+          "sha256": "30ffedde973d4aa8936c40a50d3b30bc6b6680ec2247c5daab2cec98d5efda52",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/ga/drugs/pcp.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/ga/drugs/poppers.json",
+          "sha256": "316e0d98f05f339637e434ee67da2436623a4455ea0ae024a0d110c922dd857d",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/ga/drugs/poppers.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/ga/drugs/pregabalin.json",
+          "sha256": "bce7898158d0c00e1f0a041717c4401a702f49ebe4b62a5284e14a587c445e2b",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/ga/drugs/pregabalin.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/ga/drugs/salvia.json",
+          "sha256": "206c49c140a36a64966ff994a015c0fab1810ca4ab302c176dd7edef9fdb8765",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/ga/drugs/salvia.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/ga/drugs/synthetic-cannabinoids.json",
+          "sha256": "4cb07c28c822338bb555c7be887714da4b8f5e85c1f26da64485bfe6085509f7",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/ga/drugs/synthetic-cannabinoids.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/ga/drugs/tusi.json",
+          "sha256": "1f194fec793f0f47018816a1a1ae0a8cd333a770a4d3c60a525b700f0214c208",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/ga/drugs/tusi.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/ga/drugs/x-mmc.json",
+          "sha256": "12bef6d3fea755c1c8e41a86c28cc8810cfd607927e146947026cb047faa810b",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/ga/drugs/x-mmc.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/ga/harm-reduction.json",
+          "sha256": "e81821ba90fd78f5d1470a83763673683f11d50f18a062693435bb696eed993c",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/ga/harm-reduction.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/ga/special-class-descriptions.json",
+          "sha256": "527fe7ec6f1327074560f179e100a68db353fc3430c9de1388b48425bf215af2",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/ga/special-class-descriptions.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/ga/special-drug-labels.json",
+          "sha256": "ffcd1d0a72d15bb0fa242d6e22bcb1347c379f98161d1ca86b6a6abfb23c1906",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/ga/special-drug-labels.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/ga/special-harm-reduction.json",
+          "sha256": "e6a947a668260ea16197c5aa311205dacc3525c51b98697c8b21eb548205d8af",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/ga/special-harm-reduction.json"
         },
         {
           "path": "packages/shared/i18n/extensions/it/class-descriptions.json",
@@ -2312,10 +3754,10 @@
         },
         {
           "path": "packages/shared/i18n/extensions/it/drugs/ibogaine.json",
-          "sha256": "9486d7f5bc4177f583367a5d304a0c49dc0750f3a6192089b658f348bfcb412e",
-          "lastChangedRevision": "aec7b170dd18231d64b6318d2201583df989ea1a",
-          "lastChangedAt": "2026-12-22T09:40:04.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/aec7b170dd18231d64b6318d2201583df989ea1a/packages/shared/i18n/extensions/it/drugs/ibogaine.json"
+          "sha256": "20c6a98916843f1c39c5f368125409792bcdd681358097d8756b03496d7a3fc4",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/it/drugs/ibogaine.json"
         },
         {
           "path": "packages/shared/i18n/extensions/it/drugs/kambo.json",
@@ -2375,10 +3817,10 @@
         },
         {
           "path": "packages/shared/i18n/extensions/it/drugs/salvia.json",
-          "sha256": "7478532eb195328ea453389d0bc49d5bffd7f7f5cac88bf8e99c27c6a751e3e9",
-          "lastChangedRevision": "7dc9a03d61203a29cc98411cc4f65f3b2d516f70",
-          "lastChangedAt": "2026-12-21T12:39:32.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/7dc9a03d61203a29cc98411cc4f65f3b2d516f70/packages/shared/i18n/extensions/it/drugs/salvia.json"
+          "sha256": "3bcfc2eec665ad994146f58cfd9b7de4ca96d4b38d9ee432b8b227f80e9699cb",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/it/drugs/salvia.json"
         },
         {
           "path": "packages/shared/i18n/extensions/it/drugs/synthetic-cannabinoids.json",
@@ -2403,10 +3845,10 @@
         },
         {
           "path": "packages/shared/i18n/extensions/it/harm-reduction.json",
-          "sha256": "4a8cb0e05c54e5888ea38cf7b5ec1c52e2e9ffe11f3491d21c16b411366e67e3",
-          "lastChangedRevision": "aec7b170dd18231d64b6318d2201583df989ea1a",
-          "lastChangedAt": "2026-12-22T09:40:04.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/aec7b170dd18231d64b6318d2201583df989ea1a/packages/shared/i18n/extensions/it/harm-reduction.json"
+          "sha256": "01f0174d82d23032b0a1fafa91a6b29b24433e4eb63f6520b8032e12f2eddca1",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/it/harm-reduction.json"
         },
         {
           "path": "packages/shared/i18n/extensions/it/special-class-descriptions.json",
@@ -2428,6 +3870,300 @@
           "lastChangedRevision": "aec7b170dd18231d64b6318d2201583df989ea1a",
           "lastChangedAt": "2026-12-22T09:40:04.000Z",
           "url": "https://github.com/psychedelicare/psy.cards/blob/aec7b170dd18231d64b6318d2201583df989ea1a/packages/shared/i18n/extensions/it/special-harm-reduction.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/pl/class-descriptions.json",
+          "sha256": "db087cf645e401335bb769b32baa3b7997ac61a3272b648a2c7018013ad76498",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/pl/class-descriptions.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/pl/combo-notes.json",
+          "sha256": "92b543d7190d2cbf0a7a4875c9494a321745e6f90b3a60f41a750f880378f913",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/pl/combo-notes.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/pl/drug-labels.json",
+          "sha256": "efd7e3565d7c908c43405ee0e3d7673f5ec79ecb406da08158e79181394d0b89",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/pl/drug-labels.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/pl/drugs/amanita.json",
+          "sha256": "20117f9bfd5536801b70a755277f3db634c4afc48cd040a7081702d0bae7efc4",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/pl/drugs/amanita.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/pl/drugs/ibogaine.json",
+          "sha256": "591e2a32ae16bfaa6a1160e58da9172f6ae3eaf0516d4550ab55796c14d0720b",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/pl/drugs/ibogaine.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/pl/drugs/kambo.json",
+          "sha256": "eae3a7d264c4071526cadc2b30c1a50eb203384cd63ef77047c066e11a374d88",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/pl/drugs/kambo.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/pl/drugs/kanna.json",
+          "sha256": "12a527cf5a4c39ed568bea4d7b2d7e1fa92928e97ded630810bc23d05066f2de",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/pl/drugs/kanna.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/pl/drugs/kava.json",
+          "sha256": "523b43c02c06b40c6de833cde09bea8ee2c8cb2bb9d4f6a4e32e73fa03f78eec",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/pl/drugs/kava.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/pl/drugs/kratom.json",
+          "sha256": "c87d40a640aef2163551273603bea7672d82ed166937089c121632420205bd4c",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/pl/drugs/kratom.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/pl/drugs/methylphenidate.json",
+          "sha256": "4681649b29ad92f5605b57c4d3aea6f14dfbb2091fdbfbd6c27b22031ac4d240",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/pl/drugs/methylphenidate.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/pl/drugs/pcp.json",
+          "sha256": "7900be5bee7754eaa3c8e1d5aa7d8b37314be7baae0f09e9c723b9e5ed7b513f",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/pl/drugs/pcp.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/pl/drugs/poppers.json",
+          "sha256": "c364df0f755cde556f490da5fffacf29c87ed3448b24688a0de05a6883630d06",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/pl/drugs/poppers.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/pl/drugs/pregabalin.json",
+          "sha256": "15a62fa6cda3387d7bab507fbe84d31299b1abc08aa5fa57238a78bf46f1e602",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/pl/drugs/pregabalin.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/pl/drugs/salvia.json",
+          "sha256": "048f2f62fd9d6f1874159cd71d562f01df76a00a18ca0d6bea585c9922f33505",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/pl/drugs/salvia.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/pl/drugs/synthetic-cannabinoids.json",
+          "sha256": "9c5b2dda1188864c6fb09598601348493cf29f31bb2ba4d391cc39aee17d44c7",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/pl/drugs/synthetic-cannabinoids.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/pl/drugs/tusi.json",
+          "sha256": "1869b1e4265eaaaec6d7822d376f214f8094f01c7363f78f7825a05f88e39380",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/pl/drugs/tusi.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/pl/drugs/x-mmc.json",
+          "sha256": "75d950b31108a64a05260ee895fb5e6ad2a408ea756b18b69291ae980372fa64",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/pl/drugs/x-mmc.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/pl/harm-reduction.json",
+          "sha256": "c0dcbbff29b39208d13ac29e9e1896a0010ae302f3656c9564e0999de269a4a4",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/pl/harm-reduction.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/pl/special-class-descriptions.json",
+          "sha256": "cc568579f00107468c38888892380f491f03ead962ea2bc8fc4e9dd67fe9822d",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/pl/special-class-descriptions.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/pl/special-drug-labels.json",
+          "sha256": "ffcd1d0a72d15bb0fa242d6e22bcb1347c379f98161d1ca86b6a6abfb23c1906",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/pl/special-drug-labels.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/pl/special-harm-reduction.json",
+          "sha256": "1b6734984f140eafb260562f3a955019851869793848a8de065ee2d833c1d735",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/pl/special-harm-reduction.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/pt/class-descriptions.json",
+          "sha256": "ea062725cfb1e923efddce2bf08b8021fb89910e316567602003ea1745c40dd8",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/pt/class-descriptions.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/pt/combo-notes.json",
+          "sha256": "8f6da00bf6956ea379f534c2bb67981fbb28b48b435e06c063eb0e4eaf6f6174",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/pt/combo-notes.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/pt/drug-labels.json",
+          "sha256": "1e696db00fda4b0c195a3dc34ac6593e509f614ec8b58a3f78132137352d5b9b",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/pt/drug-labels.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/pt/drugs/amanita.json",
+          "sha256": "ac8ef1eb58607fc1993934edcfd2e82c73f88b960cb00f7420ff25fdc74d0061",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/pt/drugs/amanita.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/pt/drugs/ibogaine.json",
+          "sha256": "af3a7cb70f2a95e60f74e615203d1a0f58561bd010c59ca97c7cfa639969f87b",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/pt/drugs/ibogaine.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/pt/drugs/kambo.json",
+          "sha256": "ea92c0ff70a63b1509c8c0720900201824e6276b5a573ea15ca2b95b6d5f32fe",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/pt/drugs/kambo.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/pt/drugs/kanna.json",
+          "sha256": "bc1de0790d63e95f881fdf6ca0427468d34600bee7310bca90286cfbbde745b5",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/pt/drugs/kanna.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/pt/drugs/kava.json",
+          "sha256": "00ce9e03ebb9731c4e18f8e0d3c8d64186692425cbf9ba2a5de0d60e07920c35",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/pt/drugs/kava.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/pt/drugs/kratom.json",
+          "sha256": "e0597d49b01875a0a6781a02e0bcc117da99a80108159750ca58f1e8d7bfccb5",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/pt/drugs/kratom.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/pt/drugs/methylphenidate.json",
+          "sha256": "b206de619e58736542c3a1fc336712db6902e6e3317e3bd5059a379eb67506c6",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/pt/drugs/methylphenidate.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/pt/drugs/pcp.json",
+          "sha256": "5add9eec24f357d382cdcb7d399b90840071060be786612a8147f77b174068c1",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/pt/drugs/pcp.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/pt/drugs/poppers.json",
+          "sha256": "2da7a1e21aa9c9d5d4a3ac7f7a542caa67dbbc5cc116ecc36264c165dc3fadb3",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/pt/drugs/poppers.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/pt/drugs/pregabalin.json",
+          "sha256": "b0df705158d30dad9ded75545d121594a4e83d5fc6d69eef47423bf0a9883fc4",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/pt/drugs/pregabalin.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/pt/drugs/salvia.json",
+          "sha256": "51a2d5d2c13255253072119085f006d125388082ef2ea0be5cdb72f8eba4c469",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/pt/drugs/salvia.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/pt/drugs/synthetic-cannabinoids.json",
+          "sha256": "33fb378625a79044af259b75537671cf6744ca38ffea5cb5a6ae05b8b6936027",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/pt/drugs/synthetic-cannabinoids.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/pt/drugs/tusi.json",
+          "sha256": "0b2c72cfa0a0a676fe32e8e566049977b8fcdbbc185cc7ff007bc77b37538b73",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/pt/drugs/tusi.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/pt/drugs/x-mmc.json",
+          "sha256": "d90fe2995b2c416519d7fb34a853ba16428460413d8b813138a2a7959fca9eba",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/pt/drugs/x-mmc.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/pt/harm-reduction.json",
+          "sha256": "1821de80af9fee2e5beb735b12848a2ff404d7b9c43eeedb6899da3e34c20c0b",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/pt/harm-reduction.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/pt/special-class-descriptions.json",
+          "sha256": "8e58d8a480a8a815a5057f969485d8d826546602ced4b0d16a4884f26e9c1133",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/pt/special-class-descriptions.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/pt/special-drug-labels.json",
+          "sha256": "ffcd1d0a72d15bb0fa242d6e22bcb1347c379f98161d1ca86b6a6abfb23c1906",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/pt/special-drug-labels.json"
+        },
+        {
+          "path": "packages/shared/i18n/extensions/pt/special-harm-reduction.json",
+          "sha256": "66fbc846a480576cafcd756ee409552561cc45c63185959d38c68897390fd583",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/extensions/pt/special-harm-reduction.json"
         }
       ]
     },
@@ -2453,7 +4189,7 @@
       "licenseStatement": "No separate license statement recorded here.",
       "repositoryRevision": null,
       "sourceRevision": null,
-      "dataRevisionAt": "2026-12-17T14:43:04.000Z",
+      "dataRevisionAt": "2026-12-23T16:50:24.000Z",
       "retrievedAt": null,
       "scientificReviewedAt": null,
       "reviewStatus": "not-recorded",
@@ -2467,10 +4203,10 @@
         },
         {
           "path": "packages/shared/i18n/content/en/subjective-effects.json",
-          "sha256": "c215a214a1dd7810567e0cf5415effc4a0c707287ff16450e1341ce5f3c09b8e",
-          "lastChangedRevision": "6057db4798d7e0ec22859d10c214f24b07b58e0d",
-          "lastChangedAt": "2026-12-17T14:43:04.000Z",
-          "url": "https://github.com/psychedelicare/psy.cards/blob/6057db4798d7e0ec22859d10c214f24b07b58e0d/packages/shared/i18n/content/en/subjective-effects.json"
+          "sha256": "fc57333c5595563b70e200bade805a9e92ab74a86ffe090245c06b8204cf9573",
+          "lastChangedRevision": "be52decc4105bad50274541ec667832fecef0c92",
+          "lastChangedAt": "2026-12-23T16:50:24.000Z",
+          "url": "https://github.com/psychedelicare/psy.cards/blob/be52decc4105bad50274541ec667832fecef0c92/packages/shared/i18n/content/en/subjective-effects.json"
         }
       ]
     },
