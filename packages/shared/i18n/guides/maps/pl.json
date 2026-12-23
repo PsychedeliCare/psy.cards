@@ -1,0 +1,302 @@
+{
+  "hub": {
+    "title": "Przewodniki",
+    "metaDescription": "Dłuższe teksty o redukcji szkód, przygotowane na telefon: otwórz rozdział jako kartę, odhacz punkty na liście, sprawdź hasło.",
+    "lede": "Dłuższe teksty, przygotowane na telefon. Otwórz rozdział jako kartę, odhacz punkty na liście, sprawdź hasło.",
+    "open": "Otwórz przewodnik",
+    "foot": "Przewodniki to adaptacje cudzych prac. Każdy podaje źródło i licencję.",
+    "guides": {
+      "maps": {
+        "title": "Podręcznik wsparcia psychodelicznego",
+        "tagline": "Jak stworzyć i prowadzić strefę opieki na festiwalu i jak towarzyszyć komuś w trudnym doświadczeniu.",
+        "source": "MAPS · 2. wydanie, 2017",
+        "facts": [
+          "Rozdziały: {chapters}",
+          "{minutes} min czytania",
+          "Listy kontrolne: {checklists}"
+        ]
+      },
+      "chemsex": {
+        "title": "Chemsex: substancje, działanie i interakcje",
+        "tagline": "Interaktywna prezentacja: główne substancje używane w chemseksie, farmakologia, połączenia wysokiego ryzyka, objawy alarmowe i wsparcie.",
+        "source": "Uli Mühlan · UPK Basel",
+        "facts": [
+          "Slajdy: {slides}",
+          "Cytowane prace: {papers}",
+          "Interaktywna prezentacja"
+        ]
+      }
+    }
+  },
+  "meta": {
+    "title": "Podręcznik wsparcia psychodelicznego, wersja interaktywna · psy.cards",
+    "description": "Skrócona, interaktywna wersja podręcznika MAPS „The Manual of Psychedelic Support”: rozdziały jako karty, listy do odhaczania, karty przypadków i wyszukiwarka nazw ulicznych."
+  },
+  "hero": {
+    "kicker": "Przewodnik · na podstawie MAPS",
+    "title": "Podręcznik wsparcia psychodelicznego",
+    "sub": "Praktyczny przewodnik po tworzeniu i prowadzeniu opieki psychodelicznej (psycare) na festiwalach muzycznych i innych wydarzeniach.",
+    "lead": "Podręcznik MAPS z 2017 roku ma prawie 400 stron. To jego skrócona wersja do pracy w terenie: każdy rozdział otwiera się jako karta, punkty list można odhaczać, a substancje mają odnośniki do swoich kart.",
+    "start": "Zacznij od zasad",
+    "resume": "Kontynuuj: {chapter}",
+    "original": "Oryginalny podręcznik",
+    "facts": [
+      "Rozdziały: {chapters}",
+      "Łącznie {minutes} min",
+      "Listy kontrolne: {checklists}",
+      "Przypadki: {cases}"
+    ],
+    "progress": "Przeczytane: {done} z {total}",
+    "attribution": "Na podstawie The Manual of Psychedelic Support, 2. wydanie (MAPS, 2017), na licencji CC BY-NC 4.0."
+  },
+  "nav": {
+    "label": "Części przewodnika",
+    "essentials": "Podstawy",
+    "chapters": "Rozdziały",
+    "toolkit": "Narzędzia",
+    "credits": "Źródło"
+  },
+  "search": {
+    "label": "Szukaj w przewodniku",
+    "placeholder": "Szukaj w przewodniku: przekazanie, koce, GHB…",
+    "empty": "Brak wyników dla „{query}”.",
+    "count": "Miejsca: {count}",
+    "one": "1 miejsce"
+  },
+  "essentials": {
+    "kicker": "Podstawy",
+    "title": "Osiem rzeczy, o których warto pamiętać",
+    "lead": "Sedno podręcznika na chwile, gdy nie ma czasu na czytanie. Otwórz kartę.",
+    "try": "Rób tak",
+    "avoid": "Unikaj",
+    "more": "Przeczytaj rozdział",
+    "cards": [
+      {
+        "title": "Towarzysz, nie prowadź",
+        "line": "Bądź obok. Nie kieruj.",
+        "body": "Osoba wspierająca to spokojna, kompetentna obecność, a nie przewodnik. Nigdy nie chodzi o narzucanie swoich przekonań ani o prowadzenie gościa do jakiegoś celu. Chodzi o to, by być obok, słuchać i chronić, gdy gość przez to przechodzi.",
+        "try": [
+          "Rozmawiaj z gościem jak z równym sobie.",
+          "Zachowaj własne doświadczenia i przekonania dla siebie, chyba że gość wyraźnie o nie zapyta.",
+          "Pamiętaj, że gość może odejść w każdej chwili i z każdego powodu."
+        ],
+        "avoid": [
+          "Protekcjonalny ton i nadskakiwanie gościowi.",
+          "Opieka nad kimś, gdy twój własny stan świadomości jest zmieniony."
+        ]
+      },
+      {
+        "title": "Najpierw proste potrzeby",
+        "line": "Woda, cień, ciepło, odpoczynek.",
+        "body": "Pierwszy cel to doraźne potrzeby gościa. Ich zaspokojenie często uspokaja kogoś, kto przychodzi w pobudzeniu lub lęku, i pokazuje, że będzie traktowany z szacunkiem.",
+        "try": [
+          "Przedstaw jedną osobę wspierającą, która zostanie z gościem.",
+          "Zaproponuj wodę oraz prostą przekąskę, jeśli gość jest głodny lub ma mdłości.",
+          "Znajdź chłodne miejsce z ruchem powietrza albo koce i ciepłe ubrania.",
+          "Powiedz, gdzie są toalety."
+        ],
+        "avoid": [
+          "Zostawianie gościa samego, bo leży nieruchomo z zamkniętymi oczami. Może przestać oddychać albo zwymiotować i się zachłysnąć."
+        ]
+      },
+      {
+        "title": "Naprawdę słuchaj",
+        "line": "Pełna uwaga. Bez sprzeczania się.",
+        "body": "Wielu gościom pomaga już sama spokojna rozmowa z kimś, kto naprawdę słucha. Osoba w stanie poszerzonej świadomości jest bardzo wyczulona na twoje reakcje i może odmówić dalszej pomocy, jeśli poczuje się zlekceważona.",
+        "try": [
+          "Odpowiadaj na to, co słyszysz od gościa, i sprawdzaj, czy dobrze rozumiesz.",
+          "Zapytaj, jak według gościa wyglądałby dobry finał.",
+          "Zaproponuj powolne, głębokie oddechy, ruch, rysowanie albo spacer na zewnątrz."
+        ],
+        "avoid": [
+          "Udawanie, że słuchasz, albo słuchanie jednym uchem.",
+          "Powtarzanie słów gościa jak papuga. Może to zabrzmieć jak kpina.",
+          "Spieranie się z twierdzeniami, które brzmią dziwacznie."
+        ]
+      },
+      {
+        "title": "Trudne nie znaczy złe",
+        "line": "To minie. Karmi się strachem.",
+        "body": "Ciężkie doświadczenie nie musi być złe, a może okazać się przemieniające. Cierpienie często bierze się z walki o zachowanie kontroli. Zmianę przynosi usunięcie strachu i oporu.",
+        "try": [
+          "„Jesteś w bezpiecznym miejscu i nikt nie będzie cię tu oceniać”.",
+          "„Czujesz się tak przez zażytą substancję”.",
+          "„To stan przejściowy. Najprawdopodobniej w ciągu kilku godzin poczujesz się dobrze”."
+        ],
+        "avoid": [
+          "Obiecywanie szybkiego rozwiązania. Przez intensywne doświadczenie zwykle trzeba przejść."
+        ]
+      },
+      {
+        "title": "Masz wątpliwości? Wezwij personel medyczny",
+        "line": "Drogi oddechowe, oddech, serce, krążenie.",
+        "body": "Problemy zdrowotne i psychiczne trudno czasem odróżnić od działania substancji. Każdą obawę o drogi oddechowe, oddech, serce lub krążenie natychmiast zgłoś personelowi medycznemu. Gdy gość mówi, że umiera, trzeba go zbadać, nigdy tego nie bagatelizuj.",
+        "try": [
+          "Zapytaj, co gość zażył, zjadł i wypił oraz co czuje w ciele.",
+          "Jeśli udało ci się nawiązać z gościem kontakt, idź z nim do personelu medycznego i w miarę możliwości zostań.",
+          "Natychmiast poproś o pomoc specjalistów zdrowia psychicznego, jeśli gość może zrobić krzywdę sobie lub innym."
+        ],
+        "avoid": [
+          "Przeszkadzanie personelowi medycznemu albo samodzielne decydowanie o lekach."
+        ]
+      },
+      {
+        "title": "Najpierw zapytaj, zachowaj dyskrecję",
+        "line": "Zgoda przed dotykiem. Poufność zawsze.",
+        "body": "Goście są często w stanie szczególnej bezbronności i mogą nie być w stanie wyrazić zgody tak jak zwykle. Traktuj ich z taką troską, jakiej chcesz dla własnej rodziny.",
+        "try": [
+          "Zapytaj, zanim w jakikolwiek sposób dotkniesz gościa.",
+          "Zapytaj, zanim użyjesz jakiejś szczególnej techniki, i przyjmij odmowę.",
+          "Wszystko, co widzisz i słyszysz, zachowaj w poufności."
+        ],
+        "avoid": [
+          "Jakiekolwiek zaloty wobec gościa. Jeśli to gość je podejmuje, taktownie je odsuń."
+        ]
+      },
+      {
+        "title": "Zadbaj o siebie",
+        "line": "Przekaż opiekę, zanim opadniesz z sił.",
+        "body": "To wymagająca praca. Nie da się być w pełni dla innych, ignorując własne potrzeby.",
+        "try": [
+          "Podczas zmiany pij wodę, jedz i rozciągaj się.",
+          "Gdy tracisz spokój, cierpliwość lub dobre nastawienie, poproś inną osobę wspierającą o przejęcie opieki i przed odejściem przedstaw ją gościowi.",
+          "Zapisz, co musi wiedzieć następna zmiana."
+        ],
+        "avoid": [
+          "Stosowanie umiejętności, których nie masz."
+        ]
+      },
+      {
+        "title": "Kiedy towarzyszenie się kończy",
+        "line": "Agresja oznacza: wezwij pomoc.",
+        "body": "Bądź w gotowości, by przyjąć wszystko, co się pojawi, i z tym pracować, dopóki niczyje bezpieczeństwo nie jest zagrożone.",
+        "try": [
+          "Przy gościu głośnym lub agresywnym słownie zachowaj spokój i pewność siebie. Poproś, by mówił ciszej, albo wyjdź z nim na zewnątrz.",
+          "Jeśli gość staje się agresywny fizycznie, natychmiast wezwij na pomoc inne osoby wspierające i zastosuj plan wzywania pomocy z zewnątrz."
+        ],
+        "avoid": [
+          "Dalsze towarzyszenie, gdy gość zaczyna stosować przemoc. Potrzebna jest interwencja."
+        ]
+      }
+    ]
+  },
+  "chapters": {
+    "kicker": "Podręcznik",
+    "title": "Rozdziały",
+    "lead": "Każdy zajmuje kilka minut. Otwierają się jako karty, a przewodnik pamięta, które masz już za sobą.",
+    "parts": {
+      "ground": {
+        "title": "Fundamenty",
+        "lead": "Skąd wzięło się psycare, jakie ma wartości i jakie prawo go dotyczy."
+      },
+      "build": {
+        "title": "Przygotowanie",
+        "lead": "Od pierwszego pomysłu po przeszkolony zespół i w pełni wyposażoną strefę."
+      },
+      "run": {
+        "title": "Prowadzenie psycare",
+        "lead": "Zmiany, wstępna ocena, współpraca z innymi i dbanie o siebie."
+      },
+      "learn": {
+        "title": "Przypadki i materiały",
+        "lead": "Historie z terenu, gdzie szukać pomocy oraz dodatki."
+      }
+    },
+    "untranslated": "Rozdziały nie są jeszcze przetłumaczone. Wyświetlają się po angielsku."
+  },
+  "chapter": {
+    "number": "Rozdział {n}",
+    "appendix": "Dodatek {letter}",
+    "pages": "Strony {from}–{to} podręcznika",
+    "by": "Autorstwo: {authors}",
+    "minutes": "{n} min",
+    "takeaways": "Najważniejsze",
+    "contents": "W tym rozdziale",
+    "markRead": "Oznacz jako przeczytany",
+    "isRead": "Przeczytany",
+    "previous": "Poprzedni",
+    "next": "Następny",
+    "close": "Zamknij rozdział",
+    "do": "Rób tak",
+    "dont": "Unikaj",
+    "ticked": "{done} z {total}",
+    "clear": "Wyczyść zaznaczenia",
+    "situation": "Co się stało",
+    "response": "Co zrobiły osoby wspierające",
+    "lesson": "Co z tego wynika",
+    "what": "Co to jest",
+    "care": "W strefie opieki",
+    "risks": "Główne zagrożenia",
+    "aka": "Inne nazwy",
+    "openCard": "Karta z dawkami i czasem działania",
+    "noCard": "Nie ma jeszcze karty na psy.cards",
+    "external": "Tak jak w druku z 2017 roku. Niektóre adresy mogły się zmienić.",
+    "readerLabel": "Rozdział podręcznika"
+  },
+  "toolkit": {
+    "kicker": "Narzędzia",
+    "title": "Używaj, nie tylko czytaj",
+    "lead": "Części podręcznika, które lepiej sprawdzają się jako narzędzia.",
+    "checklists": {
+      "title": "Listy kontrolne",
+      "lead": "Wszystkie listy z podręcznika, rozdział po rozdziale. Zaznaczenia pozostają na tym urządzeniu.",
+      "open": "Otwórz listę",
+      "reset": "Wyczyść wszystko",
+      "resetConfirm": "Wyczyścić zaznaczenia na wszystkich listach?",
+      "done": "Gotowe",
+      "one": "1 lista",
+      "count": "Listy: {count}"
+    },
+    "cases": {
+      "title": "Wylosuj przypadek",
+      "lead": "Sytuacje z prawdziwych stref opieki, łącznie {count}. Przeczytaj, co się stało, zdecyduj, jak postąpić, a potem porównaj.",
+      "draw": "Wylosuj przypadek",
+      "another": "Inny przypadek",
+      "reveal": "Jak postąpić? Zdecyduj, potem otwórz.",
+      "kicker": "Przypadek {n} z {total}"
+    },
+    "names": {
+      "title": "Nazwy uliczne",
+      "lead": "Ktoś mówi „Molly” albo „Keta”. Wpisz nazwę, by zobaczyć, co podaje dodatek do podręcznika, w sześciu językach.",
+      "placeholder": "Nazwa uliczna lub substancja",
+      "all": "Wszystkie",
+      "languages": {
+        "nl": "Niderlandzki",
+        "en": "Angielski",
+        "fr": "Francuski",
+        "de": "Niemiecki",
+        "pt": "Portugalski",
+        "es": "Hiszpański"
+      },
+      "count": "Nazwy: {count}",
+      "more": "Pozostało: {count}. Pisz dalej, aby zawęzić wyniki.",
+      "empty": "Nie ma w dodatku.",
+      "note": "Nazwa nic nie mówi o tym, co substancja naprawdę zawiera. Listy pochodzą z 2017 roku, a slang się zmienia.",
+      "hint": "Wpisz co najmniej dwie litery."
+    },
+    "emergency": {
+      "title": "W tej chwili",
+      "lead": "Ten przewodnik służy do przygotowań. W nagłej sytuacji użyj narzędzi.",
+      "sos": "Nagły wypadek",
+      "sosLine": "Numer alarmowy, pozycja bezpieczna, co powiedzieć ratownikom.",
+      "calm": "Spokój",
+      "calmLine": "Oddech i uziemienie na trudną chwilę."
+    }
+  },
+  "credits": {
+    "kicker": "Źródło i licencja",
+    "title": "Skąd to pochodzi",
+    "source": "Ten przewodnik jest adaptacją publikacji The Manual of Psychedelic Support: A Practical Guide to Establishing and Facilitating Care Services at Music Festivals and Other Events, wydanie drugie, opublikowanej w 2017 roku przez Multidisciplinary Association for Psychedelic Studies (MAPS).",
+    "licence": "Tekst podręcznika jest dostępny na licencji Creative Commons Uznanie autorstwa-Użycie niekomercyjne 4.0 Międzynarodowe. Ta adaptacja jest udostępniana na tych samych warunkach i nie może być używana do celów komercyjnych.",
+    "licenceLink": "CC BY-NC 4.0",
+    "changes": "Co się zmieniło: tekst skrócono do około jednej czwartej objętości, przepisano krótszymi zdaniami i ułożono w listy, kroki i karty. Pominięto wartości dawek, bo psy.cards podaje dawki na własnych kartach substancji. Grafiki i zdjęcia z podręcznika nie są objęte jego licencją i nie są pokazywane.",
+    "review": "Adaptację przygotowało psy.cards. Nie sprawdzili jej autorzy podręcznika ani MAPS. Tam, gdzie różni się od podręcznika, rację ma podręcznik.",
+    "translation": "Tłumaczenia tego przewodnika powstają z angielskiej adaptacji z pomocą maszynową i nie zostały jeszcze sprawdzone.",
+    "disclaimer": "To informacje, a nie porada psychologiczna, medyczna ani prawna, i nie służą do diagnozowania ani leczenia czegokolwiek. Każda sytuacja jest inna. W razie problemu zdrowotnego lub psychicznego skorzystaj z profesjonalnej pomocy.",
+    "editors": "Redakcja podręcznika",
+    "authors": "Autorzy",
+    "originalLink": "Pobierz pełny podręcznik",
+    "publisher": "MAPS",
+    "feedback": "Widzisz błąd w tej adaptacji? To nasz błąd, nie podręcznika."
+  }
+}

@@ -1,0 +1,649 @@
+{
+  "meta": {
+    "title": "Chemsex: substâncias, efeitos e interações",
+    "description": "Apresentação interativa de Uli Mühlan, Clínicas Psiquiátricas Universitárias de Basileia."
+  },
+  "ui": {
+    "next": "Seguinte",
+    "previous": "Anterior",
+    "overview": "Vista geral",
+    "fullscreen": "Ecrã inteiro",
+    "slide": "Diapositivo {n} de {total}",
+    "slideShort": "Diapositivo {n}",
+    "sources": "Fontes",
+    "language": "Idioma",
+    "close": "Fechar",
+    "home": "Ir para psy.cards",
+    "hint": "Usa as setas do teclado para avançar ou recuar. Os nomes a cores abrem uma ficha."
+  },
+  "card": {
+    "alsoKnownAs": "Também conhecida como",
+    "effects": "Efeitos",
+    "risks": "Riscos",
+    "onset": "Início",
+    "duration": "Duração",
+    "minutes": "min",
+    "hours": "h",
+    "halfLife": "Semivida",
+    "timingSource": "Tempos: base de dados TripSit, valores aproximados a partir de relatos de quem consome.",
+    "related": "Relacionado",
+    "citedOn": "Nesta apresentação",
+    "readOriginal": "Abrir o original",
+    "authors": "Autoria",
+    "publisher": "Publicado por",
+    "paperKinds": {
+      "review": "Revisão",
+      "study": "Estudo",
+      "guideline": "Recomendações",
+      "label": "Informação de prescrição",
+      "database": "Base de dados",
+      "report": "Relatório"
+    },
+    "affiliation": "Instituição",
+    "affiliationThen": "Instituição à data da publicação",
+    "papers": "Artigos nesta apresentação",
+    "speaker": "Apresentação",
+    "author": "Investigação",
+    "orcid": "Perfil ORCID",
+    "pairSource": "Avaliação desta apresentação. O par não consta da tabela TripSit.",
+    "why": "O que acontece",
+    "routes": {
+      "Oral": "oral",
+      "Insufflated": "snifada",
+      "Smoked": "fumada",
+      "Intravenous": "injetada"
+    }
+  },
+  "groups": {
+    "vascular": "Atua nos vasos sanguíneos",
+    "medication": "Medicação"
+  },
+  "slides": {
+    "cover": {
+      "title": "Chemsex",
+      "kicker": "Medicina da adição e redução de riscos",
+      "sub": "Substâncias, efeitos e interações",
+      "lead": "Compreender os riscos e oferecer um apoio competente",
+      "start": "Iniciar a apresentação",
+      "partners": "Organizações envolvidas"
+    },
+    "what": {
+      "title": "O que é o chemsex?",
+      "sub": "Introdução ao consumo sexualizado de substâncias",
+      "parts": [
+        "Substância",
+        "Sexualidade",
+        "Contexto"
+      ],
+      "meaning": {
+        "title": "O que significa?",
+        "items": [
+          "Consumo intencional de substâncias psicoativas antes ou durante o sexo.",
+          "Muitas vezes para intensificar ou prolongar as experiências sexuais."
+        ]
+      },
+      "framing": {
+        "title": "Enquadramento",
+        "items": [
+          "Estudado sobretudo entre homens que têm sexo com homens (HSH).",
+          "O chemsex, por si só, não significa que haja uma perturbação do uso de substâncias."
+        ]
+      },
+      "callout": "Um diagnóstico próprio de chemsex para a CID-12 é uma [proposta de investigação](paper-7), não um diagnóstico estabelecido."
+    },
+    "why": {
+      "title": "Porque se pratica chemsex?",
+      "sub": "Motivos e funções psicossociais",
+      "body": {
+        "title": "Físicos",
+        "items": [
+          "Mais desejo e resistência",
+          "Sensações mais intensas"
+        ]
+      },
+      "mind": {
+        "title": "Psicológicos",
+        "items": [
+          "Menos vergonha, ansiedade e inibição",
+          "Lidar com sentimentos difíceis"
+        ]
+      },
+      "social": {
+        "title": "Sociais",
+        "items": [
+          "Proximidade e ligação",
+          "Pertença, lidar com o stress de minoria"
+        ]
+      },
+      "callout": "Pergunta pelos motivos de cada pessoa e conversem sobre as mudanças que ela deseja."
+    },
+    "survey": {
+      "title": "Desejo sexual e intimidade emocional",
+      "sub": "Alterações autorrelatadas sob o efeito de substâncias (Global Drug Survey 2013)",
+      "less": "Menos",
+      "more": "Mais",
+      "intimacy": "Intimidade emocional",
+      "desire": "Desejo sexual",
+      "sort": "Ordenar",
+      "sortAlpha": "Como na apresentação",
+      "labels": {
+        "alcohol": "Etanol (álcool)",
+        "cannabis": "Canábis",
+        "cocaine": "Cocaína",
+        "ghb-gbl": "GHB/GBL",
+        "ketamine": "Cetamina",
+        "mdma": "MDMA",
+        "4-mmc": "Mefedrona (4-MMC)",
+        "methamphetamine": "Metanfetamina",
+        "poppers": "Poppers",
+        "sildenafil": "Sildenafil (Viagra)"
+      },
+      "note": "Classificação de −10 (forte diminuição), passando por 0 (sem alteração), até +10 (forte aumento). O gráfico mostra de −2 a +10. Ponderado pelo número de respostas, tabela suplementar S3.",
+      "callout": "Autorrelatos com números de respostas muito diferentes. Não provam um efeito causal nem que o consumo seja seguro."
+    },
+    "classes": {
+      "title": "Que substâncias estão envolvidas?",
+      "sub": "Substâncias clássicas do chemsex: metanfetamina, mefedrona e GHB/GBL",
+      "stimulants": {
+        "title": "Estimulantes",
+        "effect": "Energia, vigília, por vezes proximidade"
+      },
+      "depressants": {
+        "title": "Depressores",
+        "effect": "Relaxamento, redução da consciência"
+      },
+      "dissociatives": {
+        "title": "Dissociativos",
+        "effect": "Perceção alterada do corpo"
+      },
+      "vascular": {
+        "title": "Substâncias que atuam nos vasos sanguíneos",
+        "effect": "Dilatação dos vasos sanguíneos"
+      },
+      "cathinones": "Catinonas",
+      "pde5": "Inibidores da PDE5",
+      "classic": "Clássicas",
+      "callout": "Os padrões de consumo variam consoante a região. Os opioides não fazem parte das substâncias clássicas do chemsex."
+    },
+    "meth": {
+      "title": "Metanfetamina",
+      "sub": "Crystal meth, Tina (C₁₀H₁₅N)",
+      "effects": {
+        "title": "Efeitos",
+        "items": [
+          "Maior libertação de dopamina e noradrenalina",
+          "Euforia, mais energia e desinibição sexual",
+          "Longa duração, menos cansaço"
+        ]
+      },
+      "risks": {
+        "title": "Riscos",
+        "items": [
+          "Estreitamento dos vasos sanguíneos, batimento irregular, sobreaquecimento",
+          "Problemas de ereção apesar de mais desejo",
+          "Craving intenso, falta de sono, dependência e psicose"
+        ]
+      }
+    },
+    "cathinones": {
+      "title": "Catinonas sintéticas",
+      "sub": "2-MMC, 3-MMC (metafedrona) e 4-MMC (mefedrona)",
+      "toggle": "Posição do grupo metilo",
+      "effects": {
+        "title": "Efeitos",
+        "items": [
+          "Atuam na dopamina, na noradrenalina e na serotonina",
+          "Consoante a substância, mais energia, euforia e proximidade",
+          "Estimulação sexual e desinibição"
+        ]
+      },
+      "risks": {
+        "title": "Riscos",
+        "items": [
+          "Craving intenso e repetição da dose",
+          "Sobreaquecimento, problemas cardiovasculares e crises de saúde mental",
+          "Sobrecarga serotoninérgica em misturas. Há poucos dados sobre a [2-MMC](2-mmc)."
+        ]
+      }
+    },
+    "pyrovalerones": {
+      "title": "“Monkey dust” e “flakka”",
+      "sub": "Catinonas sintéticas muito potentes do grupo das pirrolidinofenonas",
+      "ratio": "α-PVP, α-PHP e MDPHP: cerca de dez vezes mais potentes do que a [cocaína](cocaine) a inibir os transportadores de dopamina e noradrenalina.",
+      "ratioNote": "Resultado laboratorial (DAT/NET), não uma comparação direta de dose ou efeito em humanos.",
+      "effects": {
+        "title": "Efeitos e contexto sexual",
+        "items": [
+          "Forte estimulação, euforia e mais energia",
+          "Por vezes, mais desejo sexual e desinibição",
+          "Craving intenso e repetição da dose"
+        ]
+      },
+      "risks": {
+        "title": "Riscos",
+        "items": [
+          "Mesmo pequenas quantidades podem ter efeitos fortes. Elevado potencial de dependência.",
+          "Paranoia, alucinações e psicose",
+          "Sobrecarga cardiovascular, sobreaquecimento, convulsões e privação de sono"
+        ]
+      }
+    },
+    "alcohol": {
+      "title": "Etanol (álcool)",
+      "sub": "Depressor psicoativo (C₂H₅OH)",
+      "effects": {
+        "title": "Efeitos e contexto sexual",
+        "items": [
+          "Reforça, entre outros, os sinais inibitórios do GABA no cérebro.",
+          "Relaxamento, menos inibições e, por vezes, mais desejo sexual",
+          "Com consumo mais elevado: sedação, problemas de ereção e de orgasmo"
+        ]
+      },
+      "risks": {
+        "title": "Riscos",
+        "items": [
+          "Discernimento afetado e menor capacidade de consentir",
+          "Falhas de memória, perda de consciência e dependência",
+          "Depressão respiratória em mistura com [GHB/GBL](ghb-gbl~alcohol), [opioides](opioids~alcohol) ou [benzodiazepinas](alcohol~benzodiazepines)"
+        ]
+      },
+      "callout": "[Etanol + cocaína](cocaine~alcohol): o corpo forma [cocaetileno](paper-16), um metabolito ativo que aumenta ainda mais o risco cardiovascular."
+    },
+    "ghb": {
+      "title": "GHB, GBL e 1,4-butanodiol",
+      "sub": "O corpo converte GBL e 1,4-butanodiol em GHB",
+      "effects": {
+        "title": "Efeitos",
+        "items": [
+          "O GHB deprime o sistema nervoso central (recetor GABA-B).",
+          "Desinibição, euforia e relaxamento",
+          "Pequenas diferenças de quantidade podem mudar muito o efeito."
+        ]
+      },
+      "risks": {
+        "title": "Riscos",
+        "items": [
+          "Perda de consciência e respiração perigosamente lenta",
+          "Inalação de vómito (aspiração)",
+          "Dependência. A abstinência pode pôr a vida em risco."
+        ]
+      }
+    },
+    "cocaineMdma": {
+      "title": "Cocaína e MDMA",
+      "sub": "Dois perfis de efeito diferentes",
+      "cocaine": {
+        "title": "Cocaína",
+        "art": "Recaptação bloqueada",
+        "items": [
+          "Inibe a recaptação de dopamina, noradrenalina e serotonina.",
+          "Euforia, vigília e estreitamento dos vasos sanguíneos",
+          "Riscos: problemas cardíacos, menor fluxo sanguíneo, problemas de ereção"
+        ]
+      },
+      "mdma": {
+        "title": "MDMA",
+        "art": "Libertação aumentada",
+        "items": [
+          "Aumenta sobretudo a libertação de serotonina.",
+          "Sensação mais forte de proximidade e ligação",
+          "Riscos: sobreaquecimento, sódio baixo no sangue, síndrome serotoninérgica"
+        ]
+      },
+      "combo": "As duas juntas"
+    },
+    "ketamine": {
+      "title": "Cetamina",
+      "sub": "Anestésico dissociativo (C₁₃H₁₆ClNO)",
+      "effects": {
+        "title": "Efeitos",
+        "items": [
+          "Bloqueia o recetor NMDA (sistema do glutamato).",
+          "Sensação de separação do corpo, perceção alterada",
+          "Menor sensação de dor"
+        ]
+      },
+      "risks": {
+        "title": "Riscos",
+        "items": [
+          "Lesões, porque se sente menos a dor",
+          "Desorientação e alteração da consciência, dependência",
+          "Danos na bexiga e nas vias urinárias com o consumo repetido"
+        ]
+      }
+    },
+    "poppers": {
+      "title": "Poppers",
+      "sub": "Nitritos de alquilo, como o nitrito de amilo, isopropilo e isobutilo",
+      "molecule": "Nitrito de isopropilo",
+      "levelsTitle": "O consumo de poppers tem vários níveis sociais",
+      "levels": [
+        "Individual",
+        "Relações",
+        "Comunidade",
+        "Cuidados / lei"
+      ],
+      "levelsNote": "[Pepper et al.](paper-6): entrevistas qualitativas com 15 jovens HSH com VIH, não representativas.",
+      "effects": {
+        "title": "Efeitos",
+        "items": [
+          "Via do NO: mais GMPc, que dilata os vasos sanguíneos",
+          "Relaxa o músculo liso (incluindo o esfíncter anal interno), euforia breve"
+        ]
+      },
+      "risks": {
+        "title": "Riscos",
+        "items": [
+          "Queda da tensão arterial, desmaio, coração acelerado, queimaduras químicas",
+          "Podem prejudicar o transporte de oxigénio no sangue e danificar a retina."
+        ]
+      },
+      "callout": "[Não combines poppers com inibidores da PDE5](combo-poppers-pde5) (como [Viagra](sildenafil) ou [Cialis](tadalafil))."
+    },
+    "pde5": {
+      "title": "Sildenafil e tadalafil",
+      "sub": "Inibidores da PDE5: Viagra e Cialis",
+      "chart": "Comparação da semivida",
+      "effects": {
+        "title": "Efeitos",
+        "items": [
+          "Inibição da PDE5: o GMPc é degradado mais lentamente.",
+          "Melhora o fluxo de sangue para o pénis e a ereção, não aumenta diretamente a libido."
+        ]
+      },
+      "risks": {
+        "title": "Riscos",
+        "items": [
+          "Queda da tensão arterial e perturbações da visão",
+          "Ereção dolorosa ou persistente: procura aconselhamento médico, é uma emergência após 4 horas."
+        ]
+      },
+      "callout": "A semivida não é um intervalo de segurança fiável para a [combinação com poppers](combo-poppers-pde5)."
+    },
+    "opioids": {
+      "title": "Opioides em contexto sexual",
+      "sub": "Tramadol e outros opioides",
+      "effects": {
+        "title": "Efeitos e motivos",
+        "items": [
+          "Os [opioides](opioids) podem retardar a ejaculação e o orgasmo.",
+          "O [tramadol](tramadol) também inibe a recaptação de serotonina e noradrenalina.",
+          "Uso off-label na ejaculação prematura ([EAU](paper-10): terceira escolha, com precaução)."
+        ]
+      },
+      "risks": {
+        "title": "Riscos",
+        "items": [
+          "Dependência e depressão respiratória",
+          "Possível perda de libido e problemas de ereção a longo prazo",
+          "Além disso, com tramadol: convulsões e síndrome serotoninérgica, sobretudo com substâncias serotoninérgicas."
+        ]
+      },
+      "callout": "Especialmente perigoso: opioides com [GHB/GBL](ghb-gbl~opioids), [álcool](opioids~alcohol) ou [benzodiazepinas](opioids~benzodiazepines)."
+    },
+    "stimPde5": {
+      "title": "Estimulantes + inibidores da PDE5",
+      "sub": "Efeitos opostos nos vasos sanguíneos não protegem dos riscos",
+      "stimulants": [
+        "Estimulantes",
+        "É ativado o sistema nervoso do stress",
+        "Os vasos sanguíneos estreitam",
+        "A frequência cardíaca e a necessidade de oxigénio sobem"
+      ],
+      "pde5": [
+        "Inibidores da PDE5",
+        "O GMPc fica ativo mais tempo",
+        "Os vasos sanguíneos dilatam",
+        "A resistência vascular desce"
+      ],
+      "callout": "[Os efeitos não se anulam.](combo-stimulants-pde5) É possível uma sobrecarga cardiovascular adicional.",
+      "note": "Há poucos dados clínicos diretos sobre muitas destas combinações."
+    },
+    "poppersPde5": {
+      "title": "Poppers + inibidores da PDE5",
+      "sub": "Uma combinação perigosa e medicamente contraindicada",
+      "whyTitle": "Porque desce a tensão arterial",
+      "flow": {
+        "poppers": "Poppers",
+        "pde5": "Sildenafil",
+        "more": "Forma-se mais GMPc",
+        "slower": "O GMPc é degradado mais lentamente",
+        "dilation": "Dilatação excessiva dos vasos sanguíneos",
+        "collapse": "Hipotensão grave / colapso circulatório"
+      },
+      "chartTitle": "Medições clínicas (estudo com GTN)",
+      "chartSub": "Queda máxima média da tensão arterial (mmHg) em homens saudáveis, GTN após 1 hora",
+      "systolic": "Sistólica",
+      "diastolic": "Diastólica",
+      "placebo": "Placebo + GTN",
+      "sildenafil": "Sildenafil + GTN",
+      "chartNote": "GTN = nitroglicerina (um nitrato orgânico), não poppers. Nada diz sobre intervalos seguros entre tomas. Dados: [Oliver et al. (2009)](paper-9), tabela 1.",
+      "callout": "Tomar estimulantes ao mesmo tempo não protege da queda da tensão arterial."
+    },
+    "interactions": {
+      "title": "Outras interações",
+      "sub": "Mistura de substâncias e interações com medicação",
+      "rows": [
+        {
+          "title": "GHB + álcool, benzodiazepinas ou opioides",
+          "text": "Depressão mais forte da consciência e da respiração"
+        },
+        {
+          "title": "GHB + cetamina",
+          "text": "Alteração da consciência, perigo em caso de vómito"
+        },
+        {
+          "title": "GHB + estimulantes",
+          "text": "A sedação pode notar-se menos no início"
+        },
+        {
+          "title": "Vários estimulantes / tramadol + MDMA",
+          "text": "Sobrecarga cardiovascular ou serotoninérgica, respetivamente"
+        },
+        {
+          "title": "Ritonavir / cobicistate + inibidores da PDE5",
+          "text": "Degradação mais lenta; possíveis níveis mais altos do fármaco"
+        }
+      ],
+      "callout": "[Ritonavir](combo-ritonavir-pde5): cerca de 11 vezes a exposição total ao sildenafil. [Verifica cada medicamento para o VIH](paper-5)."
+    },
+    "harmReduction": {
+      "title": "Redução de riscos e saúde sexual",
+      "sub": "Com aceitação do consumo, respeito e sem juízos morais",
+      "substances": {
+        "title": "Prevenção ligada às substâncias",
+        "items": [
+          "Usar a análise de substâncias (drug checking) e material esterilizado, falar sobre misturas.",
+          "Prever pausas e recuperação. Ter em conta os riscos de substâncias desconhecidas.",
+          "Oferecer naloxona e formação quando é possível o contacto com opioides.",
+          "Dependência de GHB: abstinência sob vigilância médica."
+        ]
+      },
+      "health": {
+        "title": "Saúde sexual e aconselhamento",
+        "items": [
+          "Falar sobre consentimento e limites, também em estados alterados.",
+          "Oferecer testes ao VIH e a outras infeções sexualmente transmissíveis.",
+          "Dar acesso à PrEP (prevenção do VIH) e à PEP (profilaxia de emergência do VIH).",
+          "Respeitar os objetivos da pessoa, oferecer apoio de baixo limiar."
+        ]
+      }
+    },
+    "emergency": {
+      "title": "Reconhecer emergências e agir corretamente",
+      "sub": "Atenção a estes sinais de alerta",
+      "signs": [
+        "Não acorda",
+        "Respiração anormal",
+        "Dor no peito",
+        "Convulsão",
+        "Sobreaquecimento grave"
+      ],
+      "call": "Chamada de emergência",
+      "countries": [
+        "Suíça",
+        "Alemanha"
+      ],
+      "breathing": {
+        "title": "Inconsciente, a respirar normalmente",
+        "items": [
+          "Posição lateral de segurança",
+          "Verifica a respiração com regularidade",
+          "Não deixes a pessoa sozinha, espera pela ajuda."
+        ]
+      },
+      "notBreathing": {
+        "title": "Não respira normalmente",
+        "items": [
+          "Inicia de imediato a reanimação.",
+          "Vai buscar um DAE e segue as instruções.",
+          "Se houver suspeita de opioides, dá também naloxona, se disponível."
+        ]
+      },
+      "callout": "Informa os serviços de emergência sobre as substâncias. A naloxona não substitui nem a chamada de emergência nem a reanimação."
+    },
+    "practice": {
+      "title": "O que significa isto na prática?",
+      "sub": "Pontos-chave para serviços de dependências e aconselhamento",
+      "items": [
+        {
+          "title": "Compreender os motivos",
+          "text": "O chemsex responde a diferentes necessidades sexuais e psicossociais."
+        },
+        {
+          "title": "Diferenciar os riscos",
+          "text": "Considerar em conjunto a substância, a pessoa, a situação e as misturas."
+        },
+        {
+          "title": "Reconhecer combinações perigosas",
+          "text": "Os efeitos não se anulam. [Poppers + inibidores da PDE5](combo-poppers-pde5) são contraindicados."
+        },
+        {
+          "title": "Tornar a ajuda acessível",
+          "text": "Atitudes de aceitação e conversas abertas facilitam o acesso a cuidados."
+        }
+      ]
+    },
+    "sources": {
+      "title": "Fontes científicas",
+      "sub": "Revisões, estudos, informação de prescrição e recomendações",
+      "further": "Leitura adicional"
+    }
+  },
+  "substances": {
+    "methamphetamine": {
+      "name": "Metanfetamina",
+      "aliases": "Crystal meth, Tina"
+    },
+    "2-mmc": {
+      "name": "2-MMC",
+      "aliases": "2-metilmetcatinona"
+    },
+    "3-mmc": {
+      "name": "3-MMC",
+      "aliases": "Metafedrona"
+    },
+    "4-mmc": {
+      "name": "4-MMC",
+      "aliases": "Mefedrona"
+    },
+    "mdpv": {
+      "name": "MDPV",
+      "aliases": "Metilenodioxipirovalerona"
+    },
+    "a-pvp": {
+      "name": "α-PVP",
+      "aliases": "Flakka"
+    },
+    "a-php": {
+      "name": "α-PHP",
+      "aliases": "PV-7"
+    },
+    "mdphp": {
+      "name": "MDPHP",
+      "aliases": "Monkey dust"
+    },
+    "gbl": {
+      "name": "GBL",
+      "aliases": "γ-butirolactona"
+    },
+    "bdo": {
+      "name": "1,4-butanodiol",
+      "aliases": "BDO, 1,4-BD"
+    },
+    "poppers": {
+      "name": "Poppers",
+      "aliases": "Nitritos de alquilo: nitrito de amilo, isopropilo, isobutilo"
+    },
+    "sildenafil": {
+      "name": "Sildenafil",
+      "aliases": "Viagra"
+    },
+    "tadalafil": {
+      "name": "Tadalafil",
+      "aliases": "Cialis"
+    }
+  },
+  "combos": {
+    "combo-poppers-pde5": {
+      "a": "Poppers",
+      "b": "Inibidores da PDE5",
+      "status": "Contraindicado",
+      "lead": "Uma combinação perigosa e medicamente contraindicada.",
+      "points": [
+        "Poppers: forma-se mais GMPc.",
+        "Inibidores da PDE5: o GMPc é degradado mais lentamente.",
+        "A dilatação excessiva dos vasos sanguíneos pode levar a hipotensão grave e colapso circulatório."
+      ],
+      "note": "A semivida não é um intervalo de segurança fiável. Tomar estimulantes ao mesmo tempo não protege da queda da tensão arterial."
+    },
+    "combo-stimulants-pde5": {
+      "a": "Estimulantes",
+      "b": "Inibidores da PDE5",
+      "status": "Possível sobrecarga adicional",
+      "lead": "Efeitos opostos nos vasos sanguíneos não protegem dos riscos.",
+      "points": [
+        "Estimulantes: os vasos sanguíneos estreitam, a frequência cardíaca e a necessidade de oxigénio sobem.",
+        "Inibidores da PDE5: os vasos sanguíneos dilatam, a resistência vascular desce.",
+        "Os efeitos não se anulam."
+      ],
+      "note": "Há poucos dados clínicos diretos sobre muitas destas combinações."
+    },
+    "combo-ritonavir-pde5": {
+      "a": "Ritonavir / cobicistate",
+      "b": "Inibidores da PDE5",
+      "status": "Possíveis níveis mais altos do fármaco",
+      "lead": "A medicação para o VIH com ritonavir ou cobicistate atrasa a degradação dos inibidores da PDE5.",
+      "points": [
+        "Ritonavir: cerca de 11 vezes a exposição total ao sildenafil.",
+        "Verifica cada medicamento para o VIH."
+      ],
+      "note": "A base de dados da Universidade de Liverpool mostra as interações de cada medicamento para o VIH."
+    }
+  },
+  "papers": {
+    "1": "Panorama da farmacologia clínica das substâncias usadas no chemsex. A maioria é tomada em combinação, o que pode contribuir para sobrecarga serotoninérgica, convulsões e interações. A equipa pede menos estigma e apoio médico, psicológico e social.",
+    "2": "Perguntas e respostas para profissionais de saúde: o que é o chemsex, que substâncias estão envolvidas e como abordar o tema sem julgar.",
+    "3": "Informação de prescrição oficial dos EUA para o sildenafil. Indica os nitratos como contraindicação e descreve o grande aumento da exposição ao sildenafil quando tomado com ritonavir.",
+    "4": "Revisão dos efeitos, intoxicação, deteção e abstinência do GHB. O GBL e o 1,4-butanodiol são rapidamente convertidos em GHB. Não há antídoto eficaz. Tolerância, dependência e abstinência são possíveis após consumo regular prolongado.",
+    "5": "Base de dados de acesso livre para verificar, uma a uma, as interações entre medicamentos para o VIH e outras substâncias.",
+    "6": "Entrevistas qualitativas com 15 jovens HSH com VIH. O consumo de poppers, e a forma como são usados, depende de fatores pessoais, interpessoais, comunitários e do sistema.",
+    "7": "Revisão narrativa que propõe o chemsex como entidade diagnóstica própria e apresenta critérios preliminares para uma futura CID-12. Até agora não há uma definição consensual.",
+    "8": "Estudo com 150 homens: 24 horas após a última dose, o tadalafil ainda aumentava a queda da tensão arterial causada pela nitroglicerina; a partir das 48 horas já não se media diferença. Testou nitroglicerina, não poppers, por isso não estabelece um intervalo seguro.",
+    "9": "Dois estudos controlados com placebo sobre sildenafil e nitroglicerina (GTN). Em homens saudáveis, a tensão arterial desceu mais do que com placebo ao fim de 1 hora; em homens com angina, a interação foi detetável até 8 horas.",
+    "10": "Recomendações europeias sobre perturbações da ejaculação, incluindo o tratamento da ejaculação prematura.",
+    "11": "Informação de prescrição oficial dos EUA para o tramadol, com avisos sobre depressão respiratória, convulsões e síndrome serotoninérgica.",
+    "12": "Algoritmo suíço de suporte básico de vida e utilização de um desfibrilhador (DAE).",
+    "13": "Avaliação atualizada dos danos das catinonas sintéticas pelo Advisory Council on the Misuse of Drugs do Reino Unido.",
+    "14": "Estudo laboratorial em preparações de cérebro de rato e em ratinhos: a α-PVP bloqueia os transportadores de dopamina e noradrenalina com força semelhante à da MDPV.",
+    "15": "Informação para profissionais de saúde sobre interações de risco entre álcool e medicação.",
+    "16": "Revisão sistemática: a cocaína combinada com álcool está associada a maior mortalidade do que a cocaína isolada. O cocaetileno, que se forma no processo, está ligado a lesões do músculo cardíaco e a paragem cardíaca.",
+    "17": "Inquérito online com 22 289 participantes. O sexo sob o efeito de substâncias ocorre entre homens e mulheres de todas as orientações sexuais. Álcool, canábis e MDMA foram as mais referidas."
+  },
+  "people": {
+    "muehlan": {
+      "role": "Acompanhamento na recuperação EX-IN / apoio entre pares",
+      "text": "Apresentação “Chemsex: substâncias, efeitos e interações”, Clínicas Psiquiátricas Universitárias de Basileia."
+    }
+  }
+}

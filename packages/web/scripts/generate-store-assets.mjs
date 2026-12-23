@@ -10,14 +10,14 @@
  * Outputs into `packages/web/public/assets/store/` (and syncs to `dist/assets/store/`):
  *   - `icons/appstore-icon-1024x1024.png` (24-bit opaque RGB, alpha-free)
  *   - `icons/google-play-icon-512x512.png` (32-bit PNG < 1024 KB)
- *   - `graphics/google-play-feature-graphic-<locale>-1024x500.png` (EN, FR, DE, IT)
+ *   - `graphics/google-play-feature-graphic-<locale>-1024x500.png` (every locale)
  *   - `graphics/promo-hero-en-1920x1080.png`
  *   - `raw/{appstore|play}-{phone|tablet}-{locale}-{slideId}.png` (live UI captures for /admin/publish)
  *   - `screenshots/{iphone-69|ipad-13|android-phone|android-tablet}/{locale}/01..06-*.png`
  *   - `metadata/` (Fastlane text tree, store-listings.json, google-play-data-safety.csv, apple-review-notes.txt)
  *
  * Flags:
- *   --all-locales   Render full framed screenshot PNGs for all 4 locales (default renders EN framed + all 4 raw & feature graphics)
+ *   --all-locales   Render full framed screenshot PNGs for all locales (default renders EN framed + all raw & feature graphics)
  */
 import fs from "node:fs/promises";
 import { createRequire } from "node:module";
@@ -39,7 +39,8 @@ const DIST_DIR = path.join(WEB_DIR, "dist");
 const PUBLIC_DIR = path.join(WEB_DIR, "public");
 const OUT_DIR = path.join(PUBLIC_DIR, "assets/store");
 
-const ALL_LOCALES = ["en", "fr", "de", "it"];
+// No Irish: neither store has a listing language for it.
+const ALL_LOCALES = ["en", "fr", "de", "it", "es", "pt", "pl"];
 const renderAllFramedLocales = process.argv.includes("--all-locales");
 const FRAMED_LOCALES = renderAllFramedLocales ? ALL_LOCALES : ["en"];
 
@@ -658,7 +659,7 @@ async function renderCompositeGraphicsAndScreenshots(browser, tmpDir, generatedF
   const fontUrl = pathToFileURL(path.join(PUBLIC_DIR, "fontshare/fonts/Satoshi-Variable.woff2")).href;
   const brandSvg = renderBrandMarkSvg({ uid: "storemark", markScale: 1.05, translateY: 2, withShadow: true });
 
-  // 1. Google Play Feature Graphics (1024×500 across EN, FR, DE, IT) + 1920×1080 Hero
+  // 1. Google Play Feature Graphics (1024×500 for every locale) + 1920×1080 Hero
   const graphicsDir = path.join(OUT_DIR, "graphics");
   await fs.mkdir(graphicsDir, { recursive: true });
 

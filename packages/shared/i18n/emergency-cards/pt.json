@@ -1,0 +1,284 @@
+{
+  "ui": {
+    "deckTitle": "Fichas de emergência",
+    "deckIntro": "Cinco fichas de dois lados com os primeiros socorros para que remetem todas as fichas de substâncias. Imprime-as com cada conjunto.",
+    "see": "Fichas de emergência",
+    "signs": "Sinais",
+    "dont": "O que não fazer",
+    "localNumbers": "Os teus números locais",
+    "emergency": "Emergência",
+    "poison": "Centro antivenenos"
+  },
+  "faces": {
+    "unconscious": {
+      "title": "Não acorda",
+      "signs": "Não reage quando gritas e lhe abanas os ombros. Ressonar ou gorgolejar é um sinal de alerta, não é sono.",
+      "steps": [
+        [
+          "Liga para o {number}.",
+          "Põe o telefone em alta-voz: vão orientar-te."
+        ],
+        [
+          "Verifica a respiração.",
+          "Inclina a cabeça para trás e levanta o queixo. Vê, ouve e sente durante 10 segundos, no máximo."
+        ],
+        [
+          "Respira normalmente?",
+          "Posição lateral de segurança: ficha {recovery}, no verso."
+        ],
+        [
+          "Não respira, arqueja ou não tens a certeza?",
+          "Começa as compressões torácicas: ficha {cpr}."
+        ],
+        [
+          "Pupilas minúsculas ou respiração muito lenta?",
+          "Pensa em opioides: ficha {opioid}."
+        ],
+        [
+          "Fica e continua a vigiar.",
+          "A respiração pode parar mais tarde."
+        ]
+      ],
+      "dont": [
+        "deixar a pessoa a dormir até passar",
+        "dar comida, bebida, café ou mais drogas",
+        "provocar o vómito ou pôr a pessoa num duche frio"
+      ]
+    },
+    "recovery": {
+      "title": "Posição lateral de segurança",
+      "note": "Depois de uma lesão grave, como uma queda feia, não movas a pessoa: pergunta ao {number} o que fazer."
+    },
+    "cpr": {
+      "title": "Não respira",
+      "signs": "Não reage e não respira, ou só arqueja. Na dúvida, começa: não fazer nada é pior.",
+      "steps": [
+        [
+          "Liga para o {number} em alta-voz.",
+          "Manda alguém buscar um desfibrilhador (DAE)."
+        ],
+        [
+          "Mãos no centro do peito.",
+          "Base de uma mão, a outra por cima, braços esticados."
+        ],
+        [
+          "Comprime com força e depressa.",
+          "5–6 cm de profundidade, cerca de duas compressões por segundo. Deixa o peito subir por completo de cada vez."
+        ],
+        [
+          "Sabes fazer insuflações?",
+          "30 compressões, 2 insuflações, repete. Se não, continua a comprimir sem parar."
+        ],
+        [
+          "Há um DAE?",
+          "Liga-o e faz o que ele disser. Não é preciso formação."
+        ],
+        [
+          "Não pares",
+          "até a ajuda te substituir ou a pessoa respirar normalmente. Se der, troquem a cada 2 minutos."
+        ]
+      ]
+    },
+    "opioid": {
+      "title": "Overdose de opioides",
+      "signs": "Respiração lenta, irregular ou ausente · Não acorda · Pupilas minúsculas · Lábios azuis ou cinzentos. Comprimidos falsos e pós podem esconder opioides.",
+      "steps": [
+        [
+          "Liga para o {number}.",
+          "Diz que a pessoa deixou de respirar ou não acorda."
+        ],
+        [
+          "Dá naloxona.",
+          "Spray nasal: uma dose completa numa narina."
+        ],
+        [
+          "Não respira normalmente?",
+          "Começa as compressões torácicas: ficha {cpr}."
+        ],
+        [
+          "Sem melhoras após 2–3 minutos?",
+          "Segunda dose, na outra narina."
+        ],
+        [
+          "Respira normalmente?",
+          "Posição lateral de segurança: ficha {recovery}."
+        ],
+        [
+          "Fica com a pessoa.",
+          "O efeito da naloxona passa ao fim de 30–90 minutos e a respiração pode voltar a parar."
+        ]
+      ],
+      "dont": [
+        "deixar a pessoa tomar mais, mesmo que sinta abstinência",
+        "esperar que a naloxona faça efeito antes de ligar"
+      ]
+    },
+    "heat": {
+      "title": "Sobreaquecimento",
+      "signs": "Pele muito quente · Confusão ou agitação · Músculos rígidos ou com espasmos · Colapso. Também síndrome serotoninérgica.",
+      "steps": [
+        [
+          "Liga para o {number}.",
+          "Diz o que a pessoa tomou e que está em sobreaquecimento."
+        ],
+        [
+          "Tira a pessoa do calor.",
+          "Sombra ou uma sala fresca. Tira a roupa a mais."
+        ],
+        [
+          "Arrefece-a já, com o que tiveres.",
+          "Encharca a pele e a roupa com água fria e abana-lhe ar. Compressas frias embrulhadas no pescoço e nas axilas."
+        ],
+        [
+          "Continua a arrefecer",
+          "até a ajuda chegar ou a pessoa voltar a estar lúcida."
+        ],
+        [
+          "Bem acordada?",
+          "Pequenos goles de água, não mais."
+        ],
+        [
+          "Não acorda ou tem uma convulsão?",
+          "Fichas {unconscious} e {seizure}."
+        ]
+      ],
+      "dont": [
+        "deixar a pessoa continuar a dançar ou andar até passar",
+        "dar paracetamol ou aspirina: não baixam este calor"
+      ]
+    },
+    "seizure": {
+      "title": "Convulsão",
+      "signs": "Rigidez súbita, abalos, sem resposta.",
+      "steps": [
+        [
+          "Liga para o {number}.",
+          "Uma convulsão depois de tomar drogas é sempre uma emergência."
+        ],
+        [
+          "Anota a hora a que começa.",
+          "A equipa de emergência vai perguntar."
+        ],
+        [
+          "Protege a cabeça.",
+          "Algo macio por baixo. Afasta objetos duros e alarga o que estiver apertado no pescoço."
+        ],
+        [
+          "Quando parar, verifica a respiração.",
+          "Normal: posição lateral de segurança, ficha {recovery}. Não normal: ficha {cpr}."
+        ],
+        [
+          "Fica até a pessoa voltar totalmente a si.",
+          "Fala com calma. Nada de comida ou bebida antes disso."
+        ]
+      ],
+      "dont": [
+        "segurar a pessoa à força",
+        "pôr alguma coisa na boca da pessoa"
+      ]
+    },
+    "chest": {
+      "title": "Dor no peito",
+      "signs": "Dor ou pressão no peito, braço, maxilar ou costas · Falta de ar · Suores frios. Com cocaína ou outros estimulantes, pode ser um enfarte em qualquer idade.",
+      "steps": [
+        [
+          "Liga para o {number}.",
+          "Diz o que a pessoa tomou, incluindo Viagra ou poppers: alguns medicamentos para o coração são perigosos em conjunto com eles."
+        ],
+        [
+          "Senta a pessoa.",
+          "No chão, encostada a uma parede. Sem andar."
+        ],
+        [
+          "Pergunta ao {number} sobre a aspirina.",
+          "300 mg, mastigados, se não houver alergia."
+        ],
+        [
+          "Mantém a pessoa calma e quente.",
+          "Fica até a ajuda chegar."
+        ],
+        [
+          "Desmaia?",
+          "Ficha {unconscious}."
+        ]
+      ],
+      "dont": [
+        "tomar mais ou beber álcool",
+        "esperar para ver se passa"
+      ],
+      "note": "Cara descaída, um braço fraco ou fala arrastada? Pode ser um AVC: liga já para o {number} e anota a hora."
+    },
+    "panic": {
+      "title": "Pânico ou bad trip",
+      "signs": "Terror, confusão, pensamentos acelerados, mas a pessoa está acordada e respira normalmente.",
+      "steps": [
+        [
+          "Vão para um sítio calmo.",
+          "Sossegado, com pouca luz, não muito quente, longe de janelas, estradas e água."
+        ],
+        [
+          "Fala só uma pessoa.",
+          "Palavras lentas e simples: “Tomaste uma coisa. Vai passar. Eu fico contigo.”"
+        ],
+        [
+          "Respirem em conjunto.",
+          "Devagar, a expirar mais tempo do que a inspirar."
+        ],
+        [
+          "Acompanha, não contraries.",
+          "Oferece água, uma manta, outra música. Pergunta antes de tocar."
+        ],
+        [
+          "Fica até acabar.",
+          "Nunca deixes a pessoa sozinha."
+        ]
+      ],
+      "dont": [
+        "segurar a pessoa à força, a menos que esteja em perigo",
+        "dar álcool ou outras drogas para acalmar"
+      ],
+      "note": "Liga para o {number} em caso de dor no peito, convulsão, pele muito quente ou se não conseguires manter a pessoa em segurança."
+    },
+    "call": {
+      "title": "Ligar para o {number}",
+      "steps": [
+        [
+          "Onde estás.",
+          "Morada, andar, entrada. Manda alguém ao encontro da ambulância."
+        ],
+        [
+          "O que se passa.",
+          "Acordada? Respira? Convulsão? Muito quente?"
+        ],
+        [
+          "O que foi tomado e quanto.",
+          "Na dúvida, o máximo que pode ter sido."
+        ],
+        [
+          "Quando e como.",
+          "Engolido, snifado, fumado, injetado."
+        ],
+        [
+          "O que mais.",
+          "Álcool, medicamentos, outras drogas."
+        ],
+        [
+          "Quem.",
+          "Idade e problemas de saúde que conheças."
+        ]
+      ],
+      "note": "Não desligues até te dizerem. A equipa de emergência está lá para tratar, não para julgar: respostas honestas dão melhores cuidados. Guarda restos ou embalagens para lhes entregar."
+    },
+    "about": {
+      "title": "Usar estas fichas",
+      "text": [
+        "Lê-as antes de precisares delas. Cada ficha de substância mostra os números das fichas de emergência correspondentes.",
+        "O {number} funciona em toda a UE e na Suíça. Noutros países, escreve aqui os teus números:"
+      ],
+      "small": [
+        "Informação de redução de riscos, não aconselhamento médico. Confirma doses e riscos antes de consumir. Estas fichas não substituem um curso de primeiros socorros.",
+        "Primeiros socorros com base nas recomendações de 2025 do European Resuscitation Council e do Resuscitation Council UK, e nos conselhos do NHS. Dados sobre substâncias: TripSit."
+      ]
+    }
+  }
+}

@@ -263,7 +263,7 @@ class DataPackTest {
         val manifest = DataPackUpdater.readManifestFile(manifestFile)!!
         assertEquals(DataPackUpdater.SUPPORTED_SCHEMA_VERSION, manifest.version)
         assertEquals(64, manifest.contentHash?.length)
-        assertEquals(27, manifest.files.size)
+        assertEquals(51, manifest.files.size)
 
         manifest.files.forEach { (logicalPath, meta) ->
             val bytes = File("src/main/assets/datapack/$logicalPath").readBytes()

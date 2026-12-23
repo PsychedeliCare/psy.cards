@@ -33,6 +33,10 @@ const en = readJson("../../shared/i18n/questionnaires/en.json");
 const fr = readJson("../../shared/i18n/questionnaires/fr.json");
 const de = readJson("../../shared/i18n/questionnaires/de.json");
 const it = readJson("../../shared/i18n/questionnaires/it.json");
+const es = readJson("../../shared/i18n/questionnaires/es.json");
+const pt = readJson("../../shared/i18n/questionnaires/pt.json");
+const pl = readJson("../../shared/i18n/questionnaires/pl.json");
+const ga = readJson("../../shared/i18n/questionnaires/ga.json");
 
 function collectLeafPaths(obj, prefix = "") {
   const out = [];
@@ -59,12 +63,16 @@ function collectLeafPaths(obj, prefix = "") {
   return out;
 }
 
-test("all 4 locales (en, fr, de, it) have complete, non-empty translation parity", () => {
+test("all locales have complete, non-empty translation parity", () => {
   const enPaths = collectLeafPaths(en);
   for (const [code, data] of [
     ["fr", fr],
     ["de", de],
     ["it", it],
+    ["es", es],
+    ["pt", pt],
+    ["pl", pl],
+    ["ga", ga],
   ]) {
     const localePaths = collectLeafPaths(data);
     assert.deepEqual(localePaths, enPaths, `translation key mismatch in ${code}`);

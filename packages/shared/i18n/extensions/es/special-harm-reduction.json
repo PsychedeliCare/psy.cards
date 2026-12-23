@@ -1,0 +1,249 @@
+{
+  "tusi": {
+    "key": "Ni 2C-B ni cocaína: cada lote rosa es una mezcla desconocida de ketamina, MDMA y estimulantes.",
+    "breakdown": [
+      {
+        "label": "Ketamina + MDMA",
+        "value": "Mezcla base en la mayoría de muestras"
+      },
+      {
+        "label": "Cafeína / catinonas / metanfetamina",
+        "value": "Estimulantes y cortes frecuentes"
+      },
+      {
+        "label": "2C-B real",
+        "value": "Casi nunca presente (<5 %)"
+      }
+    ],
+    "dose": "Sin dosis estándar segura en mg: las proporciones varían muchísimo. Si aun así se consume, prueba una pizca de 5–10 mg y espera 45 min.",
+    "prepare": "Los reactivos de gotas fallan: el tinte rosa y la reacción oscura de la MDMA tapan otras sustancias. Usa laboratorio y tiras de fentanilo/nitacenos.",
+    "marginNote": "Cóctel impredecible de varias sustancias: las proporciones LD50 de una sola sustancia no sirven",
+    "spacing": {
+      "value": "4–6 semanas",
+      "label": "entre sesiones",
+      "text": "La mayoría de lotes llevan MDMA y ketamina: el uso frecuente conlleva riesgo de agotar la serotonina y dañar la vejiga por la ketamina."
+    },
+    "dependence": "La tolerancia a la ketamina y el craving de estimulantes llevan a redosificar rápido en una misma noche.",
+    "risks": [
+      {
+        "icon": "shuffle-bold",
+        "title": "Choque oculto de sustancias",
+        "text": "Los estimulantes ocultan cuánta disociación tienes, y la ketamina atenúa las señales de sobrecarga del corazón y de sobrecalentamiento."
+      },
+      {
+        "icon": "flask-fill",
+        "title": "Reactivos engañados",
+        "text": "El colorante y la mezcla de sustancias engañan a los kits caseros; los lotes pueden esconder catinonas, metanfetamina u opioides."
+      },
+      {
+        "icon": "wind-fill",
+        "title": "Daño nasal y de vejiga",
+        "text": "Esnifar cortes teñidos y perfumados daña la mucosa; compartir tubos transmite la hepatitis C, y la ketamina frecuente daña la vejiga."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Dolor en el pecho, corazón acelerado, sobrecalentamiento o músculos rígidos",
+        "Colapso repentino, no puede moverse o respiración lenta",
+        "Pánico grave, confusión, convulsiones o vómitos bajo sedación"
+      ],
+      "actions": [
+        "Llama al 112 y di «cocaína rosa / tusi: probablemente ketamina + estimulantes»",
+        "Da naloxona si la respiración es lenta; posición lateral de seguridad",
+        "Si hay calor y agitación, refréscala con suavidad en un lugar tranquilo; no la dejes nunca sola"
+      ]
+    },
+    "effects": [
+      {
+        "icon": "link-break-fill",
+        "label": "Disociación inestable"
+      },
+      {
+        "icon": "lightning-fill",
+        "label": "Estimulación nerviosa"
+      },
+      {
+        "icon": "heartbeat-fill",
+        "label": "Corazón acelerado"
+      },
+      {
+        "icon": "repeat-bold",
+        "label": "Ganas de redosificar"
+      }
+    ],
+    "contraindications": {
+      "avoid": [
+        {
+          "label": "Alcohol",
+          "statusKey": "dangerous",
+          "targetSlug": "alcohol",
+          "note": "Vómitos intensos, pérdida de conciencia y aspiración respiratoria con ketamina"
+        },
+        {
+          "label": "GHB / GBL",
+          "statusKey": "dangerous",
+          "targetSlug": "ghb-gbl",
+          "note": "Inconsciencia y pérdida mortal de la vía aérea junto con ketamina"
+        },
+        {
+          "label": "Opioides",
+          "statusKey": "dangerous",
+          "targetSlug": "opioids",
+          "note": "Depresión respiratoria letal con ketamina/cortes sedantes"
+        },
+        {
+          "label": "IMAO",
+          "statusKey": "serotoninsyndrome",
+          "targetSlug": "maois",
+          "note": "Toxicidad serotoninérgica mortal y crisis hipertensiva con MDMA/catinonas"
+        },
+        {
+          "label": "MDMA / x-MMC",
+          "statusKey": "dangerous",
+          "targetSlug": "mdma",
+          "note": "Suma MDMA/catinonas ocultas a tu dosis: hipertermia y arritmias"
+        },
+        {
+          "label": "Cocaína / speed",
+          "statusKey": "unsafe",
+          "targetSlug": "cocaine",
+          "note": "Agrava los picos de tensión, la vasoconstricción y la carga cardíaca"
+        },
+        {
+          "label": "Benzodiacepinas",
+          "statusKey": "unsafe",
+          "targetSlug": "benzodiazepines",
+          "note": "Aumenta la sedación y la pérdida de reflejos de la vía aérea con ketamina"
+        }
+      ],
+      "caution": [
+        "ISRS",
+        "Tramadol",
+        "DXM",
+        "Ketamina"
+      ],
+      "note": "El tusi ya combina varios estimulantes y depresores en una bolsa. Añadir alcohol, GHB, opioides o más estimulantes es la principal causa de urgencias en discotecas."
+    }
+  },
+  "kambo": {
+    "key": "No es un psicodélico, y beber litros de agua para la purga puede causar una inflamación mortal del cerebro.",
+    "breakdown": [
+      {
+        "label": "1 punto de prueba antes",
+        "value": "Observa la reacción 5–10 min"
+      },
+      {
+        "label": "2–5 puertas de quemadura",
+        "value": "Puntos superficiales en la piel (nunca tragado)"
+      },
+      {
+        "label": "Límite estricto de agua",
+        "value": "Máx. 1–1,5 L en total (nunca 3–6 L)"
+      }
+    ],
+    "dose": "La potencia varía según el palo. Exige antes 1 punto de prueba; retira los puntos de inmediato si empieza dolor en el pecho, desmayo o malestar grave.",
+    "prepare": "Informa de toda tu medicación e historial de salud. Bebe a sorbos ≤1,5 L en total con electrolitos; rechaza a quien te exija 3+ litros o ayunos largos solo con agua.",
+    "marginNote": "Muertes registradas por hiponatremia causada por agua (SIADH), rotura de esófago y parada cardíaca súbita",
+    "spacing": {
+      "value": "Rara vez",
+      "label": "sin maratones",
+      "text": "Las purgas de varios días o rondas agotan los electrolitos, sobrecargan el corazón y el hígado, y aumentan las cicatrices y las infecciones."
+    },
+    "dependence": "Ninguna: las náuseas intensas, el rubor y la purga disuaden mucho del uso habitual.",
+    "risks": [
+      {
+        "icon": "drop-fill",
+        "title": "Intoxicación por agua (SIADH)",
+        "text": "Los péptidos retienen agua mientras el ritual empuja a beber litros: el sodio en sangre se desploma y causa convulsiones, inflamación del cerebro y muerte."
+      },
+      {
+        "icon": "heartbeat-fill",
+        "title": "Corazón y vasos sanguíneos",
+        "text": "Los cambios bruscos de tensión y el corazón desbocado pueden desencadenar arritmias, desmayos o parada cardíaca súbita."
+      },
+      {
+        "icon": "warning-fill",
+        "title": "Rotura de esófago e hígado",
+        "text": "Las arcadas violentas han roto el esófago (síndrome de Boerhaave); se dan casos de hepatitis tóxica aguda e infecciones de las quemaduras."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Confusión, dolor de cabeza intenso, calambres musculares o convulsiones (sodio bajo)",
+        "Dolor intenso en el pecho o la espalda alta tras vomitar, o dificultad para respirar",
+        "Colapso, pulso irregular o confusión que dura >45 minutos"
+      ],
+      "actions": [
+        "Retira de inmediato todos los puntos de kambó de la piel con un paño húmedo",
+        "DETÉN de inmediato toda ingesta de agua: no des nunca más agua",
+        "Llama al 112 e informa de secreción de rana kambó + agua total bebida"
+      ]
+    },
+    "effects": [
+      {
+        "icon": "thermometer-hot-fill",
+        "label": "Calor intenso y rubor"
+      },
+      {
+        "icon": "heartbeat-fill",
+        "label": "Corazón desbocado"
+      },
+      {
+        "icon": "smiley-sad-fill",
+        "label": "Purga violenta / náuseas"
+      },
+      {
+        "icon": "cloud-fill",
+        "label": "Mareo e hinchazón"
+      }
+    ],
+    "contraindications": {
+      "avoid": [
+        {
+          "label": ">1,5 L de agua / ayuno",
+          "statusKey": "dangerous",
+          "note": "Provoca hiponatremia dilucional, SIADH y edema cerebral mortal"
+        },
+        {
+          "label": "Corazón / tensión / aneurisma",
+          "statusKey": "dangerous",
+          "note": "La vasodilatación y taquicardia súbitas conllevan riesgo de parada cardíaca o rotura de vasos"
+        },
+        {
+          "label": "Ibogaína",
+          "statusKey": "dangerous",
+          "note": "Pérdida de electrolitos por la purga + QTc prolongado: riesgo de arritmias mortales"
+        },
+        {
+          "label": "MDMA (reciente)",
+          "statusKey": "dangerous",
+          "targetSlug": "mdma",
+          "note": "Agrava el SIADH / sodio bajo en sangre y la carga cardiovascular"
+        },
+        {
+          "label": "Alcohol / GHB / opioides",
+          "statusKey": "dangerous",
+          "targetSlug": "alcohol",
+          "note": "Vomitar bajo sedación + los péptidos opioides dermorfinas conllevan riesgo de aspiración"
+        },
+        {
+          "label": "Embarazo / lactancia",
+          "statusKey": "dangerous",
+          "note": "Contracción de la musculatura lisa, hipotensión y paso de péptidos"
+        },
+        {
+          "label": "Esófago / úlcera",
+          "statusKey": "unsafe",
+          "note": "Las arcadas violentas conllevan riesgo de perforación esofágica de Boerhaave o hemorragia"
+        }
+      ],
+      "caution": [
+        "Diuréticos y antihipertensivos",
+        "Benzodiacepinas / abstinencia",
+        "Enfermedad hepática o renal",
+        "Addison / epilepsia"
+      ],
+      "note": "El kambó no tiene fila en la tabla de combinaciones, pero las enfermedades, el exceso de agua y el consumo reciente de sustancias pueden hacer mortal una ceremonia."
+    }
+  }
+}

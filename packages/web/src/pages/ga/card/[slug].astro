@@ -1,0 +1,32 @@
+---
+import SubstanceCard from "../../../components/SubstanceCard.astro";
+import { getCardEntryBySlug } from "../../../data/config";
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+  const { getCardEntries } = await import("../../../data/config");
+  return getCardEntries("ga").map((entry) => ({ params: { slug: entry.slug } }));
+}
+
+const { slug } = Astro.params;
+if (!slug) {
+  return new Response("Not found", { status: 404 });
+}
+
+const col = getCardEntryBySlug("ga", slug);
+if (!col) return new Response("Not found", { status: 404 });
+---
+
+<!doctype html>
+<html lang="ga">
+  <head>
+    <meta charset="utf-8" />
+    <title>card</title>
+  </head>
+  <body>
+    <div data-card-fragment>
+      <SubstanceCard substanceKey={col.key} locale="ga" />
+    </div>
+  </body>
+</html>

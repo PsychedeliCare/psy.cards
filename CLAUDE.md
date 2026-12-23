@@ -47,7 +47,7 @@ combogen/          Copy of TripSit/combogen's config.json (upstream repo is gone
 - `packages/shared/data/` — substances SMILES + extended combos
 - `packages/shared/data/legality/<CC>.json` + `organisations.json` — per-country legal status, emergency numbers and harm reduction services for the card backs (web: `/data/local/<cc>.json` via `data/local-info.ts`; apps: `DataPack/local.json`)
 - `packages/shared/i18n/emergency-cards/` + `data/print-emergency.json` — the printed emergency cards (`/print/emergency`) and which substance card points to which; generic first aid belongs there, not on the printed substance cards
-- `packages/shared/i18n/` — UI strings + content overlays (en/fr/de/it)
+- `packages/shared/i18n/` — UI strings + content overlays (en/fr/de/it/es/pt/pl/ga; pt is European Portuguese; es, pt, pl and ga are unreviewed AI translations)
 - Output mode is **static** (not SSR); Cloudflare Worker remaps event domains and serves `/cache/reset` and the recovery for outdated pages
 - `packages/web/src/instagram-preview.js` + `pages/preview/instagram/` — unlisted Instagram-style
   look at the carousels; videos come from the private R2 bucket `psy-cards-social`, never from git

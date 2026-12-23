@@ -6,6 +6,10 @@ import de from "../../../../packages/shared/i18n/instagram-preview/de.json";
 import en from "../../../../packages/shared/i18n/instagram-preview/en.json";
 import fr from "../../../../packages/shared/i18n/instagram-preview/fr.json";
 import it from "../../../../packages/shared/i18n/instagram-preview/it.json";
+import es from "../../../../packages/shared/i18n/instagram-preview/es.json";
+import pt from "../../../../packages/shared/i18n/instagram-preview/pt.json";
+import pl from "../../../../packages/shared/i18n/instagram-preview/pl.json";
+import ga from "../../../../packages/shared/i18n/instagram-preview/ga.json";
 import { locales, type Locale } from "../i18n/locales";
 
 type Copy = typeof en;
@@ -40,7 +44,7 @@ interface PostElement extends HTMLElement {
 }
 
 const BASE = "/preview/instagram";
-const copies: Record<Locale, Copy> = { en, fr, de, it };
+const copies: Record<Locale, Copy> = { en, fr, de, it, es, pt, pl, ga };
 const app = document.getElementById("app")!;
 const browserLocale = locales.find((locale) => navigator.language.startsWith(locale)) ?? "en";
 

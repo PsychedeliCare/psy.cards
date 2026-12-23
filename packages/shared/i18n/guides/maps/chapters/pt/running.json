@@ -1,0 +1,214 @@
+{
+  "title": "Funcionamento do serviço",
+  "short": "Funcionamento do serviço",
+  "summary": "A vida no local: reunir a equipa, receber as pessoas e registar a informação, passar o turno, outros serviços, encerrar.",
+  "lead": "Este capítulo trata das tarefas práticas que fazem o espaço de cuidados funcionar para as pessoas acompanhadas. Segue o serviço desde a chegada da equipa ao local, ao longo do evento, até ao fim do projeto.",
+  "authors": [
+    "Annie Oak"
+  ],
+  "takeaways": [
+    "Antes de abrir, toda a gente sabe onde estar e quando, e como se recebem as pessoas, se passa o acompanhamento e se faz a saída.",
+    "Quem pede cuidados médicos, ou claramente precisa deles, recebe-os prontamente.",
+    "Mantém registos escritos: primeiro para o pessoal médico, depois para o turno seguinte.",
+    "Faz a passagem de turno cara a cara e a horas, e um debriefing depois de cada turno."
+  ],
+  "sections": [
+    {
+      "id": "gathering",
+      "title": "Reunir a equipa no local",
+      "blocks": [
+        {
+          "type": "checklist",
+          "id": "before-opening",
+          "title": "Antes de o serviço abrir",
+          "items": [
+            "Indicações do local e passes de entrada para quem chega cedo para montar o espaço",
+            "Lugar de estacionamento e campismo para quem chega cedo",
+            "Plano de refeições ou espaço de cozinha para a equipa cuidadora",
+            "Uma ou duas pessoas designadas para receber as pessoas cuidadoras que chegam",
+            "Material desempacotado, organizado e inventariado",
+            "Lista de material em falta para compras de última hora",
+            "Escala de turnos distribuída a toda a equipa",
+            "Horários de responsáveis de equipa confirmados antes do evento e à chegada",
+            "Lista geral de contactos com telefones e localização dos acampamentos",
+            "Hora marcada para a reunião diária de responsáveis do serviço e de equipa",
+            "Procedimentos para receber pessoas, passar o acompanhamento e fazer a saída revistos com toda a gente"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Um serviço pode querer ter em cada turno ambos os géneros, pessoas mais velhas e mais novas e as línguas faladas. Afixa qualquer horário atualizado num local central."
+        }
+      ]
+    },
+    {
+      "id": "receiving",
+      "title": "Receber as pessoas",
+      "blocks": [
+        {
+          "type": "steps",
+          "title": "Quando chega uma pessoa",
+          "items": [
+            {
+              "title": "Acolhe com simpatia",
+              "text": "A pessoa responsável de equipa ou uma pessoa cuidadora dá as boas-vindas e pergunta o nome. Uma só pessoa no acolhimento pode atribuir a cada recém-chegado alguém compatível para o acompanhar."
+            },
+            {
+              "title": "Põe a pessoa confortável",
+              "text": "Leva-a, e a quem vier com ela, até à zona reservada a quem chega, e oferece água, uma infusão ou outra bebida, se for adequado. Quem tem dificuldade em estar sentado pode deitar-se, com um cobertor se tiver frio."
+            },
+            {
+              "title": "Pergunta porque veio",
+              "text": "Dá-lhe tempo para explicar porque está ali e o que procura: há quem queira falar, há quem só queira descansar e reidratar-se. Os amigos têm tempo para dizer o que os levou a trazer a pessoa."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nem todas as pessoas conseguem falar. Algumas, muitas vezes trazidas pelos serviços médicos ou de segurança, estão em colapso e só precisam de um sítio para se deitarem e de cuidados físicos básicos. Responsáveis de equipa têm de saber sempre quem está presente, a sua situação básica e quem está a cuidar de cada pessoa."
+        },
+        {
+          "type": "callout",
+          "tone": "danger",
+          "title": "Cuidados médicos",
+          "text": "Se uma pessoa pedir cuidados médicos, ou claramente precisar deles, leva-a prontamente ao serviço médico mais próximo ou manda chamar rapidamente um profissional de saúde. Se possível, dá alguma privacidade no espaço a quem está a receber cuidados médicos, por exemplo com cortinas."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "title": "Pessoas agitadas",
+          "text": "Raramente, uma pessoa está muito agitada por causa do que tomou, de um problema de saúde mental subjacente ou de ambos. Pode confundir a segurança do evento com a polícia e sentir-se detida. A pessoa responsável de equipa tem de reagir depressa e, se necessário, recorrer a pessoas cuidadoras ou à segurança do evento para conter alguém fisicamente agressivo. Em casos extremos, consulta-se um médico sobre medicação. Ver [Funções de apoio](chapter:roles)."
+        }
+      ]
+    },
+    {
+      "id": "documenting",
+      "title": "Registar informação",
+      "blocks": [
+        {
+          "type": "list",
+          "title": "Porquê manter registos",
+          "items": [
+            "**Cuidados médicos.** A razão mais importante. O que a pessoa tomou, e qualquer doença que tenha tido, pode ser crítico para um tratamento rápido e eficaz.",
+            "**Continuidade dos cuidados.** O melhor é uma passagem cara a cara, idealmente com a participação da pessoa acompanhada. Os registos escritos complementam-na, sobretudo quando a pessoa está a dormir na mudança de turno.",
+            "**Investigação.** Dados que mostram que o serviço funciona ajudam a conseguir apoio e financiamento. Ver [Gestão de riscos](chapter:risk) e [Monitorização e investigação](chapter:research)."
+          ]
+        },
+        {
+          "type": "list",
+          "title": "O que inclui uma ficha de acolhimento",
+          "items": [
+            "Nome ou alcunha, data e hora de chegada.",
+            "Língua materna, em eventos internacionais.",
+            "Quem veio com a pessoa, com um número de contacto, e nomes e números de amigos conhecidos.",
+            "Onde e, se possível, com quem a pessoa está acampada ou alojada.",
+            "Substâncias e quantidades tomadas, se forem conhecidas.",
+            "A experiência da pessoa antes de chegar, em resumo.",
+            "A primeira pessoa cuidadora atribuída e outras que trabalharam com a pessoa acompanhada.",
+            "Qualquer visita anterior e pedidos de cuidados médicos ou profissionais de saúde mental.",
+            "Mudanças durante a estadia: agitação, má disposição do estômago, sono, pedidos de comida, mensagens para amigos.",
+            "Saída, e estado de espírito da pessoa ao partir."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "title": "Confidencialidade",
+          "text": "Recolhe informação sem causar desconforto à pessoa e guarda as fichas num sítio seguro e protegido. A informação mantém-se confidencial, a menos que haja uma razão imperiosa para a partilhar, como informar o pessoal médico que está a tratar a pessoa. Quem lidera o serviço de cuidados decide se e quando a partilha com outros que a peçam. As leis de privacidade variam de país para país. Ver [Questões legais](chapter:legal)."
+        },
+        {
+          "type": "p",
+          "text": "Responsáveis do serviço podem rever as fichas com regularidade para detetar tendências nos pedidos, nas substâncias tomadas e nas horas de maior movimento, e partilhar conclusões úteis com a equipa."
+        }
+      ]
+    },
+    {
+      "id": "handover",
+      "title": "Passagem de turno",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Alguns serviços só abrem a certas horas. Outros funcionam dia e noite, em quatro turnos de seis horas. Em cada mudança, quem sai tem de informar quem entra."
+        },
+        {
+          "type": "steps",
+          "title": "Mudar de turno",
+          "items": [
+            {
+              "title": "Chega cedo",
+              "text": "Usa relógio e está lá pelo menos alguns minutos antes do teu turno. Os atrasos não são aceitáveis."
+            },
+            {
+              "title": "Revê todas as pessoas acompanhadas",
+              "text": "Os dois turnos sentam-se juntos. A pessoa responsável de equipa conduz a reunião e pede a cada pessoa cuidadora observações em primeira mão sobre quem acompanhou."
+            },
+            {
+              "title": "Passa as fichas",
+              "text": "Percorre a ficha de acolhimento de cada pessoa, que quem entra continua a atualizar. Refere os amigos ou familiares ainda presentes e as suas necessidades."
+            },
+            {
+              "title": "Apresenta em pessoa",
+              "text": "Sempre que possível, quem trabalhou mais de perto com a pessoa acompanhada apresenta-lhe quem vai continuar."
+            },
+            {
+              "title": "Atribui com cuidado",
+              "text": "A pessoa responsável de equipa junta cada pessoa acompanhada a quem, no turno que entra, melhor a pode ajudar, observa como corre e faz ajustes."
+            },
+            {
+              "title": "Faz o debriefing",
+              "text": "Quem sai do turno tem oportunidade de fazer um debriefing em conjunto. Responsáveis de equipa verificam se alguém precisa de falar sobre uma pessoa acompanhada ou tem sugestões."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Quando não há à-vontade com a nova pessoa cuidadora",
+          "text": "Substitui a pessoa cuidadora por outra. É raro e não é nada pessoal: é só uma incompatibilidade amplificada pela crise em que a pessoa acompanhada está."
+        },
+        {
+          "type": "p",
+          "text": "Alguns responsáveis juntam as pessoas cuidadoras em pares para todo o evento, embora voluntários comunicativos possam não precisar disso. Responsáveis de equipa também podem formar um grupo consultivo para dúvidas durante e depois do evento. Ver [Bem-estar da equipa](chapter:welfare)."
+        }
+      ]
+    },
+    {
+      "id": "other-services",
+      "title": "Contactar outros serviços",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**Planear com antecedência.** Antes de abrir, tem um plano para trabalhar com os serviços médicos e de segurança e com a organização. Ver [Trabalhar com outras organizações](chapter:partners).",
+            "**Equipas médicas e segurança.** Cada pessoa cuidadora sabe exatamente onde fica o serviço médico mais próximo e como o contactar, e como funciona e se contacta a segurança do evento. Se a equipa médica quiser informação sobre uma pessoa, reúne os dados básicos por escrito.",
+            "**Encaminhamentos.** Se uma pessoa pedir pessoal médico, de saúde mental ou da polícia, encontra a pessoa certa e apresenta-as, se possível num local privado fora do espaço de cuidados.",
+            "**Seguimento.** Se uma pessoa quiser cuidados depois do evento, sugere que peça um encaminhamento aos profissionais de aconselhamento presentes no local."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "title": "Se a polícia chegar",
+          "text": "Diz-lhes claramente que este é um espaço seguro para pessoas que descansam num estado vulnerável. Sugere que qualquer ação policial decorra noutro sítio, fora do espaço de cuidados. Se insistirem em entrar, mantém a tua posição o melhor que puderes e pede-lhes que falem primeiro com a organização do festival."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Encerrar o serviço de cuidados",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**Falta de pessoal.** Se não for possível preencher um turno, põe um letreiro na porta a dizer que o serviço está temporariamente fechado e quando reabre. É normal em alguns serviços, inaceitável nos que prometeram funcionar dia e noite.",
+            "**Anunciar o fim.** Nos últimos dias, se possível, diz ao público quando fecha o serviço.",
+            "**Condições meteorológicas extremas.** Pondera manter o espaço aberto como abrigo para pessoas apanhadas por uma tempestade.",
+            "**Limpeza.** Designa pessoas cuidadoras para ajudar na limpeza diária e conta com que cada turno vá arrumando enquanto trabalha.",
+            "**Desmontagem.** Com bastante antecedência, recruta uma equipa para arrumar tudo. Ver [Logística](chapter:logistics).",
+            "**Depois.** Faz uma festa no local para a equipa cuidadora e o voluntariado antes de toda a gente partir. Depois pede a opinião da equipa: recomenda-se um formulário escrito."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -10,6 +10,10 @@ import de from "../../../../../packages/shared/i18n/guides/chemsex/de.json";
 import en from "../../../../../packages/shared/i18n/guides/chemsex/en.json";
 import fr from "../../../../../packages/shared/i18n/guides/chemsex/fr.json";
 import it from "../../../../../packages/shared/i18n/guides/chemsex/it.json";
+import es from "../../../../../packages/shared/i18n/guides/chemsex/es.json";
+import pt from "../../../../../packages/shared/i18n/guides/chemsex/pt.json";
+import pl from "../../../../../packages/shared/i18n/guides/chemsex/pl.json";
+import ga from "../../../../../packages/shared/i18n/guides/chemsex/ga.json";
 import { localePath, type Locale } from "../../i18n/locales";
 import { listComboSlugs } from "../combo-card-data";
 import { getInteraction } from "../combos";
@@ -18,7 +22,7 @@ import type { StatusKey } from "../definitions";
 
 export type GuideCopy = typeof de;
 
-const copyByLocale: Record<Locale, GuideCopy> = { de, en, fr, it };
+const copyByLocale: Record<Locale, GuideCopy> = { de, en, fr, it, es, pt, pl, ga };
 
 export function getGuideCopy(locale: Locale): GuideCopy {
   return copyByLocale[locale];

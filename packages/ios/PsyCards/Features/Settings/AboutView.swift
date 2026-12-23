@@ -25,8 +25,21 @@ struct AboutView: View {
 
             Section {
                 Picker(store.t("layout.language"), selection: Binding(get: { store.locale }, set: { store.setLocale($0) })) {
-                    ForEach(store.supportedLocales, id: \.self) { locale in
-                        Text(localeLabel(locale)).tag(locale)
+                    ForEach(store.supportedLocales.filter { !store.unreviewedLocales.contains($0) }, id: \.self) { locale in
+                        Text(DataPackStore.localeLabel(locale)).tag(locale)
+                    }
+                    Section {
+                        ForEach(store.supportedLocales.filter { store.unreviewedLocales.contains($0) }, id: \.self) { locale in
+                            Text(DataPackStore.localeLabel(locale)).tag(locale)
+                        }
+                    } header: {
+                        Text(store.t("layout.languageUnreviewed"))
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    } footer: {
+                        Text(store.t("layout.languageUnreviewedHint"))
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
                     }
                 }
                 .pickerStyle(.navigationLink)
@@ -392,16 +405,6 @@ struct AboutView: View {
             weightText = "\(Int(w.rounded()))"
         } else {
             weightText = ""
-        }
-    }
-
-    private func localeLabel(_ code: String) -> String {
-        switch code {
-        case "en": "English"
-        case "fr": "Français"
-        case "de": "Deutsch"
-        case "it": "Italiano"
-        default: code
         }
     }
 }

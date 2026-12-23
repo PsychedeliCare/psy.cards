@@ -1,0 +1,214 @@
+{
+  "title": "El servicio en marcha",
+  "short": "El servicio en marcha",
+  "summary": "La vida en el recinto: reunir al equipo, recibir a las personas atendidas y registrar sus datos, cambios de turno, otros servicios, cierre.",
+  "lead": "Este capítulo trata las tareas prácticas que hacen que el espacio de cuidados funcione para las personas atendidas. Sigue al servicio desde la llegada del equipo al recinto, durante el evento, hasta el final del proyecto.",
+  "authors": [
+    "Annie Oak"
+  ],
+  "takeaways": [
+    "Antes de abrir, todo el mundo sabe dónde tiene que estar y cuándo, y cómo se recibe, se traspasa y se despide a las personas atendidas.",
+    "Quien pide atención médica, o la necesita claramente, la recibe sin demora.",
+    "Lleva registros por escrito: primero para el personal médico, luego para el turno siguiente.",
+    "Haz el relevo en persona y a la hora, y una puesta en común tras cada turno."
+  ],
+  "sections": [
+    {
+      "id": "gathering",
+      "title": "Reunir al equipo en el recinto",
+      "blocks": [
+        {
+          "type": "checklist",
+          "id": "before-opening",
+          "title": "Antes de abrir el servicio",
+          "items": [
+            "Indicaciones para llegar y pases de acceso para quienes vienen antes a montar el espacio",
+            "Aparcamiento y zona de acampada para quienes llegan pronto",
+            "Plan de comidas o cocina para el equipo de cuidados",
+            "Una o dos personas designadas para recibir al equipo a su llegada",
+            "Material desembalado, ordenado e inventariado",
+            "Lista del material que falta, para compras de última hora",
+            "Cuadrante de turnos enviado a todo el equipo",
+            "Horarios de las personas responsables de equipo confirmados antes del evento y a la llegada",
+            "Lista general de contactos con teléfonos y lugares de acampada",
+            "Hora fijada para la reunión diaria de la dirección y las personas responsables de equipo",
+            "Procedimientos de recepción, traspaso y salida repasados con todo el mundo"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Un servicio puede querer que en cada turno estén representados ambos géneros, personas mayores y jóvenes y los idiomas que se hablan. Cuelga cualquier horario actualizado en un lugar central."
+        }
+      ]
+    },
+    {
+      "id": "receiving",
+      "title": "Recibir a las personas atendidas",
+      "blocks": [
+        {
+          "type": "steps",
+          "title": "Cuando llega alguien",
+          "items": [
+            {
+              "title": "Saluda con calidez",
+              "text": "La persona responsable de equipo o una persona cuidadora da la bienvenida y pregunta el nombre. Una única persona encargada de la recepción puede asignar a cada persona atendida alguien compatible del equipo."
+            },
+            {
+              "title": "Que se sienta cómoda",
+              "text": "Acompáñala, junto con sus amistades si las hay, a la zona reservada para quienes llegan, y ofrécele agua, una infusión u otra bebida si procede. Si le cuesta estar sentada puede tumbarse, con una manta si tiene frío."
+            },
+            {
+              "title": "Pregunta por qué ha venido",
+              "text": "Dale tiempo para explicar por qué está ahí y qué busca: hay quien quiere hablar y hay quien solo quiere descansar e hidratarse. Las amistades tienen tiempo para contar qué las llevó a traerla."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "No todo el mundo puede hablar. Algunas personas, a menudo traídas por los servicios médicos o de seguridad, están en plena crisis y solo necesitan un sitio donde tumbarse y cuidados físicos básicos. Las personas responsables de equipo deben saber siempre quién está presente, cuál es su situación básica y quién la cuida."
+        },
+        {
+          "type": "callout",
+          "tone": "danger",
+          "title": "Atención médica",
+          "text": "Si alguien pide atención médica, o la necesita claramente, acompáñalo sin demora al servicio médico más cercano o haz que llamen con rapidez a un profesional médico. Si es posible, da algo de privacidad en el espacio a quien esté recibiendo atención médica, por ejemplo con cortinas."
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "title": "Personas agitadas",
+          "text": "Pocas veces, una persona llega muy agitada por lo que ha tomado, por un problema de salud mental previo o por ambas cosas. Puede confundir a la seguridad del evento con la policía y sentirse detenida. La persona responsable de equipo debe responder con rapidez y, si es necesario, pedir ayuda al equipo de cuidados o a la seguridad del evento para sujetar a una persona físicamente agresiva. En casos extremos se consulta a un médico sobre la medicación. Consulta [Funciones de apoyo](chapter:roles)."
+        }
+      ]
+    },
+    {
+      "id": "documenting",
+      "title": "Registrar los datos",
+      "blocks": [
+        {
+          "type": "list",
+          "title": "Por qué llevar registros",
+          "items": [
+            "**Atención médica.** La razón más importante. Lo que ha tomado una persona, y cualquier enfermedad que haya tenido, puede ser crucial para un tratamiento rápido y eficaz.",
+            "**Continuidad de los cuidados.** Lo mejor es un relevo en persona, a ser posible con la persona atendida. Los registros escritos lo respaldan, sobre todo si está dormida en el cambio.",
+            "**Investigación.** Los datos que muestran que el servicio funciona ayudan a conseguir apoyo y financiación. Consulta [Gestión de riesgos](chapter:risk) y [Seguimiento e investigación](chapter:research)."
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Qué recoge un formulario de acogida",
+          "items": [
+            "Nombre o apodo, fecha y hora de llegada.",
+            "Lengua materna, en eventos internacionales.",
+            "Quién vino con la persona, con un teléfono de contacto, y nombres y teléfonos de amistades conocidas.",
+            "Dónde acampa o se aloja la persona y, si es posible, con quién.",
+            "Sustancias y cantidades tomadas, si se conocen.",
+            "La experiencia de la persona antes de llegar, en pocas palabras.",
+            "La persona cuidadora asignada al principio y las demás que la atendieron.",
+            "Visitas anteriores y peticiones de atención médica o de salud mental profesional.",
+            "Cambios durante la estancia: agitación, malestar de estómago, sueño, peticiones de comida, mensajes para amistades.",
+            "La salida, y el estado de ánimo de la persona al irse."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "title": "Confidencialidad",
+          "text": "Recoge la información sin incomodar a la persona y guarda los formularios en un lugar seguro y protegido. La información es confidencial salvo que haya una razón de peso para compartirla, como informar al personal médico que atiende a la persona. La persona responsable del servicio decide si se comparte con otras que la pidan, y cuándo. Las leyes de privacidad varían según el país. Consulta [Consideraciones legales](chapter:legal)."
+        },
+        {
+          "type": "p",
+          "text": "La dirección puede revisar los formularios con regularidad para ver tendencias en las peticiones, las sustancias tomadas y las horas de más afluencia, y compartir con el equipo las conclusiones útiles."
+        }
+      ]
+    },
+    {
+      "id": "handover",
+      "title": "Cambio de turno",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Algunos servicios abren solo a ciertas horas. Otros funcionan sin interrupción con cuatro turnos de seis horas. En cada cambio, el equipo saliente debe informar al entrante."
+        },
+        {
+          "type": "steps",
+          "title": "Cambiar de turno",
+          "items": [
+            {
+              "title": "Llega con tiempo",
+              "text": "Lleva reloj y llega al menos unos minutos antes de tu turno. No se admiten retrasos."
+            },
+            {
+              "title": "Repasa a cada persona atendida",
+              "text": "Ambos turnos se sientan juntos. La persona responsable de equipo dirige la reunión y pide a cada persona cuidadora sus observaciones de primera mano sobre quienes ha atendido."
+            },
+            {
+              "title": "Pasa los formularios",
+              "text": "Repasa el formulario de acogida de cada persona, que el turno entrante seguirá actualizando. Menciona a las amistades o familiares que sigan presentes y lo que necesitan."
+            },
+            {
+              "title": "Presenta en persona",
+              "text": "Siempre que se pueda, quien ha trabajado más de cerca con una persona atendida le presenta a quien toma el relevo."
+            },
+            {
+              "title": "Asigna con cuidado",
+              "text": "La persona responsable de equipo asigna a cada persona atendida quien mejor pueda ayudarla del turno entrante, observa cómo va y ajusta."
+            },
+            {
+              "title": "Puesta en común",
+              "text": "El equipo saliente tiene la oportunidad de hacer una puesta en común. Las personas responsables de equipo comprueban si alguien necesita hablar de una persona atendida o tiene sugerencias."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Si no hay sintonía con la nueva persona cuidadora",
+          "text": "Sustitúyela por otra. Es poco frecuente y no es nada personal: solo una falta de sintonía amplificada por la crisis que vive la persona atendida."
+        },
+        {
+          "type": "p",
+          "text": "Algunas personas responsables forman parejas de apoyo para todo el evento, aunque puede que un voluntariado comunicativo no lo necesite. Las personas responsables de equipo también pueden crear un grupo asesor para dudas durante y después del evento. Consulta [Bienestar del equipo](chapter:welfare)."
+        }
+      ]
+    },
+    {
+      "id": "other-services",
+      "title": "Contactar con otros servicios",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**Planifica.** Antes de abrir, ten un plan para trabajar con los servicios médicos y de seguridad y con la organización. Consulta [Trabajar con otras organizaciones](chapter:partners).",
+            "**Servicios médicos y seguridad.** Todo el equipo de cuidados sabe exactamente dónde está el servicio médico más cercano y cómo contactarlo, y cómo funciona la seguridad del evento y cómo localizarla. Si el personal médico quiere información sobre una persona atendida, reúne los datos básicos por escrito.",
+            "**Derivaciones.** Si alguien pide personal médico, de salud mental o de la policía, busca a la persona adecuada y preséntalas, en un lugar privado fuera del espacio de cuidados si es posible.",
+            "**Seguimiento.** Si alguien quiere atención después del evento, sugiérele pedir una derivación a los profesionales del recinto que ofrecen apoyo psicológico."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "title": "Si llega la policía",
+          "text": "Diles con claridad que este es un espacio seguro para personas que descansan en un estado vulnerable. Sugiere que cualquier actuación policial tenga lugar en otro sitio, fuera del espacio de cuidados. Si insisten en entrar, mantente firme lo mejor que puedas y pídeles que hablen antes con la organización del festival."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Cerrar el servicio de cuidados",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**Falta de personal.** Si no se puede cubrir un turno, pon un cartel en la puerta que diga que el servicio está cerrado temporalmente y cuándo reabre. Es normal en algunos servicios e inaceptable en los que prometieron cobertura ininterrumpida.",
+            "**Anuncia el final.** En los últimos días, si es posible, informa al público de cuándo cerrará el servicio.",
+            "**Clima extremo.** Plantéate seguir abiertos como refugio para personas sorprendidas por una tormenta.",
+            "**Limpieza.** Designa a personas del equipo que ayuden a limpiar cada día, y cuenta con que cada turno ordene mientras trabaja.",
+            "**Desmontaje.** Con mucha antelación, reúne a un equipo para recoger. Consulta [Logística](chapter:logistics).",
+            "**Después.** Haz una fiesta en el recinto para el equipo de cuidados y el voluntariado antes de que todo el mundo se vaya. Luego pide su opinión al equipo: se recomienda un formulario escrito."
+          ]
+        }
+      ]
+    }
+  ]
+}

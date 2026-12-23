@@ -234,7 +234,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const id = basename(file, ".json");
     let errors;
     try {
-      errors = validateChapter(JSON.parse(readFileSync(file, "utf8")), { id, english: !/\/(fr|de|it)\//.test(file) });
+      errors = validateChapter(JSON.parse(readFileSync(file, "utf8")), { id, english: !/\/(fr|de|it|es|pt|pl|ga)\//.test(file) });
     } catch (error) {
       errors = [`not valid JSON: ${error.message}`];
     }

@@ -32,7 +32,7 @@ import { CARD_PAGE_EVENT, hostCardPager, prefetchedCard, type CardPageDetail } f
 const DEFAULT_ROOT_ROUTE = "/combos";
 const BURNING_MOUNTAIN_HOSTS = new Set(["bm.psy.cards", "burning-mountain.psy.cards"]);
 const BURNING_MOUNTAIN_SEGMENT = "burning-mountain";
-const LOCALIZED_LOCALES = ["fr", "de", "it"] as const;
+const LOCALIZED_LOCALES = ["fr", "de", "it", "es", "pt", "pl", "ga"] as const;
 let rootRoute = DEFAULT_ROOT_ROUTE;
 let cardRoutePrefix = "/card";
 let substancePathPrefix = "/";

@@ -5,16 +5,16 @@
  */
 export const EUROPE_WAVES: Array<{ countries: string[]; languages: string[] }> = [
   {
-    countries: ["CH", "FR", "DE", "IT", "AT", "BE", "LU", "LI", "MC", "SM", "VA", "GB", "IE", "MT"],
-    languages: ["en", "fr", "de", "it"],
+    countries: ["CH", "FR", "DE", "IT", "AT", "BE", "LU", "LI", "MC", "SM", "VA", "GB", "IE", "MT", "ES", "PT", "PL"],
+    languages: ["en", "fr", "de", "it", "es", "pt", "pl", "ga"],
   },
   {
-    countries: ["ES", "PT", "NL", "DK", "PL", "CZ", "SK", "SI", "HR", "HU"],
-    languages: ["es", "pt", "nl", "da", "pl", "cs", "sk", "sl", "hr", "hu"],
+    countries: ["NL", "DK", "CZ", "SK", "SI", "HR", "HU"],
+    languages: ["nl", "da", "cs", "sk", "sl", "hr", "hu"],
   },
   {
     countries: ["SE", "FI", "EE", "LV", "LT", "RO", "BG", "GR", "CY"],
-    languages: ["sv", "fi", "et", "lv", "lt", "ro", "bg", "el", "ga", "mt"],
+    languages: ["sv", "fi", "et", "lv", "lt", "ro", "bg", "el", "mt"],
   },
   {
     countries: ["NO", "IS", "AD", "RS", "BA", "ME", "MK", "AL", "XK", "MD", "UA", "TR", "GE", "AM", "AZ", "BY", "RU"],

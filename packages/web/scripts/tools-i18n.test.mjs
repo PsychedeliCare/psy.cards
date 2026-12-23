@@ -1,5 +1,5 @@
 /**
- * The four languages must offer the same strings with the same named
+ * Every language must offer the same strings with the same named
  * `{placeholders}`: a missing key prints raw text on an emergency screen, a
  * missing placeholder prints "{country}". Also checks that the keys the Tools
  * code asks for exist.
@@ -8,7 +8,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 
-const LOCALES = ["en", "fr", "de", "it"];
+const LOCALES = ["en", "fr", "de", "it", "es", "pt", "pl", "ga"];
 const root = new URL("../", import.meta.url);
 const load = (dir, locale) =>
   JSON.parse(readFileSync(new URL(`../shared/i18n/${dir}/${locale}.json`, root), "utf8"));

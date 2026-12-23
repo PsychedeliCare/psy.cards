@@ -1,0 +1,34 @@
+{
+  "dangerous": {
+    "_source": "These combinations are considered extremely harmful and should always be avoided. Reactions to these drugs taken in combination are highly unpredictable and have a potential to cause death.",
+    "text": "Estas combinaciones se consideran extremadamente dañinas y deben evitarse siempre. Las reacciones a estas drogas tomadas en combinación son muy impredecibles y pueden causar la muerte."
+  },
+  "unsafe": {
+    "_source": "There is considerable risk of physical harm when taking these combinations, they  should be avoided where possible.",
+    "text": "Hay un riesgo considerable de daño físico al tomar estas combinaciones; deben evitarse siempre que sea posible."
+  },
+  "caution": {
+    "_source": "These combinations are not usually physically harmful, but may produce undesirable  effects, such as physical discomfort or overstimulation. Extreme use may cause physical health issues. Synergistic effects may be unpredictable. Care should be taken when choosing to use this combination.",
+    "text": "Estas combinaciones no suelen causar daño físico, pero pueden producir efectos no deseados, como malestar físico o sobreestimulación. Un consumo extremo puede causar problemas de salud física. Los efectos sinérgicos pueden ser impredecibles. Hay que tener cuidado al optar por esta combinación."
+  },
+  "low risk & decrease": {
+    "_source": "Effects are subtractive. The combination is unlikely to cause any adverse or  undesirable reaction beyond those that might ordinarily be expected from these drugs.",
+    "text": "Los efectos se restan. Es poco probable que la combinación cause alguna reacción adversa o no deseada más allá de las que cabría esperar normalmente de estas drogas."
+  },
+  "low risk & no synergy": {
+    "_source": "Effects are additive. The combination is unlikely to cause any adverse or undesirable reaction beyond those that might ordinarily be expected from these drugs.",
+    "text": "Los efectos se suman. Es poco probable que la combinación cause alguna reacción adversa o no deseada más allá de las que cabría esperar normalmente de estas drogas."
+  },
+  "low risk & synergy": {
+    "_source": "These drugs work together to cause an effect greater than the sum of its parts, and they aren't likely to cause an adverse or undesirable reaction when used carefully. Additional research should always be done before combining drugs.",
+    "text": "Estas drogas actúan juntas y causan un efecto mayor que la suma de sus partes, y no es probable que causen una reacción adversa o no deseada si se usan con cuidado. Conviene informarse siempre más antes de combinar drogas."
+  },
+  "unknown": {
+    "_source": "Effects are unknown.",
+    "text": "Los efectos se desconocen."
+  },
+  "fallback": {
+    "_source": "Interaction data is unavailable for this pair. Research further before combining.",
+    "text": "No hay datos de interacción para este par. Infórmate más antes de combinar."
+  }
+}

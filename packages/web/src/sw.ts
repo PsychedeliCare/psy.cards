@@ -40,8 +40,8 @@ const REVISION_HEADER = "x-psy-revision";
 const NETWORK_TIMEOUT_MS = 3000;
 const FILL_CONCURRENCY = 6;
 
-const CONTENT_PATH = /^\/(?:(?:fr|de|it)\/)?card\//;
-const NESTED_DETAIL_PATH = /^(\/(?:fr|de|it))?\/([a-z0-9-]+)\/(?:about|body|doses|ld50|spacing|effects|combinations|dependence|help|emergency|legal)(?:\/[a-z0-9-]+)?\/$/;
+const CONTENT_PATH = /^\/(?:(?:fr|de|it|es|pt|pl|ga)\/)?card\//;
+const NESTED_DETAIL_PATH = /^(\/(?:fr|de|it|es|pt|pl|ga))?\/([a-z0-9-]+)\/(?:about|body|doses|ld50|spacing|effects|combinations|dependence|help|emergency|legal)(?:\/[a-z0-9-]+)?\/$/;
 const HASHED_PATH = /^\/(?:_astro|data)\//;
 const LOCAL_PACK_PREFIX = /^(\/data\/local\/[a-z]{2}\.)/;
 /** Always left to the browser, so they work whatever state this worker is in. */
@@ -68,7 +68,7 @@ function canonicalPath(pathname: string): string {
 }
 
 function localeOf(pathname: string): string | null {
-  return pathname.match(/^\/(fr|de|it)\//)?.[1] ?? pathname.match(/^\/data\/(en|fr|de|it)\//)?.[1] ?? null;
+  return pathname.match(/^\/(fr|de|it|es|pt|pl|ga)\//)?.[1] ?? pathname.match(/^\/data\/(en|fr|de|it|es|pt|pl|ga)\//)?.[1] ?? null;
 }
 
 /** Offline copies made by earlier workers, replaced once ours is complete. */

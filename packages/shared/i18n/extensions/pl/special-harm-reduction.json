@@ -1,0 +1,249 @@
+{
+  "tusi": {
+    "key": "To ani 2C-B, ani kokaina: każda różowa partia to nieznana mieszanka ketaminy, MDMA i stymulantów.",
+    "breakdown": [
+      {
+        "label": "Ketamina + MDMA",
+        "value": "Mieszanka bazowa w większości próbek"
+      },
+      {
+        "label": "Kofeina / katynony / metamfetamina",
+        "value": "Częste stymulanty i domieszki"
+      },
+      {
+        "label": "Prawdziwe 2C-B",
+        "value": "Prawie nigdy nie występuje (<5%)"
+      }
+    ],
+    "dose": "Brak bezpiecznej standardowej dawki w mg: proporcje partii bardzo się różnią. Jeśli w ogóle używasz, sprawdź szczyptę 5–10 mg i odczekaj 45 min.",
+    "prepare": "Testy kropelkowe zawodzą: różowy barwnik i ciemna reakcja MDMA maskują inne substancje. Skorzystaj z badania laboratoryjnego i pasków na fentanyl/nitazeny.",
+    "marginNote": "Nieprzewidywalny koktajl wielu substancji – wskaźniki LD50 pojedynczych substancji nie mają zastosowania",
+    "spacing": {
+      "value": "4–6 tygodni",
+      "label": "między sesjami",
+      "text": "Większość partii zawiera MDMA i ketaminę: częste używanie grozi wyczerpaniem serotoniny i uszkodzeniem pęcherza przez ketaminę."
+    },
+    "dependence": "Tolerancja na ketaminę i głód stymulantów napędzają szybkie dorzucanie w ciągu jednej nocy.",
+    "risks": [
+      {
+        "icon": "shuffle-bold",
+        "title": "Ukryte zderzenie substancji",
+        "text": "Stymulanty maskują, jak silna jest dysocjacja, a ketamina tłumi sygnały ostrzegawcze obciążenia serca i przegrzania."
+      },
+      {
+        "icon": "flask-fill",
+        "title": "Zawodne odczynniki",
+        "text": "Barwnik spożywczy i interferencja wielu substancji mylą domowe testy kropelkowe; partie mogą zawierać ukryte katynony, metamfetaminę lub opioidy."
+      },
+      {
+        "icon": "wind-fill",
+        "title": "Szkody dla nosa i pęcherza",
+        "text": "Wciąganie barwionych, perfumowanych domieszek uszkadza śluzówkę; dzielenie się rurkami przenosi WZW C, a częsta ketamina szkodzi pęcherzowi."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Ból w klatce piersiowej, bardzo szybkie bicie serca, przegrzanie lub sztywność mięśni",
+        "Nagłe zasłabnięcie, niemożność poruszania się lub powolny oddech",
+        "Silna panika, splątanie, drgawki lub wymioty w stanie sedacji"
+      ],
+      "actions": [
+        "Zadzwoń pod 112 i powiedz „różowa kokaina / tusi – prawdopodobnie ketamina + stymulanty”",
+        "Podaj nalokson, jeśli oddech jest powolny; ułóż w pozycji bezpiecznej",
+        "Przy gorącu i pobudzeniu delikatnie ochładzaj w cichym miejscu; nigdy nie zostawiaj tej osoby samej"
+      ]
+    },
+    "effects": [
+      {
+        "icon": "link-break-fill",
+        "label": "Rozchwiana dysocjacja"
+      },
+      {
+        "icon": "lightning-fill",
+        "label": "Roztrzęsiona stymulacja"
+      },
+      {
+        "icon": "heartbeat-fill",
+        "label": "Szybkie bicie serca"
+      },
+      {
+        "icon": "repeat-bold",
+        "label": "Chęć dorzucenia"
+      }
+    ],
+    "contraindications": {
+      "avoid": [
+        {
+          "label": "Alkohol",
+          "statusKey": "dangerous",
+          "targetSlug": "alcohol",
+          "note": "Silne wymioty, urwany film i zachłyśnięcie z ketaminą"
+        },
+        {
+          "label": "GHB / GBL",
+          "statusKey": "dangerous",
+          "targetSlug": "ghb-gbl",
+          "note": "Utrata przytomności i śmiertelna niedrożność dróg oddechowych z ketaminą"
+        },
+        {
+          "label": "Opioidy",
+          "statusKey": "dangerous",
+          "targetSlug": "opioids",
+          "note": "Śmiertelna depresja oddechowa z ketaminą/uspokajającymi domieszkami"
+        },
+        {
+          "label": "IMAO",
+          "statusKey": "serotoninsyndrome",
+          "targetSlug": "maois",
+          "note": "Śmiertelna toksyczność serotoninowa i przełom nadciśnieniowy z MDMA/katynonami"
+        },
+        {
+          "label": "MDMA / x-MMC",
+          "statusKey": "dangerous",
+          "targetSlug": "mdma",
+          "note": "Dokłada ukryte MDMA/katynony do twojej dawki: hipertermia i arytmie"
+        },
+        {
+          "label": "Kokaina / speed",
+          "statusKey": "unsafe",
+          "targetSlug": "cocaine",
+          "note": "Nasila skoki ciśnienia krwi, zwężenie naczyń i obciążenie serca"
+        },
+        {
+          "label": "Benzodiazepiny",
+          "statusKey": "unsafe",
+          "targetSlug": "benzodiazepines",
+          "note": "Pogłębia sedację i utratę odruchów obronnych dróg oddechowych z ketaminą"
+        }
+      ],
+      "caution": [
+        "SSRI",
+        "Tramadol",
+        "DXM",
+        "Ketamina"
+      ],
+      "note": "Tusi już łączy kilka stymulantów i depresantów w jednym woreczku. Dodanie alkoholu, GHB, opioidów lub kolejnych stymulantów to główna przyczyna nagłych przypadków w klubach."
+    }
+  },
+  "kambo": {
+    "key": "To nie psychodelik – a picie litrów wody dla oczyszczenia może spowodować śmiertelny obrzęk mózgu.",
+    "breakdown": [
+      {
+        "label": "Najpierw 1 punkt próbny",
+        "value": "Obserwuj reakcję przez 5–10 min"
+      },
+      {
+        "label": "2–5 oparzeń („gates”)",
+        "value": "Powierzchowne kropki na skórze (nigdy połykane)"
+      },
+      {
+        "label": "Ścisły limit wody",
+        "value": "Maks. 1–1,5 L łącznie (nigdy 3–6 L)"
+      }
+    ],
+    "dose": "Moc różni się między patyczkami. Żądaj najpierw 1 kropki próbnej; natychmiast zetrzyj kropki, jeśli zacznie się ból w klatce piersiowej, omdlenie lub bardzo złe samopoczucie.",
+    "prepare": "Powiedz o wszystkich lekach i historii zdrowia. Popijaj łącznie ≤1,5 L z elektrolitami – odmów osobom prowadzącym, które żądają picia 3+ litrów lub długich głodówek na wodzie.",
+    "marginNote": "Odnotowano zgony z powodu hiponatremii po wypiciu wody (SIADH), pęknięcia przełyku i nagłego zatrzymania krążenia",
+    "spacing": {
+      "value": "Rzadko",
+      "label": "bez powtarzanych maratonów",
+      "text": "Wielodniowe lub wielorundowe oczyszczanie wyczerpuje elektrolity, obciąża serce i wątrobę oraz zwiększa ryzyko blizn i zakażeń."
+    },
+    "dependence": "Brak: silne nudności, zaczerwienienie i oczyszczanie mocno zniechęcają do nawykowego używania.",
+    "risks": [
+      {
+        "icon": "drop-fill",
+        "title": "Zatrucie wodne (SIADH)",
+        "text": "Peptydy zatrzymują wodę, a rytuały każą pić ją litrami: poziom sodu we krwi gwałtownie spada, powodując drgawki, obrzęk mózgu i śmierć."
+      },
+      {
+        "icon": "heartbeat-fill",
+        "title": "Serce i naczynia krwionośne",
+        "text": "Gwałtowne wahania ciśnienia krwi i walące serce mogą wywołać arytmie, omdlenie lub nagłe zatrzymanie krążenia."
+      },
+      {
+        "icon": "warning-fill",
+        "title": "Pęknięcie przełyku i wątroba",
+        "text": "Gwałtowne wymioty powodowały pęknięcie przełyku (zespół Boerhaavego); zdarzają się przypadki ostrego toksycznego zapalenia wątroby i zakażeń oparzeń."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Splątanie, silny ból głowy, skurcze mięśni lub drgawki (niski sód)",
+        "Silny ból w klatce piersiowej lub górnej części pleców po wymiotach albo trudności z oddychaniem",
+        "Zasłabnięcie, nieregularne tętno lub splątanie trwające >45 minut"
+      ],
+      "actions": [
+        "Natychmiast zetrzyj mokrą szmatką wszystkie kropki kambo ze skóry",
+        "Natychmiast WSTRZYMAJ picie wody – nigdy nie podawaj tej osobie więcej wody",
+        "Zadzwoń pod 112 i zgłoś wydzielinę żaby kambo + łączną ilość wypitej wody"
+      ]
+    },
+    "effects": [
+      {
+        "icon": "thermometer-hot-fill",
+        "label": "Silne gorąco i zaczerwienienie"
+      },
+      {
+        "icon": "heartbeat-fill",
+        "label": "Walące serce"
+      },
+      {
+        "icon": "smiley-sad-fill",
+        "label": "Gwałtowne wymioty / nudności"
+      },
+      {
+        "icon": "cloud-fill",
+        "label": "Zawroty głowy i obrzęk"
+      }
+    ],
+    "contraindications": {
+      "avoid": [
+        {
+          "label": ">1,5 L wody / głodówka",
+          "statusKey": "dangerous",
+          "note": "Wywołuje hiponatremię z rozcieńczenia, SIADH i śmiertelny obrzęk mózgu"
+        },
+        {
+          "label": "Serce / ciśnienie / tętniak",
+          "statusKey": "dangerous",
+          "note": "Nagłe rozszerzenie naczyń i tachykardia grożą zatrzymaniem krążenia lub pęknięciem naczynia"
+        },
+        {
+          "label": "Ibogaina",
+          "statusKey": "dangerous",
+          "note": "Utrata elektrolitów przy oczyszczaniu + wydłużenie QTc grożą śmiertelnymi arytmiami"
+        },
+        {
+          "label": "MDMA (niedawno)",
+          "statusKey": "dangerous",
+          "targetSlug": "mdma",
+          "note": "Nasila SIADH / niski sód we krwi i obciążenie układu krążenia"
+        },
+        {
+          "label": "Alkohol / GHB / opioidy",
+          "statusKey": "dangerous",
+          "targetSlug": "alcohol",
+          "note": "Wymioty w stanie sedacji + opioidowe peptydy dermorfiny grożą zachłyśnięciem"
+        },
+        {
+          "label": "Ciąża / karmienie piersią",
+          "statusKey": "dangerous",
+          "note": "Skurcze mięśni gładkich, niedociśnienie i przenikanie peptydów"
+        },
+        {
+          "label": "Choroby przełyku / wrzody",
+          "statusKey": "unsafe",
+          "note": "Gwałtowne wymioty grożą perforacją przełyku (zespół Boerhaavego) lub krwawieniem"
+        }
+      ],
+      "caution": [
+        "Leki moczopędne i na ciśnienie",
+        "Benzodiazepiny / odstawienie",
+        "Choroby wątroby lub nerek",
+        "Choroba Addisona / padaczka"
+      ],
+      "note": "Kambo nie ma wiersza w tabeli połączeń substancji psychoaktywnych, ale choroby, picie dużych ilości wody i niedawne używanie substancji mogą sprawić, że ceremonia skończy się śmiercią."
+    }
+  }
+}

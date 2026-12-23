@@ -45,7 +45,7 @@ enum AppDeepLink: Equatable, Sendable {
         var target: AppDeepLink
     }
 
-    private static let supportedLocales: Set<String> = ["en", "fr", "de", "it"]
+    private static let supportedLocales: Set<String> = ["en", "fr", "de", "it", "es", "pt", "pl", "ga"]
     private static let reservedSegments: Set<String> = [
         "_astro", "about", "admin", "assets", "cache", "combo-data",
         "data", "fontshare", "guides", "improvements", "logo",

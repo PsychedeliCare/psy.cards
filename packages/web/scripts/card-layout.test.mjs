@@ -91,7 +91,7 @@ test("every card substance has data, sourced numbers and complete English conten
 
 test("translations mirror the English structure", () => {
   const en = readJson("i18n/content/en/harm-reduction.json");
-  for (const locale of ["fr", "de", "it"]) {
+  for (const locale of ["fr", "de", "it", "es", "pt", "pl", "ga"]) {
     const translated = readJson(`i18n/content/${locale}/harm-reduction.json`);
     for (const [key, entry] of Object.entries(en)) {
       const other = translated[key];
@@ -121,7 +121,7 @@ test("effects curve rises, peaks, falls and compresses long after-effects", () =
 });
 
 test("category stacks lead with common substances across all locales", () => {
-  for (const locale of ["en", "fr", "de", "it"]) {
+  for (const locale of ["en", "fr", "de", "it", "es", "pt", "pl", "ga"]) {
     const pack = readJson(`../ios/PsyCards/Resources/DataPack/${locale}/substances.json`);
     const byGroup = (group) =>
       sortCategoryStack(
@@ -147,12 +147,12 @@ test("category stacks lead with common substances across all locales", () => {
   }
 });
 
-test("aftercare items resolve verified peer-reviewed citations across all 4 locales and all 8 new cards", () => {
+test("aftercare items resolve verified peer-reviewed citations across all locales and all 8 new cards", () => {
   const aftercare = readJson("data/aftercare.json");
-  const locales = ["en", "fr", "de", "it"];
+  const locales = ["en", "fr", "de", "it", "es", "pt", "pl", "ga"];
   const localeCopy = Object.fromEntries(locales.map((l) => [l, readJson(`i18n/content/${l}/aftercare.json`)]));
 
-  // Verify every active item has valid sources and translations in all 4 locales.
+  // Verify every active item has valid sources and translations in all locales.
   for (const [itemId, meta] of Object.entries(aftercare.items)) {
     assert.ok(Array.isArray(meta.sourceIds) && meta.sourceIds.length > 0, `${itemId}: missing sourceIds`);
     for (const srcId of meta.sourceIds) {

@@ -5,7 +5,7 @@ import { test } from "node:test";
 const shared = new URL("../../shared/", import.meta.url);
 const read = (path) => JSON.parse(readFileSync(new URL(path, shared), "utf8"));
 const config = read("data/print-emergency.json");
-const LOCALES = ["en", "de", "fr", "it"];
+const LOCALES = ["en", "de", "fr", "it", "es", "pt", "pl", "ga"];
 const messages = Object.fromEntries(LOCALES.map((l) => [l, read(`i18n/emergency-cards/${l}.json`)]));
 const content = (locale) =>
   Object.assign({}, ...["content", "extensions"].map((dir) => {

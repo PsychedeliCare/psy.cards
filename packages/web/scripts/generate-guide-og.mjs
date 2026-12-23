@@ -74,7 +74,7 @@ const temp = await mkdtemp(path.join(tmpdir(), "guide-og-"));
 const browser = await chromium.launch().catch(() => chromium.launch({ channel: "chrome" }));
 try {
   const tab = await browser.newPage({ viewport: { width: 1200, height: 630 } });
-  for (const locale of ["en", "fr", "de", "it"]) {
+  for (const locale of ["en", "fr", "de", "it", "es", "pt", "pl", "ga"]) {
     const copy = JSON.parse(await readFile(path.join(web, `../shared/i18n/guides/chemsex/${locale}.json`), "utf8"));
     const file = path.join(temp, `${locale}.html`);
     await writeFile(file, page(locale, copy.slides.cover));

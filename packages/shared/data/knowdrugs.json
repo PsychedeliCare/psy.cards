@@ -1,5 +1,5 @@
 {
-  "$comment": "Deep links only. KnowDrugs' terms forbid scraping or republishing its results and images; nothing is fetched from it at build or run time. Slugs come from the public index pages and sitemap; every link below answered HTTP 200 on the 'checked' date. Substance URL: {base}/{locale}/{paths.substances[locale]}/{substanceSlugs[locale][key] ?? substances[key]}. Service URL: {base}/{locale}/{paths.services}/{slug} (same slug in every locale). KnowDrugs has no Italian edition (/it is 404): use fallbackLocale.",
+  "$comment": "Deep links only. KnowDrugs' terms forbid scraping or republishing its results and images; nothing is fetched from it at build or run time. Slugs come from the public index pages and sitemap; every link below answered HTTP 200 on the 'checked' date. Substance URL: {base}/{locale}/{paths.substances[locale]}/{substanceSlugs[locale][key] ?? substances[key]}. Service URL: {base}/{locale}/{paths.services}/{slug} (same slug in every locale). KnowDrugs has no Italian, Portuguese or Irish edition (/it is 404): use fallbackLocale.",
   "checked": "2026-12-18",
   "base": "https://knowdrugs.app",
   "locales": ["en", "de", "fr", "es", "pl"],

@@ -12,7 +12,8 @@ final class CardTourUITests: XCTestCase {
 
     private var isPad: Bool { UIDevice.current.userInterfaceIdiom == .pad }
 
-    /// Starts from a known state: English, empty body profile, default preferences.
+    /// Starts from a known state: English, empty body profile, default preferences,
+    /// without the guided tour that covers the screen on a first launch.
     private func launch(disabling features: String? = nil) {
         app = XCUIApplication()
         if let features { app.launchArguments += ["-psy.cards:disabledFeatures", features] }
@@ -22,8 +23,12 @@ final class CardTourUITests: XCTestCase {
             "-psy.cards:browseMode", "list",
             "-psy.cards:showUnreviewed", "YES",
             "-psy.cards:comboMode", "mostCommon",
+            "-psy.cards:skipTour", "YES",
         ]
         app.launch()
+        // The splash screen covers the app for a moment and swallows taps.
+        let splash = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'psy.cards. '")).firstMatch
+        XCTAssertTrue(splash.waitForNonExistence(timeout: 10))
     }
 
     func testSubstanceCardTour() throws {

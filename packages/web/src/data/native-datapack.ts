@@ -95,7 +95,7 @@ export function getPublishedNativeDataPack() {
 
   const locales = Array.isArray(rawManifest.locales)
     ? rawManifest.locales
-    : ["en", "fr", "de", "it"];
+    : ["en", "fr", "de", "it", "es", "pt", "pl", "ga"];
 
   const logicalPaths: string[] = [
     "local.json",

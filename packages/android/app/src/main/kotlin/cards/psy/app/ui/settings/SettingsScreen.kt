@@ -43,6 +43,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -54,6 +55,8 @@ import cards.psy.app.data.DataPackUpdater
 import cards.psy.app.data.LocalInfoStore
 import cards.psy.app.data.Sex
 import cards.psy.app.data.SupportedLocales
+import cards.psy.app.data.UnreviewedLocales
+import cards.psy.app.data.localeFlag
 import cards.psy.app.data.WeightUnit
 import cards.psy.app.ui.LocalBody
 import cards.psy.app.ui.LocalCountry
@@ -70,7 +73,7 @@ import cards.psy.app.ui.components.dashedBorder
 import cards.psy.app.ui.components.linkLine
 import cards.psy.app.ui.theme.PsyColors
 
-private val localeNames = mapOf("en" to "English", "fr" to "Français", "de" to "Deutsch", "it" to "Italiano")
+private val localeNames = mapOf("en" to "English", "fr" to "Français", "de" to "Deutsch", "it" to "Italiano", "es" to "Español", "pt" to "Português", "pl" to "Polski", "ga" to "Gaeilge")
 
 @Composable
 fun SettingsScreen(
@@ -107,21 +110,13 @@ fun SettingsScreen(
 
         item {
             Group(pack.t("layout.language")) {
-                SupportedLocales.forEach { locale ->
-                    Row(
-                        Modifier
-                            .fillMaxWidth()
-                            .defaultMinSize(minHeight = 48.dp)
-                            .selectable(pack.locale == locale, role = Role.RadioButton) {
-                                AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(locale))
-                            }
-                            .padding(horizontal = 16.dp, vertical = 4.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text(localeNames[locale] ?: locale, fontSize = 16.sp, modifier = Modifier.weight(1f))
-                        RadioButton(selected = pack.locale == locale, onClick = null)
-                    }
-                }
+                SupportedLocales.filter { it !in UnreviewedLocales }.forEach { LanguageRow(it, pack.locale == it) }
+            }
+        }
+
+        item {
+            Group(pack.t("layout.languageUnreviewed"), footer = pack.t("layout.languageUnreviewedHint")) {
+                SupportedLocales.filter { it in UnreviewedLocales }.forEach { LanguageRow(it, pack.locale == it) }
             }
         }
 
@@ -477,6 +472,25 @@ private fun DataPackUpdateGroup(
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun LanguageRow(locale: String, selected: Boolean) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .defaultMinSize(minHeight = 48.dp)
+            .selectable(selected, role = Role.RadioButton) {
+                AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(locale))
+            }
+            .padding(horizontal = 16.dp, vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Text(localeFlag(locale), fontSize = 18.sp, modifier = Modifier.clearAndSetSemantics {})
+        Text(localeNames[locale] ?: locale, fontSize = 16.sp, modifier = Modifier.weight(1f))
+        RadioButton(selected = selected, onClick = null)
     }
 }
 

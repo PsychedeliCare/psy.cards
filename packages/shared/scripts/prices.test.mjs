@@ -38,7 +38,7 @@ const PURITY_KEYS = [...PRICE_STATS, "unit", "n", "expressedAs", "iqrLow", "iqrH
 const FOCUS = [
   "cannabis", "psychedelics", "decriminalisation", "regulation", "harm-reduction-policy", "human-rights", "users-rights",
 ];
-const LOCALES = ["en", "fr", "de", "it"];
+const LOCALES = ["en", "fr", "de", "it", "es", "pt", "pl", "ga"];
 const THIS_YEAR = Number(prices.asOf.slice(0, 4));
 
 const productKey = (product) =>
@@ -123,7 +123,7 @@ function ordered(stats, at, what) {
   }
 }
 
-test("every product has a name in the four languages", () => {
+test("every product has a name in every language", () => {
   for (const locale of LOCALES) {
     const ui = JSON.parse(readFileSync(new URL(`../i18n/ui/${locale}.json`, import.meta.url), "utf8"));
     for (const product of PRODUCTS) {
@@ -133,7 +133,7 @@ test("every product has a name in the four languages", () => {
   }
 });
 
-test("law reform organisations are described in four languages and cite where the facts come from", () => {
+test("law reform organisations are described in every language and cite where the facts come from", () => {
   const ids = new Set();
   for (const org of advocacy.organisations) {
     assert.ok(!ids.has(org.id), `duplicate id ${org.id}`);

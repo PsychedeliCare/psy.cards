@@ -1,0 +1,284 @@
+{
+  "ui": {
+    "deckTitle": "Karty ratunkowe",
+    "deckIntro": "Pięć dwustronnych kart z pierwszą pomocą, do których odsyła każda karta substancji. Drukuj je z każdym zestawem.",
+    "see": "Karty ratunkowe",
+    "signs": "Objawy",
+    "dont": "Nie wolno",
+    "localNumbers": "Twoje lokalne numery",
+    "emergency": "Numer alarmowy",
+    "poison": "Ośrodek toksykologiczny"
+  },
+  "faces": {
+    "unconscious": {
+      "title": "Nie da się obudzić",
+      "signs": "Brak reakcji na krzyk i potrząsanie za ramiona. Chrapanie lub bulgotanie to sygnał ostrzegawczy, nie sen.",
+      "steps": [
+        [
+          "Zadzwoń pod {number}.",
+          "Włącz głośnik: poprowadzą cię krok po kroku."
+        ],
+        [
+          "Sprawdź oddech.",
+          "Odchyl głowę do tyłu i unieś brodę. Patrz, słuchaj i wyczuwaj oddech, najwyżej 10 sekund."
+        ],
+        [
+          "Oddycha prawidłowo?",
+          "Pozycja bezpieczna: karta {recovery}, na odwrocie."
+        ],
+        [
+          "Brak oddechu, pojedyncze westchnięcia lub nie masz pewności?",
+          "Zacznij uciskać klatkę piersiową: karta {cpr}."
+        ],
+        [
+          "Bardzo małe źrenice lub bardzo wolny oddech?",
+          "Pomyśl o opioidach: karta {opioid}."
+        ],
+        [
+          "Zostań i sprawdzaj dalej.",
+          "Oddech może ustać później."
+        ]
+      ],
+      "dont": [
+        "zostawiać tej osoby, „żeby odespała”",
+        "podawać jedzenia, picia, kawy ani kolejnych substancji",
+        "wywoływać wymiotów ani wsadzać pod zimny prysznic"
+      ]
+    },
+    "recovery": {
+      "title": "Pozycja bezpieczna",
+      "note": "Po poważnym urazie, np. groźnym upadku, nie ruszaj tej osoby: zapytaj pod {number}, co robić."
+    },
+    "cpr": {
+      "title": "Nie oddycha",
+      "signs": "Brak reakcji i brak oddechu albo tylko pojedyncze westchnięcia. W razie wątpliwości zacznij: nierobienie niczego jest gorsze.",
+      "steps": [
+        [
+          "Zadzwoń pod {number} na głośniku.",
+          "Poślij kogoś po defibrylator (AED)."
+        ],
+        [
+          "Dłonie na środku klatki piersiowej.",
+          "Nasada jednej dłoni, druga dłoń na niej, ręce wyprostowane."
+        ],
+        [
+          "Uciskaj mocno i szybko.",
+          "Na głębokość 5–6 cm, około dwóch uciśnięć na sekundę. Za każdym razem pozwól klatce w pełni się unieść."
+        ],
+        [
+          "Znasz oddechy ratownicze z kursu?",
+          "30 uciśnięć, 2 oddechy, powtarzaj. Jeśli nie, uciskaj bez przerwy."
+        ],
+        [
+          "Jest AED?",
+          "Włącz i rób, co mówi. Szkolenie nie jest potrzebne."
+        ],
+        [
+          "Nie przerywaj,",
+          "dopóki pomoc cię nie zastąpi lub nie wróci prawidłowy oddech. Jeśli możesz, zmieniaj się z kimś co 2 minuty."
+        ]
+      ]
+    },
+    "opioid": {
+      "title": "Przedawkowanie opioidów",
+      "signs": "Oddech wolny, nieregularny lub brak oddechu · Nie da się obudzić · Bardzo małe źrenice · Sine lub szare usta. Fałszywe tabletki i proszki mogą kryć opioidy.",
+      "steps": [
+        [
+          "Zadzwoń pod {number}.",
+          "Powiedz, że ta osoba przestała oddychać lub nie da się jej obudzić."
+        ],
+        [
+          "Podaj nalokson.",
+          "Spray do nosa: jedna pełna dawka do jednej dziurki."
+        ],
+        [
+          "Nie oddycha prawidłowo?",
+          "Zacznij uciskać klatkę piersiową: karta {cpr}."
+        ],
+        [
+          "Bez poprawy po 2–3 minutach?",
+          "Druga dawka, do drugiej dziurki."
+        ],
+        [
+          "Oddycha prawidłowo?",
+          "Pozycja bezpieczna: karta {recovery}."
+        ],
+        [
+          "Zostań z tą osobą.",
+          "Nalokson przestaje działać po 30–90 minutach i oddech może znów ustać."
+        ]
+      ],
+      "dont": [
+        "pozwalać na kolejną dawkę, nawet przy objawach odstawienia",
+        "czekać z telefonem, aż nalokson zadziała"
+      ]
+    },
+    "heat": {
+      "title": "Przegrzanie",
+      "signs": "Bardzo gorąca skóra · Splątanie lub pobudzenie · Sztywne lub drgające mięśnie · Zasłabnięcie. Także zespół serotoninowy.",
+      "steps": [
+        [
+          "Zadzwoń pod {number}.",
+          "Powiedz, co zażyto i że doszło do przegrzania."
+        ],
+        [
+          "Zabierz tę osobę z gorąca.",
+          "Cień lub chłodne pomieszczenie. Zdejmij zbędne ubranie."
+        ],
+        [
+          "Chłodź od razu, czym tylko możesz.",
+          "Mocno zmocz skórę i ubranie zimną wodą i wachluj. Owinięte zimne okłady na szyję i pod pachy."
+        ],
+        [
+          "Chłodź dalej,",
+          "aż dotrze pomoc lub wróci jasność umysłu."
+        ],
+        [
+          "Pełna przytomność?",
+          "Małe łyki wody, nic więcej."
+        ],
+        [
+          "Nie da się obudzić lub ma drgawki?",
+          "Karty {unconscious} i {seizure}."
+        ]
+      ],
+      "dont": [
+        "pozwalać dalej tańczyć ani „rozchodzić” tego",
+        "podawać paracetamolu ani aspiryny: nie obniżają tej temperatury"
+      ]
+    },
+    "seizure": {
+      "title": "Drgawki",
+      "signs": "Nagłe zesztywnienie, szarpanie ciała, brak reakcji.",
+      "steps": [
+        [
+          "Zadzwoń pod {number}.",
+          "Drgawki po zażyciu substancji to zawsze nagły wypadek."
+        ],
+        [
+          "Zapamiętaj godzinę początku.",
+          "Zespół karetki o nią zapyta."
+        ],
+        [
+          "Chroń głowę.",
+          "Podłóż coś miękkiego. Odsuń twarde przedmioty i poluzuj wszystko, co uciska szyję."
+        ],
+        [
+          "Gdy drgawki ustaną, sprawdź oddech.",
+          "Prawidłowy: pozycja bezpieczna, karta {recovery}. Nieprawidłowy: karta {cpr}."
+        ],
+        [
+          "Zostań, aż ta osoba całkiem dojdzie do siebie.",
+          "Mów spokojnie. Do tego czasu nic do jedzenia ani picia."
+        ]
+      ],
+      "dont": [
+        "przytrzymywać siłą",
+        "wkładać czegokolwiek do ust"
+      ]
+    },
+    "chest": {
+      "title": "Ból w klatce piersiowej",
+      "signs": "Ból lub ucisk w klatce piersiowej, ręce, szczęce lub plecach · Duszność · Zimny pot. Po kokainie lub innych stymulantach to może być zawał w każdym wieku.",
+      "steps": [
+        [
+          "Zadzwoń pod {number}.",
+          "Powiedz, co zażyto, także o Viagrze czy poppersach: niektóre leki na serce są z nimi niebezpieczne."
+        ],
+        [
+          "Posadź tę osobę.",
+          "Na podłodze, plecami do ściany. Żadnego chodzenia."
+        ],
+        [
+          "Zapytaj pod {number} o aspirynę.",
+          "300 mg, do rozgryzienia, jeśli nie ma uczulenia."
+        ],
+        [
+          "Zadbaj o spokój i ciepło.",
+          "Zostań, aż dotrze pomoc."
+        ],
+        [
+          "Zasłabnięcie?",
+          "Karta {unconscious}."
+        ]
+      ],
+      "dont": [
+        "brać więcej ani pić alkoholu",
+        "czekać, czy samo przejdzie"
+      ],
+      "note": "Opadająca połowa twarzy, osłabiona jedna ręka lub bełkotliwa mowa? To może być udar: od razu zadzwoń pod {number} i zapamiętaj godzinę."
+    },
+    "panic": {
+      "title": "Panika lub bad trip",
+      "signs": "Przerażenie, splątanie, gonitwa myśli, ale osoba jest przytomna i oddycha prawidłowo.",
+      "steps": [
+        [
+          "Idźcie w spokojne miejsce.",
+          "Cicho, półmrok, nie za gorąco, z dala od okien, ulic i wody."
+        ],
+        [
+          "Mówi jedna osoba.",
+          "Powoli, prostymi słowami: „To działanie substancji. To minie. Zostaję z tobą”."
+        ],
+        [
+          "Oddychajcie razem.",
+          "Powoli, wydech dłuższy niż wdech."
+        ],
+        [
+          "Podążaj za tym, nie spieraj się.",
+          "Zaproponuj wodę, koc, inną muzykę. Zapytaj, zanim dotkniesz."
+        ],
+        [
+          "Zostań, aż to minie.",
+          "Nigdy nie zostawiaj tej osoby samej."
+        ]
+      ],
+      "dont": [
+        "przytrzymywać siłą, chyba że tej osobie grozi niebezpieczeństwo",
+        "podawać alkoholu ani innych substancji na uspokojenie"
+      ],
+      "note": "Zadzwoń pod {number} przy bólu w klatce piersiowej, drgawkach, bardzo gorącej skórze lub gdy nie możesz zapewnić tej osobie bezpieczeństwa."
+    },
+    "call": {
+      "title": "Telefon pod {number}",
+      "steps": [
+        [
+          "Gdzie jesteś.",
+          "Adres, piętro, wejście. Niech ktoś wyjdzie na spotkanie karetki."
+        ],
+        [
+          "Co się dzieje.",
+          "Przytomność? Oddech? Drgawki? Bardzo gorące ciało?"
+        ],
+        [
+          "Co zażyto i ile.",
+          "Jeśli nie wiesz, podaj największą możliwą ilość."
+        ],
+        [
+          "Kiedy i jak.",
+          "Połknięcie, wciąganie nosem, palenie, zastrzyk."
+        ],
+        [
+          "Co jeszcze.",
+          "Alkohol, leki, inne substancje."
+        ],
+        [
+          "Kto.",
+          "Wiek i znane ci choroby."
+        ]
+      ],
+      "note": "Nie rozłączaj się, dopóki ci nie powiedzą. Zespół karetki jest od leczenia, nie od oceniania: szczere odpowiedzi to lepsza pomoc. Zachowaj dla niego resztki lub opakowanie."
+    },
+    "about": {
+      "title": "Jak używać tych kart",
+      "text": [
+        "Przeczytaj je, zanim będą potrzebne. Na każdej karcie substancji są numery kart ratunkowych, które do niej pasują.",
+        "{number} działa w całej UE i w Szwajcarii. Gdzie indziej zapisz tu swoje numery:"
+      ],
+      "small": [
+        "Informacje z zakresu redukcji szkód, nie porada medyczna. Przed użyciem sprawdź dawki i ryzyko. Te karty nie zastępują kursu pierwszej pomocy.",
+        "Pierwsza pomoc na podstawie wytycznych European Resuscitation Council i Resuscitation Council UK z 2025 roku oraz zaleceń NHS. Dane o substancjach: TripSit."
+      ]
+    }
+  }
+}

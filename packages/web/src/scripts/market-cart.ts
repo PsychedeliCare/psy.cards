@@ -160,7 +160,7 @@ function build(
   const currency = info.market?.currency ?? "EUR";
   const prices = items.flatMap((item) => priceLine(item, currency) ?? []);
   const purities = items.flatMap((item) => purityLine(item) ?? []);
-  const locale = (getPageI18n()?.locale ?? "en") as "en" | "fr" | "de" | "it";
+  const locale = getPageI18n()?.locale ?? "en";
   const checking = info.organisations.filter((org) => org.services.includes("drug-checking") && org.url).slice(0, 4);
   const reform = (info.advocacy ?? []).slice(0, 4);
   const marketHref = `${localeHref("/tools/market")}#${code.toLowerCase()}`;

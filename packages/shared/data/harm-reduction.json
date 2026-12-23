@@ -24,6 +24,17 @@
       "publication": "EFSA Journal 13(5):4102, 2015",
       "url": "https://doi.org/10.2903/j.efsa.2015.4102"
     },
+    "willson2018": {
+      "author": "Willson C",
+      "title": "The clinical toxicology of caffeine: A review and case study",
+      "publication": "Toxicology Reports 5:1140–1152, 2018",
+      "url": "https://doi.org/10.1016/j.toxrep.2018.11.002"
+    },
+    "fdaCaffeine": {
+      "author": "US Food and Drug Administration",
+      "title": "Spilling the Beans: How Much Caffeine is Too Much?",
+      "url": "https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much"
+    },
     "ukcmo2016": {
       "author": "UK Chief Medical Officers",
       "title": "Low risk drinking guidelines",
@@ -183,7 +194,8 @@
       "margin": null,
       "dependence": { "level": 2, "editorial": true },
       "spacing": {},
-      "personal": { "kind": "caffeine", "singleMgPerKg": 3, "singleMaxMg": 200, "dailyMg": 400, "source": "efsa2015" }
+      "personal": { "kind": "caffeine", "singleMgPerKg": 3, "singleMaxMg": 200, "dailyMg": 400, "source": "efsa2015" },
+      "sourceIds": ["willson2018", "fdaCaffeine"]
     },
     "alcohol": {
       "primaryRoute": "Oral",

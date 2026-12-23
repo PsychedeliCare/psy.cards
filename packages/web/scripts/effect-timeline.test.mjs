@@ -65,7 +65,7 @@ test("neuroplasticity entries are sourced and translated", () => {
   const { sources, substances, reviewSource } = readJson("../../shared/data/neuroplasticity.json");
   assert.ok(sources[reviewSource]);
   for (const source of Object.values(sources)) assert.match(source.url, /^https:\/\/doi\.org\/10\./);
-  for (const locale of ["en", "fr", "de", "it"]) {
+  for (const locale of ["en", "fr", "de", "it", "es", "pt", "pl", "ga"]) {
     const texts = readJson(`../../shared/i18n/content/${locale}/neuroplasticity.json`);
     assert.deepEqual(Object.keys(texts).sort(), Object.keys(substances).sort(), locale);
     for (const [key, entry] of Object.entries(substances)) {

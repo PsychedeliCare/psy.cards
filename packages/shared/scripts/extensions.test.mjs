@@ -50,7 +50,7 @@ const VALID_STATUSES = new Set([
   "Unknown",
 ]);
 
-const LOCALES = ["en", "fr", "de", "it"];
+const LOCALES = ["en", "fr", "de", "it", "es", "pt", "pl", "ga"];
 
 const manifest = readJson(path.join(extDataRoot, "manifest.json"));
 const sourcesFile = readJson(path.join(extDataRoot, "sources.json"));
@@ -231,7 +231,7 @@ test("review helpers and upstream conflict detector behave deterministically", (
     assert.ok(conflicts.some((c) => c.kind === "combo-overlap" && c.key === "mdma|x-mmc" && c.resolution === "upstream-wins"));
 });
 
-test("special cards (mixtures & non-psychoactive) are excluded from combo matrix, peer-reviewed, and translated across all 4 locales", () => {
+test("special cards (mixtures & non-psychoactive) are excluded from combo matrix, peer-reviewed, and translated across all locales", () => {
   assert.ok(specialCards.length >= 2, "at least 2 flagship special cards (tusi & kambo)");
   const specialKeys = specialCards.map((c) => c.key);
   assert.ok(specialKeys.includes("tusi"), "includes flagship mixture tusi");

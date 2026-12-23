@@ -1,0 +1,215 @@
+{
+  "title": "Pleanáil agus na chéad chéimeanna do thionscadal nua",
+  "short": "Pleanáil agus na chéad chéimeanna",
+  "summary": "Ón gcéad smaoineamh go spás cúraim le foireann: tacaíocht an phobail, buiséad, eagraithe an imeachta, méid na foirne, earcú, ábhair oiliúna agus sceideal oibre.",
+  "lead": "Tógann sé go leor ama ar dhuine amháin nó ar bhunghrúpa beag seirbhís chúraim a chruthú. Leagann an chaibidil seo amach na chéad chéimeanna, ó sheiceáil go dtacóidh do phobal leis an tseirbhís go dtí an obair a sceidealú.",
+  "authors": [
+    "Annie Oak",
+    "Svea Nielsen"
+  ],
+  "takeaways": [
+    "Sula dtéann tú chuig imeacht, seiceáil gur féidir leat na hoibrithe deonacha, an t-airgead agus an saothar a bhailiú.",
+    "Tabhair dualgais ar leith do gach eagraí, agus scríobh buiséad sula n-iarrann tú tacaíocht.",
+    "Faigh gach tairiscint ón imeacht i scríbhinn, lena n-áirítear na hábhair a choinneoidh tú.",
+    "Is cuma cén fhoireann atá agat, comhaontaigh le seirbhísí leighis an imeachta conas aíonna a atreorú agus conas freagairt éigeandála a ghlaoch.",
+    "Cuir an cur suas, na sealanna agus an baint anuas ar sceideal ionas nach mbeidh aon duine traochta."
+  ],
+  "sections": [
+    {
+      "id": "community",
+      "title": "Seiceáil go bhfuil tacaíocht an phobail ann",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Obair chrua is ea oibrithe deonacha a earcú, íoc as ábhair agus an spás a thógáil. Sula dtairgeann tú seirbhís chúraim d’imeacht, seiceáil gur féidir leat pobal a bhailiú taobh thiar di, lena n-áirítear pátrúin a d’fhéadfadh airgead a bhronnadh agus daoine a d’fhéadfadh imeachtaí bailithe airgid a reáchtáil. Tá sé níos éasca áit nach bhfuil seirbhís inchomparáide ann."
+        },
+        {
+          "type": "list",
+          "title": "Do na príomheagraithe",
+          "items": [
+            "Déan measúnú macánta ar do bhuanna, do chuid ama agus d’acmhainní.",
+            "Tabhair dualgais ar leith do gach eagraí, mar shampla príomhtheagmhálaí d’eagraithe an imeachta, don tseirbhís leighis nó don tslándáil.",
+            "Bí ag súil le strus. Tabhair aire do do shláinte agus do do thacaíocht féin, agus cuir romhat fanacht i do chara leis na daoine eile cibé toradh a bheidh ar an tionscadal."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "budget",
+      "title": "Cruthaigh buiséad",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Scríobh an buiséad sula n-iarrann tú tacaíocht. Liostaigh gach rud a theastóidh ón tseirbhís: tá na liostaí in [Lóistíocht](chapter:logistics) agus in [An spás cúraim](chapter:care-space)."
+        },
+        {
+          "type": "checklist",
+          "id": "planning-budget",
+          "title": "Míreanna buiséid",
+          "items": [
+            "Struchtúr don spás cúraim",
+            "Leapacha agus éadaí leapa",
+            "Soilsiú, comharthaí agus téitheoir",
+            "Cúisíní, troscán agus rugaí",
+            "Stóráil uisce agus soláthairtí eile",
+            "Iompar ábhar chuig an láithreán",
+            "Béilí agus tacaíocht eile do chúramóirí",
+            "Cóipeanna de na hábhair oiliúna",
+            "Cóisir bhuíochais don fhoireann ina dhiaidh"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Bealaí leis an airgead a bhailiú",
+          "items": [
+            "Iarr ar eagraithe na féile, ar dhaonchairde nó ar eagraíochtaí neamhbhrabúis, nó reáchtáil feachtas sluamhaoinithe.",
+            "Reáchtáil cóisirí bailithe airgid, nó gearr táille ar gach rannpháirtí má tá an spás cúraim mar chuid de champa mór.",
+            "Iarr ar chúramóirí éadaí leapa glana, sneaiceanna agus rudaí eile a bhailiú."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Cé mhéad atá le bailiú",
+          "text": "Do sheirbhís mhór ag imeacht le breis is 20,000 duine, tugann an lámhleabhar (2017) meastachán an-gharbh: US $3,000 go $10,000 le bailiú. Déan buiséad réasúnta, agus bíodh plean agat má bhailíonn tú níos lú ná mar a theastaíonn."
+        }
+      ]
+    },
+    {
+      "id": "event-organisers",
+      "title": "Téigh i dteagmháil le heagraithe an imeachta",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Seol cur síos i scríbhinn",
+              "text": "Nuair atá tacaíocht agat agus maoiniú dóchúil, déan cur síos ar an tseirbhís i scríbhinn. Abair más cuid de champa níos mó nó de thionscadal eile í, mar shampla teach tae."
+            },
+            {
+              "title": "Buail leis na foirne leighis, meabhairshláinte agus slándála",
+              "text": "Iarr teagmhálaithe sna foirne sin agus seol an cur síos chucu. Foghlaim a nósanna imeachta éigeandála, cuir san áireamh i d’ábhair oiliúna iad, agus socraigh bualadh leo ar an láithreán roimh an imeacht. Féach [Obair le heagraíochtaí eile](chapter:partners)."
+            },
+            {
+              "title": "Déan an tseirbhís éasca le haimsiú",
+              "text": "Cinntigh go bhfuil sí liostaithe i gclár an imeachta agus tabhair cur síos soiléir agus an suíomh beacht don phoiblitheoir. Cabhraíonn bileoga eolais, na meáin shóisialta, raidió an láithreáin agus fógraí ón stáitse, chomh maith le comharthaí agus soilsiú maith san oíche."
+            }
+          ]
+        },
+        {
+          "type": "checklist",
+          "id": "planning-organiser-agreement",
+          "title": "Comhaontaigh le heagraithe an imeachta",
+          "items": [
+            "Struchtúir, ábhair nó maoiniú a chuirfidh an t-imeacht ar fáil, i scríbhinn",
+            "Ábhair a thógfaidh tú leat ina dhiaidh, agus iad siúd a choinneoidh an t-imeacht",
+            "Suíomh i bhfad ó cheol ard agus gar do leithris a ndéantar cothabháil mhaith orthu",
+            "Leithreas iniompartha faoi ghlas don spás cúraim amháin, achar réasúnta uaidh",
+            "Ticéid saor in aisce do chúramóirí, agus an liosta foirne a theastaíonn ón ngeata",
+            "Spás do champa na seirbhíse cúraim, má tá an fhoireann ag campáil le chéile"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "team-size",
+      "title": "Socraigh méid na foirne",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Socraigh an mbeidh foireann sa spás de lá is d’oíche nó ag uaireanta áirithe amháin. Do sheirbhís 24 uair an chloig, comhair na sealanna atá le líonadh: mar shampla ceithre sheal sé huaire an chloig sa lá. Go hidéalach, bíonn i ngach seal duine amháin a bhfuil oiliúint ghairmiúil meabhairshláinte aige, mar shampla síciatraí, comhairleoir nó síceolaí, agus duine a bhfuil oiliúint leighis éigeandála aige. Féach [Róil tacaíochta](chapter:roles)."
+        },
+        {
+          "type": "table",
+          "title": "Cúramóirí in aghaidh an tseala",
+          "head": [
+            "Méid an imeachta",
+            "Sa seal"
+          ],
+          "rows": [
+            [
+              "An-mhór, thart ar 60,000 duine",
+              "5 go 10"
+            ],
+            [
+              "Meánmhéid go mór, thart ar 20,000",
+              "4 go 8"
+            ],
+            [
+              "Beag, faoi bhun 5,000",
+              "3"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "title": "Bíodh plean leighis agat i gcónaí",
+          "text": "Mura féidir le gairmithe leighis gach seal a chlúdach, ní mór duit plean a bheith agat le seirbhísí leighis an imeachta chun aíonna a atreorú, meastóireacht a iarraidh nó freagairt éigeandála a ghlaoch. Socraigh ceann ar aon nós. Tabhair eolas do chúramóirí faoi iompar chuig an ospidéal áitiúil."
+        }
+      ]
+    },
+    {
+      "id": "recruit",
+      "title": "Earcaigh cúramóirí",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Nuair a chuirtear fáilte roimh an tseirbhís ag an imeacht, lorg cúramóirí trí chairde, gairmithe leighis agus eagraíochtaí ar aon intinn leat, agus tabhair an cur síos scríofa dóibh. Ainmnigh cúramóirí a bhfuil taithí acu mar cheannairí foirne chun sealanna a reáchtáil agus daoine eile a oiliúint. Féach [Foireann a earcú](chapter:recruiting)."
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Liosta ríomhphoist.** Cuir gach ball nua leis agus postáil nuashonruithe agus achainíocha.",
+            "**Ainm agus lógó.** Scaipeann siad an scéal. Is buíochas do chúramóirí iad T-léinte, greamáin nó paistí, agus meallann siad cinn nua.",
+            "**Teacht.** Inis do chúramóirí cá bhfanfaidh siad, cá bpáirceálfaidh siad agus conas dul tríd an ngeata, agus tabhair uimhir theileafóin eagraí dóibh.",
+            "**Am le chéile.** Pleanáil gníomhaíochtaí grúpa lasmuigh den spás cúraim ionas go gcuirfidh an fhoireann aithne ar a chéile."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "training-materials",
+      "title": "Bailigh ábhair oiliúna",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Coinnigh an t-eolas oiliúna gonta agus tabhair do chúramóirí agus d’fhoireann tacaíochta é, ar líne nó ar pháipéar, de réir plean oiliúna. Féach [Foireann a thógáil agus a oiliúint](chapter:training).",
+            "Mol deimhniú garchabhrach. Seans go n-íocfadh buiséad níos mó as teagascóirí deimhnithe ar an láithreán.",
+            "Cuir eolas reatha leis faoi na drugaí a d’fhéadfadh daoine a ghlacadh ag an imeacht. Molann an lámhleabhar leabharlann drugaí Erowid."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "schedule",
+      "title": "Déan sceideal oibre",
+      "blocks": [
+        {
+          "type": "checklist",
+          "id": "planning-work-schedule",
+          "title": "Tascanna le sceidealú",
+          "items": [
+            "Na soláthairtí a bhailiú, a phacáil agus a iompar",
+            "An suíomh a chaibidliú le léiritheoirí an imeachta",
+            "Rochtain tríd an ngeata a chinntiú",
+            "Dul i dteagmháil le foirne leighis agus slándála an imeachta",
+            "Struchtúr an spáis cúraim a chur suas",
+            "Lóistíocht champála a chomhordú",
+            "An oiliúint a thabhairt",
+            "Na sealanna a bhainistiú agus an spás cúraim a choinneáil slachtmhar",
+            "Pacáil, an láithreán a ghlanadh agus an trealamh a chur ar ais i stóras",
+            "Bailiú airgid agus an chóisir ina dhiaidh"
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Roinn an t-ualach",
+          "text": "Earcaigh roinnt daoine chun teacht go luath agus rudaí a chur suas, agus daoine eile chun fanacht agus rudaí a bhaint anuas. Bainistigh an sceideal chun traochadh a chosc, agus spreag an fhoireann chun ithe go maith, scíth a ligean agus taitneamh a bhaint as an imeacht. Féach [Leas na foirne](chapter:welfare)."
+        }
+      ]
+    }
+  ]
+}

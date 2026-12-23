@@ -87,7 +87,39 @@ final class DataPackStore {
     private var loadGeneration = 0
     private let features: FeatureFlags
 
-    let supportedLocales = ["en", "fr", "de", "it"]
+    let supportedLocales = ["en", "fr", "de", "it", "es", "pt", "pl", "ga"]
+
+    /// AI translations no native speaker has checked yet; listed apart in the
+    /// language pickers (web: `unreviewedLocales` in i18n/locales.ts).
+    let unreviewedLocales: Set<String> = ["es", "pt", "pl", "ga"]
+
+    /// The language's own name with its flag, e.g. "🇮🇪  Gaeilge".
+    static func localeLabel(_ code: String) -> String {
+        guard let country = localeCountries[code] else { return localeName(code) }
+        return "\(LocalInfoStore.flag(country))  \(localeName(code))"
+    }
+
+    static func localeFlag(_ code: String) -> String {
+        localeCountries[code].map(LocalInfoStore.flag) ?? ""
+    }
+
+    static func localeName(_ code: String) -> String {
+        switch code {
+        case "en": "English"
+        case "fr": "Français"
+        case "de": "Deutsch"
+        case "it": "Italiano"
+        case "es": "Español"
+        case "pt": "Português"
+        case "pl": "Polski"
+        case "ga": "Gaeilge"
+        default: code
+        }
+    }
+
+    private static let localeCountries = [
+        "en": "GB", "fr": "FR", "de": "DE", "it": "IT", "es": "ES", "pt": "PT", "pl": "PL", "ga": "IE",
+    ]
 
     /// Visible categories on the Drug Wheel (excludes `antidepressant`).
     nonisolated static let visibleGroupOrder = [

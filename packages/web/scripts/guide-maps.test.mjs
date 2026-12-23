@@ -9,7 +9,7 @@ import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { CHAPTER_IDS, SUBSTANCE_SLUGS, structure, validateChapter } from "./guide-maps-schema.mjs";
 
-const LOCALES = ["en", "fr", "de", "it"];
+const LOCALES = ["en", "fr", "de", "it", "es", "pt", "pl", "ga"];
 const guide = new URL("../../shared/i18n/guides/maps/", import.meta.url);
 const json = (url) => JSON.parse(readFileSync(url, "utf8"));
 const chapterUrl = (locale, id) => new URL(`chapters/${locale}/${id}.json`, guide);

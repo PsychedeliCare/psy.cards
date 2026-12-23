@@ -10,7 +10,8 @@ import { fileURLToPath } from "node:url";
 import { renderAppIconSvg, renderBrandMarkSvg } from "../../../shared/lib/brand-logo.mjs";
 import { getPublishedNativeDataPack } from "./native-datapack.ts";
 
-export type StoreLocale = "en" | "fr" | "de" | "it";
+/** The apps also speak Irish, but neither store accepts a listing in Irish: Irish users see the English one. */
+export type StoreLocale = "en" | "fr" | "de" | "it" | "es" | "pt" | "pl";
 
 export type ReadinessGate = {
   id: string;
@@ -110,20 +111,29 @@ export const SCREENSHOT_SLIDES: ScreenshotSlideCopy[] = [
       fr: "CARTES RECTO VERSO",
       de: "ZWEISEITIGE KARTEN",
       it: "SCHEDE FRONTE-RETRO",
+      es: "FICHAS DE DOS CARAS",
+      pt: "FICHAS FRENTE E VERSO",
+      pl: "KARTY DWUSTRONNE",
     },
     headline: {
       en: "Drug safety, on two sides of a card.",
       fr: "Réduction des risques, recto verso.",
       de: "Safer Use, auf zwei Kartenseiten.",
       it: "Riduzione del danno, fronte e retro.",
+      es: "Reducir riesgos, en dos caras.",
+      pt: "Reduzir riscos, frente e verso.",
+      pl: "Mniej ryzyka, na dwóch stronach.",
     },
     caption: {
       en: "Dose ranges, routes, safety margins, and onset-to-comedown timelines in one compact layout.",
       fr: "Voies, paliers de dose, marges de sécurité et durées d'action condensés clairement.",
       de: "Konsumformen, Dosisbereiche, Sicherheitsmargen und Wirkverlauf auf einen Blick.",
       it: "Vie di assunzione, dosaggi, margini di sicurezza e durata in un formato immediato.",
+      es: "Vías, rangos de dosis, márgenes de seguridad y duración de los efectos en un formato compacto.",
+      pt: "Vias, intervalos de dose, margens de segurança e duração dos efeitos num formato compacto.",
+      pl: "Drogi podania, zakresy dawek, marginesy bezpieczeństwa i czas działania w zwartej formie.",
     },
-    captureRoute: { en: "/lsd/", fr: "/fr/lsd/", de: "/de/lsd/", it: "/it/lsd/" },
+    captureRoute: { en: "/lsd/", fr: "/fr/lsd/", de: "/de/lsd/", it: "/it/lsd/", es: "/es/lsd/", pt: "/pt/lsd/", pl: "/pl/lsd/" },
     capturePreset: "card-front",
   },
   {
@@ -136,20 +146,29 @@ export const SCREENSHOT_SLIDES: ScreenshotSlideCopy[] = [
       fr: "RISQUES & URGENCE",
       de: "RISIKEN & NOTFALL",
       it: "RISCHI ED EMERGENZA",
+      es: "RIESGOS Y EMERGENCIA",
+      pt: "RISCOS E EMERGÊNCIA",
+      pl: "RYZYKO I POMOC",
     },
     headline: {
       en: "Flip for key risks & emergency steps.",
       fr: "Retournez pour les risques et l'urgence.",
       de: "Wenden für Risiken & Notfallschritte.",
       it: "Gira per rischi chiave e primo soccorso.",
+      es: "Dale la vuelta: riesgos y emergencias.",
+      pt: "Vira a ficha: riscos e emergências.",
+      pl: "Odwróć kartę: ryzyko i pomoc.",
     },
     caption: {
       en: "Warning signs, combinations to avoid, recovery position, and one-tap local ambulance call.",
       fr: "Signes d'alerte, mélanges à éviter, position latérale et appel d'urgence en un geste.",
       de: "Warnzeichen, gefährliche Mischungen, stabile Seitenlage und direkter Notruf.",
       it: "Segnali d'allarme, mix da evitare, posizione laterale e chiamata d'emergenza rapida.",
+      es: "Señales de alarma, mezclas a evitar, posición lateral y llamada de emergencia con un toque.",
+      pt: "Sinais de alerta, misturas a evitar, posição lateral e chamada de emergência com um toque.",
+      pl: "Sygnały ostrzegawcze, groźne połączenia, pozycja bezpieczna i telefon po pomoc jednym dotknięciem.",
     },
-    captureRoute: { en: "/mdma/", fr: "/fr/mdma/", de: "/de/mdma/", it: "/it/mdma/" },
+    captureRoute: { en: "/mdma/", fr: "/fr/mdma/", de: "/de/mdma/", it: "/it/mdma/", es: "/es/mdma/", pt: "/pt/mdma/", pl: "/pl/mdma/" },
     capturePreset: "card-back",
   },
   {
@@ -162,20 +181,29 @@ export const SCREENSHOT_SLIDES: ScreenshotSlideCopy[] = [
       fr: "MATRICE D'INTERACTIONS",
       de: "KOMBINATIONS-MATRIX",
       it: "MATRICE INTERAZIONI",
+      es: "MATRIZ DE INTERACCIONES",
+      pt: "MATRIZ DE INTERAÇÕES",
+      pl: "MACIERZ INTERAKCJI",
     },
     headline: {
       en: "Check combinations before mixing.",
       fr: "Vérifiez chaque paire avant d'associer.",
       de: "Wechselwirkungen vor dem Mischen prüfen.",
       it: "Controlla le combinazioni prima.",
+      es: "Comprueba las mezclas antes de combinar.",
+      pt: "Verifica as misturas antes de combinar.",
+      pl: "Sprawdź, zanim połączysz.",
     },
     caption: {
       en: "Hundreds of substance pairs rated by colour and icon, backed by TripSit and peer-reviewed sources.",
       fr: "Des centaines de paires évaluées par couleur et icône, avec notes cliniques et sources citées.",
       de: "Hunderte Substanzpaare mit Farbe, Symbol und zitierten wissenschaftlichen Quellen.",
       it: "Centinaia di coppie classificate per colore e icona, con fonti scientifiche verificabili.",
+      es: "Cientos de pares clasificados por color e icono, con fuentes de TripSit y estudios revisados.",
+      pt: "Centenas de pares classificados por cor e ícone, com fontes da TripSit e estudos revistos.",
+      pl: "Setki par oznaczonych kolorem i ikoną, ze źródłami TripSit i recenzowanymi badaniami.",
     },
-    captureRoute: { en: "/combos/", fr: "/fr/combos/", de: "/de/combos/", it: "/it/combos/" },
+    captureRoute: { en: "/combos/", fr: "/fr/combos/", de: "/de/combos/", it: "/it/combos/", es: "/es/combos/", pt: "/pt/combos/", pl: "/pl/combos/" },
     capturePreset: "combos",
   },
   {
@@ -188,20 +216,29 @@ export const SCREENSHOT_SLIDES: ScreenshotSlideCopy[] = [
       fr: "PILES · LISTE · ROUE",
       de: "STAPEL · LISTE · RAD",
       it: "MAZZI · LISTA · RUOTA",
+      es: "PILAS · LISTA · RUEDA",
+      pt: "PILHAS · LISTA · RODA",
+      pl: "STOSY · LISTA · KOŁO",
     },
     headline: {
       en: "Three tactile ways to explore.",
       fr: "Trois façons fluides d'explorer.",
       de: "Drei Wege durch alle Kategorien.",
       it: "Tre modi intuitivi per esplorare.",
+      es: "Tres formas de explorar.",
+      pt: "Três formas de explorar.",
+      pl: "Trzy sposoby przeglądania.",
     },
     caption: {
       en: "Browse swipeable category card stacks, search instant aliases & slang, or spin the Drug Wheel.",
       fr: "Feuilletez les piles par famille, cherchez un nom courant ou tournez la Roue des substances.",
       de: "Blättere durch Kategoriestapel, suche nach Szenenamen oder drehe das Drugs Wheel.",
       it: "Sfoglia i mazzi per categoria, cerca sinonimi istantanei o ruota la Drugs Wheel.",
+      es: "Pasa las fichas por categoría, busca por alias o jerga, o gira la rueda de sustancias.",
+      pt: "Percorre as fichas por categoria, pesquisa por nomes de rua ou gira a roda das substâncias.",
+      pl: "Przeglądaj karty według kategorii, szukaj po nazwach ulicznych albo zakręć kołem substancji.",
     },
-    captureRoute: { en: "/wheel/", fr: "/fr/wheel/", de: "/de/wheel/", it: "/it/wheel/" },
+    captureRoute: { en: "/wheel/", fr: "/fr/wheel/", de: "/de/wheel/", it: "/it/wheel/", es: "/es/wheel/", pt: "/pt/wheel/", pl: "/pl/wheel/" },
     capturePreset: "wheel",
   },
   {
@@ -210,28 +247,37 @@ export const SCREENSHOT_SLIDES: ScreenshotSlideCopy[] = [
     accentGroup: "empathogen",
     accentHex: "#f9ba3f",
     eyebrow: {
-      en: "50 COUNTRIES · 4 LANGUAGES",
-      fr: "50 PAYS · 4 LANGUES",
-      de: "50 LÄNDER · 4 SPRACHEN",
-      it: "50 PAESI · 4 LINGUE",
+      en: "50 COUNTRIES · 8 LANGUAGES",
+      fr: "50 PAYS · 8 LANGUES",
+      de: "50 LÄNDER · 8 SPRACHEN",
+      it: "50 PAESI · 8 LINGUE",
+      es: "50 PAÍSES · 8 IDIOMAS",
+      pt: "50 PAÍSES · 8 LÍNGUAS",
+      pl: "50 KRAJÓW · 8 JĘZYKÓW",
     },
     headline: {
       en: "Local emergency numbers & services.",
       fr: "Numéros d'urgence et aide locale.",
       de: "Lokale Notrufnummern & Drug Checking.",
       it: "Numeri d'emergenza e servizi locali.",
+      es: "Teléfonos de emergencia y ayuda local.",
+      pt: "Números de emergência e ajuda local.",
+      pl: "Numery alarmowe i lokalna pomoc.",
     },
     caption: {
       en: "Ambulance & poison-control numbers, legal status summaries, and harm-reduction services across Europe.",
       fr: "Ambulance, centre antipoison, résumé légal sourcé et associations de réduction des risques.",
       de: "Rettungsdienst, Giftnotruf, Rechtslage mit Quellen und Beratungsstellen in ganz Europa.",
       it: "Ambulanza, centro antiveleni, stato legale con fonti e servizi di riduzione del danno.",
+      es: "Ambulancia, toxicología, situación legal con fuentes y servicios de reducción de riesgos en Europa.",
+      pt: "Ambulância, antivenenos, situação legal com fontes e serviços de redução de riscos na Europa.",
+      pl: "Pogotowie, toksykologia, status prawny ze źródłami i usługi redukcji szkód w Europie.",
     },
     captureRoute: {
       en: "/ketamine/",
       fr: "/fr/ketamine/",
       de: "/de/ketamine/",
-      it: "/it/ketamine/",
+      it: "/it/ketamine/", es: "/es/ketamine/", pt: "/pt/ketamine/", pl: "/pl/ketamine/",
     },
     capturePreset: "local",
   },
@@ -245,24 +291,33 @@ export const SCREENSHOT_SLIDES: ScreenshotSlideCopy[] = [
       fr: "100 % HORS LIGNE · ZÉRO PISTAGE",
       de: "100 % OFFLINE · KEIN TRACKING",
       it: "100% OFFLINE · ZERO TRACCIAMENTO",
+      es: "100 % SIN CONEXIÓN · SIN RASTREO",
+      pt: "100% OFFLINE · SEM RASTREIO",
+      pl: "100% OFFLINE · BEZ ŚLEDZENIA",
     },
     headline: {
       en: "Ready without signal. Private by design.",
       fr: "Prêt sans réseau. Privé par nature.",
       de: "Bereit ohne Netz. Privat ab Werk.",
       it: "Pronto senza rete. Privato per scelta.",
+      es: "Lista sin cobertura. Privada por diseño.",
+      pt: "Pronta sem rede. Privada de raiz.",
+      pl: "Działa bez zasięgu. Prywatna.",
     },
     caption: {
       en: "Every card lives on your phone with checksum-verified data pack updates, zero accounts, and zero ads.",
       fr: "Tout réside sur l'appareil avec mises à jour JSON vérifiées, sans compte ni publicité.",
       de: "Alle Daten liegen auf dem Gerät — mit geprüften Daten-Updates, ohne Konto und ohne Werbung.",
       it: "Tutti i dati vivono sul telefono con aggiornamenti verificati, zero account e zero pubblicità.",
+      es: "Todo está en tu teléfono, con actualizaciones de datos verificadas, sin cuentas ni anuncios.",
+      pt: "Tudo fica no teu telemóvel, com atualizações de dados verificadas, sem contas nem anúncios.",
+      pl: "Wszystko zostaje w telefonie: sprawdzane aktualizacje danych, bez kont i bez reklam.",
     },
     captureRoute: {
       en: "/substances/",
       fr: "/fr/substances/",
       de: "/de/substances/",
-      it: "/it/substances/",
+      it: "/it/substances/", es: "/es/substances/", pt: "/pt/substances/", pl: "/pl/substances/",
     },
     capturePreset: "offline",
   },
@@ -274,24 +329,36 @@ export const FEATURE_GRAPHIC_COPY: FeatureGraphicCopy = {
     fr: "GRATUIT · OPEN SOURCE · HORS LIGNE",
     de: "KOSTENLOS · OPEN SOURCE · OFFLINE",
     it: "GRATUITO · OPEN SOURCE · OFFLINE",
+    es: "GRATIS · CÓDIGO ABIERTO · SIN CONEXIÓN",
+    pt: "GRATUITA · CÓDIGO ABERTO · OFFLINE",
+    pl: "ZA DARMO · OPEN SOURCE · OFFLINE",
   },
   headline: {
     en: "Drug safety, on two sides of a card.",
     fr: "La réduction des risques, recto verso.",
     de: "Safer Use, auf zwei Seiten einer Karte.",
     it: "Riduzione del danno, su due lati.",
+    es: "Reducir riesgos, en dos caras.",
+    pt: "Reduzir riscos, frente e verso.",
+    pl: "Mniej ryzyka, na dwóch stronach.",
   },
   subline: {
     en: "Peer-reviewed substance cards, interaction matrix & European emergency guides.",
     fr: "Cartes vérifiées, matrice d'interactions et urgences locales en Europe.",
     de: "Geprüfte Substanzkarten, Kombinations-Matrix & lokale Notfallhilfe in Europa.",
     it: "Schede verificate, matrice interazioni e numeri d'emergenza in Europa.",
+    es: "Fichas revisadas, matriz de interacciones y emergencias locales en Europa.",
+    pt: "Fichas revistas, matriz de interações e emergências locais na Europa.",
+    pl: "Sprawdzone karty, macierz interakcji i lokalne numery alarmowe w Europie.",
   },
   badges: {
-    en: ["100% Offline", "Zero Tracking", "EN · FR · DE · IT", "50 Countries"],
-    fr: ["100 % Hors ligne", "Zéro pistage", "EN · FR · DE · IT", "50 Pays"],
-    de: ["100 % Offline", "Kein Tracking", "EN · FR · DE · IT", "50 Länder"],
-    it: ["100% Offline", "Zero tracciamento", "EN · FR · DE · IT", "50 Paesi"],
+    en: ["100% Offline", "Zero Tracking", "8 Languages", "50 Countries"],
+    fr: ["100 % Hors ligne", "Zéro pistage", "8 langues", "50 Pays"],
+    de: ["100 % Offline", "Kein Tracking", "8 Sprachen", "50 Länder"],
+    it: ["100% Offline", "Zero tracciamento", "8 lingue", "50 Paesi"],
+    es: ["100 % sin conexión", "Sin rastreo", "8 idiomas", "50 países"],
+    pt: ["100% offline", "Sem rastreio", "8 línguas", "50 países"],
+    pl: ["100% offline", "Bez śledzenia", "8 języków", "50 krajów"],
   },
 };
 
@@ -318,8 +385,8 @@ CHECK COMBINATIONS BEFORE MIXING
 • Cross-check ${corePairs}+ interaction pairs across ${coreSubstances} peer-reviewed substance profiles using both high-contrast colour coding and distinct duotone icons — never colour alone.
 • Every card and interaction cites its upstream sources, including TripSit, peer-reviewed clinical literature, and European public-health agencies.
 
-LOCALISED FOR ${countries} COUNTRIES IN 4 LANGUAGES
-• Switch seamlessly between English, French, German, and Italian.
+LOCALISED FOR ${countries} COUNTRIES IN 8 LANGUAGES
+• Switch seamlessly between English, French, German, Italian, Spanish, Portuguese, Polish, and Irish.
 • Select your country (stored strictly on your device) to surface the right local ambulance and poison-control numbers, legal status summaries with statutory sources, and verified drug-checking or counselling organisations.
 
 100% OFFLINE & PRIVATE BY DESIGN
@@ -333,7 +400,7 @@ psy.cards is an educational public-health reference only and does not provide me
 • ${coreSubstances} peer-reviewed two-sided A6 harm-reduction cards (Dose & Timing / Risks & Safety)
 • Interactive ${corePairs}-pair substance combination matrix and Drug Wheel browser
 • Local emergency numbers, legal summaries, and support services across ${countries} countries
-• Full English, French, German, and Italian localisation
+• Full English, French, German, Italian, Spanish, Portuguese, Polish, and Irish localisation
 • 100% offline operation with SHA-256-verified data pack updates and zero tracking`,
     },
     fr: {
@@ -352,8 +419,8 @@ VÉRIFIER LES INTERACTIONS AVANT D'ASSOCIER
 • Croisez plus de ${corePairs} paires d'interactions parmi ${coreSubstances} substances évaluées par les pairs, codées à la fois par couleur et par icône distinctive.
 • Chaque fiche cite ses sources scientifiques et communautaires (TripSit, littérature clinique, organismes européens de santé publique).
 
-LOCALISÉ POUR ${countries} PAYS EN 4 LANGUES
-• Interface et données intégralement disponibles en français, anglais, allemand et italien.
+LOCALISÉ POUR ${countries} PAYS EN 8 LANGUES
+• Interface et données intégralement disponibles en français, anglais, allemand, italien, espagnol, portugais, polonais et irlandais.
 • Choisissez votre pays (conservé uniquement sur votre appareil) pour afficher le bon numéro d'ambulance et de centre antipoison, un résumé du cadre légal sourcé et les services locaux d'analyse (drug checking) ou d'écoute.
 
 100 % HORS LIGNE & RESPECT ABSOLU DE LA VIE PRIVÉE
@@ -367,7 +434,7 @@ psy.cards est un outil d'information et de réduction des risques uniquement. Il
 • ${coreSubstances} cartes recto verso vérifiées (Doses & Durée / Risques & Sécurité)
 • Matrice interactive de ${corePairs}+ interactions et navigation par piles ou Roue des substances
 • Numéros d'urgence, cadre légal et services d'aide dans ${countries} pays
-• Disponible en français, anglais, allemand et italien, 100 % hors ligne et sans pistage`,
+• Disponible en français, anglais, allemand, italien, espagnol, portugais, polonais et irlandais, 100 % hors ligne et sans pistage`,
     },
     de: {
       storeLocale: "de-DE",
@@ -385,8 +452,8 @@ WECHSELWIRKUNGEN VOR DEM MISCHEN PRÜFEN
 • Überprüfe mehr als ${corePairs} Substanzpaare über ${coreSubstances} fachlich geprüfte Profile hinweg — kodiert durch kontrastreiche Farben und eindeutige Symbole.
 • Transparente Quellenangaben auf jeder Karte (TripSit, klinische Fachliteratur, europäische Gesundheitsbehörden).
 
-LOKALISIERT FÜR ${countries} LÄNDER IN 4 SPRACHEN
-• Vollständig auf Deutsch, Englisch, Französisch und Italienisch verfügbar.
+LOKALISIERT FÜR ${countries} LÄNDER IN 8 SPRACHEN
+• Vollständig auf Deutsch, Englisch, Französisch, Italienisch, Spanisch, Portugiesisch, Polnisch und Irisch verfügbar.
 • Wähle dein Land (ausschließlich lokal auf deinem Gerät gespeichert) für die passende Notruf- und Giftnotrufnummer, rechtliche Einordnungen mit Quellen sowie lokale Drug-Checking- und Beratungsstellen.
 
 100 % OFFLINE & DATENSCHUTZ AB WERK
@@ -400,7 +467,7 @@ psy.cards dient ausschließlich der gesundheitlichen Aufklärung und Schadensmin
 • ${coreSubstances} geprüfte zweiseitige Substanzkarten (Dosis & Dauer / Risiken & Sicherheit)
 • Interaktive Wechselwirkungs-Matrix (${corePairs}+ Paare) und Drugs-Wheel-Ansicht
 • Notrufnummern, Rechtslage und Hilfsangebote für ${countries} Länder
-• Deutsch, Englisch, Französisch und Italienisch — 100 % offline ohne Tracking`,
+• Deutsch, Englisch, Französisch, Italienisch, Spanisch, Portugiesisch, Polnisch und Irisch — 100 % offline ohne Tracking`,
     },
     it: {
       storeLocale: "it-IT",
@@ -418,8 +485,8 @@ CONTROLLA LE COMBINAZIONI PRIMA DI MESCOLARE
 • Verifica oltre ${corePairs} coppie di interazione tra ${coreSubstances} profili revisionati, indicati sia con colori ad alto contrasto sia con icone dedicate.
 • Fonti trasparenti e verificabili su ogni scheda (TripSit, letteratura scientifica peer-reviewed, servizi sanitari europei).
 
-LOCALIZZATO PER ${countries} PAESI IN 4 LINGUE
-• Interfaccia e contenuti completi in italiano, inglese, francese e tedesco.
+LOCALIZZATO PER ${countries} PAESI IN 8 LINGUE
+• Interfaccia e contenuti completi in italiano, inglese, francese, tedesco, spagnolo, portoghese, polacco e irlandese.
 • Seleziona il tuo paese (salvato esclusivamente sul dispositivo) per visualizzare il numero locale di ambulanza e centro antiveleni, lo stato legale con fonti e i servizi di drug checking o supporto.
 
 100% OFFLINE E PRIVACY TOTALE
@@ -433,7 +500,106 @@ psy.cards fornisce esclusivamente informazioni educative di riduzione del danno:
 • ${coreSubstances} schede fronte-retro verificate (Dosi e Tempi / Rischi e Sicurezza)
 • Matrice interattiva con ${corePairs}+ interazioni e navigazione a mazzi o Ruota delle sostanze
 • Numeri d'emergenza, quadro legale e servizi di supporto per ${countries} paesi
-• Italiano, inglese, francese e tedesco — 100% offline e zero tracciamento`,
+• Italiano, inglese, francese, tedesco, spagnolo, portoghese, polacco e irlandese — 100% offline e zero tracciamento`,
+    },
+    es: {
+      storeLocale: "es-ES",
+      name: "psy.cards — Reducir riesgos",
+      subtitle: "Sustancias y combinaciones",
+      promotionalText: `Fichas de dos caras para reducir riesgos, matriz con más de ${corePairs} interacciones y teléfonos de emergencia de ${countries} países. 100 % sin conexión y sin rastreo.`,
+      keywords: "tripsit,interacciones,sobredosis,emergencia,auxilios,toxicología,reactivos,psycare,festival,salud",
+      description: `psy.cards convierte las principales referencias de reducción de riesgos y toxicología en fichas claras de dos caras que se leen en segundos, incluso sin cobertura.
+
+DOS CARAS EN CADA FICHA
+• Anverso (dosis y tiempos): vías de consumo, rangos de referencia, inicio, pico, duración, efectos posteriores, comparación de márgenes de toxicidad (Gable, 2004) y colores esperados de los reactivos.
+• Reverso (riesgos y seguridad): riesgos principales, combinaciones peligrosas que evitar, señales de sobredosis, primeros auxilios paso a paso y llamada al número de emergencia local con un toque.
+
+COMPRUEBA LAS COMBINACIONES ANTES DE MEZCLAR
+• Consulta más de ${corePairs} pares de interacciones entre ${coreSubstances} sustancias con perfiles revisados, indicados con colores de alto contraste y con iconos propios.
+• Cada ficha cita sus fuentes: TripSit, literatura clínica revisada por pares y organismos europeos de salud pública.
+
+ADAPTADA A ${countries} PAÍSES EN 8 IDIOMAS
+• Disponible en español, inglés, francés, alemán, italiano, portugués, polaco e irlandés.
+• Elige tu país (se guarda solo en tu dispositivo) para ver los números de ambulancia y toxicología, la situación legal con sus fuentes y los servicios de análisis de sustancias o de apoyo.
+
+100 % SIN CONEXIÓN Y PRIVADA
+• Todas las fichas, moléculas, interacciones y guías por país vienen en la app y funcionan bajo tierra, en festivales o en modo avión.
+• Actualizaciones opcionales de datos desde psy.cards por HTTPS, comprobadas con SHA-256.
+• Ningún dato recogido: sin cuentas, sin analítica, sin cookies y sin publicidad.
+
+AVISO IMPORTANTE
+psy.cards ofrece únicamente información educativa de salud pública. No sustituye el consejo médico ni legal y no fomenta ni facilita el consumo de sustancias controladas. Ante cualquier emergencia médica, llama de inmediato al 112 o al número de emergencias de tu país.`,
+      whatsNew: `Primera versión de psy.cards en el App Store:
+• ${coreSubstances} fichas de dos caras revisadas (dosis y tiempos / riesgos y seguridad)
+• Matriz interactiva con más de ${corePairs} interacciones y rueda de sustancias
+• Teléfonos de emergencia, situación legal y servicios de apoyo en ${countries} países
+• Español, inglés, francés, alemán, italiano, portugués, polaco e irlandés, 100 % sin conexión y sin rastreo`,
+    },
+    pt: {
+      storeLocale: "pt-PT",
+      name: "psy.cards — Reduzir riscos",
+      subtitle: "Substâncias e combinações",
+      promotionalText: `Fichas frente e verso para reduzir riscos, matriz com mais de ${corePairs} interações e números de emergência de ${countries} países. 100% offline e sem rastreio.`,
+      keywords: "tripsit,interações,overdose,emergência,socorros,toxicologia,reagentes,psycare,festival,saúde",
+      description: `A psy.cards transforma as principais referências de redução de riscos e toxicologia em fichas claras, frente e verso, que se leem em segundos, mesmo sem rede.
+
+DUAS FACES EM CADA FICHA
+• Frente (doses e tempos): vias de consumo, intervalos de referência, início, pico, duração, efeitos posteriores, comparação de margens de toxicidade (Gable, 2004) e cores esperadas dos reagentes.
+• Verso (riscos e segurança): riscos principais, combinações perigosas a evitar, sinais de overdose, primeiros socorros passo a passo e chamada para o número de emergência local com um toque.
+
+VERIFICA AS COMBINAÇÕES ANTES DE MISTURAR
+• Consulta mais de ${corePairs} pares de interações entre ${coreSubstances} substâncias com perfis revistos, assinalados com cores de alto contraste e ícones próprios.
+• Cada ficha cita as suas fontes: TripSit, literatura clínica revista por pares e organismos europeus de saúde pública.
+
+ADAPTADA A ${countries} PAÍSES EM 8 LÍNGUAS
+• Disponível em português, inglês, francês, alemão, italiano, espanhol, polaco e irlandês.
+• Escolhe o teu país (guardado apenas no teu dispositivo) para veres os números de ambulância e de informação antivenenos, a situação legal com fontes e os serviços de análise de substâncias ou de apoio.
+
+100% OFFLINE E PRIVADA
+• Todas as fichas, moléculas, interações e guias por país vêm na aplicação e funcionam debaixo de terra, em festivais ou em modo de avião.
+• Atualizações opcionais de dados a partir de psy.cards por HTTPS, verificadas com SHA-256.
+• Nenhum dado recolhido: sem contas, sem análise de utilização, sem cookies e sem publicidade.
+
+AVISO IMPORTANTE
+A psy.cards fornece apenas informação educativa de saúde pública. Não substitui aconselhamento médico ou jurídico e não incentiva nem facilita o consumo de substâncias controladas. Em qualquer emergência médica, liga de imediato para o 112 ou para o número de emergência do teu país.`,
+      whatsNew: `Primeira versão da psy.cards na App Store:
+• ${coreSubstances} fichas frente e verso revistas (doses e tempos / riscos e segurança)
+• Matriz interativa com mais de ${corePairs} interações e roda das substâncias
+• Números de emergência, situação legal e serviços de apoio em ${countries} países
+• Português, inglês, francês, alemão, italiano, espanhol, polaco e irlandês, 100% offline e sem rastreio`,
+    },
+    pl: {
+      storeLocale: "pl",
+      name: "psy.cards — Redukcja szkód",
+      subtitle: "Substancje i połączenia",
+      promotionalText: `Dwustronne karty redukcji szkód, macierz ponad ${corePairs} interakcji i numery alarmowe z ${countries} krajów. W 100% offline, bez śledzenia.`,
+      keywords: "tripsit,interakcje,przedawkowanie,pogotowie,pierwsza,pomoc,toksykologia,testy,psycare,festiwal",
+      description: `psy.cards zamienia najważniejsze źródła o redukcji szkód i toksykologii w czytelne dwustronne karty, które przeczytasz w kilka sekund, także bez zasięgu.
+
+DWIE STRONY KAŻDEJ KARTY
+• Przód (dawki i czas): drogi podania, zakresy referencyjne, początek działania, szczyt, czas trwania, efekty następcze, porównanie marginesów toksyczności (Gable, 2004) i oczekiwane kolory odczynników.
+• Tył (ryzyko i bezpieczeństwo): główne zagrożenia, niebezpieczne połączenia, objawy przedawkowania, pierwsza pomoc krok po kroku i telefon pod lokalny numer alarmowy jednym dotknięciem.
+
+SPRAWDŹ POŁĄCZENIE, ZANIM ZMIESZASZ
+• Ponad ${corePairs} par interakcji między ${coreSubstances} substancjami ze sprawdzonymi profilami, oznaczonych kontrastowymi kolorami i ikonami.
+• Każda karta podaje źródła: TripSit, recenzowaną literaturę kliniczną i europejskie instytucje zdrowia publicznego.
+
+DOSTOSOWANA DO ${countries} KRAJÓW, W 8 JĘZYKACH
+• Po polsku, angielsku, francusku, niemiecku, włosku, hiszpańsku, portugalsku i irlandzku.
+• Wybierz kraj (zapisany tylko na twoim urządzeniu), aby zobaczyć numery pogotowia i ośrodków toksykologicznych, status prawny ze źródłami oraz miejsca testowania substancji i wsparcia.
+
+W 100% OFFLINE I PRYWATNA
+• Wszystkie karty, cząsteczki, interakcje i informacje o krajach są w aplikacji i działają pod ziemią, na festiwalu i w trybie samolotowym.
+• Opcjonalne aktualizacje danych z psy.cards przez HTTPS, sprawdzane za pomocą SHA-256.
+• Nie zbieramy żadnych danych: bez kont, analityki, plików cookie i reklam.
+
+WAŻNE
+psy.cards zawiera wyłącznie informacje edukacyjne z zakresu zdrowia publicznego. Nie zastępuje porady lekarskiej ani prawnej, nie zachęca do używania substancji kontrolowanych i go nie ułatwia. W nagłym wypadku od razu zadzwoń pod 112 lub numer alarmowy w twoim kraju.`,
+      whatsNew: `Pierwsza wersja psy.cards w App Store:
+• ${coreSubstances} sprawdzonych dwustronnych kart (dawki i czas / ryzyko i bezpieczeństwo)
+• Interaktywna macierz ponad ${corePairs} interakcji i koło substancji
+• Numery alarmowe, status prawny i miejsca wsparcia w ${countries} krajach
+• Po polsku, angielsku, francusku, niemiecku, włosku, hiszpańsku, portugalsku i irlandzku, w 100% offline i bez śledzenia`,
     },
   };
 }
@@ -460,8 +626,8 @@ INTERACTION MATRIX & THREE BROWSE MODES
 • Browse via tactile Category Card Stacks, alphabetical Universal Search (including common aliases), or the interactive Drug Wheel.
 • Clearly distinguishes TripSit peer-reviewed baseline entries from emerging substance extensions with dashed provenance badges and a one-tap visibility filter.
 
-LOCALISED ACROSS ${countries} COUNTRIES & 4 LANGUAGES
-• Available in English, French, German, and Italian (with Android 13+ per-app language support).
+LOCALISED ACROSS ${countries} COUNTRIES & 8 LANGUAGES
+• Available in English, French, German, Italian, Spanish, Portuguese, Polish, and Irish (with Android 13+ per-app language support).
 • Country selector (stored only on your device) adapts emergency numbers (112, 144, 999…), poison-control hotlines, statutory legal status summaries, and local drug-checking or peer-support services.
 
 100% OFFLINE + VERIFIED DATA PACK UPDATES
@@ -475,7 +641,7 @@ psy.cards provides educational harm-reduction information only. It is not medica
 • ${allSubstances} two-sided A6 harm-reduction cards (Dose & Timing / Risks & Safety)
 • ${allPairs}+ pair combination matrix, Universal Search & interactive Drug Wheel
 • Local emergency numbers, legal status & drug-checking services for ${countries} countries
-• English, French, German & Italian — 100% offline with SHA-256 OTA data updates & zero tracking`,
+• English, French, German, Italian, Spanish, Portuguese, Polish & Irish — 100% offline with SHA-256 OTA data updates & zero tracking`,
     },
     fr: {
       storeLocale: "fr-FR",
@@ -492,8 +658,8 @@ MATRICE D'INTERACTIONS & TROIS MODES D'EXPLORATION
 • Parcourez par piles de catégories, recherche universelle instantanée ou Roue des substances.
 • Distinction visuelle transparente entre la base évaluée par les pairs (TripSit) et les fiches d'extension en cours de revue.
 
-${countries} PAYS & 4 LANGUES
-• Français, anglais, allemand et italien intégrés.
+${countries} PAYS & 8 LANGUES
+• Français, anglais, allemand, italien, espagnol, portugais, polonais et irlandais intégrés.
 • Numéros d'ambulance et centres antipoison locaux, synthèse légale sourcée et services d'analyse (drug checking) ou d'accompagnement, stockés uniquement sur votre téléphone.
 
 100 % HORS LIGNE & ZÉRO PISTAGE
@@ -505,7 +671,7 @@ Information éducative de réduction des risques uniquement — ne remplace pas 
       releaseNotes: `Première version Android de psy.cards :
 • ${allSubstances} cartes recto verso de réduction des risques et matrice de ${allPairs}+ interactions
 • Numéros d'urgence, cadre légal et services d'aide pour ${countries} pays
-• Français, anglais, allemand et italien — 100 % hors ligne, mises à jour SHA-256 et zéro pistage`,
+• Français, anglais, allemand, italien, espagnol, portugais, polonais et irlandais — 100 % hors ligne, mises à jour SHA-256 et zéro pistage`,
     },
     de: {
       storeLocale: "de-DE",
@@ -522,8 +688,8 @@ WECHSELWIRKUNGS-MATRIX & DREI ANSICHTEN
 • Navigation über Kategoriestapel, alphabetische Universalsuche oder das interaktive Drugs Wheel.
 • Klare Kennzeichnung zwischen Peer-Review-Basisdaten (TripSit) und erweiterten Einträgen per Filter.
 
-${countries} LÄNDER & 4 SPRACHEN
-• Deutsch, Englisch, Französisch und Italienisch verfügbar.
+${countries} LÄNDER & 8 SPRACHEN
+• Deutsch, Englisch, Französisch, Italienisch, Spanisch, Portugiesisch, Polnisch und Irisch verfügbar.
 • Lokale Notruf- und Giftnotrufnummern, rechtliche Einordnung mit Quellen sowie Drug-Checking- und Beratungsstellen (Landesauswahl bleibt ausschließlich auf dem Gerät).
 
 100 % OFFLINE + GEPRÜFTE DATEN-UPDATES
@@ -535,7 +701,7 @@ Ausschließlich gesundheitliche Aufklärung und Schadensminderung — kein mediz
       releaseNotes: `Erstes Android-Release von psy.cards:
 • ${allSubstances} zweiseitige Harm-Reduction-Karten & Matrix mit ${allPairs}+ Kombinationen
 • Lokale Notrufnummern, Rechtslage & Drug-Checking-Stellen für ${countries} Länder
-• Deutsch, Englisch, Französisch & Italienisch — 100 % offline, SHA-256-Datenupdates & kein Tracking`,
+• Deutsch, Englisch, Französisch, Italienisch, Spanisch, Portugiesisch, Polnisch & Irisch — 100 % offline, SHA-256-Datenupdates & kein Tracking`,
     },
     it: {
       storeLocale: "it-IT",
@@ -552,8 +718,8 @@ MATRICE DELLE INTERAZIONI E TRE VISTE
 • Esplora tramite mazzi per categoria, ricerca universale istantanea o Ruota delle sostanze.
 • Distinzione chiara tra voci TripSit peer-reviewed ed estensioni con filtro dedicato.
 
-${countries} PAESI E 4 LINGUE
-• Italiano, inglese, francese e tedesco completi.
+${countries} PAESI E 8 LINGUE
+• Italiano, inglese, francese, tedesco, spagnolo, portoghese, polacco e irlandese completi.
 • Numeri locali di ambulanza e centro antiveleni, sintesi dello stato legale con fonti e servizi di drug checking o supporto salvati solo sul telefono.
 
 100% OFFLINE + AGGIORNAMENTI DATI VERIFICATI
@@ -565,7 +731,97 @@ Solo informazione educativa di riduzione del danno — non costituisce parere me
       releaseNotes: `Prima versione Android di psy.cards:
 • ${allSubstances} schede fronte-retro di riduzione del danno e matrice con ${allPairs}+ interazioni
 • Numeri d'emergenza, stato legale e servizi locali per ${countries} paesi
-• Italiano, inglese, francese e tedesco — 100% offline, aggiornamenti SHA-256 e zero tracciamento`,
+• Italiano, inglese, francese, tedesco, spagnolo, portoghese, polacco e irlandese — 100% offline, aggiornamenti SHA-256 e zero tracciamento`,
+    },
+    es: {
+      storeLocale: "es-ES",
+      title: "psy.cards — Reducir riesgos",
+      shortDescription: "Fichas de sustancias, interacciones y emergencias locales, sin conexión.",
+      fullDescription: `psy.cards es una herramienta gratuita y de código abierto de salud pública y reducción de riesgos que reúne fuentes científicas contrastadas en fichas claras de dos caras, 100 % sin conexión y sin rastreo.
+
+DOS CARAS PARA CONSULTAR RÁPIDO
+• Anverso, dosis y tiempos: vías de consumo, rangos de referencia, contexto corporal opcional en el dispositivo, curva de los efectos, márgenes de toxicidad (Gable, 2004) y tablas de color de los reactivos.
+• Reverso, riesgos y seguridad: riesgos principales, combinaciones peligrosas que evitar, señales de sobredosis, posición lateral de seguridad ilustrada en 4 pasos y llamada a la ambulancia local con un toque.
+
+MATRIZ DE INTERACCIONES Y TRES VISTAS
+• Más de ${allPairs} pares entre ${allSubstances} sustancias, con color, icono y fuentes citadas.
+• Explora por pilas de categorías, con el buscador universal o con la rueda de sustancias.
+• Distingue claramente las entradas revisadas de TripSit de las ampliaciones, con un filtro propio.
+
+${countries} PAÍSES Y 8 IDIOMAS
+• Español, inglés, francés, alemán, italiano, portugués, polaco e irlandés.
+• Números locales de ambulancia y toxicología, situación legal con fuentes y servicios de análisis de sustancias o de apoyo. Tu país se guarda solo en el teléfono.
+
+100 % SIN CONEXIÓN Y DATOS VERIFICADOS
+• Funciona sin red desde el primer uso.
+• Actualizaciones opcionales de datos desde psy.cards comprobadas con SHA-256, sin cuentas, cookies, identificadores publicitarios ni telemetría.
+
+AVISO
+Solo información educativa de reducción de riesgos. No sustituye el consejo médico ni legal y no vende, promueve ni facilita sustancias controladas. En una emergencia médica, llama de inmediato al 112.`,
+      releaseNotes: `Primera versión de psy.cards para Android:
+• ${allSubstances} fichas de dos caras y matriz con más de ${allPairs} interacciones
+• Emergencias, situación legal y servicios locales en ${countries} países
+• Español, inglés, francés, alemán, italiano, portugués, polaco e irlandés: 100 % sin conexión, actualizaciones SHA-256 y sin rastreo`,
+    },
+    pt: {
+      storeLocale: "pt-PT",
+      title: "psy.cards — Reduzir riscos",
+      shortDescription: "Fichas de substâncias, interações e emergências locais, sempre offline.",
+      fullDescription: `A psy.cards é uma ferramenta gratuita e de código aberto de saúde pública e redução de riscos que reúne fontes científicas verificadas em fichas claras, frente e verso, 100% offline e sem rastreio.
+
+DUAS FACES PARA CONSULTAR DEPRESSA
+• Frente, doses e tempos: vias de consumo, intervalos de referência, contexto corporal opcional no dispositivo, curva dos efeitos, margens de toxicidade (Gable, 2004) e tabelas de cor dos reagentes.
+• Verso, riscos e segurança: riscos principais, combinações perigosas a evitar, sinais de overdose, posição lateral de segurança ilustrada em 4 passos e chamada para a ambulância local com um toque.
+
+MATRIZ DE INTERAÇÕES E TRÊS VISTAS
+• Mais de ${allPairs} pares entre ${allSubstances} substâncias, com cor, ícone e fontes citadas.
+• Explora por pilhas de categorias, com a pesquisa universal ou com a roda das substâncias.
+• Distingue claramente as entradas revistas da TripSit das extensões, com um filtro próprio.
+
+${countries} PAÍSES E 8 LÍNGUAS
+• Português, inglês, francês, alemão, italiano, espanhol, polaco e irlandês.
+• Números locais de ambulância e de informação antivenenos, situação legal com fontes e serviços de análise de substâncias ou de apoio. O teu país fica guardado apenas no telemóvel.
+
+100% OFFLINE E DADOS VERIFICADOS
+• Funciona sem rede desde a primeira utilização.
+• Atualizações opcionais de dados a partir de psy.cards verificadas com SHA-256, sem contas, cookies, identificadores de publicidade ou telemetria.
+
+AVISO
+Apenas informação educativa de redução de riscos. Não substitui aconselhamento médico ou jurídico e não vende, promove nem facilita substâncias controladas. Numa emergência médica, liga de imediato para o 112.`,
+      releaseNotes: `Primeira versão da psy.cards para Android:
+• ${allSubstances} fichas frente e verso e matriz com mais de ${allPairs} interações
+• Emergências, situação legal e serviços locais em ${countries} países
+• Português, inglês, francês, alemão, italiano, espanhol, polaco e irlandês: 100% offline, atualizações SHA-256 e sem rastreio`,
+    },
+    pl: {
+      storeLocale: "pl-PL",
+      title: "psy.cards — Redukcja szkód",
+      shortDescription: "Karty substancji, interakcje i lokalne numery alarmowe, zawsze offline.",
+      fullDescription: `psy.cards to darmowe narzędzie open source z zakresu zdrowia publicznego i redukcji szkód. Zbiera sprawdzone źródła naukowe w czytelnych dwustronnych kartach, w 100% offline i bez śledzenia.
+
+DWIE STRONY DO SZYBKIEGO SPRAWDZENIA
+• Przód, dawki i czas: drogi podania, zakresy referencyjne, opcjonalny kontekst ciała na urządzeniu, krzywa działania, marginesy toksyczności (Gable, 2004) i tabele kolorów odczynników.
+• Tył, ryzyko i bezpieczeństwo: główne zagrożenia, niebezpieczne połączenia, objawy przedawkowania, pozycja bezpieczna pokazana w 4 krokach i telefon po karetkę jednym dotknięciem.
+
+MACIERZ INTERAKCJI I TRZY WIDOKI
+• Ponad ${allPairs} par między ${allSubstances} substancjami, z kolorem, ikoną i podanymi źródłami.
+• Przeglądaj stosy kategorii, korzystaj z wyszukiwarki albo zakręć kołem substancji.
+• Sprawdzone wpisy TripSit są wyraźnie oddzielone od rozszerzeń i mają własny filtr.
+
+${countries} KRAJÓW I 8 JĘZYKÓW
+• Po polsku, angielsku, francusku, niemiecku, włosku, hiszpańsku, portugalsku i irlandzku.
+• Lokalne numery pogotowia i ośrodków toksykologicznych, status prawny ze źródłami oraz miejsca testowania substancji i wsparcia. Twój kraj jest zapisany tylko w telefonie.
+
+W 100% OFFLINE, SPRAWDZONE DANE
+• Działa bez sieci od pierwszego uruchomienia.
+• Opcjonalne aktualizacje danych z psy.cards sprawdzane za pomocą SHA-256, bez kont, plików cookie, identyfikatorów reklamowych i telemetrii.
+
+WAŻNE
+Wyłącznie informacje edukacyjne o redukcji szkód. Nie zastępują porady lekarskiej ani prawnej; aplikacja nie sprzedaje i nie promuje substancji kontrolowanych ani nie ułatwia do nich dostępu. W nagłym wypadku od razu zadzwoń pod 112.`,
+      releaseNotes: `Pierwsza wersja psy.cards na Androida:
+• ${allSubstances} dwustronnych kart i macierz ponad ${allPairs} interakcji
+• Numery alarmowe, status prawny i lokalne wsparcie w ${countries} krajach
+• 8 języków, w 100% offline, aktualizacje SHA-256, bez śledzenia`,
     },
   };
 }

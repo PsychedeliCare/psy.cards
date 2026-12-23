@@ -5,31 +5,56 @@ import enUi from "../../../../packages/shared/i18n/ui/en.json";
 import frUi from "../../../../packages/shared/i18n/ui/fr.json";
 import deUi from "../../../../packages/shared/i18n/ui/de.json";
 import itUi from "../../../../packages/shared/i18n/ui/it.json";
+import esUi from "../../../../packages/shared/i18n/ui/es.json";
+import ptUi from "../../../../packages/shared/i18n/ui/pt.json";
+import plUi from "../../../../packages/shared/i18n/ui/pl.json";
+import gaUi from "../../../../packages/shared/i18n/ui/ga.json";
 
 import enTripsit from "../../../../drugs/translations/en.json";
 import frTripsit from "../../../../drugs/translations/fr.json";
 import deTripsit from "../../../../drugs/translations/de.json";
 import itTripsit from "../../../../drugs/translations/it.json";
+// TripSit has no Portuguese and its Spanish needs corrections: ours are in i18n/tripsit.
+import esTripsit from "../../../../packages/shared/i18n/tripsit/es.json";
+import ptTripsit from "../../../../packages/shared/i18n/tripsit/pt.json";
+import plTripsit from "../../../../packages/shared/i18n/tripsit/pl.json";
+import gaTripsit from "../../../../packages/shared/i18n/tripsit/ga.json";
 
 import enDrugLabels from "../../../../packages/shared/i18n/content/en/drug-labels.json";
 import frDrugLabels from "../../../../packages/shared/i18n/content/fr/drug-labels.json";
 import deDrugLabels from "../../../../packages/shared/i18n/content/de/drug-labels.json";
 import itDrugLabels from "../../../../packages/shared/i18n/content/it/drug-labels.json";
+import esDrugLabels from "../../../../packages/shared/i18n/content/es/drug-labels.json";
+import ptDrugLabels from "../../../../packages/shared/i18n/content/pt/drug-labels.json";
+import plDrugLabels from "../../../../packages/shared/i18n/content/pl/drug-labels.json";
+import gaDrugLabels from "../../../../packages/shared/i18n/content/ga/drug-labels.json";
 
 import enComboNotes from "../../../../packages/shared/i18n/content/en/combo-notes.json";
 import frComboNotes from "../../../../packages/shared/i18n/content/fr/combo-notes.json";
 import deComboNotes from "../../../../packages/shared/i18n/content/de/combo-notes.json";
 import itComboNotes from "../../../../packages/shared/i18n/content/it/combo-notes.json";
+import esComboNotes from "../../../../packages/shared/i18n/content/es/combo-notes.json";
+import ptComboNotes from "../../../../packages/shared/i18n/content/pt/combo-notes.json";
+import plComboNotes from "../../../../packages/shared/i18n/content/pl/combo-notes.json";
+import gaComboNotes from "../../../../packages/shared/i18n/content/ga/combo-notes.json";
 
 import enStatusDefs from "../../../../packages/shared/i18n/content/en/status-definitions.json";
 import frStatusDefs from "../../../../packages/shared/i18n/content/fr/status-definitions.json";
 import deStatusDefs from "../../../../packages/shared/i18n/content/de/status-definitions.json";
 import itStatusDefs from "../../../../packages/shared/i18n/content/it/status-definitions.json";
+import esStatusDefs from "../../../../packages/shared/i18n/content/es/status-definitions.json";
+import ptStatusDefs from "../../../../packages/shared/i18n/content/pt/status-definitions.json";
+import plStatusDefs from "../../../../packages/shared/i18n/content/pl/status-definitions.json";
+import gaStatusDefs from "../../../../packages/shared/i18n/content/ga/status-definitions.json";
 
 import enClassDesc from "../../../../packages/shared/i18n/content/en/class-descriptions.json";
 import frClassDesc from "../../../../packages/shared/i18n/content/fr/class-descriptions.json";
 import deClassDesc from "../../../../packages/shared/i18n/content/de/class-descriptions.json";
 import itClassDesc from "../../../../packages/shared/i18n/content/it/class-descriptions.json";
+import esClassDesc from "../../../../packages/shared/i18n/content/es/class-descriptions.json";
+import ptClassDesc from "../../../../packages/shared/i18n/content/pt/class-descriptions.json";
+import plClassDesc from "../../../../packages/shared/i18n/content/pl/class-descriptions.json";
+import gaClassDesc from "../../../../packages/shared/i18n/content/ga/class-descriptions.json";
 
 import type { UiMessages } from "./ui";
 
@@ -62,6 +87,10 @@ const uiByLocale: Record<Locale, UiMessages> = {
   fr: frUi,
   de: deUi,
   it: itUi,
+  es: esUi,
+  pt: ptUi,
+  pl: plUi,
+  ga: gaUi,
 };
 
 const tripsitByLocale: Record<Locale, TripsitTranslation> = {
@@ -69,6 +98,10 @@ const tripsitByLocale: Record<Locale, TripsitTranslation> = {
   fr: frTripsit,
   de: deTripsit,
   it: itTripsit,
+  es: esTripsit,
+  pt: ptTripsit,
+  pl: plTripsit,
+  ga: gaTripsit,
 };
 
 const drugLabelsAugment: Record<Locale, Record<string, string>> = {
@@ -76,6 +109,10 @@ const drugLabelsAugment: Record<Locale, Record<string, string>> = {
   fr: frDrugLabels,
   de: deDrugLabels,
   it: itDrugLabels,
+  es: esDrugLabels,
+  pt: ptDrugLabels,
+  pl: plDrugLabels,
+  ga: gaDrugLabels,
 };
 
 const comboNotesByLocale = {
@@ -83,6 +120,10 @@ const comboNotesByLocale = {
   fr: frComboNotes,
   de: deComboNotes,
   it: itComboNotes,
+  es: esComboNotes,
+  pt: ptComboNotes,
+  pl: plComboNotes,
+  ga: gaComboNotes,
 } as Record<Locale, Record<string, OverlayEntry>>;
 
 const statusDefsByLocale = {
@@ -90,6 +131,10 @@ const statusDefsByLocale = {
   fr: frStatusDefs,
   de: deStatusDefs,
   it: itStatusDefs,
+  es: esStatusDefs,
+  pt: ptStatusDefs,
+  pl: plStatusDefs,
+  ga: gaStatusDefs,
 } as Record<Locale, Record<string, OverlayEntry>>;
 
 const classDescByLocale = {
@@ -97,6 +142,10 @@ const classDescByLocale = {
   fr: frClassDesc,
   de: deClassDesc,
   it: itClassDesc,
+  es: esClassDesc,
+  pt: ptClassDesc,
+  pl: plClassDesc,
+  ga: gaClassDesc,
 } as Record<Locale, Record<string, OverlayEntry>>;
 
 const drugOverlayModules = import.meta.glob<Record<string, unknown>>(

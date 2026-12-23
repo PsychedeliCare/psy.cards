@@ -24,6 +24,17 @@
       "publication": "EFSA Journal 13(5):4102, 2015",
       "url": "https://doi.org/10.2903/j.efsa.2015.4102"
     },
+    "willson2018": {
+      "author": "Willson C",
+      "title": "The clinical toxicology of caffeine: A review and case study",
+      "publication": "Toxicology Reports 5:1140–1152, 2018",
+      "url": "https://doi.org/10.1016/j.toxrep.2018.11.002"
+    },
+    "fdaCaffeine": {
+      "author": "US Food and Drug Administration",
+      "title": "Spilling the Beans: How Much Caffeine is Too Much?",
+      "url": "https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much"
+    },
     "ukcmo2016": {
       "author": "UK Chief Medical Officers",
       "title": "Low risk drinking guidelines",
@@ -333,6 +344,12 @@
       "title": "Fatal case of a 27-year-old male after taking iboga in withdrawal treatment: GC-MS/MS determination of ibogaine and ibogamine in iboga roots and postmortem biological material",
       "publication": "Journal of Forensic Sciences 58(6):1666–1672, 2013",
       "url": "https://doi.org/10.1111/1556-4029.12250"
+    },
+    "bouso2020": {
+      "author": "Bouso JC, Fornís I, Vilamala MV, de Loenen B, Sainz-Cort A, Jiménez-Garrido DF, dos Santos RG, Hallak JEC, Alcázar-Córcoles MÁ, Jenks CW",
+      "title": "An analytical study of iboga alkaloids contained in Tabernanthe iboga-derived products offered by ibogaine treatment providers",
+      "publication": "Archives of Clinical Psychiatry (São Paulo) 47(2):51–54, 2020",
+      "url": "https://doi.org/10.1590/0101-60830000000231"
     },
     "badingtaika2018": {
       "author": "Bading-Taika B, Akinyeke T, Magana AA, Choi J, Ouanesisouk M, Torres ERS, Lione LA, Maier CS, Bobe G, Raber J, Miranda CL, Stevens JF",
@@ -3810,7 +3827,7 @@
             "url": "https://psychonautwiki.org/wiki/Increased_blood_pressure",
             "category": "physical",
             "illustrationKey": "heartbeat",
-            "description": "Erhöhter Blutdruck beschreibt einen Zustand, bei dem der Druck in den systemischen Arterien über das normale Maß hinaus ansteigt. Ein Blutdruck von 120/80 mmHg gilt bei Erwachsenen als normal. Werte von 90/60 oder darunter gelten als Hypotonie, Werte zwischen 120/80 und 90/60 als leicht niedrig (Prähypotonie). Umgekehrt gelten Werte über 120/80 bis unter 139/89 als leicht erhöht (Prähypertonie)."
+            "description": "Erhöhter Blutdruck beschreibt einen Zustand, bei dem der Druck in den systemischen Arterien über das normale Maß hinaus ansteigt. Ein Blutdruck von etwa 120/80 mmHg gilt bei Erwachsenen als normal, 90/60 oder darunter als niedrig (Hypotonie). Werte über 120/80 bis 139/89 gelten als leicht erhöht (Prähypertonie)."
           },
           {
             "id": "increased-heart-rate",
@@ -3858,7 +3875,7 @@
             "url": "https://psychonautwiki.org/wiki/Pain_relief",
             "category": "physical",
             "illustrationKey": "tactile-numb",
-            "description": "Schmerzlinderung beschreibt einen Effekt, der unangenehme Empfindungen wie Schmerzen unterdrückt. Dies kann über verschiedene pharmakologische und subjektive Mechanismen geschehen – etwa indem körperliche Schmerzsignale daran gehindert werden, das Bewusstsein zu erreichen, indem die Empfindung durch körperliche und kognitive Euphorie überdeckt wird oder indem direkt auf die Körperregion eingewirkt wird, aus der der Schmerz stammt.\n\nZu den Substanzen mit dieser Wirkung zählen unter anderem Gabapentinoide, Cannabinoide, Dissoziativa, Muskelrelaxanzien und NSAR (nichtsteroidale Antirheumatika)."
+            "description": "Schmerzlinderung beschreibt einen Effekt, der unangenehme Empfindungen wie Schmerzen unterdrückt. Dies kann über verschiedene pharmakologische und subjektive Mechanismen geschehen – etwa indem körperliche Schmerzsignale daran gehindert werden, das Bewusstsein zu erreichen, indem die Empfindung durch körperliche und kognitive Euphorie überdeckt wird oder indem direkt auf die Körperregion eingewirkt wird, aus der der Schmerz stammt."
           },
           {
             "id": "stimulation",
@@ -3914,7 +3931,7 @@
             "url": "https://psychonautwiki.org/wiki/Vasoconstriction",
             "category": "physical",
             "illustrationKey": "vessel-narrow",
-            "description": "Vasokonstriktion beschreibt eine Verengung der Venen und Blutgefäße infolge einer Kontraktion ihrer Gefäßmuskulatur. Sie tritt besonders stark in großen Arterien und kleinen Arteriolen auf.\n\nDieser Effekt führt typischerweise zu Gefühlen von Enge, Ziehen, Schmerzen und Taubheit in Armen und Beinen. Die Ausprägung kann von mild bis äußerst unangenehm reichen."
+            "description": "Vasokonstriktion beschreibt eine Verengung der Blutgefäße infolge einer Kontraktion ihrer Gefäßmuskulatur. Sie tritt besonders stark in großen Arterien und kleinen Arteriolen auf.\n\nDieser Effekt führt typischerweise zu Gefühlen von Enge, Ziehen, Schmerzen und Taubheit in Armen und Beinen. Die Ausprägung kann von mild bis äußerst unangenehm reichen."
           },
           {
             "id": "wakefulness",
@@ -3922,7 +3939,7 @@
             "url": "https://psychonautwiki.org/wiki/Wakefulness",
             "category": "cognitive",
             "illustrationKey": "spark-energy",
-            "description": "Wachheit bezeichnet eine gesteigerte Fähigkeit, bei Bewusstsein zu bleiben, ohne sich schläfrig zu fühlen, verbunden mit einem verminderten Schlafbedürfnis. Sie unterscheidet sich von Stimulation darin, dass sie das Energieniveau nicht direkt über das normale Grundniveau hinaus anhebt, sondern vielmehr das Gefühl eines wachen, ausgeruhten und aufmerksamen Zustands vermittelt. Besteht vor der Einnahme der Substanz Müdigkeit, lässt der Schlafdrang nach, das Offenhalten der Augen fällt leichter und der kognitive Nebel der Erschöpfung nimmt ab. Ein ausreichend starkes angesammeltes Schlafdefizit kann diesen Effekt in extremen Fällen jedoch überlagern oder aufheben."
+            "description": "Wachheit bezeichnet eine gesteigerte Fähigkeit, bei Bewusstsein zu bleiben, ohne sich schläfrig zu fühlen, verbunden mit einem verminderten Schlafbedürfnis. Sie unterscheidet sich von Stimulation darin, dass sie das Energieniveau nicht direkt über das normale Grundniveau hinaus anhebt, sondern vielmehr das Gefühl eines wachen, ausgeruhten und aufmerksamen Zustands vermittelt. Besteht vor der Einnahme einer solchen Substanz Müdigkeit, lässt der Schlafdrang nach, das Offenhalten der Augen fällt leichter und der kognitive Nebel der Erschöpfung nimmt ab. Ein ausreichend starkes angesammeltes Schlafdefizit kann diesen Effekt in extremen Fällen jedoch überlagern oder aufheben."
           }
         ],
         "links": {
@@ -4267,7 +4284,7 @@
       },
       "otherRoutes": [],
       "referenceName": null,
-      "doseNote": "HINWEIS: Die tödliche Dosis für Koffein beginnt bei etwa 3 g. Eine durchschnittliche Tasse Kaffee enthält ungefähr 75-150 mg Koffein.",
+      "doseNote": "HINWEIS: Etwa 1,2 g Koffein in kurzer Zeit können eine Vergiftung auslösen, auch mit Krampfanfällen. Dosen von 5–10 g können tödlich sein, manchmal auch weniger. Eine durchschnittliche Tasse Kaffee enthält ungefähr 75–150 mg Koffein.",
       "timing": {
         "onset": {
           "value": "5–10",
@@ -4466,6 +4483,19 @@
           "title": "Scientific Opinion on the safety of caffeine",
           "publication": "EFSA Journal 13(5):4102, 2015",
           "url": "https://doi.org/10.2903/j.efsa.2015.4102"
+        },
+        {
+          "id": "willson2018",
+          "author": "Willson C",
+          "title": "The clinical toxicology of caffeine: A review and case study",
+          "publication": "Toxicology Reports 5:1140–1152, 2018",
+          "url": "https://doi.org/10.1016/j.toxrep.2018.11.002"
+        },
+        {
+          "id": "fdaCaffeine",
+          "author": "US Food and Drug Administration",
+          "title": "Spilling the Beans: How Much Caffeine is Too Much?",
+          "url": "https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much"
         }
       ],
       "details": {
@@ -4579,7 +4609,7 @@
             "url": "https://psychonautwiki.org/wiki/Increased_blood_pressure",
             "category": "physical",
             "illustrationKey": "heartbeat",
-            "description": "Erhöhter Blutdruck beschreibt einen Zustand, bei dem der Druck in den systemischen Arterien über das normale Maß hinaus ansteigt. Ein Blutdruck von 120/80 mmHg gilt bei Erwachsenen als normal. Werte von 90/60 oder darunter gelten als Hypotonie, Werte zwischen 120/80 und 90/60 als leicht niedrig (Prähypotonie). Umgekehrt gelten Werte über 120/80 bis unter 139/89 als leicht erhöht (Prähypertonie)."
+            "description": "Erhöhter Blutdruck beschreibt einen Zustand, bei dem der Druck in den systemischen Arterien über das normale Maß hinaus ansteigt. Ein Blutdruck von etwa 120/80 mmHg gilt bei Erwachsenen als normal, 90/60 oder darunter als niedrig (Hypotonie). Werte über 120/80 bis 139/89 gelten als leicht erhöht (Prähypertonie)."
           },
           {
             "id": "increased-heart-rate",
@@ -4659,7 +4689,7 @@
             "url": "https://psychonautwiki.org/wiki/Vasoconstriction",
             "category": "physical",
             "illustrationKey": "vessel-narrow",
-            "description": "Vasokonstriktion beschreibt eine Verengung der Venen und Blutgefäße infolge einer Kontraktion ihrer Gefäßmuskulatur. Sie tritt besonders stark in großen Arterien und kleinen Arteriolen auf.\n\nDieser Effekt führt typischerweise zu Gefühlen von Enge, Ziehen, Schmerzen und Taubheit in Armen und Beinen. Die Ausprägung kann von mild bis äußerst unangenehm reichen."
+            "description": "Vasokonstriktion beschreibt eine Verengung der Blutgefäße infolge einer Kontraktion ihrer Gefäßmuskulatur. Sie tritt besonders stark in großen Arterien und kleinen Arteriolen auf.\n\nDieser Effekt führt typischerweise zu Gefühlen von Enge, Ziehen, Schmerzen und Taubheit in Armen und Beinen. Die Ausprägung kann von mild bis äußerst unangenehm reichen."
           },
           {
             "id": "wakefulness",
@@ -4667,7 +4697,7 @@
             "url": "https://psychonautwiki.org/wiki/Wakefulness",
             "category": "cognitive",
             "illustrationKey": "spark-energy",
-            "description": "Wachheit bezeichnet eine gesteigerte Fähigkeit, bei Bewusstsein zu bleiben, ohne sich schläfrig zu fühlen, verbunden mit einem verminderten Schlafbedürfnis. Sie unterscheidet sich von Stimulation darin, dass sie das Energieniveau nicht direkt über das normale Grundniveau hinaus anhebt, sondern vielmehr das Gefühl eines wachen, ausgeruhten und aufmerksamen Zustands vermittelt. Besteht vor der Einnahme der Substanz Müdigkeit, lässt der Schlafdrang nach, das Offenhalten der Augen fällt leichter und der kognitive Nebel der Erschöpfung nimmt ab. Ein ausreichend starkes angesammeltes Schlafdefizit kann diesen Effekt in extremen Fällen jedoch überlagern oder aufheben."
+            "description": "Wachheit bezeichnet eine gesteigerte Fähigkeit, bei Bewusstsein zu bleiben, ohne sich schläfrig zu fühlen, verbunden mit einem verminderten Schlafbedürfnis. Sie unterscheidet sich von Stimulation darin, dass sie das Energieniveau nicht direkt über das normale Grundniveau hinaus anhebt, sondern vielmehr das Gefühl eines wachen, ausgeruhten und aufmerksamen Zustands vermittelt. Besteht vor der Einnahme einer solchen Substanz Müdigkeit, lässt der Schlafdrang nach, das Offenhalten der Augen fällt leichter und der kognitive Nebel der Erschöpfung nimmt ab. Ein ausreichend starkes angesammeltes Schlafdefizit kann diesen Effekt in extremen Fällen jedoch überlagern oder aufheben."
           }
         ],
         "links": {
@@ -4812,7 +4842,7 @@
             ]
           }
         ],
-        "doseNote": " HINWEIS: Die tödliche Dosis für Koffein beginnt bei etwa 3 g. Eine durchschnittliche Tasse Kaffee enthält ungefähr 75-150 mg Koffein.",
+        "doseNote": "  HINWEIS: Etwa 1,2 g Koffein in kurzer Zeit können eine Vergiftung auslösen, auch mit Krampfanfällen. Dosen von 5–10 g können tödlich sein, manchmal auch weniger. Eine durchschnittliche Tasse Kaffee enthält ungefähr 75–150 mg Koffein.",
         "hasStructure": true,
         "knowdrugsUrl": "https://knowdrugs.app/de/substanzen/koffein",
         "dosewikiUrl": "https://dose.wiki/caffeine",
@@ -7253,7 +7283,7 @@
             "url": "https://psychonautwiki.org/wiki/Increased_blood_pressure",
             "category": "physical",
             "illustrationKey": "heartbeat",
-            "description": "Erhöhter Blutdruck beschreibt einen Zustand, bei dem der Druck in den systemischen Arterien über das normale Maß hinaus ansteigt. Ein Blutdruck von 120/80 mmHg gilt bei Erwachsenen als normal. Werte von 90/60 oder darunter gelten als Hypotonie, Werte zwischen 120/80 und 90/60 als leicht niedrig (Prähypotonie). Umgekehrt gelten Werte über 120/80 bis unter 139/89 als leicht erhöht (Prähypertonie)."
+            "description": "Erhöhter Blutdruck beschreibt einen Zustand, bei dem der Druck in den systemischen Arterien über das normale Maß hinaus ansteigt. Ein Blutdruck von etwa 120/80 mmHg gilt bei Erwachsenen als normal, 90/60 oder darunter als niedrig (Hypotonie). Werte über 120/80 bis 139/89 gelten als leicht erhöht (Prähypertonie)."
           },
           {
             "id": "increased-heart-rate",
@@ -7341,7 +7371,7 @@
             "url": "https://psychonautwiki.org/wiki/Vasoconstriction",
             "category": "physical",
             "illustrationKey": "vessel-narrow",
-            "description": "Vasokonstriktion beschreibt eine Verengung der Venen und Blutgefäße infolge einer Kontraktion ihrer Gefäßmuskulatur. Sie tritt besonders stark in großen Arterien und kleinen Arteriolen auf.\n\nDieser Effekt führt typischerweise zu Gefühlen von Enge, Ziehen, Schmerzen und Taubheit in Armen und Beinen. Die Ausprägung kann von mild bis äußerst unangenehm reichen."
+            "description": "Vasokonstriktion beschreibt eine Verengung der Blutgefäße infolge einer Kontraktion ihrer Gefäßmuskulatur. Sie tritt besonders stark in großen Arterien und kleinen Arteriolen auf.\n\nDieser Effekt führt typischerweise zu Gefühlen von Enge, Ziehen, Schmerzen und Taubheit in Armen und Beinen. Die Ausprägung kann von mild bis äußerst unangenehm reichen."
           },
           {
             "id": "wakefulness",
@@ -7349,7 +7379,7 @@
             "url": "https://psychonautwiki.org/wiki/Wakefulness",
             "category": "cognitive",
             "illustrationKey": "spark-energy",
-            "description": "Wachheit bezeichnet eine gesteigerte Fähigkeit, bei Bewusstsein zu bleiben, ohne sich schläfrig zu fühlen, verbunden mit einem verminderten Schlafbedürfnis. Sie unterscheidet sich von Stimulation darin, dass sie das Energieniveau nicht direkt über das normale Grundniveau hinaus anhebt, sondern vielmehr das Gefühl eines wachen, ausgeruhten und aufmerksamen Zustands vermittelt. Besteht vor der Einnahme der Substanz Müdigkeit, lässt der Schlafdrang nach, das Offenhalten der Augen fällt leichter und der kognitive Nebel der Erschöpfung nimmt ab. Ein ausreichend starkes angesammeltes Schlafdefizit kann diesen Effekt in extremen Fällen jedoch überlagern oder aufheben."
+            "description": "Wachheit bezeichnet eine gesteigerte Fähigkeit, bei Bewusstsein zu bleiben, ohne sich schläfrig zu fühlen, verbunden mit einem verminderten Schlafbedürfnis. Sie unterscheidet sich von Stimulation darin, dass sie das Energieniveau nicht direkt über das normale Grundniveau hinaus anhebt, sondern vielmehr das Gefühl eines wachen, ausgeruhten und aufmerksamen Zustands vermittelt. Besteht vor der Einnahme einer solchen Substanz Müdigkeit, lässt der Schlafdrang nach, das Offenhalten der Augen fällt leichter und der kognitive Nebel der Erschöpfung nimmt ab. Ein ausreichend starkes angesammeltes Schlafdefizit kann diesen Effekt in extremen Fällen jedoch überlagern oder aufheben."
           }
         ],
         "links": {
@@ -10211,7 +10241,7 @@
             "url": "https://psychonautwiki.org/wiki/Pupil_dilation",
             "category": "physical",
             "illustrationKey": "pupil-dilated",
-            "description": "Pupillenerweiterung (auch als Mydriasis bezeichnet) beschreibt die Vergrößerung der Pupillen unter normalen Lichtbedingungen. Normalerweise weiten sich die Pupillen im Dunkeln und verengen sich im Licht; erweiterte Pupillen bleiben jedoch selbst in heller Umgebung auffällig groß.\n\nPupillenerweiterung tritt am häufigsten bei mittleren Dosierungen einer Vielzahl serotonerger Substanzen auf, darunter Psychedelika, Dissoziativa, Deliranzien, Entaktogene, verschiedene Stimulanzien sowie einige Antidepressiva."
+            "description": "Pupillenerweiterung (auch als Mydriasis bezeichnet) beschreibt die Vergrößerung der Pupillen unter normalen Lichtbedingungen. Normalerweise weiten sich die Pupillen im Dunkeln und verengen sich im Licht; erweiterte Pupillen bleiben jedoch selbst in heller Umgebung auffällig groß.\n\nPupillenerweiterung tritt am häufigsten bei mittleren Dosierungen einer Vielzahl von Substanzen auf, darunter Psychedelika, Dissoziativa, Deliranzien, Entaktogene, verschiedene Stimulanzien sowie einige Antidepressiva."
           },
           {
             "id": "sedation",
@@ -11526,7 +11556,7 @@
             "url": "https://psychonautwiki.org/wiki/Perspective_distortions",
             "category": "visual",
             "illustrationKey": "depth-perspective",
-            "description": "Eine Perspektivverzerrung bezeichnet eine subtile bis extreme Veränderung in der Art, wie eine Person die Größe und Entfernung ihres eigenen Körpers, einzelner Teile der äußeren Umgebung oder der gesamten Umgebung wahrnimmt.\n\nDieser Effekt kann sich auf vier verschiedene Weisen äußern, die jeweils die Beeinträchtigung einer bestimmten visuellen Funktion widerspiegeln können."
+            "description": "Eine Perspektivverzerrung bezeichnet eine subtile bis extreme Veränderung in der Art, wie eine Person die Größe und Entfernung ihres eigenen Körpers, einzelner Teile der äußeren Umgebung oder der gesamten Umgebung wahrnimmt.\n\nDieser Effekt kann sich auf verschiedene Weisen äußern, die Beeinträchtigungen verschiedener visueller Funktionen widerspiegeln können."
           },
           {
             "id": "physical-euphoria",
@@ -11542,7 +11572,7 @@
             "url": "https://psychonautwiki.org/wiki/Pupil_dilation",
             "category": "physical",
             "illustrationKey": "pupil-dilated",
-            "description": "Pupillenerweiterung (auch als Mydriasis bezeichnet) beschreibt die Vergrößerung der Pupillen unter normalen Lichtbedingungen. Normalerweise weiten sich die Pupillen im Dunkeln und verengen sich im Licht; erweiterte Pupillen bleiben jedoch selbst in heller Umgebung auffällig groß.\n\nPupillenerweiterung tritt am häufigsten bei mittleren Dosierungen einer Vielzahl serotonerger Substanzen auf, darunter Psychedelika, Dissoziativa, Deliranzien, Entaktogene, verschiedene Stimulanzien sowie einige Antidepressiva."
+            "description": "Pupillenerweiterung (auch als Mydriasis bezeichnet) beschreibt die Vergrößerung der Pupillen unter normalen Lichtbedingungen. Normalerweise weiten sich die Pupillen im Dunkeln und verengen sich im Licht; erweiterte Pupillen bleiben jedoch selbst in heller Umgebung auffällig groß.\n\nPupillenerweiterung tritt am häufigsten bei mittleren Dosierungen einer Vielzahl von Substanzen auf, darunter Psychedelika, Dissoziativa, Deliranzien, Entaktogene, verschiedene Stimulanzien sowie einige Antidepressiva."
           },
           {
             "id": "recursion",
@@ -12543,7 +12573,7 @@
             "url": "https://psychonautwiki.org/wiki/Pupil_dilation",
             "category": "physical",
             "illustrationKey": "pupil-dilated",
-            "description": "Pupillenerweiterung (auch als Mydriasis bezeichnet) beschreibt die Vergrößerung der Pupillen unter normalen Lichtbedingungen. Normalerweise weiten sich die Pupillen im Dunkeln und verengen sich im Licht; erweiterte Pupillen bleiben jedoch selbst in heller Umgebung auffällig groß.\n\nPupillenerweiterung tritt am häufigsten bei mittleren Dosierungen einer Vielzahl serotonerger Substanzen auf, darunter Psychedelika, Dissoziativa, Deliranzien, Entaktogene, verschiedene Stimulanzien sowie einige Antidepressiva."
+            "description": "Pupillenerweiterung (auch als Mydriasis bezeichnet) beschreibt die Vergrößerung der Pupillen unter normalen Lichtbedingungen. Normalerweise weiten sich die Pupillen im Dunkeln und verengen sich im Licht; erweiterte Pupillen bleiben jedoch selbst in heller Umgebung auffällig groß.\n\nPupillenerweiterung tritt am häufigsten bei mittleren Dosierungen einer Vielzahl von Substanzen auf, darunter Psychedelika, Dissoziativa, Deliranzien, Entaktogene, verschiedene Stimulanzien sowie einige Antidepressiva."
           },
           {
             "id": "runny-nose",
@@ -13763,7 +13793,7 @@
             "url": "https://psychonautwiki.org/wiki/Pupil_dilation",
             "category": "physical",
             "illustrationKey": "pupil-dilated",
-            "description": "Pupillenerweiterung (auch als Mydriasis bezeichnet) beschreibt die Vergrößerung der Pupillen unter normalen Lichtbedingungen. Normalerweise weiten sich die Pupillen im Dunkeln und verengen sich im Licht; erweiterte Pupillen bleiben jedoch selbst in heller Umgebung auffällig groß.\n\nPupillenerweiterung tritt am häufigsten bei mittleren Dosierungen einer Vielzahl serotonerger Substanzen auf, darunter Psychedelika, Dissoziativa, Deliranzien, Entaktogene, verschiedene Stimulanzien sowie einige Antidepressiva."
+            "description": "Pupillenerweiterung (auch als Mydriasis bezeichnet) beschreibt die Vergrößerung der Pupillen unter normalen Lichtbedingungen. Normalerweise weiten sich die Pupillen im Dunkeln und verengen sich im Licht; erweiterte Pupillen bleiben jedoch selbst in heller Umgebung auffällig groß.\n\nPupillenerweiterung tritt am häufigsten bei mittleren Dosierungen einer Vielzahl von Substanzen auf, darunter Psychedelika, Dissoziativa, Deliranzien, Entaktogene, verschiedene Stimulanzien sowie einige Antidepressiva."
           },
           {
             "id": "recursion",
@@ -15083,7 +15113,7 @@
             "url": "https://psychonautwiki.org/wiki/Pupil_dilation",
             "category": "physical",
             "illustrationKey": "pupil-dilated",
-            "description": "Pupillenerweiterung (auch als Mydriasis bezeichnet) beschreibt die Vergrößerung der Pupillen unter normalen Lichtbedingungen. Normalerweise weiten sich die Pupillen im Dunkeln und verengen sich im Licht; erweiterte Pupillen bleiben jedoch selbst in heller Umgebung auffällig groß.\n\nPupillenerweiterung tritt am häufigsten bei mittleren Dosierungen einer Vielzahl serotonerger Substanzen auf, darunter Psychedelika, Dissoziativa, Deliranzien, Entaktogene, verschiedene Stimulanzien sowie einige Antidepressiva."
+            "description": "Pupillenerweiterung (auch als Mydriasis bezeichnet) beschreibt die Vergrößerung der Pupillen unter normalen Lichtbedingungen. Normalerweise weiten sich die Pupillen im Dunkeln und verengen sich im Licht; erweiterte Pupillen bleiben jedoch selbst in heller Umgebung auffällig groß.\n\nPupillenerweiterung tritt am häufigsten bei mittleren Dosierungen einer Vielzahl von Substanzen auf, darunter Psychedelika, Dissoziativa, Deliranzien, Entaktogene, verschiedene Stimulanzien sowie einige Antidepressiva."
           },
           {
             "id": "scenarios-and-plots",
@@ -15219,7 +15249,7 @@
             "url": "https://psychonautwiki.org/wiki/Wakefulness",
             "category": "cognitive",
             "illustrationKey": "spark-energy",
-            "description": "Wachheit bezeichnet eine gesteigerte Fähigkeit, bei Bewusstsein zu bleiben, ohne sich schläfrig zu fühlen, verbunden mit einem verminderten Schlafbedürfnis. Sie unterscheidet sich von Stimulation darin, dass sie das Energieniveau nicht direkt über das normale Grundniveau hinaus anhebt, sondern vielmehr das Gefühl eines wachen, ausgeruhten und aufmerksamen Zustands vermittelt. Besteht vor der Einnahme der Substanz Müdigkeit, lässt der Schlafdrang nach, das Offenhalten der Augen fällt leichter und der kognitive Nebel der Erschöpfung nimmt ab. Ein ausreichend starkes angesammeltes Schlafdefizit kann diesen Effekt in extremen Fällen jedoch überlagern oder aufheben."
+            "description": "Wachheit bezeichnet eine gesteigerte Fähigkeit, bei Bewusstsein zu bleiben, ohne sich schläfrig zu fühlen, verbunden mit einem verminderten Schlafbedürfnis. Sie unterscheidet sich von Stimulation darin, dass sie das Energieniveau nicht direkt über das normale Grundniveau hinaus anhebt, sondern vielmehr das Gefühl eines wachen, ausgeruhten und aufmerksamen Zustands vermittelt. Besteht vor der Einnahme einer solchen Substanz Müdigkeit, lässt der Schlafdrang nach, das Offenhalten der Augen fällt leichter und der kognitive Nebel der Erschöpfung nimmt ab. Ein ausreichend starkes angesammeltes Schlafdefizit kann diesen Effekt in extremen Fällen jedoch überlagern oder aufheben."
           }
         ],
         "links": {
@@ -18917,7 +18947,7 @@
       ],
       "content": {
         "key": "Kann selbst in medizinischer Dosis tödliche Herzrhythmusstörungen auslösen — und setzt die Opioidtoleranz so abrupt zurück, dass deine alte Dosis töten kann.",
-        "dose": "Nur reines Ibogain-HCl (mg/kg; Kliniken geben zuerst 1–3 mg/kg Testdosis unter EKG). Rohe Wurzelrinde (~2–6 % Alkaloide) und TA-Extrakte schwanken extrem.",
+        "dose": "Nur reines Ibogain-HCl (mg/kg; Kliniken geben zuerst 1–3 mg/kg Testdosis unter EKG). Rohe Wurzelrinde (0,6–11 % Ibogain) und TA-Extrakte schwanken extrem.",
         "prepare": "Niemals ohne 12-Kanal-EKG, Kalium-/Magnesium-Blutwerte, kontinuierliche Herzüberwachung und 48 Stunden medizinische Betreuung.",
         "marginNote": "Enge kardiale Sicherheitsbreite — tödliche QTc-Arrhythmien auch bei therapeutischen Dosen",
         "spacing": {
@@ -18940,7 +18970,7 @@
           {
             "icon": "scales-fill",
             "title": "Rinde vs. reines HCl",
-            "text": "Wurzelrinde (~2–7 % Ibogain), TA-Extrakte (~40–60 %) und HCl unterscheiden sich bis zu 30×; langsame CYP2D6-Metabolisierer haben doppelte Spiegel."
+            "text": "Gemessener Ibogain-Gehalt: Wurzelrinde 0,6–11 %, TA-Extrakte 8–33 %. Das Gewicht sagt wenig über die Dosis. Langsame CYP2D6-Metabolisierer haben doppelte Spiegel."
           }
         ],
         "overdose": {
@@ -19104,7 +19134,7 @@
       },
       "otherRoutes": [],
       "referenceName": null,
-      "doseNote": "Reines Ibogain-HCl (oral in mg/kg; klinische Protokolle geben vorab unter Dauer-EKG eine Testdosis von 1–3 mg/kg, und langsame CYP2D6-Metabolisierer oder Personen unter CYP2D6-Hemmern erreichen ~2× höhere Spiegel und benötigen ≥50 % Dosisreduktion). Rohe Tabernanthe-iboga-Wurzelrinde schwankt extrem (~1,9–7,2 % Ibogain; meist ~2–6 % Gesamtalkaloide), und „Total-Alkaloid“-Extrakte (TA, ~40–60 %) führten ohne Laborgehaltsbestimmung zu tödlichen Überdosierungen.",
+      "doseNote": "Reines Ibogain-HCl (oral in mg/kg; klinische Protokolle geben vorab unter Dauer-EKG eine Testdosis von 1–3 mg/kg, und langsame CYP2D6-Metabolisierer oder Personen unter CYP2D6-Hemmern erreichen ~2× höhere Spiegel und benötigen ≥50 % Dosisreduktion). Rohe Tabernanthe-iboga-Wurzelrinde schwankt extrem (0,6–11,2 % Ibogain in untersuchten Produkten), und „Total-Alkaloid“-Extrakte (TA, 8,2–32,9 % Ibogain) führten ohne Laborgehaltsbestimmung zu tödlichen Überdosierungen.",
       "timing": {
         "onset": {
           "value": "45–180",
@@ -19715,6 +19745,13 @@
           "title": "Loss of tolerance and overdose mortality after inpatient opiate detoxification: follow up study",
           "publication": "BMJ 326(7396):959–960, 2003",
           "url": "https://doi.org/10.1136/bmj.326.7396.959"
+        },
+        {
+          "id": "ibogaine-src-13",
+          "author": "Bouso JC et al.",
+          "title": "An analytical study of iboga alkaloids contained in Tabernanthe iboga-derived products offered by ibogaine treatment providers",
+          "publication": "Archives of Clinical Psychiatry (São Paulo) 47(2):51–54, 2020",
+          "url": "https://doi.org/10.1590/0101-60830000000231"
         }
       ],
       "details": {
@@ -19900,7 +19937,7 @@
             "url": "https://psychonautwiki.org/wiki/Wakefulness",
             "category": "cognitive",
             "illustrationKey": "spark-energy",
-            "description": "Wachheit bezeichnet eine gesteigerte Fähigkeit, bei Bewusstsein zu bleiben, ohne sich schläfrig zu fühlen, verbunden mit einem verminderten Schlafbedürfnis. Sie unterscheidet sich von Stimulation darin, dass sie das Energieniveau nicht direkt über das normale Grundniveau hinaus anhebt, sondern vielmehr das Gefühl eines wachen, ausgeruhten und aufmerksamen Zustands vermittelt. Besteht vor der Einnahme der Substanz Müdigkeit, lässt der Schlafdrang nach, das Offenhalten der Augen fällt leichter und der kognitive Nebel der Erschöpfung nimmt ab. Ein ausreichend starkes angesammeltes Schlafdefizit kann diesen Effekt in extremen Fällen jedoch überlagern oder aufheben."
+            "description": "Wachheit bezeichnet eine gesteigerte Fähigkeit, bei Bewusstsein zu bleiben, ohne sich schläfrig zu fühlen, verbunden mit einem verminderten Schlafbedürfnis. Sie unterscheidet sich von Stimulation darin, dass sie das Energieniveau nicht direkt über das normale Grundniveau hinaus anhebt, sondern vielmehr das Gefühl eines wachen, ausgeruhten und aufmerksamen Zustands vermittelt. Besteht vor der Einnahme einer solchen Substanz Müdigkeit, lässt der Schlafdrang nach, das Offenhalten der Augen fällt leichter und der kognitive Nebel der Erschöpfung nimmt ab. Ein ausreichend starkes angesammeltes Schlafdefizit kann diesen Effekt in extremen Fällen jedoch überlagern oder aufheben."
           }
         ],
         "links": {
@@ -20038,7 +20075,7 @@
             ]
           }
         ],
-        "doseNote": "Reines Ibogain-HCl (oral in mg/kg; klinische Protokolle geben vorab unter Dauer-EKG eine Testdosis von 1–3 mg/kg, und langsame CYP2D6-Metabolisierer oder Personen unter CYP2D6-Hemmern erreichen ~2× höhere Spiegel und benötigen ≥50 % Dosisreduktion). Rohe Tabernanthe-iboga-Wurzelrinde schwankt extrem (~1,9–7,2 % Ibogain; meist ~2–6 % Gesamtalkaloide), und „Total-Alkaloid“-Extrakte (TA, ~40–60 %) führten ohne Laborgehaltsbestimmung zu tödlichen Überdosierungen.",
+        "doseNote": "Reines Ibogain-HCl (oral in mg/kg; klinische Protokolle geben vorab unter Dauer-EKG eine Testdosis von 1–3 mg/kg, und langsame CYP2D6-Metabolisierer oder Personen unter CYP2D6-Hemmern erreichen ~2× höhere Spiegel und benötigen ≥50 % Dosisreduktion). Rohe Tabernanthe-iboga-Wurzelrinde schwankt extrem (0,6–11,2 % Ibogain in untersuchten Produkten), und „Total-Alkaloid“-Extrakte (TA, 8,2–32,9 % Ibogain) führten ohne Laborgehaltsbestimmung zu tödlichen Überdosierungen.",
         "hasStructure": true,
         "knowdrugsUrl": null,
         "dosewikiUrl": "https://dose.wiki/ibogaine",
@@ -20277,7 +20314,7 @@
       },
       "otherRoutes": [],
       "referenceName": null,
-      "doseNote": "HINWEIS: Ketamin wird gewichtsbezogen dosiert. Diese Angaben gelten für einen durchschnittlichen 150-Pfund-Mann. Es gibt keine konkrete Dosis für das \"K-Hole\", da jede konsumierende Person unterschiedlich ist.",
+      "doseNote": "HINWEIS: Ketamin wird gewichtsbezogen dosiert. Diese Angaben gelten für einen durchschnittlichen Mann mit etwa 68 kg. Es gibt keine konkrete Dosis für das \"K-Hole\", da jede konsumierende Person unterschiedlich ist.",
       "timing": {
         "onset": {
           "value": "7.5–20",
@@ -21066,7 +21103,7 @@
             "url": "https://psychonautwiki.org/wiki/Perspective_distortions",
             "category": "visual",
             "illustrationKey": "depth-perspective",
-            "description": "Eine Perspektivverzerrung bezeichnet eine subtile bis extreme Veränderung in der Art, wie eine Person die Größe und Entfernung ihres eigenen Körpers, einzelner Teile der äußeren Umgebung oder der gesamten Umgebung wahrnimmt.\n\nDieser Effekt kann sich auf vier verschiedene Weisen äußern, die jeweils die Beeinträchtigung einer bestimmten visuellen Funktion widerspiegeln können."
+            "description": "Eine Perspektivverzerrung bezeichnet eine subtile bis extreme Veränderung in der Art, wie eine Person die Größe und Entfernung ihres eigenen Körpers, einzelner Teile der äußeren Umgebung oder der gesamten Umgebung wahrnimmt.\n\nDieser Effekt kann sich auf verschiedene Weisen äußern, die Beeinträchtigungen verschiedener visueller Funktionen widerspiegeln können."
           },
           {
             "id": "physical-autonomy",
@@ -21353,7 +21390,7 @@
             ]
           }
         ],
-        "doseNote": " HINWEIS: Ketamin wird gewichtsbezogen dosiert. Diese Angaben gelten für einen durchschnittlichen 150-Pfund-Mann. Es gibt keine konkrete Dosis für das \"K-Hole\", da jede konsumierende Person unterschiedlich ist.",
+        "doseNote": " HINWEIS: Ketamin wird gewichtsbezogen dosiert. Diese Angaben gelten für einen durchschnittlichen Mann mit etwa 68 kg. Es gibt keine konkrete Dosis für das \"K-Hole\", da jede konsumierende Person unterschiedlich ist.",
         "hasStructure": true,
         "knowdrugsUrl": "https://knowdrugs.app/de/substanzen/ketamin",
         "dosewikiUrl": "https://dose.wiki/ketamine",
@@ -22602,7 +22639,7 @@
             "url": "https://psychonautwiki.org/wiki/Perspective_distortions",
             "category": "visual",
             "illustrationKey": "depth-perspective",
-            "description": "Eine Perspektivverzerrung bezeichnet eine subtile bis extreme Veränderung in der Art, wie eine Person die Größe und Entfernung ihres eigenen Körpers, einzelner Teile der äußeren Umgebung oder der gesamten Umgebung wahrnimmt.\n\nDieser Effekt kann sich auf vier verschiedene Weisen äußern, die jeweils die Beeinträchtigung einer bestimmten visuellen Funktion widerspiegeln können."
+            "description": "Eine Perspektivverzerrung bezeichnet eine subtile bis extreme Veränderung in der Art, wie eine Person die Größe und Entfernung ihres eigenen Körpers, einzelner Teile der äußeren Umgebung oder der gesamten Umgebung wahrnimmt.\n\nDieser Effekt kann sich auf verschiedene Weisen äußern, die Beeinträchtigungen verschiedener visueller Funktionen widerspiegeln können."
           },
           {
             "id": "physical-autonomy",
@@ -24001,7 +24038,7 @@
             "url": "https://psychonautwiki.org/wiki/Perspective_distortions",
             "category": "visual",
             "illustrationKey": "depth-perspective",
-            "description": "Eine Perspektivverzerrung bezeichnet eine subtile bis extreme Veränderung in der Art, wie eine Person die Größe und Entfernung ihres eigenen Körpers, einzelner Teile der äußeren Umgebung oder der gesamten Umgebung wahrnimmt.\n\nDieser Effekt kann sich auf vier verschiedene Weisen äußern, die jeweils die Beeinträchtigung einer bestimmten visuellen Funktion widerspiegeln können."
+            "description": "Eine Perspektivverzerrung bezeichnet eine subtile bis extreme Veränderung in der Art, wie eine Person die Größe und Entfernung ihres eigenen Körpers, einzelner Teile der äußeren Umgebung oder der gesamten Umgebung wahrnimmt.\n\nDieser Effekt kann sich auf verschiedene Weisen äußern, die Beeinträchtigungen verschiedener visueller Funktionen widerspiegeln können."
           },
           {
             "id": "physical-autonomy",
@@ -25889,7 +25926,7 @@
             "url": "https://psychonautwiki.org/wiki/Perspective_distortions",
             "category": "visual",
             "illustrationKey": "depth-perspective",
-            "description": "Eine Perspektivverzerrung bezeichnet eine subtile bis extreme Veränderung in der Art, wie eine Person die Größe und Entfernung ihres eigenen Körpers, einzelner Teile der äußeren Umgebung oder der gesamten Umgebung wahrnimmt.\n\nDieser Effekt kann sich auf vier verschiedene Weisen äußern, die jeweils die Beeinträchtigung einer bestimmten visuellen Funktion widerspiegeln können."
+            "description": "Eine Perspektivverzerrung bezeichnet eine subtile bis extreme Veränderung in der Art, wie eine Person die Größe und Entfernung ihres eigenen Körpers, einzelner Teile der äußeren Umgebung oder der gesamten Umgebung wahrnimmt.\n\nDieser Effekt kann sich auf verschiedene Weisen äußern, die Beeinträchtigungen verschiedener visueller Funktionen widerspiegeln können."
           },
           {
             "id": "scenery-slicing",
@@ -27539,7 +27576,7 @@
             "url": "https://psychonautwiki.org/wiki/Increased_blood_pressure",
             "category": "physical",
             "illustrationKey": "heartbeat",
-            "description": "Erhöhter Blutdruck beschreibt einen Zustand, bei dem der Druck in den systemischen Arterien über das normale Maß hinaus ansteigt. Ein Blutdruck von 120/80 mmHg gilt bei Erwachsenen als normal. Werte von 90/60 oder darunter gelten als Hypotonie, Werte zwischen 120/80 und 90/60 als leicht niedrig (Prähypotonie). Umgekehrt gelten Werte über 120/80 bis unter 139/89 als leicht erhöht (Prähypertonie)."
+            "description": "Erhöhter Blutdruck beschreibt einen Zustand, bei dem der Druck in den systemischen Arterien über das normale Maß hinaus ansteigt. Ein Blutdruck von etwa 120/80 mmHg gilt bei Erwachsenen als normal, 90/60 oder darunter als niedrig (Hypotonie). Werte über 120/80 bis 139/89 gelten als leicht erhöht (Prähypertonie)."
           },
           {
             "id": "increased-heart-rate",
@@ -27603,7 +27640,7 @@
             "url": "https://psychonautwiki.org/wiki/Perspective_distortions",
             "category": "visual",
             "illustrationKey": "depth-perspective",
-            "description": "Eine Perspektivverzerrung bezeichnet eine subtile bis extreme Veränderung in der Art, wie eine Person die Größe und Entfernung ihres eigenen Körpers, einzelner Teile der äußeren Umgebung oder der gesamten Umgebung wahrnimmt.\n\nDieser Effekt kann sich auf vier verschiedene Weisen äußern, die jeweils die Beeinträchtigung einer bestimmten visuellen Funktion widerspiegeln können."
+            "description": "Eine Perspektivverzerrung bezeichnet eine subtile bis extreme Veränderung in der Art, wie eine Person die Größe und Entfernung ihres eigenen Körpers, einzelner Teile der äußeren Umgebung oder der gesamten Umgebung wahrnimmt.\n\nDieser Effekt kann sich auf verschiedene Weisen äußern, die Beeinträchtigungen verschiedener visueller Funktionen widerspiegeln können."
           },
           {
             "id": "physical-autonomy",
@@ -28880,7 +28917,7 @@
             "url": "https://psychonautwiki.org/wiki/Increased_blood_pressure",
             "category": "physical",
             "illustrationKey": "heartbeat",
-            "description": "Erhöhter Blutdruck beschreibt einen Zustand, bei dem der Druck in den systemischen Arterien über das normale Maß hinaus ansteigt. Ein Blutdruck von 120/80 mmHg gilt bei Erwachsenen als normal. Werte von 90/60 oder darunter gelten als Hypotonie, Werte zwischen 120/80 und 90/60 als leicht niedrig (Prähypotonie). Umgekehrt gelten Werte über 120/80 bis unter 139/89 als leicht erhöht (Prähypertonie)."
+            "description": "Erhöhter Blutdruck beschreibt einen Zustand, bei dem der Druck in den systemischen Arterien über das normale Maß hinaus ansteigt. Ein Blutdruck von etwa 120/80 mmHg gilt bei Erwachsenen als normal, 90/60 oder darunter als niedrig (Hypotonie). Werte über 120/80 bis 139/89 gelten als leicht erhöht (Prähypertonie)."
           },
           {
             "id": "information-processing-suppression",
@@ -28928,7 +28965,7 @@
             "url": "https://psychonautwiki.org/wiki/Pain_relief",
             "category": "physical",
             "illustrationKey": "tactile-numb",
-            "description": "Schmerzlinderung beschreibt einen Effekt, der unangenehme Empfindungen wie Schmerzen unterdrückt. Dies kann über verschiedene pharmakologische und subjektive Mechanismen geschehen – etwa indem körperliche Schmerzsignale daran gehindert werden, das Bewusstsein zu erreichen, indem die Empfindung durch körperliche und kognitive Euphorie überdeckt wird oder indem direkt auf die Körperregion eingewirkt wird, aus der der Schmerz stammt.\n\nZu den Substanzen mit dieser Wirkung zählen unter anderem Gabapentinoide, Cannabinoide, Dissoziativa, Muskelrelaxanzien und NSAR (nichtsteroidale Antirheumatika)."
+            "description": "Schmerzlinderung beschreibt einen Effekt, der unangenehme Empfindungen wie Schmerzen unterdrückt. Dies kann über verschiedene pharmakologische und subjektive Mechanismen geschehen – etwa indem körperliche Schmerzsignale daran gehindert werden, das Bewusstsein zu erreichen, indem die Empfindung durch körperliche und kognitive Euphorie überdeckt wird oder indem direkt auf die Körperregion eingewirkt wird, aus der der Schmerz stammt."
           },
           {
             "id": "pattern-recognition-suppression",
@@ -29685,7 +29722,7 @@
         }
       ],
       "details": {
-        "summary": "GHB und seine Prodrug GBL sind GABA-B-Agonisten mit einer sehr engen Dosis-Wirkungs-Kurve. GBL wird im Körper rasch zu GHB umgewandelt.",
+        "summary": "GHB und seine Prodrug GBL sind GABA-B-Agonisten mit einer sehr steilen Dosis-Wirkungs-Kurve. GBL wird im Körper rasch zu GHB umgewandelt.",
         "isClassFallback": false,
         "warning": null,
         "avoidText": "Alcohol, benzodiazepines, and other depressants",
@@ -32571,7 +32608,7 @@
             "url": "https://psychonautwiki.org/wiki/Pain_relief",
             "category": "physical",
             "illustrationKey": "tactile-numb",
-            "description": "Schmerzlinderung beschreibt einen Effekt, der unangenehme Empfindungen wie Schmerzen unterdrückt. Dies kann über verschiedene pharmakologische und subjektive Mechanismen geschehen – etwa indem körperliche Schmerzsignale daran gehindert werden, das Bewusstsein zu erreichen, indem die Empfindung durch körperliche und kognitive Euphorie überdeckt wird oder indem direkt auf die Körperregion eingewirkt wird, aus der der Schmerz stammt.\n\nZu den Substanzen mit dieser Wirkung zählen unter anderem Gabapentinoide, Cannabinoide, Dissoziativa, Muskelrelaxanzien und NSAR (nichtsteroidale Antirheumatika)."
+            "description": "Schmerzlinderung beschreibt einen Effekt, der unangenehme Empfindungen wie Schmerzen unterdrückt. Dies kann über verschiedene pharmakologische und subjektive Mechanismen geschehen – etwa indem körperliche Schmerzsignale daran gehindert werden, das Bewusstsein zu erreichen, indem die Empfindung durch körperliche und kognitive Euphorie überdeckt wird oder indem direkt auf die Körperregion eingewirkt wird, aus der der Schmerz stammt."
           },
           {
             "id": "physical-euphoria",
@@ -33587,7 +33624,7 @@
             "url": "https://psychonautwiki.org/wiki/Pain_relief",
             "category": "physical",
             "illustrationKey": "tactile-numb",
-            "description": "Schmerzlinderung beschreibt einen Effekt, der unangenehme Empfindungen wie Schmerzen unterdrückt. Dies kann über verschiedene pharmakologische und subjektive Mechanismen geschehen – etwa indem körperliche Schmerzsignale daran gehindert werden, das Bewusstsein zu erreichen, indem die Empfindung durch körperliche und kognitive Euphorie überdeckt wird oder indem direkt auf die Körperregion eingewirkt wird, aus der der Schmerz stammt.\n\nZu den Substanzen mit dieser Wirkung zählen unter anderem Gabapentinoide, Cannabinoide, Dissoziativa, Muskelrelaxanzien und NSAR (nichtsteroidale Antirheumatika)."
+            "description": "Schmerzlinderung beschreibt einen Effekt, der unangenehme Empfindungen wie Schmerzen unterdrückt. Dies kann über verschiedene pharmakologische und subjektive Mechanismen geschehen – etwa indem körperliche Schmerzsignale daran gehindert werden, das Bewusstsein zu erreichen, indem die Empfindung durch körperliche und kognitive Euphorie überdeckt wird oder indem direkt auf die Körperregion eingewirkt wird, aus der der Schmerz stammt."
           },
           {
             "id": "physical-euphoria",
@@ -33874,7 +33911,7 @@
           "id": "opioid-tolerance-naloxone",
           "icon": "first-aid-kit-fill",
           "title": "Überwachung nach Naloxon & rascher Toleranzverlust",
-          "text": "Wurde Naloxon gegeben, mindestens 2+ Stunden medizinisch überwachen: Naloxon lässt nach 30–90 Minuten nach, sodass die Atemlähmung bei länger wirksamen Opioiden zurückkehren kann. Ausreichend trinken und Ballaststoffe gegen Verstopfung nutzen.",
+          "text": "Wurde Naloxon gegeben, mindestens 2 Stunden medizinisch überwachen: Naloxon lässt nach 30–90 Minuten nach, sodass die Atemlähmung bei länger wirksamen Opioiden zurückkehren kann. Ausreichend trinken und Ballaststoffe gegen Verstopfung nutzen.",
           "note": "Schon wenige konsumfreie Tage senken die Opioidtoleranz drastisch — zur alten Dosis zurückzukehren ist nach Pausen oder Entzug eine Hauptursache tödlicher Überdosen.",
           "noteKind": "caution",
           "sources": [
@@ -35111,7 +35148,7 @@
             "url": "https://psychonautwiki.org/wiki/Pain_relief",
             "category": "physical",
             "illustrationKey": "tactile-numb",
-            "description": "Schmerzlinderung beschreibt einen Effekt, der unangenehme Empfindungen wie Schmerzen unterdrückt. Dies kann über verschiedene pharmakologische und subjektive Mechanismen geschehen – etwa indem körperliche Schmerzsignale daran gehindert werden, das Bewusstsein zu erreichen, indem die Empfindung durch körperliche und kognitive Euphorie überdeckt wird oder indem direkt auf die Körperregion eingewirkt wird, aus der der Schmerz stammt.\n\nZu den Substanzen mit dieser Wirkung zählen unter anderem Gabapentinoide, Cannabinoide, Dissoziativa, Muskelrelaxanzien und NSAR (nichtsteroidale Antirheumatika)."
+            "description": "Schmerzlinderung beschreibt einen Effekt, der unangenehme Empfindungen wie Schmerzen unterdrückt. Dies kann über verschiedene pharmakologische und subjektive Mechanismen geschehen – etwa indem körperliche Schmerzsignale daran gehindert werden, das Bewusstsein zu erreichen, indem die Empfindung durch körperliche und kognitive Euphorie überdeckt wird oder indem direkt auf die Körperregion eingewirkt wird, aus der der Schmerz stammt."
           },
           {
             "id": "physical-euphoria",
@@ -36827,7 +36864,7 @@
             "url": "https://psychonautwiki.org/wiki/Pain_relief",
             "category": "physical",
             "illustrationKey": "tactile-numb",
-            "description": "Schmerzlinderung beschreibt einen Effekt, der unangenehme Empfindungen wie Schmerzen unterdrückt. Dies kann über verschiedene pharmakologische und subjektive Mechanismen geschehen – etwa indem körperliche Schmerzsignale daran gehindert werden, das Bewusstsein zu erreichen, indem die Empfindung durch körperliche und kognitive Euphorie überdeckt wird oder indem direkt auf die Körperregion eingewirkt wird, aus der der Schmerz stammt.\n\nZu den Substanzen mit dieser Wirkung zählen unter anderem Gabapentinoide, Cannabinoide, Dissoziativa, Muskelrelaxanzien und NSAR (nichtsteroidale Antirheumatika)."
+            "description": "Schmerzlinderung beschreibt einen Effekt, der unangenehme Empfindungen wie Schmerzen unterdrückt. Dies kann über verschiedene pharmakologische und subjektive Mechanismen geschehen – etwa indem körperliche Schmerzsignale daran gehindert werden, das Bewusstsein zu erreichen, indem die Empfindung durch körperliche und kognitive Euphorie überdeckt wird oder indem direkt auf die Körperregion eingewirkt wird, aus der der Schmerz stammt."
           },
           {
             "id": "paranoia",
@@ -36931,7 +36968,7 @@
             "url": "https://psychonautwiki.org/wiki/Vasodilation",
             "category": "physical",
             "illustrationKey": "vessel-wide",
-            "description": "Vasodilatation beschreibt eine Erweiterung der Venen und Blutgefäße infolge der Entspannung glatter Muskelzellen in den Gefäßwänden. Sie tritt besonders stark in großen Arterien und kleinen Arteriolen auf. Die Hauptfunktion der Vasodilatation besteht darin, die Durchblutung jener Gewebe im Körper zu steigern, die sie am meisten benötigen. Im Wesentlichen ist dieser Vorgang das Gegenteil der Vasokonstriktion, also der Verengung von Blutgefäßen."
+            "description": "Vasodilatation beschreibt eine Erweiterung der Blutgefäße infolge der Entspannung glatter Muskelzellen in den Gefäßwänden. Sie tritt besonders stark in großen Arterien und kleinen Arteriolen auf. Die Hauptfunktion der Vasodilatation besteht darin, die Durchblutung jener Gewebe im Körper zu steigern, die sie am meisten benötigen. Im Wesentlichen ist dieser Vorgang das Gegenteil der Vasokonstriktion, also der Verengung von Blutgefäßen."
           }
         ],
         "links": {

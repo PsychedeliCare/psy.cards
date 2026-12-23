@@ -126,8 +126,8 @@ export function advocacyCountries(): string[] {
   return [...new Set(advocacy.map((org) => org.country).filter((country) => country !== "EU"))];
 }
 
-/** KnowDrugs has no Italian edition; such locales get its fallback. */
-function knowdrugsLocale(locale: string): string {
+/** The KnowDrugs edition for a site language: its fallback where it has none (Italian, Portuguese, Irish). */
+export function knowdrugsLocale(locale: string): string {
   return knowdrugs.locales.includes(locale) ? locale : knowdrugs.fallbackLocale;
 }
 

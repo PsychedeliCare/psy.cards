@@ -208,7 +208,9 @@ function renderOrganisation(org: Organisation, locale: string): HTMLLIElement {
     link.target = "_blank";
     link.rel = "noreferrer noopener";
     link.setAttribute("aria-label", `${org.name} — ${label}`);
-    if (locale === "it" && !org.knowdrugs?.it) link.hreflang = "en";
+    // Languages KnowDrugs lacks get its English page.
+    const edition = new URL(knowdrugs).pathname.split("/")[1];
+    if (edition && edition !== locale) link.hreflang = edition;
     item.append(link);
   }
   return item;

@@ -1,0 +1,274 @@
+{
+  "title": "Triagem",
+  "short": "Triagem",
+  "summary": "A primeira avaliação de quem possa precisar de ajuda, e quando chamar assistência médica, psiquiátrica ou de segurança.",
+  "lead": "Quando alguém que pode precisar de ajuda chega ao serviço de cuidados, uma avaliação inicial decide que apoio é adequado. Pondera a segurança, o estado médico básico, a estabilidade mental e emocional e a necessidade de ajuda externa.",
+  "authors": [
+    "Twilight"
+  ],
+  "takeaways": [
+    "Verifica se o local é seguro antes de te aproximares. Com violência ou armas, a tua própria segurança vem primeiro.",
+    "Sem reação, sem pulso, via aérea obstruída, sem respirar ou com ferimentos: **pede ajuda médica imediatamente**.",
+    "Com ideação suicida, em risco de se magoar ou em crise psiquiátrica: chama de imediato pessoal qualificado e habilitado.",
+    "Reavalia cada pessoa pelo menos de hora a hora."
+  ],
+  "sections": [
+    {
+      "id": "protocol",
+      "title": "O protocolo",
+      "blocks": [
+        {
+          "type": "list",
+          "title": "Os serviços de cuidados especializam-se em",
+          "items": [
+            "Problemas com substâncias psicoativas sem risco de vida.",
+            "Problemas emocionais ou interpessoais sem risco de vida.",
+            "Depressão ou estados mentais perturbados."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A equipa deve desenvolver, publicar e ensinar um protocolo que todo o pessoal siga para avaliar, encaminhar e tratar quem quer que apareça. Quem cuida já tem de saber que apoio de emergência, médico, de segurança e policial existe no evento. Ver [Trabalhar com outras organizações](chapter:partners)."
+        },
+        {
+          "type": "steps",
+          "title": "A sequência da triagem",
+          "items": [
+            {
+              "title": "Segurança da situação",
+              "text": "É seguro aproximar-te?"
+            },
+            {
+              "title": "Necessidade médica imediata",
+              "text": "Reação, pulso, via aérea, respiração, ferimentos."
+            },
+            {
+              "title": "Necessidade psiquiátrica imediata",
+              "text": "Suicídio, automutilação, emergência psiquiátrica."
+            },
+            {
+              "title": "Complicações externas",
+              "text": "Agressão, violência doméstica ou sexual."
+            },
+            {
+              "title": "Local de cuidados adequado",
+              "text": "Amigos, um sítio sossegado, o espaço de cuidados."
+            },
+            {
+              "title": "Vigilância contínua",
+              "text": "Pelo menos de hora a hora."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "title": "Segurança da situação",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Primeiro, avalia o local. Consegues aproximar-te sem te pores em perigo a ti ou à pessoa? Procura falhas estruturais, fogo, trânsito, fios elétricos expostos, água corrente ou outros perigos. Se houver algum, pede ajuda imediata à organização ou aos responsáveis designados. Avança só quando for seguro."
+        },
+        {
+          "type": "callout",
+          "tone": "danger",
+          "title": "Violência ou armas",
+          "text": "Com qualquer ameaça de violência, sobretudo se houver uma arma, és responsável em primeiro lugar pela **tua própria segurança**. Uma pessoa cuidadora ferida a ajudar alguém violento é um segundo problema. Sejam quais forem as tuas intenções, não agraves a situação."
+        },
+        {
+          "type": "p",
+          "text": "Quando estiveres em segurança, ajuda a afastar a ameaça para os outros participantes, normalmente com um pedido imediato à segurança, ao apoio médico ou à polícia. Pondera com cuidado se deves recorrer a outros participantes, sobretudo se essa ajuda não chegar. Qualquer serviço de cuidados tem de se preparar para uma pessoa mentalmente instável que possa tornar-se violenta."
+        }
+      ]
+    },
+    {
+      "id": "medical",
+      "title": "Necessidade médica imediata",
+      "blocks": [
+        {
+          "type": "list",
+          "title": "Avalia",
+          "items": [
+            "A pessoa reage?",
+            "Tem pulso?",
+            "A via aérea está desobstruída?",
+            "Está a respirar?",
+            "Mostra algum sinal de ferimento, incluindo hemorragia, ossos partidos ou queimaduras?"
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "danger",
+          "title": "Pede ajuda médica já",
+          "text": "Um “não” a qualquer uma das quatro primeiras é uma crise: **procura assistência médica imediata**. Se tiveres qualificação, aplica o ABC dos primeiros socorros ou, de preferência, o CAB (compressões torácicas, verificação da via aérea, respiração), incluindo SBV (reanimação) se indicado. Qualquer sinal de ferimento: procura assistência médica imediata. Ver [SOS](tool:sos)."
+        },
+        {
+          "type": "p",
+          "text": "A partir daqui, a resposta depende dos serviços que o evento tem."
+        }
+      ]
+    },
+    {
+      "id": "psychiatric",
+      "title": "Necessidade psiquiátrica imediata",
+      "blocks": [
+        {
+          "type": "list",
+          "title": "Pergunta-te",
+          "items": [
+            "A pessoa parece ter ideação suicida?",
+            "Está em perigo de se magoar, de propósito ou por acidente?",
+            "Pode tratar-se de uma emergência psiquiátrica ou de um problema de saúde mental significativo?"
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "danger",
+          "title": "Cuidados psiquiátricos necessários",
+          "text": "Se houver pessoal qualificado e habilitado disponível, **pede-lhe ajuda imediatamente**. Se não houver, pondera com cuidado a tua capacidade de lidar com a situação e os recursos que tens."
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Automutilação em curso",
+              "text": "Bater em si com objetos duros, cortar-se ou outra automutilação. Conter a pessoa em segurança é o caminho desejável, mas difícil de conseguir. É essencial o transporte para o prestador de cuidados de saúde qualificado mais próximo."
+            },
+            {
+              "term": "Medicação antipsicótica interrompida",
+              "text": "Parar de repente antipsicóticos receitados pode deixar alguém gravemente instável e combativo, normalmente sem que quem cuida saiba porquê. Não é raro em festivais mais longos. O consumo de substâncias pode agravar a situação e torná-la uma crise com danos para a própria pessoa ou para outras. Planeia uma possível contenção e o transporte para o prestador de cuidados de saúde qualificado mais próximo."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "title": "A contenção é arriscada",
+          "text": "As pessoas cuidadoras podem magoar-se. Os dispositivos de contenção podem ser ilegais na jurisdição do evento, a não ser que sejam aplicados por um profissional habilitado. A polícia pode considerar a contenção física uma agressão. Mal aplicados, os dispositivos podem reduzir a circulação ou a respiração e causar **danos graves ou a morte**. Cada equipa deve determinar o melhor que puder como lidar com isto."
+        }
+      ]
+    },
+    {
+      "id": "complications",
+      "title": "Complicações externas",
+      "blocks": [
+        {
+          "type": "list",
+          "title": "Atenção a possíveis casos de",
+          "items": [
+            "Agressão física.",
+            "Violência doméstica ligada ao estado da pessoa.",
+            "Agressão sexual."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "danger",
+          "title": "Pede assistência imediata",
+          "text": "Se suspeitares de algum destes casos, pede ajuda de imediato: pode ser necessária uma equipa de crise, os serviços médicos do evento, a segurança, a polícia ou outras entidades designadas."
+        },
+        {
+          "type": "p",
+          "text": "Pondera em particular se quem trouxe a pessoa, como um amigo ou parceiro, pode ter estado envolvido de forma imprópria. Se a pessoa mostrar medo ou raiva em relação a alguém que esteve presente há pouco, tenta saber porquê, junto dela ou de quem a acompanha."
+        }
+      ]
+    },
+    {
+      "id": "setting",
+      "title": "Onde prestar cuidados",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "O espaço de cuidados tem camas, lugar e pessoas cuidadoras em número limitado. Antes de trazer uma pessoa já avaliada, pondera outro local de apoio, onde a equipa cuidadora possa ir ajudar se for preciso."
+        },
+        {
+          "type": "steps",
+          "title": "Opções, por ordem",
+          "items": [
+            {
+              "title": "Com a sua própria gente",
+              "text": "Se for seguro e adequado: um sítio familiar e confortável onde haja amigos com vontade, disponibilidade e capacidade para ajudar, para que o cuidado possa voltar a eles. Não, se não puderem ajudar de forma fiável ou tiverem um historial de conflito com a pessoa."
+            },
+            {
+              "title": "Um sítio sossegado por perto",
+              "text": "Se não, e a pessoa conseguir estar de pé ou andar: uma conversa sentada num espaço próximo, sossegado e relativamente aberto."
+            },
+            {
+              "title": "O espaço de cuidados",
+              "text": "Se nenhuma das outras resultar. Liga antes sempre que possível: encontrar o espaço cheio pode aumentar o sofrimento da pessoa, mesmo que ela não consiga falar."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Se a pessoa recusar",
+          "text": "Alguém que parece precisar de ajuda pode recusar ir para o espaço de cuidados. Forçar a pessoa normalmente não se justifica. Acontece muitas vezes: conta com isso."
+        },
+        {
+          "type": "p",
+          "text": "Se houver várias pessoas cuidadoras disponíveis, escolhe em função de temas que sejam gatilhos, da natureza do problema, da substância aparente e de questões de género, sobretudo onde possa haver violência doméstica ou agressão."
+        }
+      ]
+    },
+    {
+      "id": "ongoing",
+      "title": "Avaliações contínuas",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Reavaliar de hora a hora",
+          "text": "As circunstâncias mudam, sobretudo em estadias mais longas. Revê periodicamente o que mudou desde a última avaliação. No mínimo, a equipa deve em geral reavaliar cada situação uma vez por hora enquanto estiver a ajudar, e escrever o que observa."
+        }
+      ]
+    },
+    {
+      "id": "assistance",
+      "title": "Situações que exigem assistência",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "danger",
+          "title": "Emergência médica",
+          "text": "Se em algum momento achares que uma pessoa está a ter uma emergência médica, **avisa imediatamente os serviços médicos do evento**. Mantém a calma, mantém a pessoa em segurança e continua a vigiar a respiração e outros sinais vitais até a equipa médica tomar conta da situação. Uma pessoa cuidadora fica com a pessoa. Dá à equipa médica toda a informação relevante, usando os registos da pessoa."
+        },
+        {
+          "type": "list",
+          "title": "O que dizer ao pessoal médico",
+          "items": [
+            "Localização da pessoa.",
+            "Idade aproximada.",
+            "Género.",
+            "Problema principal, como lacerações, perna partida, dor no peito, convulsões ou hemorragia grave.",
+            "Tipo de incidente, como uma queda ou uma doença.",
+            "Consciente, sim ou não. Se sim, alerta?",
+            "Respira, sim ou não. Se sim, com dificuldade?",
+            "**O nome não.** Descobre-o se puderes, mas não transmitas nomes por rádio em situações médicas."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "title": "Doença mental",
+          "text": "O espaço de cuidados não consegue tratar com eficácia uma emergência psiquiátrica mascarada por dificuldades psicadélicas ou espirituais. Se uma pessoa parecer estar em sofrimento mental ou emocional grave, para lá dos cuidados que podes dar, ou a ter um episódio psicótico, revê o protocolo de triagem e organiza ajuda adequada, incluindo uma possível evacuação para um hospital."
+        },
+        {
+          "type": "p",
+          "text": "Isto pode notar-se depressa, ou só após várias horas ou mais sem melhoras. Algumas experiências com substâncias podem durar trinta e seis horas ou mais. Pergunta a quem chega, por protocolo, pela sua situação, pela medicação receitada e habitual e pelo que tomou no evento. Ver [Funções de apoio](chapter:roles)."
+        },
+        {
+          "type": "callout",
+          "tone": "danger",
+          "title": "Comportamento violento",
+          "text": "Se uma pessoa for violenta consigo ou com outros, afasta-te e afasta as outras pessoas e o pessoal para uma distância segura. **Não intervenhas.** Contacta imediatamente a segurança do evento ou a polícia, e a equipa médica se necessário. Recorre a amigos ou familiares presentes para ajudar a acalmar a pessoa. A tua firmeza e calma são o que melhor desanuvia a situação. Nunca se pode pedir a ninguém da equipa, nem esperar, que se ponha em perigo."
+        },
+        {
+          "type": "p",
+          "text": "A equipa médica decide se é necessária uma avaliação de saúde mental, e qualquer ação posterior cabe a um profissional médico habilitado. Alguns eventos têm um protocolo de sedação aprovado. Muitas abordagens à terapia psicadélica desaconselham a sedação, mas a decisão cabe inteiramente ao pessoal médico."
+        }
+      ]
+    }
+  ]
+}

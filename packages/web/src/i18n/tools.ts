@@ -3,7 +3,7 @@
  * tool pages carry them (`#psy-tools-i18n`, read by i18n/client.ts).
  *
  * A string missing from a translation falls back to English, so a tool is
- * never shown with raw keys; scripts/tools-i18n.test.mjs keeps the four files
+ * never shown with raw keys; scripts/tools-i18n.test.mjs keeps every file
  * complete.
  */
 import type { Locale } from "./locales";
@@ -13,8 +13,12 @@ import en from "../../../../packages/shared/i18n/tools/en.json";
 import fr from "../../../../packages/shared/i18n/tools/fr.json";
 import de from "../../../../packages/shared/i18n/tools/de.json";
 import it from "../../../../packages/shared/i18n/tools/it.json";
+import es from "../../../../packages/shared/i18n/tools/es.json";
+import pt from "../../../../packages/shared/i18n/tools/pt.json";
+import pl from "../../../../packages/shared/i18n/tools/pl.json";
+import ga from "../../../../packages/shared/i18n/tools/ga.json";
 
-const byLocale: Record<Locale, UiMessages> = { en, fr, de, it };
+const byLocale: Record<Locale, UiMessages> = { en, fr, de, it, es, pt, pl, ga };
 
 function merge(base: unknown, overlay: unknown): unknown {
   if (Array.isArray(base)) {

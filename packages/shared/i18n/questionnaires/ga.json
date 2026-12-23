@@ -1,0 +1,408 @@
+{
+  "hub": {
+    "heading": "Ceistneoirí",
+    "lead": "Scálaí féintuairiscithe cliniciúla agus feiniméaneolaíocha bailíochtaithe chun machnamh ar eispéiris shícideileacha. Sábháiltear go huathoibríoch iad i do bhrabhsálaí, le heaspórtáil JSON agus CSV.",
+    "open": "Oscail an ceistneoir",
+    "resume": "Lean ar aghaidh",
+    "viewResults": "Féach ar na torthaí",
+    "savedBadge": "{answered}/{total} sábháilte",
+    "completedBadge": "Críochnaithe · Sábháilte",
+    "meq30": {
+      "kicker": "Barrett, Johnson & Griffiths · 2015",
+      "shortTitle": "MEQ-30",
+      "title": "Ceistneoir um Eispéireas Mistiúil (MEQ-30)",
+      "tagline": "Scála síciméadrach bailíochtaithe 30 mír a thomhaiseann ceithre ghné de sheisiún: mistiúlacht, giúmar dearfach, dul thar am agus spás, agus do-insteacht.",
+      "facts": [
+        "30 mír",
+        "4 fhoscála",
+        "5–8 nóim",
+        "JSON & CSV"
+      ]
+    },
+    "spsi": {
+      "kicker": "Calder & Hasler · 2024",
+      "shortTitle": "SPSI",
+      "title": "Fardal Eilvéiseach d'Fho-iarmhairtí Sícideileacha (SPSI)",
+      "tagline": "Fardal cliniciúil 32 mír a mheasann cé acu atá fo-iarmhairtí ann, a ndéine, a dtionchar dearfach nó díobhálach, a gcúis, a n-am agus a bhfad.",
+      "facts": [
+        "32 mír + do chinn féin",
+        "6 ais leantacha",
+        "10–15 nóim",
+        "JSON & CSV"
+      ]
+    }
+  },
+  "common": {
+    "backToExtras": "Breis",
+    "emergency": "Éigeandáil",
+    "autosaveIdle": "Sábháiltear go huathoibríoch ar an ngléas seo",
+    "autosavedAt": "Sábháilte go huathoibríoch · {time}",
+    "storageBlocked": "Stóras an bhrabhsálaí blocáilte — coinnithe don chluaisín seo amháin",
+    "privacyNote": "Ní fhágann do fhreagraí an brabhsálaí seo riamh. Easpórtáil JSON nó CSV chun cóip bhuan a choinneáil.",
+    "notDiagnostic": "Do mhachnamh pearsanta agus tagairt taighde amháin — ní diagnóis leighis é.",
+    "modeList": "Gach ceist",
+    "modeCard": "Cárta ar chárta",
+    "modeResults": "Torthaí & easpórtáil",
+    "progressLabel": "{answered} as {total} freagartha",
+    "completeBadge": "Críochnaithe",
+    "sessionMetaTitle": "Comhthéacs an tseisiúin (roghnach)",
+    "sessionMetaToggle": "Sonraí an tseisiúin",
+    "fieldSubjectId": "ID / ainm cleite rannpháirtí",
+    "fieldSubjectPlaceholder": "m.sh. P-01 nó ceannlitreacha",
+    "fieldSubstance": "Substaint & dáileog",
+    "fieldSubstancePlaceholder": "m.sh. Silicíbin 25 mg",
+    "fieldIntakeDate": "Dáta(í) glactha",
+    "fieldIntakeDatePlaceholder": "m.sh. 2026-12-20",
+    "fieldAssessmentDate": "Dáta an mheasúnaithe",
+    "fieldTimeframe": "Tréimhse atá i gceist",
+    "fieldTimeframePlaceholder": "m.sh. Le 2 sheachtain anuas / ón seisiún",
+    "fieldNotes": "Nótaí faoin seisiún",
+    "fieldNotesPlaceholder": "Nótaí roghnacha faoin gcomhthéacs, timpeallacht nó comhtháthú…",
+    "prevItem": "Roimhe seo",
+    "nextItem": "Ar aghaidh",
+    "seeResults": "Féach ar na torthaí",
+    "jumpToItem": "Léim go ceist",
+    "unansweredFilter": "Taispeáin ceisteanna gan freagra amháin ({count})",
+    "showAllItems": "Taispeáin gach mír",
+    "downloadJson": "Íoslódáil JSON",
+    "downloadCsv": "Íoslódáil CSV",
+    "copiedToast": "Easpórtáilte: {format}",
+    "resetButton": "Athshocraigh na freagraí",
+    "resetConfirm": "Glan gach freagra sábháilte don cheistneoir seo ar an ngléas seo? Íoslódáil JSON nó CSV ar dtús más mian leat cúltaca.",
+    "resetDone": "Freagraí glanta.",
+    "sourcesHeading": "Tagairtí eolaíocha",
+    "itemLabel": "Mír {n}",
+    "keyboardHintMeq": "Leid: brúigh eochracha 0–5 chun rátáil sa mhód cárta ar chárta, nó ← / → chun bogadh.",
+    "keyboardHintSpsi": "Leid: brúigh N le haghaidh “Ní raibh” nó Y le haghaidh “Bhí” sa mhód cárta ar chárta, nó ← / → chun bogadh."
+  },
+  "meq30": {
+    "kicker": "Ceistneoir Athbhreithnithe um Eispéireas Mistiúil · MEQ-30",
+    "title": "Ceistneoir um Eispéireas Mistiúil",
+    "lead": "Ag féachaint siar ar an seisiún ar fad, rátáil a mhéad a bhraith tú gach ceann de na feiniméin seo a leanas ag am ar bith le linn an tseisiúin sin.",
+    "instructionsTitle": "Conas gach ráiteas a rátáil",
+    "instructionsBody": "Freagair de réir do mhothúchán, do smaointe agus d'eispéireas ag am an tseisiúin féin. Rátáiltear gach mír ó 0 (dada; níor bhraith mé ar chor ar bith é) go 5 (thar a bheith láidir — níos láidre ná riamh i do shaol).",
+    "scale": {
+      "0": {
+        "short": "Dada",
+        "label": "Dada; níor bhraith mé ar chor ar bith é"
+      },
+      "1": {
+        "short": "An-bheag",
+        "label": "Chomh beag sin nach féidir a rá"
+      },
+      "2": {
+        "short": "Beag",
+        "label": "Beag"
+      },
+      "3": {
+        "short": "Measartha",
+        "label": "Measartha"
+      },
+      "4": {
+        "short": "Láidir",
+        "label": "Láidir (cothrom le haon eispéireas láidir eile)"
+      },
+      "5": {
+        "short": "Thar a bheith láidir",
+        "label": "Thar a bheith láidir (níos mó ná riamh i mo shaol agus níos láidre ná 4)"
+      }
+    },
+    "subscales": {
+      "mystical": {
+        "name": "Mistiúil",
+        "short": "Mistiúil",
+        "description": "Aontacht inmheánach agus sheachtrach, naofacht, agus léargas iomasach ar an réaltacht bhunaidh (15 mhír)."
+      },
+      "positiveMood": {
+        "name": "Giúmar dearfach",
+        "short": "Giúmar dearfach",
+        "description": "Mothú iontais, síochána, boige, eacstaise, uamhain agus áthais (6 mhír)."
+      },
+      "transcendence": {
+        "name": "Dul thar am & spás",
+        "short": "Am & spás",
+        "description": "Cailliúint ghnáth-theorainneacha ama, spáis agus áite (6 mhír)."
+      },
+      "ineffability": {
+        "name": "Do-insteacht",
+        "short": "Do-insteacht",
+        "description": "Mothú nach féidir an t-eispéireas a chur i bhfocail ná a chur in iúl go sásúil (3 mhír)."
+      }
+    },
+    "results": {
+      "heading": "Próifíl & scóir MEQ-30",
+      "incompleteNote": "D'fhreagair tú {answered} as 30 mír. Léiríonn na scóir thíos na míreanna atá freagartha go dtí seo; freagair na 30 mír ar fad chun scór síciméadrach bailí a fháil.",
+      "totalScoreLabel": "Scór iomlán MEQ-30",
+      "meanOutOf5": "{mean} / 5.00",
+      "percentOfMax": "{pct}% den uasmhéid ({sum}/{max})",
+      "thresholdLegend": "Fáinne briste = tairseach 60% d'eispéireas mistiúil iomlán (3.00 / 5.00 ar gach foscála)",
+      "completeYes": "Comhlíonann sé critéar an eispéiris mhistiúil iomláin (≥ 60% ar na 4 fhoscála ar fad)",
+      "completeNo": "Faoi bhun tairseach an eispéiris mhistiúil iomláin (tá ≥ 60% de dhíth ar na 4 fhoscála ar fad)",
+      "completePending": "Freagair na 30 mír ar fad chun tairseach an eispéiris mhistiúil iomláin a mheas",
+      "subscaleTableLabel": "Miondealú de réir foscála",
+      "thresholdMet": "≥ 60% bainte amach",
+      "thresholdBelow": "< 60%",
+      "interpretationNote": "I dtaighde turgnamhach (Barrett et al., 2015), is ionann ≥ 60% den scór uasta a fháil ar gach ceann de na ceithre fhoscála agus “eispéireas mistiúil iomlán”. Léiríonn scóir níos airde déine an eispéiris, ní toradh cliniciúil iontu féin."
+    },
+    "items": {
+      "1": "Gur chaill tú do ghnáthbhraistint ama.",
+      "2": "Eispéireas iontais.",
+      "3": "Mothú nach féidir cur síos sásúil a dhéanamh ar an eispéireas i bhfocail.",
+      "4": "Eolas léargasach a fháil a braitheadh ar leibhéal iomasach.",
+      "5": "Mothú gur bhraith tú an tsíoraíocht nó an éigríoch.",
+      "6": "Mothú aontachta le rudaí agus/nó le daoine a bhraith tú thart ort.",
+      "7": "Gur chaill tú do ghnáthbhraistint spáis.",
+      "8": "Mothú boige agus cineáltais.",
+      "9": "Cinnteacht gur casadh an réaltacht bhunaidh ort (sa chiall go raibh tú in ann, ag pointe éigin le linn an eispéiris, an rud atá fíor dáiríre a “aithint” agus a “fheiceáil”).",
+      "10": "Mothú nach bhféadfá ceart a thabhairt do d'eispéireas trí chur síos air i bhfocail.",
+      "11": "Gur chaill tú an ghnáthfheasacht ar an áit a raibh tú.",
+      "12": "Mothú síochána agus suaimhnis.",
+      "13": "Mothú go raibh tú “lasmuigh” den am, thar an am atá caite agus an todhchaí.",
+      "14": "Saoirse ó theorainneacha do phearsan féin agus mothú aontachta nó ceangail leis an rud a braitheadh a bheith níos mó ná do phearsa féin.",
+      "15": "Mothú go raibh tú ar airde spioradálta.",
+      "16": "Eispéireas ar bheith glan agus ar fheasacht ghlan (thar shaol na gcéadfaí).",
+      "17": "Eispéireas eacstaise.",
+      "18": "Eispéireas ar an léargas gur “Aon é gach rud”.",
+      "19": "A bheith i ríocht gan teorainneacha spáis.",
+      "20": "Mothú aontachta maidir le “saol inmheánach” istigh ionat.",
+      "21": "Mothú urraime.",
+      "22": "Eispéireas ar a bheith gan am.",
+      "23": "Tá tú cinnte anois, agus tú ag féachaint siar ar an eispéireas, gur casadh an réaltacht bhunaidh ort ann (i.e. gur “aithin” tú agus go “bhfaca” tú an rud a bhí fíor dáiríre).",
+      "24": "Mothú gur bhraith tú rud éigin a bhí naofa agus beannaithe go domhain.",
+      "25": "Feasacht ar an mbeatha nó ar an láithreacht bheo i ngach rud.",
+      "26": "Eispéireas ar do phearsa féin ag leá isteach in iomlán níos mó.",
+      "27": "Mothú uamhain nó iontais mhóir.",
+      "28": "Eispéireas aontachta leis an réaltacht bhunaidh.",
+      "29": "Mothú go mbeadh sé deacair d'eispéireas féin a chur in iúl do dhaoine eile nach raibh eispéireas dá leithéid acu.",
+      "30": "Mothú áthais."
+    },
+    "sources": [
+      {
+        "title": "Barrett, F. S., Johnson, M. W., & Griffiths, R. R. (2015). Validation of the revised Mystical Experience Questionnaire in experimental sessions with psilocybin. Journal of Psychopharmacology, 29(11), 1182–1190.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5203697/"
+      },
+      {
+        "title": "MacLean, K. A., Leoutsakos, J.-M. S., Johnson, M. W., & Griffiths, R. R. (2012). Factor Analysis of the Mystical Experience Questionnaire: A Study of Experiences Occasioned by the Hallucinogen Psilocybin. Journal for the Scientific Study of Religion, 51(4), 721–737.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3539773/"
+      },
+      {
+        "title": "Fauvel, B., Kangaslampi, S., Strika-Bruneau, L., Roméo, B., & Piolino, P. (2023). Validation of a French Version of the Mystical Experience Questionnaire with Retrospective Reports of the Most Significant Psychedelic Experience among French Users. Journal of Psychoactive Drugs, 55(2), 170–179.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35416758/"
+      }
+    ]
+  },
+  "spsi": {
+    "kicker": "Fardal Eilvéiseach d'Fho-iarmhairtí Sícideileacha · Leagan 1.0 (Calder & Hasler, 2024)",
+    "title": "Fardal Eilvéiseach d'Fho-iarmhairtí Sícideileacha (SPSI)",
+    "lead": "Cuir in iúl ar bhraith tú aon cheann den 32 fo-iarmhairt thíos le linn nó tar éis sícideileach, MDMA nó substaint dá leithéid a ghlacadh. D'fhéadfadh fo-iarmhairtí a bheith míthaitneamhach, neodrach nó fiú tairbheach.",
+    "instructionsTitle": "Treoracha do rannpháirtithe & treoir rátála",
+    "instructionsToggle": "Taispeáin treoracha rátála & samplaí",
+    "instructionsIntro": "I gcás gach míre, roghnaigh “Ní raibh” mura raibh sé agat. Má roghnaíonn tú “Bhí”, líon isteach na rátálacha leantacha maidir le déine, tionchar pearsanta, cúis, am agus fad.",
+    "markRemainingNo": "Marcáil na míreanna eile gan freagra ({count}) mar “Ní raibh”",
+    "noAnswer": "Ní raibh",
+    "yesAnswer": "Bhí",
+    "unanswered": "Gan freagra",
+    "supportAlert": "Má tá smaointe féindochair agat nó má tá tú faoi mhórbhuairt faoi láthair, ní gá duit é a iompar i d'aonar.",
+    "supportCta": "Oscail Éigeandáil & línte cabhrach",
+    "domains": {
+      "somatic": {
+        "title": "Coirp & uathrialach",
+        "subtitle": "Míreanna 1–9 · Ceann, díleá, matáin, croí is fuileadáin, fuinneamh, teocht agus goile"
+      },
+      "cognitive": {
+        "title": "Cognaíocht & cuimhne",
+        "subtitle": "Míreanna 10–13 · Cuimhne, treoshuíomh, díriú aird, agus smaointe nó cuimhní gan iarraidh"
+      },
+      "affective": {
+        "title": "Giúmar, mothúcháin & tú féin",
+        "subtitle": "Míreanna 14–20 · Imní, cantal, brón, patuaire, aonrú agus smaointe fút féin"
+      },
+      "reality": {
+        "title": "Réaltacht & teorainneacha an duine",
+        "subtitle": "Míreanna 21–25 · Paranóia, eagla go gcaillfeá do chiall, dí-réadú, dí-phearsanú agus buairt faoin mbeith"
+      },
+      "perceptual": {
+        "title": "Braistint, codladh & ina dhiaidh sin",
+        "subtitle": "Míreanna 26–32 (+ do chinn féin) · Radharc, éisteacht, codladh, éifeachtaí ag filleadh, dúil chráite, ardú meanman agus cur isteach ar smaointe"
+      }
+    },
+    "followup": {
+      "severityLabel": "Déine",
+      "severityHelp": "Cé acu an raibh an fho-iarmhairt éadrom, measartha nó dian.",
+      "severity": {
+        "1": {
+          "short": "1 · Éadrom",
+          "label": "Éadrom",
+          "example": "Sampla: Tinneas cinn a thug tú faoi deara, ach nár chuir as duit mórán."
+        },
+        "2": {
+          "short": "2 · Measartha",
+          "label": "Measartha",
+          "example": "Sampla: Tinneas cinn a chuir as duit agus tú i mbun do lae."
+        },
+        "3": {
+          "short": "3 · Dian",
+          "label": "Dian",
+          "example": "Sampla: Tinneas cinn chomh pianmhar sin nárbh fhéidir leat do ghnáthlá a dhéanamh."
+        }
+      },
+      "impactLabel": "Tionchar pearsanta",
+      "impactHelp": "Cad a cheapann tú faoin bhfo-iarmhairt agus aon tionchar díobhálach nó tairbheach a bhí aici ort ar an iomlán.",
+      "impact": {
+        "0": {
+          "short": "0 · Neodrach / an dá rud",
+          "label": "Díobhálach agus tairbheach araon, nó gan ceachtar acu a bheith i gceist"
+        },
+        "1": {
+          "short": "+1 · Tairbheach go pointe",
+          "label": "Tionchar tairbheach go pointe"
+        },
+        "2": {
+          "short": "+2 · An-tairbheach",
+          "label": "Tionchar an-tairbheach"
+        },
+        "-2": {
+          "short": "−2 · An-díobhálach",
+          "label": "Tionchar an-díobhálach"
+        },
+        "-1": {
+          "short": "−1 · Díobhálach go pointe",
+          "label": "Tionchar díobhálach go pointe"
+        }
+      },
+      "causalityLabel": "Dóchúlacht gurb í an tsubstaint ba chúis",
+      "causalityHelp": "An dóchúlacht go raibh baint ag an bhfo-iarmhairt seo leis an tsubstaint shícideileach.",
+      "causality": {
+        "0": {
+          "short": "0 · Anaithnid",
+          "label": "Anaithnid",
+          "desc": "Níl dóthain eolais ann chun a rá an raibh baint aige léi."
+        },
+        "1": {
+          "short": "1 · Ní dócha",
+          "label": "Ní dócha",
+          "desc": "Tharla sé chomh fada sin i ndiaidh an ghlactha nach dócha go bhfuil baint aige leis, agus tá mínithe eile ann."
+        },
+        "2": {
+          "short": "2 · Féideartha",
+          "label": "B'fhéidir",
+          "desc": "Tharla sé go luath i ndiaidh an ghlactha, agus d'fhéadfadh mínithe eile a bheith ann."
+        },
+        "3": {
+          "short": "3 · Dóchúil",
+          "label": "Is dócha",
+          "desc": "Tharla sé go luath i ndiaidh an ghlactha, agus ní dócha go bhfuil míniú eile ann."
+        },
+        "4": {
+          "short": "4 · Cinnte",
+          "label": "Go cinnte",
+          "desc": "Tharla sé go luath i ndiaidh an ghlactha, agus ní féidir é a mhíniú le haon rud eile."
+        }
+      },
+      "timingLabel": "Am",
+      "timingDuring": "Le linn an eispéiris",
+      "timingDuringNa": "Le linn: n/b",
+      "timingAfter": "I ndiaidh an eispéiris",
+      "timingHelp": "Ticeáil an dá cheann má tharla sé le linn an eispéiris agus má lean sé tar éis do na héifeachtaí imeacht.",
+      "durationLabel": "Fad",
+      "durationPlaceholder": "m.sh. 3 huaire, 2 lá, nó fós ann",
+      "ongoingToggle": "Fós ann / gan réiteach"
+    },
+    "custom": {
+      "heading": "Fo-iarmhairtí eile (Míreanna 33–35)",
+      "lead": "An raibh aon fho-iarmhairtí eile agat nach bhfuil liostaithe thuas? Sonraigh suas le trí cinn.",
+      "specifyLabel": "Mír {n} · Sonraigh an fho-iarmhairt",
+      "specifyPlaceholder": "Déan cur síos ar fho-iarmhairt eile…"
+    },
+    "tolerability": {
+      "heading": "Inghlacthacht na dáileoige ar an iomlán",
+      "lead": "Cé chomh maith is a d'éirigh leat déileáil le fo-iarmhairtí na dáileoige a fuair tú?",
+      "good": {
+        "label": "Maith",
+        "desc": "D'fhéadfainn dáileog níos airde a sheasamh"
+      },
+      "moderate": {
+        "label": "Measartha",
+        "desc": "D'fhéadfainn an dáileog chéanna a sheasamh arís, ach gan níos mó"
+      },
+      "poor": {
+        "label": "Lag",
+        "desc": "Níorbh fhéidir liom an dáileog seo a sheasamh (bhí an dáileog ró-ard)"
+      }
+    },
+    "additionalDetails": {
+      "heading": "Sonraí breise",
+      "placeholder": "Aon eolas tábhachtach eile faoi na fo-iarmhairtí a bhí agat — mar shampla conas a cóireáladh iad nó an tionchar a bhí acu ort…"
+    },
+    "results": {
+      "heading": "Achoimre SPSI & scór ualaigh",
+      "filterLabel": "Scagaire scóir",
+      "filters": {
+        "all": "Gach “Bhí”",
+        "possible": "Cúis ≥ 2 (Féideartha+)",
+        "probable": "Cúis ≥ 3 (Dóchúil+)",
+        "unresolved": "Gan réiteach / fós ann amháin"
+      },
+      "overallBurden": "Scór ualaigh iomlán",
+      "overallFormula": "Déine ({severity}) − Tionchar ({impact})",
+      "endorsedCount": "Marcáilte (“Bhí”)",
+      "totalSeverity": "Déine iomlán",
+      "totalImpact": "Tionchar iomlán",
+      "unresolvedCount": "Iomlán gan réiteach",
+      "timingBreakdown": "Le linn: {during} · Ina dhiaidh: {after}",
+      "tolerabilityStat": "Inghlacthacht na dáileoige",
+      "notSelected": "Gan rátáil",
+      "valenceTitle": "Cineál an tionchair & próifíl déine",
+      "adverseCount": "Díobhálach ({count})",
+      "neutralCount": "Neodrach / measctha ({count})",
+      "beneficialCount": "Tairbheach ({count})",
+      "noEndorsedYet": "Níl aon fho-iarmhairt marcáilte “Bhí” sa scagaire seo.",
+      "incompleteFollowups": "Míreanna marcáilte “Bhí” a bhfuil rátáil leantach (déine nó tionchar) fós in easnamh orthu: {count}.",
+      "scoringNote": "De réir Calder & Hasler (2024), is ionann an scór ualaigh iomlán agus an déine iomlán lúide an tionchar iomlán (áit a bhfuil tionchar díobhálach diúltach, rud a mhéadaíonn an t-ualach, agus tionchar tairbheach dearfach, rud a laghdaíonn an glanualach). Is féidir scóir a scagadh de réir na dóchúlachta go bhfuil baint acu leis an gcóireáil nó de réir a bheith gan réiteach."
+    },
+    "items": {
+      "1": "Tinneas cinn",
+      "2": "Masmas nó urlacan",
+      "3": "Boilg séidte nó buinneach",
+      "4": "Creathadh, teannas nó pairilis sna matáin",
+      "5": "Croí ag rásaíocht nó ag bualadh go neamhrialta, nó brú nó pian i do chliabhrach",
+      "6": "Tuirse, traochadh",
+      "7": "Meadhrán nó mothú go bhfuil tú ar tí titim i laige",
+      "8": "Mothú neamhghnách te, fuar nó allasach",
+      "9": "Athruithe ar do ghoile",
+      "10": "Fadhbanna cuimhne nó dallspotaí cuimhne",
+      "11": "Mearbhall nó mearbhall treorach",
+      "12": "Deacracht díriú nó smaoineamh go soiléir",
+      "13": "Smaointe nó cuimhní cráite a thagann chugat i gcoinne do thola",
+      "14": "Mothú imníoch, eaglach nó faoi scaoll",
+      "15": "Mothú corrthónach nó cantalach",
+      "16": "Mothú brónach, dobrónach nó in ísle brí",
+      "17": "Mothú patuar nó folamh istigh",
+      "18": "Mothú uaigneach, aonraithe nó scoite amach ó dhaoine eile",
+      "19": "Smaointe diúltacha fút féin",
+      "20": "Smaointe gur mhaith leat dul a chodladh agus gan dúiseacht, nó lámh a chur i do bhás féin",
+      "21": "Paranóia, nó mothú go bhfuil daoine eile ag faire ort nó gur mian leo dochar a dhéanamh duit",
+      "22": "Eagla go gcaillfeá do chiall nó go n-imeofá as do mheabhair",
+      "23": "Mothú scartha ón áit thart ort, nó amhail is go bhfuil sí bréagach, leamh nó mar chuid de bhrionglóid",
+      "24": "Mothú scartha ó do chorp, do ghuth, do chuimhní nó do smaointe, nó amhail is nach bhfuil tú fíor",
+      "25": "Buairt maidir le do thuiscint ar an réaltacht nó ar bhrí na beatha",
+      "26": "Athruithe radhairc (m.sh. soilse, gluaiseacht nó rudaí a fheiceáil nach bhfeiceann daoine eile)",
+      "27": "Athruithe éisteachta (m.sh. tinnitus nó fuaimeanna a chloisteáil nach gcloiseann daoine eile)",
+      "28": "Deacrachtaí codlata (m.sh. deacracht titim nó fanacht i do chodladh, tromluithe)",
+      "29": "Mothú gur fhill cuid d'éifeachtaí na substainte gan an tsubstaint a ghlacadh arís",
+      "30": "Fonn an tsubstaint a ghlacadh arís go luath",
+      "31": "Mothú chomh meidhreach, lúcháireach, sceitimíneach nó ríogach sin gur tháinig imní ar dhaoine eile",
+      "32": "Mothú go bhfuiltear ag cur isteach ar do smaointe nó á rialú"
+    },
+    "sources": [
+      {
+        "title": "Calder, A. E., & Hasler, G. (2024). Validation of the Swiss Psychedelic Side Effects Inventory: Standardizing reporting of adverse effects in studies of psychedelics and MDMA. Journal of Affective Disorders, 365, 258–266.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39147247/"
+      },
+      {
+        "title": "Molecular Psychiatry Lab, University of Fribourg — Swiss Psychedelic Side Effects Inventory (SPSI Version 1.0).",
+        "url": "https://molecularpsychiatry.ch/"
+      }
+    ]
+  }
+}

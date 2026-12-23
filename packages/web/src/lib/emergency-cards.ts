@@ -8,6 +8,10 @@ import de from "../../../../packages/shared/i18n/emergency-cards/de.json";
 import en from "../../../../packages/shared/i18n/emergency-cards/en.json";
 import fr from "../../../../packages/shared/i18n/emergency-cards/fr.json";
 import it from "../../../../packages/shared/i18n/emergency-cards/it.json";
+import es from "../../../../packages/shared/i18n/emergency-cards/es.json";
+import pt from "../../../../packages/shared/i18n/emergency-cards/pt.json";
+import pl from "../../../../packages/shared/i18n/emergency-cards/pl.json";
+import ga from "../../../../packages/shared/i18n/emergency-cards/ga.json";
 import type { Locale } from "../i18n/locales";
 import { getUiMessages } from "../i18n/load-locale";
 import { t } from "../i18n/ui";
@@ -26,7 +30,7 @@ export type EmergencyFace = {
 type EmergencyMessages = { ui: Record<string, string>; faces: Record<string, EmergencyFace> };
 type SubstanceEntry = { cards: string[]; actions: number[]; skipRisks: number[] };
 
-const byLocale: Record<Locale, EmergencyMessages> = { en, de, fr, it };
+const byLocale: Record<Locale, EmergencyMessages> = { en, de, fr, it, es, pt, pl, ga };
 const substances = config.substances as Record<string, SubstanceEntry>;
 
 export const emergencyOrder: string[] = config.order;

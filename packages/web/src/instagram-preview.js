@@ -6,7 +6,7 @@
 const BASE = "/preview/instagram";
 const MEDIA = `${BASE}/media/`;
 /** The feed, a profile, or a post, which its profile's page opens. */
-const PAGE = /^(?:\/((?:en|fr|de|it)\.psy\.cards)(?:\/p\/[a-z0-9-]+)?)?\/?$/i;
+const PAGE = /^(?:\/((?:en|fr|de|it|es|pt|pl|ga)\.psy\.cards)(?:\/p\/[a-z0-9-]+)?)?\/?$/i;
 
 /** The answer to a request under /preview/instagram, or null for any other. */
 export function instagramPreview(request, env) {

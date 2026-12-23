@@ -7,12 +7,14 @@ interface Props {
 
 const { locale = "en" } = Astro.props;
 
+/** TripSit's own files, and ours for the languages in i18n/tripsit. */
 const disclaimerModules = import.meta.glob(
-  "../../../../drugs/translations/disclaimer-*.html",
+  ["../../../../drugs/translations/disclaimer-*.html", "../../../shared/i18n/tripsit/disclaimer-*.html"],
   { query: "?raw", import: "default", eager: true }
 ) as Record<string, string>;
 
 const disclaimerHtml =
+  disclaimerModules[`../../../shared/i18n/tripsit/disclaimer-${locale}.html`] ??
   disclaimerModules[`../../../../drugs/translations/disclaimer-${locale}.html`] ??
   disclaimerModules["../../../../drugs/translations/disclaimer-en.html"] ??
   "";

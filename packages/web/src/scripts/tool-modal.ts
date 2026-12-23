@@ -13,7 +13,7 @@ import { onUiOpenChange } from "./ui-sdk.ts";
 import { mergeToolsI18n, getPageI18n, getUiString } from "../i18n/client";
 import type { UiMessages } from "../i18n/ui";
 
-const TOOL_PATH_RE = /^\/(?:(fr|de|it)\/)?tools\/([a-z]+)\/?$/;
+const TOOL_PATH_RE = /^\/(?:(fr|de|it|es|pt|pl|ga)\/)?tools\/([a-z]+)\/?$/;
 
 type ToolEntry = {
   html: string;

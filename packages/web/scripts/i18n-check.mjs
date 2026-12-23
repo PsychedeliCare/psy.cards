@@ -12,7 +12,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-export const TARGET_LOCALES = ["fr", "de", "it"];
+export const TARGET_LOCALES = ["fr", "de", "it", "es", "pt", "pl", "ga"];
 
 const I18N_DIR = fileURLToPath(new URL("../../shared/i18n/", import.meta.url));
 const SERVICE_ERROR = /QUERY LENGTH LIMIT|MYMEMORY WARNING|INVALID (TARGET|SOURCE) LANGUAGE/i;

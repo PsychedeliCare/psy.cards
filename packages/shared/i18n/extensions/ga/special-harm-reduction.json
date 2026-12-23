@@ -1,0 +1,249 @@
+{
+  "tusi": {
+    "key": "Ní 2C-B ná cócaon é: is meascán anaithnid de chéataimín, MDMA agus spreagthaigh gach baisc bhándearg.",
+    "breakdown": [
+      {
+        "label": "Céataimín + MDMA",
+        "value": "Croímheascán i bhformhór na samplaí saotharlainne"
+      },
+      {
+        "label": "Caiféin / cathinones / meth",
+        "value": "Spreagthaigh agus breiseáin choitianta"
+      },
+      {
+        "label": "Fíor-2C-B",
+        "value": "Is fíorannamh a bhíonn sé ann (<5%)"
+      }
+    ],
+    "dose": "Níl aon dáileog mg shábháilte chaighdeánach ann: bíonn cóimheasa na mbaisceanna thar a bheith éagsúil. Má úsáidtear ar chor ar bith é, tástáil pinse bídeach 5–10 mg agus fan 45 nóiméad.",
+    "prepare": "Teipeann ar imoibrithe braoin: ceileann an dath bándearg agus imoibriú dorcha MDMA drugaí eile. Úsáid seiceáil saotharlainne agus stiallacha feinteanaile/nitazene.",
+    "marginNote": "Meascán dothuartha drugaí: níl cóimheasa LD50 substainte aonair i bhfeidhm",
+    "spacing": {
+      "value": "4–6 seachtaine",
+      "label": "idir seisiúin",
+      "text": "Tá MDMA agus céataimín i bhformhór na mbaisceanna: tá riosca ag úsáid mhinic, ídiú séireatoinine agus gortú lamhnáin ó chéataimín."
+    },
+    "dependence": "Spreagann caoinfhulaingt ar chéataimín agus dúil chráite sna spreagthaigh dáileoga tapa i ndiaidh a chéile in oíche amháin.",
+    "risks": [
+      {
+        "icon": "shuffle-bold",
+        "title": "Coimhlint fholaithe drugaí",
+        "text": "Folaíonn spreagthaigh cé chomh díchomhcheangailte is atá tú, agus maolaíonn céataimín comharthaí rabhaidh strus croí agus róthéimh."
+      },
+      {
+        "icon": "flask-fill",
+        "title": "Imoibrithe dallta",
+        "text": "Cuireann dath bia agus meascán drugaí dallamullóg ar fhearais tástála baile; d'fhéadfadh cathinones, meth nó ópóidigh a bheith i bhfolach i mbaisceanna."
+      },
+      {
+        "icon": "wind-fill",
+        "title": "Dochar sróine agus lamhnáin",
+        "text": "Déanann substaintí daite cumhra a ghlacadh tríd an tsrón dochar don mhúcós; scaipeann roinnt feadán heipitíteas C, agus déanann céataimín go minic dochar don lamhnán."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Pian sa chliabhrach, croí róthapa, róthéamh nó matáin righne",
+        "Titim thobann ina chnap, análú mall nó gan a bheith in ann bogadh",
+        "Scaoll trom, mearbhall, taomanna nó urlacan agus an duine faoi shuaimhniú trom"
+      ],
+      "actions": [
+        "Glaoigh ar 112 agus abair “cócaon bándearg / tusi, céataimín + spreagthaigh is dócha”",
+        "Tabhair nalocsón má tá an t-análú mall; cuir an duine sa staid téarnaimh",
+        "Má tá an duine te agus corraithe, fuaraigh go bog é in áit chiúin; ná fág ina aonar riamh é"
+      ]
+    },
+    "effects": [
+      {
+        "icon": "link-break-fill",
+        "label": "Díchomhcheangal corrach"
+      },
+      {
+        "icon": "lightning-fill",
+        "label": "Spreagadh creathach"
+      },
+      {
+        "icon": "heartbeat-fill",
+        "label": "Croí róthapa"
+      },
+      {
+        "icon": "repeat-bold",
+        "label": "Fonn dáileog eile a ghlacadh"
+      }
+    ],
+    "contraindications": {
+      "avoid": [
+        {
+          "label": "Alcól",
+          "statusKey": "dangerous",
+          "targetSlug": "alcohol",
+          "note": "Urlacan trom, dallspota cuimhne agus urlacan a análú isteach le céataimín"
+        },
+        {
+          "label": "GHB / GBL",
+          "statusKey": "dangerous",
+          "targetSlug": "ghb-gbl",
+          "note": "Cailleadh aithne agus aerbhealach blocáilte go marfach in éineacht le céataimín"
+        },
+        {
+          "label": "Ópóidigh",
+          "statusKey": "dangerous",
+          "targetSlug": "opioids",
+          "note": "Lagú marfach análaithe le céataimín/suaimhneasáin mheasctha"
+        },
+        {
+          "label": "MAOIs",
+          "statusKey": "serotoninsyndrome",
+          "targetSlug": "maois",
+          "note": "Tocsaineacht mharfach séireatoinine agus géarchéim brú fola le MDMA/cathinones"
+        },
+        {
+          "label": "MDMA / x-MMC",
+          "statusKey": "dangerous",
+          "targetSlug": "mdma",
+          "note": "Cuireann sé MDMA/cathinones folaithe le do dháileog: hipirteirme agus arraitimí"
+        },
+        {
+          "label": "Cócaon / speed",
+          "statusKey": "unsafe",
+          "targetSlug": "cocaine",
+          "note": "Cuireann sé le borradh brú fola, cúngú na bhfuileadán agus strus croí"
+        },
+        {
+          "label": "Beinsidhé-asaipíní",
+          "statusKey": "unsafe",
+          "targetSlug": "benzodiazepines",
+          "note": "Domhainíonn siad suaimhniú agus cailleadh frithluailí an aerbhealaigh le céataimín"
+        }
+      ],
+      "caution": [
+        "SSRIs",
+        "Tramadol",
+        "DXM",
+        "Céataimín"
+      ],
+      "note": "Tá roinnt spreagthach agus dúlagrán in aon mhála amháin i tusi cheana. Is é alcól, GHB, ópóidigh nó spreagthaigh bhreise a chur leis an phríomhchúis le héigeandálaí i gclubanna."
+    }
+  },
+  "kambo": {
+    "key": "Ní sícideileach é, agus is féidir le lítir uisce a ól don ghlanadh at marfach inchinne a chruthú.",
+    "breakdown": [
+      {
+        "label": "1 phointe tástála ar dtús",
+        "value": "Seiceáil frithghníomh ar feadh 5–10 nóiméad"
+      },
+      {
+        "label": "2–5 “gates” dóite",
+        "value": "Poncanna éadomhaine craicinn (ná slog riamh)"
+      },
+      {
+        "label": "Teorainn dhocht uisce",
+        "value": "Uasmhéid 1–1.5 L san iomlán (ná hól 3–6 L riamh)"
+      }
+    ],
+    "dose": "Bíonn an láidreacht éagsúil ó mhaide go maide. Éiligh 1 ponc tástála ar dtús; glan na poncanna den chraiceann láithreach má thosaíonn pian sa chliabhrach, titim i laige nó anacair throm.",
+    "prepare": "Inis faoi gach cógas agus faoi do stair sláinte. Ól ≤1.5 L san iomlán ina bholgaim le leictrilítí; diúltaigh d'éascaitheoirí a éilíonn 3+ lítear nó troscadh fada uisce.",
+    "marginNote": "Tuairiscíodh básanna ó hyponatraemia de bharr uisce (SIADH), réabadh éasafagais agus stad tobann croí",
+    "spacing": {
+      "value": "Go hannamh",
+      "label": "gan mharatóin arís is arís",
+      "text": "Ídíonn glantaí roinnt laethanta nó roinnt babhtaí leictrilítí, cuireann siad strus ar an gcroí agus ar an ae, agus méadaíonn siad coilm agus ionfhabhtú."
+    },
+    "dependence": "Dada: cuireann masmas dian, deargadh agus glanadh daoine go láidir ó úsáid rialta.",
+    "risks": [
+      {
+        "icon": "drop-fill",
+        "title": "Nimhiú uisce (SIADH)",
+        "text": "Coinníonn peiptídí uisce sa chorp agus brúnn deasghnátha daoine lítir a ól: titeann sóidiam na fola go géar, rud a chruthaíonn taomanna, at inchinne agus bás."
+      },
+      {
+        "icon": "heartbeat-fill",
+        "title": "Croí agus fuileadáin",
+        "text": "Is féidir le luascadh tapa brú fola agus croí ag bualadh go láidir arraitimí, titim i laige nó stad tobann croí a spreagadh."
+      },
+      {
+        "icon": "warning-fill",
+        "title": "Stróiceadh éasafagais agus ae",
+        "text": "Réab urlacan foréigneach an t-éasafagas (siondróm Boerhaave); tarlaíonn cásanna de ghéar-heipitíteas tocsaineach agus d'ionfhabhtú dónna."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Mearbhall, tinneas cinn trom, crampaí matán nó taomanna (sóidiam íseal)",
+        "Pian throm sa chliabhrach nó i mbarr an droma tar éis urlacain, nó deacracht anála",
+        "Titim ina chnap, cuisle neamhrialta nó mearbhall a mhaireann >45 nóiméad"
+      ],
+      "actions": [
+        "Glan gach ponc Kambo de chraiceann an duine láithreach le héadach fliuch",
+        "STOP gach uisce láithreach; ná tabhair níos mó uisce don duine riamh",
+        "Glaoigh ar 112 agus luaigh tál froig Kambo + an méid iomlán uisce a óladh"
+      ]
+    },
+    "effects": [
+      {
+        "icon": "thermometer-hot-fill",
+        "label": "Dianteas agus deargadh"
+      },
+      {
+        "icon": "heartbeat-fill",
+        "label": "Croí ag bualadh go láidir"
+      },
+      {
+        "icon": "smiley-sad-fill",
+        "label": "Glanadh foréigneach / masmas"
+      },
+      {
+        "icon": "cloud-fill",
+        "label": "Meadhrán agus at"
+      }
+    ],
+    "contraindications": {
+      "avoid": [
+        {
+          "label": ">1.5 L uisce / troscadh",
+          "statusKey": "dangerous",
+          "note": "Spreagann sé hyponatraemia caolaithe, SIADH agus éidéime cheirbreach mharfach"
+        },
+        {
+          "label": "Croí / brú fola / ainéaras",
+          "statusKey": "dangerous",
+          "note": "Riosca stad croí nó réabadh fuileadáin ó leathnú tobann na bhfuileadán agus croí róthapa"
+        },
+        {
+          "label": "Ibogaine",
+          "statusKey": "dangerous",
+          "note": "Riosca arraitimí marfacha: cailleadh leictrilítí ón nglanadh + fadú QTc"
+        },
+        {
+          "label": "MDMA (le déanaí)",
+          "statusKey": "dangerous",
+          "targetSlug": "mdma",
+          "note": "Cuireann sé le SIADH / sóidiam íseal san fhuil agus le strus ar an gcroí agus ar na fuileadáin"
+        },
+        {
+          "label": "Alcól / GHB / ópóidigh",
+          "statusKey": "dangerous",
+          "targetSlug": "alcohol",
+          "note": "Urlacan faoi shuaimhniú + peiptídí ópóideacha dermorphin: riosca urlacan a análú isteach"
+        },
+        {
+          "label": "Toircheas / beathú cíche",
+          "statusKey": "dangerous",
+          "note": "Crapadh mínmhatán, brú fola íseal agus aistriú peiptídí"
+        },
+        {
+          "label": "Galar éasafagais / othrais",
+          "statusKey": "unsafe",
+          "note": "Riosca pollta éasafagais (Boerhaave) nó fuilithe ó urlacan fórsúil"
+        }
+      ],
+      "caution": [
+        "Diúiréitigh agus cógais bhrú fola",
+        "Beinsidhé-asaipíní / aistarraingt",
+        "Galar ae nó duán",
+        "Addison / titimeas"
+      ],
+      "note": "Níl aon ró ag Kambo sa mhaitrís meascán síceaghníomhach, ach is féidir le riochtaí leighis, ualach uisce agus úsáid drugaí le déanaí searmanas a dhéanamh marfach."
+    }
+  }
+}

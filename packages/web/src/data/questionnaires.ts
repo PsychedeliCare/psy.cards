@@ -10,6 +10,10 @@ import copyDe from "../../../shared/i18n/questionnaires/de.json" with { type: "j
 import copyEn from "../../../shared/i18n/questionnaires/en.json" with { type: "json" };
 import copyFr from "../../../shared/i18n/questionnaires/fr.json" with { type: "json" };
 import copyIt from "../../../shared/i18n/questionnaires/it.json" with { type: "json" };
+import copyEs from "../../../shared/i18n/questionnaires/es.json" with { type: "json" };
+import copyPt from "../../../shared/i18n/questionnaires/pt.json" with { type: "json" };
+import copyPl from "../../../shared/i18n/questionnaires/pl.json" with { type: "json" };
+import copyGa from "../../../shared/i18n/questionnaires/ga.json" with { type: "json" };
 
 export type QuestionnairesCopy = typeof copyEn;
 export type QuestionnaireId = "meq30" | "spsi";
@@ -226,6 +230,10 @@ const byLocale: Record<Locale, unknown> = {
   fr: copyFr,
   de: copyDe,
   it: copyIt,
+  es: copyEs,
+  pt: copyPt,
+  pl: copyPl,
+  ga: copyGa,
 };
 
 const cache = new Map<Locale, QuestionnairesCopy>();

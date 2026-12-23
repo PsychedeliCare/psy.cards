@@ -1,0 +1,34 @@
+{
+  "dangerous": {
+    "_source": "These combinations are considered extremely harmful and should always be avoided. Reactions to these drugs taken in combination are highly unpredictable and have a potential to cause death.",
+    "text": "Meastar go bhfuil na meascáin seo thar a bheith díobhálach agus gur cheart iad a sheachaint i gcónaí. Is an-deacair a thuar conas a rachaidh na drugaí seo i bhfeidhm ar dhuine nuair a ghlactar le chéile iad, agus d'fhéadfadh siad bás a thabhairt."
+  },
+  "unsafe": {
+    "_source": "There is considerable risk of physical harm when taking these combinations, they  should be avoided where possible.",
+    "text": "Tá riosca suntasach díobhála coirp ag baint leis na meascáin seo. Ba cheart iad a sheachaint nuair is féidir."
+  },
+  "caution": {
+    "_source": "These combinations are not usually physically harmful, but may produce undesirable  effects, such as physical discomfort or overstimulation. Extreme use may cause physical health issues. Synergistic effects may be unpredictable. Care should be taken when choosing to use this combination.",
+    "text": "De ghnáth ní dhéanann na meascáin seo díobháil don chorp, ach d'fhéadfadh éifeachtaí míthaitneamhacha a bheith acu, mar mhíchompord coirp nó róspreagadh. D'fhéadfadh fadhbanna sláinte coirp teacht as an-úsáid. D'fhéadfadh éifeachtaí sineirge a bheith dothuartha. Bí cúramach má roghnaíonn tú an meascán seo a úsáid."
+  },
+  "low risk & decrease": {
+    "_source": "Effects are subtractive. The combination is unlikely to cause any adverse or  undesirable reaction beyond those that might ordinarily be expected from these drugs.",
+    "text": "Laghdaíonn na substaintí éifeachtaí a chéile. Ní dócha go gcuirfidh an meascán tús le haon drochfhrithghníomh seachas na cinn a mbeifí ag súil leo de ghnáth ó na drugaí seo."
+  },
+  "low risk & no synergy": {
+    "_source": "Effects are additive. The combination is unlikely to cause any adverse or undesirable reaction beyond those that might ordinarily be expected from these drugs.",
+    "text": "Cuirtear na héifeachtaí le chéile. Ní dócha go gcuirfidh an meascán tús le haon drochfhrithghníomh seachas na cinn a mbeifí ag súil leo de ghnáth ó na drugaí seo."
+  },
+  "low risk & synergy": {
+    "_source": "These drugs work together to cause an effect greater than the sum of its parts, and they aren't likely to cause an adverse or undesirable reaction when used carefully. Additional research should always be done before combining drugs.",
+    "text": "Oibríonn na drugaí seo le chéile agus bíonn an éifeacht níos mó ná suim na gcodanna. Ní dócha go mbeidh drochfhrithghníomh ann má úsáidtear go cúramach iad. Déan tuilleadh taighde i gcónaí sula measctar drugaí."
+  },
+  "unknown": {
+    "_source": "Effects are unknown.",
+    "text": "Ní fios cad iad na héifeachtaí."
+  },
+  "fallback": {
+    "_source": "Interaction data is unavailable for this pair. Research further before combining.",
+    "text": "Níl aon sonraí idirghníomhaithe ar fáil don phéire seo. Déan tuilleadh taighde sula measctar iad."
+  }
+}

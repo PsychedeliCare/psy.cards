@@ -1,0 +1,284 @@
+{
+  "ui": {
+    "deckTitle": "Fichas de emergencia",
+    "deckIntro": "Cinco fichas de dos caras con los primeros auxilios a los que remite cada ficha de sustancia. Imprímelas con cada juego.",
+    "see": "Fichas de emergencia",
+    "signs": "Señales",
+    "dont": "Qué no hacer",
+    "localNumbers": "Tus números locales",
+    "emergency": "Emergencias",
+    "poison": "Centro de toxicología"
+  },
+  "faces": {
+    "unconscious": {
+      "title": "No se despierta",
+      "signs": "No reacciona cuando le gritas y le sacudes los hombros. Los ronquidos o gorgoteos son una señal de alarma, no sueño.",
+      "steps": [
+        [
+          "Llama al {number}.",
+          "Pon el teléfono en altavoz: te guiarán."
+        ],
+        [
+          "Comprueba la respiración.",
+          "Inclina la cabeza hacia atrás y levanta el mentón. Mira, escucha y siente durante 10 segundos como máximo."
+        ],
+        [
+          "¿Respira con normalidad?",
+          "Posición lateral de seguridad: ficha {recovery}, al dorso."
+        ],
+        [
+          "¿No respira, boquea o no lo tienes claro?",
+          "Empieza las compresiones torácicas: ficha {cpr}."
+        ],
+        [
+          "¿Pupilas diminutas o respiración muy lenta?",
+          "Piensa en opioides: ficha {opioid}."
+        ],
+        [
+          "Quédate y sigue comprobando.",
+          "La respiración puede pararse más tarde."
+        ]
+      ],
+      "dont": [
+        "dejar que se le pase durmiendo",
+        "dar comida, bebida, café o más drogas",
+        "provocarle el vómito o ponerle bajo una ducha fría"
+      ]
+    },
+    "recovery": {
+      "title": "Posición lateral de seguridad",
+      "note": "Tras una lesión grave, como una mala caída, no muevas a la persona: pregunta al {number} qué hacer."
+    },
+    "cpr": {
+      "title": "No respira",
+      "signs": "No reacciona y no respira o solo boquea. En caso de duda, empieza: no hacer nada es peor.",
+      "steps": [
+        [
+          "Llama al {number} en altavoz.",
+          "Manda a alguien a por un desfibrilador (DEA)."
+        ],
+        [
+          "Manos en el centro del pecho.",
+          "El talón de una mano, la otra encima, brazos rectos."
+        ],
+        [
+          "Aprieta fuerte y rápido.",
+          "5–6 cm de profundidad, unas dos compresiones por segundo. Deja que el pecho suba del todo cada vez."
+        ],
+        [
+          "¿Formación en ventilaciones de rescate?",
+          "30 compresiones, 2 ventilaciones, y repite. Si no, sigue comprimiendo sin pausa."
+        ],
+        [
+          "¿Hay un DEA?",
+          "Enciéndelo y haz lo que diga. No hace falta formación."
+        ],
+        [
+          "No pares",
+          "hasta que la ayuda te releve o respire con normalidad. Haz relevos cada 2 minutos si puedes."
+        ]
+      ]
+    },
+    "opioid": {
+      "title": "Sobredosis de opioides",
+      "signs": "Respiración lenta, irregular o ausente · No se despierta · Pupilas diminutas · Labios azules o grises. Las pastillas falsas y los polvos pueden esconder opioides.",
+      "steps": [
+        [
+          "Llama al {number}.",
+          "Di que ha dejado de respirar o que no se despierta."
+        ],
+        [
+          "Administra naloxona.",
+          "Espray nasal: una dosis completa en una fosa nasal."
+        ],
+        [
+          "¿No respira con normalidad?",
+          "Empieza las compresiones torácicas: ficha {cpr}."
+        ],
+        [
+          "¿No mejora tras 2–3 minutos?",
+          "Segunda dosis, en la otra fosa nasal."
+        ],
+        [
+          "¿Respira con normalidad?",
+          "Posición lateral de seguridad: ficha {recovery}."
+        ],
+        [
+          "Quédate con la persona.",
+          "El efecto de la naloxona se pasa a los 30–90 minutos y la respiración puede volver a pararse."
+        ]
+      ],
+      "dont": [
+        "dejar que tome más, aunque sienta abstinencia",
+        "esperar a que la naloxona haga efecto antes de llamar"
+      ]
+    },
+    "heat": {
+      "title": "Sobrecalentamiento",
+      "signs": "Piel muy caliente · Confusión o agitación · Músculos rígidos o con sacudidas · Desplome. También síndrome serotoninérgico.",
+      "steps": [
+        [
+          "Llama al {number}.",
+          "Di qué ha tomado y que se está sobrecalentando."
+        ],
+        [
+          "Aleja a la persona del calor.",
+          "Sombra o un lugar fresco. Quítale la ropa que sobre."
+        ],
+        [
+          "Enfríala ya, con lo que tengas.",
+          "Empapa la piel y la ropa con agua fría y abanícala. Bolsas de frío envueltas en el cuello y las axilas."
+        ],
+        [
+          "Sigue enfriando",
+          "hasta que llegue la ayuda o vuelva a tener la cabeza clara."
+        ],
+        [
+          "¿Bien despierta?",
+          "Sorbos pequeños de agua, nada más."
+        ],
+        [
+          "¿No se despierta o tiene convulsiones?",
+          "Fichas {unconscious} y {seizure}."
+        ]
+      ],
+      "dont": [
+        "dejar que siga bailando o ande para que se le pase",
+        "dar paracetamol o aspirina: no bajan este calor"
+      ]
+    },
+    "seizure": {
+      "title": "Convulsiones",
+      "signs": "Rigidez repentina, sacudidas, sin respuesta.",
+      "steps": [
+        [
+          "Llama al {number}.",
+          "Una convulsión después de tomar drogas es siempre una emergencia."
+        ],
+        [
+          "Anota la hora a la que empieza.",
+          "El personal sanitario preguntará."
+        ],
+        [
+          "Protege la cabeza.",
+          "Algo blando debajo. Aparta los objetos duros y afloja lo que apriete en el cuello."
+        ],
+        [
+          "Cuando pare, comprueba la respiración.",
+          "Normal: posición lateral de seguridad, ficha {recovery}. No normal: ficha {cpr}."
+        ],
+        [
+          "Quédate hasta que se haya recuperado del todo.",
+          "Habla con calma. Nada de comida ni bebida hasta entonces."
+        ]
+      ],
+      "dont": [
+        "sujetar a la persona",
+        "meterle algo en la boca"
+      ]
+    },
+    "chest": {
+      "title": "Dolor en el pecho",
+      "signs": "Dolor o presión en el pecho, el brazo, la mandíbula o la espalda · Falta de aire · Sudor frío. Con cocaína u otros estimulantes puede ser un infarto a cualquier edad.",
+      "steps": [
+        [
+          "Llama al {number}.",
+          "Di qué ha tomado, incluidos Viagra o poppers: algunos medicamentos para el corazón son peligrosos con ellos."
+        ],
+        [
+          "Haz que se siente.",
+          "En el suelo, con la espalda contra una pared. Sin caminar."
+        ],
+        [
+          "Pregunta al {number} por la aspirina.",
+          "300 mg, masticada, si no tiene alergia."
+        ],
+        [
+          "Que esté tranquila y abrigada.",
+          "Quédate hasta que llegue la ayuda."
+        ],
+        [
+          "¿Se desploma?",
+          "Ficha {unconscious}."
+        ]
+      ],
+      "dont": [
+        "tomar más o beber alcohol",
+        "esperar a ver si se pasa"
+      ],
+      "note": "¿Cara caída, un brazo débil o habla confusa? Puede ser un ictus: llama al {number} de inmediato y anota la hora."
+    },
+    "panic": {
+      "title": "Pánico o mal viaje",
+      "signs": "Terror, confusión, pensamientos acelerados, pero despierta y respirando con normalidad.",
+      "steps": [
+        [
+          "Busca un sitio tranquilo.",
+          "Silencioso, con poca luz, sin demasiado calor, lejos de ventanas, carreteras y agua."
+        ],
+        [
+          "Habla una sola persona.",
+          "Palabras lentas y sencillas: “Has tomado algo. Se va a pasar. Me quedo contigo.”"
+        ],
+        [
+          "Respira con la persona.",
+          "Despacio, con la exhalación más larga."
+        ],
+        [
+          "Síguele la corriente, no discutas.",
+          "Ofrece agua, una manta, otra música. Pregunta antes de tocar."
+        ],
+        [
+          "Quédate hasta que termine.",
+          "Nunca dejes sola a la persona."
+        ]
+      ],
+      "dont": [
+        "sujetar a la persona, salvo que esté en peligro",
+        "dar alcohol u otras drogas para bajarle el efecto"
+      ],
+      "note": "Llama al {number} si hay dolor en el pecho, convulsiones o la piel muy caliente, o si no puedes mantener a la persona a salvo."
+    },
+    "call": {
+      "title": "Llamar al {number}",
+      "steps": [
+        [
+          "Dónde estás.",
+          "Dirección, planta, entrada. Manda a alguien a recibir a la ambulancia."
+        ],
+        [
+          "Qué está pasando.",
+          "¿Despierta? ¿Respira? ¿Convulsiones? ¿Muy caliente?"
+        ],
+        [
+          "Qué ha tomado y cuánto.",
+          "Si no lo sabes, lo máximo que podría haber sido."
+        ],
+        [
+          "Cuándo y cómo.",
+          "Tragado, esnifado, fumado, inyectado."
+        ],
+        [
+          "Qué más.",
+          "Alcohol, medicación, otras drogas."
+        ],
+        [
+          "Quién.",
+          "Edad y problemas de salud que conozcas."
+        ]
+      ],
+      "note": "No cuelgues hasta que te lo digan. El personal sanitario está para atender, no para juzgar: con respuestas sinceras se atiende mejor. Guárdales los restos o el envase."
+    },
+    "about": {
+      "title": "Cómo usar estas fichas",
+      "text": [
+        "Léelas antes de necesitarlas. Cada ficha de sustancia muestra los números de las fichas de emergencia que le corresponden.",
+        "El {number} funciona en toda la UE y en Suiza. En otros lugares, escribe aquí tus números:"
+      ],
+      "small": [
+        "Información de reducción de riesgos y daños, no consejo médico. Comprueba dosis y riesgos antes de consumir. Estas fichas no sustituyen un curso de primeros auxilios.",
+        "Primeros auxilios basados en las guías de 2025 del European Resuscitation Council y del Resuscitation Council UK, y en los consejos del NHS. Datos de sustancias: TripSit."
+      ]
+    }
+  }
+}

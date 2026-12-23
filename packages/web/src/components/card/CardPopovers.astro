@@ -30,7 +30,7 @@ import {
   dosewikiSectionUrl,
   dosewikiSubstanceUrl,
 } from "../../data/dosewiki";
-import { knowdrugsSubstanceUrl } from "../../data/market";
+import { knowdrugsLocale, knowdrugsSubstanceUrl } from "../../data/market";
 import { toolConstants } from "../../data/tool-constants";
 import { getUiMessages } from "../../i18n/load-locale";
 import { toolT } from "../../i18n/tools";
@@ -93,6 +93,7 @@ const pattern = data.spacing.pattern ? [...data.spacing.pattern] : [];
 const spanUnit = data.spacing.unit ? t(locale, ui, `card.units.${data.spacing.unit}`) : "";
 const closeLabel = t(locale, ui, "layout.close");
 const knowdrugsUrl = knowdrugsSubstanceUrl(data.key, locale);
+const knowdrugsHreflang = knowdrugsLocale(locale) === locale ? undefined : knowdrugsLocale(locale);
 const dosewikiUrl = dosewikiSubstanceUrl(data.key);
 const dosewikiArtUrl = dosewikiArticleUrl(data.key);
 const dosewikiReagentsUrl = dosewikiSectionUrl(data.key, "reagents");
@@ -259,7 +260,7 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
           href={knowdrugsUrl}
           target="_blank"
           rel="noreferrer noopener"
-          hreflang={locale === "it" ? "en" : undefined}
+          hreflang={knowdrugsHreflang}
         >
           <Icon name="ph:arrow-square-out-bold" aria-hidden="true" />
           {`${displayName}${locale === "fr" ? "\u00a0: " : ": "}${t(locale, ui, "card.knowdrugs")}`}
@@ -762,7 +763,7 @@ const effectsByCategory = EFFECT_CATEGORY_ORDER
               href={knowdrugsUrl}
               target="_blank"
               rel="noreferrer noopener"
-              hreflang={locale === "it" ? "en" : undefined}
+              hreflang={knowdrugsHreflang}
             >
               <Icon name="ph:arrow-square-out-bold" aria-hidden="true" />
               {t(locale, ui, "card.knowdrugs")}

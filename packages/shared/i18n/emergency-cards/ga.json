@@ -1,0 +1,284 @@
+{
+  "ui": {
+    "deckTitle": "Cártaí éigeandála",
+    "deckIntro": "Cúig chárta dhá thaobh leis an ngarchabhair a dtagraíonn gach cárta substainte di. Priontáil iad le gach tacar.",
+    "see": "Cártaí éigeandála",
+    "signs": "Comharthaí",
+    "dont": "Ná",
+    "localNumbers": "D'uimhreacha áitiúla",
+    "emergency": "Éigeandáil",
+    "poison": "Ionad eolais nimhe"
+  },
+  "faces": {
+    "unconscious": {
+      "title": "Ní féidir a dhúiseacht",
+      "signs": "Níl aon fhreagairt ann nuair a bhéiceann tú agus nuair a chroitheann tú na guaillí. Comhartha rabhaidh is ea srannadh nó glothar, ní codladh.",
+      "steps": [
+        [
+          "Glaoigh ar {number}.",
+          "Cuir an fón ar challaire: treoróidh siad thú."
+        ],
+        [
+          "Seiceáil an análú.",
+          "Claon an ceann siar agus ardaigh an smig. Féach, éist agus mothaigh ar feadh suas le 10 soicind."
+        ],
+        [
+          "Ag análú mar is gnách?",
+          "Staid téarnaimh: cárta {recovery}, ar chúl."
+        ],
+        [
+          "Gan análú, snaganna anála, nó gan tú cinnte?",
+          "Tosaigh brúnna cliabhraigh: cárta {cpr}."
+        ],
+        [
+          "Mic imrisc bídeacha nó análú an-mhall?",
+          "Smaoinigh ar ópóidigh: cárta {opioid}."
+        ],
+        [
+          "Fan agus lean ort ag seiceáil.",
+          "D'fhéadfadh an t-análú stopadh níos déanaí."
+        ]
+      ],
+      "dont": [
+        "fág an duine lena chodladh a dhéanamh",
+        "tabhair bia, deoch, caife ná tuilleadh drugaí",
+        "cuir an duine ag urlacan ná faoi chith fuar"
+      ]
+    },
+    "recovery": {
+      "title": "Staid téarnaimh",
+      "note": "Tar éis gortú tromchúiseach, mar dhrochthitim, ná bog an duine: fiafraigh de {number} cad ba cheart a dhéanamh."
+    },
+    "cpr": {
+      "title": "Gan análú",
+      "signs": "Níl aon fhreagairt ann, agus níl aon análú ann nó níl ann ach snaganna anála. Má tá amhras ort, tosaigh: is measa gan aon rud a dhéanamh.",
+      "steps": [
+        [
+          "Glaoigh ar {number} ar challaire.",
+          "Cuir duine chun dífhibrileoir (AED) a fháil."
+        ],
+        [
+          "Lámha ar lár an chliabhraigh.",
+          "Bun na boise, an lámh eile os a cionn, lámha díreach."
+        ],
+        [
+          "Brúigh go crua agus go tapa.",
+          "5–6 cm ar doimhneacht, thart ar dhá bhrú sa soicind. Lig don chliabhrach éirí go hiomlán gach uair."
+        ],
+        [
+          "Oiliúint agat ar análacha tarrthála?",
+          "30 brú, 2 anáil, arís agus arís eile. Mura bhfuil, lean ort ag brú gan stad."
+        ],
+        [
+          "AED ann?",
+          "Cuir air é agus déan an rud a deir sé. Níl oiliúint de dhíth."
+        ],
+        [
+          "Ná stop",
+          "go dtí go dtógann cabhair do áit nó go mbíonn an duine ag análú mar is gnách. Malartaigh le duine eile gach 2 nóiméad más féidir."
+        ]
+      ]
+    },
+    "opioid": {
+      "title": "Ródháileog ópóideach",
+      "signs": "Análú mall, neamhrialta nó gan análú · Ní féidir an duine a dhúiseacht · Mic imrisc bídeacha · Beola gorma nó liatha. D'fhéadfadh ópóidigh a bheith i bhfolach i bpiollaí bréige agus i bpúdair.",
+      "steps": [
+        [
+          "Glaoigh ar {number}.",
+          "Abair gur stop an t-análú nó nach féidir an duine a dhúiseacht."
+        ],
+        [
+          "Tabhair nalocsón.",
+          "Sprae sróine: dáileog iomlán amháin i bpolláire amháin."
+        ],
+        [
+          "Gan análú mar is gnách?",
+          "Tosaigh brúnna cliabhraigh: cárta {cpr}."
+        ],
+        [
+          "Gan biseach tar éis 2–3 nóiméad?",
+          "An dara dáileog, sa pholláire eile."
+        ],
+        [
+          "Ag análú mar is gnách?",
+          "Staid téarnaimh: cárta {recovery}."
+        ],
+        [
+          "Fan leis an duine.",
+          "Imíonn éifeacht an nalocsóin tar éis 30–90 nóiméad agus d'fhéadfadh an t-análú stopadh arís."
+        ]
+      ],
+      "dont": [
+        "lig don duine tuilleadh a ghlacadh, fiú má bhraitheann sé aistarraingt",
+        "fan go n-oibríonn an nalocsón sula nglaonn tú"
+      ]
+    },
+    "heat": {
+      "title": "Róthéamh",
+      "signs": "Craiceann an-te · Mearbhall nó corraíl · Matáin righne nó preabarnach · Titim go talamh. Siondróm séireatoinine freisin.",
+      "steps": [
+        [
+          "Glaoigh ar {number}.",
+          "Abair cad a glacadh agus go bhfuil an duine ag róthéamh."
+        ],
+        [
+          "Tabhair an duine amach as an teas.",
+          "Scáth nó seomra fionnuar. Bain éadaí breise den duine."
+        ],
+        [
+          "Fuaraigh an duine anois, le cibé rud atá agat.",
+          "Fliuch an craiceann agus na héadaí go maith le huisce fuar agus gaothraigh an duine. Pacaí fuara clúdaithe ar an muineál agus sna hascaillí."
+        ],
+        [
+          "Lean ort ag fuarú",
+          "go dtí go dtagann cabhair nó go mbíonn intinn an duine soiléir arís."
+        ],
+        [
+          "Ina dhúiseacht go hiomlán?",
+          "Bolgaim bheaga uisce, gan níos mó."
+        ],
+        [
+          "Ní féidir a dhúiseacht, nó taom?",
+          "Cártaí {unconscious} agus {seizure}."
+        ]
+      ],
+      "dont": [
+        "lig don duine leanúint den damhsa ná siúl thart chun é a chur de",
+        "tabhair paraicéiteamól ná aspairín: ní íslíonn siad an teas seo"
+      ]
+    },
+    "seizure": {
+      "title": "Taom",
+      "signs": "Righneas tobann, geiteanna, gan aon fhreagairt.",
+      "steps": [
+        [
+          "Glaoigh ar {number}.",
+          "Is éigeandáil i gcónaí é taom tar éis drugaí a ghlacadh."
+        ],
+        [
+          "Tabhair faoi deara cén t-am a thosaíonn sé.",
+          "Fiafróidh na paraimhíochaineoirí díot."
+        ],
+        [
+          "Cosain an ceann.",
+          "Rud éigin bog faoi. Bog rudaí crua as an mbealach agus scaoil aon rud atá teann ar an muineál."
+        ],
+        [
+          "Nuair a stopann sé, seiceáil an análú.",
+          "Mar is gnách: staid téarnaimh, cárta {recovery}. Ní mar is gnách: cárta {cpr}."
+        ],
+        [
+          "Fan go dtí go bhfuil an duine tagtha chuige féin go hiomlán.",
+          "Labhair go socair. Gan bia ná deoch roimhe sin."
+        ]
+      ],
+      "dont": [
+        "coinnigh an duine síos",
+        "cuir aon rud i mbéal an duine"
+      ]
+    },
+    "chest": {
+      "title": "Pian sa chliabhrach",
+      "signs": "Pian nó brú sa chliabhrach, sa lámh, sa ghiall nó sa droim · Giorra anála · Allas fuar. Le cócaon nó le spreagthaigh eile, d'fhéadfadh gur taom croí é ag aois ar bith.",
+      "steps": [
+        [
+          "Glaoigh ar {number}.",
+          "Abair cad a glacadh, Viagra agus poppers san áireamh: tá cuid de na cógais croí contúirteach leo."
+        ],
+        [
+          "Cuir an duine ina shuí.",
+          "Ar an urlár, ag ligean a dhroma le balla. Gan siúl."
+        ],
+        [
+          "Fiafraigh de {number} faoi aspairín.",
+          "300 mg, le cogaint, mura bhfuil ailléirge ag an duine leis."
+        ],
+        [
+          "Coinnigh an duine socair agus te.",
+          "Fan go dtí go dtagann cabhair."
+        ],
+        [
+          "Titeann an duine go talamh?",
+          "Cárta {unconscious}."
+        ]
+      ],
+      "dont": [
+        "glac a thuilleadh, ná hól alcól",
+        "fan le feiceáil an imeoidh sé"
+      ],
+      "note": "An aghaidh tite ar thaobh amháin, lámh amháin lag nó caint dhoiléir? D'fhéadfadh gur stróc é: glaoigh ar {number} láithreach agus tabhair an t-am faoi deara."
+    },
+    "panic": {
+      "title": "Scaoll nó droch-thrip",
+      "signs": "Sceimhle, mearbhall, smaointe ag rásaíocht, ach an duine ina dhúiseacht agus ag análú mar is gnách.",
+      "steps": [
+        [
+          "Téigh go háit chiúin.",
+          "Ciúin, solas íseal, gan a bheith róthe, amach ó fhuinneoga, bóithre agus uisce."
+        ],
+        [
+          "Duine amháin ag caint.",
+          "Focail mhalla shimplí: “Ghlac tú rud éigin. Imeoidh sé. Tá mé ag fanacht leat.”"
+        ],
+        [
+          "Análaigh leis an duine.",
+          "Go mall, níos faide amach ná isteach."
+        ],
+        [
+          "Gabh leis, ná bí ag argóint.",
+          "Tairg uisce, blaincéad, ceol eile. Fiafraigh sula leagann tú lámh ar an duine."
+        ],
+        [
+          "Fan go dtí go bhfuil sé thart.",
+          "Ná fág an duine ina aonar riamh."
+        ]
+      ],
+      "dont": [
+        "coinnigh an duine síos mura bhfuil sé i mbaol",
+        "tabhair alcól ná drugaí eile chun an duine a thabhairt anuas"
+      ],
+      "note": "Glaoigh ar {number} má tá pian sa chliabhrach, taom nó craiceann an-te ann, nó mura féidir leat an duine a choinneáil sábháilte."
+    },
+    "call": {
+      "title": "Glaoch ar {number}",
+      "steps": [
+        [
+          "Cá bhfuil tú.",
+          "Seoladh, urlár, bealach isteach. Cuir duine chun bualadh leis an otharcharr."
+        ],
+        [
+          "Cad atá ag tarlú.",
+          "Ina dhúiseacht? Ag análú? Taom? An-te?"
+        ],
+        [
+          "Cad a glacadh, agus cé mhéad.",
+          "Mura bhfuil tú cinnte, an méid is mó a d'fhéadfadh a bheith ann."
+        ],
+        [
+          "Cathain agus conas.",
+          "Slogtha, tríd an tsrón, caite, insteallta."
+        ],
+        [
+          "Cad eile.",
+          "Alcól, cógais, drugaí eile."
+        ],
+        [
+          "Cé hé an duine.",
+          "Aois agus aon riocht sláinte is eol duit."
+        ]
+      ],
+      "note": "Ná cuir síos an fón go dtí go ndeirtear leat é. Tá na paraimhíochaineoirí ann chun cóir leighis a thabhairt, ní chun breithiúnas a thabhairt: tugann freagraí macánta cúram níos fearr. Coinnigh aon fhuílleach nó pacáistíocht dóibh."
+    },
+    "about": {
+      "title": "Conas na cártaí seo a úsáid",
+      "text": [
+        "Léigh iad sula mbíonn siad de dhíth ort. Taispeánann gach cárta substainte uimhreacha na gcártaí éigeandála a théann leis.",
+        "Oibríonn {number} ar fud an AE agus san Eilvéis. In áiteanna eile, scríobh d'uimhreacha anseo:"
+      ],
+      "small": [
+        "Eolas faoi laghdú díobhála, ní comhairle leighis. Seiceáil dáileoga agus rioscaí roimh úsáid. Ní ghlacann na cártaí seo áit cúrsa garchabhrach.",
+        "Garchabhair bunaithe ar threoirlínte 2025 an European Resuscitation Council agus Resuscitation Council UK, agus ar chomhairle an NHS. Sonraí substaintí: TripSit."
+      ]
+    }
+  }
+}

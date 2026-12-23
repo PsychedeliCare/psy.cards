@@ -146,9 +146,9 @@ export function buildCompareSnapshot() {
           detail: `48 minimalist animated vector motifs across ${effectIds.length} effects; cross-links to dose.wiki`,
         },
         languages: {
-          badge: "4 (24 planned)",
+          badge: "8 (24 planned)",
           tone: "yes",
-          detail: "EN, FR, DE, IT live; architecture targets all 24 official EU languages",
+          detail: "EN, FR, DE, IT, ES, PT, PL, GA live; architecture targets all 24 official EU languages",
         },
         openSource: {
           badge: "Yes",

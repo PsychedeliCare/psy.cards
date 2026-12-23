@@ -17,6 +17,10 @@ import chromeDe from "../../../../shared/i18n/guides/maps/de.json";
 import chromeEn from "../../../../shared/i18n/guides/maps/en.json";
 import chromeFr from "../../../../shared/i18n/guides/maps/fr.json";
 import chromeIt from "../../../../shared/i18n/guides/maps/it.json";
+import chromeEs from "../../../../shared/i18n/guides/maps/es.json";
+import chromePt from "../../../../shared/i18n/guides/maps/pt.json";
+import chromePl from "../../../../shared/i18n/guides/maps/pl.json";
+import chromeGa from "../../../../shared/i18n/guides/maps/ga.json";
 import streetNameData from "./maps-street-names.json";
 
 export const MAPS_PATH = "/guides/maps";
@@ -81,7 +85,7 @@ function overlay(base: unknown, over: unknown): unknown {
   return typeof over === typeof base && over !== "" ? over : base;
 }
 
-const chromeByLocale: Record<Locale, unknown> = { en: chromeEn, fr: chromeFr, de: chromeDe, it: chromeIt };
+const chromeByLocale: Record<Locale, unknown> = { en: chromeEn, fr: chromeFr, de: chromeDe, it: chromeIt, es: chromeEs, pt: chromePt, pl: chromePl, ga: chromeGa };
 const chromeCache = new Map<Locale, MapsCopy>();
 
 export function getMapsCopy(locale: Locale): MapsCopy {

@@ -16,7 +16,7 @@ export const prerender = true;
 
 const snap = buildAdminSnapshot();
 const { kpis, sync, verification, translations } = snap;
-const targetLocales: TargetLocale[] = ["fr", "de", "it"];
+const targetLocales: TargetLocale[] = ["fr", "de", "it", "es", "pt", "pl", "ga"];
 
 const formatDate = (iso: string | null) => {
   if (!iso) return "—";

@@ -50,6 +50,14 @@ targets:
         buildPhase: resources
       - path: PsyCards/it.lproj
         buildPhase: resources
+      - path: PsyCards/es.lproj
+        buildPhase: resources
+      - path: PsyCards/pt.lproj
+        buildPhase: resources
+      - path: PsyCards/pl.lproj
+        buildPhase: resources
+      - path: PsyCards/ga.lproj
+        buildPhase: resources
       - path: PsyCards/Resources/DataPack
         type: folder
         buildPhase: resources
@@ -76,6 +84,10 @@ targets:
           - fr
           - de
           - it
+          - es
+          - pt
+          - pl
+          - ga
         CFBundleDevelopmentRegion: en
         CFBundleURLTypes:
           - CFBundleURLName: $(PRODUCT_BUNDLE_IDENTIFIER)

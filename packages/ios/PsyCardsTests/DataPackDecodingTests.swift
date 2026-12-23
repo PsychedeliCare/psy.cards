@@ -89,7 +89,7 @@ struct DataPackDecodingTests {
     @Test func everyLocaleHasCardsAndEffects() throws {
         let enSubs = try decodePack(SubstancesPack.self, "substances")
         let baseCount = enSubs.substances.count + (enSubs.specialSubstances?.count ?? 0)
-        for locale in ["en", "fr", "de", "it"] {
+        for locale in ["en", "fr", "de", "it", "es", "pt", "pl", "ga"] {
             let cards = try decodePack(CardsPack.self, "cards", locale: locale)
             #expect(cards.cards.count == baseCount, "\(locale)")
             #expect(cards.cards["tusi"]?.resolvedCardKind == "mixture", "\(locale)")
@@ -159,7 +159,7 @@ struct DataPackDecodingTests {
         #expect(manifest.contentHash?.count == 64)
         #expect(manifest.countryCount == 50)
         let files = try #require(manifest.files)
-        #expect(files.count == 27)
+        #expect(files.count == 51)
 
         for (logicalPath, meta) in files {
             let clean = logicalPath.replacingOccurrences(of: ".json", with: "")
@@ -525,7 +525,7 @@ struct LocalInfoAndPreferencesTests {
     }
 
     @Test func categoryStacksLeadWithCommonSubstances() throws {
-        for locale in ["en", "fr", "de", "it"] {
+        for locale in ["en", "fr", "de", "it", "es", "pt", "pl", "ga"] {
             let url = URL(fileURLWithPath: #filePath)
                 .deletingLastPathComponent()
                 .deletingLastPathComponent()

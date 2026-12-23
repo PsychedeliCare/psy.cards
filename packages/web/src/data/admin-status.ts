@@ -60,7 +60,7 @@ function findRepoRoot(): string {
 const repoRoot = findRepoRoot();
 const sharedRoot = path.join(repoRoot, "packages/shared");
 
-const TARGET_LOCALES = ["fr", "de", "it"] as const;
+const TARGET_LOCALES = ["fr", "de", "it", "es", "pt", "pl", "ga"] as const;
 export type TargetLocale = (typeof TARGET_LOCALES)[number];
 
 /* ------------------------------------------------------------------ Types */
@@ -375,7 +375,7 @@ function preview(text: string | undefined, max = 90): string | undefined {
   return cleaned.length > max ? `${cleaned.slice(0, max - 1)}…` : cleaned;
 }
 
-/** Short chemical/proper-noun strings that legitimately stay identical across EN/FR/DE/IT. */
+/** Short chemical/proper-noun strings that legitimately stay identical across languages. */
 function isLikelyInvariantToken(key: string, value: string): boolean {
   const trimmed = value.trim();
   if (!trimmed) return false;
@@ -529,6 +529,10 @@ function buildLayerRow(
       fr: computeForLocale("fr"),
       de: computeForLocale("de"),
       it: computeForLocale("it"),
+      es: computeForLocale("es"),
+      pt: computeForLocale("pt"),
+      pl: computeForLocale("pl"),
+      ga: computeForLocale("ga"),
     },
   };
 }
@@ -1096,7 +1100,7 @@ export function buildAdminSnapshot(): AdminSnapshot {
       },
       {
         id: "translations",
-        label: "All 4 locales translated (en/fr/de/it)",
+        label: "All locales translated",
         passed: allLocalesComplete,
         detail: extLocaleRow
           ? locales

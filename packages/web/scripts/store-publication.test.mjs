@@ -4,12 +4,12 @@ import test from "node:test";
 import { getPublishedNativeDataPack } from "../src/data/native-datapack.ts";
 import { buildStorePublicationSnapshot } from "../src/data/store-publication.ts";
 
-test("OTA native DataPack publisher emits schema v2 and valid SHA-256 checksums for all 27 files", () => {
+test("OTA native DataPack publisher emits schema v2 and valid SHA-256 checksums for every file", () => {
   const { manifest, entries } = getPublishedNativeDataPack();
   assert.equal(manifest.version, 2);
   assert.equal(manifest.contentHash.length, 64);
-  assert.equal(entries.length, 27); // 3 shared + 4 locales * 6 files
-  assert.equal(Object.keys(manifest.files).length, 27);
+  assert.equal(entries.length, 51); // 3 shared + 8 locales * 6 files
+  assert.equal(Object.keys(manifest.files).length, 51);
 
   for (const entry of entries) {
     const computed = crypto.createHash("sha256").update(entry.rawJson, "utf8").digest("hex");
@@ -26,7 +26,7 @@ test("Store Publication Studio passes all readiness gates and enforces Apple & G
     assert.equal(gate.status, "pass", `Readiness gate failed: ${gate.id} (${gate.detail})`);
   }
 
-  for (const loc of ["en", "fr", "de", "it"]) {
+  for (const loc of ["en", "fr", "de", "it", "es", "pt", "pl"]) {
     const apple = snap.appleListings[loc];
     assert.ok(apple.name.length <= 30, `Apple name (${loc}) > 30: ${apple.name.length}`);
     assert.ok(apple.subtitle.length <= 30, `Apple subtitle (${loc}) > 30: ${apple.subtitle.length}`);

@@ -40,7 +40,7 @@ export const providers = [
     id: "tripsit-translations", name: "TripSit · translations", kind: "direct",
     role: "Upstream labels and disclaimer", url: "https://github.com/TripSit/drugs/tree/main/translations",
     repository: "drugs", inputs: locales.flatMap((locale) => [file(`drugs/translations/${locale}.json`), file(`drugs/translations/disclaimer-${locale}.html`)]),
-    description: "English, French, German and Italian labels are combined with local overlays.",
+    description: "English, French, German and Italian labels are combined with local overlays. Spanish, Portuguese, Polish and Irish use our own copies in packages/shared/i18n/tripsit: TripSit has no Portuguese or Irish, and its Spanish and Polish labels needed corrections.",
     licenseStatement: "The repository package declares ISC.",
     fields: [
       field("{locale}.json: drugs.*, interactions.*", "Substance and interaction labels; English labels resolve configured columns.", "Substance and interaction labels; English labels resolve configured columns.", "Local drug-label augmentations override upstream labels. Web additionally bridges dxm to dextromethorphan."),
@@ -114,7 +114,7 @@ export const providers = [
       field("neuroplasticity.json: substances.[key].window, findings[]", "Neuroplasticity tile in the expanded 'Effects over time' view.", "cards.json plasticity.", "Last time point a change was still measured and first one it was gone, each tied to the cited study. Windows come from mice and rats and are labelled as such; texts live in i18n/content/{locale}/neuroplasticity.json."),
       field("aftercare.json: items.*, substances.[key][], sources.*", "Aftercare & recovery section in the expanded 'Test & prepare' view and card bibliography.", "cards.json aftercare and sources.", "Structured recovery items with evidence/caution notes and clickable peer-reviewed citations; localized copy lives in i18n/content/{locale}/aftercare.json."),
     ],
-    limitations: ["Safety ratios describe acute lethality of a single substance in a healthy adult without tolerance; they ignore mixing, accidents, mental health and addiction.", "Dependence ratings for substances not scored by Nutt et al. are editorial estimates pending review.", "Harm reduction texts and their FR/DE/IT translations are local editorial content and need scientific and language review before print."],
+    limitations: ["Safety ratios describe acute lethality of a single substance in a healthy adult without tolerance; they ignore mixing, accidents, mental health and addiction.", "Dependence ratings for substances not scored by Nutt et al. are editorial estimates pending review.", "Harm reduction texts and their translations are local editorial content and need scientific and language review before print."],
   },
   {
     id: "local-chemistry", name: "psy.cards · molecular structures", kind: "local",

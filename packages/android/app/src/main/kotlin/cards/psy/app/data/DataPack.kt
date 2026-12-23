@@ -12,7 +12,18 @@ import java.text.NumberFormat
 import java.util.Locale
 
 /** Locales with a data pack; the UI language picker offers exactly these. */
-val SupportedLocales = listOf("en", "fr", "de", "it")
+val SupportedLocales = listOf("en", "fr", "de", "it", "es", "pt", "pl", "ga")
+
+/**
+ * AI translations no native speaker has checked yet; listed apart in settings
+ * (web: `unreviewedLocales` in i18n/locales.ts).
+ */
+val UnreviewedLocales = setOf("es", "pt", "pl", "ga")
+
+private val localeCountries =
+    mapOf("en" to "GB", "fr" to "FR", "de" to "DE", "it" to "IT", "es" to "ES", "pt" to "PT", "pl" to "PL", "ga" to "IE")
+
+fun localeFlag(locale: String): String = localeCountries[locale]?.let { LocalInfoStore.flag(it) }.orEmpty()
 
 private val json = Json { ignoreUnknownKeys = true }
 

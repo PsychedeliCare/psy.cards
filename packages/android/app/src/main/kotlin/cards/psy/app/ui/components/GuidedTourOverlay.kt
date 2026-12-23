@@ -65,6 +65,7 @@ import androidx.core.os.LocaleListCompat
 import cards.psy.app.R
 import cards.psy.app.data.LocalInfoStore
 import cards.psy.app.data.SupportedLocales
+import cards.psy.app.data.localeFlag
 import cards.psy.app.ui.LocalCountry
 import cards.psy.app.ui.LocalPack
 import cards.psy.app.ui.card.CountryPickerSheetContent
@@ -597,10 +598,10 @@ private fun TourBrowseAndMatrixStage() {
                 modifier = Modifier.padding(14.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                MatrixDemoRow("MDMA + MAOIs", "serotoninsyndrome", "flash", "Dangerous")
-                MatrixDemoRow("Alcohol + GHB/GBL", "dangerous", "warning-octagon", "Dangerous")
-                MatrixDemoRow("LSD + Cannabis", "caution", "warning", "Caution")
-                MatrixDemoRow("LSD + MDMA", "synergy", "arrow-fat-line-up", "Low Risk & Synergy")
+                MatrixDemoRow("mdma", "maois", "serotoninsyndrome", "flash")
+                MatrixDemoRow("alcohol", "ghb/gbl", "dangerous", "warning-octagon")
+                MatrixDemoRow("lsd", "cannabis", "caution", "warning")
+                MatrixDemoRow("lsd", "mdma", "synergy", "arrow-fat-line-up")
             }
         }
     }
@@ -625,7 +626,11 @@ private fun BrowseDemoChip(label: String, icon: String, active: Boolean) {
 }
 
 @Composable
-private fun MatrixDemoRow(pair: String, statusKey: String, statusIcon: String, statusLabel: String) {
+private fun MatrixDemoRow(a: String, b: String, statusKey: String, statusIcon: String) {
+    // Names and rating come from the data pack, so they follow the chosen language.
+    val pack = LocalPack.current
+    val pair = listOf(a, b).joinToString(" + ") { pack.substance(it)?.label ?: it }
+    val statusLabel = pack.interaction(a, b)?.label.orEmpty()
     val hue = PsyColors.status(statusKey)
     Row(
         modifier = Modifier
@@ -667,28 +672,30 @@ private fun TourLocaleAndCountryStage(onPickCountry: () -> Unit) {
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Text(pack.t("layout.language"), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = PsyColors.fgMute)
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    SupportedLocales.forEach { loc ->
-                        val selected = pack.locale == loc
-                        Surface(
-                            onClick = {
-                                if (!selected) {
-                                    AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(loc))
+                SupportedLocales.chunked(4).forEach { row ->
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        row.forEach { loc ->
+                            val selected = pack.locale == loc
+                            Surface(
+                                onClick = {
+                                    if (!selected) {
+                                        AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(loc))
+                                    }
+                                },
+                                shape = RoundedCornerShape(11.dp),
+                                color = if (selected) PsyColors.fg else PsyColors.fg.copy(alpha = 0.06f),
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .defaultMinSize(minHeight = 42.dp),
+                            ) {
+                                Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(vertical = 8.dp)) {
+                                    Text(
+                                        "${localeFlag(loc)} ${loc.uppercase()}",
+                                        fontSize = 13.sp,
+                                        fontWeight = FontWeight.Black,
+                                        color = if (selected) PsyColors.ink else PsyColors.fg,
+                                    )
                                 }
-                            },
-                            shape = RoundedCornerShape(11.dp),
-                            color = if (selected) PsyColors.fg else PsyColors.fg.copy(alpha = 0.06f),
-                            modifier = Modifier
-                                .weight(1f)
-                                .defaultMinSize(minHeight = 42.dp),
-                        ) {
-                            Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(vertical = 8.dp)) {
-                                Text(
-                                    loc.uppercase(),
-                                    fontSize = 13.sp,
-                                    fontWeight = FontWeight.Black,
-                                    color = if (selected) PsyColors.ink else PsyColors.fg,
-                                )
                             }
                         }
                     }

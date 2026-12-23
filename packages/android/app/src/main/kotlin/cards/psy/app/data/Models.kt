@@ -21,7 +21,7 @@ data class DataPackManifest(
     val version: Int = 2,
     val contentHash: String? = null,
     val generatedAt: String = "",
-    val locales: List<String> = listOf("en", "fr", "de", "it"),
+    val locales: List<String> = listOf("en", "fr", "de", "it", "es", "pt", "pl", "ga"),
     val substanceCount: Int = 0,
     val coreSubstanceCount: Int = 0,
     val extensionSubstanceCount: Int = 0,

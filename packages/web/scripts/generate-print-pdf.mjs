@@ -36,13 +36,13 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "../../..");
 
 const EMERGENCY = { key: "emergency", slug: "emergency" };
-const LOCALES = ["en", "fr", "de", "it"];
+const LOCALES = ["en", "fr", "de", "it", "es", "pt", "pl", "ga"];
 
 function printHelp() {
   console.log(`Generate A6 substance card PDFs
 
 Options:
-  --locale <code>       Language: en, fr, de, it (default: en)
+  --locale <code>       Language: en, fr, de, it, es, pt, pl, ga (default: en)
   --substance <slugs>   Comma-separated slugs or keys (e.g. lsd, ghb-gbl)
   --all                 Generate PDFs for all matrix substances and the emergency cards
   --output <path>       Output file or directory (default: dist/print)

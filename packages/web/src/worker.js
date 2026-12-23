@@ -7,7 +7,7 @@ const BURNING_MOUNTAIN_HOSTS = new Set([
 	BURNING_MOUNTAIN_HOST,
 	BURNING_MOUNTAIN_SHORT_HOST,
 ]);
-const LOCALES = new Set(["fr", "de", "it"]);
+const LOCALES = new Set(["fr", "de", "it", "es", "pt", "pl", "ga"]);
 const PASSTHROUGH_SEGMENTS = new Set([
 	"_astro",
 	"assets",
@@ -93,7 +93,7 @@ function redirectTo(url, status = 308) {
 
 function canonicalBmPathname(pathname) {
 	let canonical = pathname;
-	const indexMatch = canonical.match(/^\/(?:(fr|de|it)\/)?index\.html$/);
+	const indexMatch = canonical.match(/^\/(?:(fr|de|it|es|pt|pl|ga)\/)?index\.html$/);
 	if (indexMatch) {
 		canonical = indexMatch[1] ? `/${indexMatch[1]}/` : "/";
 	}
@@ -238,7 +238,7 @@ function burningMountainAssetPath(pathname) {
  * real page as soon as the new worker controls it. /cache is the manual way
  * out.
  */
-const CARD_PATH = /^\/(?:(fr|de|it)\/)?card\/[^/]+\/?$/;
+const CARD_PATH = /^\/(?:(fr|de|it|es|pt|pl|ga)\/)?card\/[^/]+\/?$/;
 const UPDATE_COPY = {
 	en: ["PSY.CARDS is updating", "This page opens by itself in a moment.", "Still here after a minute? Reset PSY.CARDS on this device"],
 	fr: ["PSY.CARDS se met à jour", "Cette page s'ouvre d'elle-même dans un instant.", "Toujours là après une minute ? Réinitialisez PSY.CARDS sur cet appareil"],

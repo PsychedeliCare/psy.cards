@@ -1,5 +1,5 @@
 {
-  "$comment": "Deep links to dose.wiki (CC0 prose/dataset, MIT source code). Slugs come from https://dose.wiki/sitemap.xml and /api/v1; every mapped URL answered HTTP 200 on the 'checked' date. Substance URL: {base}/{substances[key]} or {base}/category/{categories[key]}. Article URL: {base}/articles/{articles[key]}. Subjective-effect URL: {base}/effects/{effectSlugs[id] ?? id} unless listed in unmatchedEffects. dose.wiki offers en, zh-Hans (zh.dose.wiki), and ru (ru.dose.wiki) — none of fr/de/it, so non-English site locales link to the English edition with hreflang='en'.",
+  "$comment": "Deep links to dose.wiki (CC0 prose/dataset, MIT source code). Slugs come from https://dose.wiki/sitemap.xml and /api/v1; every mapped URL answered HTTP 200 on the 'checked' date. Substance URL: {base}/{substances[key]} or {base}/category/{categories[key]}. Article URL: {base}/articles/{articles[key]}. Subjective-effect URL: {base}/effects/{effectSlugs[id] ?? id} unless listed in unmatchedEffects. dose.wiki offers en, zh-Hans (zh.dose.wiki), and ru (ru.dose.wiki) — none of fr/de/it/es/pt/pl/ga, so non-English site locales link to the English edition with hreflang='en'.",
   "checked": "2026-12-22",
   "base": "https://dose.wiki",
   "locales": ["en", "zh-Hans", "ru"],

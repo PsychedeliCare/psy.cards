@@ -1,0 +1,302 @@
+{
+  "hub": {
+    "title": "Guías",
+    "metaDescription": "Lecturas más largas sobre reducción de riesgos y daños, rehechas para el móvil: abre un capítulo en un panel, marca una lista, busca algo concreto.",
+    "lede": "Lecturas más largas, rehechas para el móvil. Abre un capítulo en un panel, marca una lista, busca algo concreto.",
+    "open": "Abrir la guía",
+    "foot": "Las guías son adaptaciones del trabajo de otras personas. Cada una indica su fuente y su licencia.",
+    "guides": {
+      "maps": {
+        "title": "The Manual of Psychedelic Support",
+        "tagline": "Cómo montar y llevar un espacio de cuidados en un festival, y cómo acompañar a alguien en una experiencia difícil.",
+        "source": "MAPS · 2.ª edición, 2017",
+        "facts": [
+          "{chapters} capítulos",
+          "{minutes} min de lectura",
+          "{checklists} listas de control"
+        ]
+      },
+      "chemsex": {
+        "title": "Chemsex: sustancias, efectos e interacciones",
+        "tagline": "Presentación interactiva sobre las principales sustancias del chemsex, su farmacología, las combinaciones de alto riesgo, las señales de emergencia y el apoyo.",
+        "source": "Uli Mühlan · UPK Basilea",
+        "facts": [
+          "{slides} diapositivas",
+          "{papers} artículos citados",
+          "Presentación interactiva"
+        ]
+      }
+    }
+  },
+  "meta": {
+    "title": "The Manual of Psychedelic Support, versión interactiva · psy.cards",
+    "description": "Una edición condensada e interactiva del Manual of Psychedelic Support de MAPS: capítulos en paneles, listas que puedes marcar, tarjetas de casos y un buscador de nombres de calle."
+  },
+  "hero": {
+    "kicker": "Guía · adaptada de MAPS",
+    "title": "The Manual of Psychedelic Support",
+    "sub": "Una guía práctica para montar y llevar servicios de cuidados en festivales de música y otros eventos.",
+    "lead": "El manual que MAPS publicó en 2017 tiene casi 400 páginas. Esta es una edición condensada para trabajar sobre el terreno: cada capítulo se abre en un panel, las listas se pueden marcar y las sustancias enlazan con sus fichas.",
+    "start": "Empieza por los principios",
+    "resume": "Continuar: {chapter}",
+    "original": "El manual original",
+    "facts": [
+      "{chapters} capítulos",
+      "{minutes} min en total",
+      "{checklists} listas de control",
+      "{cases} casos"
+    ],
+    "progress": "{done} de {total} leídos",
+    "attribution": "Adaptado de The Manual of Psychedelic Support, 2.ª edición (MAPS, 2017), con licencia CC BY-NC 4.0."
+  },
+  "nav": {
+    "label": "Secciones de la guía",
+    "essentials": "Lo esencial",
+    "chapters": "Capítulos",
+    "toolkit": "Herramientas",
+    "credits": "Fuente"
+  },
+  "search": {
+    "label": "Buscar en la guía",
+    "placeholder": "Busca en la guía: relevo, mantas, GHB…",
+    "empty": "No hay resultados para «{query}».",
+    "count": "{count} resultados",
+    "one": "1 resultado"
+  },
+  "essentials": {
+    "kicker": "Lo esencial",
+    "title": "Ocho ideas que no olvidar",
+    "lead": "El corazón del manual, para cuando no hay tiempo de leer. Abre una tarjeta.",
+    "try": "Haz",
+    "avoid": "Evita",
+    "more": "Leer el capítulo",
+    "cards": [
+      {
+        "title": "Acompaña, no guíes",
+        "line": "Mantente presente. No dirijas.",
+        "body": "Quien cuida es una presencia tranquila e informada, no un guía. El objetivo nunca es imponer tus creencias ni llevar a la persona hacia un resultado. Es estar ahí, escuchar y proteger mientras lo atraviesa.",
+        "try": [
+          "Habla con la persona de igual a igual.",
+          "Guárdate tus propias experiencias y creencias, salvo que la persona te pregunte claramente por ellas.",
+          "Recuerda que la persona es libre de irse en cualquier momento y por cualquier motivo."
+        ],
+        "avoid": [
+          "Hablarle con superioridad o agobiarla con atenciones.",
+          "Cuidar a alguien mientras tú estás en un estado alterado."
+        ]
+      },
+      {
+        "title": "Primero, lo básico",
+        "line": "Agua, sombra, calor, descanso.",
+        "body": "El primer objetivo son las necesidades inmediatas de la persona. Cubrirlas suele calmar a quien llega con agitación o ansiedad, y le demuestra que se le tratará con respeto.",
+        "try": [
+          "Preséntale a una persona cuidadora que se quede a su lado.",
+          "Ofrécele agua, y algo sencillo de comer si tiene hambre o náuseas.",
+          "Busca un lugar fresco donde corra el aire, o mantas y ropa de abrigo.",
+          "Dile dónde están los baños."
+        ],
+        "avoid": [
+          "Dejar sola a una persona porque está quieta y con los ojos cerrados. Podría dejar de respirar, o vomitar y ahogarse."
+        ]
+      },
+      {
+        "title": "Escucha de verdad",
+        "line": "Atención plena. Sin discutir.",
+        "body": "Muchas personas se sienten mejor solo con hablar tranquilamente con alguien que escucha de verdad. En un estado expandido se es muy sensible a cómo reaccionas, y quien se siente ignorado puede rechazar más ayuda.",
+        "try": [
+          "Responde a lo que te cuenta y comprueba que lo has entendido.",
+          "Pregúntale cuál sería para ella un buen desenlace.",
+          "Propón respiraciones lentas y profundas, movimiento, dibujar o un paseo fuera."
+        ],
+        "avoid": [
+          "Fingir que escuchas, o escuchar a medias.",
+          "Repetir sus palabras como un loro. Puede sonar a burla.",
+          "Discutir afirmaciones que suenan descabelladas."
+        ]
+      },
+      {
+        "title": "Difícil no es malo",
+        "line": "Pasará. El miedo es lo que lo alimenta.",
+        "body": "Una experiencia dura no es necesariamente mala, y puede acabar siendo transformadora. La angustia suele venir de luchar por mantener el control. Lo que la hace cambiar es quitar el miedo y la resistencia.",
+        "try": [
+          "«Estás en un lugar seguro y aquí nadie te va a juzgar.»",
+          "«Te sientes así por lo que has tomado.»",
+          "«Es temporal. Lo más probable es que te encuentres bien en unas horas.»"
+        ],
+        "avoid": [
+          "Prometer una solución rápida. Una experiencia intensa normalmente hay que atravesarla."
+        ]
+      },
+      {
+        "title": "Si hay dudas, personal médico",
+        "line": "Vía aérea, respiración, corazón, circulación.",
+        "body": "Los problemas médicos y de salud mental pueden ser difíciles de distinguir de los efectos de las sustancias. Cualquier preocupación por la vía aérea, la respiración, el corazón o la circulación pasa de inmediato al personal médico. A quien dice que se está muriendo se le examina; nunca se le quita importancia.",
+        "try": [
+          "Pregunta qué ha tomado, comido y bebido, y qué siente en el cuerpo.",
+          "Acompaña a la persona hasta el personal médico si hay un vínculo de confianza, y quédate si puedes.",
+          "Pide ayuda de inmediato a profesionales de salud mental si la persona puede hacerse daño o hacérselo a otras."
+        ],
+        "avoid": [
+          "Estorbar al personal médico, o decidir por tu cuenta sobre la medicación."
+        ]
+      },
+      {
+        "title": "Pregunta antes y guarda el secreto",
+        "line": "Permiso antes de tocar. Confidencialidad siempre.",
+        "body": "Las personas atendidas suelen estar en situación vulnerable y quizá no puedan consentir como lo harían normalmente. Trátalas con el cuidado que querrías para tu propia familia.",
+        "try": [
+          "Pide permiso antes de tocar a la persona de cualquier manera.",
+          "Pide permiso antes de usar cualquier técnica especial, y acepta un no.",
+          "Mantén en confidencialidad todo lo que veas y oigas."
+        ],
+        "avoid": [
+          "Cualquier insinuación sexual hacia la persona atendida. Si la hace ella, desvíala con tacto."
+        ]
+      },
+      {
+        "title": "Cuídate",
+        "line": "Pide relevo antes de agotarte.",
+        "body": "Este trabajo es exigente. No puedes estar plenamente presente para los demás si ignoras tus propias necesidades.",
+        "try": [
+          "Bebe agua, come y estírate durante el turno.",
+          "Cuando te falle la calma, la paciencia o el ánimo, pide a otra persona cuidadora que te releve, y preséntasela a la persona atendida antes de irte.",
+          "Anota lo que el siguiente turno necesita saber."
+        ],
+        "avoid": [
+          "Intentar aplicar habilidades que no tienes."
+        ]
+      },
+      {
+        "title": "Cuando acompañar ya no basta",
+        "line": "Si hay agresión, busca ayuda.",
+        "body": "Prepárate para aceptar lo que venga y trabajar con ello, siempre que no peligre la seguridad de nadie.",
+        "try": [
+          "Con una persona que grita o agrede verbalmente, mantén la calma y la seguridad. Pídele que baje la voz, o sal a caminar con ella.",
+          "Si una persona se vuelve físicamente agresiva, pide ayuda de inmediato al resto del equipo de cuidados y aplica el plan para llamar a ayuda externa."
+        ],
+        "avoid": [
+          "Seguir acompañando cuando la persona se ha vuelto violenta. Hace falta intervenir."
+        ]
+      }
+    ]
+  },
+  "chapters": {
+    "kicker": "El manual",
+    "title": "Capítulos",
+    "lead": "Cada uno lleva unos minutos. Se abren en un panel, y la guía recuerda cuáles has leído.",
+    "parts": {
+      "ground": {
+        "title": "Fundamentos",
+        "lead": "De dónde vienen los servicios de cuidados, qué defienden y qué leyes les afectan."
+      },
+      "build": {
+        "title": "La puesta en marcha",
+        "lead": "De la primera idea a un equipo formado y un espacio lleno de material."
+      },
+      "run": {
+        "title": "El servicio en marcha",
+        "lead": "Turnos, evaluación inicial, trabajo con otros equipos y bienestar propio."
+      },
+      "learn": {
+        "title": "Casos y consulta",
+        "lead": "Historias reales, dónde encontrar ayuda y los apéndices."
+      }
+    },
+    "untranslated": "Los capítulos aún no están traducidos. Se muestran en inglés."
+  },
+  "chapter": {
+    "number": "Capítulo {n}",
+    "appendix": "Apéndice {letter}",
+    "pages": "Páginas {from}–{to} del manual",
+    "by": "Por {authors}",
+    "minutes": "{n} min",
+    "takeaways": "Ideas clave",
+    "contents": "En este capítulo",
+    "markRead": "Marcar como leído",
+    "isRead": "Leído",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "close": "Cerrar el capítulo",
+    "do": "Haz",
+    "dont": "Evita",
+    "ticked": "{done} de {total}",
+    "clear": "Borrar marcas",
+    "situation": "Qué pasó",
+    "response": "Qué hizo el equipo de cuidados",
+    "lesson": "Qué nos enseña",
+    "what": "Qué es",
+    "care": "En el espacio de cuidados",
+    "risks": "Riesgos principales",
+    "aka": "También llamada",
+    "openCard": "Ficha con dosis y tiempos",
+    "noCard": "Aún no hay ficha en psy.cards",
+    "external": "Tal como se imprimió en 2017. Algunas direcciones pueden haber cambiado.",
+    "readerLabel": "Capítulo del manual"
+  },
+  "toolkit": {
+    "kicker": "Herramientas",
+    "title": "No solo la leas: úsala",
+    "lead": "Partes del manual que funcionan mejor como herramientas.",
+    "checklists": {
+      "title": "Listas de control",
+      "lead": "Todas las listas del manual, capítulo a capítulo. Las marcas se quedan en este dispositivo.",
+      "open": "Abrir la lista",
+      "reset": "Borrar todas las marcas",
+      "resetConfirm": "¿Borrar todas las marcas de todas las listas?",
+      "done": "Hecho",
+      "one": "1 lista",
+      "count": "{count} listas"
+    },
+    "cases": {
+      "title": "Saca un caso",
+      "lead": "{count} situaciones de espacios de cuidados reales. Lee qué pasó, decide qué harías y luego compara.",
+      "draw": "Sacar un caso",
+      "another": "Otro caso",
+      "reveal": "¿Qué harías tú? Después, abre esto.",
+      "kicker": "Caso {n} de {total}"
+    },
+    "names": {
+      "title": "Nombres de calle",
+      "lead": "Alguien dice «Molly» o «Keta». Escríbelo para ver qué recoge el apéndice del manual, en seis idiomas.",
+      "placeholder": "Un nombre de calle o una sustancia",
+      "all": "Todos",
+      "languages": {
+        "nl": "Neerlandés",
+        "en": "Inglés",
+        "fr": "Francés",
+        "de": "Alemán",
+        "pt": "Portugués",
+        "es": "Español"
+      },
+      "count": "{count} nombres",
+      "more": "{count} más. Sigue escribiendo para acotar.",
+      "empty": "No está en el apéndice.",
+      "note": "Un nombre no dice nada sobre lo que contiene realmente una sustancia. Las listas son de 2017, y la jerga cambia.",
+      "hint": "Escribe al menos dos letras."
+    },
+    "emergency": {
+      "title": "Ahora mismo",
+      "lead": "Esta guía sirve para prepararse. En una emergencia, usa las herramientas.",
+      "sos": "Emergencia",
+      "sosLine": "A qué número llamar, la posición lateral de seguridad, qué decir al personal de emergencias.",
+      "calm": "Calma",
+      "calmLine": "Respiración y anclaje para un momento difícil."
+    }
+  },
+  "credits": {
+    "kicker": "Fuente y licencia",
+    "title": "De dónde sale esto",
+    "source": "Esta guía es una adaptación de The Manual of Psychedelic Support: A Practical Guide to Establishing and Facilitating Care Services at Music Festivals and Other Events, segunda edición, publicada en 2017 por la Multidisciplinary Association for Psychedelic Studies (MAPS).",
+    "licence": "El texto del manual tiene licencia Creative Commons Atribución-NoComercial 4.0 Internacional. Esta adaptación se comparte en las mismas condiciones y no puede usarse con fines comerciales.",
+    "licenceLink": "CC BY-NC 4.0",
+    "changes": "Qué ha cambiado: el texto se condensó hasta cerca de una cuarta parte de su extensión, se reescribió con frases más cortas y se reorganizó en listas, pasos y tarjetas. Se omitieron las cifras de dosis, porque psy.cards muestra las dosis en sus propias fichas de sustancias. Las ilustraciones y fotografías del manual no forman parte de su licencia y no se muestran.",
+    "review": "La adaptación la hizo psy.cards y no la han revisado ni las autoras y autores del manual ni MAPS. Donde difiera del manual, lo correcto es el manual.",
+    "translation": "Las traducciones de esta guía se hacen a partir de la adaptación inglesa con ayuda automática y aún no se han revisado.",
+    "disclaimer": "Es información, no asesoramiento psicológico, médico ni legal, y no sirve para diagnosticar ni tratar nada. Cada situación es distinta. Ante un problema médico o de salud mental, busca ayuda profesional.",
+    "editors": "Edición del manual",
+    "authors": "Autoría",
+    "originalLink": "Descargar el manual completo",
+    "publisher": "MAPS",
+    "feedback": "¿Has encontrado un error en esta adaptación? Es nuestro, no del manual."
+  }
+}

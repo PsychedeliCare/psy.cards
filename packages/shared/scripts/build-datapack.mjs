@@ -42,7 +42,7 @@ const iosRecoveryRoot = path.join(iosRoot, "Resources/Assets.xcassets/Recovery")
 const androidRoot = path.join(monorepoRoot, "packages/android/app/src/main");
 const hasAndroid = fs.existsSync(path.join(monorepoRoot, "packages/android"));
 
-const LOCALES = ["en", "fr", "de", "it"];
+const LOCALES = ["en", "fr", "de", "it", "es", "pt", "pl", "ga"];
 const DATAPACK_VERSION = 2;
 
 const groupOverrides = {
@@ -238,7 +238,7 @@ function productKey(product) {
     .join("");
 }
 
-/** KnowDrugs has no Italian edition; such locales get its fallback (web data/market.ts). */
+/** KnowDrugs has no Italian or Portuguese edition; such locales get its fallback (web data/market.ts). */
 function knowdrugsLocale(knowdrugs, locale) {
   return knowdrugs.locales.includes(locale) ? locale : knowdrugs.fallbackLocale;
 }
@@ -1070,7 +1070,8 @@ function buildLocaleBundle(locale) {
     ...readSharedJson(`i18n/ui/${locale}.json`),
     sos: buildSosUiStrings(locale),
   };
-  const tripsit = readJson(`drugs/translations/${locale}.json`);
+  // Languages TripSit lacks or whose labels we corrected (web: i18n/load-locale.ts).
+  const tripsit = readSharedJsonIfExists(`i18n/tripsit/${locale}.json`, null) ?? readJson(`drugs/translations/${locale}.json`);
   return {
     locale,
     ui,

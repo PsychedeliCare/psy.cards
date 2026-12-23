@@ -1,0 +1,1286 @@
+{
+  "lsd": {
+    "key": "Un secante amargo o que adormece no es LSD: escúpelo. Puede ser un NBOMe, que puede matar.",
+    "dose": "Los secantes rara vez llevan lo que dicen: empieza con medio y espera 2 horas antes de tomar más.",
+    "prepare": "Analízalo: el reactivo de Ehrlich se vuelve morado con LSD. Ten un acompañante sobrio y un lugar tranquilo.",
+    "spacing": {
+      "value": "2 semanas",
+      "label": "entre viajes",
+      "text": "La tolerancia aparece de un día para otro, dura ~2 semanas y se extiende a las setas y la mescalina."
+    },
+    "dependence": "No genera compulsión: la tolerancia hace inútil repetir.",
+    "risks": [
+      {
+        "title": "Viajes difíciles",
+        "text": "El pánico y la confusión pueden llevar a conductas de riesgo. Ten un acompañante sobrio y un lugar tranquilo."
+      },
+      {
+        "title": "Salud mental",
+        "text": "Puede desencadenar psicosis o manía si hay antecedentes personales o familiares de psicosis o trastorno bipolar."
+      },
+      {
+        "title": "Litio",
+        "text": "Se han registrado convulsiones al combinarla con litio. No mezcles nunca."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Pánico o confusión extremos",
+        "Peligro para sí o los demás",
+        "Convulsiones o sobrecalentamiento (sospecha otra sustancia)"
+      ],
+      "actions": [
+        "Lleva a la persona a un lugar tranquilo, silencioso y con poca luz",
+        "Tranquiliza a la persona: es la sustancia y se pasará",
+        "Llama al 112 si hay convulsiones, dolor en el pecho o no puedes protegerla"
+      ]
+    },
+    "effects": [
+      {
+        "label": "Visuales"
+      },
+      {
+        "label": "Euforia"
+      },
+      {
+        "label": "Introspección"
+      },
+      {
+        "label": "Distorsión del tiempo"
+      }
+    ]
+  },
+  "mushrooms": {
+    "key": "No comas nunca una seta silvestre que no puedas identificar con certeza: las parecidas pueden destruirte el hígado.",
+    "dose": "Los rangos son para setas secas. La potencia varía entre especies y lotes: pésalas y empieza con 1 g más o menos.",
+    "prepare": "Los efectos pueden tardar hasta 2 horas: no redosifiques antes. El té de jengibre alivia las náuseas.",
+    "spacing": {
+      "value": "2 semanas",
+      "label": "entre viajes",
+      "text": "La tolerancia dura ~2 semanas y se comparte con la LSD y la mescalina."
+    },
+    "dependence": "No genera compulsión: la tolerancia hace inútil repetir.",
+    "risks": [
+      {
+        "title": "Viajes difíciles",
+        "text": "El pánico y la confusión pueden llevar a conductas de riesgo. Ten un acompañante sobrio y un lugar tranquilo."
+      },
+      {
+        "title": "Salud mental",
+        "text": "Puede desencadenar psicosis o manía si hay antecedentes personales o familiares de psicosis o trastorno bipolar."
+      },
+      {
+        "title": "Seta equivocada",
+        "text": "Las setas silvestres mal identificadas pueden causar un fallo hepático mortal. Come solo especies identificadas con certeza."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Pánico o confusión extremos",
+        "Peligro para sí o los demás",
+        "Vómitos o dolor de estómago 6 horas después o más (seta equivocada)"
+      ],
+      "actions": [
+        "Lleva a la persona a un lugar tranquilo, silencioso y con poca luz",
+        "Tranquiliza a la persona: es la sustancia y se pasará",
+        "Llama al 112 si no puedes proteger a la persona o si una seta silvestre puede ser venenosa"
+      ]
+    },
+    "effects": [
+      {
+        "label": "Visuales"
+      },
+      {
+        "label": "Euforia"
+      },
+      {
+        "label": "Introspección"
+      },
+      {
+        "label": "Náuseas"
+      }
+    ]
+  },
+  "dmt": {
+    "key": "La ayahuasca contiene un IMAO: puede ser mortal con antidepresivos, MDMA o estimulantes.",
+    "dose": "Usa una báscula de miligramos: 10–15 mg vaporizados es una dosis ligera; el «breakthrough» empieza en unos 25 mg.",
+    "prepare": "Siéntate o túmbate antes de inhalar y deja que tu acompañante coja la pipa: puedes perder el cuerpo en segundos.",
+    "spacing": {
+      "value": "Haz pausas",
+      "label": "tiempo para asimilarlo",
+      "text": "Apenas genera tolerancia, pero tómate tiempo para asimilar cada experiencia antes de repetir."
+    },
+    "dependence": "No genera compulsión. Apenas genera tolerancia.",
+    "risks": [
+      {
+        "title": "Inicio repentino",
+        "text": "Efecto completo en un minuto: caídas y quemaduras si estás de pie o con una llama en la mano."
+      },
+      {
+        "title": "Ayahuasca",
+        "text": "La DMT oral necesita un IMAO, que es peligroso con ISRS, estimulantes, MDMA y tramadol."
+      },
+      {
+        "title": "Corazón",
+        "text": "El pulso y la tensión arterial suben mucho. Arriesgado con problemas de corazón."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Pánico al volver",
+        "Vómitos (sobre todo con ayahuasca)",
+        "Fiebre, músculos rígidos, agitación (síndrome serotoninérgico)"
+      ],
+      "actions": [
+        "Mantén a la persona sentada o de lado, lejos de las llamas",
+        "Tranquiliza: fumada, los efectos se pasan en 10–20 minutos",
+        "Llama al 112 si hay convulsiones, problemas para respirar o fiebre con rigidez"
+      ]
+    },
+    "effects": [
+      {
+        "label": "Visuales intensos"
+      },
+      {
+        "label": "Breakthrough"
+      },
+      {
+        "label": "Subidón físico"
+      },
+      {
+        "label": "Muy breve"
+      }
+    ]
+  },
+  "mescaline": {
+    "key": "Empieza despacio: espera al menos 3 horas antes de pensar siquiera en tomar más.",
+    "dose": "Dosis para mescalina HCl. La potencia de los cactus varía mucho: empieza con una porción pequeña.",
+    "prepare": "Cuenta con náuseas fuertes y un inicio lento (1–3 h). Prevé un lugar seguro y deja libre el día siguiente.",
+    "spacing": {
+      "value": "2 semanas",
+      "label": "entre viajes",
+      "text": "La tolerancia dura ~2 semanas y se comparte con la LSD y las setas."
+    },
+    "dependence": "No genera compulsión: la tolerancia hace inútil repetir.",
+    "risks": [
+      {
+        "title": "Viaje largo",
+        "text": "6–12 horas. Prevé un lugar seguro y el día siguiente libre."
+      },
+      {
+        "title": "Salud mental",
+        "text": "Puede desencadenar psicosis o manía si hay antecedentes personales o familiares."
+      },
+      {
+        "title": "Corazón",
+        "text": "Aumenta el pulso y la tensión arterial."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Pánico o confusión extremos",
+        "Vómitos persistentes",
+        "Dolor en el pecho o convulsiones"
+      ],
+      "actions": [
+        "Lleva a la persona a un lugar tranquilo, silencioso y con poca luz",
+        "Pequeños sorbos de agua; posición lateral de seguridad si hay somnolencia y vómitos",
+        "Llama al 112 si hay dolor en el pecho, convulsiones o no puedes proteger a la persona"
+      ]
+    },
+    "effects": [
+      {
+        "label": "Visuales"
+      },
+      {
+        "label": "Empatía"
+      },
+      {
+        "label": "Introspección"
+      },
+      {
+        "label": "Náuseas"
+      }
+    ]
+  },
+  "dox": {
+    "key": "Suele venderse como LSD, pero tarda hasta 3 horas en empezar. No tomes nunca más porque «no pasa nada».",
+    "dose": "La potencia varía 5× dentro de la familia (DOB, DOC, DOI, DOM).",
+    "prepare": "Suele venderse en secantes como LSD. Reactivo de Ehrlich: morado = LSD, sin cambio = posible DOx.",
+    "marginNote": "Sin datos en humanos. La mayoría de las sobredosis se deben a confundir DOx con LSD o a tomar más antes de que suba.",
+    "spacing": {
+      "value": "2 semanas",
+      "label": "entre viajes",
+      "text": "Comparte tolerancia con otros psicodélicos. El propio viaje puede durar un día entero."
+    },
+    "dependence": "No genera compulsión.",
+    "risks": [
+      {
+        "title": "Inicio tardío",
+        "text": "Puede tardar 3 horas en empezar: tomar otra dosis es la vía clásica a la sobredosis."
+      },
+      {
+        "title": "Vasoconstricción",
+        "text": "Extremidades frías y entumecidas y tensión alta. Arriesgado con enfermedad cardíaca o estimulantes."
+      },
+      {
+        "title": "Muy largo",
+        "text": "12–30 horas durmiendo poco."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Convulsiones",
+        "Tensión muy alta o dolor en el pecho",
+        "Sobrecalentamiento, agitación extrema"
+      ],
+      "actions": [
+        "Llama al 112 si hay convulsiones, dolor en el pecho o temperatura alta",
+        "Mantén a la persona fresca y en calma en un lugar tranquilo",
+        "Posición lateral de seguridad si no responde"
+      ]
+    },
+    "effects": [
+      {
+        "label": "Visuales"
+      },
+      {
+        "label": "Estimulación"
+      },
+      {
+        "label": "Muy largo"
+      },
+      {
+        "label": "Extremidades frías"
+      }
+    ]
+  },
+  "nbomes": {
+    "key": "Puede matar a dosis cercanas a las normales. Lo más seguro es no tomarlo.",
+    "dose": "Activo por debajo de 1 mg: imposible de dosificar a ojo. No esnifes ni tragues nunca polvos o líquidos.",
+    "prepare": "Sabor amargo o que adormece = probable NBOMe. Si esperabas LSD, escúpelo.",
+    "marginNote": "Sin margen de seguridad fiable: muertes registradas a dosis cercanas a las normales.",
+    "spacing": {
+      "value": "2 semanas",
+      "label": "entre viajes",
+      "text": "Comparte tolerancia con otros psicodélicos. Más seguro evitarlo del todo."
+    },
+    "dependence": "No genera compulsión.",
+    "risks": [
+      {
+        "title": "Convulsiones y corazón",
+        "text": "Pulso rápido, vasoconstricción, sobrecalentamiento y convulsiones."
+      },
+      {
+        "title": "Muertes a dosis bajas",
+        "text": "Sobre todo esnifado o combinado con estimulantes."
+      },
+      {
+        "title": "Agitación",
+        "text": "Se han registrado casos de confusión violenta."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Convulsiones",
+        "Corazón acelerado, temperatura muy alta",
+        "Agitación o confusión violenta"
+      ],
+      "actions": [
+        "Llama al 112 de inmediato",
+        "Refresca a la persona; despeja el espacio a su alrededor",
+        "Posición lateral de seguridad si no responde"
+      ]
+    },
+    "effects": [
+      {
+        "label": "Visuales"
+      },
+      {
+        "label": "Estimulación"
+      },
+      {
+        "label": "Ansiedad"
+      },
+      {
+        "label": "Corazón acelerado"
+      }
+    ]
+  },
+  "2c-x": {
+    "key": "Unos pocos miligramos cambian mucho: pesa cada dosis en una báscula de miligramos.",
+    "dose": "Los demás 2C tienen una potencia muy distinta: no traslades nunca la dosis de uno a otro.",
+    "prepare": "Analiza los polvos desconocidos: a veces el «2C-B» es otro 2C o un NBOMe.",
+    "marginNote": "Sin datos de margen de seguridad. Curva de dosis brusca: unos pocos mg cambian mucho.",
+    "spacing": {
+      "value": "2 semanas",
+      "label": "entre viajes",
+      "text": "Comparte tolerancia con otros psicodélicos."
+    },
+    "dependence": "No genera compulsión.",
+    "risks": [
+      {
+        "title": "Curva de dosis brusca",
+        "text": "Un poco más puede ser mucho más fuerte."
+      },
+      {
+        "title": "Serotoninérgico",
+        "text": "Arriesgado con IMAO y tramadol."
+      },
+      {
+        "title": "Carga corporal",
+        "text": "Las náuseas, los escalofríos y los viajes difíciles son frecuentes a dosis altas."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Pánico o confusión extremos",
+        "Sobrecalentamiento",
+        "Convulsiones"
+      ],
+      "actions": [
+        "Lleva a la persona a un lugar tranquilo y fresco",
+        "Tranquiliza a la persona: es la sustancia y se pasará",
+        "Llama al 112 si hay convulsiones, dolor en el pecho o temperatura alta"
+      ]
+    },
+    "effects": [
+      {
+        "label": "Visuales"
+      },
+      {
+        "label": "Euforia"
+      },
+      {
+        "label": "Tacto intensificado"
+      },
+      {
+        "label": "Energía corporal"
+      }
+    ]
+  },
+  "2c-t-x": {
+    "key": "No lo esnifes nunca ni lo mezcles nunca con IMAO: ambas cosas han matado.",
+    "dose": "Inicio lento (1–2 h): no tomes otra dosis. No esnifes nunca.",
+    "prepare": "Pesa con una báscula de miligramos y disuelve en agua para repartir las dosis con precisión.",
+    "marginNote": "Sin datos de margen de seguridad. Muertes registradas con 2C-T-7 y 2C-T-21, algunas tras esnifar o con IMAO.",
+    "spacing": {
+      "value": "2 semanas",
+      "label": "entre viajes",
+      "text": "Comparte tolerancia con otros psicodélicos."
+    },
+    "dependence": "No genera compulsión.",
+    "risks": [
+      {
+        "title": "IMAO",
+        "text": "Reacciones graves, posiblemente mortales."
+      },
+      {
+        "title": "Esnifar",
+        "text": "Muertes asociadas a esnifar 2C-T-7."
+      },
+      {
+        "title": "Largo y pesado",
+        "text": "Náuseas y un viaje largo e intenso."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Convulsiones",
+        "Temperatura muy alta",
+        "Agitación extrema"
+      ],
+      "actions": [
+        "Llama al 112 si hay convulsiones o temperatura alta",
+        "Refresca a la persona en un lugar tranquilo",
+        "Posición lateral de seguridad si no responde"
+      ]
+    },
+    "effects": [
+      {
+        "label": "Visuales"
+      },
+      {
+        "label": "Introspección"
+      },
+      {
+        "label": "Largo"
+      },
+      {
+        "label": "Náuseas"
+      }
+    ]
+  },
+  "5-meo-xxt": {
+    "key": "No combines nunca con ayahuasca ni con ningún otro IMAO: puede ser mortal.",
+    "dose": "Varias veces más fuerte que la DMT: empieza con 2–3 mg, pesados en una báscula de miligramos.",
+    "prepare": "Túmbate con un acompañante sobrio. Perder el control del cuerpo y vomitar es frecuente.",
+    "marginNote": "Sin datos de margen de seguridad. Reacciones mortales registradas al combinar con IMAO (p. ej., ayahuasca).",
+    "spacing": {
+      "value": "Haz pausas",
+      "label": "tiempo para asimilarlo",
+      "text": "Abrumador incluso a dosis bajas: tómate tiempo para integrar antes de repetir."
+    },
+    "dependence": "No genera compulsión.",
+    "risks": [
+      {
+        "title": "IMAO",
+        "text": "Reacciones mortales con ayahuasca o harmala."
+      },
+      {
+        "title": "Pérdida de control",
+        "text": "Sacudidas, caídas y vómitos sin darse cuenta."
+      },
+      {
+        "title": "Salud mental",
+        "text": "Muy intenso: riesgo de psicosis con antecedentes personales o familiares."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Respiración débil, labios azules; o no responde tras 30 minutos",
+        "Vómitos estando boca arriba",
+        "Convulsiones"
+      ],
+      "actions": [
+        "Posición lateral de seguridad: mantiene libre la vía aérea",
+        "Llama al 112 de inmediato si hay respiración débil o convulsiones, o si no responde tras 30 minutos",
+        "Avisa a emergencias si hubo algún IMAO"
+      ]
+    },
+    "effects": [
+      {
+        "label": "Disolución del ego"
+      },
+      {
+        "label": "Subidón abrumador"
+      },
+      {
+        "label": "Breve"
+      },
+      {
+        "label": "Vómitos"
+      }
+    ]
+  },
+  "cannabis": {
+    "key": "Los comestibles suben tarde y fuerte: toma 5 mg de THC o menos y espera 2 horas antes de más.",
+    "dose": "Fumado o vaporizado: da una o dos caladas y espera 10 minutos. Los comestibles duran 4–10 horas.",
+    "prepare": "Sin tabaco; vaporizar la flor es menos agresivo para los pulmones. No conduzcas en al menos 6 horas.",
+    "marginNote": "Sin sobredosis mortales conocidas. El «amarillo» (pálida) es desagradable, pero se pasa.",
+    "spacing": {
+      "value": "No a diario",
+      "label": "las pausas bajan la tolerancia",
+      "text": "El uso diario crea dependencia. Una pausa de 2–4 semanas reinicia la tolerancia."
+    },
+    "dependence": "Cerca de 1 de cada 10 personas que consumen crea dependencia, más con uso diario.",
+    "risks": [
+      {
+        "title": "Ansiedad y pánico",
+        "text": "Frecuentes con variedades altas en THC y con comestibles."
+      },
+      {
+        "title": "Psicosis",
+        "text": "Más riesgo con mucho THC, uso diario, edad joven o antecedentes familiares."
+      },
+      {
+        "title": "Sintéticos",
+        "text": "La «hierba CBD» rociada y los vapers pueden contener cannabinoides sintéticos: convulsiones."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Pánico, corazón acelerado",
+        "Náuseas, vómitos, desmayo",
+        "Convulsiones (sospecha sintéticos)"
+      ],
+      "actions": [
+        "Sienta o tumba a la persona en un lugar tranquilo",
+        "Agua a sorbos o una bebida azucarada; tranquiliza",
+        "Llama al 112 si hay dolor en el pecho, convulsiones o pérdida de conciencia"
+      ]
+    },
+    "effects": [
+      {
+        "label": "Relajación"
+      },
+      {
+        "label": "Hambre"
+      },
+      {
+        "label": "Sentidos agudizados"
+      },
+      {
+        "label": "Ansiedad"
+      }
+    ]
+  },
+  "ketamine": {
+    "key": "Nunca con alcohol, GHB u opioides. Nunca a solas, nunca cerca del agua.",
+    "dose": "Empieza con una punta pequeña (10–20 mg) y espera 15 minutos: con más se cae rápido en un K-hole.",
+    "prepare": "Machaca fino, usa tu propio tubo y enjuágate la nariz con agua después.",
+    "spacing": {
+      "value": "Rara vez",
+      "label": "semanas entre sesiones",
+      "text": "Consumir cada semana o más daña la vejiga y genera dependencia. Deja semanas entre sesiones."
+    },
+    "dependence": "La tolerancia y el consumo compulsivo aparecen pronto con el uso frecuente.",
+    "risks": [
+      {
+        "title": "Daño en la vejiga",
+        "text": "Dolor, urgencia o sangre en la orina: para y acude al médico. Puede volverse permanente."
+      },
+      {
+        "title": "Accidentes",
+        "text": "Entumecimiento y mala coordinación: caídas, quemaduras, ahogamiento. Nunca en el agua ni a solas."
+      },
+      {
+        "title": "Depresores",
+        "text": "Con alcohol, GHB, benzos u opioides: vómitos en estado inconsciente, la respiración se para."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "No se despierta",
+        "Vómitos bajo sedación",
+        "Respiración lenta o irregular"
+      ],
+      "actions": [
+        "Posición lateral de seguridad y quédate con la persona",
+        "Llama al 112 si no se despierta o respira débilmente",
+        "Avisa a emergencias si hubo alcohol, GHB u otros depresores"
+      ]
+    },
+    "effects": [
+      {
+        "label": "Desapego"
+      },
+      {
+        "label": "Entumecimiento"
+      },
+      {
+        "label": "Euforia"
+      },
+      {
+        "label": "Torpeza"
+      }
+    ]
+  },
+  "mxe": {
+    "key": "Unas 3× más fuerte que la ketamina y más lenta en subir: no la dosifiques nunca como ketamina.",
+    "dose": "Empieza con poco y espera una hora antes de tomar más.",
+    "prepare": "Pesa con una báscula de miligramos. Dura 3–6 h, con efectos posteriores hasta el día siguiente.",
+    "marginNote": "Sin datos de margen de seguridad; mucho más fuerte que la ketamina.",
+    "spacing": {
+      "value": "Rara vez",
+      "label": "semanas entre sesiones",
+      "text": "Como con la ketamina, el uso frecuente puede dañar la vejiga y crear dependencia."
+    },
+    "dependence": "Similar a la ketamina: consumo compulsivo con dosis frecuentes.",
+    "risks": [
+      {
+        "title": "Tensión arterial",
+        "text": "Aumenta el pulso y la tensión arterial."
+      },
+      {
+        "title": "Serotonina",
+        "text": "Arriesgado con MDMA, ISRS, tramadol y DXM."
+      },
+      {
+        "title": "Depresores",
+        "text": "Con alcohol, GHB u opioides: problemas para respirar."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "No se despierta",
+        "Agitación o confusión grave",
+        "Dolor en el pecho o pulso muy rápido"
+      ],
+      "actions": [
+        "Posición lateral de seguridad y quédate con la persona",
+        "Llama al 112 si no se despierta o tiene dolor en el pecho",
+        "Mantenla en calma y fresca"
+      ]
+    },
+    "effects": [
+      {
+        "label": "Desapego"
+      },
+      {
+        "label": "Euforia"
+      },
+      {
+        "label": "Estimulación"
+      },
+      {
+        "label": "Entumecimiento"
+      }
+    ]
+  },
+  "dxm": {
+    "key": "Solo productos donde el DXM sea el ÚNICO principio activo: el paracetamol añadido puede matar a estas dosis.",
+    "dose": "La dosis depende del peso corporal (mg/kg): con 70 kg, el rango común es 175–525 mg.",
+    "prepare": "Busca en la etiqueta paracetamol, antihistamínicos y guaifenesina. Nunca con antidepresivos.",
+    "spacing": {
+      "value": "2 semanas",
+      "label": "entre viajes",
+      "text": "Deja 1–2 semanas entre viajes para que se recuperen la tolerancia y la serotonina."
+    },
+    "dependence": "Tolerancia y consumo compulsivo registrados con el uso regular.",
+    "risks": [
+      {
+        "title": "Síndrome serotoninérgico",
+        "text": "Con ISRS, MDMA, IMAO o tramadol. Potencialmente mortal."
+      },
+      {
+        "title": "Metabolizadores lentos",
+        "text": "~1 de cada 10 personas elimina el DXM despacio: efectos mucho más fuertes y largos."
+      },
+      {
+        "title": "Sobrecalentamiento",
+        "text": "Además de náuseas y vómitos. Refréscate."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Temperatura alta, músculos rígidos",
+        "Agitación, confusión, convulsiones",
+        "Vómitos en posición tumbada"
+      ],
+      "actions": [
+        "Llama al 112",
+        "Refresca a la persona",
+        "Posición lateral de seguridad si hay somnolencia"
+      ]
+    },
+    "effects": [
+      {
+        "label": "Desapego"
+      },
+      {
+        "label": "Euforia con la música"
+      },
+      {
+        "label": "Visuales"
+      },
+      {
+        "label": "Náuseas"
+      }
+    ]
+  },
+  "nitrous": {
+    "key": "Siempre en globo y siéntate siempre. Nunca con máscara o bolsa, nunca directo de la bombona.",
+    "dose": "Un globo cada vez, respirando aire normal entre uno y otro.",
+    "prepare": "El gas directo del cartucho sale helado y quema los labios y la garganta: llena antes un globo.",
+    "spacing": {
+      "value": "Rara vez",
+      "label": "para proteger tus nervios",
+      "text": "El consumo intenso o frecuente agota la vitamina B12: entumecimiento y daño en los nervios."
+    },
+    "dependence": "Sobre todo psicológica; el consumo intenso repetido es frecuente.",
+    "risks": [
+      {
+        "title": "Desmayos y caídas",
+        "text": "Siéntate antes de inhalar."
+      },
+      {
+        "title": "Falta de oxígeno",
+        "text": "No uses nunca bolsas, máscaras ni espacios cerrados."
+      },
+      {
+        "title": "Daño en los nervios",
+        "text": "Hormigueo o entumecimiento de manos y pies: para y acude al médico."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Inconsciente",
+        "No respira con normalidad",
+        "Labios azules"
+      ],
+      "actions": [
+        "Lleva a la persona al aire fresco",
+        "Posición lateral de seguridad; llama al 112",
+        "RCP si no respira"
+      ]
+    },
+    "effects": [
+      {
+        "label": "Risas"
+      },
+      {
+        "label": "Distorsión del sonido"
+      },
+      {
+        "label": "Onírico"
+      },
+      {
+        "label": "Subidón breve"
+      }
+    ]
+  },
+  "amphetamines": {
+    "key": "Dolor en el pecho, confusión o temperatura muy alta son una emergencia: para y llama al 112.",
+    "dose": "La pureza varía muchísimo: empieza con poco y espera antes de tomar otra dosis.",
+    "prepare": "Come antes, planifica el sueño y bebe agua a sorbos. Usa tu propio tubo.",
+    "spacing": {
+      "value": "Días libres",
+      "label": "entre consumos",
+      "text": "Evita los días seguidos; duerme y come bien antes de la próxima vez. El bajón se acumula con cada día de consumo."
+    },
+    "dependence": "Moderada con speed, muy alta con metanfetamina (crystal meth).",
+    "risks": [
+      {
+        "title": "Corazón y sobrecalentamiento",
+        "text": "Corazón acelerado, tensión alta, golpe de calor al bailar."
+      },
+      {
+        "title": "Falta de sueño y paranoia",
+        "text": "Las sesiones largas pueden causar paranoia y psicosis."
+      },
+      {
+        "title": "Metanfetamina",
+        "text": "Mucho más fuerte, duradera y adictiva."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Dolor en el pecho, corazón acelerado o irregular",
+        "Temperatura muy alta",
+        "Agitación grave, paranoia, convulsiones"
+      ],
+      "actions": [
+        "Llama al 112 si hay dolor en el pecho, convulsiones o confusión",
+        "Refresca a la persona en un lugar tranquilo",
+        "Agua a sorbos, no a litros"
+      ]
+    },
+    "effects": [
+      {
+        "label": "Energía"
+      },
+      {
+        "label": "Concentración"
+      },
+      {
+        "label": "Locuacidad"
+      },
+      {
+        "label": "Corazón acelerado"
+      }
+    ]
+  },
+  "mdma": {
+    "key": "Lo que mata es el sobrecalentamiento: haz pausas, refréscate, bebe agua a sorbos y no tomes más.",
+    "dose": "Límite máximo: hombres 1,5 mg/kg (80 kg: 120 mg), mujeres 1,3 mg/kg (60 kg: 78 mg).",
+    "prepare": "Analízala (análisis de sustancias, Marquis + Simon). Las pastillas suelen llevar 150 mg o más: empieza con un cuarto o media.",
+    "spacing": {
+      "value": "3 meses",
+      "label": "entre consumos",
+      "text": "La serotonina necesita tiempo para recuperarse. Más a menudo significa efectos más flojos y bajones más duros."
+    },
+    "dependence": "El uso frecuente desgasta los efectos y el ánimo.",
+    "risks": [
+      {
+        "title": "Sobrecalentamiento",
+        "text": "Descansa del baile, refréscate y bebe a sorbos 300–500 ml de agua por hora."
+      },
+      {
+        "title": "Demasiada agua",
+        "text": "Beber litros de agua puede causar una hiponatremia mortal. A sorbos, no de golpe; las bebidas isotónicas ayudan."
+      },
+      {
+        "title": "Redosificar",
+        "text": "Más MDMA trae más calor, esfuerzo y bajón, no más magia."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Piel muy caliente, temperatura alta",
+        "Confusión, músculos rígidos, convulsiones",
+        "Colapso"
+      ],
+      "actions": [
+        "Llama al 112 y di que es MDMA",
+        "Refresca a la persona: sombra, paños húmedos, ventilador",
+        "No fuerces el agua; posición lateral de seguridad si no responde"
+      ]
+    },
+    "effects": [
+      {
+        "label": "Empatía"
+      },
+      {
+        "label": "Euforia"
+      },
+      {
+        "label": "Amor por la música"
+      },
+      {
+        "label": "Mandíbula apretada"
+      }
+    ]
+  },
+  "cocaine": {
+    "key": "El dolor en el pecho puede aparecer a cualquier edad: para y llama al 112. El alcohol la hace más tóxica para el corazón.",
+    "dose": "La pureza en Europa suele ser alta: empieza con una raya pequeña (20–30 mg) y espera 20 minutos.",
+    "prepare": "Usa tu propio tubo (hepatitis C). Enjuágate la nariz después. Analiza si hay adulterantes si puedes.",
+    "spacing": {
+      "value": "Días libres",
+      "label": "entre consumos",
+      "text": "El craving aparece rápido: evita los días seguidos y las maratones de toda la noche. Ponte un límite antes de empezar."
+    },
+    "dependence": "El efecto corto lleva a redosificar de forma compulsiva; con el crack, aún más.",
+    "risks": [
+      {
+        "title": "Corazón e ictus",
+        "text": "Dolor en el pecho, arritmia e ictus, incluso en gente joven."
+      },
+      {
+        "title": "Con alcohol",
+        "text": "Forma cocaetileno: más tóxico para el corazón y más duradero."
+      },
+      {
+        "title": "Redosificar",
+        "text": "Los efectos se pasan en 30–60 minutos y empujan a más y más rayas."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Dolor o presión en el pecho",
+        "Corazón acelerado o irregular",
+        "Temperatura muy alta, convulsiones, pánico"
+      ],
+      "actions": [
+        "Llama al 112 si hay dolor en el pecho o convulsiones",
+        "Mantén a la persona en calma y fresca",
+        "Posición lateral de seguridad si no responde"
+      ]
+    },
+    "effects": [
+      {
+        "label": "Energía"
+      },
+      {
+        "label": "Confianza"
+      },
+      {
+        "label": "Locuacidad"
+      },
+      {
+        "label": "Corazón acelerado"
+      }
+    ]
+  },
+  "caffeine": {
+    "key": "No midas nunca a ojo la cafeína pura en polvo: una sola cucharadita puede matar.",
+    "dose": "Café ≈ 80–100 mg · bebida energética ≈ 80 mg/250 ml · pastillas 100–200 mg.",
+    "prepare": "Lee la etiqueta de pastillas y bebidas energéticas, y suma todas las fuentes.",
+    "spacing": {
+      "value": "≤ 400 mg",
+      "label": "Al día",
+      "text": "Límite diario seguro de la EFSA en adultos (200 mg en el embarazo). Evítala en las 6 horas antes de dormir."
+    },
+    "dependence": "Dependencia física leve: dolor de cabeza por abstinencia.",
+    "risks": [
+      {
+        "title": "Corazón y ansiedad",
+        "text": "Palpitaciones, nerviosismo y pánico a dosis altas."
+      },
+      {
+        "title": "Polvo y pastillas",
+        "text": "Es fácil una sobredosis accidental."
+      },
+      {
+        "title": "Sueño",
+        "text": "Altera el sueño aunque te sientas bien."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Corazón acelerado o irregular",
+        "Vómitos, temblor",
+        "Confusión, convulsiones"
+      ],
+      "actions": [
+        "Llama al 112 si hay dolor en el pecho, corazón irregular o convulsiones",
+        "Llama siempre si hubo polvo o pastillas",
+        "Que deje la cafeína, descanse y beba agua a sorbos"
+      ]
+    },
+    "effects": [
+      {
+        "label": "Alerta"
+      },
+      {
+        "label": "Concentración"
+      },
+      {
+        "label": "Nerviosismo"
+      },
+      {
+        "label": "Mal sueño"
+      }
+    ]
+  },
+  "alcohol": {
+    "key": "¿No se despierta? Posición lateral de seguridad, llama al 112 y nunca dejes que «se le pase durmiendo».",
+    "dose": "1 unidad = 10 ml de alcohol puro: más o menos media pinta de cerveza o un chupito.",
+    "prepare": "Come antes, alterna con agua y ponte un límite. No conduzcas nunca.",
+    "spacing": {
+      "value": "≤ 14 unidades",
+      "label": "Por semana",
+      "text": "Repartidas en 3 días o más, con varios días sin alcohol cada semana (recomendación del Reino Unido)."
+    },
+    "dependence": "La abstinencia tras beber mucho a diario puede ser mortal.",
+    "risks": [
+      {
+        "title": "Depresores",
+        "text": "Con GHB, benzos, opioides o ketamina, la respiración puede pararse."
+      },
+      {
+        "title": "Asfixia",
+        "text": "Pon en posición lateral de seguridad a quien haya bebido muchísimo."
+      },
+      {
+        "title": "Accidentes y violencia",
+        "text": "Conductas de riesgo, caídas, ahogamientos y peleas."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "No se despierta",
+        "Respiración lenta o irregular",
+        "Piel fría, pálida o azulada; vómitos en estado inconsciente"
+      ],
+      "actions": [
+        "Posición lateral de seguridad, llama al 112",
+        "Quédate con la persona y abrígala",
+        "Ni café ni duchas frías"
+      ]
+    },
+    "effects": [
+      {
+        "label": "Relajación"
+      },
+      {
+        "label": "Sociabilidad"
+      },
+      {
+        "label": "Torpeza"
+      },
+      {
+        "label": "Lagunas"
+      }
+    ]
+  },
+  "ghb/gbl": {
+    "key": "Nunca con alcohol ni otros depresores: un poco de más y la respiración puede pararse.",
+    "dose": "Rangos para GHB puro. Los líquidos varían y el GBL es el doble de fuerte, más o menos: usa una jeringa oral y espera 2 horas o más.",
+    "prepare": "Apunta la hora de cada dosis o ponte un temporizador, y di a alguien de confianza qué has tomado.",
+    "spacing": {
+      "value": "Nunca a diario",
+      "label": "dependencia en semanas",
+      "text": "El uso diario puede causar dependencia en semanas; la abstinencia puede poner en peligro la vida: déjalo con ayuda médica."
+    },
+    "dependence": "Calificada de moderada en 2007, pero el uso diario lleva a una dependencia grave.",
+    "risks": [
+      {
+        "title": "Margen mínimo",
+        "text": "El paso de la euforia a la inconsciencia es muy pequeño."
+      },
+      {
+        "title": "Con alcohol",
+        "text": "Pérdida de conciencia y parada respiratoria."
+      },
+      {
+        "title": "El GBL quema",
+        "text": "No lo bebas nunca puro: dilúyelo y etiqueta la botella."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "No se despierta",
+        "Respiración con ronquidos o gorgoteo",
+        "Vómitos, agitación repentina, convulsiones"
+      ],
+      "actions": [
+        "Posición lateral de seguridad, llama al 112",
+        "Quédate con la persona: nunca dejes que «se le pase durmiendo»",
+        "Di a emergencias cuánto y cuándo"
+      ]
+    },
+    "effects": [
+      {
+        "label": "Euforia"
+      },
+      {
+        "label": "Sociabilidad"
+      },
+      {
+        "label": "Sueño"
+      },
+      {
+        "label": "Desmayo repentino"
+      }
+    ]
+  },
+  "opioids": {
+    "key": "No consumas nunca a solas y ten naloxona a mano: la respiración puede pararse en minutos.",
+    "dose": "La potencia varía 100× entre opioides (el fentanilo y los nitacenos actúan en microgramos) y la tolerancia baja tras unos días sin consumir.",
+    "prepare": "Analiza si hay fentanilo y nitacenos, y prueba siempre antes una dosis pequeña.",
+    "spacing": {
+      "value": "Usa menos",
+      "label": "Tras cualquier pausa",
+      "text": "La tolerancia baja en días. Tras una desintoxicación, hospital, prisión o pausa, usa mucho menos."
+    },
+    "dependence": "La dependencia física aparece en semanas de uso diario.",
+    "risks": [
+      {
+        "title": "La respiración se para",
+        "text": "Principal causa de muerte, mucho peor con alcohol, benzos o GHB."
+      },
+      {
+        "title": "Fentanilo y nitacenos",
+        "text": "Ocultos en heroína y pastillas falsas. Activos en microgramos."
+      },
+      {
+        "title": "Infecciones",
+        "text": "No compartas nunca agujas ni material: VIH, hepatitis C."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Pupilas diminutas",
+        "Labios azules o grises",
+        "No se despierta; respiración lenta o ausente, gorgoteo"
+      ],
+      "actions": [
+        "Llama al 112 y da naloxona; repite tras 2–3 min si hace falta",
+        "Ventilaciones de rescate o RCP; después, posición lateral de seguridad",
+        "Quédate: la naloxona puede dejar de actuar antes que el opioide"
+      ]
+    },
+    "effects": [
+      {
+        "label": "Euforia cálida"
+      },
+      {
+        "label": "Alivio del dolor"
+      },
+      {
+        "label": "Somnolencia"
+      },
+      {
+        "label": "Respiración lenta"
+      }
+    ]
+  },
+  "tramadol": {
+    "key": "Puede causar convulsiones, sobre todo por encima de 300 mg. Nunca más de 400 mg al día.",
+    "dose": "Efecto techo: más tramadol añade sobre todo riesgo de convulsiones, no más euforia.",
+    "prepare": "Evítalo con epilepsia, antidepresivos u otras sustancias serotoninérgicas.",
+    "marginNote": "Sin datos de margen de seguridad. Más riesgo de convulsiones por encima de ~300 mg; nunca más de 400 mg/día.",
+    "spacing": {
+      "value": "No a diario",
+      "label": "riesgo de dependencia",
+      "text": "El uso diario lleva a dependencia de opioides y a una abstinencia difícil."
+    },
+    "dependence": "Dependencia de opioides más una abstinencia como la de los antidepresivos.",
+    "risks": [
+      {
+        "title": "Convulsiones",
+        "text": "El riesgo sube con la dosis y con estimulantes."
+      },
+      {
+        "title": "Síndrome serotoninérgico",
+        "text": "Con ISRS, MDMA, IMAO o DXM."
+      },
+      {
+        "title": "Respiración",
+        "text": "Con alcohol, benzos u otros opioides."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Convulsiones",
+        "No se despierta; respiración lenta",
+        "Fiebre, agitación, músculos rígidos"
+      ],
+      "actions": [
+        "Llama al 112",
+        "Da naloxona si la respiración es lenta",
+        "Protege la cabeza durante la convulsión; después, posición lateral de seguridad"
+      ]
+    },
+    "effects": [
+      {
+        "label": "Alivio del dolor"
+      },
+      {
+        "label": "Euforia leve"
+      },
+      {
+        "label": "Náuseas"
+      },
+      {
+        "label": "Riesgo de convulsiones"
+      }
+    ]
+  },
+  "benzodiazepines": {
+    "key": "Nunca con alcohol, opioides o GHB. Tras un uso regular, no pares nunca de golpe.",
+    "dose": "La potencia varía 20× entre benzos: 0,5 mg de alprazolam ≈ 10 mg de diazepam.",
+    "prepare": "El «Xanax» falso y las pastillas de la calle suelen llevar benzos más fuertes. Empieza con una fracción y no tomes otra dosis.",
+    "spacing": {
+      "value": "2–4 semanas",
+      "label": "máximo si es a diario",
+      "text": "El uso diario de más de 2–4 semanas causa dependencia. Tras un uso regular, no pares nunca de golpe: reduce poco a poco."
+    },
+    "dependence": "La abstinencia tras un uso regular puede causar convulsiones.",
+    "risks": [
+      {
+        "title": "Respiración",
+        "text": "Con alcohol, opioides o GHB, la respiración puede pararse."
+      },
+      {
+        "title": "Lagunas",
+        "text": "Pérdida de memoria y conductas de riesgo; te afecta más de lo que notas."
+      },
+      {
+        "title": "Convulsiones por abstinencia",
+        "text": "Tras un uso regular. Reduce poco a poco con ayuda médica."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Mucha somnolencia o no se despierta",
+        "Respiración lenta y superficial",
+        "Confusión, habla pastosa"
+      ],
+      "actions": [
+        "Posición lateral de seguridad, llama al 112",
+        "Quédate con la persona",
+        "Da naloxona si tienes: las pastillas falsas pueden llevar opioides"
+      ]
+    },
+    "effects": [
+      {
+        "label": "Calma"
+      },
+      {
+        "label": "Sueño"
+      },
+      {
+        "label": "Pérdida de memoria"
+      },
+      {
+        "label": "Torpeza"
+      }
+    ]
+  },
+  "maois": {
+    "key": "El peligro está en la mezcla: MDMA, antidepresivos, estimulantes e incluso el queso curado pueden matar.",
+    "dose": "Antidepresivos con receta o preparados tradicionales (ayahuasca, ruda siria). No se usan solos de forma recreativa.",
+    "prepare": "Consulta cada sustancia y medicamento en la farmacia. Con IMAO irreversibles, evita alimentos ricos en tiramina (queso curado, embutidos).",
+    "marginNote": "Sin datos de margen de seguridad. El peligro está en las combinaciones, no en el IMAO solo.",
+    "spacing": {
+      "value": "2 semanas",
+      "label": "sigue activo tras dejarlo",
+      "text": "Los IMAO irreversibles siguen actuando hasta 2 semanas después de la última dosis. La harmala dura cerca de un día."
+    },
+    "dependence": "No son adictivos.",
+    "risks": [
+      {
+        "title": "Síndrome serotoninérgico",
+        "text": "Con MDMA, ISRS, DXM, tramadol o 5-MeO: a menudo mortal."
+      },
+      {
+        "title": "Crisis hipertensiva",
+        "text": "Con estimulantes o alimentos ricos en tiramina."
+      },
+      {
+        "title": "Ayahuasca",
+        "text": "Contiene IMAO: valen las mismas reglas."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Dolor de cabeza intenso",
+        "Fiebre, sudor, músculos rígidos",
+        "Confusión, tensión muy alta"
+      ],
+      "actions": [
+        "Llama al 112 de inmediato",
+        "Refresca a la persona",
+        "Di a emergencias qué IMAO y qué más se tomó"
+      ]
+    },
+    "effects": [
+      {
+        "label": "Mejor ánimo (semanas)"
+      },
+      {
+        "label": "Potencia otras sustancias"
+      },
+      {
+        "label": "Insomnio"
+      },
+      {
+        "label": "Interacción con alimentos"
+      }
+    ]
+  },
+  "ssris": {
+    "key": "No te saltes ni dejes nunca dosis para tomar otras sustancias. No mezcles nunca con IMAO, tramadol o DXM.",
+    "dose": "Antidepresivos con receta: tómalos según la pauta.",
+    "prepare": "Los ISRS atenúan la MDMA y los psicodélicos. Tomar más para compensar es peligroso.",
+    "spacing": {
+      "value": "Según la pauta",
+      "label": "No pares de golpe",
+      "text": "Parar de golpe puede causar síntomas de discontinuación: reduce poco a poco con tu médico."
+    },
+    "dependence": "No son adictivos, pero hay que dejarlos poco a poco.",
+    "risks": [
+      {
+        "title": "Síndrome serotoninérgico",
+        "text": "Con IMAO, tramadol, DXM o MDMA a dosis altas."
+      },
+      {
+        "title": "Efectos más flojos",
+        "text": "La MDMA se nota menos, lo que tienta a tomar más."
+      },
+      {
+        "title": "Otras interacciones",
+        "text": "El litio y la hierba de San Juan también interactúan."
+      }
+    ],
+    "overdose": {
+      "signs": [
+        "Agitación, sudor, fiebre",
+        "Espasmos o músculos rígidos",
+        "Corazón acelerado"
+      ],
+      "actions": [
+        "Llama al 112",
+        "Refresca a la persona",
+        "Suspende toda sustancia serotoninérgica"
+      ]
+    },
+    "effects": [
+      {
+        "label": "Mejor ánimo (semanas)"
+      },
+      {
+        "label": "Náuseas"
+      },
+      {
+        "label": "Atenúa la MDMA"
+      },
+      {
+        "label": "Cambios en el sueño"
+      }
+    ]
+  }
+}

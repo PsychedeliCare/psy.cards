@@ -1,0 +1,649 @@
+{
+  "meta": {
+    "title": "Chemsex: substaintí, éifeachtaí agus idirghníomhuithe",
+    "description": "Cur i láthair idirghníomhach le Uli Mühlan, University Psychiatric Clinics Basel."
+  },
+  "ui": {
+    "next": "Ar aghaidh",
+    "previous": "Siar",
+    "overview": "Forbhreathnú",
+    "fullscreen": "Lánscáileán",
+    "slide": "Sleamhnán {n} as {total}",
+    "slideShort": "Sleamhnán {n}",
+    "sources": "Foinsí",
+    "language": "Teanga",
+    "close": "Dún",
+    "home": "Téigh go psy.cards",
+    "hint": "Bog leis na saigheadeochracha. Osclaíonn ainm daite cárta."
+  },
+  "card": {
+    "alsoKnownAs": "Ainmneacha eile",
+    "effects": "Éifeachtaí",
+    "risks": "Rioscaí",
+    "onset": "Tús",
+    "duration": "Fad",
+    "minutes": "min",
+    "hours": "h",
+    "halfLife": "Leathré",
+    "timingSource": "Amanna: bunachar sonraí TripSit, luachanna garbha ó thuairiscí úsáideoirí.",
+    "related": "Gaolmhar",
+    "citedOn": "Sa chaint seo",
+    "readOriginal": "Oscail an bunleagan",
+    "authors": "Údair",
+    "publisher": "Foilsithe ag",
+    "paperKinds": {
+      "review": "Athbhreithniú",
+      "study": "Staidéar",
+      "guideline": "Treoirlíne",
+      "label": "Faisnéis oidis",
+      "database": "Bunachar sonraí",
+      "report": "Tuarascáil"
+    },
+    "affiliation": "Institiúid",
+    "affiliationThen": "Institiúid mar a foilsíodh",
+    "papers": "Páipéir sa chaint seo",
+    "speaker": "Cainteoir",
+    "author": "Taighde",
+    "orcid": "Próifíl ORCID",
+    "pairSource": "Measúnú ón gcaint seo. Níl an péire i gcairt TripSit.",
+    "why": "Cad a tharlaíonn",
+    "routes": {
+      "Oral": "slogtha",
+      "Insufflated": "tríd an tsrón",
+      "Smoked": "caite",
+      "Intravenous": "insteallta"
+    }
+  },
+  "groups": {
+    "vascular": "Téann i bhfeidhm ar fhuileadáin",
+    "medication": "Cógais"
+  },
+  "slides": {
+    "cover": {
+      "title": "Chemsex",
+      "kicker": "Leigheas andúile agus laghdú díobhála",
+      "sub": "Substaintí, éifeachtaí agus idirghníomhuithe",
+      "lead": "Rioscaí a thuiscint agus tacaíocht éifeachtach a thairiscint",
+      "start": "Tosaigh an cur i láthair",
+      "partners": "Eagraíochtaí páirteacha"
+    },
+    "what": {
+      "title": "Cad is chemsex ann?",
+      "sub": "Réamhrá ar úsáid substaintí i gcomhthéacs gnéis",
+      "parts": [
+        "Substaint",
+        "Gnéasacht",
+        "Comhthéacs"
+      ],
+      "meaning": {
+        "title": "Cad is brí leis?",
+        "items": [
+          "Úsáid substaintí síceaghníomhacha d'aon ghnó roimh ghnéas nó lena linn.",
+          "Go minic chun eispéiris ghnéis a threisiú nó a fhadú."
+        ]
+      },
+      "framing": {
+        "title": "An comhthéacs",
+        "items": [
+          "Is i measc fear a mbíonn gnéas acu le fir (MSM) is mó a rinneadh taighde air.",
+          "Ní hionann chemsex ann féin agus neamhord úsáide substaintí a bheith ar dhuine."
+        ]
+      },
+      "callout": "Is [togra taighde](paper-7) é diagnóis ar leith do chemsex in ICD-12, ní diagnóis bhunaithe."
+    },
+    "why": {
+      "title": "Cén fáth a mbíonn chemsex ag daoine?",
+      "sub": "Cúiseanna agus feidhmeanna síceasóisialta",
+      "body": {
+        "title": "Coirp",
+        "items": [
+          "Níos mó dúile agus staimine",
+          "Mothúcháin choirp níos láidre"
+        ]
+      },
+      "mind": {
+        "title": "Síceolaíoch",
+        "items": [
+          "Níos lú náire, imní agus srianta",
+          "Déileáil le mothúcháin dheacra"
+        ]
+      },
+      "social": {
+        "title": "Sóisialta",
+        "items": [
+          "Dlúthchaidreamh agus nasc",
+          "Muintearas, déileáil le strus mionlaigh"
+        ]
+      },
+      "callout": "Fiafraigh de gach duine cad iad a chúiseanna féin agus labhair leis faoi na hathruithe atá uaidh."
+    },
+    "survey": {
+      "title": "Dúil ghnéis agus dlúthchaidreamh mothúchánach",
+      "sub": "Athruithe féintuairiscithe faoi thionchar substaintí (Global Drug Survey 2013)",
+      "less": "Níos lú",
+      "more": "Níos mó",
+      "intimacy": "Dlúthchaidreamh mothúchánach",
+      "desire": "Dúil ghnéis",
+      "sort": "Sórtáil",
+      "sortAlpha": "Mar atá sa chaint",
+      "labels": {
+        "alcohol": "Eatánól (alcól)",
+        "cannabis": "Cannabas",
+        "cocaine": "Cócaon",
+        "ghb-gbl": "GHB/GBL",
+        "ketamine": "Céataimín",
+        "mdma": "MDMA",
+        "4-mmc": "Mephedrone (4-MMC)",
+        "methamphetamine": "Meatamfataimín",
+        "poppers": "Poppers",
+        "sildenafil": "Sildenafil (Viagra)"
+      },
+      "note": "Rátáilte ó −10 (laghdú mór) trí 0 (gan athrú) go +10 (méadú mór). Taispeánann an chairt −2 go +10. Ualaithe de réir líon na bhfreagraí, tábla forlíontach S3.",
+      "callout": "Féintuairiscí le líon an-éagsúil freagraí. Ní chruthaíonn siad gaol cúise ná go bhfuil úsáid sábháilte."
+    },
+    "classes": {
+      "title": "Cé na substaintí atá i gceist?",
+      "sub": "Substaintí clasaiceacha chemsex: meatamfataimín, mephedrone agus GHB/GBL",
+      "stimulants": {
+        "title": "Spreagthaigh",
+        "effect": "Fuinneamh, dúiseacht, uaireanta dlúthchaidreamh"
+      },
+      "depressants": {
+        "title": "Dúlagráin",
+        "effect": "Scaíth, laghdú ar an aithne"
+      },
+      "dissociatives": {
+        "title": "Díchomhcheangailtigh",
+        "effect": "Braistint athraithe ar an gcorp"
+      },
+      "vascular": {
+        "title": "Substaintí a théann i bhfeidhm ar fhuileadáin",
+        "effect": "Leathnú na bhfuileadán"
+      },
+      "cathinones": "Cathinones",
+      "pde5": "Coscairí PDE5",
+      "classic": "Clasaiceach",
+      "callout": "Tá difríochtaí réigiúnacha sna patrúin úsáide. Níl ópóidigh i measc na substaintí clasaiceacha chemsex."
+    },
+    "meth": {
+      "title": "Meatamfataimín",
+      "sub": "Crystal meth, Tina (C₁₀H₁₅N)",
+      "effects": {
+        "title": "Éifeachtaí",
+        "items": [
+          "Scaoiltear níos mó dopaimín agus noraidréanailín",
+          "Eofóir, níos mó fuinnimh agus scaoileadh srianta gnéis",
+          "Maireann i bhfad, níos lú tuirse"
+        ]
+      },
+      "risks": {
+        "title": "Rioscaí",
+        "items": [
+          "Fuileadáin chúngaithe, buille croí neamhrialta, róthéamh",
+          "Fadhbanna le héirí an bhoid (erection) in ainneoin dúil mhéadaithe",
+          "Dúil chráite láidir, easpa codlata, spleáchas agus síocóis"
+        ]
+      }
+    },
+    "cathinones": {
+      "title": "Cathinones sintéiseacha",
+      "sub": "2-MMC, 3-MMC (metaphedrone) agus 4-MMC (mephedrone)",
+      "toggle": "Suíomh an ghrúpa meitile",
+      "effects": {
+        "title": "Éifeachtaí",
+        "items": [
+          "Téann i bhfeidhm ar dhopaimín, noraidréanailín agus séireatoinin",
+          "Ag brath ar an tsubstaint, níos mó fuinnimh, eofóir agus dlúthchaidreamh",
+          "Spreagadh gnéis agus scaoileadh srianta"
+        ]
+      },
+      "risks": {
+        "title": "Rioscaí",
+        "items": [
+          "Dúil chráite láidir agus dáileoga breise arís is arís eile",
+          "Róthéamh, fadhbanna croí is fuileadán agus géarchéimeanna meabhairshláinte",
+          "Ró-ualú séireatoinine nuair a mheasctar iad. Is beag sonra atá ann faoi [2-MMC](2-mmc)."
+        ]
+      }
+    },
+    "pyrovalerones": {
+      "title": "“Monkey dust” agus “flakka”",
+      "sub": "Cathinones sintéiseacha an-chumhachtacha ón ngrúpa pyrrolidinophenone",
+      "ratio": "α-PVP, α-PHP agus MDPHP: thart ar dheich n-uaire níos cumhachtaí ná [cócaon](cocaine) chun iompróirí dopaimín agus noraidréanailín a chosc.",
+      "ratioNote": "Toradh saotharlainne (DAT/NET), ní comparáid dhíreach idir dáileoga ná éifeachtaí i ndaoine.",
+      "effects": {
+        "title": "Éifeachtaí agus comhthéacs gnéis",
+        "items": [
+          "Spreagadh láidir, eofóir agus níos mó fuinnimh",
+          "Uaireanta dúil ghnéis mhéadaithe agus scaoileadh srianta",
+          "Dúil chráite láidir agus dáileoga breise arís is arís eile"
+        ]
+      },
+      "risks": {
+        "title": "Rioscaí",
+        "items": [
+          "D'fhéadfadh éifeachtaí láidre a bheith ag méideanna beaga féin. Baol mór spleáchais.",
+          "Paranóia, siabhraidí agus síocóis",
+          "Strus ar an gcroí is na fuileadáin, róthéamh, taomanna agus easpa codlata"
+        ]
+      }
+    },
+    "alcohol": {
+      "title": "Eatánól (alcól)",
+      "sub": "Dúlagrán síceaghníomhach (C₂H₅OH)",
+      "effects": {
+        "title": "Éifeachtaí agus comhthéacs gnéis",
+        "items": [
+          "Neartaíonn sé comharthaí coscacha GABA san inchinn, i measc nithe eile.",
+          "Scaíth, níos lú srianta agus uaireanta níos mó dúil ghnéis",
+          "Le húsáid níos troime: suaimhniú, fadhbanna le héirí an bhoid agus le horgásam"
+        ]
+      },
+      "risks": {
+        "title": "Rioscaí",
+        "items": [
+          "Breithiúnas lagaithe agus cumas laghdaithe toiliú a thabhairt",
+          "Bearnaí cuimhne, cailliúint aithne agus spleáchas",
+          "Lagú análaithe nuair a mheasctar é le [GHB/GBL](ghb-gbl~alcohol), [ópóidigh](opioids~alcohol) nó [beinsidhé-asaipíní](alcohol~benzodiazepines)"
+        ]
+      },
+      "callout": "[Eatánól + cócaon](cocaine~alcohol): déanann an corp [cocaethylene](paper-16), meitibilít ghníomhach a mhéadaíonn an riosca cardashoithíoch tuilleadh."
+    },
+    "ghb": {
+      "title": "GHB, GBL agus 1,4-butanediol",
+      "sub": "Tiontaíonn an corp GBL agus 1,4-butanediol ina GHB",
+      "effects": {
+        "title": "Éifeachtaí",
+        "items": [
+          "Lagaíonn GHB an lárchóras néaróg (gabhdóir GABA-B).",
+          "Scaoileadh srianta, eofóir agus scaíth",
+          "Is féidir le difríochtaí beaga sa mhéid an éifeacht a athrú go mór."
+        ]
+      },
+      "risks": {
+        "title": "Rioscaí",
+        "items": [
+          "Cailliúint aithne agus análú atá contúirteach mall",
+          "Urlacan a análú isteach (asú)",
+          "Spleáchas. D'fhéadfadh an aistarraingt a bheith ina baol báis."
+        ]
+      }
+    },
+    "cocaineMdma": {
+      "title": "Cócaon agus MDMA",
+      "sub": "Dhá phróifíl éifeachta éagsúla",
+      "cocaine": {
+        "title": "Cócaon",
+        "art": "Cosc ar athghabháil",
+        "items": [
+          "Coisceann sé athghabháil dopaimín, noraidréanailín agus séireatoinine.",
+          "Eofóir, dúiseacht agus fuileadáin chúngaithe",
+          "Rioscaí: fadhbanna croí, sreabhadh fola laghdaithe, fadhbanna le héirí an bhoid"
+        ]
+      },
+      "mdma": {
+        "title": "MDMA",
+        "art": "Scaoileadh méadaithe",
+        "items": [
+          "Méadaíonn sé scaoileadh séireatoinine den chuid is mó.",
+          "Mothú níos láidre dlúthchaidrimh agus naisc",
+          "Rioscaí: róthéamh, sóidiam íseal san fhuil, siondróm séireatoinine"
+        ]
+      },
+      "combo": "An dá cheann le chéile"
+    },
+    "ketamine": {
+      "title": "Céataimín",
+      "sub": "Ainéistéiseach díchomhcheangailteach (C₁₃H₁₆ClNO)",
+      "effects": {
+        "title": "Éifeachtaí",
+        "items": [
+          "Blocálann sé an gabhdóir NMDA (córas glútamáite).",
+          "Mothú scartha ón gcorp, braistint athraithe",
+          "Níos lú péine á mothú"
+        ]
+      },
+      "risks": {
+        "title": "Rioscaí",
+        "items": [
+          "Gortuithe, toisc go mothaítear níos lú péine",
+          "Mearbhall treorach agus aithne lagaithe, spleáchas",
+          "Damáiste don lamhnán agus don chonair fuail le húsáid arís is arís eile"
+        ]
+      }
+    },
+    "poppers": {
+      "title": "Poppers",
+      "sub": "Nítrítí ailcile, mar amyl nitrite, isopropyl nitrite agus isobutyl nitrite",
+      "molecule": "Isopropyl nitrite",
+      "levelsTitle": "Tá roinnt leibhéal sóisialta ag baint le húsáid poppers",
+      "levels": [
+        "An duine aonair",
+        "Caidrimh",
+        "Pobal",
+        "Cúram / dlí"
+      ],
+      "levelsNote": "[Pepper et al.](paper-6): agallaimh cháilíochtúla le 15 MSM óga a bhfuil HIV orthu, níl siad ionadaíoch.",
+      "effects": {
+        "title": "Éifeachtaí",
+        "items": [
+          "Cosán NO: níos mó cGMP, rud a leathnaíonn na fuileadáin",
+          "Scaoileann siad an mhatán mhín (an sfinctéar anasach inmheánach san áireamh), “high” gearr"
+        ]
+      },
+      "risks": {
+        "title": "Rioscaí",
+        "items": [
+          "Titim i mbrú fola, titim i laige, croí ag rásaíocht, dónna ceimiceacha",
+          "D'fhéadfadh siad iompar ocsaigine san fhuil a lagú agus damáiste a dhéanamh don reitine."
+        ]
+      },
+      "callout": "[Ná measc poppers le coscairí PDE5](combo-poppers-pde5) (mar [Viagra](sildenafil) nó [Cialis](tadalafil))."
+    },
+    "pde5": {
+      "title": "Sildenafil agus tadalafil",
+      "sub": "Coscairí PDE5: Viagra agus Cialis",
+      "chart": "Comparáid leathré",
+      "effects": {
+        "title": "Éifeachtaí",
+        "items": [
+          "Cosc ar PDE5: bristear cGMP síos níos moille.",
+          "Feabhsaíonn siad sreabhadh fola chuig an mbod agus éirí an bhoid, ní mhéadaíonn siad an dúil ghnéis go díreach."
+        ]
+      },
+      "risks": {
+        "title": "Rioscaí",
+        "items": [
+          "Titim i mbrú fola agus suaitheadh radhairc",
+          "Bod ina sheasamh (erection) go pianmhar nó nach dtéann síos: faigh comhairle leighis, is éigeandáil é tar éis 4 huaire."
+        ]
+      },
+      "callout": "Ní eatramh iontaofa sábháilteachta é an leathré don [mheascán le poppers](combo-poppers-pde5)."
+    },
+    "opioids": {
+      "title": "Ópóidigh i gcomhthéacs gnéis",
+      "sub": "Tramadol agus ópóidigh eile",
+      "effects": {
+        "title": "Éifeachtaí agus cúiseanna",
+        "items": [
+          "Is féidir le [hópóidigh](opioids) moill a chur ar scaoileadh síl agus ar orgásam.",
+          "Coisceann [tramadol](tramadol) athghabháil séireatoinine agus noraidréanailín freisin.",
+          "Úsáid lasmuigh den cheadúnas (off-label) ar scaoileadh síl roimh am ([EAU](paper-10): tríú rogha, go cúramach)."
+        ]
+      },
+      "risks": {
+        "title": "Rioscaí",
+        "items": [
+          "Spleáchas agus lagú análaithe",
+          "D'fhéadfaí dúil ghnéis a chailleadh agus fadhbanna le héirí an bhoid a bheith ann san fhadtéarma",
+          "Le tramadol sa bhreis air sin: taomanna agus siondróm séireatoinine, go háirithe le substaintí séireatoinineacha."
+        ]
+      },
+      "callout": "Contúirteach go háirithe: ópóidigh in éineacht le [GHB/GBL](ghb-gbl~opioids), [alcól](opioids~alcohol) nó [beinsidhé-asaipíní](opioids~benzodiazepines)."
+    },
+    "stimPde5": {
+      "title": "Spreagthaigh + coscairí PDE5",
+      "sub": "Ní chosnaíonn éifeachtaí contrártha ar fhuileadáin ar rioscaí",
+      "stimulants": [
+        "Spreagthaigh",
+        "Gníomhaítear an córas néaróg struis",
+        "Cúngaíonn na fuileadáin",
+        "Méadaíonn an ráta croí agus an t-éileamh ar ocsaigin"
+      ],
+      "pde5": [
+        "Coscairí PDE5",
+        "Fanann cGMP gníomhach níos faide",
+        "Leathnaíonn na fuileadáin",
+        "Titeann friotaíocht na bhfuileadán"
+      ],
+      "callout": "[Ní chuireann na héifeachtaí a chéile ar ceal.](combo-stimulants-pde5) D'fhéadfadh strus breise a bheith ar an gcroí is na fuileadáin.",
+      "note": "Is beag sonra cliniciúil díreach atá ann faoi go leor de na meascáin seo."
+    },
+    "poppersPde5": {
+      "title": "Poppers + coscairí PDE5",
+      "sub": "Meascán contúirteach atá toirmiscthe ó thaobh leighis (contraindicated)",
+      "whyTitle": "An fáth a dtiteann an brú fola",
+      "flow": {
+        "poppers": "Poppers",
+        "pde5": "Sildenafil",
+        "more": "Déantar níos mó cGMP",
+        "slower": "Bristear cGMP síos níos moille",
+        "dilation": "Leathnú iomarcach na bhfuileadán",
+        "collapse": "Brú fola an-íseal (hipiteannas) / cliseadh imshruthaithe"
+      },
+      "chartTitle": "Tomhais chliniciúla (staidéar GTN)",
+      "chartSub": "Meánluach na titime uasta i mbrú fola (mmHg) i bhfir shláintiúla, GTN tar éis 1 uair",
+      "systolic": "Siostólach",
+      "diastolic": "Diastólach",
+      "placebo": "Plaicéabó + GTN",
+      "sildenafil": "Sildenafil + GTN",
+      "chartNote": "GTN = nitroglycerin (níotráit orgánach), ní poppers. Ní deir sé aon rud faoi eatraimh shábháilte idir úsáidí. Sonraí: [Oliver et al. (2009)](paper-9), tábla 1.",
+      "callout": "Ní chosnaíonn spreagthaigh a ghlactar ag an am céanna ar an titim i mbrú fola."
+    },
+    "interactions": {
+      "title": "Idirghníomhuithe eile",
+      "sub": "Substaintí a mheascadh agus idirghníomhuithe le cógais",
+      "rows": [
+        {
+          "title": "GHB + alcól, beinsidhé-asaipíní nó ópóidigh",
+          "text": "Lagú níos láidre ar an aithne agus ar an análú"
+        },
+        {
+          "title": "GHB + céataimín",
+          "text": "Aithne lagaithe, contúirt ó urlacan"
+        },
+        {
+          "title": "GHB + spreagthaigh",
+          "text": "Seans gur lú a thabharfar an suaimhniú faoi deara ar dtús"
+        },
+        {
+          "title": "Roinnt spreagthach / tramadol + MDMA",
+          "text": "Strus ar an gcroí is na fuileadáin nó ró-ualú séireatoinine, faoi seach"
+        },
+        {
+          "title": "Ritonavir / cobicistat + coscairí PDE5",
+          "text": "Briseadh síos níos moille; d'fhéadfadh leibhéil chógais a bheith níos airde"
+        }
+      ],
+      "callout": "[Ritonavir](combo-ritonavir-pde5): thart ar 11 oiread an ghnáthnochta iomláin do sildenafil. [Seiceáil gach cógas HIV ina cheann is ina cheann](paper-5)."
+    },
+    "harmReduction": {
+      "title": "Laghdú díobhála agus sláinte ghnéis",
+      "sub": "Glacadh le húsáid drugaí, le meas agus gan breithiúnas morálta",
+      "substances": {
+        "title": "Cosc a bhaineann le substaintí",
+        "items": [
+          "Bain úsáid as seiceáil drugaí agus trealamh steiriúil, labhair faoi mheascadh.",
+          "Fág am do shosanna agus téarnamh. Cuir rioscaí substaintí anaithnide san áireamh.",
+          "Tairg nalocsón agus oiliúint áit a bhféadfadh teagmháil le hópóidigh a bheith ann.",
+          "Spleáchas ar GHB: aistarraingt faoi mhaoirseacht leighis."
+        ]
+      },
+      "health": {
+        "title": "Sláinte ghnéis agus comhairleoireacht",
+        "items": [
+          "Labhair faoi thoiliú agus teorainneacha, i staideanna athraithe san áireamh.",
+          "Tairg tástálacha HIV agus ionfhabhtuithe gnéas-tarchurtha eile.",
+          "Cuir PrEP (cosc HIV) agus PEP (cóir éigeandála chun HIV a chosc) ar fáil.",
+          "Bíodh meas agat ar spriocanna an duine, tairg tacaíocht atá furasta a fháil."
+        ]
+      }
+    },
+    "emergency": {
+      "title": "Éigeandáil a aithint agus gníomhú i gceart",
+      "sub": "Bí ag faire amach do na comharthaí rabhaidh seo",
+      "signs": [
+        "Ní féidir an duine a dhúiseacht",
+        "Análú neamhghnách",
+        "Pian sa chliabhrach",
+        "Taom",
+        "Róthéamh tromchúiseach"
+      ],
+      "call": "Glao éigeandála",
+      "countries": [
+        "An Eilvéis",
+        "An Ghearmáin"
+      ],
+      "breathing": {
+        "title": "Gan aithne, ag análú mar is gnách",
+        "items": [
+          "Staid téarnaimh",
+          "Seiceáil an análú go rialta",
+          "Ná fág an duine ina aonar, fan le cabhair."
+        ]
+      },
+      "notBreathing": {
+        "title": "Gan análú mar is gnách",
+        "items": [
+          "Tosaigh athbheochan láithreach.",
+          "Faigh AED agus lean a threoracha.",
+          "Má tá amhras ann faoi ópóidigh, tabhair nalocsón freisin má tá sé ar fáil."
+        ]
+      },
+      "callout": "Inis do na seirbhísí éigeandála faoi na substaintí. Ní ghlacann nalocsón áit an ghlao éigeandála ná áit na hathbheochana."
+    },
+    "practice": {
+      "title": "Cad is brí leis seo sa chleachtas?",
+      "sub": "Príomhphointí do sheirbhísí andúile agus comhairleoireacht",
+      "items": [
+        {
+          "title": "Tuig na cúiseanna",
+          "text": "Freastalaíonn chemsex ar riachtanais éagsúla ghnéis agus shíceasóisialta."
+        },
+        {
+          "title": "Déan idirdhealú idir rioscaí",
+          "text": "Cuir an tsubstaint, an duine, an cás agus an meascadh san áireamh le chéile."
+        },
+        {
+          "title": "Aithin meascáin chontúirteacha",
+          "text": "Ní chuireann éifeachtaí a chéile ar ceal. Tá [poppers + coscairí PDE5](combo-poppers-pde5) toirmiscthe ó thaobh leighis."
+        },
+        {
+          "title": "Déan cabhair inrochtana",
+          "text": "Bíonn sé níos éasca cúram a fháil nuair a ghlactar le daoine agus nuair a labhraítear go hoscailte."
+        }
+      ]
+    },
+    "sources": {
+      "title": "Foinsí eolaíocha",
+      "sub": "Athbhreithnithe, staidéir, faisnéis oidis agus treoirlínte",
+      "further": "Tuilleadh léitheoireachta"
+    }
+  },
+  "substances": {
+    "methamphetamine": {
+      "name": "Meatamfataimín",
+      "aliases": "Crystal meth, Tina"
+    },
+    "2-mmc": {
+      "name": "2-MMC",
+      "aliases": "2-Methylmethcathinone"
+    },
+    "3-mmc": {
+      "name": "3-MMC",
+      "aliases": "Metaphedrone"
+    },
+    "4-mmc": {
+      "name": "4-MMC",
+      "aliases": "Mephedrone"
+    },
+    "mdpv": {
+      "name": "MDPV",
+      "aliases": "Methylenedioxypyrovalerone"
+    },
+    "a-pvp": {
+      "name": "α-PVP",
+      "aliases": "Flakka"
+    },
+    "a-php": {
+      "name": "α-PHP",
+      "aliases": "PV-7"
+    },
+    "mdphp": {
+      "name": "MDPHP",
+      "aliases": "Monkey dust"
+    },
+    "gbl": {
+      "name": "GBL",
+      "aliases": "γ-Butyrolactone"
+    },
+    "bdo": {
+      "name": "1,4-Butanediol",
+      "aliases": "BDO, 1,4-BD"
+    },
+    "poppers": {
+      "name": "Poppers",
+      "aliases": "Nítrítí ailcile: amyl, isopropyl, isobutyl nitrite"
+    },
+    "sildenafil": {
+      "name": "Sildenafil",
+      "aliases": "Viagra"
+    },
+    "tadalafil": {
+      "name": "Tadalafil",
+      "aliases": "Cialis"
+    }
+  },
+  "combos": {
+    "combo-poppers-pde5": {
+      "a": "Poppers",
+      "b": "Coscairí PDE5",
+      "status": "Toirmiscthe ó thaobh leighis",
+      "lead": "Meascán contúirteach atá toirmiscthe ó thaobh leighis (contraindicated).",
+      "points": [
+        "Poppers: déantar níos mó cGMP.",
+        "Coscairí PDE5: bristear cGMP síos níos moille.",
+        "D'fhéadfadh brú fola an-íseal (hipiteannas) agus cliseadh imshruthaithe teacht as leathnú iomarcach na bhfuileadán."
+      ],
+      "note": "Ní eatramh iontaofa sábháilteachta é an leathré. Ní chosnaíonn spreagthaigh a ghlactar ag an am céanna ar an titim i mbrú fola."
+    },
+    "combo-stimulants-pde5": {
+      "a": "Spreagthaigh",
+      "b": "Coscairí PDE5",
+      "status": "D'fhéadfadh strus breise a bheith ann",
+      "lead": "Ní chosnaíonn éifeachtaí contrártha ar fhuileadáin ar rioscaí.",
+      "points": [
+        "Spreagthaigh: cúngaíonn na fuileadáin, méadaíonn an ráta croí agus an t-éileamh ar ocsaigin.",
+        "Coscairí PDE5: leathnaíonn na fuileadáin, titeann friotaíocht na bhfuileadán.",
+        "Ní chuireann na héifeachtaí a chéile ar ceal."
+      ],
+      "note": "Is beag sonra cliniciúil díreach atá ann faoi go leor de na meascáin seo."
+    },
+    "combo-ritonavir-pde5": {
+      "a": "Ritonavir / cobicistat",
+      "b": "Coscairí PDE5",
+      "status": "D'fhéadfadh leibhéil chógais a bheith níos airde",
+      "lead": "Moillíonn cógais HIV a bhfuil ritonavir nó cobicistat iontu briseadh síos na gcoscairí PDE5.",
+      "points": [
+        "Ritonavir: thart ar 11 oiread an ghnáthnochta iomláin do sildenafil.",
+        "Seiceáil gach cógas HIV ina cheann is ina cheann."
+      ],
+      "note": "Taispeánann bunachar sonraí University of Liverpool idirghníomhuithe na gcógas HIV aonair."
+    }
+  },
+  "papers": {
+    "1": "Forbhreathnú ar chógaseolaíocht chliniciúil na substaintí a úsáidtear i chemsex. Glactar an chuid is mó acu i meascáin, rud a d'fhéadfadh cur le ró-ualú séireatoinine, taomanna agus idirghníomhuithe. Iarrann an fhoireann níos lú stiogma, agus tacaíocht leighis, shíceolaíoch agus shóisialta.",
+    "2": "Ceisteanna agus freagraí do ghairmithe sláinte: cad is chemsex ann, cé na substaintí atá i gceist, agus conas an t-ábhar a tharraingt anuas gan breithiúnas.",
+    "3": "Faisnéis oidis oifigiúil na Stát Aontaithe do sildenafil. Liostaíonn sí níotráití mar fhritásc (contraindication) agus cuireann sí síos ar an méadú mór ar an nochtadh do sildenafil nuair a ghlactar le ritonavir é.",
+    "4": "Athbhreithniú ar éifeachtaí, nimhiú, brath agus aistarraingt GHB. Tiontaítear GBL agus 1,4-butanediol ina GHB go tapa. Níl aon fhrithnimh éifeachtach ann. D'fhéadfadh caoinfhulaingt, spleáchas agus aistarraingt a bheith ann tar éis úsáid rialta fhada.",
+    "5": "Bunachar sonraí atá saor in aisce do chách chun idirghníomhuithe idir cógais HIV agus drugaí eile a sheiceáil ceann ar cheann.",
+    "6": "Agallaimh cháilíochtúla le 15 MSM óga a bhfuil HIV orthu. Braitheann úsáid poppers, agus an bealach a n-úsáidtear iad, ar fhachtóirí pearsanta, idirphearsanta, pobail agus córais.",
+    "7": "Athbhreithniú insinte a mholann chemsex mar aonán diagnóiseach ann féin agus a leagann amach critéir shealadacha do ICD-12 amach anseo. Níl aon sainmhíniú comhaontaithe ann go fóill.",
+    "8": "Staidéar le 150 fear: mhéadaigh tadalafil an titim i mbrú fola ó nitroglycerin fós 24 uair tar éis na dáileoige deiridh; ó 48 uair amach níorbh fhéidir aon difríocht a thomhas. Nitroglycerin a tástáladh, ní poppers, mar sin ní shuíonn sé eatramh sábháilte.",
+    "9": "Dhá staidéar faoi rialú plaicéabó ar sildenafil agus nitroglycerin (GTN). I bhfir shláintiúla thit an brú fola níos mó ná le plaicéabó ag 1 uair; i bhfir a raibh aingíne orthu bhí an t-idirghníomhú inbhraite ar feadh suas le 8 n-uaire.",
+    "10": "Treoirlíne Eorpach ar neamhoird scaoilte síl, le moltaí chun scaoileadh síl roimh am a chóireáil.",
+    "11": "Faisnéis oidis oifigiúil na Stát Aontaithe do tramadol, le rabhaidh faoi lagú análaithe, taomanna agus siondróm séireatoinine.",
+    "12": "Algartam Eilvéiseach do bhuntacaíocht beatha agus úsáid dífhibrileora (AED).",
+    "13": "Measúnú nuashonraithe ar dhíobháil cathinones sintéiseacha ón Advisory Council on the Misuse of Drugs sa Ríocht Aontaithe.",
+    "14": "Staidéar saotharlainne in ullmhóidí inchinne francach agus i lucha: blocálann α-PVP iompróirí dopaimín agus noraidréanailín chomh láidir le MDPV, a bheag nó a mhór.",
+    "15": "Eolas do ghairmithe sláinte faoi idirghníomhuithe rioscúla idir alcól agus cógais.",
+    "16": "Athbhreithniú córasach: tá baint ag cócaon in éineacht le halcól le mortlaíocht níos airde ná cócaon leis féin. Tá baint ag cocaethylene, a dhéantar sa phróiseas, le damáiste do mhatán an chroí agus stad croí.",
+    "17": "Suirbhé ar líne le 22,289 rannpháirtí. Bíonn gnéas faoi thionchar substaintí ag fir agus mná de gach claonadh gnéis. Alcól, cannabas agus MDMA is minice a ainmníodh."
+  },
+  "people": {
+    "muehlan": {
+      "role": "Compánach téarnaimh EX-IN / oibrí piarthacaíochta",
+      "text": "Cainteoir, “Chemsex: substaintí, éifeachtaí agus idirghníomhuithe”, University Psychiatric Clinics Basel."
+    }
+  }
+}

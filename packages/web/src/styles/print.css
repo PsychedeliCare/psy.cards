@@ -1177,6 +1177,7 @@ html[data-color-scheme="light"] .print-header .print-molecule {
 
 .print-gallery-locales {
   display: inline-flex;
+  flex-wrap: wrap;
   gap: 4px;
   padding: 3px;
   border-radius: 10px;
@@ -1229,14 +1230,14 @@ html[data-color-scheme="light"] .print-header .print-molecule {
   min-width: 0;
 }
 
-.print-gallery-item h2 {
+.print-gallery-item > h2 {
   margin: 0;
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.02em;
 }
 
-.print-gallery-item h2 span {
+.print-gallery-item > h2 span {
   color: var(--color-fg-mute);
   font-weight: 500;
 }
@@ -1403,7 +1404,7 @@ html[data-color-scheme="light"] .print-header .print-molecule {
   outline-offset: -0.35mm;
 }
 
-.print-gallery-item h2 {
+.print-gallery-item > h2 {
   display: flex;
   flex-wrap: wrap;
   align-items: center;

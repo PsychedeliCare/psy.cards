@@ -30,6 +30,10 @@ const landings = [
   { id: "FR", code: "FR", label: "Français" },
   { id: "DE", code: "DE", label: "Deutsch" },
   { id: "IT", code: "IT", label: "Italiano" },
+  { id: "ES", code: "ES", label: "Español" },
+  { id: "PT", code: "PT", label: "Português" },
+  { id: "PL", code: "PL", label: "Polski" },
+  { id: "IE", code: "GA", label: "Gaeilge" },
 ].map((landing) => {
   const country = map.countries.find((c) => c.id === landing.id)!;
   return { ...landing, left: pct(country.x, map.width), top: pct(country.y, map.height) };

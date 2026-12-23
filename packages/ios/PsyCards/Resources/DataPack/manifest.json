@@ -1,12 +1,16 @@
 {
   "version": 2,
-  "contentHash": "841b9b3cff2f63c06ddeb2f41bbf0331cde708a2887407156fda70dba89733ea",
-  "generatedAt": "2026-12-22T12:47:23.447Z",
+  "contentHash": "58afa542bc5eeee016405ea118a10166b519a647f473d3d27ee4cfc6b494062e",
+  "generatedAt": "2026-12-23T16:10:46.310Z",
   "locales": [
     "en",
     "fr",
     "de",
-    "it"
+    "it",
+    "es",
+    "pt",
+    "pl",
+    "ga"
   ],
   "substanceCount": 37,
   "coreSubstanceCount": 25,
@@ -17,24 +21,24 @@
   "timezoneCount": 518,
   "files": {
     "en/substances.json": {
-      "sha256": "70d09c4bc89b5013cb20b311261de036054a7e19dbc8c696ce53918e90acd76c",
-      "size": 111120,
-      "url": "/datapack/files/en__substances.70d09c4b.json"
+      "sha256": "5d93c5bc1acb5a83c65ac7acd03c1dacff16607f7e336848f6e61006e60b6152",
+      "size": 111086,
+      "url": "/datapack/files/en__substances.5d93c5bc.json"
     },
     "en/combos.json": {
-      "sha256": "b7c47adc1902cd6e763a1bcafbd0fc20dd890398144ff0079da355c187172897",
-      "size": 1155003,
-      "url": "/datapack/files/en__combos.b7c47adc.json"
+      "sha256": "93bc87db2dd227b64b76b07e6f1bbdba76908c3f29b211b57bfc93c192393a39",
+      "size": 1155286,
+      "url": "/datapack/files/en__combos.93bc87db.json"
     },
     "en/cards.json": {
-      "sha256": "73c15d6e6bc942c42b9b36babe21914ffccd6605ea383a449d2af7b9f3db52cd",
-      "size": 1571418,
-      "url": "/datapack/files/en__cards.73c15d6e.json"
+      "sha256": "349a0c886bc9360dec3e8bf81bf648dfd2066169551f97ca1084708714b6d72d",
+      "size": 1572388,
+      "url": "/datapack/files/en__cards.349a0c88.json"
     },
     "en/effects.json": {
-      "sha256": "02bfc279f1d49974b59e6940591303e1fc2d07cb7fc2c533ca02c566f890a28e",
-      "size": 197161,
-      "url": "/datapack/files/en__effects.02bfc279.json"
+      "sha256": "21f8be048b399f163f655dddc122832a30fb734a1c714bd7a12c00e08d12941e",
+      "size": 196932,
+      "url": "/datapack/files/en__effects.21f8be04.json"
     },
     "en/meta.json": {
       "sha256": "b90f76c19bed571dfd0c0d6bf3bc74737e48eafbd2b367430e60acd360cf106a",
@@ -42,29 +46,29 @@
       "url": "/datapack/files/en__meta.b90f76c1.json"
     },
     "en/ui.json": {
-      "sha256": "187464d75ceb52fd098904953021ec9fe99eccb4a058b8e39e34c62e829ee62e",
-      "size": 44097,
-      "url": "/datapack/files/en__ui.187464d7.json"
+      "sha256": "c6f4c560cfbdbd258947838f72a3395c78366b720f0f422d81fc6c979a8253ba",
+      "size": 44277,
+      "url": "/datapack/files/en__ui.c6f4c560.json"
     },
     "fr/substances.json": {
-      "sha256": "7f6b30548bd2ba6afa97322ad883c2e0c171258b9796f34fdb75c4684c6e4942",
-      "size": 114836,
-      "url": "/datapack/files/fr__substances.7f6b3054.json"
+      "sha256": "59fa29f27bd3d4150591918fe95a4e49ff844881871598271fb26d29f8bdebc4",
+      "size": 114830,
+      "url": "/datapack/files/fr__substances.59fa29f2.json"
     },
     "fr/combos.json": {
-      "sha256": "fd1f87e37718c38632bc078311d1b915879c5c1e4e888d16008a9436222aa500",
-      "size": 1200751,
-      "url": "/datapack/files/fr__combos.fd1f87e3.json"
+      "sha256": "91181e259b4f1fad58e273d52ea7eab897c45cd0880f9353cc293d20d575f971",
+      "size": 1201111,
+      "url": "/datapack/files/fr__combos.91181e25.json"
     },
     "fr/cards.json": {
-      "sha256": "6df2495f04ea3951d9646b41b11b746baa2ac1eb65d92c200da04bb37d713857",
-      "size": 1610686,
-      "url": "/datapack/files/fr__cards.6df2495f.json"
+      "sha256": "105908c1ae7c207294b35cda003b4ea621fd58164488bb0aaf94bff65d68d1ab",
+      "size": 1611739,
+      "url": "/datapack/files/fr__cards.105908c1.json"
     },
     "fr/effects.json": {
-      "sha256": "b9915dc0f463717d5663c718b0cf3b892fec004ffc477befcc6f4e841957d458",
-      "size": 201953,
-      "url": "/datapack/files/fr__effects.b9915dc0.json"
+      "sha256": "2c5a32265f665beae1c411cb185e9f1c53df52e891b09a0d55f72df7666d4504",
+      "size": 201727,
+      "url": "/datapack/files/fr__effects.2c5a3226.json"
     },
     "fr/meta.json": {
       "sha256": "068516a2efcd8667debb1a3c9d0b6a31042dcc768639355be14fbe6546a353c3",
@@ -72,29 +76,29 @@
       "url": "/datapack/files/fr__meta.068516a2.json"
     },
     "fr/ui.json": {
-      "sha256": "256fefd254f282b473efb916c13cd0fbaedb9f4581f1476deaf6d6e83301a57d",
-      "size": 48697,
-      "url": "/datapack/files/fr__ui.256fefd2.json"
+      "sha256": "182192af9d1735a602cdf04eab825b5a0374e843ed81f49c25876ccbfec204d7",
+      "size": 48906,
+      "url": "/datapack/files/fr__ui.182192af.json"
     },
     "de/substances.json": {
-      "sha256": "324e1a7f9f900de28a46f1cce3bd3e4eaa584b8c78e3d12e2492000aa9436d48",
-      "size": 113164,
-      "url": "/datapack/files/de__substances.324e1a7f.json"
+      "sha256": "c9e7a1f723e378e1c38a421c8648fef48c11af3c82e3e638b4b98663d2ba8f6e",
+      "size": 113168,
+      "url": "/datapack/files/de__substances.c9e7a1f7.json"
     },
     "de/combos.json": {
-      "sha256": "c5c62d5eb35521d379df044e54bb48e6da347c8c219a77fcf6beb06f1bd76432",
-      "size": 1192142,
-      "url": "/datapack/files/de__combos.c5c62d5e.json"
+      "sha256": "955bd1fa5595accf39fd01fb92eb81a66ffd7eecdf438b584814557f3b01dd40",
+      "size": 1192415,
+      "url": "/datapack/files/de__combos.955bd1fa.json"
     },
     "de/cards.json": {
-      "sha256": "6b7e5882cf5531b59b63d8d17f024aea50e30a46025265019ac3349dc325abcf",
-      "size": 1597811,
-      "url": "/datapack/files/de__cards.6b7e5882.json"
+      "sha256": "0f3826adacef8aa1e22620286b6dae7b8833305679c3361330037f1a688303fd",
+      "size": 1598476,
+      "url": "/datapack/files/de__cards.0f3826ad.json"
     },
     "de/effects.json": {
-      "sha256": "93e298508cd02be1417b4110a85c366202989cde77f0f88c417ab11cc3268fd2",
-      "size": 200290,
-      "url": "/datapack/files/de__effects.93e29850.json"
+      "sha256": "2218ff18b24bb866f73d2c36fff8ed0b91012a4df1e3c0ef3f6f0953aa4ac435",
+      "size": 200002,
+      "url": "/datapack/files/de__effects.2218ff18.json"
     },
     "de/meta.json": {
       "sha256": "58385473cf81e24118e13ba9cf9a46e33ae2970a15a275c2251b0c49b29e8b21",
@@ -102,29 +106,29 @@
       "url": "/datapack/files/de__meta.58385473.json"
     },
     "de/ui.json": {
-      "sha256": "144f5b8530b46000c2960ee896ed20b485e4a6048e7bbc6b909258e5a2815cfe",
-      "size": 46686,
-      "url": "/datapack/files/de__ui.144f5b85.json"
+      "sha256": "7efd9165d24e832dc0c88b014b5caea40222dbb0578dfd99f910ccd9c23810f0",
+      "size": 46871,
+      "url": "/datapack/files/de__ui.7efd9165.json"
     },
     "it/substances.json": {
-      "sha256": "96646c667d4d4e01ce4d6d073ffc14ec6d2736358d2fb416e2f554b4d2249ee5",
-      "size": 112844,
-      "url": "/datapack/files/it__substances.96646c66.json"
+      "sha256": "96890f600854dd44ff7df9dce7a977f1037502814161d46cd76aff796ce138c4",
+      "size": 112842,
+      "url": "/datapack/files/it__substances.96890f60.json"
     },
     "it/combos.json": {
-      "sha256": "68eae2aa646d19e5d61885d1dfce8d18ab58be3c70ee85877adf339b620e21f9",
-      "size": 1177421,
-      "url": "/datapack/files/it__combos.68eae2aa.json"
+      "sha256": "276b446468938a4ef5dc258eb409c36f7e7a08421eeca8e41817fe07f3ef82ba",
+      "size": 1177654,
+      "url": "/datapack/files/it__combos.276b4464.json"
     },
     "it/cards.json": {
-      "sha256": "f49e9eec15c9a440f194f68d8f8c513aab6f3e2e2d1d5be356f2fe7f18a8aa96",
-      "size": 1591766,
-      "url": "/datapack/files/it__cards.f49e9eec.json"
+      "sha256": "78abd7787e2674346d37ab4aac43c8bb3519a7f75452c3a5f88e241118787e3a",
+      "size": 1592907,
+      "url": "/datapack/files/it__cards.78abd778.json"
     },
     "it/effects.json": {
-      "sha256": "6edc223b7b318ebfd19672e5ce5b01b8000a248b025eb56d3ebd326f4a4d3ce7",
-      "size": 199231,
-      "url": "/datapack/files/it__effects.6edc223b.json"
+      "sha256": "3f33775570bd3776d9e7ab539bcf2b912473320333fc3748a5af486f30b4c599",
+      "size": 199022,
+      "url": "/datapack/files/it__effects.3f337755.json"
     },
     "it/meta.json": {
       "sha256": "bbdbefc894fee5b57177bab359671f33d8c807c668e8f58ced8116ea9169b47e",
@@ -132,14 +136,134 @@
       "url": "/datapack/files/it__meta.bbdbefc8.json"
     },
     "it/ui.json": {
-      "sha256": "527f6bf32f6e3d1eedf43eb525b35419ffc434ad7a824dc7101d9da9a5918a7c",
-      "size": 46522,
-      "url": "/datapack/files/it__ui.527f6bf3.json"
+      "sha256": "dd738bfcbf66e9632153ce1eab63dba9c103739c5a653a126b28fad964fd0b3e",
+      "size": 46719,
+      "url": "/datapack/files/it__ui.dd738bfc.json"
+    },
+    "es/substances.json": {
+      "sha256": "f7a067646394b171613403dc7152001a59dfcaf1b0d05b4f3eff7dd4d995e116",
+      "size": 114173,
+      "url": "/datapack/files/es__substances.f7a06764.json"
+    },
+    "es/combos.json": {
+      "sha256": "d298c38e44bc025fe0eb10ae3f5c420dac2945dd191900df74babab842bff78b",
+      "size": 1180803,
+      "url": "/datapack/files/es__combos.d298c38e.json"
+    },
+    "es/cards.json": {
+      "sha256": "6038e5ace37809c4ec7d926150524aab2f9bccefa03897f4de906f30253926e3",
+      "size": 1598658,
+      "url": "/datapack/files/es__cards.6038e5ac.json"
+    },
+    "es/effects.json": {
+      "sha256": "ed1b03f6d95eeff31cffc2f95ef3fa2a1d11e52b6866fc95f477c462dd755b0b",
+      "size": 197690,
+      "url": "/datapack/files/es__effects.ed1b03f6.json"
+    },
+    "es/meta.json": {
+      "sha256": "9198a5a0146d884926d6a8db536b1e2441301ce0e6c540ce0a657b17d6da65bf",
+      "size": 1167,
+      "url": "/datapack/files/es__meta.9198a5a0.json"
+    },
+    "es/ui.json": {
+      "sha256": "b46f8e67a995c48f2729b232dc19b2a7116900ec91bdcb57257b3a456fd2f36d",
+      "size": 48640,
+      "url": "/datapack/files/es__ui.b46f8e67.json"
+    },
+    "pt/substances.json": {
+      "sha256": "37092a50be1af1ae00b2572cf3bf2487608e8a5a6bdb567a60182d0c43e5f437",
+      "size": 113937,
+      "url": "/datapack/files/pt__substances.37092a50.json"
+    },
+    "pt/combos.json": {
+      "sha256": "62121e77b83183bf44cf739cd5712fb09dae94077397d83d423106433f4e2ba6",
+      "size": 1177296,
+      "url": "/datapack/files/pt__combos.62121e77.json"
+    },
+    "pt/cards.json": {
+      "sha256": "f09ef42647851730175443098595f3f00346ebe273a988e63a63a507a2219f0d",
+      "size": 1598584,
+      "url": "/datapack/files/pt__cards.f09ef426.json"
+    },
+    "pt/effects.json": {
+      "sha256": "4fc9998ebff2c39fe464ec5804795855e216eeec8421528b523faed5c5154594",
+      "size": 198615,
+      "url": "/datapack/files/pt__effects.4fc9998e.json"
+    },
+    "pt/meta.json": {
+      "sha256": "1f5a9e812cc847782c4de0cb798921d7b7091b9ad66b34247c0c0773736ff4c2",
+      "size": 1165,
+      "url": "/datapack/files/pt__meta.1f5a9e81.json"
+    },
+    "pt/ui.json": {
+      "sha256": "95db799963b56f6a13fefdc57044c407b262a37a14b1cd21dbff46e9184ece2d",
+      "size": 48293,
+      "url": "/datapack/files/pt__ui.95db7999.json"
+    },
+    "pl/substances.json": {
+      "sha256": "ccc5a9d3532c0acec97e604e956f7fc2fb043b8bfe7f95c2b7f3c14cba2091a3",
+      "size": 113958,
+      "url": "/datapack/files/pl__substances.ccc5a9d3.json"
+    },
+    "pl/combos.json": {
+      "sha256": "9276c80eb2444279f78376b5879c5e180ec9012be0648f33e6c6f2c107c1d6af",
+      "size": 1181424,
+      "url": "/datapack/files/pl__combos.9276c80e.json"
+    },
+    "pl/cards.json": {
+      "sha256": "25fe9b17f7ac1e5c8abb3574e6e1040b2812846f95e69abc1e81b5fc4a81563e",
+      "size": 1565861,
+      "url": "/datapack/files/pl__cards.25fe9b17.json"
+    },
+    "pl/effects.json": {
+      "sha256": "12ccc1ea7a0bc4b94cfb35923242b0c1fa27551747557ffdd15b4663cfb5a3e3",
+      "size": 189250,
+      "url": "/datapack/files/pl__effects.12ccc1ea.json"
+    },
+    "pl/meta.json": {
+      "sha256": "ec5921198c1838f9f3b51aadf6e2432686efa7bca95fab62e97f741178c57ce2",
+      "size": 1154,
+      "url": "/datapack/files/pl__meta.ec592119.json"
+    },
+    "pl/ui.json": {
+      "sha256": "73f52f405bf84bc5a6364b98ef5047f1b84be965cb028c74cc501ec5a242a84b",
+      "size": 48426,
+      "url": "/datapack/files/pl__ui.73f52f40.json"
+    },
+    "ga/substances.json": {
+      "sha256": "c44df9e68913982be9b9f55b4a681dafdc1ec610ffe3a4db80e1bf529da2b68c",
+      "size": 116095,
+      "url": "/datapack/files/ga__substances.c44df9e6.json"
+    },
+    "ga/combos.json": {
+      "sha256": "3ce475bb5a5f7cc0ebe3c482f142903c429ac1c23922e4ff702cd93a128057dc",
+      "size": 1213527,
+      "url": "/datapack/files/ga__combos.3ce475bb.json"
+    },
+    "ga/cards.json": {
+      "sha256": "08935c95abdc2a7fab79e5244037f648fb02df0bdc702a2ed965fd99f3fb07e9",
+      "size": 1643269,
+      "url": "/datapack/files/ga__cards.08935c95.json"
+    },
+    "ga/effects.json": {
+      "sha256": "779c620e91822b92fce02d60c048eb1d841dcee9c9a0b133a716883d743b9703",
+      "size": 204226,
+      "url": "/datapack/files/ga__effects.779c620e.json"
+    },
+    "ga/meta.json": {
+      "sha256": "99d131fe3e079b025246fbb6e3d86656d7633a63da85459214964cf5c4890935",
+      "size": 1164,
+      "url": "/datapack/files/ga__meta.99d131fe.json"
+    },
+    "ga/ui.json": {
+      "sha256": "9a76c38bbb00350ccbeaaca314824f01d4562c18cc5df29df9a2db0972e53a05",
+      "size": 50540,
+      "url": "/datapack/files/ga__ui.9a76c38b.json"
     },
     "local.json": {
-      "sha256": "d5e3fcdd5ddfc340734810a3d9647e918ba0d4f398cc878b32b8fc93682c55bc",
-      "size": 1374517,
-      "url": "/datapack/files/local.d5e3fcdd.json"
+      "sha256": "9eb3488278bb7cbea9ea001d1de81b0c6863af5241290c9498259c0a4dc6524c",
+      "size": 1663893,
+      "url": "/datapack/files/local.9eb34882.json"
     },
     "effect-illustrations.json": {
       "sha256": "558810c3f9c94edb2188346a8232098a733ece1a6a5eecc6d824e9054fbe5876",

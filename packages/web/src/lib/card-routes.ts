@@ -28,7 +28,7 @@ export const DETAIL_SLUGS = [
 export type DetailSlug = (typeof DETAIL_SLUGS)[number];
 
 const DETAIL_SLUG_SET = new Set<string>(DETAIL_SLUGS);
-const LOCALES = new Set(["fr", "de", "it"]);
+const LOCALES = new Set(["fr", "de", "it", "es", "pt", "pl", "ga"]);
 const BURNING_MOUNTAIN = "burning-mountain";
 
 const RESERVED_SEGMENTS = new Set([

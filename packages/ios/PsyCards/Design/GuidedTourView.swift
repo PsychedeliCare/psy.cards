@@ -322,28 +322,28 @@ struct GuidedTourView: View {
 
             VStack(spacing: 8) {
                 matrixPreviewRow(
-                    pair: "MDMA + MAOIs",
+                    a: "mdma",
+                    b: "maois",
                     statusKey: "serotoninsyndrome",
-                    icon: "bolt.heart.fill",
-                    label: "Dangerous"
+                    icon: "bolt.heart.fill"
                 )
                 matrixPreviewRow(
-                    pair: "Alcohol + GHB/GBL",
+                    a: "alcohol",
+                    b: "ghb/gbl",
                     statusKey: "dangerous",
-                    icon: "xmark.octagon.fill",
-                    label: "Dangerous"
+                    icon: "xmark.octagon.fill"
                 )
                 matrixPreviewRow(
-                    pair: "LSD + Cannabis",
+                    a: "lsd",
+                    b: "cannabis",
                     statusKey: "caution",
-                    icon: "exclamationmark.triangle.fill",
-                    label: "Caution"
+                    icon: "exclamationmark.triangle.fill"
                 )
                 matrixPreviewRow(
-                    pair: "LSD + MDMA",
+                    a: "lsd",
+                    b: "mdma",
                     statusKey: "synergy",
-                    icon: "arrow.up.circle.fill",
-                    label: "Low Risk & Synergy"
+                    icon: "arrow.up.circle.fill"
                 )
             }
             .padding(14)
@@ -364,13 +364,13 @@ struct GuidedTourView: View {
                     .font(.caption.weight(.bold))
                     .foregroundStyle(PsyCardsColors.fgMute)
 
-                HStack(spacing: 6) {
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 4), spacing: 6) {
                     ForEach(store.supportedLocales, id: \.self) { code in
                         let selected = store.locale == code
                         Button {
                             store.setLocale(code)
                         } label: {
-                            Text(code.uppercased())
+                            Text("\(DataPackStore.localeFlag(code)) \(code.uppercased())")
                                 .font(.subheadline.weight(.bold))
                                 .frame(maxWidth: .infinity, minHeight: 40)
                                 .background(
@@ -380,7 +380,7 @@ struct GuidedTourView: View {
                                 .foregroundStyle(selected ? PsyCardsColors.ink : PsyCardsColors.fg)
                         }
                         .buttonStyle(.plain)
-                        .accessibilityLabel(localeDisplayName(code))
+                        .accessibilityLabel(DataPackStore.localeName(code))
                         .accessibilityAddTraits(selected ? .isSelected : [])
                     }
                 }
@@ -625,7 +625,10 @@ struct GuidedTourView: View {
         .overlay(Capsule().strokeBorder(PsyCardsColors.tileEdge, lineWidth: active ? 0 : 1))
     }
 
-    private func matrixPreviewRow(pair: String, statusKey: String, icon: String, label: String) -> some View {
+    /// Names and rating come from the data pack, so they follow the chosen language.
+    private func matrixPreviewRow(a: String, b: String, statusKey: String, icon: String) -> some View {
+        let pair = [a, b].map { store.substance(key: $0)?.label ?? $0 }.joined(separator: " + ")
+        let label = store.interaction(a: a, b: b)?.label ?? ""
         let hue = PsyCardsColors.status(statusKey)
         return HStack(spacing: 10) {
             Image(systemName: icon)
@@ -671,16 +674,6 @@ struct GuidedTourView: View {
         .padding(10)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(PsyCardsColors.tile, in: .rect(cornerRadius: 12, style: .continuous))
-    }
-
-    private func localeDisplayName(_ code: String) -> String {
-        switch code {
-        case "en": "English"
-        case "fr": "Français"
-        case "de": "Deutsch"
-        case "it": "Italiano"
-        default: code
-        }
     }
 }
 

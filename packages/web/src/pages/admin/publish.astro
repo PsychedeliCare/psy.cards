@@ -2,7 +2,7 @@
 /**
  * Internal Store Publication & Compliance Studio (`/admin/publish`):
  *   1. Readiness & Technical Audit (iOS project.yml/PrivacyInfo/FeatureFlags, Android SDK 36/Permissions, Offline + SHA-256 OTA DataPack)
- *   2. Multilingual Store Listing Copy (EN, FR, DE, IT × Apple App Store Connect & Google Play Console with live character limits & 1-click copy)
+ *   2. Multilingual Store Listing Copy (EN, FR, DE, IT, ES, PT, PL × Apple App Store Connect & Google Play Console with live character limits & 1-click copy)
  *   3. Product Images, Typography & Store Screenshot Studio (Satoshi Variable 900 + Liquid Glass Ψ lotus + real captured UI frames + live high-DPI PNG exporter for 1024×500, 1320×2868, 2064×2752, 1080×1920, 1600×2560, 1024×1024, 512×512)
  *   4. Compliance Toolkit (Apple Review Notes, Privacy & iOS 26 Accessibility Nutrition Labels, Google Play Data Safety CSV + Health Declaration, Age Rating Matrix, Fastlane JSON bundle export)
  *
@@ -18,12 +18,15 @@ import {
 export const prerender = true;
 
 const snap = buildStorePublicationSnapshot();
-const locales: StoreLocale[] = ["en", "fr", "de", "it"];
+const locales: StoreLocale[] = ["en", "fr", "de", "it", "es", "pt", "pl"];
 const localeLabels: Record<StoreLocale, string> = {
   en: "English (en-US)",
   fr: "Français (fr-FR)",
   de: "Deutsch (de-DE)",
   it: "Italiano (it-IT)",
+  es: "Español (es-ES)",
+  pt: "Português (pt-PT)",
+  pl: "Polski (pl-PL)",
 };
 
 const passCount = snap.gates.filter((g) => g.status === "pass").length;
@@ -106,7 +109,7 @@ const studioClientPayload = JSON.stringify({
         </li>
         <li class="kpi">
           <span class="kpi__label">Store Locales</span>
-          <strong class="kpi__value">EN · FR · DE · IT</strong>
+          <strong class="kpi__value">EN · FR · DE · IT · ES · PT · PL</strong>
           <span class="kpi__sub">{snap.datapack.countries} country emergency guides</span>
         </li>
       </ul>
@@ -332,7 +335,7 @@ const studioClientPayload = JSON.stringify({
 
               <div class="copy-field">
                 <div class="copy-field__head">
-                  <label>Multi-Locale Play Console Release Block (all 4 languages)</label>
+                  <label>Multi-Locale Play Console Release Block (all languages)</label>
                   <div class="copy-field__meta">
                     <button type="button" class="btn-copy" data-copy-target={`google-rel-all-${loc}`}>Copy XML Block</button>
                   </div>
@@ -700,7 +703,7 @@ cd packages/android &amp;&amp; ./gradlew :app:bundleRelease</code></pre>
   <script id="pub-studio-data" type="application/json" set:html={studioClientPayload}></script>
 
   <script>
-    type LocaleCode = "en" | "fr" | "de" | "it";
+    type LocaleCode = "en" | "fr" | "de" | "it" | "es" | "pt" | "pl";
     type TargetPreset = "iphone-69" | "ipad-13" | "android-phone" | "android-tablet" | "feature-graphic";
 
     const rawEl = document.getElementById("pub-studio-data");

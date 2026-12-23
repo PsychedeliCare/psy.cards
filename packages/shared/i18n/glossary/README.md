@@ -1,6 +1,6 @@
 # Translation glossary — shared LLM instructions
 
-Use this file together with the per-language glossaries (`fr.md`, `de.md`, `it.md`) when translating psy.cards content.
+Use this file together with the per-language glossaries (`fr.md`, `de.md`, `it.md`, `es.md`, `pt.md`, `pl.md`, `ga.md`) when translating psy.cards content.
 
 ## Tone and audience
 
@@ -45,4 +45,4 @@ Use this file together with the per-language glossaries (`fr.md`, `de.md`, `it.m
 | Status definitions | `i18n/content/{locale}/status-definitions.json` |
 | Class descriptions | `i18n/content/{locale}/class-descriptions.json` |
 | Drug factsheets | `i18n/content/{locale}/drugs/{key}.json` |
-| Upstream labels (read-only) | `drugs/translations/{locale}.json` |
+| Upstream labels (read-only) | `drugs/translations/{locale}.json` (es, pt, pl, ga: `i18n/tripsit/{locale}.json`) |
